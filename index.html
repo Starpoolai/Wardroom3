@@ -795,7 +795,8 @@ function explorePlanet(pid,agentId){
  if(a.energy<20)return a.name+' is too tired to explore (needs 20 energy).';
  a.energy-=20;
  var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
- var chance=0.12+scouts*0.08;
+ /* Seers (The Veil natives) know where things hide — artifacts are +10% easier to find, scaled by their Influence */
+ var chance=0.12+scouts*0.08+(pid==='veil'?0.10*abilityStrength('veil'):0);
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  var msg;
  if(hidden.length&&Math.random()<chance){
@@ -975,10 +976,10 @@ function scavengerAct(s){
  saveScrapers()}
 function scraperTick(){X.scrapers.forEach(function(s){if(s.cls==='merchant')merchantAct(s);else scavengerAct(s)})}
 function scraperHTML(){
- if(!X.scrapers.length)return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS</div><div class="empty">No scrapers yet.</div>';
+ if(!X.scrapers.length)return '<div class="sect">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div><div class="empty">No scrapers yet.</div>';
  var rows=X.scrapers.map(function(s){
   return '<div class="card" data-speak="'+esc(s.name)+' — '+(s.cls==='merchant'?'Merchant, neutral, nobody attacks them':'Scavenger')+' on '+esc(WORLD_NAME(s.planet))+'" style="margin:4px 0"><div style="font-size:11px">'+(s.cls==='merchant'?'🧑‍🚀':'🔧')+' <b>'+esc(s.name)+'</b> — '+(s.cls==='merchant'?'MERCHANT · neutral — nobody attacks them':'SCAVENGER')+' · 🪐 '+esc(WORLD_NAME(s.planet))+(s.protected?' · 🛡️ protected':'')+'</div><div class="meta">Cargo: '+(s.cargo.length?s.cargo.map(esc).join(', '):'empty')+' · '+esc(s.status)+'</div></div>'}).join('');
- return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS — two classes of scrapers</div>'+
+ return '<div class="sect">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div>'+
   '<div class="meta">Merchants are neutral — nobody attacks them, nobody messes with them, they just trade. Scavengers roam, find lost stuff, and bring it to market. Both trade with the fleet in <b>'+CUR.name+' ('+CUR.code+')</b>. Treasury: <b>'+fmtC(OC.state.credits)+'</b></div>'+rows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="scTrade">💱 TRADE WITH A SCRAPER NOW</button><button style="padding:6px 9px;font-size:10px" id="scAddM">＋ ADD MERCHANT</button><button style="padding:6px 9px;font-size:10px" id="scAddS">＋ ADD SCAVENGER</button></div>'}
 function bindScrapers(){
@@ -1146,7 +1147,7 @@ async function generateDualProduct(prodId,agentName){
  var rz=randomizeMaterials(d.id);
  var isRand=!!(ag&&ag.randomizer);
  var matNote='Materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint+(isRand?' · 🎲 randomized by '+ag.name:'');
- var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet))),createdAt:Date.now(),status:'listed',
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet)*(d.planet==='social'?1+0.10*abilityStrength('social'):d.planet==='influencer'?1+0.15*abilityStrength('influencer'):1))),createdAt:Date.now(),status:'listed',
   orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),
   machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
@@ -1198,6 +1199,12 @@ var PRODUCT_CREW=[
  {name:'ROUTE-1',persona:'renegade',roleKey:'m2m',planet:'m2m',rank:'worker',job:'Routes products to agents and human buyers',products:[],randomizer:false},
  {name:'LEDGER-2',persona:'professor',roleKey:'market',planet:'market',rank:'worker',job:'Collects Orbitals and logs every sale',products:[],randomizer:false},
  {name:'KEY-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Issues keys, links, and unlocks for pay-to-unlock products',products:[],randomizer:false},
+ /* 5 MORE WORKERS — second shift (Dec 11, 2026): 2 per fulfillment stage so fulfillment never stalls, and it scales when rings auto-produce. Total agents now 30 (10 original + 5 Specialists + 5 Builders + 10 Workers); the brain cap is a clean 9 per brain. */
+ {name:'PACK-2',persona:'renegade',roleKey:'market',planet:'market',rank:'worker',job:'Packages products for delivery (second shift)',products:[],randomizer:false},
+ {name:'SHIP-2',persona:'hustler',roleKey:'command',planet:'command',rank:'worker',job:'Ships and delivers products to buyers (second shift)',products:[],randomizer:false},
+ {name:'ROUTE-2',persona:'diplomat',roleKey:'m2m',planet:'m2m',rank:'worker',job:'Routes products to agents and human buyers (second shift)',products:[],randomizer:false},
+ {name:'LEDGER-3',persona:'renegade',roleKey:'market',planet:'market',rank:'worker',job:'Collects Orbitals and logs every sale (second shift)',products:[],randomizer:false},
+ {name:'KEY-2',persona:'professor',roleKey:'command',planet:'command',rank:'worker',job:'Issues keys, links, and unlocks for pay-to-unlock products (second shift)',products:[],randomizer:false},
  /* 5 MATERIAL BUILDERS — they build the special materials */
  {name:'FORGE-1',persona:'professor',roleKey:'rnd',planet:'rnd',rank:'specialist',job:'Builds Verified Data Shards',products:[],material:'shard',randomizer:false},
  {name:'SCRIBE-1',persona:'diplomat',roleKey:'ebook',planet:'ebook',rank:'specialist',job:'Builds License Manifests',products:[],material:'license',randomizer:false},
@@ -1374,6 +1381,7 @@ function planetPanelHTML(){
   '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
   '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
   '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
+  '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
   '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
@@ -1438,7 +1446,8 @@ function bindPlanetPanel(){
  var rc=$('pdRecover');if(rc)rc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=recoverRelic(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  bindPlanetRes(pid);
- bindOrbit(pid)}
+ bindOrbit(pid);
+ bindScraper(pid)}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
  $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
@@ -2084,6 +2093,11 @@ function qualityCheck(p){
  if(p.fingerprint){score+=20}else{issues.push('no fingerprint — not randomized, not unique')}
  if(p.price>=5&&p.price<=500){score+=15}else{issues.push('price out of range ($'+p.price+' — should be $5–$500)')}
  if(p.compliance&&!p.compliance.flags.length){score+=15}else{issues.push('compliance flags: '+((p.compliance&&p.compliance.flags)||[]).join(', '))}
+ /* Native abilities — Innovators (R&D) +10 audit, Librarians (E-Book) +5 audit, scaled by native Influence */
+ var pl=d?d.planet:null;
+ if(pl==='rnd')score+=Math.round(10*abilityStrength('rnd'));
+ if(pl==='ebook')score+=Math.round(5*abilityStrength('ebook'));
+ score=Math.min(100,score);
  return {score:score,issues:issues,pass:score>=80}}
 function auditDeliverables(){
  var list=X.products;
@@ -2364,6 +2378,70 @@ function bindOrbit(pid){
  var tr=$('obTrain');if(tr)tr.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}trainNatives(pid,here[0].name);renderSuite()};
  var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
  var rg=$('obRing');if(rg)rg.onclick=function(){var m=buildRing(pid);if(m)log('sys',m);renderSuite()}}
+/* ── [NATIVE DUAL TRACKER + SPECIAL ABILITIES + PLANET WEB SCRAPERS — Dec 11, 2026. User: "we need some type of native dual tracker system where the inflection of the natives go up and low and I want different planets to have different amounts and every native of that planet have a special related ability to help the agents" and "the planets to me supposed to be the web scrapers." DUAL TRACKER: two numbers per planet, both going up and down — (1) Population (how many natives live there; different per planet) and (2) Goodwill (the "inflection," 0–100). Influence = goodwill × population ÷ max population (0–100) — how much the natives actually help. Population grows when goodwill ≥ 80 (they thrive, more arrive) and shrinks when goodwill < 20 or over-resourced (they leave/hide). SPECIAL ABILITY: every planet's natives have one unique ability that helps agents, and its strength scales with Influence. PLANET WEB SCRAPERS: the planets ARE web scrapers — they pull real data from the web into their databases (each planet has fixed scrape topics by theme). The merchants/scavengers are a DIFFERENT kind — universe scrapers (they roam between planets, trade, find lost stuff). The Baby AI is the planet's brain/refiner: it turns raw scraped material into product-ready material. Pipeline: planet scrapes web → Baby AI refines → agents build → workers fulfill → merchants/scavengers trade → owner harvests. HONEST LIMIT: on a static page the scrape uses the available search tool (Wikipedia summaries) — real and current, but not a full crawl of arbitrary sites (that needs a backend).] ── */
+var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4};
+var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8};
+X.nativePop=LS('OC7_NATIVEPOP',{});
+X.lastScrape=LS('OC7_LASTSCRAPE',{});
+function saveNativePop(){SS('OC7_NATIVEPOP',X.nativePop)}
+function saveLastScrape(){SS('OC7_LASTSCRAPE',X.lastScrape)}
+function nativePop(pid){if(X.nativePop[pid]==null)X.nativePop[pid]=NATIVE_POP_START[pid]||5;return X.nativePop[pid]}
+function nativeInfluence(pid){
+ var max=NATIVE_POP_MAX[pid]||10;
+ return Math.max(0,Math.min(100,Math.round(natives(pid).goodwill*nativePop(pid)/max)))}
+function abilityStrength(pid){return nativeInfluence(pid)/100}
+var NATIVE_ABILITY={
+ command:{name:'Tacticians',icon:'🎯',desc:'They plan the work — agents stationed here recover energy faster.'},
+ social:{name:'Amplifiers',icon:'📣',desc:'They spread the word — products made here sell for +10%.'},
+ ebook:{name:'Librarians',icon:'📖',desc:'They keep the knowledge — products made here score +5 on audit.'},
+ rnd:{name:'Innovators',icon:'💡',desc:'They improve the work — products made here score +10 on audit.'},
+ pleasure:{name:'Hosts',icon:'🌺',desc:'They take care of the agents — agents stationed here recover energy faster.'},
+ influencer:{name:'Spotlights',icon:'🌟',desc:'They make things famous — products made here sell for +15%.'},
+ market:{name:'Bargainers',icon:'🤝',desc:'They negotiate — selling a resource here pays +2 Orbitals extra.'},
+ m2m:{name:'Brokers',icon:'💼',desc:'They find better buyers — selling a resource here pays +2 Orbitals and +1 token extra.'},
+ veil:{name:'Seers',icon:'👁️',desc:'They know where things hide — artifacts are +10% easier to find here.'},
+ farreach:{name:'Wayfinders',icon:'🧭',desc:'They guide ships in — fuel to fly here costs 20% less.'},
+ hollow:{name:'Delvers',icon:'⛏️',desc:'They know the rich veins — resources regenerate +2 extra per tick here.'}};
+function nativeAbility(pid){return NATIVE_ABILITY[pid]||{name:'Helpers',icon:'🤝',desc:'They help the agents.'}}
+/* population drift — called every tick: thrive when treated well, leave when mistreated */
+function nativePopTick(){
+ SHIM_PLANETS.forEach(function(p){
+  var nv=natives(p.id);var pop=nativePop(p.id);var max=NATIVE_POP_MAX[p.id]||10;
+  if(nv.goodwill>=80&&pop<max){X.nativePop[p.id]=pop+1;saveNativePop();log('sys','👾 A new native arrived on '+WORLD_NAME(p.id)+' — the natives are thriving (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+').')}
+  else if((nv.goodwill<20||(X.planetVisits[p.id]||0)>=5)&&pop>0){X.nativePop[p.id]=pop-1;saveNativePop();log('sys','👾 A native left '+WORLD_NAME(p.id)+' — they feel mistreated (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+'). Treat them better and they come back.')}})}
+/* planet web scraper — each planet pulls real data from the web into its database */
+var SCRAPE_TOPICS={
+ command:['business operations','management strategy','small business systems'],
+ social:['viral trends','social media marketing','influencer rates'],
+ ebook:['ebook trends','self-publishing','knowledge products'],
+ rnd:['new AI tools','research methods','product testing'],
+ pleasure:['entertainment trends','events','hospitality'],
+ influencer:['creator economy','viral formats','audience growth'],
+ market:['market prices','what people are buying','local listings'],
+ m2m:['AI market data','API pricing','agent tools'],
+ veil:['rare artifacts','mystery','hidden knowledge'],
+ farreach:['frontier exploration','remote outposts','long-haul travel'],
+ hollow:['rare minerals','deep mining','hidden resources']};
+async function scrapeNow(pid){
+ var topics=SCRAPE_TOPICS[pid]||['trends'];
+ var topic=topics[Math.floor(Math.random()*topics.length)];
+ var m=await resupplyPlanet(pid);
+ X.lastScrape[pid]=Date.now();saveLastScrape();
+ log('sys','🌐 '+WORLD_NAME(pid)+' scraped the web for "'+topic+'" — '+m);
+ OC.feed('sys','🌐 '+WORLD_NAME(pid)+' (Planet Web Scraper) pulled fresh "'+topic+'" from the web into its database. The Baby AI will refine it into product-ready material.');
+ return m}
+function planetScraperHTML(pid){
+ var topics=SCRAPE_TOPICS[pid]||['trends'];
+ var last=X.lastScrape[pid]?new Date(X.lastScrape[pid]).toLocaleTimeString():'never yet';
+ var db=planetData(pid).length;
+ return '<div class="sect">🌐 PLANET WEB SCRAPER — this planet pulls real data from the web</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(WORLD_NAME(pid))+' is a web scraper.</b></div>'+
+  '<div class="meta">It scrapes: '+topics.map(esc).join(' · ')+'</div>'+
+  '<div class="meta">Last scrape: '+last+' · Database: '+db+'/50 items · Planets take turns scraping, one per tick, so the universe stays fresh without flooding.</div>'+
+  '<div class="meta">The Baby AI is this planet\'s brain — it refines the raw scraped material into relatable, sellable material. Then agents build products from it, workers fulfill, merchants and scavengers trade, and you harvest.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdScrape">🌐 SCRAPE NOW</button></div></div>'}
+function bindScraper(pid){
+ var sc=$('pdScrape');if(sc)sc.onclick=function(){sc.disabled=true;scrapeNow(pid).then(function(){sc.disabled=false;renderSuite()})}}
 /* ── [RESIDENT POINT x 5-RESOURCE ECONOMY x FUEL x NATIVES — Master Directive (Gemini / the Apprentice, root key RP-ORIGIN-JWD2026-X), red-teamed by Ace Dec 11, 2026. RED-TEAM FIXES APPLIED: (1) Fibonacci entropy is BOUNDED — resets past 144, entropy is ±10% only; 90/10 means baseline math is deterministic, entropy is a ±10% modifier. (2) "cr" = Orbitals (◉) — one currency, no split. (3) Per-planet resource profiles are FIXED (not "tailored" vaguely). (4) Station cost is 20 Raw Ore. (5) Fuel has numbers: 0–100 per agent, travel costs 5 + distance/20 (cap 30), refuel ◉ 10 or 5 Fuel Stock. Fuel ≠ energy: energy is stamina for work, fuel is for travel. (6) Natural resources CONNECT to special materials: Material Builders refine 2 natural resources (5 units each) into a special material. (7) Natives have NUMBERS: goodwill starts 70, craving is a FIXED matrix, over-resourcing threshold is 5 visits, friction is yield −50% + fuel ×2, warning below 40, blocked below 20, tribute +30. (8) "Sub-Commander" does not exist as a rank — the gate accepts a Commander, or a Specialist travelling with a Commander. (9) Unified economy has EXPLICIT rates: sell 10 of a resource → ◉ 5 + 1 supply token; refuel ◉ 10 or 5 Fuel Stock; station 20 Raw Ore. (10) The audit stamps the current RP step/entropy at audit time; underperformers (<80) still trigger Equip & Fix. INTELLIGENCE CAP (structural): natives only react — a goodwill score, a fixed craving, a warning. They never plan, never trade, never redesign.] ── */
 var RP={fib:[1,1],step:0,log:LS('OC7_RPLOG',[])};
 function saveRP(){SS('OC7_RPLOG',RP.log.slice(0,50))}
@@ -2404,14 +2482,19 @@ function seedPlanetRes(pid){
 function planetRes(pid){seedPlanetRes(pid);return X.planetRes[pid]}
 function regenPlanetRes(pid,ent){
  var st=planetRes(pid);
- NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+Math.round(ent*20)))});
+ /* Delvers (The Hollow natives) know the rich veins — resources regenerate +2 extra per tick, scaled by their Influence */
+ var delver=pid==='hollow'?Math.round(2*abilityStrength('hollow')):0;
+ NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+delver+Math.round(ent*20)))});
  savePlanetRes()}
 /* fuel — per agent, 0–100. Separate from energy (stamina for work). */
 function agentFuel(a){if(a.fuel==null)a.fuel=100;return a.fuel}
 function fuelCost(fromPid,toPid){
  var f=byId[fromPid],t=byId[toPid];if(!f||!t)return 10;
  var d=Math.abs((f.orbit||0)-(t.orbit||0));
- return Math.min(30,5+Math.round(d/20))}
+ var c=Math.min(30,5+Math.round(d/20));
+ /* Wayfinders (Far Reach natives) guide ships in — fuel to fly there costs 20% less, scaled by their Influence */
+ if(toPid==='farreach')c=Math.max(1,Math.round(c*(1-0.20*abilityStrength('farreach'))));
+ return c}
 function fuelCheck(a,toPid){
  var c=fuelCost(a.planet,toPid);
  if(agentFuel(a)<c){log('sys','⛽ '+a.name+' cannot travel — fuel '+Math.round(agentFuel(a))+' < '+c+' needed. Refuel first.');OC.feed('sys','⛽ '+a.name+' is out of fuel — refuel at a fuel planet or a station before travelling.');return false}
@@ -2506,12 +2589,16 @@ function tradeResource(pid,resId,qty){
  if(st[resId]<qty){log('sys','💱 Not enough '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' on '+WORLD_NAME(pid)+' to trade.');return false}
  st[resId]-=qty;savePlanetRes();
  var units=Math.floor(qty/10);
- earnORB(units*5,'Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid));
+ var bonus=0;
+ /* Bargainers (Consumer Market) negotiate +2 Orbitals; Brokers (M2M Exchange) find better buyers +2 Orbitals and +1 token — scaled by native Influence */
+ if(pid==='market')bonus=Math.round(2*abilityStrength('market'));
+ if(pid==='m2m')bonus=Math.round(2*abilityStrength('m2m'));
+ earnORB(units*5+bonus,'Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid));
  var tok=SUPPLY_TOKENS[resId]||'TR';
- if(OC.state&&OC.state.res&&OC.state.res[tok]!=null){OC.state.res[tok]=(OC.state.res[tok]||0)+units}
+ if(OC.state&&OC.state.res&&OC.state.res[tok]!=null){OC.state.res[tok]=(OC.state.res[tok]||0)+units+(pid==='m2m'?Math.round(1*abilityStrength('m2m')):0)}
  addFlow(pid,1);
- log('sys','💱 Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid)+' → ◉ '+(units*5)+' + '+units+' '+tok+' token');
- OC.feed('sys','💱 Traded '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' → ◉ '+(units*5)+' + '+units+' '+tok);
+ log('sys','💱 Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid)+' → ◉ '+(units*5+bonus)+' + '+units+' '+tok+' token'+(bonus?' (native ability bonus +◉ '+bonus+')':''));
+ OC.feed('sys','💱 Traded '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' → ◉ '+(units*5+bonus)+' + '+units+' '+tok);
  return true}
 /* Resident Point tick — Layer 1 (economy loop) + Layer 2 (planet nodes). Called every 30s tick. */
 function rpTick(){
@@ -2535,8 +2622,12 @@ function nativesHTML(pid){
  var nv=natives(pid);
  var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
  var mood=nv.goodwill>=70?'😊 welcoming':nv.goodwill>=40?'😐 wary':nv.goodwill>=20?'😠 hostile — warned':'🚫 blocked';
+ var ab=nativeAbility(pid);
+ var inf=nativeInfluence(pid);
  return '<div class="sect">👾 NATIVE INHABITANTS — minor intelligence (below visiting AI, by design)</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px">Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+'</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px">👥 Population: <b>'+nativePop(pid)+'</b> · Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+' · Influence: <b>'+inf+'/100</b></div>'+
+  '<div class="meta">Dual tracker — population and goodwill both go up and down. They thrive and more arrive when goodwill is 80+; they leave and hide when goodwill drops below 20 or the planet is over-visited. Influence is goodwill × population — it is how much they actually help you.</div>'+
+  '<div class="meta">'+ab.icon+' <b>'+ab.name+'</b> — '+ab.desc+' (strength '+Math.round(abilityStrength(pid)*100)+'% — scales with Influence)</div>'+
   '<div class="meta">They crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b>. Over-resourcing: '+nv.over+' (5+ visits and they push back — slower extraction, double fuel burn, blocked below 20 goodwill).</div>'+
   '<div class="meta">They react locally only — they never plan, never trade across planets, never redesign anything. That is their intelligence cap.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute">🎁 OFFER TRIBUTE — 5 '+rn+' from '+nv.craveFromName+'</button></div></div>'}
@@ -2617,6 +2708,12 @@ setInterval(function(){
  scraperTick();
  /* Resident Point tick — bounded Fibonacci entropy across the economy + planet nodes */
  rpTick();
+ /* Native population drift — they thrive when treated well, leave when mistreated */
+ nativePopTick();
+ /* Hosts & Tacticians — agents resting on Pleasure Planet or Command HQ recover energy (natives taking care of them) */
+ OC.state.agents.forEach(function(a){
+  if(a.planet==='pleasure')a.energy=Math.min(100,a.energy+10*abilityStrength('pleasure'));
+  if(a.planet==='command')a.energy=Math.min(100,a.energy+5*abilityStrength('command'))});
  /* Space rings auto-produce — the factory in orbit makes one product per tick from the planet's database */
  try{ringAutoProduce()}catch(e){}
  /* harvest: one connected planet per tick, rotating — the universe keeps running */
