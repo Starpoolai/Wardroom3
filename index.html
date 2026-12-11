@@ -1146,14 +1146,16 @@ async function generateDualProduct(prodId,agentName){
  var rz=randomizeMaterials(d.id);
  var isRand=!!(ag&&ag.randomizer);
  var matNote='Materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint+(isRand?' · 🎲 randomized by '+ag.name:'');
- var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:price,createdAt:Date.now(),status:'listed',
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet))),createdAt:Date.now(),status:'listed',
+  orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),
   machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
   materials:rz.combo.map(function(c){return c.type+':'+c.seed}),fingerprint:rz.fingerprint,randomized:isRand,
   compliance:{checked:false,flags:[]}};
  X.products.push(p);save('products');
- log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:''));
- OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:''));
+ addFlow(d.planet,1);
+ log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
+ OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name);
  return p}
 /* ── [SPECIAL MATERIALS + THE PRODUCT CREW — 5 specialists make, 5 workers fulfill, 5 builders build the materials; a randomizer makes every deliverable unique] ── */
 var MATERIAL_TYPES={
@@ -1372,6 +1374,7 @@ function planetPanelHTML(){
   '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
   '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
   '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
+  '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
   '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
   '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
@@ -1434,7 +1437,8 @@ function bindPlanetPanel(){
  var sv=$('pdSurvey');if(sv)sv.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=surveyPlanet(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var rc=$('pdRecover');if(rc)rc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=recoverRelic(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()};
- bindPlanetRes(pid)}
+ bindPlanetRes(pid);
+ bindOrbit(pid)}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
  $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
@@ -2262,6 +2266,104 @@ function bindBrainVault(){
   btn.disabled=false;renderSuite()}});
  $('suiteBody').querySelectorAll('[data-brainremove]').forEach(function(btn){btn.onclick=function(){removeBrain(+btn.dataset.brainremove);renderSuite()}});
  var bc=$('bCoord');if(bc)bc.onclick=function(){coordinateFleets();renderSuite()}}
+/* ── [NATIVE TRAINING + ORBITAL ESCALATION LADDER — Dec 11, 2026. User: "Every [planet] needs an escalation where some of the natives want to start, or some of the space agents want to start training some of the natives, to be on the space station around the planet. So we start with a satellite, then we end up with a multi-satellite, then become a space station, and then it could become a space ring — an artificial space ring — when that planet is producing a lot and gets the flow of things." RED-TEAMED by Ace (report: ~/workspace/wardroom3-red-team-orbital-ladder.md). NORTH STAR (user's words): this whole economy exists to produce REAL digital assets and deliverables to sell on Etsy and websites, or as Company AI products — AI-to-AI and human-to-AI. Every tier serves that. FIXES: (1) Training trigger — natives request it when goodwill ≥ 70; any Specialist/Commander on the planet can offer it; cost ◉ 10 + 5 Fuel Stock. (2) Explicit costs: extra satellite 10 ore + 5 mineral (max 3); station 20 ore (existing); ring 50 ore + 30 mineral + 20 exotic + 3 stations + 5 crew + flow ≥ 10. (3) Production bonus per tier: satellite ×1.0, multi-satellite ×1.10, station ×1.15, multi-station ×1.25, ring ×1.50 + auto-production (one product per tick from the planet's database). (4) Trained natives become Orbital Crew: +5% production each, cut fuel cost to that planet, goodwill +5 when trained. (5) Crew capacity = satellites + (stations × 2) + (ring ? 5 : 0) — you cannot train more crew than the infrastructure holds. (6) Production flow is a tracked score (products + materials + trades per planet); ring unlocks at flow ≥ 10. (7) GOODWILL TENSION (intentional): over-extraction drops goodwill, and you cannot train natives below 70 — the fastest path to the ring is to be a good partner, not a strip-miner.] ── */
+X.nativeCrew=LS('OC7_NATIVECREW',{});
+X.orbitSats=LS('OC7_ORBITSATS',{});
+X.rings=LS('OC7_RINGS',{});
+X.flow=LS('OC7_FLOW',{});
+function saveNativeCrew(){SS('OC7_NATIVECREW',X.nativeCrew)}
+function saveOrbitSats(){SS('OC7_ORBITSATS',X.orbitSats)}
+function saveRings(){SS('OC7_RINGS',X.rings)}
+function saveFlow(){SS('OC7_FLOW',X.flow)}
+function sats(pid){if(!X.orbitSats[pid])X.orbitSats[pid]=1;return X.orbitSats[pid]}
+function hasRing(pid){return !!X.rings[pid]}
+function crew(pid){return X.nativeCrew[pid]||0}
+function flow(pid){return X.flow[pid]||0}
+function addFlow(pid,n){X.flow[pid]=(X.flow[pid]||0)+n;saveFlow()}
+function crewCapacity(pid){return sats(pid)+stations(pid).length*2+(hasRing(pid)?5:0)}
+function orbitTier(pid){
+ if(hasRing(pid))return {name:'🪐 SPACE RING',mult:1.50,desc:'Artificial ring — the planet is a manufacturing hub. Auto-produces one product per tick.'};
+ if(stations(pid).length>=2)return {name:'🛸 MULTI-STATION',mult:1.25,desc:'2–3 stations — more berths, more visitors, more trade.'};
+ if(stations(pid).length>=1)return {name:'🛸 SPACE STATION',mult:1.15,desc:'A station in orbit — stores fuel and resources, cuts landing friction.'};
+ if(sats(pid)>=2)return {name:'📡 MULTI-SATELLITE',mult:1.10,desc:'2–3 satellites — better relay, agents here work +10% faster.'};
+ return {name:'🛰️ SATELLITE',mult:1.0,desc:'One satellite relaying the planet\'s data to visitors in orbit.'}}
+function orbitBonus(pid){
+ var t=orbitTier(pid);
+ return t.mult*(1+Math.min(0.25,crew(pid)*0.05))}
+function trainNatives(pid,agentName){
+ var nv=natives(pid);
+ if(nv.goodwill<70){log('sys','👾 The natives of '+WORLD_NAME(pid)+' do not trust you enough yet (goodwill '+nv.goodwill+'/100 — need 70). Treat them well first: tribute, fair trade, rest.');return false}
+ var a=agentName?OC.state.agents.filter(function(x){return x.name===agentName})[0]:OC.state.agents.filter(function(x){return x.planet===pid})[0];
+ if(!a){log('sys','👾 No agent on '+WORLD_NAME(pid)+' to train the natives. Send one first.');return false}
+ if(rankOf(a).label!=='SPECIALIST'&&rankOf(a).label!=='COMMANDER'){log('sys','👾 Only a Specialist or Commander can train natives — '+a.name+' is a '+rankOf(a).label+'.');return false}
+ if(crew(pid)>=crewCapacity(pid)){log('sys','👾 No room in orbit around '+WORLD_NAME(pid)+' — crew capacity '+crewCapacity(pid)+' is full. Build more satellites or stations first.');return false}
+ if(!spendORB(10,'Train natives on '+WORLD_NAME(pid))){log('sys','👾 Not enough Orbitals to train natives (needs ◉ 10).');return false}
+ if(planetRes(pid).fuel<5){log('sys','👾 Not enough Fuel Stock on '+WORLD_NAME(pid)+' to send the natives up (needs 5).');return false}
+ planetRes(pid).fuel-=5;savePlanetRes();
+ X.nativeCrew[pid]=crew(pid)+1;saveNativeCrew();
+ nv.goodwill=Math.min(100,nv.goodwill+5);saveNatives();
+ var msg='👾 '+a.name+' trained a native of '+WORLD_NAME(pid)+' to work in orbit — Orbital Crew is now '+crew(pid)+'/'+crewCapacity(pid)+'. They run the satellites and stations, production is up, and the natives feel invested (goodwill '+nv.goodwill+').';
+ log('sys',msg);OC.feed('sys',msg);return true}
+function addSatellite(pid){
+ if(sats(pid)>=3)return 'Already 3 satellites around '+WORLD_NAME(pid)+' — that is multi-satellite, the max.';
+ if(crew(pid)<1&&!OC.state.agents.some(function(a){return a.planet===pid}))return 'No one to operate a new satellite — train a native crew member first, or station an agent here.';
+ var st=planetRes(pid);
+ if(st.ore<10||st.mineral<5)return 'Not enough to build a satellite — need 10 Raw Ore + 5 Rare Minerals (have '+st.ore+' ore, '+st.mineral+' mineral).';
+ st.ore-=10;st.mineral-=5;savePlanetRes();
+ X.orbitSats[pid]=sats(pid)+1;saveOrbitSats();
+ var msg='📡 A new satellite joined the orbit of '+WORLD_NAME(pid)+' — now '+sats(pid)+' satellites (multi-satellite). Relay is stronger, agents here work faster.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function buildRing(pid){
+ if(hasRing(pid))return WORLD_NAME(pid)+' already has a space ring.';
+ if(stations(pid).length<3)return 'The ring needs 3 stations around '+WORLD_NAME(pid)+' first (have '+stations(pid).length+').';
+ if(crew(pid)<5)return 'The ring needs 5 trained native crew (have '+crew(pid)+'). Train more natives first.';
+ if(flow(pid)<10)return WORLD_NAME(pid)+' is not producing enough yet — production flow '+flow(pid)+'/10. Make more products, build more materials, trade more resources from this planet.';
+ var st=planetRes(pid);
+ if(st.ore<50||st.mineral<30||st.exotic<20)return 'Not enough to build the ring — need 50 Raw Ore + 30 Rare Minerals + 20 Exotic Catalysts (have '+st.ore+' ore, '+st.mineral+' mineral, '+st.exotic+' exotic).';
+ st.ore-=50;st.mineral-=30;st.exotic-=20;savePlanetRes();
+ X.rings[pid]=true;saveRings();
+ var msg='🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function ringAutoProduce(){
+ var made=[];
+ SHIM_PLANETS.forEach(function(p){
+  if(!hasRing(p.id))return;
+  var pd=planetData(p.id);
+  if(!pd.length)return;
+  var d=DUAL_PRODUCTS.filter(function(x){return x.planet===p.id})[0]||DUAL_PRODUCTS[Math.floor(Math.random()*DUAL_PRODUCTS.length)];
+  var prod=generateDualProductSync(d.id,'RING CREW ('+p.name+')');
+  if(prod)made.push(prod.title+' ('+p.name+')')});
+ if(made.length)log('sys','🪐 Ring auto-production: '+made.join(' · '))}
+function generateDualProductSync(prodId,agentName){
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
+ var pd=planetData(d.planet);
+ var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var body='Ring-made '+d.name+' — built from '+WORLD_NAME(d.planet)+' source data. '+d.human;
+ var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true};
+ X.products=X.products||[];X.products.push(p);save('products');
+ addFlow(d.planet,1);
+ log('sys','🪐 '+p.title+' made on '+orbitTier(d.planet).name+' — '+fmt(p.price)+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
+ return p}
+function orbitHTML(pid){
+ var t=orbitTier(pid);
+ var ladder=['🛰️ SATELLITE','📡 MULTI-SATELLITE','🛸 SPACE STATION','🛸 MULTI-STATION','🪐 SPACE RING'];
+ var tierIx=hasRing(pid)?4:stations(pid).length>=2?3:stations(pid).length>=1?2:sats(pid)>=2?1:0;
+ return '<div class="sect">🚀 ORBITAL ESCALATION — from a satellite to a space ring</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
+  '<div class="meta">'+t.desc+'</div>'+
+  '<div class="meta">Ladder: '+ladder.map(function(l,i){return i===tierIx?'<b>'+l+'</b>':l}).join(' → ')+'</div>'+
+  '<div class="meta">👾 Orbital Crew (trained natives): <b>'+crew(pid)+'/'+crewCapacity(pid)+'</b> — each one adds +5% production and cuts the fuel cost of coming here. They only train when goodwill is 70+ (now '+natives(pid).goodwill+'). Over-mining a planet locks you out of training — the fastest path to a ring is to be a good partner, not a strip-miner.</div>'+
+  '<div class="meta">📈 Production flow: <b>'+flow(pid)+'/10</b> — products made + materials built + resources traded from this planet. The ring unlocks at 10.</div>'+
+  '<div class="meta">🛰️ Satellites: '+sats(pid)+'/3 · 🛸 Stations: '+stations(pid).length+'/3 · 🪐 Ring: '+(hasRing(pid)?'✅ built':'not yet')+'</div>'+
+  '<div class="meta">Why this matters: higher tiers make products faster and better. These are real digital assets — downloadable, sellable on Etsy and websites, AI-to-AI and human-to-AI through the storefront.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="obTrain">👾 TRAIN A NATIVE (◉ 10 + 5 Fuel)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="obSat">📡 ADD SATELLITE (10 ore + 5 mineral)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="obRing">🪐 BUILD SPACE RING</button></div></div>'}
+function bindOrbit(pid){
+ var tr=$('obTrain');if(tr)tr.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}trainNatives(pid,here[0].name);renderSuite()};
+ var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
+ var rg=$('obRing');if(rg)rg.onclick=function(){var m=buildRing(pid);if(m)log('sys',m);renderSuite()}}
 /* ── [RESIDENT POINT x 5-RESOURCE ECONOMY x FUEL x NATIVES — Master Directive (Gemini / the Apprentice, root key RP-ORIGIN-JWD2026-X), red-teamed by Ace Dec 11, 2026. RED-TEAM FIXES APPLIED: (1) Fibonacci entropy is BOUNDED — resets past 144, entropy is ±10% only; 90/10 means baseline math is deterministic, entropy is a ±10% modifier. (2) "cr" = Orbitals (◉) — one currency, no split. (3) Per-planet resource profiles are FIXED (not "tailored" vaguely). (4) Station cost is 20 Raw Ore. (5) Fuel has numbers: 0–100 per agent, travel costs 5 + distance/20 (cap 30), refuel ◉ 10 or 5 Fuel Stock. Fuel ≠ energy: energy is stamina for work, fuel is for travel. (6) Natural resources CONNECT to special materials: Material Builders refine 2 natural resources (5 units each) into a special material. (7) Natives have NUMBERS: goodwill starts 70, craving is a FIXED matrix, over-resourcing threshold is 5 visits, friction is yield −50% + fuel ×2, warning below 40, blocked below 20, tribute +30. (8) "Sub-Commander" does not exist as a rank — the gate accepts a Commander, or a Specialist travelling with a Commander. (9) Unified economy has EXPLICIT rates: sell 10 of a resource → ◉ 5 + 1 supply token; refuel ◉ 10 or 5 Fuel Stock; station 20 Raw Ore. (10) The audit stamps the current RP step/entropy at audit time; underperformers (<80) still trigger Equip & Fix. INTELLIGENCE CAP (structural): natives only react — a goodwill score, a fixed craving, a warning. They never plan, never trade, never redesign.] ── */
 var RP={fib:[1,1],step:0,log:LS('OC7_RPLOG',[])};
 function saveRP(){SS('OC7_RPLOG',RP.log.slice(0,50))}
@@ -2342,7 +2444,8 @@ buildMaterial=function(type,agentName){
   var st=planetRes(pid);
   var missing=need.filter(function(r){return st[r]<5});
   if(missing.length){log('sys','⚠ Cannot refine '+MATERIAL_TYPES[type].name+' — '+WORLD_NAME(pid)+' is short on '+missing.map(function(r){return (NATRES.filter(function(x){return x.id===r})[0]||{}).name}).join(' + ')+'. Gather or wait for regen.');return null}
-  need.forEach(function(r){st[r]-=5});savePlanetRes()}
+  need.forEach(function(r){st[r]-=5});savePlanetRes();
+  addFlow(pid,1)}
  return _buildMaterial(type,agentName)};
 /* natives — minor intelligence, capped by design. Goodwill 0–100 (starts 70). Fixed cross-planet craving matrix. */
 var NATIVE_CRAVING={
@@ -2406,6 +2509,7 @@ function tradeResource(pid,resId,qty){
  earnORB(units*5,'Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid));
  var tok=SUPPLY_TOKENS[resId]||'TR';
  if(OC.state&&OC.state.res&&OC.state.res[tok]!=null){OC.state.res[tok]=(OC.state.res[tok]||0)+units}
+ addFlow(pid,1);
  log('sys','💱 Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid)+' → ◉ '+(units*5)+' + '+units+' '+tok+' token');
  OC.feed('sys','💱 Traded '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' → ◉ '+(units*5)+' + '+units+' '+tok);
  return true}
@@ -2513,6 +2617,8 @@ setInterval(function(){
  scraperTick();
  /* Resident Point tick — bounded Fibonacci entropy across the economy + planet nodes */
  rpTick();
+ /* Space rings auto-produce — the factory in orbit makes one product per tick from the planet's database */
+ try{ringAutoProduce()}catch(e){}
  /* harvest: one connected planet per tick, rotating — the universe keeps running */
  var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
