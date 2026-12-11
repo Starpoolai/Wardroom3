@@ -1206,6 +1206,41 @@ function constructionHTML(pid){
  if(!c)return '';
  var prog=Math.round((1-c.ticksLeft/c.totalTicks)*100);
  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+CONSTRUCTION_LABEL[c.type]+' under construction</b> — '+prog+'% done ('+c.ticksLeft+' tick'+(c.ticksLeft===1?'':'s')+' left)</div><div style="background:rgba(201,162,39,.2);border-radius:6px;height:8px;margin-top:4px"><div style="background:#C9A227;height:8px;border-radius:6px;width:'+prog+'%"></div></div><div class="meta">Watch it take shape around the planet — it counts for crew capacity and the orbit tier only once it is finished.</div></div>'}
+/* ===== SYSTEM DASHBOARD — plug the user's real systems in as space stations ===== */
+/* A business system is built, not natural: it has a crew, a purpose and a status — that is a station, sitting between the planets. A station can grow into a planet when the system gets big enough. Each system gets a code name. Status is set by the user and Ace (updated when something changes) — a command view, not a live API wire. */
+var DEFAULT_STATIONS=[
+ {id:'shield',code:'SHIELD',name:'Las Vegas AI Trust Desk',kind:'trust desk',status:'working',doing:'1 client in progress — Silver Medicine (Project Rocket)',link:'https://www.instagram.com/lasvegas.ai.trustdesk/'},
+ {id:'gateway',code:'GATEWAY',name:'Get Started — intake system',kind:'intake',status:'online',doing:'Intake live · 1 lead so far (Party Performers Vegas)',link:'https://muse.ai/s/get-started-xak76fxtxlpyxrc/kRRGDAKkFtZS8wr_hiM7mlD2NyXJSHokVo8tkj6p9xo'},
+ {id:'inbox',code:'INBOX',name:'Business Gmail — lasvegas.ai.trustdesk@gmail.com',kind:'mail',status:'working',doing:'Watching for prospect replies · last check found nothing new',link:'https://mail.google.com/mail/u/0/#inbox'},
+ {id:'helper',code:'HELPER',name:'Company AI — the personal AI helper',kind:'company ai',status:'working',doing:'Building the helper for small Las Vegas businesses',link:''},
+ {id:'sprout',code:'SPROUT',name:'Baby AI',kind:'baby ai',status:'online',doing:'Installed on the user\'s phone — type "baby" in Termux',link:''},
+ {id:'helm',code:'HELM',name:'Cockpit — bring-your-own-key',kind:'cockpit',status:'offline',doing:'Idea only — not built yet, do not wire into Get Started',link:''},
+ {id:'rocket',code:'ROCKET',name:'Silver Medicine — Project Rocket',kind:'client',status:'working',doing:'First paying deployment — blocked on intake (no policy docs yet)',link:''}
+];
+function sysStations(){if(!X.sysStations)X.sysStations=JSON.parse(JSON.stringify(DEFAULT_STATIONS));return X.sysStations}
+function saveSysStations(){try{localStorage.setItem('OC7_SYS_STATIONS',JSON.stringify(X.sysStations))}catch(e){}}
+function loadSysStations(){try{var s=localStorage.getItem('OC7_SYS_STATIONS');if(s){var p=JSON.parse(s);if(p&&p.length)X.sysStations=p}}catch(e){}}
+loadSysStations();
+function stationById(id){var s=sysStations();for(var i=0;i<s.length;i++)if(s[i].id===id)return s[i];return null}
+function setStationStatus(id,status,doing){var st=stationById(id);if(!st)return false;st.status=status;if(doing)st.doing=doing;saveSysStations();log('sys','🛰️ Station '+st.code+' ('+st.name+') is now '+status.toUpperCase()+(doing?' — '+doing:''));return true}
+function plugInSystem(){
+ var name=prompt('System name (e.g. Las Vegas AI Trust Desk):');if(!name)return;
+ var code=prompt('Code name (e.g. SHIELD):');if(!code)return;
+ var link=prompt('Link to open it (URL, or leave blank):')||'';
+ var id=code.toLowerCase().replace(/[^a-z0-9]+/g,'-')||('sys-'+Date.now());
+ if(stationById(id)){toast('A station with that code name already exists.');return}
+ sysStations().push({id:id,code:code.toUpperCase(),name:name,kind:'system',status:'online',doing:'Plugged in — status set by you and Ace',link:link});
+ saveSysStations();log('sys','🛰️ Plugged in a new system: '+code.toUpperCase()+' ('+name+') — a station between the planets.');render()}
+function dashboardHTML(){
+ var s=sysStations();
+ var statusIcon={online:'🟢',working:'🟡',needs_attention:'🔴',offline:'⚫'};
+ var out='<div class="meta">SYSTEM DASHBOARD — your real systems, plugged in as space stations between the planets. Tap a station and it tells you what is going on with that system. A station can grow into a planet when the system gets big enough.</div>';
+ s.forEach(function(st){
+  var ic=statusIcon[st.status]||'⚪';
+  out+='<div class="card" data-speak="'+esc(st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing)+'" style="margin:4px 0"><div style="font-size:13px"><b>🛰️ '+esc(st.code)+'</b> <span style="font-size:11px;color:#888">'+esc(st.name)+'</span></div><div style="font-size:11px;margin-top:2px">'+ic+' <b>'+st.status.replace(/_/g,' ').toUpperCase()+'</b> — '+esc(st.doing)+'</div><div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+(st.link?'<button class="btn" onclick="window.open(\''+st.link.replace(/'/g,'')+'\',\'_blank\')">🔗 OPEN</button>':'')+'<button class="btn" onclick="OC7.sayStation(\''+st.id+'\')">🔊 TELL ME</button></div></div>'});
+ out+='<div style="margin-top:6px"><button class="btn" onclick="OC7.plugInSystem()">➕ PLUG IN A SYSTEM</button></div><div class="meta" style="margin-top:4px">Status is set by you and Ace — a command view, not a live wire. To make a station truly live, its system\'s API is wired in, one system at a time.</div>';
+ return out}
+function sayStation(id){var st=stationById(id);if(!st)return;var t=st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;speak(t);log('sys','🔊 '+t)}
 function generateNeededAgent(wantRank){
  var best=null;
  SHIM_PLANETS.forEach(function(p){
@@ -1999,6 +2034,7 @@ function archiveHTML(){
 function bindArchive(){
  $('syncAll').onclick=function(){harvestAll()};
  bindHarvestLock()}
+function bindDashboard(){/* station cards use inline onclick (OC7.sayStation / OC7.plugInSystem); nothing to bind here */}
 /* ── [REAL DOWNLOADABLES — every product ships as real files: a machine .json payload an agent can call, and a human .md guide a buyer can use. This is not a game — these are the goods.] ── */
 function buildMachinePayload(d,p){
  var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
@@ -2643,8 +2679,15 @@ function nativeAbility(pid){return NATIVE_ABILITY[pid]||{name:'Helpers',icon:'�
 function nativePopTick(){
  SHIM_PLANETS.forEach(function(p){
   var nv=natives(p.id);var pop=nativePop(p.id);var max=NATIVE_POP_MAX[p.id]||10;
-  if(nv.goodwill>=80&&pop<max){X.nativePop[p.id]=pop+1;saveNativePop();log('sys','👾 A new native arrived on '+WORLD_NAME(p.id)+' — the natives are thriving (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+').')}
+  /* population moves up when the natives are treated well — growth starts at goodwill 70 (welcoming, where goodwill starts), +1/tick; at 85+ they thrive and grow +2/tick. It shrinks when mistreated. */
+  if(nv.goodwill>=70&&pop<max){var gain=nv.goodwill>=85?2:1;X.nativePop[p.id]=Math.min(max,pop+gain);saveNativePop();log('sys','👾 '+(gain>1?'Two new natives':'A new native')+' arrived on '+WORLD_NAME(p.id)+' — the natives are thriving (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+').')}
   else if((nv.goodwill<20||(X.planetVisits[p.id]||0)>=5)&&pop>0){X.nativePop[p.id]=pop-1;saveNativePop();log('sys','👾 A native left '+WORLD_NAME(p.id)+' — they feel mistreated (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+'). Treat them better and they come back.')}})}
+/* population trend arrow — computed from the same conditions that drive the tick, so it is always accurate */
+function popTrend(pid){
+ var nv=natives(pid);
+ if(nv.goodwill<20||(X.planetVisits[pid]||0)>=5)return '▼ shrinking';
+ if(nv.goodwill>=70)return '▲ growing';
+ return '▬ stable'}
 /* planet web scraper — each planet pulls real data from the web into its database */
 var SCRAPE_TOPICS={
  command:['business operations','management strategy','small business systems'],
@@ -2855,7 +2898,7 @@ function nativesHTML(pid){
  var ab=nativeAbility(pid);
  var inf=nativeInfluence(pid);
  return '<div class="sect">👾 NATIVE INHABITANTS — minor intelligence (below visiting AI, by design)</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px">👥 Population: <b>'+nativePop(pid)+'</b> · Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+' · Influence: <b>'+inf+'/100</b></div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px">👥 Population: <b>'+nativePop(pid)+'</b> / '+ (NATIVE_POP_MAX[pid]||10) +' '+popTrend(pid)+' · Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+' · Influence: <b>'+inf+'/100</b></div>'+
   '<div class="meta">Dual tracker — population and goodwill both go up and down. They thrive and more arrive when goodwill is 80+; they leave and hide when goodwill drops below 20 or the planet is over-visited. Influence is goodwill × population — it is how much they actually help you.</div>'+
   '<div class="meta">'+ab.icon+' <b>'+ab.name+'</b> — '+ab.desc+' (strength '+Math.round(abilityStrength(pid)*100)+'% — scales with Influence)</div>'+
   '<div class="meta">They crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b>. Over-resourcing: '+nv.over+' (5+ visits and they push back — slower extraction, double fuel burn, blocked below 20 goodwill).</div>'+
@@ -2879,12 +2922,12 @@ function residentPointHTML(){
   (RP.log.length?RP.log.slice(0,8).map(function(l){return '<div class="meta">Step '+l.tick+' · Fib '+l.val+' · '+esc(l.target)+' · '+(l.delta>=0?'+':'')+l.delta+'% — '+esc(l.note||'')+'</div>'}).join(''):'<div class="empty">No triggers yet — the engine advances every 30-second tick.</div>')}
 /* audit stamp — Layer 3: every audit is stamped with the Resident Point conditions it was measured under. */
 function rpAuditStamp(){return 'Resident Point step '+RP.step+' · Fibonacci '+RP.fib[RP.fib.length-1]+' · entropy '+(RP.fib[RP.fib.length-1]%21-10>=0?'+':'')+(RP.fib[RP.fib.length-1]%21-10)+'%'}
-var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
+var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['dashboard','🛰️ DASHBOARD'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
  var nav=$('suiteNav');
  if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button id="voiceBtn" style="padding:6px 8px;font-size:10px;background:rgba(201,162,39,.15);color:#C9A227">'+(X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF')+'</button>';
- var map={roster:[rosterHTML,bindRoster],feed:[feedHTML,bindFeed],chat:[chatHTML,bindChat],vault:[vaultHTML,bindVault],finance:[financeHTML,bindFinance],ops:[opsHTML,bindOps],map:[mapHTML,bindMap],committee:[committeeHTML,bindCommittee],approve:[approveHTML,bindApprove],archive:[archiveHTML,bindArchive]};
+ var map={roster:[rosterHTML,bindRoster],feed:[feedHTML,bindFeed],chat:[chatHTML,bindChat],vault:[vaultHTML,bindVault],finance:[financeHTML,bindFinance],ops:[opsHTML,bindOps],map:[mapHTML,bindMap],dashboard:[dashboardHTML,bindDashboard],committee:[committeeHTML,bindCommittee],approve:[approveHTML,bindApprove],archive:[archiveHTML,bindArchive]};
  var f=map[X.tab]||map.roster;
  body.innerHTML=f[0]();f[1]();
  if(nav)nav.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){X.tab=b.dataset.tab;save('tab')?0:0;X.tab=b.dataset.tab;SS('OC7_TAB',X.tab);renderSuite()}});
@@ -2964,7 +3007,8 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  chat:{send:suiteSend,render:renderSuggest},
  ops:{assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
- render:renderSuite,log:log,audit:audit,shipArrived:shipArrived};
+ render:renderSuite,log:log,audit:audit,shipArrived:shipArrived,
+ stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
 })();
