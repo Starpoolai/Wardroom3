@@ -1752,9 +1752,11 @@ function archiveHTML(){
   ARCHIVE.map(function(k){return '<div class="card"><div class="row1"><span class="name">📘 '+k.title+'</span><span style="font-size:9px;color:var(--dim)">'+k.id+'</span></div><div class="meta">'+k.note+'</div></div>'}).join('')+
   '<div class="sect">EBOOK SYNC — '+X.products.filter(function(p){return p.type==='ebook'}).length+' ebooks</div>'+
   '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px">🌾 HARVEST ALL — download every product as real files</button>'+
-  '<div class="meta">Harvests every listed product as real, usable, sellable files — a Markdown package with the human guide + machine JSON for each product, and a JSON catalog an AI buyer can read. These are the goods, not a game.</div>'}
+  '<div class="meta">Harvests every listed product as real, usable, sellable files — a Markdown package with the human guide + machine JSON for each product, and a JSON catalog an AI buyer can read. These are the goods, not a game.</div>'+
+  '<div id="harvestLockSection" style="margin-top:8px">'+harvestLockHTML()+'</div>'}
 function bindArchive(){
- $('syncAll').onclick=function(){harvestAll()}}
+ $('syncAll').onclick=function(){harvestAll()};
+ bindHarvestLock()}
 /* ── [REAL DOWNLOADABLES — every product ships as real files: a machine .json payload an agent can call, and a human .md guide a buyer can use. This is not a game — these are the goods.] ── */
 function buildMachinePayload(d,p){
  var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
@@ -1775,7 +1777,40 @@ function machineJSON(d,p){return JSON.stringify(buildMachinePayload(d,p),null,2)
 function humanMD(p){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0]||{name:p.type,machine:'',human:''};
  return '# '+p.title+'\n\n**Price:** '+fmt(p.price)+' · **Product ID:** '+p.id+' · **Made by:** '+p.agentId+'\n\n**What it is:** '+d.human+'\n\n**Machine format:** '+d.machine+'\n\n---\n\n'+p.body+'\n\n---\n\n'+(p.fingerprint?'**Fingerprint:** '+p.fingerprint+' (unique to this deliverable)\n\n':'')+'**License:** Single-buyer commercial use. You may use this in your business. You may not resell the file itself.\n\n*Built by ORBITAL COMMAND — Las Vegas AI Trust Desk.*\n'}
+/* ── [HARVEST LOCK — only the owner can harvest. Products live in THIS browser only (localStorage) — a visitor on their own phone gets a fresh empty universe and cannot see or take your products. This PIN is a second lock on the download buttons, so nobody who opens the site — on your phone or theirs — can harvest without your code. You set the PIN yourself on the site; it is never sent anywhere and Ace never sees it. Honest limit: this is a static public page, so the lock guards the buttons, not the source code — but your harvest itself lives only in your browser, not on any server.] ── */
+var harvestUnlocked=false;
+function pinHash(pin){var h=0;for(var i=0;i<pin.length;i++){h=((h<<5)-h)+pin.charCodeAt(i);h=h&h}return 'h'+Math.abs(h)}
+function harvestPINSet(){return !!LS('OC7_HARVEST_PIN',null)}
+function requireHarvestAccess(){
+ if(!harvestPINSet()){
+  var np=prompt('🔒 Set your harvest PIN (4–6 digits, your choice — only you will know it):');
+  if(!np||np.length<4){alert('PIN not set — harvest stays locked.');return false}
+  LS('OC7_HARVEST_PIN',pinHash(np));harvestUnlocked=true;
+  log('sys','🔒 Harvest PIN set — only the owner can harvest now');OC.feed('sys','🔒 Harvest locked — only the owner\'s PIN can harvest');
+  return true}
+ if(harvestUnlocked)return true;
+ var p=prompt('🔒 Enter your harvest PIN to download:');
+ if(!p)return false;
+ if(pinHash(p)===LS('OC7_HARVEST_PIN',null)){harvestUnlocked=true;log('sys','🔓 Harvest unlocked for this session');return true}
+ alert('Wrong PIN — harvest stays locked.');return false}
+function lockHarvest(){harvestUnlocked=false;log('sys','🔒 Harvest locked');OC.feed('sys','🔒 Harvest locked');renderSuite()}
+function harvestLockHTML(){
+ return '<div class="sect">🔒 HARVEST LOCK — only you can harvest</div>'+
+  '<div class="meta">'+(harvestPINSet()?(harvestUnlocked?'Unlocked for this session — tap LOCK when you are done.':'Locked. Your PIN is required to download anything.'): 'No PIN set yet — the first harvest will ask you to set one (4–6 digits, your choice).')+' Your products live only in THIS browser — a visitor on their own device gets an empty universe and cannot see or take your harvest.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  (harvestPINSet()?'<button style="padding:6px 9px;font-size:10px" id="lockHarvestBtn">🔒 LOCK HARVEST</button><button style="padding:6px 9px;font-size:10px" id="changePinBtn">🔑 CHANGE PIN</button>':'')+
+  '</div>'}
+function bindHarvestLock(){
+ var lb=$('lockHarvestBtn');if(lb)lb.onclick=function(){lockHarvest()};
+ var cb=$('changePinBtn');if(cb)cb.onclick=function(){
+  var old=prompt('🔒 Enter your current PIN:');
+  if(!old||pinHash(old)!==LS('OC7_HARVEST_PIN',null)){alert('Wrong PIN — PIN not changed.');return}
+  var np=prompt('🔑 Enter your new PIN (4–6 digits):');
+  if(!np||np.length<4){alert('PIN not changed.');return}
+  LS('OC7_HARVEST_PIN',pinHash(np));harvestUnlocked=true;
+  log('sys','🔑 Harvest PIN changed');alert('PIN changed.');renderSuite()}}
 function downloadProduct(p,which){
+ if(!requireHarvestAccess())return;
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
  if(!d){dl(p.id+'.md','# '+p.title+'\n\n'+p.body);return}
  if(p.type==='aeo'){
@@ -1788,6 +1823,7 @@ function downloadProduct(p,which){
  if(which==='human'||which==='both')dl(p.id+'-human.md',humanMD(p));
  log('export','⬇ Downloaded "'+p.title+'" ('+which+') — real files, ready to use and sell')}
 function harvestAll(){
+ if(!requireHarvestAccess())return;
  var listed=X.products.filter(function(x){return x.status==='listed'});
  if(!listed.length){alert('No products to harvest yet — make one first.');return}
  var md='# ORBITAL COMMAND — HARVEST PACKAGE\n\n_Generated '+new Date().toISOString()+'_\n\n_Real, usable, sellable products. Each one ships a machine artifact (JSON an AI agent can call) and a human artifact (a guide a buyer can use)._\n\n'+listed.map(function(p){
