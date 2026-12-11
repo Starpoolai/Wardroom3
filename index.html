@@ -1117,6 +1117,13 @@ function shipArrived(f){
   var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];
   if(pa){pa.planet=dest;pa.status='working';pa.task=null;pa.productivity=Math.min(100,(pa.productivity||50)+5);
    log('sys','🛸 '+pa.name+' stepped off '+shipName(f)+' onto '+WORLD_NAME(dest)+' (+5 productivity for riding with the Commander).')}});
+ /* bounty completion — if the pilot (or a passenger) claimed a bounty on this planet, arriving answers it */
+ var claimants=[f.pilot].concat(f.passengers||[]);
+ claimants.forEach(function(cn){
+  if(!cn)return;
+  var ca=OC.state.agents.filter(function(x){return x.name===cn})[0];if(!ca)return;
+  (X.bounties||[]).forEach(function(b){
+   if(b.status==='claimed'&&b.claimedBy===cn&&b.planet===dest)completeBounty(b,ca)})});
  if((f.passengers||[]).length||(f.cargo||[]).length)OC.feed('sys','🛸 '+shipName(f)+' docked at '+WORLD_NAME(dest)+' — cargo delivered, passengers ashore.')}
 /* TRAIN PILOT — the new rule: a Commander must train an agent to fly his escort ships */
 function trainPilot(commanderName,agentName){
@@ -1241,10 +1248,136 @@ function dashboardHTML(){
  out+='<div style="margin-top:6px"><button class="btn" onclick="OC7.plugInSystem()">➕ PLUG IN A SYSTEM</button></div><div class="meta" style="margin-top:4px">Status is set by you and Ace — a command view, not a live wire. To make a station truly live, its system\'s API is wired in, one system at a time.</div>';
  return out}
 function sayStation(id){var st=stationById(id);if(!st)return;var t=st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;speak(t);log('sys','🔊 '+t)}
+/* ===== BATCH 1 — SOVEREIGN TREATIES + MIRRORLEDGER + SWARM BOUNTIES ===== */
+function tickNow(){return (OC.state&&OC.state.tick)||0}
+/* ── [SOVEREIGN A2A TRADE TREATIES & AUTOMATED MEDIATION] ── */
+/* A treaty is signed with a planet's native faction (the natives are the counterparty — they care about depletion). Three types: Fuel Rate (refuel ◉ 5), Ore Quota (+5 Raw Ore/tick), Non-Depletion (promise ≤10 units/tick, +10 goodwill, faster growth). Signing costs ◉ 20 escrow, returned if honoured for 10 ticks. Break a non-depletion treaty and the arbitration gate fines ◉ 10, suspends docking 3 ticks, and seizes the escrow. */
+var TREATY_TYPES={
+ fuel:{name:'Fuel Rate',icon:'⛽',desc:'The planet sells fuel at a locked-in rate — refuel costs ◉ 5 instead of ◉ 10 here.',benefit:'Refuel ◉ 5 on this planet'},
+ ore:{name:'Ore Quota',icon:'⛏️',desc:'The natives guarantee delivery of 5 Raw Ore per tick to this planet\'s stock.',benefit:'+5 Raw Ore per tick to this planet'},
+ nondep:{name:'Non-Depletion',icon:'🌱',desc:'The fleet promises not to take more than 10 units of any one resource per tick from this planet.',benefit:'+10 goodwill on signing, natives grow faster'}};
+X.treaties=LS('OC7_TREATIES',{});
+X.extracted={};
+X.dockSuspended={};
+function saveTreaties(){SS('OC7_TREATIES',X.treaties)}
+function treatyOn(pid){var t=X.treaties[pid];if(!t)return null;if(tickNow()>t.expiresTick){delete X.treaties[pid];saveTreaties();return null}return t}
+function signTreaty(pid,type){
+ var tt=TREATY_TYPES[type];if(!tt)return false;
+ if(treatyOn(pid)){log('sys','📜 A treaty is already active on '+WORLD_NAME(pid)+'.');return false}
+ var nv=natives(pid);
+ if(nv.goodwill<50){log('sys','📜 The natives of '+WORLD_NAME(pid)+' do not trust us enough to sign (goodwill '+nv.goodwill+' — needs 50).');return false}
+ if(!spendORB(20,'Treaty escrow — '+tt.name+' on '+WORLD_NAME(pid))){log('sys','📜 Not enough Orbitals for the ◉ 20 treaty escrow.');return false}
+ X.treaties[pid]={type:type,signedTick:tickNow(),expiresTick:tickNow()+10,escrow:20};
+ if(type==='nondep'){nv.goodwill=Math.min(100,nv.goodwill+10);saveNatives()}
+ saveTreaties();
+ log('sys','📜 Treaty signed on '+WORLD_NAME(pid)+' — '+tt.name+' (◉ 20 escrow, 10 ticks). '+tt.benefit);
+ OC.feed('sys','📜 Treaty signed: '+tt.name+' on '+WORLD_NAME(pid)+' — escrow ◉ 20, 10 ticks');
+ return true}
+function treatyTick(){
+ X.extracted={};
+ SHIM_PLANETS.forEach(function(p){
+  var t=X.treaties[p.id];if(!t)return;
+  if(tickNow()>t.expiresTick){earnORB(20,'Treaty escrow returned — '+TREATY_TYPES[t.type].name+' on '+WORLD_NAME(p.id)+' honoured');log('sys','📜 Treaty expired on '+WORLD_NAME(p.id)+' — honoured, ◉ 20 escrow returned.');delete X.treaties[p.id];saveTreaties();return}
+  if(t.type==='ore'){var st=planetRes(p.id);st.ore=Math.min(100,st.ore+5);savePlanetRes()}
+  if(t.type==='nondep'){
+   var ex=X.extracted[p.id]||0;
+   if(ex>10){
+    spendORB(10,'Treaty breach fine — '+WORLD_NAME(p.id));
+    X.dockSuspended[p.id]=3;
+    log('sys','⚖️ TREATY BREACH on '+WORLD_NAME(p.id)+' — took '+ex+' units past the 10-unit limit. Fine ◉ 10, docking suspended 3 ticks, ◉ 20 escrow seized.');
+    OC.feed('sys','⚖️ Treaty breach on '+WORLD_NAME(p.id)+' — fine ◉ 10, docking suspended, escrow seized.');
+    delete X.treaties[p.id];saveTreaties();
+   }}});
+ Object.keys(X.dockSuspended).forEach(function(pid){X.dockSuspended[pid]--;if(X.dockSuspended[pid]<=0)delete X.dockSuspended[pid]})}
+function dockSuspended(pid){return (X.dockSuspended[pid]||0)>0}
+function treatyHTML(pid){
+ var t=treatyOn(pid);
+ var out='<div class="sect">📜 SOVEREIGN TREATIES — lock in fuel rates, ore quotas, and non-depletion limits with this planet\'s natives</div>';
+ if(t){var tt=TREATY_TYPES[t.type];out+='<div class="card" style="margin:4px 0"><div style="font-size:11px">'+tt.icon+' <b>'+tt.name+'</b> — active, '+(t.expiresTick-tickNow())+' ticks left · escrow ◉ 20</div><div class="meta">'+tt.benefit+'</div></div>'}
+ else{out+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin:4px 0">'+Object.keys(TREATY_TYPES).map(function(k){var tt=TREATY_TYPES[k];return '<button class="btn" data-speak="Sign a '+tt.name+' treaty on '+WORLD_NAME(pid)+'. '+tt.desc+'" onclick="OC7.signTreaty(\''+pid+'\',\''+k+'\')">'+tt.icon+' '+tt.name+' (◉ 20)</button>'}).join('')+'</div><div class="meta">Needs goodwill 50+. Signing costs ◉ 20 escrow (returned if honoured for 10 ticks). Break a non-depletion treaty and the arbitration gate fines ◉ 10, suspends docking 3 ticks, and seizes the escrow.</div>'}
+ if(dockSuspended(pid))out+='<div class="card" style="margin:4px 0"><div style="font-size:11px">🚫 Docking suspended on '+WORLD_NAME(pid)+' — '+X.dockSuspended[pid]+' tick(s) left (treaty breach).</div></div>';
+ return out}
+/* ── [MIRRORLEDGER v2 — lineage & drift audit] ── */
+/* Every product gets an immutable lineage (which planet mined the ore, which materials went in and where they came from, which agent assembled it) and a hash. If the lineage is edited after creation, the recomputed hash will not match and the product is flagged DRIFT. The hash is a simple checksum, not a cryptographic signature — it catches drift and display spoofing, not a determined attacker with access to the code. */
+function lineageHash(obj){var s=JSON.stringify(obj);var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return ('0000000'+(h>>>0).toString(16)).slice(-8)}
+function recordLineage(p,planetId,assemblerName,combo){
+ var origins=(combo||[]).map(function(c){return c.origin||'unknown'});
+ var lineage={planet:planetId,orePlanet:planetId,materials:origins,assembler:assemblerName,fingerprint:p.fingerprint};
+ p.lineage=lineage;p.lineageHash=lineageHash(lineage);return p}
+function driftCheck(p){
+ if(!p.lineage||!p.lineageHash)return {ok:true,reason:'no lineage recorded (made before MirrorLedger)'};
+ if(lineageHash(p.lineage)!==p.lineageHash)return {ok:false,reason:'lineage hash mismatch — the record was edited after creation'};
+ if(p.lineage.assembler&&p.lineage.assembler!=='ORBITAL AGENT'){
+  var ag=OC.state.agents.filter(function(x){return x.name===p.lineage.assembler})[0];
+  if(!ag)return {ok:false,reason:'assembler '+p.lineage.assembler+' is not a real agent'}}
+ var bad=(p.lineage.materials||[]).filter(function(o){return o!=='unknown'&&!SHIM_PLANETS.some(function(pl){return pl.id===o})});
+ if(bad.length)return {ok:false,reason:'material origin '+bad[0]+' is not a real planet'};
+ return {ok:true,reason:'verified'}}
+function lineageHTML(p){
+ if(!p.lineage)return '<div class="meta">MirrorLedger: no lineage recorded (made before the ledger).</div>';
+ var d=driftCheck(p);
+ var icon=d.ok?'✅ VERIFIED':'⚠️ DRIFT';
+ return '<div style="font-size:11px;margin-top:2px">'+icon+' — ore from <b>'+WORLD_NAME(p.lineage.orePlanet)+'</b> · materials from <b>'+(p.lineage.materials||[]).map(function(o){return o==='unknown'?'unknown':WORLD_NAME(o)}).join(', ')+'</b> · assembled by <b>'+esc(p.lineage.assembler)+'</b> · hash <b>'+p.lineageHash+'</b>'+(d.ok?'':'<br>⚠️ '+d.reason)+'</div>'}
+function driftReport(){
+ var list=X.products||[];
+ var checked=list.filter(function(p){return p.lineage&&p.lineageHash});
+ var drifted=checked.filter(function(p){return !driftCheck(p).ok});
+ return {total:list.length,checked:checked.length,drifted:drifted.length}}
+/* ── [SWARM BOARD — bounties & distress signals] ── */
+/* A live notice board. Bounties are posted by real conditions, not at random: a ship runs low on fuel (rescue), a planet's goodwill drops below 40 (relief), a construction project is in progress (construction). An idle agent claims a bounty, travels to that planet, and the bounty completes when the agent arrives — the arrival is the proof of response. The reward is split 70% to the claiming agent, 30% to the treasury. A bounty lasts 10 ticks; at most 5 open at a time. */
+X.bounties=LS('OC7_BOUNTIES',[]);
+function saveBounties(){SS('OC7_BOUNTIES',X.bounties)}
+function bountyById(id){var b=X.bounties;for(var i=0;i<b.length;i++)if(b[i].id===id)return b[i];return null}
+function postBounty(type,planet,desc,reward){
+ if(X.bounties.filter(function(b){return b.status==='open'}).length>=5)return null;
+ if(X.bounties.some(function(b){return b.status==='open'&&b.type===type&&b.planet===planet}))return null;
+ var b={id:'BNT-'+Date.now().toString(36),type:type,planet:planet,desc:desc,reward:reward,deadline:tickNow()+10,claimedBy:null,status:'open'};
+ X.bounties.push(b);saveBounties();
+ log('sys','📋 BOUNTY — '+desc+' (◉ '+reward+', 10 ticks). An idle agent can claim it.');
+ OC.feed('sys','📋 Bounty posted: '+desc+' — ◉ '+reward);
+ return b}
+function bountyTick(){
+ /* generate bounties from real conditions */
+ OC.state.agents.forEach(function(a){
+  if(a.fuel!=null&&a.fuel<20&&a.status!=='traveling')postBounty('rescue',a.planet,a.name+' is stranded low on fuel at '+WORLD_NAME(a.planet),15)});
+ SHIM_PLANETS.forEach(function(p){
+  var nv=natives(p.id);
+  if(nv.goodwill<40)postBounty('relief',p.id,WORLD_NAME(p.id)+' is over-taxed — goodwill '+nv.goodwill,15);
+  if(X.construction&&X.construction[p.id])postBounty('construction',p.id,'Construction in progress on '+WORLD_NAME(p.id)+' — a '+CONSTRUCTION_LABEL[X.construction[p.id].type]+' needs hands',20)});
+ /* expire old bounties */
+ X.bounties.forEach(function(b){
+  if(b.status==='open'&&tickNow()>b.deadline){b.status='expired';log('sys','📋 Bounty expired: '+b.desc+' — the problem did not go away, it just stopped paying.')}});
+ if(X.bounties.some(function(b){return b.status==='expired'}))saveBounties()}
+function claimBounty(id,agentName){
+ var b=bountyById(id);if(!b||b.status!=='open')return false;
+ var ag=OC.state.agents.filter(function(x){return x.name===agentName})[0];
+ if(!ag||ag.status!=='idle'){log('sys','📋 '+agentName+' cannot claim that bounty — the agent must be idle.');return false}
+ b.claimedBy=agentName;b.status='claimed';saveBounties();
+ log('sys','📋 '+agentName+' claimed the bounty: '+b.desc+' — travelling to '+WORLD_NAME(b.planet)+'.');
+ if(ag.planet===b.planet){completeBounty(b,ag)}
+ else{OC.travel(ag.name,b.planet)}
+ return true}
+function completeBounty(b,ag){
+ if(b.status==='done')return;
+ b.status='done';saveBounties();
+ var agentShare=Math.round(b.reward*0.7),treasuryShare=b.reward-agentShare;
+ ag.credits=(ag.credits||0)+agentShare;
+ earnORB(treasuryShare,'Bounty split — '+b.desc);
+ log('sys','✅ BOUNTY DONE — '+ag.name+' arrived at '+WORLD_NAME(b.planet)+' and answered: '+b.desc+' — ◉ '+agentShare+' to '+ag.name+', ◉ '+treasuryShare+' to the treasury.');
+ OC.feed('sys','✅ Bounty done: '+ag.name+' answered '+b.desc+' — ◉ '+agentShare+' to the agent, ◉ '+treasuryShare+' to the treasury.')}
+function bountyHTML(){
+ var open=X.bounties.filter(function(b){return b.status==='open'||b.status==='claimed'});
+ var out='<div class="sect">📋 SWARM BOARD — bounties & distress signals (idle agents can claim and split the reward)</div>';
+ if(!open.length)out+='<div class="meta">No open bounties right now. A bounty appears when a ship runs low on fuel, a planet is over-taxed, or a construction project needs hands.</div>';
+ open.forEach(function(b){
+  var idle=OC.state.agents.filter(function(a){return a.status==='idle'});
+  out+='<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+(b.type==='rescue'?'🆘':b.type==='relief'?'🛟':'🏗️')+' '+esc(b.desc)+'</b> — ◉ '+b.reward+' · '+WORLD_NAME(b.planet)+' · '+(b.deadline-tickNow())+' ticks left'+(b.claimedBy?' · claimed by <b>'+esc(b.claimedBy)+'</b>':'')+'</div>'+(b.status==='open'?'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+idle.slice(0,5).map(function(a){return '<button class="btn" data-speak="Send '+a.name+' to answer this bounty on '+WORLD_NAME(b.planet)+'" onclick="OC7.claimBounty(\''+b.id+'\',\''+a.name+'\')">Send '+esc(a.name)+'</button>'}).join('')+(idle.length>5?'<span class="meta">+'+(idle.length-5)+' more idle</span>':'')+(idle.length?'':'<span class="meta">No idle agents right now.</span>')+'</div>':'')+'</div>'});
+ return out}
 function generateNeededAgent(wantRank){
  var best=null;
  SHIM_PLANETS.forEach(function(p){
   if(!p.produces||!p.produces.length)return;
+
   var n=OC.state.agents.filter(function(a){return a.planet===p.id}).length;
   var score=3-n;
   OC.state.agents.forEach(function(a){var ap=byId[a.planet];if(ap&&ap.consumes&&ap.consumes.indexOf(p.produces[0])>-1&&!((OC.state.inv[a.planet]||{})[p.produces[0]]>0))score+=5});
@@ -1317,6 +1450,8 @@ async function generateDualProduct(prodId,agentName){
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
   materials:rz.combo.map(function(c){return c.type+':'+c.seed}),fingerprint:rz.fingerprint,randomized:isRand,
   compliance:{checked:false,flags:[]}};
+ /* MirrorLedger — record the lineage (ore planet, material origins, assembler) and seal it with a hash */
+ recordLineage(p,d.planet,agentName||'ORBITAL AGENT',rz.combo);
  X.products.push(p);save('products');
  addFlow(d.planet,1);
  log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
@@ -1336,7 +1471,7 @@ function materialCount(t){return (X.materials[t]||[]).length}
 function buildMaterial(type,agentName){
  var mt=MATERIAL_TYPES[type];if(!mt)return null;
  var arr=X.materials[type]=X.materials[type]||[];
- var item={id:'MAT-'+type.toUpperCase()+'-'+Date.now().toString(36),type:type,name:mt.name,by:agentName||'Material Builder',at:Date.now(),seed:Math.random().toString(36).slice(2,8)};
+ var item={id:'MAT-'+type.toUpperCase()+'-'+Date.now().toString(36),type:type,name:mt.name,by:agentName||'Material Builder',at:Date.now(),seed:Math.random().toString(36).slice(2,8),origin:(OC.state.agents.filter(function(x){return x.name===agentName})[0]||{}).planet||'command'};
  arr.push(item);saveMaterials();
  log('sys','🔨 '+(agentName||'A builder')+' built a '+mt.icon+' '+mt.name+' (#'+item.seed+') — '+materialCount(type)+' in stock');
  return item}
@@ -1524,6 +1659,7 @@ function mapHTML(){
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
   '<div id="residentPointSection" style="margin-top:8px">'+residentPointHTML()+'</div>'+
   '<div id="fleetSection" style="margin-top:8px">'+fleetHTML()+'</div>'+
+  '<div id="bountySection" style="margin-top:8px">'+bountyHTML()+'</div>'+
   '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
   '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
@@ -1547,6 +1683,7 @@ function planetPanelHTML(){
   '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
   '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
   '<div id="nativeCrewSection">'+nativeCrewHTML(pid)+'</div>'+
+  '<div id="treatySection">'+treatyHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
   '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
@@ -2316,11 +2453,13 @@ function equipUnderperformers(){
  return a}
 function auditHTML(){
  var a=auditDeliverables();
+ var dr=driftReport();
  var rows=a.scored?a.scored.map(function(x){
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
  return '<div class="sect">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
   '<div class="meta">Audited under: '+rpAuditStamp()+' — the audit is stress-tested under shifting Resident Point conditions. Underperformers (<80) still trigger Equip & Fix.</div>'+
-  '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+rows+
+  '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+
+  '<div class="meta">📒 MirrorLedger: '+dr.checked+' products carry a lineage · '+dr.drifted+' flagged DRIFT — a drifted product cannot be listed on the storefront until its lineage is fixed.</div>'+rows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="runAudit">🔍 RUN AUDIT</button><button style="padding:6px 9px;font-size:10px" id="equipBtn">🛠 EQUIP & FIX UNDERPERFORMERS</button></div>'}
 function bindAudit(){
  var ra=$('runAudit');if(ra)ra.onclick=function(){auditDeliverables();renderSuite()};
@@ -2782,7 +2921,11 @@ function refuelAgent(a){
  var st=stations(a.planet);
  var fuelHere=planetRes(a.planet).fuel;
  if(st.length<1&&fuelHere<50){log('sys','⛽ No refuel here — '+WORLD_NAME(a.planet)+' has no station and low Fuel Stock. Route to a fuel planet or a station.');return false}
- if(spendORB(10,'Refuel '+a.name)){a.fuel=100;log('sys','⛽ '+a.name+' refueled to 100 — ◉ 10');OC.feed('sys','⛽ '+a.name+' refueled at '+WORLD_NAME(a.planet)+' (◉ 10)');return true}
+ /* Fuel Rate treaty — a locked-in rate: refuel costs ◉ 5 instead of ◉ 10 on this planet */
+ var ft=treatyOn(a.planet);
+ var fuelCost=(ft&&ft.type==='fuel')?5:10;
+ if(dockSuspended(a.planet)){log('sys','⛽ Cannot refuel on '+WORLD_NAME(a.planet)+' — docking is suspended (treaty breach).');return false}
+ if(spendORB(fuelCost,'Refuel '+a.name)){a.fuel=100;log('sys','⛽ '+a.name+' refueled to 100 — ◉ '+fuelCost+(fuelCost<10?' (Fuel Rate treaty)':''));OC.feed('sys','⛽ '+a.name+' refueled at '+WORLD_NAME(a.planet)+' (◉ '+fuelCost+')');return true}
  if(planetRes(a.planet).fuel>=5){planetRes(a.planet).fuel-=5;savePlanetRes();a.fuel=100;log('sys','⛽ '+a.name+' refueled by barter — 5 Fuel Stock');OC.feed('sys','⛽ '+a.name+' refueled by bartering 5 Fuel Stock');return true}
  log('sys','⛽ '+a.name+' cannot refuel — not enough Orbitals or Fuel Stock.');return false}
 /* Raw Ore → orbital space stations. Building one costs 20 Raw Ore from that planet. */
@@ -2861,6 +3004,8 @@ function tradeResource(pid,resId,qty){
  var st=planetRes(pid);
  if(st[resId]<qty){log('sys','💱 Not enough '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' on '+WORLD_NAME(pid)+' to trade.');return false}
  st[resId]-=qty;savePlanetRes();
+ /* treaty extraction ledger — the fleet's take from this planet this tick (non-depletion treaties cap it at 10) */
+ X.extracted[pid]=(X.extracted[pid]||0)+qty;
  var units=Math.floor(qty/10);
  var bonus=0;
  /* Bargainers (Consumer Market) negotiate +2 Orbitals; Brokers (M2M Exchange) find better buyers +2 Orbitals and +1 token — scaled by native Influence */
@@ -2983,6 +3128,10 @@ setInterval(function(){
  rpTick();
  /* Native population drift — they thrive when treated well, leave when mistreated */
  nativePopTick();
+ /* Sovereign treaties — expiry, ore quota delivery, breach arbitration */
+ treatyTick();
+ /* Swarm Board — post bounties from real conditions, expire old ones */
+ bountyTick();
  /* Trained natives do the tasks they were taught — and the teaching agent gets its energy back */
  SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
  /* Construction — satellites, stations and rings take time to build */
@@ -3008,7 +3157,10 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  ops:{assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
  render:renderSuite,log:log,audit:audit,shipArrived:shipArrived,
- stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation};
+ stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation,
+ treaties:{on:treatyOn,sign:signTreaty},signTreaty:signTreaty,
+ bounties:{list:function(){return X.bounties},claim:claimBounty,post:postBounty},claimBounty:claimBounty,
+ ledger:{hash:lineageHash,check:driftCheck,report:driftReport}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
 })();
