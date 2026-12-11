@@ -113,12 +113,15 @@ var PLANETS=[
  {id:'pleasure',name:'Pleasure Planet',color:'#9c27b0',orbit:235,speed:.00023,angle:3,consumes:null,produces:null,desc:'Morale · recovery'},
  {id:'influencer',name:'AI Influencer World',color:'#b44fff',orbit:280,speed:.00021,angle:5.3,consumes:['data'],produces:['persona'],desc:'Data → Persona Weights'},
  {id:'market',name:'Consumer Market',color:'#22e58c',orbit:325,speed:.00016,angle:1.2,consumes:['ip','demand'],produces:[],desc:'IP + Demand → Credits'},
- {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null,desc:'Agent-to-agent trading'}];
+ {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null,desc:'Agent-to-agent trading'},
+ {id:'veil',name:'The Veil',color:'#7a5cff',orbit:420,speed:.00009,angle:1.8,consumes:null,produces:null,desc:'Hard to reach · rare relics',remote:true},
+ {id:'farreach',name:'Far Reach',color:'#00c8b0',orbit:460,speed:.00007,angle:4.6,consumes:null,produces:null,desc:'Very far · ancient artifacts',remote:true},
+ {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,desc:'The farthest · legendary finds',remote:true}];
 var P={};PLANETS.forEach(function(p){P[p.id]=p});
 var RES={trend:{label:'Trend Array',tag:'TR',base:60},data:{label:'Data Pack',tag:'DA',base:90},ip:{label:'Content IP',tag:'IP',base:180},persona:{label:'Persona Weights',tag:'PW',base:150},demand:{label:'Market Demand',tag:'DM',base:40}};
 var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader'};
 var TASKS={command:[['Allocate fleet resources',3],['Maintenance sweep',3]],social:[['Run content campaign',5],['Amplify viral threads',4]],ebook:[['Produce e-book from data',4],['Edit & format manuscript',5]],rnd:[['Run trend scan sweep',4],['Generate data packs',5]],pleasure:[['Host morale retreat',3],['Prune context windows',4]],influencer:[['Train persona weights',6],['Script influencer reel',4]],market:[['Broker buyer deal',5],['Fulfill pending orders',4]],m2m:[['Package data bundle',3],['Run arbitrage scan',3]]};
-var ASSET_OF={command:'Ops Report',social:'Social Campaign Pack',ebook:'E-Book Draft',rnd:'Thumbnail Pack',pleasure:'Morale Experience',influencer:'Persona Kit',market:'Sales Contract',m2m:'Data Bundle'};
+var ASSET_OF={command:'Escalation Router',social:'AEO Storefront Kit',ebook:'Micro-Knowledge Pack',rnd:'Synthetic Test Sandbox',pleasure:'Sound Kit',influencer:'Style & World-Bible Seed',market:'Silent Gap Radar Feed',m2m:'Quote Negotiation Engine'};
 var PERSONAS=[{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},{id:'professor',em:'🧠',name:'Professor',line:'Data precedes decisions.'},{id:'hustler',em:'💸',name:'Hustler',line:'Every tick is revenue.'}];
 var AUTON={1:'Supervised',2:'Semi',3:'Full'};
 var CHAIN_TEXT=PLANETS.filter(function(p){return (p.consumes&&p.consumes.length)||(p.produces&&p.produces.length)}).map(function(p){return p.id+': '+((p.consumes||[]).join('+')||'—')+' → '+((p.produces||[]).join('+')||'sells')}).join('; ');
@@ -677,7 +680,7 @@ if(BUS.on)BUS.on('task_complete',function(d){
   OC.feed('asset','📦 '+a.name+' built "'+asset.name+'" from '+WORLD_NAME(a.planet)+' data ('+items.length+' items stored)');
   log('sys','📦 '+asset.name+' — built from '+WORLD_NAME(a.planet)+' database ('+items.length+' items)')}});
 /* ── [CREATURES — little natives on every planet; they trade, mine & harvest for visitors] ── */
-var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'}};
+var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'},veil:{emoji:'👁️',kind:'Veilwalker'},farreach:{emoji:'🌌',kind:'Farling'},hollow:{emoji:'🕳️',kind:'Hollow One'}};
 var CREATURE_NAMES=['Pip','Zor','Milo','Nix','Vex','Luma','Orin','Tess','Bram','Kiki','Juno','Fizz'];
 var CREATURE_ROLES=['Trader','Miner','Harvester','Scout'];
 X.creatures=LS('OC7_CREATURES',{});X.artifacts=LS('OC7_ARTIFACTS',{});
@@ -690,14 +693,17 @@ function seedCreatures(pid){
  var n=2+Math.floor(Math.random()*2),arr=[];
  for(var i=0;i<n;i++){arr.push({name:pick(CREATURE_NAMES)+'-'+Math.round(rand(10,99)),emoji:k.emoji,kind:k.kind,role:pick(CREATURE_ROLES),mood:pick(['cheerful','curious','sleepy','busy'])})}
  X.creatures[pid]=arr;saveCreatures()}
-var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping']};
+var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping'],veil:['The Veil Shard','A Whisper From Beyond','The Unseen Map'],farreach:['The First Signal','A Beacon From Far Reach','The Lost Transmission'],hollow:['The Hollow Heart','The Core of Nothing','The Last Light']};
 function spawnArtifact(pid,force){
  var arr=X.artifacts[pid]=X.artifacts[pid]||[];
  if(arr.length>=3)return null;
- if(!force&&Math.random()>0.25)return null;
+ var isRemote=!!(byId[pid]&&byId[pid].remote);
+ if(!force&&Math.random()>(isRemote?0.5:0.25))return null;
  var names=ARTIFACT_NAMES[pid]||['A Strange Relic','A Glowing Shard','An Ancient Token'];
- var roll=Math.random(),rarity=roll>0.97?'Legendary':roll>0.88?'Epic':roll>0.65?'Rare':'Common';
- var val={Common:25,Rare:100,Epic:300,Legendary:1000}[rarity];
+ var roll=Math.random(),rarity;
+ if(isRemote){rarity=roll>0.85?'Legendary':roll>0.6?'Epic':roll>0.3?'Rare':'Common'}
+ else{rarity=roll>0.97?'Legendary':roll>0.88?'Epic':roll>0.65?'Rare':'Common'}
+ var val={Common:25,Rare:100,Epic:300,Legendary:1000}[rarity]*(isRemote?2:1);
  var art={name:pick(names),rarity:rarity,value:val,desc:'Hidden on '+WORLD_NAME(pid)+' — hard to find.',found:false,at:Date.now()};
  arr.push(art);saveArtifacts();
  log('sys','✨ An artifact spawned on '+WORLD_NAME(pid)+': "'+art.name+'" ('+rarity+', '+fmt(val)+')');
@@ -726,6 +732,57 @@ function creatureTrade(pid,agentId){
  OC.state.credits+=pay;
  addPlanetData(pid,'Trade note from '+a.name+': visitors pay '+fmt(pay)+' for '+amt+'× '+give+' on '+WORLD_NAME(pid)+'.','creature trade');
  var msg='🤝 '+trader.emoji+' '+trader.name+' traded with '+a.name+' — '+amt+'× '+give+' harvested for the visitor, '+fmt(pay)+' earned. The planet keeps a trade note in its database.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* ── [MISSIONS — new task types for the hard-to-reach planets] ── */
+function isRemote(pid){return !!(byId[pid]&&byId[pid].remote)}
+function canReachRemote(a){
+ if(!a)return {ok:false,why:'No agent.'};
+ if(a.rank==='commander'||a.rank==='specialist')return {ok:true};
+ return {ok:false,why:a.name+' is a Worker — too far. Only Specialists and Commanders can reach the remote planets.'}}
+/* EXPEDITION: long trip to a remote planet — costs Orbitals, big payoff on arrival */
+function startExpedition(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ if(!isRemote(pid))return 'Expeditions are for the remote planets — The Veil, Far Reach, The Hollow.';
+ var chk=canReachRemote(a);if(!chk.ok)return chk.why;
+ if(a.energy<30)return a.name+' is too tired for an expedition (needs 30 energy).';
+ if(!spendORB(50,'Expedition to '+WORLD_NAME(pid)+' — '+a.name))return 'Not enough Orbitals for the expedition (needs ◉ 50).';
+ a.energy-=30;
+ OC.travel(a,pid);
+ if(a.rank==='commander')commanderEscort(a,pid);
+ var art=spawnArtifact(pid,true);
+ var msg='🚀 EXPEDITION — '+a.name+' set off for '+WORLD_NAME(pid)+' (◉ 50, 30 energy). The long haul begins.'+(art?' An artifact stirs there: "'+art.name+'" ('+art.rarity+').':'');
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* SURVEY: reveal what a remote planet is hiding */
+function surveyPlanet(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ if(!spendORB(20,'Survey of '+WORLD_NAME(pid)+' — '+a.name))return 'Not enough Orbitals for a survey (needs ◉ 20).';
+ if(Math.random()<0.5)spawnArtifact(pid,true);
+ var hidden=artifacts(pid).filter(function(x){return !x.found});
+ var msg='🔭 SURVEY — '+a.name+' scanned '+WORLD_NAME(pid)+': '+hidden.length+' hidden artifact'+(hidden.length===1?'':'s')+' detected'+(hidden.length?' — '+hidden.map(function(x){return '"'+x.name+'" ('+x.rarity+')'}).join(', '):' — nothing yet, but the planet is still hiding things.');
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* RECOVERY: bring a lost relic home from a remote planet */
+function recoverRelic(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ if(a.energy<30)return a.name+' is too tired to recover (needs 30 energy).';
+ var hidden=artifacts(pid).filter(function(x){return !x.found});
+ if(!hidden.length)return 'Nothing left to recover on '+WORLD_NAME(pid)+' — survey it again later.';
+ a.energy-=30;
+ var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();
+ OC.state.credits+=art.value;a.completed++;
+ var msg='📦 RECOVERY — '+a.name+' brought home "'+art.name+'" ('+art.rarity+', '+fmt(art.value)+') from '+WORLD_NAME(pid)+'!';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* FIRST CONTACT: meet the creatures on a remote planet — they are rarer, and they remember */
+function firstContact(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ var cr=creatures(pid);if(!cr.length)return 'No creatures on this planet.';
+ var c=cr[0];
+ var gift=pick(['trend','data','ip','persona']);
+ try{OC.economy.invAdd(pid,gift,2)}catch(e){}
+ var msg='👽 FIRST CONTACT — '+a.name+' met '+c.emoji+' '+c.name+' the '+c.kind+' on '+WORLD_NAME(pid)+'. The creatures here are rare, and they remember who visits. They offered 2× '+gift+' as a greeting.';
  log('sys',msg);OC.feed('sys',msg);return msg}
 /* explore: visitor hunts for artifacts — difficult, costs energy, big payoff */
 function explorePlanet(pid,agentId){
@@ -997,6 +1054,24 @@ function upgradeOriginals(){
  OC.state.agents.forEach(function(a){setRank(a,a.rank||byRole[a.roleKey]||'worker')});
  log('sys','⬆ Original agents upgraded — Baby AI host + intelligence, ranked Class 1 Worker · Class 2 Specialist · Class 3 Commander');
  OC.feed('sys','⬆ Fleet upgraded: original agents now carry Baby AI host and a rank (Class 1 Worker · Class 2 Specialist · Class 3 Commander)')}
+/* ── [COMMANDER FLEET — a Commander brings part of the fleet with them; 10% now, scalable up or down] ── */
+X.fleetPct=LS('OC7_FLEETPCT',10);
+function saveFleetPct(){SS('OC7_FLEETPCT',X.fleetPct)}
+function setFleetPct(n){
+ n=Math.max(0,Math.min(50,Math.round(+n||0)));X.fleetPct=n;saveFleetPct();
+ log('sys','🚢 Commander fleet share set to '+n+'% — Commanders now bring '+n+'% of the fleet with them');
+ OC.feed('sys','🚢 Commander fleet share: '+n+'%');
+ return n}
+function commanderEscort(a,pid){
+ if(!a||a.rank!=='commander')return 0;
+ var others=OC.state.agents.filter(function(x){return x.id!==a.id&&x.status==='idle'&&!x.station});
+ var n=Math.round(others.length*X.fleetPct/100);
+ if(n<=0)return 0;
+ var escort=others.slice(0,n);
+ escort.forEach(function(x){OC.travel(x,pid);x.productivity=Math.min(100,(x.productivity||50)+5)});
+ var msg='🚢 Commander '+a.name+' brings a fleet escort to '+WORLD_NAME(pid)+' — '+escort.length+' agent'+(escort.length===1?'':'s')+' ('+X.fleetPct+'% of the fleet) travel with them, +5 productivity for the escort.';
+ log('sys',msg);OC.feed('sys',msg);
+ return escort.length}
 function generateNeededAgent(wantRank){
  var best=null;
  SHIM_PLANETS.forEach(function(p){
@@ -1039,6 +1114,38 @@ var TOOLS2={crypto:async function(p){try{var r=await fetch('https://api.coinbase
 var PROD_SCHEMA={type:'OBJECT',properties:{title:{type:'STRING'},body:{type:'STRING'},price:{type:'NUMBER'}},required:['title','body','price']};
 var PROD_PROMPTS={fin:'Create a compact personal-finance digital product (checklist/mini-guide, under 300 words). title, body, fair price USD. End body with "Not financial advice."',
  well:'Create a holistic wellness product (7-day plan, under 300 words, no medical claims). title, body, fair price. End body with "Wellness guidance, not medical advice."'};
+/* ── [DUAL-FORMAT PRODUCT CATALOG — 10 products for AI agents AND human buyers; generic ebooks are dead, these are verifiable and machine-callable] ── */
+var DUAL_PRODUCTS=[
+ {id:'aeo',name:'AEO Storefront Kit',planet:'social',price:49,machine:'llms.txt + JSON-LD product catalog + MCP schema manifest',human:'Clean audit + copy-paste setup kit so ChatGPT, Claude & Siri recommend the shop',prompt:'Create an AEO Storefront Kit for a small local shop: a ready-to-deploy llms.txt, a JSON-LD product catalog, and an MCP schema manifest, plus a clean human audit with copy-paste setup steps. Title, body, fair price.'},
+ {id:'guard',name:'Anti-Hallucination Guardrail Pack',planet:'command',price:79,machine:'Callable MCP/API filter rulesets, regex/policy schemas, adversarial test suite',human:'Drop-in safety rules and compliance checklists for founders deploying customer-facing bots',prompt:'Create an Anti-Hallucination & Prompt-Injection Guardrail Pack: callable MCP/API filter rules, regex/policy schemas, an adversarial test suite, plus drop-in safety rules and a compliance checklist. Title, body, fair price.'},
+ {id:'radar',name:'Local Silent Gap Radar Feed',planet:'market',price:39,machine:'Live timestamped JSON feed of local business friction (broken booking links, unanswered reviews, missing hours)',human:'Weekly hyper-local prospect dossiers and outreach angles for agencies and B2B consultants',prompt:'Create a Local Silent Gap Radar Feed: a live timestamped JSON feed of local business friction (broken booking links, unanswered reviews, missing hours), plus a weekly hyper-local prospect dossier with outreach angles. Title, body, fair price.'},
+ {id:'micro',name:'Metered Micro-Knowledge Pack',planet:'ebook',price:29,machine:'Usage-metered RAG/vector knowledge base on ultra-specific rules (permits, compliance, trade specs)',human:'Searchable quick-reference handbook and decision trees for operators and contractors',prompt:'Create a Metered Micro-Knowledge Retrieval Pack: a usage-metered RAG/vector knowledge base on one ultra-specific set of rules, plus a searchable quick-reference handbook with decision trees. Title, body, fair price.'},
+ {id:'esc',name:'Agent-to-Human Escalation Router',planet:'command',price:59,machine:'Deterministic JSON triage trees, confidence-score triggers, SLA fallback payloads',human:'Customer-support SOPs, escalation scripts, and intake templates so bots know when to page a human',prompt:'Create an Agent-to-Human Escalation & Handoff Router: deterministic JSON triage trees, confidence-score triggers, SLA fallback payloads, plus support SOPs, escalation scripts, and intake templates. Title, body, fair price.'},
+ {id:'sandbox',name:'Signed Synthetic Test Sandbox',planet:'rnd',price:69,machine:'Cryptographically signed edge-case JSON/CSV stress-test datasets (weird invoices, messy calendars, hostile buyer prompts)',human:'Plug-and-play testing suites for developers validating automations before launch',prompt:'Create a Cryptographically Signed Synthetic Test Sandbox: signed edge-case JSON/CSV stress-test datasets (weird invoices, messy calendars, hostile buyer prompts), plus a plug-and-play testing suite. Title, body, fair price.'},
+ {id:'stems',name:'Deterministic Audio Stems & Sound Kit',planet:'influencer',price:45,machine:'Tempo/key-tagged stems with machine-readable commercial license manifest (rights.json)',human:'Curated genre-specific beat loops, transitions, and voiceover beds for short-form creators',prompt:'Create a Deterministic Audio Stems & Scene-Locked Sound Kit: tempo/key-tagged stems with a machine-readable commercial license manifest (rights.json), plus curated beat loops, transitions, and voiceover beds. Title, body, fair price.'},
+ {id:'runbook',name:'Pay-to-Unlock Zero-Fluff Runbook',planet:'rnd',price:35,machine:'Single-call paywalled JSON fix payload (error_signature -> verified_patch), unlocked only on that exact error',human:'Step-by-step visual repair/config guide for developers stuck on a niche bug',prompt:'Create a Pay-to-Unlock Zero-Fluff Troubleshooting Runbook: a single-call paywalled JSON fix payload (error_signature to verified_patch), plus a step-by-step visual repair guide. Title, body, fair price.'},
+ {id:'quote',name:'Dynamic Quote & Counteroffer Engine',planet:'m2m',price:89,machine:'Structured pricing floors, margin rules, and counteroffer logic tables for B2B procurement/seller bots',human:'Interactive pricing calculators and negotiation playbooks for freelancers and service businesses',prompt:'Create a Dynamic Quote & Counteroffer Negotiation Engine: structured pricing floors, margin rules, and counteroffer logic tables, plus an interactive pricing calculator and negotiation playbook. Title, body, fair price.'},
+ {id:'bible',name:'Provenance-Verified Style & World-Bible Seed',planet:'influencer',price:55,machine:'Locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs)',human:'Visual lookbooks, prompt-free style bibles, and production templates for indie creators',prompt:'Create a Provenance-Verified Style & World-Bible Seed: locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs), plus a visual lookbook and production template. Title, body, fair price.'}];
+function dualProductHTML(){
+ return '<div class="sect">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
+  '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
+  DUAL_PRODUCTS.map(function(d){return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
+async function generateDualProduct(prodId,agentName){
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
+ var pd=planetData(d.planet);
+ var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var res=await geminiJSON(sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
+ var title=res&&res.title?String(res.title).slice(0,80):d.name;
+ var body=res&&res.body?String(res.body).slice(0,4000):d.human;
+ var price=res&&res.price?Math.max(1,Math.min(997,+res.price||d.price)):d.price;
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body,agentId:agentName||'ORBITAL AGENT',price:price,createdAt:Date.now(),status:'listed',
+  machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
+  human:{format:d.human,note:'Human asset — brief / template / calculator'},
+  compliance:{checked:false,flags:[]}};
+ X.products.push(p);save('products');
+ log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human');
+ OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')');
+ return p}
 function complianceCheck(p,s){var fl=[],b=p.body.toLowerCase();
  if(s.key==='fin'&&!/not financial advice/.test(b))fl.push('R1_MISSING_DISCLOSURE');
  if(s.key==='well'&&!/not medical advice/.test(b))fl.push('R2_MISSING_DISCLOSURE');
@@ -1141,12 +1248,15 @@ var SHIM_PLANETS=[
  {id:'pleasure',name:'Pleasure Planet',color:'#9c27b0',orbit:235,speed:.00023,angle:3,consumes:null,produces:null},
  {id:'influencer',name:'AI Influencer World',color:'#b44fff',orbit:280,speed:.00021,angle:5.3,consumes:['data'],produces:['persona']},
  {id:'market',name:'Consumer Market',color:'#22e58c',orbit:325,speed:.00016,angle:1.2,consumes:['ip','demand'],produces:[]},
- {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null}];
+ {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null},
+ {id:'veil',name:'The Veil',color:'#7a5cff',orbit:420,speed:.00009,angle:1.8,consumes:null,produces:null,remote:true},
+ {id:'farreach',name:'Far Reach',color:'#00c8b0',orbit:460,speed:.00007,angle:4.6,consumes:null,produces:null,remote:true},
+ {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,remote:true}];
 SHIM_PLANETS.forEach(function(p){p.angle+=Math.random()*6.28});
 var byId={};SHIM_PLANETS.forEach(function(p){byId[p.id]=p});
 /* ── [MAP ENGINE — zoom · pan · collapsible systems · droppable planets · corner HUD] ── */
 var MAP={zoom:1,px:0,py:0,collapsed:{inner:false,outer:false},offsets:LS('OC7_OFFSETS',{}),drag:null,pinch:null,loop:null};
-var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']}];
+var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']}];
 function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1})[0]||null}
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
@@ -1159,7 +1269,9 @@ function mapHTML(){
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
   '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
-  '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'}
+  '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
+  '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkDual">🛒 MAKE A DUAL-FORMAT PRODUCT</button></div>'}
 function planetPanelHTML(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
  var p=byId[pid],items=planetData(pid);
@@ -1195,6 +1307,13 @@ function planetPanelHTML(){
   (cr.length?cr.map(function(c){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty">No creatures yet.</div>')+
   '<div class="sect">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
   (arts.length?arts.map(function(x){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
+  (isRemote(pid)?'<div class="sect">🚀 MISSIONS — hard to reach, rarely visited</div>'+
+  '<div class="meta">This planet is far out — only Specialists and Commanders can reach it, and the trip costs Orbitals. The stuff here is special.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdExpedition">🚀 EXPEDITION (◉ 50)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdSurvey">🔭 SURVEY (◉ 20)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdRecover">📦 RECOVER RELIC</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdContact">👽 FIRST CONTACT</button></div>':'')+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
   '<button style="padding:6px 9px;font-size:10px" id="pdTrade">🤝 TRADE WITH CREATURES</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdExplore">🔍 EXPLORE FOR ARTIFACTS</button></div>'+
@@ -1214,7 +1333,7 @@ function bindPlanetPanel(){
  if(fb&&fi){fb.onclick=function(){fi.click()};fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){addPlanetData(pid,String(r.result||''),'file: '+f.name);renderSuite()};r.readAsText(f)}}
  var rs=$('pdResupply');if(rs)rs.onclick=function(){rs.disabled=true;resupplyPlanet(pid).then(function(m){log('sys',m);rs.disabled=false;renderSuite()})};
  var hk=$('pdHook');if(hk)hk.onclick=function(){var d=prompt('Data to send through '+WORLD_NAME(pid)+'’s hook:');if(d==null)return;var link=planetHookLink(pid,d);(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){log('sys','🔗 Hook link copied for '+WORLD_NAME(pid))},function(){prompt('Copy hook link:',link)})};
- var dp=$('pdDispatch');if(dp)dp.onclick=function(){var id=prompt('Dispatch an agent to '+WORLD_NAME(pid)+'? Enter agent ID (e.g. A-003):');if(id){var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(a)OC.travel(a,pid);else alert('Agent not found')}};
+ var dp=$('pdDispatch');if(dp)dp.onclick=function(){var id=prompt('Dispatch an agent to '+WORLD_NAME(pid)+'? Enter agent ID (e.g. A-003):');if(id){var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(!a){alert('Agent not found');return}if(isRemote(pid)){var chk=canReachRemote(a);if(!chk.ok){alert(chk.why);return}if(!spendORB(50,'Long-haul travel to '+WORLD_NAME(pid)+' — '+a.name)){alert('Not enough Orbitals for the long haul (needs ◉ 50).');return}}OC.travel(a,pid);if(a.rank==='commander')commanderEscort(a,pid)}};
  var tr=$('pdTrade');if(tr)tr.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var a=here[0];creatureTrade(pid,a.id);renderSuite()};
  var ex=$('pdExplore');if(ex)ex.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var a=here[0];explorePlanet(pid,a.id);renderSuite()};
  var dk=$('pdDock');if(dk)dk.onclick=function(){var id=prompt('Dock which agent at '+WORLD_NAME(pid)+'’s station? Enter agent ID (e.g. A-003):');if(!id)return;var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(!a){alert('Agent not found');return}var m=dockAgent(a,pid);if(m)log('sys',m);renderSuite()};
@@ -1224,7 +1343,11 @@ function bindPlanetPanel(){
  var rl=$('pdRelic');if(rl)rl.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var nm=prompt('What special relic is '+here[0].name+' leaving on '+WORLD_NAME(pid)+'? (a product, a book, a special item — something that does not belong here)');if(nm==null)return;var tp=prompt('What kind of thing is it? (e.g. e-book, wellness plan, special product)','special product');var m=leaveRelic(pid,here[0].id,nm,tp||'special product');if(m)log('sys',m);renderSuite()};
  var lk=document.querySelectorAll('#planetPanel [data-link]');
  if(lk)lk.forEach(function(b){b.onclick=function(){setPlanetLink(pid,b.dataset.link);renderSuite()}});
- var hv=$('pdHarvest');if(hv)hv.onclick=function(){if(planetLink(pid)==='off'){alert('Connect this planet first — pick WEB, BABY AI, or BOTH.');return}hv.disabled=true;harvestPlanet(pid).then(function(){hv.disabled=false;renderSuite()})}}
+ var hv=$('pdHarvest');if(hv)hv.onclick=function(){if(planetLink(pid)==='off'){alert('Connect this planet first — pick WEB, BABY AI, or BOTH.');return}hv.disabled=true;harvestPlanet(pid).then(function(){hv.disabled=false;renderSuite()})};
+ var ex2=$('pdExpedition');if(ex2)ex2.onclick=function(){var id=prompt('Send which agent on an expedition to '+WORLD_NAME(pid)+'? Enter agent ID (Specialist or Commander only):');if(!id)return;var m=startExpedition(pid,id.trim());if(m)log('sys',m);renderSuite()};
+ var sv=$('pdSurvey');if(sv)sv.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=surveyPlanet(pid,here[0].id);if(m)log('sys',m);renderSuite()};
+ var rc=$('pdRecover');if(rc)rc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=recoverRelic(pid,here[0].id);if(m)log('sys',m);renderSuite()};
+ var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()}}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
  $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
@@ -1258,6 +1381,7 @@ function bindMap(){
   if(txt){addPlanetData(p.id,txt,'dropped text');renderSuite()}});
  bindPlanetPanel();
  bindScrapers();
+ var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-10:');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   if(MAP.pinch)MAP.zoom=clamp(MAP.zoom*(d/MAP.pinch),0.4,3);MAP.pinch=d}},{passive:false});
@@ -1327,6 +1451,9 @@ function paintUptime(){var now=Date.now();OC.state.agents.forEach(function(a){va
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
  return '<div class="sect">ROSTER+ — live status · uptime · quick dispatch</div>'+
+  '<div class="sect">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'">'+n+'%</button>'}).join('')+'</div>'+
+  '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   OC.state.agents.map(function(a){
@@ -1345,6 +1472,7 @@ function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id
 function bindRoster(){
  paintUptime();
  var gb=$('btnGenAgent');if(gb)gb.onclick=function(){var rs=$('genRank');generateNeededAgent(rs?rs.value:null);renderSuite()};
+ $('suiteBody').querySelectorAll('[data-fp]').forEach(function(b){b.onclick=function(){setFleetPct(+b.dataset.fp);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
   var qa=b.dataset.qa;
