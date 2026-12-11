@@ -200,6 +200,8 @@ function spawnAgent(name,roleKey,planetId,personaObj,autonomyVal){
  Bus.emit('agent_spawn',{id:a.id});
  return a}
 function assignTask(a){
+ /* Hierarchical Memory (Phase 1) — an active directive overrides task selection */
+ if(window.OC7&&OC7.directives){var _d=OC7.directives.activeFor(a.id);if(_d&&OC7.directives.applyTo(a,_d))return}
  var t=pick(TASKS[a.planet]||TASKS.command);
  a.task=t[0];a.needTicks=Math.round(t[1]*rand(.8,1.3));a.progress=0;a.status='working';a.inputRes=null;a.blocked=false;
  var need=P[a.planet].consumes;
@@ -210,10 +212,14 @@ function completeTask(a){
  var prevLvl=skillLvl(a,a.planet);
  a.skills[a.planet]=(a.skills[a.planet]||0)+1;
  a.completed++;a.productivity=clamp(a.productivity+1,20,100);
+ /* Hierarchical Memory (Phase 1) — training proficiency grows with use */
+ if(window.OC7&&OC7.training)OC7.training.onTaskComplete(a);
  var lvl=skillLvl(a,a.planet);
  if(lvl>prevLvl){feed('sys','🌟 '+a.name+' leveled '+P[a.planet].name+' → LV'+lvl+' (+'+(lvl*10)+'% yield, −'+(lvl*6)+'% burn)');Bus.emit('level_up',{agent:a.name,level:lvl})}
  var outs=P[a.planet].produces||[];
  if(outs.length)invAdd(a.planet,outs[0],1);
+ /* Hierarchical Memory (Phase 1) — a focus_resource directive yields that resource on completion */
+ if(a.directiveGather){invAdd(a.planet,a.directiveGather,1);a.directiveGather=null}
  var val=Math.round(rand(80,520)*(1+lvl*0.1)),type=ASSET_OF[a.planet]||'IP Asset';
  state.assets.push({id:'IP-'+Math.round(rand(1000,9999)),name:type+' #'+(state.assetsProduced+1),creator:a.name,type:type,price:val,status:'listed',tick:state.tick});
  state.assetsProduced++;capAssets();
@@ -382,7 +388,7 @@ function simTick(){
   var eff=Math.min(a.productivity,90+lvl*2)/100;
   a.progress+=eff*(0.6+a.energy/200)*(a.blocked?0.4:1)*(hasTrait(a,'BURNOUT')?0.5:1);
   if(a.progress>=a.needTicks)completeTask(a);
-  if(a.blocked||a.energy<20){a.strain=(a.strain||0)+1;
+  if(a.blocked||a.energy<20){a.strain=(a.strain||0)+(window.OC7&&OC7.training?OC7.training.strainRate(a):1);
    if(a.strain>=5&&!hasTrait(a,'BURNOUT')&&!hasTrait(a,'SUPPLY_BLOCKED')){
     var tr=a.blocked?'SUPPLY_BLOCKED':'BURNOUT';
     a.traits.push(tr);
@@ -1050,6 +1056,7 @@ var BABY_HOST={
 var RANKS={
  worker:{label:'WORKER',cls:'Class 1',icon:'●',autonomy:1,desc:'Follows orders, does assigned tasks.'},
  specialist:{label:'SPECIALIST',cls:'Class 2',icon:'◆',autonomy:3,desc:'Uses tools, makes real digital products.'},
+ sub_commander:{label:'SUB-COMMANDER',cls:'Class 2.5',icon:'◇',autonomy:3,desc:'Relays directives, supervises a squad.'},
  commander:{label:'COMMANDER',cls:'Class 3',icon:'★',autonomy:3,desc:'Directs the fleet, runs audits, makes strategy.'}};
 function rankOf(a){return RANKS[a.rank]||RANKS.worker}
 function setRank(a,rank){
@@ -1937,14 +1944,21 @@ function rosterHTML(){
   '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
   '<div class="meta">🚀 Trained pilots: <b>'+pilotsTrained().length+'</b> — a Commander always travels with his main ship + up to 2 escort ships, and each escort ship needs a trained pilot. A Commander must train an agent to be a pilot (◉ 10 + 10 energy, same planet). '+(pilotsTrained().length?('Pilots: '+pilotsTrained().map(function(p){return esc(p.name)}).join(', ')+'.'):'No pilots yet — train one below.')+'</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="btnTrainPilot">🚀 TRAIN A PILOT</button></div>'+
-  '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
+  '<div class="sect">🧠 HIERARCHICAL MEMORY — Commanders 20 slots · Sub-Commanders 12 · Agents 8 · Pleasure Planet vault offload</div>'+
+  '<div class="meta">'+memoryStatusLine()+'</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnPromote" data-speak="Promote a Specialist to Sub-Commander for 10 Orbitals">⬆ PROMOTE TO SUB-COMMANDER (◉ 10)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnTrainAgent" data-speak="Train an agent in a training module">🎓 TRAIN AGENT</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnDirective" data-speak="Issue a directive from a Commander to an agent">📜 ISSUE DIRECTIVE</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnOffload" data-speak="Offload low priority memories to the Pleasure Planet vault">🧠 OFFLOAD TO VAULT</button></div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="sub_commander">◇ Class 2.5 — SUB-COMMANDER (relays directives)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+memCardLine(a)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
@@ -1963,6 +1977,41 @@ function bindRoster(){
   var aname=prompt('Which agent on '+cname+'\'s planet should become a pilot? Enter the agent\'s name (e.g. NOVA-7):');
   if(!aname)return;
   var m=trainPilot(cname.trim(),aname.trim());log('sys',m);renderSuite()};
+ /* Hierarchical Memory (Phase 1) — promote / train / directive / offload buttons */
+ var pm=$('btnPromote');if(pm)pm.onclick=function(){
+  var cname=prompt('Promote to Sub-Commander — which Commander is doing the promoting? Enter the Commander\'s name (e.g. ATLAS):');
+  if(!cname)return;
+  var sname=prompt('Which Specialist should be promoted? Enter the Specialist\'s name:');
+  if(!sname)return;
+  var m=promoteSubCommander(cname.trim(),sname.trim());log('sys',m);renderSuite()};
+ var ta=$('btnTrainAgent');if(ta)ta.onclick=function(){
+  var cname=prompt('Train an agent — which Commander is doing the training? Enter the Commander\'s name:');
+  if(!cname)return;
+  var aname=prompt('Which agent should be trained? Enter the agent\'s name:');
+  if(!aname)return;
+  var mod=prompt('Which module? Enter one: tm-effops (Efficient Operations), tm-burnres (Burnout Resilience), tm-negot (Negotiation, Specialist+), tm-fueldisc (Fuel Discipline):');
+  if(!mod)return;
+  var m=trainAgent(cname.trim(),aname.trim(),mod.trim());log('sys',m);renderSuite()};
+ var dr=$('btnDirective');if(dr)dr.onclick=function(){
+  var cname=prompt('Issue a directive — which Commander is issuing it? Enter the Commander\'s name:');
+  if(!cname)return;
+  var aname=prompt('Which agent receives the directive? Enter the agent\'s name:');
+  if(!aname)return;
+  var act=prompt('Which action? Enter one: focus_resource, go_to, offer_tribute, escort:');
+  if(!act)return;
+  var pl=prompt('Which planet? Enter the planet id (e.g. command, market, pleasure):');
+  if(!pl)return;
+  var res=null;
+  if(act.trim()==='focus_resource'){res=prompt('Which resource? Enter one: ore, fuel, mineral, bio, exotic:');if(!res)return;res=res.trim()}
+  var pr=prompt('Priority 1-10 (default 5):');
+  var ex=prompt('Expiry in ticks (default 10):');
+  var m=issueDirective(cname.trim(),aname.trim(),act.trim(),pl.trim(),res,pr?+pr:5,ex?+ex:10);log('sys',m);renderSuite()};
+ var of=$('btnOffload');if(of)of.onclick=function(){
+  var aname=prompt('Offload to the Pleasure Planet vault — which agent? Enter the agent\'s name:');
+  if(!aname)return;
+  var a=OC.state.agents.filter(function(x){return x.name===aname.trim()})[0];
+  if(!a){log('sys','Agent not found.');renderSuite();return}
+  var n=offloadToVault(a.id);log('sys','🧠 Offloaded '+n+' entries to the vault for '+a.name+'.');renderSuite()};
  $('suiteBody').querySelectorAll('[data-fp]').forEach(function(b){b.onclick=function(){setFleetPct(+b.dataset.fp);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
@@ -2411,6 +2460,10 @@ function qualityCheck(p){
  var pl=d?d.planet:null;
  if(pl==='rnd')score+=Math.round(10*abilityStrength('rnd'));
  if(pl==='ebook')score+=Math.round(5*abilityStrength('ebook'));
+ /* Negotiation training (Phase 1) — the assembler's +5 audit, scaled by proficiency */
+ var _ag=null;
+ if(p.lineage&&p.lineage.assembler&&p.lineage.assembler!=='ORBITAL AGENT')_ag=OC.state.agents.filter(function(x){return x.name===p.lineage.assembler})[0];
+ if(_ag)score+=auditBonus(_ag);
  score=Math.min(100,score);
  return {score:score,issues:issues,pass:score>=80}}
 function auditDeliverables(){
@@ -2907,15 +2960,17 @@ function regenPlanetRes(pid,ent){
  savePlanetRes()}
 /* fuel — per agent, 0–100. Separate from energy (stamina for work). */
 function agentFuel(a){if(a.fuel==null)a.fuel=100;return a.fuel}
-function fuelCost(fromPid,toPid){
+function fuelCost(fromPid,toPid,agent){
  var f=byId[fromPid],t=byId[toPid];if(!f||!t)return 10;
  var d=Math.abs((f.orbit||0)-(t.orbit||0));
  var c=Math.min(30,5+Math.round(d/20));
  /* Wayfinders (Far Reach natives) guide ships in — fuel to fly there costs 20% less, scaled by their Influence */
  if(toPid==='farreach')c=Math.max(1,Math.round(c*(1-0.20*abilityStrength('farreach'))));
+ /* Fuel Discipline training (Phase 1) — travel fuel costs 10% less, scaled by proficiency. Applied here so the gate (fuelCheck) and the actual burn (OC.travel wrapper) use the same discounted cost. */
+ if(agent){var _fd=fuelDisc(agent);if(_fd>0)c=Math.max(1,Math.round(c*(1-0.10*_fd)))}
  return c}
 function fuelCheck(a,toPid){
- var c=fuelCost(a.planet,toPid);
+ var c=fuelCost(a.planet,toPid,a);
  if(agentFuel(a)<c){log('sys','⛽ '+a.name+' cannot travel — fuel '+Math.round(agentFuel(a))+' < '+c+' needed. Refuel first.');OC.feed('sys','⛽ '+a.name+' is out of fuel — refuel at a fuel planet or a station before travelling.');return false}
  return true}
 function refuelAgent(a){
@@ -2925,6 +2980,9 @@ function refuelAgent(a){
  /* Fuel Rate treaty — a locked-in rate: refuel costs ◉ 5 instead of ◉ 10 on this planet */
  var ft=treatyOn(a.planet);
  var fuelCost=(ft&&ft.type==='fuel')?5:10;
+ /* Fuel Discipline training (Phase 1) — refuel costs 10% less, scaled by proficiency */
+ var _fd=fuelDisc(a);
+ if(_fd>0)fuelCost=Math.max(1,Math.round(fuelCost*(1-0.10*_fd)));
  if(dockSuspended(a.planet)){log('sys','⛽ Cannot refuel on '+WORLD_NAME(a.planet)+' — docking is suspended (treaty breach).');return false}
  if(spendORB(fuelCost,'Refuel '+a.name)){a.fuel=100;log('sys','⛽ '+a.name+' refueled to 100 — ◉ '+fuelCost+(fuelCost<10?' (Fuel Rate treaty)':''));OC.feed('sys','⛽ '+a.name+' refueled at '+WORLD_NAME(a.planet)+' (◉ '+fuelCost+')');return true}
  if(planetRes(a.planet).fuel>=5){planetRes(a.planet).fuel-=5;savePlanetRes();a.fuel=100;log('sys','⛽ '+a.name+' refueled by barter — 5 Fuel Stock');OC.feed('sys','⛽ '+a.name+' refueled by bartering 5 Fuel Stock');return true}
@@ -3106,13 +3164,228 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
  var _ocTravel=OC.travel;
  OC.travel=function(a,toId){
   if(!fuelCheck(a,toId))return false;
-  var c=fuelCost(a.planet,toId);
+  var c=fuelCost(a.planet,toId,a);
   var ok=_ocTravel(a,toId);
   if(ok){a.fuel=Math.max(0,agentFuel(a)-c);attachCargoToFlight(a,toId);}
   return ok};
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
+/* ── [HIERARCHICAL MEMORY SYSTEM — Phase 1, Dec 11, 2026. The agent-side memory system — the complement to the native memory (Crew → Soldier → Officer ranks, teachTask, native memory log). Tiered memory by rank: Commander 20 slots, Sub-Commander 12, Standard Agent 8. Sub-Commander is a real promotable rank (a Commander promotes a Specialist for ◉ 10). Directives flow down the chain (Commander → Sub-Commander → Agent) and modify task selection. Pleasure Planet is the offload vault (low-priority entries only, capped). Training modules store a TrainingReceipt in receiver memory and MODIFY FUTURE BEHAVIOR — not a text note. Training entries never decay. The spine calls memoryTick() as its Step 3. Red-team spec: ~/workspace/wardroom3-red-team-hierarchical-memory.md. set_cap directives are NOT implemented (a policy, not a task — future work).] ── */
+var MEM_SLOTS={commander:20,sub_commander:12,specialist:8,worker:8};
+var VAULT_CAP_PER_ENTITY=50,VAULT_CAP_TOTAL=200;
+X.agentMem=LS('OC7_AGENTMEM',{});
+X.vault=LS('OC7_VAULT',{});
+X.directives=LS('OC7_DIRECTIVES',[]);
+function saveAgentMem(){SS('OC7_AGENTMEM',X.agentMem)}
+function saveVault(){SS('OC7_VAULT',X.vault)}
+function saveDirectives(){SS('OC7_DIRECTIVES',X.directives)}
+function memMaxSlots(a){return MEM_SLOTS[a.rank]||8}
+function memOf(a){
+ var m=X.agentMem[a.id];
+ if(!m){m={max_slots:memMaxSlots(a),entries:[],learned_skills:[]};X.agentMem[a.id]=m;saveAgentMem()}
+ m.max_slots=memMaxSlots(a);
+ return m}
+function memId(){return 'mem-'+tickNow()+'-'+Math.random().toString(36).slice(2,7)}
+function vaultTotal(){var n=0;Object.keys(X.vault).forEach(function(k){n+=((X.vault[k]||{}).entries||[]).length});return n}
+function isDirectiveExpired(e){
+ if(!e||!e.data||!e.data.directive_id)return false;
+ var d=(X.directives||[]).filter(function(x){return x.id===e.data.directive_id})[0];
+ if(!d)return true;
+ return d.status!=='active'||tickNow()>d.expires_tick}
+function offloadToVault(agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];if(!a)return 0;
+ var m=memOf(a);
+ /* only low-priority, non-critical entries move — training never offloads; directives stay unless their directive has expired */
+ var move=m.entries.filter(function(e){return e.priority<=3&&e.type!=='training'&&(e.type!=='directive'||isDirectiveExpired(e))});
+ if(!move.length)return 0;
+ var v=X.vault[agentId]||{entries:[],tick_offloaded:tickNow()};
+ move.forEach(function(e){e.archived=true;v.entries.push(e)});
+ m.entries=m.entries.filter(function(e){return !(e.priority<=3&&e.type!=='training'&&(e.type!=='directive'||isDirectiveExpired(e)))});
+ /* caps: 50 per entity, 200 total — drop the oldest archived entries when full */
+ while(v.entries.length>VAULT_CAP_PER_ENTITY)v.entries.shift();
+ while(vaultTotal()>VAULT_CAP_TOTAL){
+  var oldestKey=null,oldestTick=Infinity;
+  Object.keys(X.vault).forEach(function(k){var ve=(X.vault[k]||{}).entries||[];if(ve.length&&ve[0].tick<oldestTick){oldestTick=ve[0].tick;oldestKey=k}});
+  if(!oldestKey)break;X.vault[oldestKey].entries.shift()}
+ v.tick_offloaded=tickNow();X.vault[agentId]=v;
+ saveAgentMem();saveVault();
+ var msg='🧠 '+a.name+' offloaded '+move.length+' low-priority memor'+(move.length===1?'y':'ies')+' to the Pleasure Planet vault — '+m.entries.length+'/'+m.max_slots+' slots now in use.';
+ log('sys',msg);OC.feed('sys',msg);return move.length}
+function memAdd(a,type,priority,summary,data){
+ var m=memOf(a);
+ if(m.entries.length>=m.max_slots){
+  /* full — first try to offload low-priority entries to the Pleasure Planet vault */
+  offloadToVault(a.id);
+  if(m.entries.length>=m.max_slots){
+   /* still full — drop the lowest-priority observation (never a training or directive entry) */
+   var dropIx=-1,dropPri=99;
+   m.entries.forEach(function(e,i){if(e.type!=='training'&&e.type!=='directive'&&e.priority<dropPri){dropPri=e.priority;dropIx=i}});
+   if(dropIx>=0)m.entries.splice(dropIx,1);
+   else return null;
+  }
+ }
+ var e={id:memId(),tick:tickNow(),type:type,priority:priority,summary:String(summary),data:data||{},archived:false,hash:''};
+ e.hash=lineageHash({id:e.id,tick:e.tick,type:type,priority:priority,summary:e.summary});
+ m.entries.push(e);saveAgentMem();return e}
+/* ── Sub-Commander promotion — a Commander promotes a Specialist for ◉ 10 ── */
+function promoteSubCommander(commanderName,specialistName){
+ var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
+ if(!c)return 'Commander not found.';
+ if(rankOf(c).label!=='COMMANDER')return c.name+' is not a Commander — only a Commander promotes a Sub-Commander.';
+ var a=OC.state.agents.filter(function(x){return x.name===specialistName})[0];
+ if(!a)return 'Specialist not found.';
+ if(rankOf(a).label!=='SPECIALIST')return a.name+' is not a Specialist — only a Specialist can be promoted to Sub-Commander.';
+ if(!spendORB(10,'Promote '+a.name+' to Sub-Commander — '+c.name))return 'Not enough Orbitals to promote (needs ◉ 10).';
+ setRank(a,'sub_commander');
+ var mm=memOf(a);mm.max_slots=memMaxSlots(a);
+ memAdd(c,'directive',7,'Promoted '+a.name+' to Sub-Commander',{target_id:a.id,action:'promote'});
+ memAdd(a,'training',8,'Promoted to Sub-Commander by '+c.name,{instructor_id:c.id,rank:'sub_commander'});
+ saveAgentMem();
+ var msg='⬆ '+c.name+' promoted '+a.name+' to ◇ SUB-COMMANDER (Class 2.5) — '+a.name+' now holds 12 memory slots, relays directives, and supervises a squad.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* ── Training engine — four concrete modules; the receiver stores a TrainingReceipt and the training MODIFIES FUTURE BEHAVIOR ── */
+var TRAINING_MODULES={
+ 'tm-effops':{id:'tm-effops',name:'Efficient Operations',desc:'+10% productivity',prereq:null,mod:{productivity:0.10}},
+ 'tm-burnres':{id:'tm-burnres',name:'Burnout Resilience',desc:'Burnout builds 50% slower',prereq:null,mod:{strain:0.50}},
+ 'tm-negot':{id:'tm-negot',name:'Negotiation',desc:'+5 audit, better trade prices',prereq:'specialist',mod:{audit:5}},
+ 'tm-fueldisc':{id:'tm-fueldisc',name:'Fuel Discipline',desc:'Fuel costs 10% less',prereq:null,mod:{fuel:0.10}}};
+function skillProf(a,moduleId){
+ var m=(X.agentMem||{})[a.id];if(!m)return 0;
+ var s=(m.learned_skills||[]).filter(function(x){return x.module_id===moduleId})[0];
+ return s?s.proficiency:0}
+function hasSkill(a,moduleId){return skillProf(a,moduleId)>0}
+function trainAgent(commanderName,targetName,moduleId){
+ var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
+ if(!c)return 'Commander not found.';
+ if(rankOf(c).label!=='COMMANDER')return c.name+' is not a Commander — only a Commander trains agents.';
+ if(c.energy<10)return c.name+' is too tired to train (needs 10 energy).';
+ var a=OC.state.agents.filter(function(x){return x.name===targetName})[0];
+ if(!a)return 'Agent not found.';
+ var mod=TRAINING_MODULES[moduleId];
+ if(!mod)return 'Unknown training module "'+moduleId+'". Modules: tm-effops, tm-burnres, tm-negot, tm-fueldisc.';
+ if(mod.prereq==='specialist'&&(rankOf(a).label!=='SPECIALIST'&&rankOf(a).label!=='SUB-COMMANDER'&&rankOf(a).label!=='COMMANDER'))return mod.name+' needs Specialist rank or higher — '+a.name+' is '+rankOf(a).label+'.';
+ if(hasSkill(a,moduleId))return a.name+' already knows '+mod.name+'.';
+ c.energy-=10;
+ var m=memOf(a);
+ var receipt={module_id:mod.id,skill_name:mod.name,instructor_id:c.id,tick_trained:tickNow(),proficiency:0.3,applied_modifiers:mod.mod,applied_bonus:0};
+ if(mod.id==='tm-effops'){receipt.applied_bonus=Math.round(10*0.3);a.productivity=clamp(a.productivity+receipt.applied_bonus,20,100)}
+ m.learned_skills.push(receipt);
+ memAdd(a,'training',8,'Trained by '+c.name+' in '+mod.name+' (proficiency 0.3)',{module_id:mod.id,skill_name:mod.name,instructor_id:c.id,proficiency:0.3});
+ memAdd(c,'training',7,'Trained '+a.name+' in '+mod.name,{module_id:mod.id,skill_name:mod.name,recipient_id:a.id,proficiency:0.3});
+ saveAgentMem();
+ var msg='🎓 '+c.name+' trained '+a.name+' in '+mod.name+' — '+mod.desc+'. Proficiency 0.3, grows with use. Training never decays.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function onTaskComplete(a){
+ var m=(X.agentMem||{})[a.id];if(!m||!m.learned_skills)return;
+ var changed=false;
+ m.learned_skills.forEach(function(s){
+  if(s.proficiency<1.0){
+   s.proficiency=Math.min(1.0,Math.round((s.proficiency+0.1)*10)/10);changed=true;
+   if(s.module_id==='tm-effops'){
+    var nb=Math.round(10*s.proficiency);
+    var delta=nb-(s.applied_bonus||0);
+    if(delta>0){a.productivity=clamp(a.productivity+delta,20,100);s.applied_bonus=nb}
+   }
+  }});
+ if(changed)saveAgentMem()}
+function strainRate(a){
+ var p=skillProf(a,'tm-burnres');
+ return p>0?(1-0.5*p):1}
+function fuelDisc(a){return skillProf(a,'tm-fueldisc')}
+function auditBonus(a){
+ var p=skillProf(a,'tm-negot');
+ return p>0?Math.round(5*p):0}
+/* ── Directives — a Commander issues a structured directive down the chain; the target follows it through task selection ── */
+function issueDirective(commanderName,targetName,action,planetId,resource,priority,expiryTicks){
+ var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
+ if(!c)return 'Commander not found.';
+ if(rankOf(c).label!=='COMMANDER')return c.name+' is not a Commander — only a Commander issues directives.';
+ var a=OC.state.agents.filter(function(x){return x.name===targetName})[0];
+ if(!a)return 'Agent not found.';
+ var valid=['focus_resource','go_to','offer_tribute','escort'];
+ if(valid.indexOf(action)<0)return 'Unknown directive action "'+action+'". Actions: focus_resource, go_to, offer_tribute, escort.';
+ var pl=SHIM_PLANETS.filter(function(p){return p.id===planetId})[0];
+ if(!pl)return 'Unknown planet "'+planetId+'".';
+ if(action==='focus_resource'&&(!resource||NATRES.filter(function(r){return r.id===resource}).length===0))return 'focus_resource needs a resource (ore, fuel, mineral, bio, exotic).';
+ var d={id:'dir-'+tickNow()+'-'+Math.random().toString(36).slice(2,7),tick:tickNow(),from:c.id,to:a.id,action:action,planet:planetId,resource:resource||null,priority:priority||5,expires_tick:tickNow()+(+expiryTicks||10),status:'active'};
+ X.directives.push(d);saveDirectives();
+ memAdd(a,'directive',d.priority,'Directive from '+c.name+': '+action+(resource?' '+resource:'')+' on '+WORLD_NAME(planetId),{directive_id:d.id,target_id:a.id,action:action,planet_id:planetId,resource_focus:resource,priority:d.priority,expires_tick:d.expires_tick});
+ memAdd(c,'directive',d.priority,'Issued directive to '+a.name+': '+action+' on '+WORLD_NAME(planetId),{directive_id:d.id,target_id:a.id,action:action,planet_id:planetId,resource_focus:resource,priority:d.priority,expires_tick:d.expires_tick});
+ var msg='📜 '+c.name+' issued a directive to '+a.name+': '+action+(resource?' ('+resource+')':'')+' on '+WORLD_NAME(planetId)+' — priority '+d.priority+', expires tick '+d.expires_tick+'.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function activeForDirective(agentId){
+ var now=tickNow();
+ var list=(X.directives||[]).filter(function(d){return d.to===agentId&&d.status==='active'&&now<=d.expires_tick});
+ if(!list.length)return null;
+ list.sort(function(x,y){return y.priority-x.priority});
+ return list[0]}
+function tryDirectiveTravel(a,d){
+ OC.travel(a,d.planet);
+ /* traveling = en route; queued = waiting for a free ship (the directive stays active and memoryTick re-dispatches when a ship frees up). Either way the directive applied — only a hard failure (no fuel/credits, status still working) falls through to a normal task. */
+ return a.status==='traveling'||a.status==='queued'}
+function applyDirective(a,d){
+ if(d.action==='focus_resource'){
+  if(a.planet!==d.planet){return tryDirectiveTravel(a,d)}
+  a.task='Focus: gather '+d.resource+' on '+WORLD_NAME(d.planet);
+  a.directiveGather=d.resource;a.needTicks=8;a.progress=0;a.status='working';a.blocked=false;
+  return true}
+ if(d.action==='go_to'){
+  if(a.planet===d.planet){d.status='done';saveDirectives();return false}
+  return tryDirectiveTravel(a,d)}
+ if(d.action==='offer_tribute'){
+  if(a.planet!==d.planet){return tryDirectiveTravel(a,d)}
+  if(offerTribute(a,d.planet)){d.status='done';saveDirectives()}
+  else{a.task='Awaiting tribute stock — '+WORLD_NAME(d.planet);a.needTicks=8;a.progress=0;a.status='working'}
+  return true}
+ if(d.action==='escort'){
+  if(a.planet!==d.planet){return tryDirectiveTravel(a,d)}
+  a.task='Escort duty on '+WORLD_NAME(d.planet);a.needTicks=8;a.progress=0;a.status='working';
+  return true}
+ return false}
+/* ── Memory tick — the spine's Step 3. Decay, directive expiry, auto-offload at 85% ── */
+function memoryTick(){
+ var now=tickNow();
+ /* (a) decay low-priority observations older than 20 ticks if not archived — training never decays */
+ OC.state.agents.forEach(function(a){
+  var m=(X.agentMem||{})[a.id];if(!m)return;
+  var before=m.entries.length;
+  m.entries=m.entries.filter(function(e){
+   if(e.type==='training')return true;
+   if(e.archived)return true;
+   if(e.type==='observation'&&e.priority<=3&&(now-e.tick)>20)return false;
+   return true});
+  if(m.entries.length!==before)saveAgentMem()});
+ /* (b) expire directives past their expiry tick */
+ var expired=0;
+ (X.directives||[]).forEach(function(d){
+  if(d.status==='active'&&now>d.expires_tick){d.status='expired';expired++}});
+ if(expired){saveDirectives();log('sys','📜 '+expired+' directive'+(expired===1?'':'s')+' expired (past expiry tick).')}
+ /* (c) auto-offload when memory is >=85% full */
+ OC.state.agents.forEach(function(a){
+  var m=(X.agentMem||{})[a.id];if(!m)return;
+  if(m.entries.length>=Math.ceil(m.max_slots*0.85))offloadToVault(a.id)});
+ /* (d) retry queued directive travel — when a ship frees up, a queued agent with an active travel directive is re-dispatched automatically (the sim has no automatic dequeue; without this a queued directive would stall) */
+ (X.directives||[]).forEach(function(d){
+  if(d.status!=='active')return;
+  var a=OC.state.agents.filter(function(x){return x.id===d.to})[0];
+  if(!a||a.status!=='queued')return;
+  if(OC.state.flights.length<OC.state.ships)applyDirective(a,d)});
+}
+/* ── Memory UI helpers (roster tab) ── */
+function memoryStatusLine(){
+ var withMem=Object.keys(X.agentMem||{}).length;
+ var vaultN=vaultTotal();
+ var act=(X.directives||[]).filter(function(d){return d.status==='active'}).length;
+ return '🧠 '+withMem+' agent'+(withMem===1?'':'s')+' with memory · 🪐 vault holds '+vaultN+'/200 entries · 📜 '+act+' active directive'+(act===1?'':'s')}
+function memCardLine(a){
+ var m=(X.agentMem||{})[a.id];
+ var s='';
+ if(m){s+=' · 🧠 '+m.entries.length+'/'+m.max_slots+' slots';
+  if(m.learned_skills&&m.learned_skills.length)s+=' · 🎓 '+m.learned_skills.map(function(sk){return esc(sk.skill_name)+' ('+sk.proficiency.toFixed(1)+')'}).join(', ')}
+ var d=activeForDirective(a.id);
+ if(d)s+=' · 📜 '+esc(d.action)+' → '+esc(WORLD_NAME(d.planet));
+ return s}
 /* ── [UNIFIED DETERMINISTIC TICK SPINE — Phase 0, Dec 11, 2026. One strict, ordered execution pipeline per tick. Every system reads and writes through this single spine instead of firing independent, competing loops — that is what caused the Batch 1 treaty/bounty expiry desync (the 30-second maintenance interval drifted from the 1-second tick count). The spine runs once per second (one tick = one second). SLOW SYSTEMS (RP, population, treaties, bounties, construction, artifacts, scrapers, harvest) run every 30th spine tick, counted in TICKS not wall-clock seconds — this preserves their current rates exactly (a treaty lasts 10 slow ticks = 5 minutes, a satellite takes 2 slow ticks = 60 seconds) while aligning them with state.tick. Steps 3 (Memory) and 4 (Urgency) are stubs until the memory system (Phase 1) and the comms bus (Phase 2) land — the spine calls OC7.memory.tick() and OC7.urgency.tick() only if they exist. The UI does NOT re-render every tick (that would break scroll/focus) — the spine commits state in order and writes a delta log; the UI renders from that committed state on demand. The v5 simTick interval and the director interval were removed — the spine is the ONLY tick loop now. Do not re-add them.] ── */
 X.spine={delta:[],lastAuditCount:-1};
 function spineTelemetry(){
@@ -3186,6 +3459,9 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  treaties:{on:treatyOn,sign:signTreaty},signTreaty:signTreaty,
  bounties:{list:function(){return X.bounties},claim:claimBounty,post:postBounty},claimBounty:claimBounty,
  ledger:{hash:lineageHash,check:driftCheck,report:driftReport},
+ memory:{promote:promoteSubCommander,train:trainAgent,offload:offloadToVault,tick:memoryTick,of:memOf,add:memAdd},
+ training:{onTaskComplete:onTaskComplete,strainRate:strainRate,fuelDisc:fuelDisc,auditBonus:auditBonus},
+ directives:{issue:issueDirective,activeFor:activeForDirective,applyTo:applyDirective},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
