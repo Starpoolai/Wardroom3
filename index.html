@@ -1701,7 +1701,7 @@ function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
 function mapHTML(){
- return '<div class="sect">STAR MAP+ — pinch/wheel zoom · drag pan · drag planets (persists) · tap planet = dispatch</div>'+
+ return '<div class="sect">STAR MAP+ — pinch/wheel zoom · drag pan · drag planets (persists) · tap a planet to open it & hear about it · 🚀 DISPATCH AGENT HERE sends an agent</div>'+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   SYSTEMS.map(function(s){return '<button style="padding:5px 9px;font-size:10px'+(MAP.collapsed[s.id]?';opacity:.5':'')+'" data-sys="'+s.id+'">'+(MAP.collapsed[s.id]?'▸':'▾')+' '+s.name+'</button>'}).join('')+
   '<button style="padding:5px 9px;font-size:10px" id="mzIn">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset">⌂ RESET</button></div>'+
@@ -2211,12 +2211,12 @@ function opsHTML(){
   '<div class="card"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
   '<select id="hfFrom" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>→'+
   '<select id="hfTo" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>'+
-  '<button id="hfGo" style="padding:5px 10px;font-size:10px">🤝 TRANSFER TASK</button></div></div>'}
+  '<button id="hfGo" style="padding:5px 10px;font-size:10px">🤝 TRANSFER TASK</button></div></div>'+aceLinkHTML()}
 function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
  $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
- bindAudit()}
+ bindAudit();bindAceLink()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -4170,6 +4170,9 @@ function commsHTML(){
 /* ── [LIVE RADIO + SPAN TRACES + CIRCUIT BREAKERS — Phase 3, Dec 11, 2026. Three systems. (A) LIVE RADIO — a broadcast layer on top of the feed: major events get a short, dramatic, plain-language spoken dispatch (station online, native ultimatum, Commander rewriting doctrine, treaty signed/breached, bounty completed, urgent dispatch, distressed ship hail, product under 80, breaker freeze/release). The user listens while multitasking — he does not have to tap every card. A dispatch speaks immediately when it lands (only if the radio is on); the READ LATEST button speaks the last 3 in one utterance (speak() cancels the previous utterance, so they are joined). (B) SPAN TRACES + EVALUATOR-OPTIMIZER — the evolution of MirrorLedger: MirrorLedger records a FINISHED product's lineage; spans record EACH STEP's lineage (mining, refining, trading, drafting, assembling). Span quality is derived from the SAME inputs qualityCheck uses (body length 200/50, price 5–500, machine payload, fingerprint, ore stock, material origins) — no new scoring formula. When a product scores under 80, the Evaluator finds the LOWEST-quality span and routes ONLY that step back for targeted repair (p.repairStep) — the existing Equip & Fix then fixes only that step's issues. A handoff IS a span, so handoff signing folds in here (transferTask + peerHandoff record handoff spans). (C) CIRCUIT BREAKERS + HOP CAP — max 5 hops per task chain (transferTask refuses the 6th handoff; a crisis re-routed 5 times stops routing); freeze trading/mining when Orbitals exceed 100,000, a planet's key resource sits at 0 for 5 slow ticks, or burnout hits more than 80% of agents (strain >= 80 or the BURNOUT trait — the real v5 strain system, no invented stat). While frozen, tradeResource refuses and v5 assignTask stands agents down; focus_resource directives are refused. Auto-release when the condition clears; every freeze and release is logged + announced on the radio. The resource-zero observation happens BEFORE regen (breakerObserve, called from rpTick) because regen lifts a zero stock by +3 every slow tick — without the pre-regen snapshot the breaker could never see a zero. Red-team specs: ~/workspace/wardroom3-red-team-six-features.md (Live Radio) and ~/workspace/wardroom3-red-team-four-frontier.md (Span Traces + Circuit Breakers).] ── */
 X.radio=LS('OC7_RADIO',{dispatches:[],enabled:true});
 function saveRadio(){SS('OC7_RADIO',X.radio)}
+/* U9 Ace Link — the Dispatch Pouch lives in OC7_INBOX (the one new key). */
+X.inbox=LS('OC7_INBOX',[]);
+function saveInbox(){SS('OC7_INBOX',X.inbox)}
 function radioDispatch(kind,text){
  var d={id:'rd-'+tickNow()+'-'+Math.random().toString(36).slice(2,7),tick:tickNow(),kind:kind,text:String(text),spoken:true};
  X.radio.dispatches.unshift(d);if(X.radio.dispatches.length>50)X.radio.dispatches.pop();saveRadio();
@@ -4619,6 +4622,7 @@ function spineSlow(){
  try{ringAutoProduce()}catch(e){}
  var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
+ try{aceLinkTick()}catch(e){/* U9 Ace Link pouch read — never stall the slow schedule */}
 }
 function spineTick(){
  if(document.hidden)return;
@@ -4652,6 +4656,201 @@ renderSuite();
 document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
 OC.renderSuite=renderSuite;
+/* ── [U9 ACE LINK — SITREP + DISPATCH POUCH — Dec 11, 2026. Ace's pick (red-team spec: ~/workspace/wardroom3-red-team-ace-link.md). The page is a black box once it runs on the user's phone: Ace can only answer from the CODE, never from the user's LIVE universe. The Ace Link fixes that with two pieces and no server. (1) SITREP: a one-tap snapshot the user sends Ace — tick, Orbitals, fleet counts, planet summaries, top products, alerts, and the Ship's Log (tick time, state size, slowest systems, error counts). Built from an explicit ALLOW-LIST of fields; it can never contain API keys, the vault, the PIN hash, or the governance key. ≤ ~10KB. It leaves the device ONLY when the user taps SEND and chooses where (share sheet / copy / download) — no background send, no auto-sync, no fetch, no server. (2) DISPATCH POUCH: a mailbox in OC7_INBOX, read once per slow tick. Ace drafts a directive, the user pastes it (or chooses a .json file); the page validates it against a schema (known directive types only, numeric bounds, no code-like text) and it arrives as a PROPOSAL — nothing applies until the user taps APPROVE. The pouch reader never executes anything on its own. The SITREP's spoken summary goes through the Tap & Talk voice queue as a radio item (never tap-priority). No persona-flavored text here — the Personas patch adds that later through VOICE_OVERRIDES. HONEST LIMIT: the pouch is a mailbox, not a live wire — Ace cannot write here directly; a directive arrives only when the user pastes or imports it. If the user wants Ace writing directly into a running universe, that needs the server (shared state).] ── */
+X.shipLog=X.shipLog||{tickMs:null,stateKB:null,slowest:'—',errors:0};
+X.aceLinkLastSlow=null;X.aceLinkLast=null;
+var SITREP_MAX_BYTES=10240;
+var POUCH_TYPES=['focus_resource','go_to','offer_tribute','escort'];
+var POUCH_RESOURCES=['ore','fuel','mineral','bio','exotic'];
+var POUCH_FIELDS=['type','target','planet','resource','priority','expires_ticks','note','from'];
+var CODE_LIKE=/function\s*\(|eval\s*\(|<script|javascript:|__proto__|\$\{|=>/i;
+/* Ship's Log — measured numbers, no spine changes: tick time is the wall-clock average ms per tick across the last slow interval; state size is the byte total of every OC7_* key; slowest/errors come from the spine delta log (last 50 ticks). */
+function shipLogCompute(){
+ var delta=(X.spine&&X.spine.delta)||[];
+ var errs=0,perStep={};
+ delta.forEach(function(d){Object.keys(d.steps||{}).forEach(function(k){if(String(d.steps[k]).indexOf('ERR')===0){errs++;perStep[k]=(perStep[k]||0)+1}})});
+ var slowest='—',most=0;Object.keys(perStep).forEach(function(k){if(perStep[k]>most){most=perStep[k];slowest=k}});
+ var kb=null;
+ try{
+  if(typeof localStorage!=='undefined'&&typeof localStorage.length==='number'){
+   var bytes=0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k.indexOf('OC7_')!==0)continue;var v=localStorage.getItem(k)||'';bytes+=k.length+v.length}
+   kb=Math.round(bytes/102.4)/10}
+ }catch(e){}
+ X.shipLog={tickMs:X.shipLog.tickMs,stateKB:kb,slowest:errs?slowest+' ('+most+' errors)':'none — all steps clean',errors:errs};
+ return X.shipLog}
+/* SITREP composer — explicit ALLOW-LIST of fields. Nothing else can get in: no product bodies, no machine payloads, no agent memory, no chats, no vault, no keys, no PIN hash. */
+function buildSitrep(compact){
+ var agents=OC.state.agents||[];
+ var working=0,idle=0,traveling=0,docked=0,cmd=0;
+ agents.forEach(function(a){if(a.status==='idle')idle++;else if(a.status==='traveling')traveling++;else if(a.status==='docked')docked++;else working++;try{if(rankOf(a).label==='COMMANDER')cmd++}catch(e){}});
+ var planets=SHIM_PLANETS.map(function(p){
+  var nv=natives(p.id);
+  var base={id:p.id,name:WORLD_NAME(p.id),natives:nativePop(p.id),goodwill:nv.goodwill};
+  if(!compact){base.items=planetData(p.id).length;base.socket=socketFor(p.id)}
+  return base});
+ var totalNatives=planets.reduce(function(s,p){return s+p.natives},0);
+ var scored=(X.products||[]).map(function(p){var q;try{q=qualityCheck(p).score}catch(e){q=0}return {p:p,q:q}});
+ scored.sort(function(a,b){return b.q-a.q});
+ var under=scored.filter(function(x){return x.q<80}).length;
+ var top=compact?[]:scored.slice(0,3).map(function(x){return {title:String(x.p.title||x.p.id).slice(0,80),price:Math.round(x.p.price||0),score:x.q}});
+ var alerts=[];
+ try{if(breakerFrozen())alerts.push('Circuit breaker is FROZEN — trading and mining stand down.')}catch(e){}
+ if(under)alerts.push(under+' product'+(under===1?'':'s')+' under audit 80.');
+ SHIM_PLANETS.forEach(function(p){var nv=natives(p.id);if(nv.goodwill<20)alerts.push('Natives on '+WORLD_NAME(p.id)+' are hostile (goodwill '+nv.goodwill+').')});
+ if(!X.relayUrl)alerts.push('Relay not deployed — Relay systems fall back to Direct/Robot.');
+ var log=shipLogCompute();
+ var s={v:1,kind:'ace-link-sitrep',at:new Date().toISOString(),tick:tickNow(),orbitals:Math.round(OC.state.credits||0),
+  fleet:{total:agents.length,working:working,idle:idle,traveling:traveling,docked:docked,commanders:cmd},
+  planets:planets,totalNatives:totalNatives,
+  products:{total:(X.products||[]).length,listed:(X.products||[]).filter(function(p){return p.status==='listed'}).length,top:top,under80:under},
+  alerts:alerts,shipLog:log};
+ s.summary=sitrepSummaryText(s);
+ return s}
+function sitrepSummaryText(s){
+ var parts=['Situation report. Tick '+s.tick+'. Orbitals '+fmtC(s.orbitals)+'. '+s.fleet.working+' agents working, '+s.fleet.idle+' idle, '+s.fleet.traveling+' traveling. '+s.totalNatives+' natives across '+s.planets.length+' planets. '+s.products.total+' products, '+s.products.listed+' listed, '+s.products.under80+' under audit 80.'];
+ parts.push('Ship log: state '+(s.shipLog.stateKB==null?'unknown':s.shipLog.stateKB+' kilobytes')+', tick '+(s.shipLog.tickMs==null?'not measured yet':s.shipLog.tickMs+' milliseconds')+', '+s.shipLog.errors+' errors in the last 50 ticks, slowest: '+s.shipLog.slowest+'.');
+ if(s.alerts.length)parts.push('Alerts: '+s.alerts.join(' '));
+ return parts.join(' ')}
+function sitrepText(){return buildSitrep().summary}
+function sitrepJSON(s){
+ var j=JSON.stringify(s||buildSitrep());
+ if(j.length<=SITREP_MAX_BYTES)return j;
+ j=JSON.stringify(buildSitrep(true));
+ if(j.length<=SITREP_MAX_BYTES)return j;
+ var c=buildSitrep(true);c.alerts=c.alerts.slice(0,2);c.summary=sitrepSummaryText(c);
+ return JSON.stringify(c)}
+/* Share — user tap ONLY. Share sheet first (mobile), then copy, then download. No fetch, no beacon, no background send — ever. */
+function shareSitrep(){
+ var s=buildSitrep();var json=sitrepJSON(s);
+ var via=null;
+ try{
+  if(typeof navigator!=='undefined'&&navigator.share){var pr=navigator.share({title:'Orbital Command SITREP — tick '+s.tick,text:json});if(pr&&pr.catch)pr.catch(function(){});via='share'}
+ }catch(e){via=null}
+ if(!via){
+  try{
+   if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){var cp=navigator.clipboard.writeText(json);if(cp&&cp.catch)cp.catch(function(){});via='copy'}
+  }catch(e){via=null}}
+ if(!via){try{dl('sitrep-tick-'+s.tick+'.json',json);via='download'}catch(e){via='failed'}}
+ X.aceLinkLast={tick:s.tick,bytes:json.length,via:via};
+ var msg=via==='share'?'📡 SITREP opened in the share sheet — choose where to send it (tick '+s.tick+').':via==='copy'?'📡 SITREP copied — paste it to Ace (tick '+s.tick+', '+(json.length/1024).toFixed(1)+' KB).':via==='download'?'📡 SITREP downloaded as sitrep-tick-'+s.tick+'.json — send the file to Ace ('+(json.length/1024).toFixed(1)+' KB).':'📡 SITREP could not be shared on this browser — nothing was sent.';
+ log('sys',msg);
+ if(via&&via!=='failed')speakRadio('Situation report ready. Tick '+s.tick+'. '+(json.length/1024).toFixed(1)+' kilobytes, sent by '+via+'.');
+ return msg}
+/* Hear — the spoken SITREP goes through the voice queue as a RADIO item (never tap-priority): it waits behind a tap, it never cuts one off. Plain words, no persona flavor yet. */
+function hearSitrep(){var s=buildSitrep();speakRadio(s.summary);return s.summary}
+/* ── Dispatch Pouch — validation. Pasted text is DATA, never instructions: JSON object, known fields, known directive types, a real agent, a real planet, numeric bounds, no code-like text. Anything else is rejected with a plain message and changes nothing. ── */
+function validatePouchDirective(raw){
+ var obj=raw;
+ if(typeof raw==='string'){
+  if(CODE_LIKE.test(raw))return {ok:false,reason:'Rejected — that reads like code, not a directive. Paste the JSON form Ace drafted.'};
+  try{obj=JSON.parse(raw)}catch(e){return {ok:false,reason:'Rejected — not a valid directive. Paste the JSON form Ace drafted (type, target, planet).'}}
+ }
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))return {ok:false,reason:'Rejected — a directive must be one JSON object.'};
+ var keys=Object.keys(obj);
+ for(var i=0;i<keys.length;i++){if(POUCH_FIELDS.indexOf(keys[i])<0)return {ok:false,reason:'Rejected — unknown field "'+keys[i]+'". Allowed fields: '+POUCH_FIELDS.join(', ')+'.'}}
+ if(POUCH_TYPES.indexOf(obj.type)<0)return {ok:false,reason:'Rejected — unknown directive type "'+String(obj.type)+'". Known types: '+POUCH_TYPES.join(', ')+'.'};
+ if(typeof obj.target!=='string'||!obj.target.trim())return {ok:false,reason:'Rejected — a directive needs a target agent name.'};
+ var a=OC.state.agents.filter(function(x){return x.name.toLowerCase()===String(obj.target).trim().toLowerCase()})[0];
+ if(!a)return {ok:false,reason:'Rejected — no agent named "'+String(obj.target).trim()+'" in the fleet.'};
+ if(typeof obj.planet!=='string'||!obj.planet.trim())return {ok:false,reason:'Rejected — a directive needs a planet.'};
+ var pl=SHIM_PLANETS.filter(function(p){return p.id===String(obj.planet).trim().toLowerCase()})[0];
+ if(!pl)return {ok:false,reason:'Rejected — unknown planet "'+String(obj.planet).trim()+'".'};
+ var resource=null;
+ if(obj.type==='focus_resource'){
+  if(typeof obj.resource!=='string'||POUCH_RESOURCES.indexOf(obj.resource.toLowerCase())<0)return {ok:false,reason:'Rejected — focus_resource needs a resource: ore, fuel, mineral, bio, exotic.'};
+  resource=obj.resource.toLowerCase();
+ }else if(obj.resource!=null){return {ok:false,reason:'Rejected — "resource" only belongs on a focus_resource directive.'}}
+ var priority=5;
+ if(obj.priority!=null){if(typeof obj.priority!=='number'||obj.priority%1!==0||obj.priority<1||obj.priority>10)return {ok:false,reason:'Rejected — priority must be a whole number from 1 to 10.'};priority=obj.priority}
+ var expires=10;
+ if(obj.expires_ticks!=null){if(typeof obj.expires_ticks!=='number'||obj.expires_ticks%1!==0||obj.expires_ticks<1||obj.expires_ticks>100)return {ok:false,reason:'Rejected — expires_ticks must be a whole number from 1 to 100.'};expires=obj.expires_ticks}
+ var note=null;
+ if(obj.note!=null){if(typeof obj.note!=='string')return {ok:false,reason:'Rejected — note must be plain text.'};if(CODE_LIKE.test(obj.note))return {ok:false,reason:'Rejected — the note reads like code, not a note.'};note=obj.note.slice(0,200)}
+ var from=null;
+ if(obj.from!=null){if(typeof obj.from!=='string')return {ok:false,reason:'Rejected — from must be plain text.'};from=obj.from.slice(0,40)}
+ return {ok:true,parsed:{type:obj.type,target:a.name,planet:pl.id,resource:resource,priority:priority,expires_ticks:expires,note:note,from:from}}}
+function importPouchDirective(raw){
+ var v=validatePouchDirective(raw);
+ if(!v.ok){log('flag','✉️ '+v.reason);return v.reason}
+ var e={id:'pouch-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),raw:String(typeof raw==='string'?raw:JSON.stringify(raw)).slice(0,2000),status:'pending',parsed:v.parsed,announced:true};
+ X.inbox=X.inbox||[];X.inbox.push(e);saveInbox();
+ log('sys','✉️ New directive in the pouch — '+v.parsed.type+' for '+v.parsed.target+' on '+WORLD_NAME(v.parsed.planet)+' (awaiting your tap).');
+ radioDispatch('pouch','A directive arrived in the dispatch pouch — '+v.parsed.type+' for '+v.parsed.target+' on '+WORLD_NAME(v.parsed.planet)+'. It does nothing until you approve it.');
+ return 'Directive in the pouch — '+v.parsed.type+' for '+v.parsed.target+' on '+WORLD_NAME(v.parsed.planet)+'. Approve or deny it in OPS+.'}
+function approvePouch(id){
+ var e=(X.inbox||[]).filter(function(x){return x.id===id})[0];
+ if(!e)return 'No directive with that id in the pouch.';
+ if(e.status!=='pending')return 'Already decided — that directive is '+e.status+'.';
+ var cmd=OC.state.agents.filter(function(a){try{return rankOf(a).label==='COMMANDER'}catch(err){return false}})[0];
+ if(!cmd){e.status='rejected';saveInbox();return 'Rejected — no Commander in the fleet to issue it.'}
+ var msg=issueDirective(cmd.name,e.parsed.target,e.parsed.type,e.parsed.planet,e.parsed.resource,e.parsed.priority,e.parsed.expires_ticks,{quiet:true});
+ if(msg.indexOf('📜 ')!==0){e.status='rejected';saveInbox();return 'Rejected — '+msg}
+ e.status='approved';saveInbox();
+ log('sys','✉️ Approved from the pouch — '+e.parsed.type+' for '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+'.');
+ radioDispatch('pouch','Approved — '+cmd.name+' issued '+e.parsed.type+' to '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+'.');
+ return 'Approved — '+e.parsed.type+' for '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+'.'}
+function denyPouch(id){
+ var e=(X.inbox||[]).filter(function(x){return x.id===id})[0];
+ if(!e)return 'No directive with that id in the pouch.';
+ if(e.status!=='pending')return 'Already decided — that directive is '+e.status+'.';
+ e.status='denied';saveInbox();
+ log('sys','✉️ Denied from the pouch — '+e.parsed.type+' for '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+'. Nothing applied.');
+ return 'Denied — nothing applied.'}
+/* Pouch read — once per slow tick. Picks up entries added by any means (paste, file, another tab) and validates them before they exist as proposals. Never executes anything; never announces twice. */
+function aceLinkTick(){
+ var now=Date.now();
+ if(X.aceLinkLastSlow)X.shipLog.tickMs=Math.round((now-X.aceLinkLastSlow)/30);
+ X.aceLinkLastSlow=now;
+ shipLogCompute();
+ var stored=LS('OC7_INBOX',[]);
+ if(!Array.isArray(stored))return;
+ var changed=false;
+ stored.forEach(function(se){
+  if(!se||typeof se!=='object')return;
+  if((X.inbox||[]).filter(function(e){return e.id===se.id})[0])return; /* already in the pouch */
+  var v=null;
+  if(se.status==='pending'&&se.parsed)v=validatePouchDirective(se.parsed);
+  else if(se.raw!=null&&se.status==null)v=validatePouchDirective(se.raw);
+  else return; /* malformed or foreign entry — leave it in storage, do not adopt, do not announce */
+  if(!v.ok)return;
+  var e={id:se.id||('pouch-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),at:se.at||Date.now(),raw:String(se.raw!=null?se.raw:JSON.stringify(se.parsed)).slice(0,2000),status:'pending',parsed:v.parsed,announced:false};
+  X.inbox.push(e);changed=true;
+  log('sys','✉️ New directive in the pouch — '+e.parsed.type+' for '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+' (awaiting your tap).');
+  radioDispatch('pouch','A directive arrived in the dispatch pouch — '+e.parsed.type+' for '+e.parsed.target+' on '+WORLD_NAME(e.parsed.planet)+'. It does nothing until you approve it.');
+  e.announced=true;
+ });
+ if(changed)saveInbox()}
+/* ── Ace Link UI — OPS+ panel. The copy is honest: Ace cannot write here directly; every directive is a proposal until the user approves it. ── */
+function pouchCardHTML(e){
+ var p=e.parsed;
+ return '<div class="card"><div class="row1"><span class="name">✉️ '+esc(p.type)+' → '+esc(p.target)+'</span><span style="font-size:10px;color:var(--amber)">AWAITING YOUR TAP</span></div>'+
+  '<div class="meta">planet: '+esc(WORLD_NAME(p.planet))+(p.resource?' · resource: '+esc(p.resource):'')+' · priority '+p.priority+' · expires in '+p.expires_ticks+' ticks'+(p.from?' · from '+esc(p.from):'')+'</div>'+
+  (p.note?'<div class="meta">“'+esc(p.note)+'”</div>':'')+
+  '<div style="display:flex;gap:5px;margin-top:6px"><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="approve">✅ APPROVE</button><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="deny">✖ DENY</button></div></div>'}
+function aceLinkHTML(){
+ var pend=(X.inbox||[]).filter(function(e){return e.status==='pending'});
+ var decided=(X.inbox||[]).filter(function(e){return e.status!=='pending'});
+ var last=X.aceLinkLast;
+ var out='<div class="sect">📡 ACE LINK — SITREP + DISPATCH POUCH</div>'+
+  '<div class="meta">The Commander sends Ace a SITREP; Ace sends directives back in the pouch. Nothing leaves this device unless you tap SEND. Nothing applies until you tap APPROVE.</div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">'+
+  '<button id="alSend" style="padding:6px 10px;font-size:11px" data-speak="Send a situation report to Ace">📡 SEND SITREP TO ACE</button>'+
+  '<button id="alHear" style="padding:6px 10px;font-size:11px" data-speak="Hear the situation report aloud">🔊 HEAR SITREP</button>'+
+  '<button id="alPaste" style="padding:6px 10px;font-size:11px" data-speak="Paste a directive from Ace into the dispatch pouch">✉️ PASTE DIRECTIVE</button>'+
+  '<button id="alFileBtn" style="padding:6px 10px;font-size:11px" data-speak="Choose a directive file to put in the dispatch pouch">📁 DIRECTIVE FILE</button>'+
+  '<input type="file" id="alFile" accept=".json,text/plain" style="display:none"></div>'+
+  (last?'<div class="meta">Last SITREP: tick '+last.tick+' · '+(last.bytes/1024).toFixed(1)+' KB · via '+last.via+'.</div>':'<div class="meta">No SITREP sent yet.</div>')+
+  '<div class="sect">✉️ DISPATCH POUCH — '+pend.length+' awaiting your tap</div>'+
+  (pend.length?pend.map(function(e){return pouchCardHTML(e)}).join(''):'<div class="meta">Pouch is empty. Ace cannot write here directly — paste a directive Ace drafted, or choose a .json file. Every directive arrives as a proposal; it does nothing until you approve it.</div>')+
+  (decided.length?'<div class="sect">DECIDED — '+decided.length+'</div>'+decided.slice(0,5).map(function(e){return '<div class="meta">✉️ '+esc(e.parsed.type)+' → '+esc(e.parsed.target)+' — '+esc(e.status)+'</div>'}).join(''):'');
+ return out}
+function bindAceLink(){
+ var s=$('alSend');if(s)s.onclick=function(){shareSitrep();renderSuite()};
+ var h=$('alHear');if(h)h.onclick=function(){hearSitrep()};
+ var p=$('alPaste');if(p)p.onclick=function(){var raw=(typeof prompt==='function')?prompt('Paste an Ace directive (JSON):'):null;if(raw==null)return;var m=importPouchDirective(raw);log('sys',m);renderSuite()};
+ var fb=$('alFileBtn');if(fb)fb.onclick=function(){var f=$('alFile');if(f)f.click()};
+ var fi=$('alFile');if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;if(typeof FileReader==='function'){var r=new FileReader();r.onload=function(){var m=importPouchDirective(String(r.result||''));log('sys',m);renderSuite()};r.readAsText(f)}else{log('sys','✉️ This browser cannot read files — paste the directive text instead.')}};
+ var sb=$('suiteBody');if(sb)sb.querySelectorAll('[data-al-act]').forEach(function(b){b.onclick=function(){var m=b.dataset.alAct==='approve'?approvePouch(b.dataset.alId):denyPouch(b.dataset.alId);log('sys',m);renderSuite()}})}
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -4678,6 +4877,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
  voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,on:function(){return X.voiceOn}},
+ acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
