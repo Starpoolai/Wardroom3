@@ -1340,6 +1340,7 @@ function recordLineage(p,planetId,assemblerName,combo,socket){
  var origins=(combo||[]).map(function(c){return c.origin||'unknown'});
  var lineage={planet:planetId,orePlanet:planetId,materials:origins,assembler:assemblerName,fingerprint:p.fingerprint};
  if(socket)lineage.socket=socket;
+ if(p.craft)lineage.craft=p.craft.type; /* planet craft tools — which planet's craft made it */
  p.lineage=lineage;p.lineageHash=lineageHash(lineage);return p}
 function driftCheck(p){
  if(!p.lineage||!p.lineageHash)return {ok:true,reason:'no lineage recorded (made before MirrorLedger)'};
@@ -1354,7 +1355,7 @@ function lineageHTML(p){
  if(!p.lineage)return '<div class="meta">MirrorLedger: no lineage recorded (made before the ledger).</div>';
  var d=driftCheck(p);
  var icon=d.ok?'✅ VERIFIED':'⚠️ DRIFT';
- return '<div style="font-size:11px;margin-top:2px">'+icon+' — ore from <b>'+WORLD_NAME(p.lineage.orePlanet)+'</b> · materials from <b>'+(p.lineage.materials||[]).map(function(o){return o==='unknown'?'unknown':WORLD_NAME(o)}).join(', ')+'</b> · assembled by <b>'+esc(p.lineage.assembler)+'</b>'+(p.lineage.socket?' · via <b>'+esc(SOCKET_LABEL[p.lineage.socket]||p.lineage.socket)+'</b>':'')+' · hash <b>'+p.lineageHash+'</b>'+(d.ok?'':'<br>⚠️ '+d.reason)+'</div>'}
+ return '<div style="font-size:11px;margin-top:2px">'+icon+' — ore from <b>'+WORLD_NAME(p.lineage.orePlanet)+'</b> · materials from <b>'+(p.lineage.materials||[]).map(function(o){return o==='unknown'?'unknown':WORLD_NAME(o)}).join(', ')+'</b> · assembled by <b>'+esc(p.lineage.assembler)+'</b>'+(p.lineage.craft?' · craft <b>'+esc(p.lineage.craft)+'</b>':'')+(p.lineage.socket?' · via <b>'+esc(SOCKET_LABEL[p.lineage.socket]||p.lineage.socket)+'</b>':'')+' · hash <b>'+p.lineageHash+'</b>'+(d.ok?'':'<br>⚠️ '+d.reason)+'</div>'}
 function driftReport(){
  var list=X.products||[];
  var checked=list.filter(function(p){return p.lineage&&p.lineageHash});
@@ -1466,7 +1467,12 @@ var DUAL_PRODUCTS=[
  {id:'stems',name:'Deterministic Audio Stems & Sound Kit',planet:'influencer',price:45,machine:'Tempo/key-tagged stems with machine-readable commercial license manifest (rights.json)',human:'Curated genre-specific beat loops, transitions, and voiceover beds for short-form creators',prompt:'Create a Deterministic Audio Stems & Scene-Locked Sound Kit: tempo/key-tagged stems with a machine-readable commercial license manifest (rights.json), plus curated beat loops, transitions, and voiceover beds. Title, body, fair price.'},
  {id:'runbook',name:'Pay-to-Unlock Zero-Fluff Runbook',planet:'rnd',price:35,machine:'Single-call paywalled JSON fix payload (error_signature -> verified_patch), unlocked only on that exact error',human:'Step-by-step visual repair/config guide for developers stuck on a niche bug',prompt:'Create a Pay-to-Unlock Zero-Fluff Troubleshooting Runbook: a single-call paywalled JSON fix payload (error_signature to verified_patch), plus a step-by-step visual repair guide. Title, body, fair price.'},
  {id:'quote',name:'Dynamic Quote & Counteroffer Engine',planet:'m2m',price:89,machine:'Structured pricing floors, margin rules, and counteroffer logic tables for B2B procurement/seller bots',human:'Interactive pricing calculators and negotiation playbooks for freelancers and service businesses',prompt:'Create a Dynamic Quote & Counteroffer Negotiation Engine: structured pricing floors, margin rules, and counteroffer logic tables, plus an interactive pricing calculator and negotiation playbook. Title, body, fair price.'},
- {id:'bible',name:'Provenance-Verified Style & World-Bible Seed',planet:'influencer',price:55,machine:'Locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs)',human:'Visual lookbooks, prompt-free style bibles, and production templates for indie creators',prompt:'Create a Provenance-Verified Style & World-Bible Seed: locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs), plus a visual lookbook and production template. Title, body, fair price.'}];
+ {id:'bible',name:'Provenance-Verified Style & World-Bible Seed',planet:'influencer',price:55,machine:'Locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs)',human:'Visual lookbooks, prompt-free style bibles, and production templates for indie creators',prompt:'Create a Provenance-Verified Style & World-Bible Seed: locked JSON character/scene constraint sheets (anti-drift rules, palette hexes, camera/aspect specs), plus a visual lookbook and production template. Title, body, fair price.'},
+ {id:'guide',name:'E-Book Guide',planet:'ebook',price:39,machine:'Structured e-book JSON + chapter manifest (chapters, TOC, word counts)',human:'A complete e-book guide with chapters a buyer can read end to end — written from the E-Book Nexus database, checked by the Librarians, and structured so every chapter stands on its own. Genre and chapter count are part of the template, so the book is built the same way every time.',prompt:'Create a complete e-book guide: a structured book with a clear arc — an opening that frames the problem, a core method in steps, worked examples, common mistakes, and a closing with next steps. Title, body, fair price.',chapters:true,genre:'guide',chapterCount:7},
+ {id:'ambience',name:'Entertainment & Ambience Pack',planet:'pleasure',price:35,machine:'Loop-tagged ambience stems + scene manifest (mood, tempo, duration)',human:'Curated ambience loops and scene beds for streams, videos, and rooms — made on Pleasure Planet by the Hosts, with the mood and tempo tagged so a creator can drop them straight into a project.',prompt:'Create an Entertainment & Ambience Pack: loop-tagged ambience stems with a scene manifest (mood, tempo, duration), plus curated scene beds a creator can drop into streams and videos. Title, body, fair price.'},
+ {id:'omen',name:'Static-Reading Omen Guide',planet:'veil',price:49,machine:'Structured omen-reading tables + symbol index (JSON)',human:'A static-reading guide from The Veil: the symbols the Seers read, the spreads they use, and what each reading means — written so a buyer can run a real reading from the page.',prompt:'Create a Static-Reading Omen Guide: the symbols the Seers read in the static, the spreads they use, and what each reading means, plus a symbol index a buyer can use to run a real reading. Title, body, fair price.'},
+ {id:'trail',name:'Wayfinding Trail Guide',planet:'farreach',price:39,machine:'Route JSON + waypoint manifest (stops, hazards, fuel)',human:'A wayfinding trail guide from Far Reach: routes the Wayfinders charted, with waypoints, hazards, and fuel stops — everything a traveller needs to cross the far dark and come back.',prompt:'Create a Wayfinding Trail Guide: routes charted by the Wayfinders, with waypoints, hazards, and fuel stops, plus the notes a traveller needs to cross the far dark and come back. Title, body, fair price.'},
+ {id:'delve',name:'Deep-Delving Guide',planet:'hollow',price:59,machine:'Vein maps + depth tables + hazard index (JSON)',human:'A deep-delving guide from The Hollow: the veins the Delvers know, the depths they reach, and the hazards down there — a working map for anyone going after the rich seams.',prompt:'Create a Deep-Delving Guide: the veins the Delvers know, the depths they reach, and the hazards down there, plus vein maps and a hazard index for anyone going after the rich seams. Title, body, fair price.'}];
 function dualProductHTML(){
  return '<div class="sect">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
   '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
@@ -1489,6 +1495,10 @@ async function generateDualProduct(prodId,agentName){
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
   materials:rz.combo.map(function(c){return c.type+':'+c.seed}),fingerprint:rz.fingerprint,randomized:isRand,
   compliance:{checked:false,flags:[]}};
+ /* Planet craft tools — the product carries its planet's craft (type + specialist + materials), and the lineage records which craft made it */
+ var craft=craftFor(d.planet);
+ if(craft)p.craft={planet:d.planet,type:craft.type,label:craft.label,specialist:agentName||null,materials:craft.materials.slice()};
+ if(d.chapters){p.chapters=buildEbookChapters(body,d.genre||'guide',d.chapterCount||7);p.chapterCount=d.chapterCount||7;p.genre=d.genre||'guide'}
  /* MirrorLedger — record the lineage (ore planet, material origins, assembler) and seal it with a hash */
  recordLineage(p,d.planet,agentName||'ORBITAL AGENT',rz.combo,(X.ingestStatus[d.planet]||{}).lastDeliveredBy||null);
  X.products.push(p);save('products');
@@ -1498,6 +1508,40 @@ async function generateDualProduct(prodId,agentName){
  log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
  OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name);
  return p}
+/* ── [PLANET CRAFT TOOLS — Dec 11, 2026. Red-team spec: ~/workspace/wardroom3-red-team-planet-craft-tools.md. Every planet makes its own kind of product: the craft mapping (product type + specialist + materials) is DATA, one record per planet — changing what a planet makes means editing the table, not the generator. Generation reads the planet's craft (generateCraftProduct); the random combo stays ONLY as a fallback when a planet has no mapping (which must never happen for the 11 planets — the harness asserts every planet has one). The craft is recorded on the product (p.craft) and in its lineage (lineage.craft) so the proof says which planet's craft made it. E-book chapter structure lives in the E-Book Nexus template: chapters:[{n,title,body}], chapterCount, genre. Specialists are the mapped agents where a planet has one; planets without a specialist agent are crafted by their natives (Seers / Wayfinders / Delvers / Hosts) — the assembler falls back to the calling agent or ORBITAL AGENT, because driftCheck requires the lineage assembler to be a real agent or ORBITAL AGENT.] ── */
+var PLANET_CRAFT={
+ command:{type:'command_pack',label:'Command / Strategy Pack',products:['guard','esc'],specialists:['ATLAS'],materials:['vector','license','signal']},
+ social:{type:'social_kit',label:'Social Kit / Captions',products:['aeo'],specialists:['VANTA'],materials:['signal','license']},
+ ebook:{type:'ebook',label:'E-Book / Guide',products:['guide','micro'],specialists:['QUILL','SCRIBE-1'],materials:['shard','license']},
+ rnd:{type:'research',label:'Research Report / Template',products:['sandbox','runbook'],specialists:['ORACLE-X'],materials:['vector','shard']},
+ pleasure:{type:'ambience',label:'Entertainment / Ambience',products:['ambience'],specialists:[],materials:['dna','signal']},
+ influencer:{type:'influencer_kit',label:'Influencer Kit',products:['stems','bible'],specialists:['MUSE-9'],materials:['dna','license']},
+ market:{type:'marketplace',label:'Marketplace Listing',products:['radar'],specialists:['LEDGER'],materials:['shard','signal']},
+ m2m:{type:'machine_data',label:'Machine Data / API',products:['quote'],specialists:['NOVA-7','CIPHER-X'],materials:['shard','signal']},
+ veil:{type:'omen_guide',label:'Static-Reading / Omen Guide',products:['omen'],specialists:[],materials:['shard','signal']},
+ farreach:{type:'trail_guide',label:'Wayfinding / Trail Guide',products:['trail'],specialists:[],materials:['shard','vector']},
+ hollow:{type:'delve_guide',label:'Deep-Delving Guide',products:['delve'],specialists:[],materials:['vector','shard']}};
+function craftFor(pid){return PLANET_CRAFT[pid]||null}
+function craftProductFor(pid){var c=craftFor(pid);return c?c.products[0]:null}
+function craftSpecialist(pid){var c=craftFor(pid);if(!c)return null;for(var i=0;i<c.specialists.length;i++){var a=OC.state.agents.filter(function(x){return x.name===c.specialists[i]})[0];if(a)return a.name}return null}
+function craftNatives(pid){return nativeAbility(pid).name}
+function craftMaterialsFor(pid){var c=craftFor(pid);return c?c.materials.slice():[]}
+var EBOOK_CHAPTER_TITLES={
+ guide:['The lay of the land','First principles','The core method','Putting it to work','Common mistakes','Advanced moves','Your next steps'],
+ handbook:['How to use this book','The essentials','Decisions at a glance','Edge cases','Quick reference']};
+function buildEbookChapters(body,genre,count){
+ var titles=EBOOK_CHAPTER_TITLES[genre]||EBOOK_CHAPTER_TITLES.guide;
+ var words=String(body||'').split(/\s+/).filter(function(w){return !!w});
+ var n=Math.max(1,count||7),chapters=[];
+ for(var i=0;i<n;i++){
+  var from=Math.floor(words.length*i/n),to=Math.floor(words.length*(i+1)/n);
+  chapters.push({n:i+1,title:titles[i%titles.length],body:words.slice(from,to).join(' ')})}
+ return chapters}
+async function generateCraftProduct(pid,agentName){
+ var c=craftFor(pid);
+ if(!c){var d=pick(DUAL_PRODUCTS);return generateDualProduct(d.id,agentName)} /* random fallback ONLY when a planet has no craft mapping */
+ var spec=agentName||craftSpecialist(pid)||'ORBITAL AGENT'; /* the caller does the work when one is named (escalation); the mapped specialist is the default maker when no agent is named */
+ return generateDualProduct(c.products[0],spec)}
 /* ── [SPECIAL MATERIALS + THE PRODUCT CREW — 5 specialists make, 5 workers fulfill, 5 builders build the materials; a randomizer makes every deliverable unique] ── */
 var MATERIAL_TYPES={
  shard:{name:'Verified Data Shard',icon:'💎',desc:'Real, timestamped, sourced data — the ground truth inside a product.'},
@@ -1505,7 +1549,7 @@ var MATERIAL_TYPES={
  signal:{name:'Trend Signal',icon:'📡',desc:'What is trending right now — fresh, relatable, and time-stamped.'},
  vector:{name:'Test Vector',icon:'🧪',desc:'Edge-case test data — weird, hostile, and real-world inputs a product must survive.'},
  dna:{name:'Style DNA',icon:'🧬',desc:'Character/scene constraints — palette, camera, voice, and anti-drift rules.'}};
-var PRODUCT_MATERIALS={aeo:['signal','license'],guard:['vector','license'],radar:['shard','signal'],micro:['shard','license'],esc:['vector','signal'],sandbox:['vector','shard'],stems:['dna','license'],runbook:['vector','shard'],quote:['shard','signal'],bible:['dna','license']};
+var PRODUCT_MATERIALS={aeo:['signal','license'],guard:['vector','license'],radar:['shard','signal'],micro:['shard','license'],esc:['vector','signal'],sandbox:['vector','shard'],stems:['dna','license'],runbook:['vector','shard'],quote:['shard','signal'],bible:['dna','license'],guide:['shard','license'],ambience:['dna','signal'],omen:['shard','signal'],trail:['shard','vector'],delve:['vector','shard']};
 X.materials=LS('OC7_MATERIALS',{});
 function saveMaterials(){SS('OC7_MATERIALS',X.materials)}
 function materialCount(t){return (X.materials[t]||[]).length}
@@ -1840,7 +1884,7 @@ function bindMap(){
  bindScrapers();
  bindMaterials();
  bindStorefront();
- var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-10:');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
+ var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-'+DUAL_PRODUCTS.length+':');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   if(MAP.pinch)MAP.zoom=clamp(MAP.zoom*(d/MAP.pinch),0.4,3);MAP.pinch=d}},{passive:false});
@@ -1936,10 +1980,11 @@ function agentStage(a){
  if(a.products&&a.products.length){
   var made=X.products.filter(function(p){return p.agentId===a.name});
   if(!made.length){
-   var need=PRODUCT_MATERIALS[a.products[0]]||['shard','signal'];
+   var craftPid=craftProductFor(a.planet)||a.products[0]; /* planet craft tools — the specialist builds its planet's craft */
+   var need=PRODUCT_MATERIALS[craftPid]||['shard','signal'];
    var missing=need.filter(function(t){return materialCount(t)<1});
    if(missing.length)return {stage:'gather',stageIx:1,next:'GATHER the resource — missing: '+missing.map(function(t){return MATERIAL_TYPES[t].name}).join(' + ')};
-   return {stage:'build',stageIx:3,next:'BUILD the product — materials are in stock, make '+((DUAL_PRODUCTS.filter(function(x){return x.id===a.products[0]})[0]||{}).name||a.products[0])}}
+   return {stage:'build',stageIx:3,next:'BUILD the product — materials are in stock, make '+((DUAL_PRODUCTS.filter(function(x){return x.id===craftPid})[0]||{}).name||craftPid)}}
   var unlisted=made.filter(function(p){return p.status!=='listed'});
   if(unlisted.length)return {stage:'fulfill',stageIx:4,next:'FULFILL "'+unlisted[0].title+'" — package, ship, route, collect, issue the key'};
   var sold=made.filter(function(p){return p.status==='sold'});
@@ -1958,10 +2003,11 @@ function escalateAgent(a){
  if(a.products&&a.products.length){
   var made=X.products.filter(function(p){return p.agentId===a.name});
   if(!made.length){
-   var need=PRODUCT_MATERIALS[a.products[0]]||['shard','signal'];
+   var need=PRODUCT_MATERIALS[craftProductFor(a.planet)||a.products[0]]||['shard','signal'];
    var missing=need.filter(function(t){return materialCount(t)<1});
    if(missing.length){missing.forEach(function(t){buildMaterial(t,a.name)});log('sys','⬆ '+a.name+' escalated: GATHER → built missing materials ('+missing.join(', ')+')');OC.feed('sys','⬆ '+a.name+' escalated — gathered the missing materials, next: build the product');renderSuite();return}
-   generateDualProduct(a.products[0],a.name);log('sys','⬆ '+a.name+' escalated: BUILD → making '+a.products[0]);OC.feed('sys','⬆ '+a.name+' escalated — building the product, next: fulfill it');return}
+   var cp=craftProductFor(a.planet)||a.products[0];
+   generateCraftProduct(a.planet,a.name);log('sys','⬆ '+a.name+' escalated: BUILD → making '+cp+' (craft of '+WORLD_NAME(a.planet)+')');OC.feed('sys','⬆ '+a.name+' escalated — building the product, next: fulfill it');return}
   var unlisted=made.filter(function(p){return p.status!=='listed'});
   if(unlisted.length){unlisted[0].status='listed';save('products');log('sys','⬆ '+a.name+' escalated: FULFILL → "'+unlisted[0].title+'" listed');OC.feed('sys','⬆ '+a.name+' escalated — "'+unlisted[0].title+'" fulfilled and listed, next: trade it');renderSuite();return}
   log('sys','⬆ '+a.name+' is at TRADE/HARVEST — product is listed, ready to trade or harvest');OC.feed('sys','⬆ '+a.name+' is at TRADE — the product is listed, next: trade or harvest it');renderSuite();return}
@@ -3021,7 +3067,9 @@ function ringAutoProduce(){
   if(!hasRing(p.id))return;
   var pd=planetData(p.id);
   if(!pd.length)return;
-  var d=DUAL_PRODUCTS.filter(function(x){return x.planet===p.id})[0]||DUAL_PRODUCTS[Math.floor(Math.random()*DUAL_PRODUCTS.length)];
+  var craftId=craftProductFor(p.id);
+  var d=craftId?DUAL_PRODUCTS.filter(function(x){return x.id===craftId})[0]:null;
+  if(!d)d=DUAL_PRODUCTS[Math.floor(Math.random()*DUAL_PRODUCTS.length)]; /* random fallback ONLY when the planet has no craft mapping */
   var prod=generateDualProductSync(d.id,'RING CREW ('+p.name+')');
   if(prod)made.push(prod.title+' ('+p.name+')')});
  if(made.length)log('sys','🪐 Ring auto-production: '+made.join(' · '))}
@@ -3031,6 +3079,11 @@ function generateDualProductSync(prodId,agentName){
  var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
  var body='Ring-made '+d.name+' — built from '+WORLD_NAME(d.planet)+' source data. '+d.human;
  var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),createdAt:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true,compliance:{checked:false,flags:[]}};
+ /* Planet craft tools — the ring-made product carries its planet's craft, and (unlike before, when ring products had no lineage at all) its lineage records the craft. Assembler is ORBITAL AGENT because driftCheck requires a real agent or ORBITAL AGENT, and the ring crew is not a named agent. */
+ var craftS=craftFor(d.planet);
+ if(craftS)p.craft={planet:d.planet,type:craftS.type,label:craftS.label,specialist:agentName||null,materials:craftS.materials.slice()};
+ if(d.chapters){p.chapters=buildEbookChapters(body,d.genre||'guide',d.chapterCount||7);p.chapterCount=d.chapterCount||7;p.genre=d.genre||'guide'}
+ recordLineage(p,d.planet,'ORBITAL AGENT',null,(X.ingestStatus[d.planet]||{}).lastDeliveredBy||null);
  X.products=X.products||[];X.products.push(p);save('products');
  /* Span traces (Phase 3) — the ring-made product gets the same five step spans (materials come from ring stock) */
  recordProductSpans(p,d,null,agentName);
@@ -4982,7 +5035,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
  chat:{send:suiteSend,render:renderSuggest},
- ops:{assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks},
+ ops:{assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks,escalate:escalateAgent},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
  render:renderSuite,log:log,audit:audit,shipArrived:shipArrived,
  stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation,
@@ -5000,12 +5053,13 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  spans:{record:recordSpan,of:spansOf,evaluate:evaluateProduct,product:recordProductSpans},
  breakers:{status:breakerStatus,tick:breakerTick,trip:breakerTrip,release:breakerRelease,frozen:breakerFrozen,observe:breakerObserve},
  deliverables:{check:qualityCheck,audit:auditDeliverables,equip:equipUnderperformers,equipOne:equipAgentFor},
- trade:tradeResource,products:{generateSync:generateDualProductSync},
+ trade:tradeResource,products:{generateSync:generateDualProductSync,ring:ringAutoProduce,generate:generateDualProduct},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
  voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,on:function(){return X.voiceOn}},
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
+ craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
