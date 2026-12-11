@@ -116,12 +116,15 @@ var PLANETS=[
  {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null,desc:'Agent-to-agent trading'},
  {id:'veil',name:'The Veil',color:'#7a5cff',orbit:420,speed:.00009,angle:1.8,consumes:null,produces:null,desc:'Hard to reach · rare relics',remote:true},
  {id:'farreach',name:'Far Reach',color:'#00c8b0',orbit:460,speed:.00007,angle:4.6,consumes:null,produces:null,desc:'Very far · ancient artifacts',remote:true},
- {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,desc:'The farthest · legendary finds',remote:true}];
+ {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,desc:'The farthest · legendary finds',remote:true},
+ {id:'assay',name:'The Assay',color:'#ffd700',orbit:540,speed:.00004,angle:1.0,consumes:null,produces:null,desc:'Verification · passports'},
+ {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null,desc:'Rehearsal · scenario packs'},
+ {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null,desc:'Forecasts · sealed packs'}];
 var P={};PLANETS.forEach(function(p){P[p.id]=p});
 var RES={trend:{label:'Trend Array',tag:'TR',base:60},data:{label:'Data Pack',tag:'DA',base:90},ip:{label:'Content IP',tag:'IP',base:180},persona:{label:'Persona Weights',tag:'PW',base:150},demand:{label:'Market Demand',tag:'DM',base:40}};
-var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader'};
-var TASKS={command:[['Allocate fleet resources',3],['Maintenance sweep',3]],social:[['Run content campaign',5],['Amplify viral threads',4]],ebook:[['Produce e-book from data',4],['Edit & format manuscript',5]],rnd:[['Run trend scan sweep',4],['Generate data packs',5]],pleasure:[['Host morale retreat',3],['Prune context windows',4]],influencer:[['Train persona weights',6],['Script influencer reel',4]],market:[['Broker buyer deal',5],['Fulfill pending orders',4]],m2m:[['Package data bundle',3],['Run arbitrage scan',3]]};
-var ASSET_OF={command:'Escalation Router',social:'AEO Storefront Kit',ebook:'Micro-Knowledge Pack',rnd:'Synthetic Test Sandbox',pleasure:'Sound Kit',influencer:'Style & World-Bible Seed',market:'Silent Gap Radar Feed',m2m:'Quote Negotiation Engine'};
+var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader',assay:'Provenance Assayer',proving:'Rehearsal Director',almanac:'Forecast Augur'};
+var TASKS={command:[['Allocate fleet resources',3],['Maintenance sweep',3]],social:[['Run content campaign',5],['Amplify viral threads',4]],ebook:[['Produce e-book from data',4],['Edit & format manuscript',5]],rnd:[['Run trend scan sweep',4],['Generate data packs',5]],pleasure:[['Host morale retreat',3],['Prune context windows',4]],influencer:[['Train persona weights',6],['Script influencer reel',4]],market:[['Broker buyer deal',5],['Fulfill pending orders',4]],m2m:[['Package data bundle',3],['Run arbitrage scan',3]],assay:[['Assay a product for its passport',4],['Weigh and stamp a delivery',5]],proving:[['Stage a rehearsal run',5],['Build a scenario pack',4]],almanac:[['Count the morning ten',4],['Seal a forecast pack',5]]};
+var ASSET_OF={command:'Escalation Router',social:'AEO Storefront Kit',ebook:'Micro-Knowledge Pack',rnd:'Synthetic Test Sandbox',pleasure:'Sound Kit',influencer:'Style & World-Bible Seed',market:'Silent Gap Radar Feed',m2m:'Quote Negotiation Engine',assay:'Provenance Passport',proving:'Rehearsal Report',almanac:'Sealed Forecast Pack'};
 var PERSONAS=[{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},{id:'professor',em:'🧠',name:'Professor',line:'Data precedes decisions.'},{id:'hustler',em:'💸',name:'Hustler',line:'Every tick is revenue.'}];
 var AUTON={1:'Supervised',2:'Semi',3:'Full'};
 var CHAIN_TEXT=PLANETS.filter(function(p){return (p.consumes&&p.consumes.length)||(p.produces&&p.produces.length)}).map(function(p){return p.id+': '+((p.consumes||[]).join('+')||'—')+' → '+((p.produces||[]).join('+')||'sells')}).join('; ');
@@ -1472,7 +1475,10 @@ var DUAL_PRODUCTS=[
  {id:'ambience',name:'Entertainment & Ambience Pack',planet:'pleasure',price:35,machine:'Loop-tagged ambience stems + scene manifest (mood, tempo, duration)',human:'Curated ambience loops and scene beds for streams, videos, and rooms — made on Pleasure Planet by the Hosts, with the mood and tempo tagged so a creator can drop them straight into a project.',prompt:'Create an Entertainment & Ambience Pack: loop-tagged ambience stems with a scene manifest (mood, tempo, duration), plus curated scene beds a creator can drop into streams and videos. Title, body, fair price.'},
  {id:'omen',name:'Static-Reading Omen Guide',planet:'veil',price:49,machine:'Structured omen-reading tables + symbol index (JSON)',human:'A static-reading guide from The Veil: the symbols the Seers read, the spreads they use, and what each reading means — written so a buyer can run a real reading from the page.',prompt:'Create a Static-Reading Omen Guide: the symbols the Seers read in the static, the spreads they use, and what each reading means, plus a symbol index a buyer can use to run a real reading. Title, body, fair price.'},
  {id:'trail',name:'Wayfinding Trail Guide',planet:'farreach',price:39,machine:'Route JSON + waypoint manifest (stops, hazards, fuel)',human:'A wayfinding trail guide from Far Reach: routes the Wayfinders charted, with waypoints, hazards, and fuel stops — everything a traveller needs to cross the far dark and come back.',prompt:'Create a Wayfinding Trail Guide: routes charted by the Wayfinders, with waypoints, hazards, and fuel stops, plus the notes a traveller needs to cross the far dark and come back. Title, body, fair price.'},
- {id:'delve',name:'Deep-Delving Guide',planet:'hollow',price:59,machine:'Vein maps + depth tables + hazard index (JSON)',human:'A deep-delving guide from The Hollow: the veins the Delvers know, the depths they reach, and the hazards down there — a working map for anyone going after the rich seams.',prompt:'Create a Deep-Delving Guide: the veins the Delvers know, the depths they reach, and the hazards down there, plus vein maps and a hazard index for anyone going after the rich seams. Title, body, fair price.'}];
+ {id:'delve',name:'Deep-Delving Guide',planet:'hollow',price:59,machine:'Vein maps + depth tables + hazard index (JSON)',human:'A deep-delving guide from The Hollow: the veins the Delvers know, the depths they reach, and the hazards down there — a working map for anyone going after the rich seams.',prompt:'Create a Deep-Delving Guide: the veins the Delvers know, the depths they reach, and the hazards down there, plus vein maps and a hazard index for anyone going after the rich seams. Title, body, fair price.'},
+ {id:'passport',name:'Provenance Passport',planet:'assay',price:39,machine:'Sealed lineage hash + audit score + span trace + birth tick (JSON)',human:'A live, verifiable birth certificate for a digital product — lineage hash, audit score, span trace, the planet and agent that made it, and the tick it was born, sealed by the Assay. Bring your own product file and the Assay assays it and issues a passport. The Assay certifies quality and provenance, not legality — copyright and licenses are the attestation in the compliance gate, and the passport says so.',prompt:'Create a Provenance Passport: a live, verifiable birth certificate for a digital product — lineage hash, audit score, span trace, maker, and birth tick — plus a plain-language proof page a buyer can check. Say clearly that it certifies quality and provenance, not legality. Title, body, fair price.'},
+ {id:'rehearsal',name:'Rehearsal Report',planet:'proving',price:69,machine:'Scenario pack JSON + one live run report (what broke, what sold)',human:'Rehearse a business decision in a living economy before you make it — a price change, a launch, a rush, a crisis — run through 33 agents and 14 planets and handed back as a report of what broke and what sold. This pack sells scenario templates plus one live run each; truly reproducible rehearsals arrive with Phase 8 seeded RNG, and the report says so.',prompt:'Create a Rehearsal Report: pick one business decision (a price change, a launch, a rush, or a crisis), rehearse it in a living economy, and hand back a report of what broke and what sold — plus a scenario template the buyer can run again. Say clearly this is one live run, not a reproducible simulation. Title, body, fair price.'},
+ {id:'forecast',name:'Sealed Forecast Pack',planet:'almanac',price:29,machine:'Dated sealed forecast JSON + hash + resolution score at The Reckoning',human:'A dated, sealed, scored forecast for a small business — the prediction is hashed and sealed before the outcome, then opened and scored in public at The Reckoning. The product is the forecast plus the proof it was sealed plus the score. Wrong forecasts are printed, not hidden: forecasts are scored, never guaranteed, and the planet’s historical hit rate is printed on the cover.',prompt:'Create a Sealed Forecast Pack: one dated prediction for a small business, sealed with a hash before the outcome, plus a scorecard for when it opens at The Reckoning. Print the historical hit rate on the cover and say clearly the forecast is scored, never guaranteed. Title, body, fair price.'}];
 function dualProductHTML(){
  return '<div class="sect">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
   '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
@@ -1489,7 +1495,7 @@ async function generateDualProduct(prodId,agentName){
  var rz=randomizeMaterials(d.id);
  var isRand=!!(ag&&ag.randomizer);
  var matNote='Materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint+(isRand?' · 🎲 randomized by '+ag.name:'');
- var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet)*(d.planet==='social'?1+0.10*abilityStrength('social'):d.planet==='influencer'?1+0.15*abilityStrength('influencer'):1))),createdAt:Date.now(),status:'listed',
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet)*(d.planet==='social'?1+0.10*abilityStrength('social'):d.planet==='influencer'?1+0.15*abilityStrength('influencer'):1)*(d.planet==='proving'?1+0.10*abilityStrength('proving'):1)*(d.planet==='almanac'?1+0.05*abilityStrength('almanac'):1))),createdAt:Date.now(),status:'listed',
   orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),
   machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
@@ -1508,7 +1514,7 @@ async function generateDualProduct(prodId,agentName){
  log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
  OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name);
  return p}
-/* ── [PLANET CRAFT TOOLS — Dec 11, 2026. Red-team spec: ~/workspace/wardroom3-red-team-planet-craft-tools.md. Every planet makes its own kind of product: the craft mapping (product type + specialist + materials) is DATA, one record per planet — changing what a planet makes means editing the table, not the generator. Generation reads the planet's craft (generateCraftProduct); the random combo stays ONLY as a fallback when a planet has no mapping (which must never happen for the 11 planets — the harness asserts every planet has one). The craft is recorded on the product (p.craft) and in its lineage (lineage.craft) so the proof says which planet's craft made it. E-book chapter structure lives in the E-Book Nexus template: chapters:[{n,title,body}], chapterCount, genre. Specialists are the mapped agents where a planet has one; planets without a specialist agent are crafted by their natives (Seers / Wayfinders / Delvers / Hosts) — the assembler falls back to the calling agent or ORBITAL AGENT, because driftCheck requires the lineage assembler to be a real agent or ORBITAL AGENT.] ── */
+/* ── [PLANET CRAFT TOOLS — Dec 11, 2026. Red-team spec: ~/workspace/wardroom3-red-team-planet-craft-tools.md. Every planet makes its own kind of product: the craft mapping (product type + specialist + materials) is DATA, one record per planet — changing what a planet makes means editing the table, not the generator. Generation reads the planet's craft (generateCraftProduct); the random combo stays ONLY as a fallback when a planet has no mapping (which must never happen for the 14 planets — the harness asserts every planet has one). The craft is recorded on the product (p.craft) and in its lineage (lineage.craft) so the proof says which planet's craft made it. E-book chapter structure lives in the E-Book Nexus template: chapters:[{n,title,body}], chapterCount, genre. Specialists are the mapped agents where a planet has one; planets without a specialist agent are crafted by their natives (Seers / Wayfinders / Delvers / Hosts) — the assembler falls back to the calling agent or ORBITAL AGENT, because driftCheck requires the lineage assembler to be a real agent or ORBITAL AGENT.] ── */
 var PLANET_CRAFT={
  command:{type:'command_pack',label:'Command / Strategy Pack',products:['guard','esc'],specialists:['ATLAS'],materials:['vector','license','signal']},
  social:{type:'social_kit',label:'Social Kit / Captions',products:['aeo'],specialists:['VANTA'],materials:['signal','license']},
@@ -1520,7 +1526,10 @@ var PLANET_CRAFT={
  m2m:{type:'machine_data',label:'Machine Data / API',products:['quote'],specialists:['NOVA-7','CIPHER-X'],materials:['shard','signal']},
  veil:{type:'omen_guide',label:'Static-Reading / Omen Guide',products:['omen'],specialists:[],materials:['shard','signal']},
  farreach:{type:'trail_guide',label:'Wayfinding / Trail Guide',products:['trail'],specialists:[],materials:['shard','vector']},
- hollow:{type:'delve_guide',label:'Deep-Delving Guide',products:['delve'],specialists:[],materials:['vector','shard']}};
+ hollow:{type:'delve_guide',label:'Deep-Delving Guide',products:['delve'],specialists:[],materials:['vector','shard']},
+ assay:{type:'passport',label:'Provenance Passport / Verification Kit',products:['passport'],specialists:['SEAL-1'],materials:['shard','license']},
+ proving:{type:'rehearsal',label:'Rehearsal Report / Scenario Pack',products:['rehearsal'],specialists:['STAGE-1'],materials:['vector','shard']},
+ almanac:{type:'forecast',label:'Sealed Forecast Pack',products:['forecast'],specialists:['AUGER-1'],materials:['signal','shard']}};
 function craftFor(pid){return PLANET_CRAFT[pid]||null}
 function craftProductFor(pid){var c=craftFor(pid);return c?c.products[0]:null}
 function craftSpecialist(pid){var c=craftFor(pid);if(!c)return null;for(var i=0;i<c.specialists.length;i++){var a=OC.state.agents.filter(function(x){return x.name===c.specialists[i]})[0];if(a)return a.name}return null}
@@ -1549,7 +1558,7 @@ var MATERIAL_TYPES={
  signal:{name:'Trend Signal',icon:'📡',desc:'What is trending right now — fresh, relatable, and time-stamped.'},
  vector:{name:'Test Vector',icon:'🧪',desc:'Edge-case test data — weird, hostile, and real-world inputs a product must survive.'},
  dna:{name:'Style DNA',icon:'🧬',desc:'Character/scene constraints — palette, camera, voice, and anti-drift rules.'}};
-var PRODUCT_MATERIALS={aeo:['signal','license'],guard:['vector','license'],radar:['shard','signal'],micro:['shard','license'],esc:['vector','signal'],sandbox:['vector','shard'],stems:['dna','license'],runbook:['vector','shard'],quote:['shard','signal'],bible:['dna','license'],guide:['shard','license'],ambience:['dna','signal'],omen:['shard','signal'],trail:['shard','vector'],delve:['vector','shard']};
+var PRODUCT_MATERIALS={aeo:['signal','license'],guard:['vector','license'],radar:['shard','signal'],micro:['shard','license'],esc:['vector','signal'],sandbox:['vector','shard'],stems:['dna','license'],runbook:['vector','shard'],quote:['shard','signal'],bible:['dna','license'],guide:['shard','license'],ambience:['dna','signal'],omen:['shard','signal'],trail:['shard','vector'],delve:['vector','shard'],passport:['shard','license'],rehearsal:['vector','shard'],forecast:['signal','shard']};
 X.materials=LS('OC7_MATERIALS',{});
 function saveMaterials(){SS('OC7_MATERIALS',X.materials)}
 function materialCount(t){return (X.materials[t]||[]).length}
@@ -1573,19 +1582,22 @@ function randomizeMaterials(prodId){
  var fp=combo.map(function(c){return c.seed}).join('-')+'-'+Math.random().toString(36).slice(2,6);
  return {combo:combo,twist:twist,fingerprint:fp}}
 var PRODUCT_CREW=[
- /* 5 SPECIALISTS — they make the 10 dual-format products (2 each) */
+ /* 8 SPECIALISTS — they make the 18 dual-format products (Phase 3.6b adds SEAL-1, STAGE-1, AUGER-1) */
  {name:'AEO-1',persona:'professor',roleKey:'social',planet:'social',rank:'specialist',job:'Makes AEO Storefront Kits + Escalation Routers',products:['aeo','esc'],randomizer:true},
  {name:'GUARD-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'specialist',job:'Makes Guardrail Packs + Test Sandboxes',products:['guard','sandbox'],randomizer:true},
  {name:'RADAR-1',persona:'renegade',roleKey:'market',planet:'market',rank:'specialist',job:'Makes Silent Gap Radar Feeds + Micro-Knowledge Packs',products:['radar','micro'],randomizer:false},
  {name:'BEAT-1',persona:'hustler',roleKey:'influencer',planet:'influencer',rank:'specialist',job:'Makes Audio Stems + Style & World-Bible Seeds',products:['stems','bible'],randomizer:true},
  {name:'DEAL-1',persona:'professor',roleKey:'m2m',planet:'m2m',rank:'specialist',job:'Makes Quote Engines + Troubleshooting Runbooks',products:['quote','runbook'],randomizer:false},
+ {name:'SEAL-1',persona:'professor',roleKey:'assay',planet:'assay',rank:'specialist',job:'Makes Provenance Passports + verification kits',products:['passport'],randomizer:false},
+ {name:'STAGE-1',persona:'professor',roleKey:'proving',planet:'proving',rank:'specialist',job:'Builds Rehearsal Reports + scenario packs',products:['rehearsal'],randomizer:false},
+ {name:'AUGER-1',persona:'professor',roleKey:'almanac',planet:'almanac',rank:'specialist',job:'Writes Sealed Forecast Packs + sealed dossiers',products:['forecast'],randomizer:false},
  /* 5 WORKERS — they work the products: package, deliver, collect */
  {name:'PACK-1',persona:'hustler',roleKey:'market',planet:'market',rank:'worker',job:'Packages products for delivery',products:[],randomizer:false},
  {name:'SHIP-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Ships and delivers products to buyers',products:[],randomizer:false},
  {name:'ROUTE-1',persona:'renegade',roleKey:'m2m',planet:'m2m',rank:'worker',job:'Routes products to agents and human buyers',products:[],randomizer:false},
  {name:'LEDGER-2',persona:'professor',roleKey:'market',planet:'market',rank:'worker',job:'Collects Orbitals and logs every sale',products:[],randomizer:false},
  {name:'KEY-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Issues keys, links, and unlocks for pay-to-unlock products',products:[],randomizer:false},
- /* 5 MORE WORKERS — second shift (Dec 11, 2026): 2 per fulfillment stage so fulfillment never stalls, and it scales when rings auto-produce. Total agents now 30 (10 original + 5 Specialists + 5 Builders + 10 Workers); the brain cap is a clean 9 per brain. */
+ /* 5 MORE WORKERS — second shift (Dec 11, 2026): 2 per fulfillment stage so fulfillment never stalls, and it scales when rings auto-produce. Total agents now 33 (8 originals + 8 Specialists + 5 Builders + 10 Workers + 2 brain-generated); the brain cap is a clean 9 per brain. */
  {name:'PACK-2',persona:'renegade',roleKey:'market',planet:'market',rank:'worker',job:'Packages products for delivery (second shift)',products:[],randomizer:false},
  {name:'SHIP-2',persona:'hustler',roleKey:'command',planet:'command',rank:'worker',job:'Ships and delivers products to buyers (second shift)',products:[],randomizer:false},
  {name:'ROUTE-2',persona:'diplomat',roleKey:'m2m',planet:'m2m',rank:'worker',job:'Routes products to agents and human buyers (second shift)',products:[],randomizer:false},
@@ -1735,12 +1747,15 @@ var SHIM_PLANETS=[
  {id:'m2m',name:'M2M Exchange',color:'#ff5533',orbit:370,speed:.00012,angle:3.4,consumes:null,produces:null},
  {id:'veil',name:'The Veil',color:'#7a5cff',orbit:420,speed:.00009,angle:1.8,consumes:null,produces:null,remote:true},
  {id:'farreach',name:'Far Reach',color:'#00c8b0',orbit:460,speed:.00007,angle:4.6,consumes:null,produces:null,remote:true},
- {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,remote:true}];
+ {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,remote:true},
+ {id:'assay',name:'The Assay',color:'#ffd700',orbit:540,speed:.00004,angle:1.0,consumes:null,produces:null},
+ {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null},
+ {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null}];
 SHIM_PLANETS.forEach(function(p){p.angle+=Math.random()*6.28});
 var byId={};SHIM_PLANETS.forEach(function(p){byId[p.id]=p});
 /* ── [MAP ENGINE — zoom · pan · collapsible systems · droppable planets · corner HUD] ── */
 var MAP={zoom:1,px:0,py:0,collapsed:{inner:false,outer:false},offsets:LS('OC7_OFFSETS',{}),drag:null,pinch:null,loop:null};
-var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']}];
+var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']},{id:'new',name:'NEW WORLDS',ids:['assay','proving','almanac']}];
 function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1})[0]||null}
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
@@ -2675,6 +2690,7 @@ function qualityCheck(p){
  var pl=d?d.planet:null;
  if(pl==='rnd')score+=Math.round(10*abilityStrength('rnd'));
  if(pl==='ebook')score+=Math.round(5*abilityStrength('ebook'));
+ if(pl==='assay')score+=Math.round(2*abilityStrength('assay')); /* Phase 3.6b — Assayers weigh everything: +2 audit, Influence-scaled */
  /* Negotiation training (Phase 1) — the assembler's +5 audit, scaled by proficiency */
  var _ag=null;
  if(p.lineage&&p.lineage.assembler&&p.lineage.assembler!=='ORBITAL AGENT')_ag=OC.state.agents.filter(function(x){return x.name===p.lineage.assembler})[0];
@@ -3112,8 +3128,8 @@ function bindOrbit(pid){
  var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
  var rg=$('obRing');if(rg)rg.onclick=function(){var m=buildRing(pid);if(m)log('sys',m);renderSuite()}}
 /* ── [NATIVE DUAL TRACKER + SPECIAL ABILITIES + PLANET WEB SCRAPERS — Dec 11, 2026. User: "we need some type of native dual tracker system where the inflection of the natives go up and low and I want different planets to have different amounts and every native of that planet have a special related ability to help the agents" and "the planets to me supposed to be the web scrapers." DUAL TRACKER: two numbers per planet, both going up and down — (1) Population (how many natives live there; different per planet) and (2) Goodwill (the "inflection," 0–100). Influence = goodwill × population ÷ max population (0–100) — how much the natives actually help. Population grows when goodwill ≥ 80 (they thrive, more arrive) and shrinks when goodwill < 20 or over-resourced (they leave/hide). SPECIAL ABILITY: every planet's natives have one unique ability that helps agents, and its strength scales with Influence. PLANET WEB SCRAPERS: the planets ARE web scrapers — they pull real data from the web into their databases (each planet has fixed scrape topics by theme). The merchants/scavengers are a DIFFERENT kind — universe scrapers (they roam between planets, trade, find lost stuff). The Baby AI is the planet's brain/refiner: it turns raw scraped material into product-ready material. Pipeline: planet scrapes web → Baby AI refines → agents build → workers fulfill → merchants/scavengers trade → owner harvests. HONEST LIMIT: on a static page the scrape uses the available search tool (Wikipedia summaries) — real and current, but not a full crawl of arbitrary sites (that needs a backend).] ── */
-var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4};
-var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8};
+var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4,assay:6,proving:8,almanac:5};
+var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8,assay:12,proving:15,almanac:10};
 X.nativePop=LS('OC7_NATIVEPOP',{});
 X.lastScrape=LS('OC7_LASTSCRAPE',{});
 function saveNativePop(){SS('OC7_NATIVEPOP',X.nativePop)}
@@ -3134,7 +3150,10 @@ var NATIVE_ABILITY={
  m2m:{name:'Brokers',icon:'💼',desc:'They find better buyers — selling a resource here pays +2 Orbitals and +1 token extra.'},
  veil:{name:'Seers',icon:'👁️',desc:'They know where things hide — artifacts are +10% easier to find here.'},
  farreach:{name:'Wayfinders',icon:'🧭',desc:'They guide ships in — fuel to fly here costs 20% less.'},
- hollow:{name:'Delvers',icon:'⛏️',desc:'They know the rich veins — resources regenerate +2 extra per tick here.'}};
+ hollow:{name:'Delvers',icon:'⛏️',desc:'They know the rich veins — resources regenerate +2 extra per tick here.'},
+ assay:{name:'Assayers',icon:'⚖️',desc:'They weigh everything — products refined here score +2 on audit.'},
+ proving:{name:'Understudies',icon:'🎭',desc:'They rehearse everything — scenario packs made here produce +10%.'},
+ almanac:{name:'Forecasters',icon:'🔮',desc:'They count everything — forecast packs made here sell for +5%.'}};
 function nativeAbility(pid){return NATIVE_ABILITY[pid]||{name:'Helpers',icon:'🤝',desc:'They help the agents.'}}
 /* population drift — called every tick: thrive when treated well, leave when mistreated */
 function nativePopTick(){
@@ -3161,7 +3180,10 @@ var SCRAPE_TOPICS={
  m2m:['AI market data','API pricing','agent tools'],
  veil:['rare artifacts','mystery','hidden knowledge'],
  farreach:['frontier exploration','remote outposts','long-haul travel'],
- hollow:['rare minerals','deep mining','hidden resources']};
+ hollow:['rare minerals','deep mining','hidden resources'],
+ assay:['verification standards','audit methods','provenance tech','certification news'],
+ proving:['scenario planning','business simulations','rehearsal methods','what-if analysis'],
+ almanac:['market forecasts','trend predictions','demand signals','price movements']};
 async function scrapeNow(pid){
  /* Phase 3.6 — SCRAPE NOW runs the socket chain (primary → fallback), not the old single-path resupply. */
  var r=await ingestNow(pid);
@@ -3199,11 +3221,11 @@ function bindScraper(pid){
   X.relayUrl=String(u).trim();saveRelayUrl();
   log('sys','🔗 Relay URL '+(X.relayUrl?'set — Relay systems can fetch on demand now.':'cleared — Relay systems fall back to Direct / Robot.'));
   renderSuite()}}
-/* ── [PHASE 3.6 — MODULAR WEB INGEST: THREE SOCKETS (Direct / Robot / Relay), Dec 11, 2026. User: "keep it modular, do all three for backups — stations and planets each get a different way to get information, each socket inside one of the systems we already have — that will help brain diversity." Three sockets: DIRECT (the page fetches a CORS-open API straight from the browser — Wikipedia REST is the big one; works today, zero setup, live, free; only sites that allow it), ROBOT (a scheduled GitHub Action, hourly, fetches the web and writes data/web-ingest.json into the repo; the page reads that file — fetches anything public, no server, no bill; snapshot-only, hourly freshness), RELAY (a Cloudflare Worker, free tier, fetches any public page on demand — most flexible; needs the user's Cloudflare account + deploy; the user deploys it himself, Ace never deploys). Every planet (11) and every Dashboard station (7) gets a socket setting — its PRIMARY ingest method — in its own record, changeable in the UI via a socket picker. Default spread even 6/6/6 across 18 systems. Fallback chain: primary → next → last, in fixed order Direct → Robot → Relay; delivery is logged with which socket actually delivered it. Every scraped database item records its socket (MirrorLedger lineage carries it). Brain diversity: each planet's Baby AI refines what ITS socket brought in — the brains don't all read the same web. If one channel goes down or gets fed bad info, it can only reach systems on its socket. HONEST LIMITS: a static page cannot crawl arbitrary sites (browser CORS) — Direct only reaches CORS-open APIs; Robot is a snapshot (hourly); Relay does not exist until the user deploys the Worker — until then Relay systems fall back to Direct/Robot and the UI says so. Per-planet scrape topics stay as they are — sockets change HOW info arrives, not WHAT each planet looks for. No spine changes: ingest runs in spineSlow as one guarded rotation call; network work is async and never blocks the 1-second tick.] ── */
+/* ── [PHASE 3.6 — MODULAR WEB INGEST: THREE SOCKETS (Direct / Robot / Relay), Dec 11, 2026. User: "keep it modular, do all three for backups — stations and planets each get a different way to get information, each socket inside one of the systems we already have — that will help brain diversity." Three sockets: DIRECT (the page fetches a CORS-open API straight from the browser — Wikipedia REST is the big one; works today, zero setup, live, free; only sites that allow it), ROBOT (a scheduled GitHub Action, hourly, fetches the web and writes data/web-ingest.json into the repo; the page reads that file — fetches anything public, no server, no bill; snapshot-only, hourly freshness), RELAY (a Cloudflare Worker, free tier, fetches any public page on demand — most flexible; needs the user's Cloudflare account + deploy; the user deploys it himself, Ace never deploys). Every planet (14) and every Dashboard station (7) gets a socket setting — its PRIMARY ingest method — in its own record, changeable in the UI via a socket picker. Default spread even 7/7/7 across 21 systems. Fallback chain: primary → next → last, in fixed order Direct → Robot → Relay; delivery is logged with which socket actually delivered it. Every scraped database item records its socket (MirrorLedger lineage carries it). Brain diversity: each planet's Baby AI refines what ITS socket brought in — the brains don't all read the same web. If one channel goes down or gets fed bad info, it can only reach systems on its socket. HONEST LIMITS: a static page cannot crawl arbitrary sites (browser CORS) — Direct only reaches CORS-open APIs; Robot is a snapshot (hourly); Relay does not exist until the user deploys the Worker — until then Relay systems fall back to Direct/Robot and the UI says so. Per-planet scrape topics stay as they are — sockets change HOW info arrives, not WHAT each planet looks for. No spine changes: ingest runs in spineSlow as one guarded rotation call; network work is async and never blocks the 1-second tick.] ── */
 var SOCKETS=['direct','robot','relay'];
 var SOCKET_LABEL={direct:'Direct',robot:'Robot',relay:'Relay'};
 var SOCKET_ORDER=['direct','robot','relay'];
-var DEFAULT_SOCKETS={command:'direct',ebook:'direct',rnd:'direct',m2m:'direct',social:'robot',market:'robot',veil:'robot',farreach:'robot',pleasure:'relay',influencer:'relay',hollow:'relay'};
+var DEFAULT_SOCKETS={command:'direct',ebook:'direct',rnd:'direct',m2m:'direct',social:'robot',market:'robot',veil:'robot',farreach:'robot',pleasure:'relay',influencer:'relay',hollow:'relay',assay:'direct',proving:'robot',almanac:'relay'};
 var DEFAULT_STATION_SOCKETS={shield:'direct',helper:'direct',gateway:'robot',inbox:'robot',sprout:'relay',helm:'relay',rocket:'relay'};
 var ROBOT_STALE_MS=3*60*60*1000; /* robot file older than 3h = stale — the hourly Action missed runs, so fall back */
 var ROBOT_URL='data/web-ingest.json';
@@ -3414,7 +3436,10 @@ var PLANET_RES_PROFILE={
  m2m:{ore:70,fuel:85,mineral:90,bio:35,exotic:55},
  veil:{ore:25,fuel:40,mineral:45,bio:30,exotic:95},
  farreach:{ore:90,fuel:85,mineral:55,bio:45,exotic:60},
- hollow:{ore:90,fuel:40,mineral:60,bio:30,exotic:90}};
+ hollow:{ore:90,fuel:40,mineral:60,bio:30,exotic:90},
+ assay:{ore:55,fuel:50,mineral:95,bio:60,exotic:50},
+ proving:{ore:95,fuel:70,mineral:60,bio:45,exotic:50},
+ almanac:{ore:45,fuel:50,mineral:60,bio:55,exotic:95}};
 X.planetRes=LS('OC7_PLANETRES',{});
 function savePlanetRes(){SS('OC7_PLANETRES',X.planetRes)}
 function seedPlanetRes(pid){
@@ -3487,7 +3512,10 @@ var NATIVE_CRAVING={
  m2m:{res:'bio',from:'social',fromName:'Social Media Hub'},
  veil:{res:'ore',from:'hollow',fromName:'The Hollow'},
  farreach:{res:'exotic',from:'rnd',fromName:'R&D Laboratory'},
- hollow:{res:'fuel',from:'market',fromName:'Consumer Market'}};
+ hollow:{res:'fuel',from:'market',fromName:'Consumer Market'},
+ assay:{res:'fuel',from:'m2m',fromName:'M2M Exchange'},
+ proving:{res:'mineral',from:'hollow',fromName:'The Hollow'},
+ almanac:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'}};
 X.natives=LS('OC7_NATIVES',{});
 function saveNatives(){SS('OC7_NATIVES',X.natives)}
 function seedNatives(pid){
@@ -4367,7 +4395,7 @@ function spineTelemetry(){
  var snap={tick:tickNow(),agents:OC.state.agents.length,treasury:OC.state.credits,planets:{}};
  SHIM_PLANETS.forEach(function(p){var nv=natives(p.id);snap.planets[p.id]={goodwill:nv.goodwill}});
  X.telemetry=snap;return snap}
-/* ── [PHASE 3.5 — NATIVE CREW CHEMISTRY + AGENT HISTORY & LORE + OVERDRIVE STORY ENGINE, Dec 11, 2026. Chemistry: 11 planets → 55 unordered pairs, deterministic hash of the sorted pair (salted djb2 over 'crew:a:b'), 0–17 SYNERGY (+15% production, 10% bonding chance), 18–44 FRICTION (25% spat per slow tick: −10% production, natives delegate to a Worker or the task stalls), 45–99 NEUTRAL. Only mixed crews (2+ planet origins) are affected. Spread measured at build: 9 synergy / 15 friction / 31 neutral — the design target. Production effect flows through orbitBonus (product value) and nativeTaskTick resource yields (fractional banking). Lore: bonds grow only from REAL shared events (flight, bounty, directive, handoff, treaty, 10+ ticks co-located); nothing before reactivation is invented. Entries are written by the Overdrive generator below — deterministic template assembly from a 5-bullet State Delta, no LLM, no fetch, works offline. All lore/chemistry surfaces carry data-speak.] ── */
+/* ── [PHASE 3.5 — NATIVE CREW CHEMISTRY + AGENT HISTORY & LORE + OVERDRIVE STORY ENGINE, Dec 11, 2026. Chemistry: 14 planets → 91 unordered pairs, deterministic hash of the sorted pair (salted djb2 over 'crew:a:b'), 0–17 SYNERGY (+15% production, 10% bonding chance), 18–44 FRICTION (25% spat per slow tick: −10% production, natives delegate to a Worker or the task stalls), 45–99 NEUTRAL. Only mixed crews (2+ planet origins) are affected. Spread measured at build (Phase 3.6b): 16 synergy / 31 friction / 44 neutral — the design target. Production effect flows through orbitBonus (product value) and nativeTaskTick resource yields (fractional banking). Lore: bonds grow only from REAL shared events (flight, bounty, directive, handoff, treaty, 10+ ticks co-located); nothing before reactivation is invented. Entries are written by the Overdrive generator below — deterministic template assembly from a 5-bullet State Delta, no LLM, no fetch, works offline. All lore/chemistry surfaces carry data-speak.] ── */
 function chemHash(a,b){var s='crew:'+[a,b].sort().join(':');var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0)%100}
 function chemStanding(a,b){if(a===b)return 'NEUTRAL';var s=chemHash(a,b);return s<=17?'SYNERGY':(s<=44?'FRICTION':'NEUTRAL')}
 function chemBandOf(score){return score<=17?'SYNERGY':(score<=44?'FRICTION':'NEUTRAL')}
@@ -4906,7 +4934,7 @@ function bindAceLink(){
  var fb=$('alFileBtn');if(fb)fb.onclick=function(){var f=$('alFile');if(f)f.click()};
  var fi=$('alFile');if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;if(typeof FileReader==='function'){var r=new FileReader();r.onload=function(){var m=importPouchDirective(String(r.result||''));log('sys',m);renderSuite()};r.readAsText(f)}else{log('sys','✉️ This browser cannot read files — paste the directive text instead.')}};
  var sb=$('suiteBody');if(sb)sb.querySelectorAll('[data-al-act]').forEach(function(b){b.onclick=function(){var m=b.dataset.alAct==='approve'?approvePouch(b.dataset.alId):denyPouch(b.dataset.alId);log('sys',m);renderSuite()}})}
-/* ── [PERSONA SYSTEM — unique task-driven personas, Dec 11, 2026. User: "All the agents need uniquely task driven personas that work well with each other. Or by themselves. Some agents inherit two personas... worker personas... government administrator personas of whatever that world is whoever governing that world." Red-team spec: ~/workspace/wardroom3-red-team-personas.md. Design: personas are DATA, composed deterministically from job + roleKey + planet + rank — hand-written flavor ONLY for the 8 originals + the 5 product specialists. Dual personas: SOME agents only, where the job genuinely spans two domains (LEDGER brokers deals AND logs sales; KEY-1 issues keys AND links). DEVIATION FROM THE SPEC (checked against the code): the spec says the secondary lives in the existing empty traits[] — but traits[] is NOT empty, it is the BLOCK-trait array (BURNOUT / SUPPLY_BLOCKED: pushed at the block check, wiped by clearTraits, rendered on agent cards as a ☣ block marker). Putting a persona id in traits[] would display it as a block trait and lose it on the next pleasure retreat. So the secondary is computed deterministically from a name-keyed DUAL_SECONDARY map instead — same result every time, no state, no persistence issue; the harness asserts dual agents have exactly 2 and everyone else exactly 1. Personas DESCRIBE the existing chemistry, never re-derive it: worksWellWith / clashesWith are generated FROM chemStanding, so a synergy pair's personas say they click and a friction pair's say they clash — never the opposite (harness asserts this on all 55 planet pairs). Worker personas attach to the ROLE (task x rank, 12 records); government admin personas are hand-written from the decisions doc (government table + dignitary names — never invented). Tap-to-hear: VOICE_OVERRIDES.agent prepends the persona line, then the facts plain. No new state key — persona assignments are derived from agent data. No new rank, currency, spine change, or scoring change.] ── */
+/* ── [PERSONA SYSTEM — unique task-driven personas, Dec 11, 2026. User: "All the agents need uniquely task driven personas that work well with each other. Or by themselves. Some agents inherit two personas... worker personas... government administrator personas of whatever that world is whoever governing that world." Red-team spec: ~/workspace/wardroom3-red-team-personas.md. Design: personas are DATA, composed deterministically from job + roleKey + planet + rank — hand-written flavor ONLY for the 8 originals + the 5 product specialists. Dual personas: SOME agents only, where the job genuinely spans two domains (LEDGER brokers deals AND logs sales; KEY-1 issues keys AND links). DEVIATION FROM THE SPEC (checked against the code): the spec says the secondary lives in the existing empty traits[] — but traits[] is NOT empty, it is the BLOCK-trait array (BURNOUT / SUPPLY_BLOCKED: pushed at the block check, wiped by clearTraits, rendered on agent cards as a ☣ block marker). Putting a persona id in traits[] would display it as a block trait and lose it on the next pleasure retreat. So the secondary is computed deterministically from a name-keyed DUAL_SECONDARY map instead — same result every time, no state, no persistence issue; the harness asserts dual agents have exactly 2 and everyone else exactly 1. Personas DESCRIBE the existing chemistry, never re-derive it: worksWellWith / clashesWith are generated FROM chemStanding, so a synergy pair's personas say they click and a friction pair's say they clash — never the opposite (harness asserts this on all 91 planet pairs). Worker personas attach to the ROLE (task x rank, 12 records); government admin personas are hand-written from the decisions doc (government table + dignitary names — never invented). Tap-to-hear: VOICE_OVERRIDES.agent prepends the persona line, then the facts plain. No new state key — persona assignments are derived from agent data. No new rank, currency, spine change, or scoring change.] ── */
 var PERSONA_BASE={
  diplomat:{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},
  renegade:{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},
@@ -5006,7 +5034,10 @@ var ADMIN_PERSONAS={
  m2m:{government:'Communism',dignitary:'First Secretary Factor One',style:'Communism — the machines share every price.',line:'The machines share everything — state your rate, and the handshake holds.'},
  veil:{government:'Tribal Council',dignitary:'Chief Speaker Mother Static',style:'Tribal Council — the Seers read the static, the chiefs decide.',line:'The Seers read the static. Ask in a whisper — and never ask what they saw.'},
  farreach:{government:'Monarchy',dignitary:'King Hale and Queen Wren the Far-Sighted',style:'Monarchy — the crown keeps the beacons burning.',line:'The beacons burn for every traveler — water first, questions later.'},
- hollow:{government:'Tribal Council',dignitary:'Chief Speaker Chief Stone',style:'Tribal Council — the crews descend, the deep listens.',line:'The deep hears everything — speak kindly down the shaft, and give back what you take.'}};
+ hollow:{government:'Tribal Council',dignitary:'Chief Speaker Chief Stone',style:'Tribal Council — the crews descend, the deep listens.',line:'The deep hears everything — speak kindly down the shaft, and give back what you take.'},
+ assay:{government:'Democracy',dignitary:'Speaker Verity the True',style:'Democracy — the standard is whatever the assayers agree it is.',line:'Nothing is sold unweighed — bring it to the scale, and the scale will speak.'},
+ proving:{government:'Hybrid',dignitary:'Guildmaster-Chair Marlowe the Director',style:'Hybrid — the directors’ guild and the elected council share the stage.',line:'Run it once before you do it for real — the stage forgives what the market will not.'},
+ almanac:{government:'Monarchy',dignitary:'King Orin the Far-Seeing and Queen Mira the True Count',style:'Monarchy — the King reads the stars, the Queen reads the market.',line:'We seal what we say and score ourselves in public — wrong forecasts are printed, not hidden.'}};
 function adminPersona(pid){return ADMIN_PERSONAS[pid]||null}
 /* DESCRIBE additions — native worker + government admin, generated from live state. */
 DESCRIBE.native=function(id){
