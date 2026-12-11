@@ -645,7 +645,7 @@ var X={cfg:LS('OC7_CFG',{model:'gemini-2.0-flash',autoCap:25,style:'tactical'}),
  chats:LS('OC7_CHATS',{}),hist:LS('OC7_HIST',[]),quirks:LS('OC7_QUIRKS',{}),
  grants:LS('OC7_GRANTS',{}),rep:LS('OC7_REP',{}),since:LS('OC7_SINCE',{}),
  products:LS('OC7_PRODUCTS',[]),ledger:LS('OC7_LEDGER',[]),audit:LS('OC7_AUDIT',[]),
- acts:LS('OC7_ACTS',[]),feedPause:false,feedFilter:{},feedSearch:'',tab:'roster',batch:[]};
+ acts:LS('OC7_ACTS',[]),feedPause:false,feedFilter:{},feedSearch:'',tab:'roster',batch:[],commsFilter:'all'};
 function save(k){SS('OC7_'+k.toUpperCase(),X[k])}
 function log(type,text){X.acts.unshift({t:new Date().toLocaleTimeString(),type:type,text:String(text)});if(X.acts.length>150)X.acts.pop();save('acts')}
 function audit(agentId,rule,verdict,detail){X.audit.unshift({ts:Date.now(),agentId:agentId,rule:rule,verdict:verdict,detail:String(detail)});if(X.audit.length>200)X.audit.pop();save('audit')}
@@ -2030,6 +2030,7 @@ function feedHTML(){
  var list=OC.state.feed.filter(function(e){return (!X.feedFilter[e.type])&&(!q||e.text.toLowerCase().indexOf(q)>-1)});
  return '<div class="sect">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
   spineHTML()+
+  commsHTML()+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
@@ -2040,7 +2041,8 @@ function feedHTML(){
 function bindFeed(){
  $('feedSearch').oninput=function(){X.feedSearch=this.value;renderSuite()};
  $('feedPause').onclick=function(){X.feedPause=!X.feedPause;log('sys','Feed '+(X.feedPause?'paused':'resumed'));renderSuite()};
- $('suiteBody').querySelectorAll('[data-ft]').forEach(function(b){b.onclick=function(){X.feedFilter[b.dataset.ft]=!X.feedFilter[b.dataset.ft];renderSuite()}})}
+ $('suiteBody').querySelectorAll('[data-ft]').forEach(function(b){b.onclick=function(){X.feedFilter[b.dataset.ft]=!X.feedFilter[b.dataset.ft];renderSuite()}});
+ $('suiteBody').querySelectorAll('[data-cf]').forEach(function(b){b.onclick=function(){X.commsFilter=b.dataset.cf;renderSuite()}})}
 /* ── [CHAT TAB] ── */
 function chatHTML(){
  return '<div class="sect">CHAT+ — suite agents · history · command autocomplete</div>'+
@@ -3088,7 +3090,7 @@ function rpTick(){
  /* visits decay so over-resourcing can recover */
  Object.keys(X.planetVisits).forEach(function(pid){if(X.planetVisits[pid]>0)X.planetVisits[pid]--;saveVisits()});
  rpLog('tick',Math.round(ent*100),'Resident Point tick — Fibonacci step '+RP.step+', entropy '+(ent>=0?'+':'')+Math.round(ent*100)+'% (90% deterministic baseline, 10% bounded variance)');
- if(Math.abs(ent)>=0.08){log('sys','🌀 Resident Point shift — Fibonacci step '+RP.step+', market entropy '+(ent>=0?'+':'')+Math.round(ent*100)+'%: fuel prices drift, some resources scarcer, some richer.');OC.feed('sys','🌀 Resident Point shift — the market just moved '+(ent>=0?'+':'')+Math.round(ent*100)+'% (Fibonacci step '+RP.step+'). Check your planets.')}
+ if(Math.abs(ent)>=0.08){RP.spikeTick=tickNow();/* Phase 2: an RP spike degrades comms for this tick + the next */log('sys','🌀 Resident Point shift — Fibonacci step '+RP.step+', market entropy '+(ent>=0?'+':'')+Math.round(ent*100)+'%: fuel prices drift, some resources scarcer, some richer.');OC.feed('sys','🌀 Resident Point shift — the market just moved '+(ent>=0?'+':'')+Math.round(ent*100)+'% (Fibonacci step '+RP.step+'). Check your planets.')}
  return ent}
 /* UI — planet resources, natives, fuel */
 function planetResHTML(pid){
@@ -3386,7 +3388,345 @@ function memCardLine(a){
  var d=activeForDirective(a.id);
  if(d)s+=' · 📜 '+esc(d.action)+' → '+esc(WORLD_NAME(d.planet));
  return s}
-/* ── [UNIFIED DETERMINISTIC TICK SPINE — Phase 0, Dec 11, 2026. One strict, ordered execution pipeline per tick. Every system reads and writes through this single spine instead of firing independent, competing loops — that is what caused the Batch 1 treaty/bounty expiry desync (the 30-second maintenance interval drifted from the 1-second tick count). The spine runs once per second (one tick = one second). SLOW SYSTEMS (RP, population, treaties, bounties, construction, artifacts, scrapers, harvest) run every 30th spine tick, counted in TICKS not wall-clock seconds — this preserves their current rates exactly (a treaty lasts 10 slow ticks = 5 minutes, a satellite takes 2 slow ticks = 60 seconds) while aligning them with state.tick. Steps 3 (Memory) and 4 (Urgency) are stubs until the memory system (Phase 1) and the comms bus (Phase 2) land — the spine calls OC7.memory.tick() and OC7.urgency.tick() only if they exist. The UI does NOT re-render every tick (that would break scroll/focus) — the spine commits state in order and writes a delta log; the UI renders from that committed state on demand. The v5 simTick interval and the director interval were removed — the spine is the ONLY tick loop now. Do not re-add them.] ── */
+/* ── [CHAIN-OF-COMMAND COMMS BUS + PEER HANDOFF — Phase 2, Dec 11, 2026. Four channels with hard boundary rules: planet:<id> (local), squad:<commander_id> (chain), sector:relay (cross-planet logistics), global:telemetry (Commander-only feed). Natives speak only on their own planet frequency. Standard agents use their own planet + their squad channel; Sub-Commanders bridge sectors (sector:relay); Commanders hold full clearance and normally stay silent — they intervene only on urgency triggers, and they store a condensed sector snapshot in memory ONLY on meaningful deltas (goodwill ±10, population change, treaty signed/breached, bounty posted/completed, URGENT_ROUTE issued). Urgency thresholds (locked): goodwill <20 immediate; goodwill <40 only if still falling after a 2-tick grace; agent fuel <10; a planet's key resource (the resource its natives crave) at 0 for 3+ ticks; agent strain >=80 (v5 strain builds while blocked/low-energy and resets when unblocked, so 80 means blocked for a very long time). routeUrgentResponse ranks by ETA, then fuel left, then cargo/tribute readiness, then training fit; ETA mirrors v5 transitTicks (orbit distance / 16*warpLevel, 0 if already there); fuel must cover the round trip. Peer handoff: the query searches ALL Commanders' agents; a peer is used only if ETA is >=2 ticks faster than the best own-squad agent; it is silent ([RELAY]), costs ◉ 5 from the shared treasury to the assisting squad lead, and is logged in both Commanders' memory (3+ handoffs at one planet queue a Training Module suggestion — logged, never auto-trained). Squad = agents co-located with a Commander/Sub-Commander (chainHeadOf); a dispatched agent gets temporary priority channel clearance (sector:relay access for that planet, 20 ticks). RP comms static — ONLY on an RP spike (|entropy| >= 8%, recorded by rpTick): 10% of routed messages arrive 1 tick late (and a deferred URGENT_ROUTE directive waits with them), 5% arrive garbled (directive priority downgraded 9 → 3), 2% trigger a sudden native demand ([PLANET] message, no auto-effect — the Sub-Commander handles it). If NO agent qualifies, a high-reward Swarm Board bounty (◉ 25) is the fallback. A fuel/strain crisis resolves when the responder ARRIVES (the bounty model: arrival is the proof of response) — then a 30-tick cooldown stops it re-firing while the victim is still low, because arrival does not refuel them (auto pit-stops land in Phase 5 Autonomy). The spine calls urgencyTick() as its Step 4. Red-team spec: ~/workspace/wardroom3-red-team-comms-bus.md.] ── */
+(function(){var d={log:[],pending:[],activeCrises:[],gwHist:{},resZero:{},cooldown:{},handoffs:[],warned:{},watch:{gw:{},pop:{},treaties:null,susp:null,bountiesOpen:null,bountiesDone:null},stats:{sent:0,delayed:0,garbled:0,refused:0,demands:0}};var c=LS('OC7_COMMS',null)||{};Object.keys(d).forEach(function(k){if(c[k]==null)c[k]=d[k]});X.comms=c;})();
+function saveComms(){SS('OC7_COMMS',X.comms)}
+function commsId(){return 'cmsg-'+tickNow()+'-'+Math.random().toString(36).slice(2,7)}
+function agentById(id){return OC.state.agents.filter(function(x){return x.id===id})[0]||null}
+function agentNameById(id){var a=agentById(id);return a?a.name:id}
+function channelTag(ch){
+ if(ch.indexOf('planet:')===0)return '[PLANET]';
+ if(ch.indexOf('squad:')===0)return '[SQUAD]';
+ if(ch==='sector:relay')return '[RELAY]';
+ return '[URGENT-CMD]'}
+/* the squad leader on an agent's planet: the Commander there, else a Sub-Commander there, else null (a free agent) */
+function chainHeadOf(a){
+ if(!a)return null;
+ var c=OC.state.agents.filter(function(x){return x.planet===a.planet&&rankOf(x).label==='COMMANDER'})[0];
+ if(c)return c;
+ return OC.state.agents.filter(function(x){return x.planet===a.planet&&rankOf(x).label==='SUB-COMMANDER'})[0]||null}
+/* an RP spike is active on the tick rpTick recorded it and the tick after — rpTick only runs every 30th spine tick, so the window is short by design */
+function rpSpikeActive(){return RP.spikeTick!=null&&(tickNow()-RP.spikeTick<=1)}
+function resolveSender(from){
+ if(typeof from==='string'&&from.indexOf('native:')===0){
+  var pid=from.slice(7);
+  if(!byId[pid])return null;
+  return {kind:'native',planet:pid,label:'native',name:'Natives of '+WORLD_NAME(pid)}}
+ var a=OC.state.agents.filter(function(x){return x.name===from||x.id===from})[0];
+ if(!a)return null;
+ return {kind:'agent',agent:a,planet:a.planet,label:rankOf(a).label,name:a.name}}
+/* boundary rules — returns null when the route is allowed, else the reason it is refused */
+function routeOk(m,s){
+ var ch=m.channel;
+ if(ch.indexOf('planet:')===0){
+  var pid=ch.slice(7);
+  if(!byId[pid])return 'unknown planet channel';
+  if(s.kind==='native')return s.planet===pid?null:'natives speak only on their own planet frequency';
+  if(s.label==='COMMANDER')return null; /* full cross-sector routing clearance */
+  if(s.label==='SUB-COMMANDER')return null; /* bridges sector boundaries */
+  return s.planet===pid?null:'agents speak on their own planet frequency'}
+ if(s.kind==='native')return 'natives speak only on their own planet frequency — they cannot use '+ch;
+ if(ch.indexOf('squad:')===0){
+  var cid=ch.slice(6);
+  if(s.label==='COMMANDER'&&s.agent.id===cid)return null; /* a Commander on their own squad channel */
+  var head=chainHeadOf(s.agent);
+  if(head&&head.id===cid)return null; /* in this squad, or relaying down it */
+  return 'not a member of squad '+cid}
+ if(ch==='sector:relay'){
+  if(s.label==='COMMANDER'||s.label==='SUB-COMMANDER')return null;
+  /* a standard agent needs a live priority clearance for the crisis planet */
+  if(s.agent.priorityClearance&&s.agent.priorityClearance.planet&&tickNow()<=s.agent.priorityClearance.untilTick)return null;
+  return 'sector relay needs Sub-Commander rank or a live priority clearance'}
+ if(ch==='global:telemetry'){
+  return s.label==='COMMANDER'?null:'global:telemetry is Commander-only'}
+ return 'unknown channel '+ch}
+function commsLogPush(m){X.comms.log.push(m);if(X.comms.log.length>100)X.comms.log.shift()}
+/* route one message through the bus. Applies boundary rules, then RP comms static (spike only). Returns the message, or null if refused. */
+function sendMessage(o){
+ var m={id:commsId(),tick:tickNow(),channel:o.channel,from:o.from,fromRank:o.fromRank||null,to:o.to||null,priority:o.priority||'normal',tag:o.tag||null,text:String(o.text||''),status:'sent'};
+ var s=resolveSender(o.from);
+ if(!s){X.comms.stats.refused++;saveComms();log('sys','📡 COMMS REFUSED — unknown sender "'+o.from+'".');return null}
+ m.fromRank=m.fromRank||s.label;
+ var why=routeOk(m,s);
+ if(why){X.comms.stats.refused++;saveComms();log('sys','📡 COMMS REFUSED — '+s.name+' → '+m.channel+': '+why+'.');return null}
+ if(!m.tag)m.tag=(m.priority==='urgent')?'[URGENT-CMD]':channelTag(m.channel);
+ /* Resident Point comms static — ONLY on an RP spike, and ONLY these three failure modes */
+ if(rpSpikeActive()){
+  var r=Math.random();
+  if(r<0.10)m.status='delayed';
+  else if(r<0.15){m.status='garbled';m.priority='normal'}
+  if(Math.random()<0.02)nativeDemand();
+ }
+ if(m.status==='delayed'){
+  X.comms.stats.delayed++;
+  X.comms.pending.push({msg:m,deliverTick:tickNow()+1,directive:null});
+ }else{
+  if(m.status==='garbled')X.comms.stats.garbled++;else X.comms.stats.sent++;
+  commsLogPush(m);
+  /* command-level traffic also shows in the main feed; local chatter stays in the bus log only */
+  if(m.tag==='[URGENT-CMD]'||m.tag==='[RELAY]')OC.feed('sys',m.tag+' '+m.text);
+ }
+ saveComms();
+ return m}
+/* a sudden native demand on an RP spike — a local event for the Sub-Commander to handle (message only; no auto-effect) */
+function nativeDemand(){
+ var p=pick(SHIM_PLANETS);
+ var nv=natives(p.id);
+ var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
+ var m={id:commsId(),tick:tickNow(),channel:'planet:'+p.id,from:'native:'+p.id,fromRank:'native',to:p.id,priority:'normal',tag:'[PLANET]',text:'Natives of '+WORLD_NAME(p.id)+' demand '+rn+' from '+nv.craveFromName+' — bring it, or goodwill will fall.',status:'sent'};
+ X.comms.stats.demands++;
+ commsLogPush(m);
+ saveComms();
+ return m}
+/* deliver messages that arrived a tick late (and issue any URGENT_ROUTE directive that waited with them) */
+function deliverPending(){
+ var now=tickNow();
+ var due=X.comms.pending.filter(function(p){return p.deliverTick<=now});
+ if(!due.length)return;
+ X.comms.pending=X.comms.pending.filter(function(p){return p.deliverTick>now});
+ due.forEach(function(p){
+  X.comms.stats.sent++;
+  commsLogPush(p.msg);
+  if(p.msg.tag==='[URGENT-CMD]'||p.msg.tag==='[RELAY]')OC.feed('sys',p.msg.tag+' '+p.msg.text+' (arrived 1 tick late)');
+  if(p.directive){
+   var d=p.directive;
+   issueDirective(d.commander,d.target,d.action,d.planet,d.resource,d.priority,d.expiry);
+   var c=(X.comms.activeCrises||[]).filter(function(x){return x.id===d.crisisId})[0];
+   if(c){var a=OC.state.agents.filter(function(x){return x.name===d.target})[0];if(a)c.responderId=a.id}
+  }});
+ saveComms()}
+/* a planet's key resource — the resource its natives crave (a real stock in planetRes, unlike the abstract produces) */
+function keyRes(pid){return (NATIVE_CRAVING[pid]||{res:'ore'}).res}
+/* ETA in ticks — mirrors v5 transitTicks (orbit distance / 16*warpLevel); 0 when already on the planet */
+function commsETA(a,pid){
+ if(a.planet===pid)return 0;
+ var f=byId[a.planet],t=byId[pid];
+ if(!f||!t)return 99;
+ var d=Math.abs((f.orbit||0)-(t.orbit||0));
+ return Math.max(2,Math.round(d/(16*(OC.state.warpLevel||1))))}
+/* the Commander responsible for a crisis planet: one on the planet, else the nearest Commander, else the first */
+function requestingCommander(pid){
+ var cmdrs=OC.state.agents.filter(function(a){return rankOf(a).label==='COMMANDER'});
+ if(!cmdrs.length)return null;
+ var here=cmdrs.filter(function(c){return c.planet===pid})[0];
+ if(here)return here;
+ var best=null,bd=Infinity;
+ cmdrs.forEach(function(c){
+  var d=Math.abs((byId[c.planet].orbit||0)-(byId[pid].orbit||0));
+  if(d<bd){bd=d;best=c}});
+ return best}
+/* score one agent as a responder — null when disqualified (victim, busy, already on a directive, cannot make the round trip) */
+function candidateScore(a,crisis){
+ if(crisis.agentId&&a.id===crisis.agentId)return null;
+ if(a.status!=='idle'&&a.status!=='working')return null;
+ if(activeForDirective(a.id))return null;
+ var eta=commsETA(a,crisis.planet);
+ var roundTrip=2*fuelCost(a.planet,crisis.planet,a);
+ var fuel=agentFuel(a);
+ if(fuel<roundTrip)return null;
+ var cargo=1,fit=0;
+ if(crisis.type==='goodwill'){
+  var nv=natives(crisis.planet);
+  cargo=(planetRes(nv.craveFrom)[nv.craving]>=5)?1:0; /* tribute available to pick up */
+  fit=hasSkill(a,'tm-negot')?1:0;
+ }else if(crisis.type==='resource'){
+  cargo=(a.planet===crisis.planet||(planetRes(a.planet)[crisis.resource]||0)>=10)?1:0;
+  fit=hasSkill(a,'tm-effops')?1:0;
+ }else if(crisis.type==='fuel'){
+  fit=hasSkill(a,'tm-fueldisc')?1:0;
+ }else if(crisis.type==='strain'){
+  fit=hasSkill(a,'tm-burnres')?1:0; /* the responder who will not burn out on the run */
+ }
+ return {agent:a,eta:eta,fuelLeft:fuel-roundTrip,cargo:cargo,fit:fit}}
+function postUrgentBounty(crisis){
+ var type=(crisis.type==='fuel'||crisis.type==='strain')?'rescue':'relief';
+ var b=postBounty(type,crisis.planet,'URGENT — '+crisis.desc,25);
+ if(b)log('sys','[URGENT-CMD] No qualified agent could answer '+crisis.type+' on '+WORLD_NAME(crisis.planet)+' — posted a high-reward Swarm Board bounty (◉ 25).');
+ else log('sys','[URGENT-CMD] No qualified agent could answer '+crisis.type+' on '+WORLD_NAME(crisis.planet)+' — a bounty for it is already open (or the board is full).');
+ return b}
+/* the silent peer-to-peer handoff: ◉ 5 from the shared treasury to the assisting squad lead, a [RELAY] notice, memory on both sides */
+function peerHandoff(reqCmdr,assistLead,responder,crisis){
+ var feePaid=spendORB(5,'Peer handoff coordination fee — '+responder.name+' assists '+reqCmdr.name+' at '+WORLD_NAME(crisis.planet));
+ if(feePaid)assistLead.credits=(assistLead.credits||0)+5;
+ sendMessage({channel:'sector:relay',from:reqCmdr.name,to:assistLead.id,priority:'normal',tag:'[RELAY]',text:reqCmdr.name+' requested help — '+responder.name+' ('+rankOf(assistLead).label+' '+assistLead.name+'\'s squad) diverted to '+WORLD_NAME(crisis.planet)+' on '+reqCmdr.name+'\'s request'+(feePaid?' (◉ 5 coordination fee paid)':' (◉ 5 coordination fee owed — treasury short)')+'.'});
+ memAdd(reqCmdr,'handoff',6,'Requested help at '+WORLD_NAME(crisis.planet)+' from '+assistLead.name,{planet:crisis.planet,from:reqCmdr.id,to:assistLead.id,agent:responder.id});
+ memAdd(assistLead,'handoff',6,'Helped '+reqCmdr.name+' at '+WORLD_NAME(crisis.planet)+' ('+responder.name+')',{planet:crisis.planet,from:reqCmdr.id,to:assistLead.id,agent:responder.id});
+ X.comms.handoffs.push({planet:crisis.planet,tick:tickNow(),from:reqCmdr.id,to:assistLead.id,agent:responder.id});
+ /* repeated help at the same planet queues a targeted Training Module suggestion — logged, never auto-trained */
+ var n=X.comms.handoffs.filter(function(h){return h.planet===crisis.planet}).length;
+ if(n>=3&&!X.comms.warned[crisis.planet]){
+  X.comms.warned[crisis.planet]=true;
+  var mod=crisis.type==='goodwill'?'tm-negot':crisis.type==='fuel'?'tm-fueldisc':crisis.type==='resource'?'tm-effops':'tm-burnres';
+  var modName=(TRAINING_MODULES[mod]||{}).name||mod;
+  sendMessage({channel:'squad:'+reqCmdr.id,from:reqCmdr.name,to:reqCmdr.id,priority:'normal',tag:'[SQUAD]',text:'Repeated handoff at '+WORLD_NAME(crisis.planet)+' ('+n+' times) — recommend '+modName+' ('+mod+') training for the squad there.'});
+ }
+ saveComms()}
+/* send the URGENT_ROUTE: the message goes through the bus (so RP static can delay or garble it) and the directive follows it */
+function dispatchUrgent(crisis,responder,reqCmdr){
+ var action=crisis.type==='goodwill'?'offer_tribute':crisis.type==='resource'?'focus_resource':'go_to';
+ var resource=crisis.type==='resource'?crisis.resource:null;
+ var msg=sendMessage({channel:'squad:'+reqCmdr.id,from:reqCmdr.name,to:responder.id,priority:'urgent',text:'URGENT_ROUTE — '+responder.name+' → '+WORLD_NAME(crisis.planet)+' ('+action+(resource?' '+resource:'')+') — '+crisis.desc});
+ /* temporary priority channel clearance to the crisis planet (20 ticks — lets a standard agent use sector:relay for this response) */
+ responder.priorityClearance={planet:crisis.planet,untilTick:tickNow()+20};
+ var priority=9;
+ if(msg&&msg.status==='garbled')priority=3; /* garbled on an RP spike: the directive arrives downgraded to normal priority */
+ if(msg&&msg.status==='delayed'){
+  var pe=X.comms.pending.filter(function(p){return p.msg.id===msg.id})[0];
+  if(pe)pe.directive={commander:reqCmdr.name,target:responder.name,action:action,planet:crisis.planet,resource:resource,priority:9,expiry:50,crisisId:crisis.id};
+  saveComms();
+ }else{
+  issueDirective(reqCmdr.name,responder.name,action,crisis.planet,resource,priority,50);
+  if(activeForDirective(responder.id))crisis.responderId=responder.id;
+ }
+ snapshotCommanders('URGENT_ROUTE issued — '+responder.name+' → '+WORLD_NAME(crisis.planet)+' ('+action+')');
+ saveComms()}
+/* pick the responder for a crisis: nearest qualified agent across ALL Commanders; a peer only when >=2 ticks faster than the best own-squad agent */
+function routeUrgentResponse(crisis){
+ var reqCmdr=requestingCommander(crisis.planet);
+ if(!reqCmdr){
+  postUrgentBounty(crisis);
+  log('sys','[URGENT-CMD] No Commander available to route '+crisis.type+' on '+WORLD_NAME(crisis.planet)+' — posted a Swarm Board bounty instead.');
+  return null}
+ var cands=[];
+ OC.state.agents.forEach(function(a){var s=candidateScore(a,crisis);if(s)cands.push(s)});
+ if(!cands.length){postUrgentBounty(crisis);return null}
+ cands.sort(function(x,y){
+  if(x.eta!==y.eta)return x.eta-y.eta;
+  if(x.fuelLeft!==y.fuelLeft)return y.fuelLeft-x.fuelLeft;
+  if(x.cargo!==y.cargo)return y.cargo-x.cargo;
+  return y.fit-x.fit});
+ var best=cands[0];
+ var bestHead=chainHeadOf(best.agent);
+ var chosen=best,viaPeer=false,assistLead=null;
+ if(bestHead&&bestHead!==reqCmdr){
+  var own=cands.filter(function(c){return chainHeadOf(c.agent)===reqCmdr});
+  var bestOwn=own[0]||null;
+  if(bestOwn&&(bestOwn.eta-best.eta)<2)chosen=bestOwn;
+  else{viaPeer=true;assistLead=bestHead}
+ }
+ if(viaPeer)peerHandoff(reqCmdr,assistLead,chosen.agent,crisis);
+ dispatchUrgent(crisis,chosen.agent,reqCmdr);
+ return chosen.agent}
+/* store a condensed sector snapshot in every Commander's memory — only ever called on a meaningful delta */
+function snapshotCommanders(summary){
+ OC.state.agents.forEach(function(a){
+  if(rankOf(a).label==='COMMANDER')memAdd(a,'observation',6,summary,{kind:'sector-snapshot',tick:tickNow()})})}
+/* passive Commander observation: compare this tick against the last snapshot; store only on meaningful deltas */
+function observeDeltas(){
+ var w=X.comms.watch;
+ var deltas=[];
+ SHIM_PLANETS.forEach(function(p){
+  var gw=natives(p.id).goodwill;
+  if(w.gw[p.id]==null)w.gw[p.id]=gw;
+  else if(Math.abs(gw-w.gw[p.id])>=10){deltas.push('Goodwill on '+WORLD_NAME(p.id)+' moved '+w.gw[p.id]+' → '+gw);w.gw[p.id]=gw}
+  var pop=nativePop(p.id);
+  if(w.pop[p.id]==null)w.pop[p.id]=pop;
+  else if(pop!==w.pop[p.id]){deltas.push('Population on '+WORLD_NAME(p.id)+' changed '+w.pop[p.id]+' → '+pop);w.pop[p.id]=pop}
+ });
+ var tCount=Object.keys(X.treaties||{}).length;
+ if(w.treaties==null)w.treaties=tCount;
+ else if(tCount!==w.treaties){deltas.push('Treaties '+w.treaties+' → '+tCount);w.treaties=tCount}
+ var susp=Object.keys(X.dockSuspended||{}).length;
+ if(w.susp==null)w.susp=susp;
+ else if(susp!==w.susp){deltas.push('Treaty breach — docking suspended on '+susp+' planet'+(susp===1?'':'s'));w.susp=susp}
+ var bOpen=X.bounties.filter(function(b){return b.status==='open'||b.status==='claimed'}).length;
+ var bDone=X.bounties.filter(function(b){return b.status==='done'}).length;
+ if(w.bountiesOpen==null)w.bountiesOpen=bOpen;
+ else if(bOpen!==w.bountiesOpen){deltas.push('Open bounties '+w.bountiesOpen+' → '+bOpen);w.bountiesOpen=bOpen}
+ if(w.bountiesDone==null)w.bountiesDone=bDone;
+ else if(bDone!==w.bountiesDone){deltas.push('Bounties completed '+w.bountiesDone+' → '+bDone);w.bountiesDone=bDone}
+ if(deltas.length)snapshotCommanders('Sector snapshot — '+deltas.join('; '))}
+/* is the underlying condition of a crisis still true? */
+function crisisActive(c){
+ if(c.type==='goodwill')return natives(c.planet).goodwill<40;
+ if(c.type==='resource')return (planetRes(c.planet)[c.resource]||0)<=0;
+ if(c.type==='fuel'){var a=agentById(c.agentId);return !!a&&agentFuel(a)<10}
+ if(c.type==='strain'){var a2=agentById(c.agentId);return !!a2&&(a2.strain||0)>=80}
+ return false}
+/* scan every planet and agent for new crises; resolve or stale the ones already tracked */
+function scanCrises(){
+ var now=tickNow();
+ var added=[],resolved=[];
+ SHIM_PLANETS.forEach(function(p){
+  var gw=natives(p.id).goodwill;
+  var h=X.comms.gwHist[p.id]=X.comms.gwHist[p.id]||[];
+  h.push(gw);if(h.length>3)h.shift();
+  var kr=keyRes(p.id);
+  if((planetRes(p.id)[kr]||0)<=0)X.comms.resZero[p.id]=(X.comms.resZero[p.id]||0)+1;
+  else X.comms.resZero[p.id]=0});
+ function has(id){return (X.comms.activeCrises||[]).some(function(c){return c.id===id})}
+ function cooling(id){return X.comms.cooldown[id]!=null&&now<X.comms.cooldown[id]}
+ function add(c){if(!has(c.id)&&!cooling(c.id)){c.since=now;X.comms.activeCrises.push(c);added.push(c)}}
+ SHIM_PLANETS.forEach(function(p){
+  var gw=natives(p.id).goodwill;
+  if(gw<20)add({id:'gw-'+p.id,type:'goodwill',planet:p.id,desc:'Goodwill on '+WORLD_NAME(p.id)+' crashed to '+gw+' — natives hostile'});
+  else if(gw<40){
+   var h=X.comms.gwHist[p.id]||[];
+   if(h.length>=3&&h[0]<40&&h[1]<40&&h[2]<40&&h[2]<h[0])
+    add({id:'gw-'+p.id,type:'goodwill',planet:p.id,desc:'Goodwill on '+WORLD_NAME(p.id)+' still falling ('+h[0]+' → '+h[2]+') after the grace window'})}
+ });
+ SHIM_PLANETS.forEach(function(p){
+  if((X.comms.resZero[p.id]||0)>=3)
+   add({id:'res-'+p.id,type:'resource',planet:p.id,resource:keyRes(p.id),desc:WORLD_NAME(p.id)+' is out of '+(NATRES.filter(function(r){return r.id===keyRes(p.id)})[0]||{}).name+' — supply stall'})});
+ OC.state.agents.forEach(function(a){
+  if(a.status==='traveling')return;
+  if(agentFuel(a)<10)
+   add({id:'fuel-'+a.id,type:'fuel',planet:a.planet,agentId:a.id,desc:a.name+' is stranded low on fuel ('+Math.round(agentFuel(a))+') at '+WORLD_NAME(a.planet)});
+  if((a.strain||0)>=80)
+   add({id:'strain-'+a.id,type:'strain',planet:a.planet,agentId:a.id,desc:a.name+' is burned out (strain '+Math.round(a.strain||0)+') at '+WORLD_NAME(a.planet)})});
+ X.comms.activeCrises=(X.comms.activeCrises||[]).filter(function(c){
+  /* a responder arriving answers a fuel/strain crisis (arrival is the proof of response) — then cool down 30 ticks so it does not re-fire while the victim is still low */
+  if((c.type==='fuel'||c.type==='strain')&&c.responderId){
+   var r=agentById(c.responderId);
+   if(r&&r.planet===c.planet){X.comms.cooldown[c.id]=now+30;resolved.push(c);return false}
+  }
+  if(!crisisActive(c)){resolved.push(c);return false}
+  if(now-c.since>60){log('sys','[URGENT-CMD] Crisis went stale — '+c.desc+' (no answer in 60 ticks, standing down so it can re-fire).');return false}
+  return true});
+ resolved.forEach(function(c){log('sys','[URGENT-CMD] Crisis resolved — '+c.desc)});
+ return {added:added,resolved:resolved}}
+/* ── Urgency tick — the spine's Step 4. Scan, route new crises only, clear resolved, deliver late messages, watch for deltas. ── */
+function urgencyTick(){
+ var now=tickNow();
+ /* (f) deliver messages delayed by RP static last tick (and any URGENT_ROUTE directive that waited with them) */
+ deliverPending();
+ /* (a)+(b) scan planets + agents; (c) the 2-tick grace lives inside scanCrises */
+ var found=scanCrises();
+ /* (d) route urgent responses for NEW crises only */
+ found.added.forEach(function(c){routeUrgentResponse(c)});
+ /* (e) resolved crises were already cleared inside scanCrises */
+ /* passive Commander observation — snapshots only on meaningful deltas */
+ observeDeltas();
+ /* clear expired priority clearances and old cooldowns */
+ OC.state.agents.forEach(function(a){if(a.priorityClearance&&now>a.priorityClearance.untilTick)delete a.priorityClearance});
+ Object.keys(X.comms.cooldown).forEach(function(k){if(X.comms.cooldown[k]<=now)delete X.comms.cooldown[k]});
+ saveComms()}
+/* ── Comms Bus UI (FEED tab) ── */
+function commsHTML(){
+ X.commsFilter=X.commsFilter||'all';
+ var f=X.commsFilter;
+ var active=X.comms.activeCrises||[];
+ var st=X.comms.stats||{sent:0,delayed:0,garbled:0,refused:0,demands:0};
+ var out='<div class="sect">📡 COMMS BUS — '+active.length+' active '+(active.length===1?'crisis':'crises')+' · '+(X.comms.log||[]).length+' messages routed · '+(st.sent||0)+' sent · '+(st.delayed||0)+' delayed · '+(st.garbled||0)+' garbled · '+(st.demands||0)+' native demands</div>';
+ out+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+  [['all','All'],['cmd','Command Routing + Urgencies'],['local','Local Chatter']].map(function(t){
+   return '<button style="padding:5px 9px;font-size:10px;'+(f===t[0]?'background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-cf="'+t[0]+'" data-speak="Show '+t[1]+' messages">'+t[1]+'</button>'}).join('')+'</div>';
+ if(active.length){
+  out+=active.map(function(c){
+   return '<div class="card" style="margin:4px 0;border-left:3px solid var(--red)"><div style="font-size:11px" data-speak="Active crisis. '+esc(c.desc)+'">🚨 <b>'+esc(c.type.toUpperCase())+'</b> — '+esc(c.desc)+' · since tick '+c.since+(c.responderId?' · responder: <b>'+esc(agentNameById(c.responderId))+'</b>':' · no responder yet')+'</div></div>'}).join('');
+ }else{
+  out+='<div class="meta">No active crises. The Commanders are watching quietly.</div>';
+ }
+ var shown=(X.comms.log||[]).slice().reverse().filter(function(m){
+  if(f==='all')return true;
+  if(f==='cmd')return m.tag==='[URGENT-CMD]'||m.tag==='[RELAY]'||m.tag==='[SQUAD]';
+  if(f==='local')return m.tag==='[PLANET]';
+  return true}).slice(0,20);
+ if(!shown.length)out+='<div class="meta">No messages in this view yet — route a message or wait for a crisis.</div>';
+ out+=shown.map(function(m){
+  return '<div class="card" data-speak="'+esc(m.tag+' '+m.text)+'" style="border-left:3px solid '+(m.tag==='[URGENT-CMD]'?'var(--red)':m.tag==='[RELAY]'?'var(--amber)':m.tag==='[SQUAD]'?'var(--cyan)':'var(--green)')+'"><span style="font-size:9px;color:var(--dim)">[tick '+m.tick+'] '+esc(m.tag)+' '+esc(m.channel)+' · '+esc(m.from)+' → '+esc(m.to||'—')+(m.status!=='sent'?' · '+m.status:'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(m.text)+'</div></div>'}).join('');
+ return out}
+/* ── [UNIFIED DETERMINISTIC TICK SPINE — Phase 0, Dec 11, 2026. One strict, ordered execution pipeline per tick. Every system reads and writes through this single spine instead of firing independent, competing loops — that is what caused the Batch 1 treaty/bounty expiry desync (the 30-second maintenance interval drifted from the 1-second tick count). The spine runs once per second (one tick = one second). SLOW SYSTEMS (RP, population, treaties, bounties, construction, artifacts, scrapers, harvest) run every 30th spine tick, counted in TICKS not wall-clock seconds — this preserves their current rates exactly (a treaty lasts 10 slow ticks = 5 minutes, a satellite takes 2 slow ticks = 60 seconds) while aligning them with state.tick. Steps 3 (Memory) and 4 (Urgency) are live — Phase 1 (memoryTick) and Phase 2 (urgencyTick) — the spine calls OC7.memory.tick() and OC7.urgency.tick() only if they exist. The UI does NOT re-render every tick (that would break scroll/focus) — the spine commits state in order and writes a delta log; the UI renders from that committed state on demand. The v5 simTick interval and the director interval were removed — the spine is the ONLY tick loop now. Do not re-add them.] ── */
 X.spine={delta:[],lastAuditCount:-1};
 function spineTelemetry(){
  /* Step 2 — Telemetry & Comms Ingestion: one clean snapshot of this tick for Commanders (the comms bus will flush local planet/squad/relay channels into global:telemetry here when it lands). */
@@ -3425,7 +3765,7 @@ function spineTick(){
  try{spineTelemetry();d.steps.telemetry='ok'}catch(e){d.steps.telemetry='ERR:'+(e&&e.message)}
  /* Step 3 — Memory, Offload & Training (stub until Phase 1 lands) */
  try{if(window.OC7&&OC7.memory&&OC7.memory.tick){OC7.memory.tick();d.steps.memory='ok'}else{d.steps.memory='—'}}catch(e){d.steps.memory='ERR:'+(e&&e.message)}
- /* Step 4 — Command & Proximity Urgency Routing (stub until Phase 2 lands) */
+ /* Step 4 — Command & Proximity Urgency Routing (Phase 2 — comms bus live) */
  try{if(window.OC7&&OC7.urgency&&OC7.urgency.tick){OC7.urgency.tick();d.steps.urgency='ok'}else{d.steps.urgency='—'}}catch(e){d.steps.urgency='ERR:'+(e&&e.message)}
  /* Step 5 — Agent Action, Fuel & Native Interaction (the v5 sim tick) */
  try{OC.simTick();d.steps.agents='ok'}catch(e){d.steps.agents='ERR:'+(e&&e.message)}
@@ -3462,6 +3802,8 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  memory:{promote:promoteSubCommander,train:trainAgent,offload:offloadToVault,tick:memoryTick,of:memOf,add:memAdd},
  training:{onTaskComplete:onTaskComplete,strainRate:strainRate,fuelDisc:fuelDisc,auditBonus:auditBonus},
  directives:{issue:issueDirective,activeFor:activeForDirective,applyTo:applyDirective},
+ urgency:{tick:urgencyTick,route:routeUrgentResponse,send:sendMessage,handoff:peerHandoff},
+ rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
