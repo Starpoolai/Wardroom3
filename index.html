@@ -811,8 +811,8 @@ function explorePlanet(pid,agentId){
  if(a.energy<20)return a.name+' is too tired to explore (needs 20 energy).';
  a.energy-=20;
  var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
- /* Seers (The Veil natives) know where things hide — artifacts are +10% easier to find, scaled by their Influence. Watch natives add +5% each. */
- var chance=0.12+scouts*0.08+(pid==='veil'?0.10*abilityStrength('veil'):0)+watchBonus(pid);
+ /* Artifact find chance — Seers (The Veil) +10% at full Influence, Watch natives +5% each, Tribal Council government +10%. Computed in artifactChance (Phase 3.8) so the panel text and the real chance never disagree. */
+ var chance=artifactChance(pid);
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  var msg;
  if(hidden.length&&Math.random()<chance){
@@ -1495,7 +1495,7 @@ async function generateDualProduct(prodId,agentName){
  var rz=randomizeMaterials(d.id);
  var isRand=!!(ag&&ag.randomizer);
  var matNote='Materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint+(isRand?' · 🎲 randomized by '+ag.name:'');
- var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet)*(d.planet==='social'?1+0.10*abilityStrength('social'):d.planet==='influencer'?1+0.15*abilityStrength('influencer'):1)*(d.planet==='proving'?1+0.10*abilityStrength('proving'):1)*(d.planet==='almanac'?1+0.05*abilityStrength('almanac'):1))),createdAt:Date.now(),status:'listed',
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:Math.min(997,Math.round(price*orbitBonus(d.planet)*(d.planet==='social'?1+0.10*abilityStrength('social'):d.planet==='influencer'?1+0.15*abilityStrength('influencer'):1)*(d.planet==='proving'?1+0.10*abilityStrength('proving'):1)*(d.planet==='almanac'?1+0.05*abilityStrength('almanac'):1)*govProdMult(d.planet)*govTradeMult(d.planet))),createdAt:Date.now(),status:'listed',
   orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),
   machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
@@ -1786,6 +1786,7 @@ function planetPanelHTML(){
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
+  govHTML(pid)+
   '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
   '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -1861,6 +1862,9 @@ function bindPlanetPanel(){
  var sv=$('pdSurvey');if(sv)sv.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=surveyPlanet(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var rc=$('pdRecover');if(rc)rc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=recoverRelic(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()};
+ var gc=$('pdGovChange');if(gc)gc.onclick=function(){var list=GOV_CYCLE.map(function(g,i){return (i+1)+'. '+GOVERNMENTS[g].name}).join('\n');var pickN=prompt('Change '+WORLD_NAME(pid)+'’s government to which? (current: '+GOVERNMENTS[govOf(pid)].name+')\n'+list+'\n\nEnter a number 1-6:');if(!pickN)return;var g=GOV_CYCLE[+pickN-1];if(!g){alert('Not a valid number.');return}var r=orderGovFlip(pid,g);if(!r.ok)speak(r.why,null,'tap');renderSuite()};
+ document.querySelectorAll('#planetPanel [data-gov-gen]').forEach(function(b){b.onclick=function(){var parts=b.dataset.govGen.split(':');var r=generateNatives(parts[0],+parts[1]);if(!r.ok)speak(r.why,null,'tap');renderSuite()}});
+ document.querySelectorAll('#planetPanel [data-gov-call]').forEach(function(b){b.onclick=function(){var parts=b.dataset.govCall.split(':');var r=callWorkers(parts[0],3);if(!r.ok)speak(r.why,null,'tap');renderSuite()}});
  bindPlanetRes(pid);
  bindOrbit(pid);
  bindNativeCrew(pid);
@@ -2808,7 +2812,7 @@ function planetMapHTML(pid){
  return '<div class="sect">🗺️ PLANET MAP — regions, cities & capital (real state, not decoration)</div>'+
  '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':0" style="margin:4px 0"><div style="font-size:11px">👑 <b>Capital: '+esc(cap.name)+'</b>'+tierLine+'</div><div class="meta">Seat of the native faction — treaties are signed here, tribute is delivered here. Cities grow when the natives grow; a city goes grey when goodwill collapses.</div></div>'+
  lay.regions.map(function(rg){
-  return '<div class="card" data-speak-kind="region" data-speak-id="'+esc(pid)+':'+rg.ix+'" style="margin:4px 0"><div style="font-size:11px">🗺️ <b>'+esc(rg.name)+'</b> — dominant '+esc(rg.resName)+' · '+rg.cities.length+' cit'+(rg.cities.length===1?'y':'ies')+' · '+rg.pop+' natives</div><div class="meta">Creatures: '+(rg.creatures.length?rg.creatures.map(esc).join(', '):'none living here')+'</div></div>'}).join('')+
+  return '<div class="card" data-speak-kind="region" data-speak-id="'+esc(pid)+':'+rg.ix+'" style="margin:4px 0"><div style="font-size:11px">🗺️ <b>'+esc(rg.name)+'</b> — dominant '+esc(rg.resName)+' · '+rg.cities.length+' cit'+(rg.cities.length===1?'y':'ies')+' · '+rg.pop+' natives</div><div class="meta">Creatures: '+(rg.creatures.length?rg.creatures.map(esc).join(', '):'none living here')+'</div><div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><button style="padding:5px 8px;font-size:10px" data-gov-gen="'+esc(pid)+':'+rg.ix+'" data-speak="Generate one native in the '+esc(rg.name)+' region — costs 10 Orbitals and 5 Fuel Stock. Region-born natives know the terrain and gather one extra '+esc(rg.resName)+' per slow tick.">🌱 GENERATE NATIVES — ◉ 10 + 5 Fuel</button><button style="padding:5px 8px;font-size:10px" data-gov-call="'+esc(pid)+':'+rg.ix+'" data-speak="Call up to 3 idle Workers down to '+esc(WORLD_NAME(pid))+' — 5 Orbitals each. Workers are called from the fleet, not generated.">📥 CALL WORKERS — ◉ 5 each</button></div></div>'}).join('')+
  lay.cities.map(function(c){
   return '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':'+c.ix+'" style="margin:4px 0'+(c.abandoned?';opacity:.45':'')+'"><div style="font-size:11px">'+(c.capital?'👑 ':'🏘️ ')+'<b>'+esc(c.name)+'</b>'+(c.abandoned?' — ABANDONED':'')+' — '+esc(c.fn)+' · '+c.pop+' natives</div><div class="meta">'+esc(c.regionName)+(c.facility?' · '+esc(c.facility):'')+(c.capital&&c.tier?' · '+CAPITAL_TIER_NAMES[c.tier]:'')+(c.abandoned?' · abandoned — goodwill collapsed':'')+'</div></div>'}).join('')}
 /* DESCRIBE additions — city + region, generated from live state at tap time. */
@@ -2826,6 +2830,160 @@ DESCRIBE.region=function(id){
  var lay=mapLayout(pid);if(!lay||!lay.regions[ix])return '';
  var r=lay.regions[ix];
  return r.name+' region on '+WORLD_NAME(pid)+' — dominant resource '+r.resName+'. '+r.cities.length+' cities, '+r.pop+' natives. Creatures: '+(r.creatures.length?r.creatures.join(', '):'none')+'.'};
+/* ── [PHASE 3.8 — MAP WORKFORCE & PLANET GOVERNMENTS — Dec 11, 2026. User: "on the map, on a region, when you zoom in and it needs more workers or more natives, it could generate workers or generate more natives — people who know the terrain" and "some planets are ruled by a king and queen, some by an emperor, some are not ruled — they have a tribe of chiefs — some are a democracy, some are communism. Mix them... when a planet flips, the command would note it." Red-team spec: ~/workspace/wardroom3-red-team-workforce-governments.md. Design: governments are DATA (one bonus + one cost each in GOVERNMENTS — changing a bonus/cost means editing the table, not the flip logic); the assignment is deterministic per planet from the decisions-doc culture table (§D/§E). Workforce: NATIVES ARE GENERATED (born on the planet, in that region — they know the terrain: +1 of the region's dominant resource per slow tick), WORKERS ARE CALLED (summoned down from the fleet via OC.travel — the 10 existing Worker-rank agents; never conjured, or the fleet/brain-cap balance breaks silently — see the spec's honesty note). Ordered flips cost ◉ 20 and −10 goodwill with a 50-tick cooldown, ordered by a Commander/Sub-Commander ON that planet. Revolt flips are deterministic: goodwill below the threshold (20, or 30 for Hybrid — its stability −10) for 5+ slow ticks flips to the next government in the fixed cycle, goodwill resets to 30. EVERY flip emits a [SQUAD] message + a radio dispatch + a lore entry + a Commander-memory note — the flip travels up the chain. Effects apply where the underlying numbers are already computed (product price chain, population tick, regen, artifact chance, training/tribute costs) — never a recomputed economy. One new localStorage key, OC7_GOV (spec-mandated). No new rank, currency, fee table, or API key. No spine change beyond one guarded govTick() call in spineSlow, same pattern as mapDevTick. No scoring change (qualityCheck untouched).] ── */
+var GOVERNMENTS={
+ monarchy:{name:'Monarchy',icon:'👑',ruler:'King & Queen',bonus:'Trade prices +10% (royal buyers pay premium)',cost:'Training a native costs +◉5 (royal court fees)',prod:0,trade:0.10,train:5,tribute:0,regen:0,artifact:0,growth:0,stability:0},
+ empire:{name:'Empire',icon:'🦅',ruler:'Emperor',bonus:'Production +10% (centralized, disciplined)',cost:'Tribute costs +◉5 (the Emperor expects more)',prod:0.10,trade:0,train:0,tribute:5,regen:0,artifact:0,growth:0,stability:0},
+ democracy:{name:'Democracy',icon:'🗳️',ruler:'Speaker',bonus:'Population growth +10% (people want to live there)',cost:'Production −5% (debate slows decisions)',prod:-0.05,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0.10,stability:0},
+ communism:{name:'Communism',icon:'☭',ruler:'First Secretary',bonus:'Resource regen +1 per slow tick (collective pooling)',cost:'Trade prices −5% (no private profit)',prod:0,trade:-0.05,train:0,tribute:0,regen:1,artifact:0,growth:0,stability:0},
+ tribal:{name:'Tribal Council',icon:'🏕️',ruler:'Council of Chiefs',bonus:'Artifact find +10% (elders know the land)',cost:'Production −5% (consensus takes time)',prod:-0.05,trade:0,train:0,tribute:0,regen:0,artifact:0.10,growth:0,stability:0},
+ hybrid:{name:'Hybrid',icon:'⚖️',ruler:'Guildmaster-Chair',bonus:'Production +5%, trade prices +5%',cost:'Stability −10 — flips more easily (revolts at goodwill < 30, not < 20)',prod:0.05,trade:0.05,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:-10}};
+var GOV_DEFAULT={command:'empire',social:'democracy',ebook:'tribal',rnd:'communism',pleasure:'monarchy',influencer:'democracy',market:'hybrid',m2m:'communism',veil:'tribal',farreach:'monarchy',hollow:'tribal',assay:'democracy',proving:'hybrid',almanac:'monarchy'};
+var GOV_CYCLE=['monarchy','democracy','communism','tribal','empire','hybrid'];
+var GOV_FLIP_COST=20,GOV_FLIP_GOODWILL=10,GOV_FLIP_COOLDOWN=50,GOV_REVOLT_TICKS=5;
+var GEN_NATIVE_COST=10,GEN_NATIVE_FUEL=5,CALL_WORKER_COST=5,CALL_WORKER_MAX=3;
+X.gov=LS('OC7_GOV',{});
+function saveGov(){SS('OC7_GOV',X.gov)}
+function govState(pid){if(!byId[pid])return {type:'democracy',sinceTick:-1000,streak:0,growthAcc:0,born:{}}; /* unknown planet: a transient default, never persisted — no junk records */
+ if(!X.gov[pid]){X.gov[pid]={type:GOV_DEFAULT[pid]||'democracy',sinceTick:-1000,streak:0,growthAcc:0,born:{}};saveGov()}return X.gov[pid]}
+function govOf(pid){return govState(pid).type}
+function govTable(pid){return GOVERNMENTS[govOf(pid)]||GOVERNMENTS.democracy}
+function govProdMult(pid){return 1+((GOVERNMENTS[govOf(pid)]||{}).prod||0)}
+function govTradeMult(pid){return 1+((GOVERNMENTS[govOf(pid)]||{}).trade||0)}
+function govTrainCost(pid){return (GOVERNMENTS[govOf(pid)]||{}).train||0}
+function govTributeCost(pid){return (GOVERNMENTS[govOf(pid)]||{}).tribute||0}
+function govStability(pid){return 100+((GOVERNMENTS[govOf(pid)]||{}).stability||0)}
+function govFlipThreshold(pid){return govOf(pid)==='hybrid'?30:20}
+/* Democracy growth: +10% of each growth event accumulates deterministically — +1 extra native per 10 growth events (5 at goodwill 85+, when gain is 2). No randomness, no fractional natives. */
+function govGrowthGain(pid,baseGain){
+ var g=(GOVERNMENTS[govOf(pid)]||{}).growth||0;
+ if(!g||baseGain<=0)return baseGain;
+ var st=govState(pid);
+ /* Rounded to 3 decimals: adding 0.1 ten times in raw floating point gives 0.9999999999999999, not 1 — the +1 extra native would pay out on the 11th growth event, not the 10th. */
+ st.growthAcc=Math.round(((st.growthAcc||0)+baseGain*g)*1000)/1000;
+ var extra=0;
+ if(st.growthAcc>=1){extra=Math.floor(st.growthAcc);st.growthAcc=Math.round((st.growthAcc-extra)*1000)/1000}
+ saveGov();
+ return baseGain+extra}
+/* Artifact find chance — the same computation explorePlanet used, plus the Tribal Council +10%. One place, so the panel text and the real chance never disagree. */
+function artifactChance(pid){
+ var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
+ return 0.12+scouts*0.08+(pid==='veil'?0.10*abilityStrength('veil'):0)+watchBonus(pid)+((GOVERNMENTS[govOf(pid)]||{}).artifact||0)}
+function commanderForFlip(pid,byName){
+ if(byName){var b=OC.state.agents.filter(function(x){return x.name===byName})[0];if(b&&(rankOf(b).label==='COMMANDER'||rankOf(b).label==='SUB-COMMANDER'))return b;return null}
+ var onPid=OC.state.agents.filter(function(x){return x.planet===pid&&(rankOf(x).label==='COMMANDER'||rankOf(x).label==='SUB-COMMANDER')})[0];
+ if(onPid)return onPid;
+ return OC.state.agents.filter(function(x){return rankOf(x).label==='COMMANDER'})[0]||null}
+/* Chain-of-command notification — EVERY flip, ordered or natural: [SQUAD] message + radio dispatch + lore entry + Commander-memory note. The flip travels up the chain; nobody finds out by accident. */
+function govFlipNotify(pid,from,to,reason,byName){
+ var cmdr=commanderForFlip(pid,byName);
+ var text='POLITICAL FLIP — '+WORLD_NAME(pid)+' has changed government from '+GOVERNMENTS[from].name+' to '+GOVERNMENTS[to].name+'. '+reason;
+ log('sys','🏛️ '+text);
+ if(cmdr)sendMessage({channel:'squad:'+cmdr.id,from:cmdr.name,tag:'[SQUAD]',text:text});
+ radioDispatch('gov-flip',text);
+ generateLoreEntry({kind:'gov-flip',note:text,pov:cmdr?cmdr.name:'ATLAS',planet:pid});
+ if(cmdr)memAdd(cmdr,'observation',6,text,{planet:pid,from:from,to:to,reason:reason});
+ return text}
+function orderGovFlip(pid,newType,byName){
+ if(!byId[pid])return {ok:false,why:'Unknown planet.'};
+ if(!GOVERNMENTS[newType])return {ok:false,why:'Unknown government "'+newType+'". Pick one of: '+GOV_CYCLE.map(function(g){return GOVERNMENTS[g].name}).join(', ')+'.'};
+ var st=govState(pid),from=st.type;
+ if(newType===from)return {ok:false,why:WORLD_NAME(pid)+' is already '+GOVERNMENTS[from].name+'.'};
+ var cmdr=null;
+ if(byName){
+  var b=OC.state.agents.filter(function(x){return x.name===byName})[0];
+  if(!b)return {ok:false,why:'No agent named '+byName+'.'};
+  if(rankOf(b).label!=='COMMANDER'&&rankOf(b).label!=='SUB-COMMANDER')return {ok:false,why:b.name+' is a '+rankOf(b).label+' — only a Commander or Sub-Commander orders a flip.'};
+  if(b.planet!==pid)return {ok:false,why:b.name+' is on '+WORLD_NAME(b.planet)+', not '+WORLD_NAME(pid)+' — the ordering Commander must be on the planet.'};
+  cmdr=b}
+ else{
+  cmdr=OC.state.agents.filter(function(x){return x.planet===pid&&(rankOf(x).label==='COMMANDER'||rankOf(x).label==='SUB-COMMANDER')})[0];
+  if(!cmdr)return {ok:false,why:'No Commander or Sub-Commander on '+WORLD_NAME(pid)+' to order the flip — send one first.'}}
+ var cool=GOV_FLIP_COOLDOWN-(tickNow()-st.sinceTick);
+ if(cool>0)return {ok:false,why:WORLD_NAME(pid)+' flipped too recently — '+cool+' ticks left on the '+GOV_FLIP_COOLDOWN+'-tick cooldown before the next flip.'};
+ if(!spendORB(GOV_FLIP_COST,'Change government on '+WORLD_NAME(pid)+' to '+GOVERNMENTS[newType].name))return {ok:false,why:'Not enough Orbitals to change the government (needs ◉ '+GOV_FLIP_COST+').'};
+ var nv=natives(pid);nv.goodwill=Math.max(0,nv.goodwill-GOV_FLIP_GOODWILL);saveNatives();
+ st.type=newType;st.sinceTick=tickNow();st.streak=0;saveGov();
+ govFlipNotify(pid,from,newType,'Ordered by '+cmdr.name+' — the Commander flipped it for higher output.',cmdr.name);
+ return {ok:true,from:from,to:newType,by:cmdr.name}}
+/* Slow-tick government work: revolt watch + region-born natives gathering. Called once per slow tick from spineSlow, same guarded pattern as mapDevTick. */
+function govTick(){
+ /* Called workers who queued for a ship: re-dispatch when one frees up. The sim has no automatic dequeue (the retry in memoryTick only covers agents with an active travel directive) — without this, a worker the Commander paid ◉ 5 to call would wait forever 'Awaiting Ship'. Gate: a ship must actually be free, and the treasury must cover the flight (transit costs 5 + distance/20, capped at ◉ 30, so ◉ 30 always covers it). */
+ OC.state.agents.forEach(function(a){
+  if(a.pendingCallTo){
+   if(a.status==='queued'&&OC.state.flights.length<OC.state.ships&&OC.state.credits>=30){if(OC.travel(a,a.pendingCallTo))delete a.pendingCallTo}
+   else if(a.status!=='queued')delete a.pendingCallTo}});
+ SHIM_PLANETS.forEach(function(p){
+  var pid=p.id,st=govState(pid),nv=natives(pid);
+  var th=govFlipThreshold(pid);
+  if(nv.goodwill<th){st.streak=(st.streak||0)+1;saveGov()}else if(st.streak){st.streak=0;saveGov()}
+  if(st.streak>=GOV_REVOLT_TICKS){
+   var gw=nv.goodwill,from=st.type,to=GOV_CYCLE[(GOV_CYCLE.indexOf(from)+1)%GOV_CYCLE.length];
+   st.type=to;st.sinceTick=tickNow();st.streak=0;saveGov();
+   nv.goodwill=30;saveNatives();
+   govFlipNotify(pid,from,to,'Revolt after goodwill collapse ('+gw+' — the people flipped it themselves).',null)}
+  /* Region-born natives know the terrain: +1 of their region's dominant resource per slow tick, per native. */
+  var born=st.born||{},res=planetRes(pid),changed=false;
+  Object.keys(born).forEach(function(ix){var b=born[ix];if(b&&b.count>0&&b.res){var before=res[b.res]||0;res[b.res]=Math.min(100,before+b.count);if(res[b.res]!==before)changed=true}});
+  if(changed)savePlanetRes()});
+ return true}
+/* ── Workforce — generate natives, call workers ── */
+function generateNatives(pid,regionIx){
+ if(!byId[pid])return {ok:false,why:'Unknown planet.'};
+ var lay=mapLayout(pid);if(!lay||!lay.regions[regionIx])return {ok:false,why:'Unknown region on '+WORLD_NAME(pid)+'.'};
+ var rg=lay.regions[regionIx];
+ var pop=nativePop(pid),max=NATIVE_POP_MAX[pid]||10;
+ if(pop>=max)return {ok:false,why:WORLD_NAME(pid)+' is full — population '+pop+'/'+max+'. No more natives can be born here.'};
+ if(OC.state.credits<GEN_NATIVE_COST)return {ok:false,why:'Not enough Orbitals to generate a native (needs ◉ '+GEN_NATIVE_COST+').'};
+ if(planetRes(pid).fuel<GEN_NATIVE_FUEL)return {ok:false,why:'Not enough Fuel Stock on '+WORLD_NAME(pid)+' to bring a native up (needs 5).'};
+ spendORB(GEN_NATIVE_COST,'Generate a native in the '+rg.name+' region of '+WORLD_NAME(pid));
+ planetRes(pid).fuel-=GEN_NATIVE_FUEL;savePlanetRes();
+ X.nativePop[pid]=pop+1;saveNativePop();
+ var st=govState(pid);if(!st.born[regionIx])st.born[regionIx]={count:0,res:rg.resource};st.born[regionIx].count++;saveGov();
+ var msg='🌱 A native was born in the '+rg.name+' region of '+WORLD_NAME(pid)+' — they know the terrain and the material here, and gather +1 '+rg.resName+' per slow tick. Population '+X.nativePop[pid]+'/'+max+'.';
+ log('sys',msg);OC.feed('sys',msg);
+ return {ok:true,pop:X.nativePop[pid],region:rg.name,res:rg.resource,cost:GEN_NATIVE_COST,fuel:GEN_NATIVE_FUEL}}
+function callWorkers(pid,n){
+ if(!byId[pid])return {ok:false,why:'Unknown planet.'};
+ n=Math.max(1,Math.min(CALL_WORKER_MAX,n||CALL_WORKER_MAX));
+ var onPid=OC.state.agents.filter(function(a){return rankOf(a).label==='WORKER'&&a.planet===pid});
+ var idle=OC.state.agents.filter(function(a){return rankOf(a).label==='WORKER'&&a.planet!==pid&&a.status!=='traveling'&&a.status!=='queued'&&!a.blocked});
+ if(!idle.length){
+  if(onPid.length)return {ok:false,why:'Workers are already on '+WORLD_NAME(pid)+' — no one to call down.'};
+  return {ok:false,why:'No idle Workers — all 10 are busy. Every Worker in the fleet is travelling or blocked.'}}
+ var afford=Math.floor(OC.state.credits/CALL_WORKER_COST);
+ if(afford<=0)return {ok:false,why:'Not enough Orbitals to call a Worker (needs ◉ '+CALL_WORKER_COST+' each).'};
+ var count=Math.min(n,idle.length,afford);
+ var called=[],transit=0;
+ for(var i=0;i<count;i++){
+  var w=idle[i];
+  if(!spendORB(CALL_WORKER_COST,'Call '+w.name+' down to '+WORLD_NAME(pid)))break;
+  called.push(w.name);
+  var before=OC.state.credits;
+  var flew=OC.travel(w,pid); /* the existing travel system — the ship's normal transit cost applies on top of the ◉ 5 call fee, as for any dispatch */
+  if(!flew&&w.status==='queued')w.pendingCallTo=pid; /* no free ship — govTick re-dispatches when one frees up (see above) */
+  transit+=Math.max(0,before-OC.state.credits)}
+ if(!called.length)return {ok:false,why:'Not enough Orbitals to call a Worker (needs ◉ '+CALL_WORKER_COST+' each).'};
+ var travelling=called.filter(function(nm){var a=OC.state.agents.filter(function(x){return x.name===nm})[0];return a&&a.status==='traveling'});
+ var queued=called.filter(function(nm){var a=OC.state.agents.filter(function(x){return x.name===nm})[0];return a&&a.status==='queued'});
+ var msg='📥 Called '+called.length+' Worker'+(called.length===1?'':'s')+' down to '+WORLD_NAME(pid)+' — '+called.join(', ')+' (◉ '+(called.length*CALL_WORKER_COST)+' call fee'+(transit?' + ◉ '+transit+' ship transit':'')+').'+(travelling.length?' '+travelling.length+' travelling.':'')+(queued.length?' '+queued.length+' queued — no free ship yet, a ship picks them up on the next slow tick when one frees up.':'')+' Workers are called from the fleet, never generated.';
+ log('sys',msg);OC.feed('sys',msg);
+ return {ok:true,called:called,travelling:travelling,queued:queued,cost:called.length*CALL_WORKER_COST,transit:transit}}
+/* Government section for the planet panel — bonus, cost, stability, cooldown, and the flip button. */
+function govHTML(pid){
+ var g=govTable(pid),rec=govState(pid),ap=adminPersona(pid);
+ var cool=Math.max(0,GOV_FLIP_COOLDOWN-(tickNow()-rec.sinceTick));
+ return '<div class="sect">🏛️ GOVERNMENT — '+esc(g.name)+' (ruled by '+(ap?esc(ap.dignitary):'—')+')</div>'+
+ '<div class="card" data-speak-kind="gov" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">'+g.icon+' <b>'+esc(g.name)+'</b> — '+esc(g.ruler)+'</div>'+
+ '<div class="meta">Bonus: '+esc(g.bonus)+' · Cost: '+esc(g.cost)+'</div>'+
+ '<div class="meta">Stability '+govStability(pid)+' · in place since tick '+rec.sinceTick+(cool?' · next flip in '+cool+' ticks':' · ready to flip')+'</div>'+
+ '<div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" id="pdGovChange" data-speak="Change this planet’s government. Costs 20 Orbitals and 10 goodwill, with a 50 tick cooldown. A Commander or Sub-Commander must be on the planet.">🏛️ CHANGE GOVERNMENT — ◉ 20, −10 goodwill</button></div></div>'}
+DESCRIBE.gov=function(pid){
+ if(!byId[pid])return '';
+ var g=GOVERNMENTS[govOf(pid)];if(!g)return '';
+ var ap=adminPersona(pid),rec=govState(pid);
+ var cool=Math.max(0,GOV_FLIP_COOLDOWN-(tickNow()-rec.sinceTick));
+ return WORLD_NAME(pid)+' is ruled by '+(ap?ap.dignitary:'no one')+' — '+g.name+'. Bonus: '+g.bonus+'. Cost: '+g.cost+'.'+(cool?' Next flip in '+cool+' ticks.':' Ready to flip.')};
 /* ── [DELIVERABLE AUDIT — "Audit the generated deliverables across all agents. If any output underperforms, equip the responsible agents with the tools and resources needed to ensure proper execution and quality outputs." Runs on every product, scores it, and fixes the weak ones.] ── */
 function qualityCheck(p){
  var issues=[],score=0;
@@ -3094,7 +3252,7 @@ function trainNatives(pid,agentName){
  var target=members[0];
  var escalating=!!(target&&target.rank!=='officer');
  /* escalate the lowest-ranked native first — repeated taps carry one native Crew → Soldier → Officer, then start the next one. An Officer on the planet teaches, so a new native costs ◉ 5 less. */
- var cost=escalating?(target.rank==='crew'?15:20):(hasOfficer(pid)?5:10);
+ var cost=escalating?(target.rank==='crew'?15:20):(hasOfficer(pid)?5:10);cost+=govTrainCost(pid); /* Monarchy (Phase 3.8) — royal court fees +◉5 */
  if(!escalating&&crew(pid)>=crewCapacity(pid)){log('sys','👾 No room in orbit around '+WORLD_NAME(pid)+' — crew capacity '+crewCapacity(pid)+' is full. Build more satellites or stations first.');return false}
  if(!spendORB(cost,'Train natives on '+WORLD_NAME(pid))){log('sys','👾 Not enough Orbitals to train natives (needs ◉ '+cost+').');return false}
  if(planetRes(pid).fuel<5){log('sys','👾 Not enough Fuel Stock on '+WORLD_NAME(pid)+' to send the natives up (needs 5).');return false}
@@ -3140,9 +3298,11 @@ function nativeRanks(pid){
   saveNativeRanks()}
  return X.nativeRanks[pid]}
 function pickNativeName(pid){
- var used=nativeRanks(pid).map(function(m){return m.name});
+ /* Reads the raw array, NOT nativeRanks(pid): nativeRanks' migration branch calls pickNativeName, so calling nativeRanks back here recursed forever — the first training on a fresh planet crashed with a stack overflow (found by the Phase 3.8 harness, Dec 11, 2026). The raw array is the same used-names list; the migration still seeds from it correctly. */
+ var list=X.nativeRanks[pid]||[];
+ var used=list.map(function(m){return m.name});
  var free=NATIVE_NAMES.filter(function(n){return used.indexOf(n)<0});
- return free.length?pick(free):'Native-'+(nativeRanks(pid).length+1)}
+ return free.length?pick(free):'Native-'+(list.length+1)}
 function crewBonus(pid){
  var b=0;nativeRanks(pid).forEach(function(m){b+=NATIVE_RANK_BONUS[m.rank]||0.05});
  return b}
@@ -3243,7 +3403,7 @@ function generateDualProductSync(prodId,agentName){
  var pd=planetData(d.planet);
  var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
  var body='Ring-made '+d.name+' — built from '+WORLD_NAME(d.planet)+' source data. '+d.human;
- var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),createdAt:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true,compliance:{checked:false,flags:[]}};
+ var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)*govProdMult(d.planet)*govTradeMult(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),createdAt:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true,compliance:{checked:false,flags:[]}};
  /* Planet craft tools — the ring-made product carries its planet's craft, and (unlike before, when ring products had no lineage at all) its lineage records the craft. Assembler is ORBITAL AGENT because driftCheck requires a real agent or ORBITAL AGENT, and the ring crew is not a named agent. */
  var craftS=craftFor(d.planet);
  if(craftS)p.craft={planet:d.planet,type:craftS.type,label:craftS.label,specialist:agentName||null,materials:craftS.materials.slice()};
@@ -3309,7 +3469,7 @@ function nativePopTick(){
  SHIM_PLANETS.forEach(function(p){
   var nv=natives(p.id);var pop=nativePop(p.id);var max=NATIVE_POP_MAX[p.id]||10;
   /* population moves up when the natives are treated well — growth starts at goodwill 70 (welcoming, where goodwill starts), +1/tick; at 85+ they thrive and grow +2/tick. It shrinks when mistreated. */
-  if(nv.goodwill>=70&&pop<max){var gain=nv.goodwill>=85?2:1;X.nativePop[p.id]=Math.min(max,pop+gain);saveNativePop();log('sys','👾 '+(gain>1?'Two new natives':'A new native')+' arrived on '+WORLD_NAME(p.id)+' — the natives are thriving (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+').')}
+  if(nv.goodwill>=70&&pop<max){var gain=nv.goodwill>=85?2:1;var total=govGrowthGain(p.id,gain);var before=pop;X.nativePop[p.id]=Math.min(max,pop+total);var delta=X.nativePop[p.id]-before;saveNativePop();log('sys','👾 '+(delta===1?'A new native':delta===2?'Two new natives':delta+' new natives')+' arrived on '+WORLD_NAME(p.id)+' — the natives are thriving (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+').'+(delta>gain?' Democracy growth added the extra.':''))}
   else if((nv.goodwill<20||(X.planetVisits[p.id]||0)>=5)&&pop>0){X.nativePop[p.id]=pop-1;saveNativePop();log('sys','👾 A native left '+WORLD_NAME(p.id)+' — they feel mistreated (goodwill '+nv.goodwill+', population '+X.nativePop[p.id]+'). Treat them better and they come back.')}})}
 /* population trend arrow — computed from the same conditions that drive the tick, so it is always accurate */
 function popTrend(pid){
@@ -3600,7 +3760,8 @@ function regenPlanetRes(pid,ent){
  var st=planetRes(pid);
  /* Delvers (The Hollow natives) know the rich veins — resources regenerate +2 extra per tick, scaled by their Influence */
  var delver=pid==='hollow'?Math.round(2*abilityStrength('hollow')):0;
- NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+delver+Math.round(ent*20)))});
+ /* Communism (Phase 3.8) — collective pooling: +1 regen per slow tick */
+ NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+delver+Math.round(ent*20)+((GOVERNMENTS[govOf(pid)]||{}).regen||0)))});
  savePlanetRes()}
 /* fuel — per agent, 0–100. Separate from energy (stamina for work). */
 function agentFuel(a){if(a.fuel==null)a.fuel=100;return a.fuel}
@@ -3699,6 +3860,8 @@ function offerTribute(a,pid){
  var nv=natives(pid);
  var src=planetRes(nv.craveFrom);
  if(src[nv.craving]<5){log('sys','🎁 Cannot offer tribute — '+nv.craveFromName+' is short on '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+'.');return false}
+ /* Empire (Phase 3.8) — the Emperor expects more: tribute costs +◉5 on top of the 5 resources. Checked before anything is deducted, so a failed tribute costs nothing. */
+ if(govTributeCost(pid)>0&&!spendORB(govTributeCost(pid),'Tribute to the Emperor on '+WORLD_NAME(pid))){log('sys','🎁 Cannot offer tribute — not enough Orbitals for the Emperor’s share (needs ◉ '+govTributeCost(pid)+').');return false}
  src[nv.craving]-=5;savePlanetRes();
  nv.goodwill=Math.min(100,nv.goodwill+30);nv.over=0;nv.warned=false;X.planetVisits[pid]=0;saveNatives();saveVisits();
  var msg='🎁 '+a.name+' offered '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+' from '+nv.craveFromName+' to the natives of '+WORLD_NAME(pid)+' — goodwill restored to '+nv.goodwill+'. The planet welcomes you again.';
@@ -4843,6 +5006,7 @@ function spineSlow(){
  try{ingestTick()}catch(e){/* web-ingest rotation (Phase 3.6) — never let a fetch stall the slow schedule */}
  nativePopTick();
  try{mapDevTick()}catch(e){/* planet maps (Phase 3.7) — never stall the slow schedule */}
+ try{govTick()}catch(e){/* Phase 3.8 — governments + workforce — never stall the slow schedule */}
  treatyTick();
  bountyTick();
  try{breakerTick()}catch(e){/* circuit breaker check — never let a breaker fault stall the slow schedule */}
@@ -5242,6 +5406,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
  craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
  map:{layout:mapLayout,detail:mapZoomDetail,tick:mapDevTick,tier:capitalTier,zoom:function(){return MAP.zoom},setZoom:function(z){MAP.zoom=z},html:planetMapHTML,draw:function(){var c=$('map7');if(c)drawMap7(c)}},
+ gov:{of:govOf,table:function(){return GOVERNMENTS},defaults:function(){return GOV_DEFAULT},cycle:GOV_CYCLE,flip:orderGovFlip,tick:govTick,popTick:nativePopTick,generate:generateNatives,call:callWorkers,prodMult:govProdMult,tradeMult:govTradeMult,trainCost:govTrainCost,tributeCost:govTributeCost,stability:govStability,threshold:govFlipThreshold,growth:govGrowthGain,findChance:artifactChance,regen:regenPlanetRes,train:trainNatives,tribute:offerTribute,html:govHTML,state:function(pid){return govState(pid)}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
