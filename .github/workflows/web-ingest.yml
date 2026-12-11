@@ -1,0 +1,170 @@
+# Web Ingest — Robot socket (Phase 3.6, Wardroom3)
+#
+# The Robot is one of three web-ingest sockets. On a schedule (hourly) it fetches
+# the public web — Wikipedia summaries for every planet's scrape topics, the
+# Hacker News front page RSS (an extra source for R&D + Consumer Market), and the
+# public links of the Dashboard stations — and writes the results into
+# data/web-ingest.json, committed to this repo. The page reads that file like any
+# other repo file: no server, no monthly bill, and it keeps working even if a
+# live fetch from the browser is blocked.
+#
+# The file is a SNAPSHOT, not live data — only as fresh as the last run (hourly).
+# The page treats a file older than 3 hours as stale and falls back to the Direct
+# or Relay socket, and the planet panel shows the "last robot run" time so a stale
+# feed is visible, never silent.
+#
+# Per-planet scrape topics stay exactly as they are in the sim (SCRAPE_TOPICS) —
+# the Robot changes HOW the info arrives, not WHAT each planet looks for.
+name: Web Ingest (Robot socket)
+
+on:
+  schedule:
+    - cron: '0 * * * *' # hourly, on the hour
+  workflow_dispatch: # manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the web into data/web-ingest.json
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Robot fetch — no dependencies, Node 20 (global fetch).
+            // Topics mirror the sim's SCRAPE_TOPICS exactly (index.html).
+            const { mkdirSync, writeFileSync } = require('node:fs');
+
+            const TOPICS = {
+              command: ['business operations', 'management strategy', 'small business systems'],
+              social: ['viral trends', 'social media marketing', 'influencer rates'],
+              ebook: ['ebook trends', 'self-publishing', 'knowledge products'],
+              rnd: ['new AI tools', 'research methods', 'product testing'],
+              pleasure: ['entertainment trends', 'events', 'hospitality'],
+              influencer: ['creator economy', 'viral formats', 'audience growth'],
+              market: ['market prices', 'what people are buying', 'local listings'],
+              m2m: ['AI market data', 'API pricing', 'agent tools'],
+              veil: ['rare artifacts', 'mystery', 'hidden knowledge'],
+              farreach: ['frontier exploration', 'remote outposts', 'long-haul travel'],
+              hollow: ['rare minerals', 'deep mining', 'hidden resources'],
+            };
+
+            // Dashboard stations with a public link the Robot can fetch.
+            // Gmail (INBOX) is skipped — it needs a sign-in. Stations with no
+            // link are skipped too. A station that blocks bots just records
+            // status 'failed'; the page falls back to the other sockets.
+            const STATION_LINKS = {
+              shield: 'https://www.instagram.com/lasvegas.ai.trustdesk/',
+              gateway: 'https://muse.ai/s/get-started-xak76fxtxlpyxrc/kRRGDAKkFtZS8wr_hiM7mlD2NyXJSHokVo8tkj6p9xo',
+            };
+
+            // Extra RSS source — a genuinely different slice of the web from
+            // Wikipedia, for R&D + Consumer Market (brain diversity).
+            const HN_RSS = 'https://hnrss.org/frontpage';
+
+            const UA = { 'User-Agent': 'Wardroom3-Robot/1.0 (hourly web ingest; contact: lasvegas.ai.trustdesk@gmail.com)' };
+
+            async function get(url, ms = 12000) {
+              const ctrl = new AbortController();
+              const t = setTimeout(() => ctrl.abort(), ms);
+              try {
+                const r = await fetch(url, { headers: UA, signal: ctrl.signal });
+                return r;
+              } finally { clearTimeout(t); }
+            }
+
+            async function wikiSummary(topic) {
+              const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(topic.replace(/\s+/g, '_'));
+              try {
+                const r = await get(url);
+                if (!r.ok) return null;
+                const d = await r.json();
+                if (!d || !d.extract) return null;
+                return {
+                  topic,
+                  title: d.title || topic,
+                  summary: String(d.extract).slice(0, 500),
+                  url: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || url,
+                  source: 'wikipedia',
+                };
+              } catch { return null; }
+            }
+
+            function parseRss(xml) {
+              const items = [];
+              const blocks = String(xml).match(/<item>[\s\S]*?<\/item>/g) || [];
+              for (const b of blocks.slice(0, 5)) {
+                const title = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
+                const link = (b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
+                const clean = title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+                if (clean) items.push({ topic: 'front page', title: clean, summary: clean, url: link.trim(), source: 'hnrss frontpage' });
+              }
+              return items;
+            }
+
+            async function stationFetch(id, url) {
+              try {
+                const r = await get(url);
+                if (!r.ok) return { id, fetchedAt: Date.now(), status: 'failed', http: r.status, excerpt: '' };
+                const t = await r.text();
+                const excerpt = t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500);
+                return { id, fetchedAt: Date.now(), status: excerpt.length > 100 ? 'ok' : 'failed', http: r.status, excerpt };
+              } catch {
+                return { id, fetchedAt: Date.now(), status: 'failed', http: 0, excerpt: '' };
+              }
+            }
+
+            const topics = {};
+            for (const [pid, list] of Object.entries(TOPICS)) {
+              const items = [];
+              for (const topic of list) {
+                const s = await wikiSummary(topic);
+                if (s) items.push(s);
+              }
+              topics[pid] = items;
+            }
+
+            // Hacker News front page → R&D + Consumer Market (extra source).
+            try {
+              const r = await get(HN_RSS);
+              if (r.ok) {
+                const hn = parseRss(await r.text());
+                if (hn.length) {
+                  topics.rnd = (topics.rnd || []).concat(hn);
+                  topics.market = (topics.market || []).concat(hn);
+                }
+              }
+            } catch { /* RSS is a bonus source — a failure just means no HN items this run */ }
+
+            const stations = {};
+            for (const [id, url] of Object.entries(STATION_LINKS)) {
+              stations[id] = await stationFetch(id, url);
+            }
+
+            const out = {
+              generatedAt: Date.now(),
+              generatedBy: 'web-ingest.yml',
+              // demand: reserved for the demand feed — what is selling, fetched
+              // into Consumer Market + R&D. Empty until a stable public source
+              // is configured; the page routes it when present, never fakes it.
+              demand: [],
+              topics,
+              stations,
+            };
+
+            mkdirSync('data', { recursive: true });
+            writeFileSync('data/web-ingest.json', JSON.stringify(out, null, 2) + '\n');
+            const total = Object.values(topics).reduce((n, a) => n + a.length, 0);
+            console.log(`web-ingest: ${total} topic items, ${Object.keys(stations).length} station feeds`);
+
+      - name: Commit the fresh snapshot
+        run: |
+          git config user.name "wardroom3-robot"
+          git config user.email "robot@starpoolai.github.io"
+          git add data/web-ingest.json
+          git diff --cached --quiet || git commit -m "Robot: hourly web ingest [skip ci]"
+          git push
