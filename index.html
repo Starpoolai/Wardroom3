@@ -1786,6 +1786,7 @@ function planetPanelHTML(){
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
+  '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
   '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
   '<div style="font-size:11px;margin-top:4px">🛸 <b>'+sts.length+' station'+(sts.length===1?'':'s')+'</b> — '+(sts.length*2)+' visitor berths · '+docked.length+' docked now</div>'+
@@ -1942,6 +1943,7 @@ function drawMap7(c){
   if(n){g.fillStyle='#00e5ff';g.font='bold 10px monospace';g.fillText('['+n+(n>cap?' FULL':'')+']',px,py-r-6);
    if(n>cap){g.strokeStyle='#ffb020';g.beginPath();g.arc(px,py,r+4,0,7);g.stroke()}}
   if(p.consumes&&p.consumes.some(function(k){return !(st[k]>0)})){g.fillStyle='rgba(255,85,102,'+(0.5+0.5*Math.abs(Math.sin(tw*4)))+')';g.fillText('⚠ SHORT',px,py-r-16)}});
+ if(X.selPlanet&&MAP.zoom>=MAP_ZOOM_CITIES)try{drawMapZoomDetail(g,cx,cy,s0,z)}catch(e){}
  OC.state.agents.forEach(function(a,i){if(a.status==='traveling')return;var p=byId[a.planet];if(!p||hiddenP(p))return;
   var w=wpos(p),px=cx+w.x*s0*z+MAP.px,py=cy+w.y*s0*z+MAP.py,ang=tw*1.5+i;
   g.fillStyle=a.blocked?'#ff5566':'#00e5ff';g.beginPath();g.arc(px+Math.cos(ang)*16*s0,py+Math.sin(ang)*9*s0,2.5,0,7);g.fill()});
@@ -2677,6 +2679,153 @@ document.addEventListener('click',function(e){
  if(!t)return;
  var txt=speakTextFor(t);
  if(txt)speak(txt,t,'tap')});
+/* ── [PHASE 3.7 — PLANET MAPPING: REGIONS, CITIES, CAPITALS — Dec 11, 2026. User: "Each planet should have some type of mapping system. When we scroll in (zoom in on the map), we can see what certain things live at — the regions and the cities and the capitals of that planet's development." Red-team spec: ~/workspace/wardroom3-red-team-planet-maps.md. THE RULE: the map is a picture of real state, not decoration. Cities grow when population grows; a city is abandoned when goodwill collapses; the capital upgrades when production flows. If the map and the numbers ever disagree, the map is wrong.
+DESIGN — all derived, no new localStorage key:
+- Layout is DETERMINISTIC from a hash of the planet ID: 3–5 regions, 4–8 cities (1–3 per region), one capital (the largest city). Same planet, same map, every run. Names come from the planet's theme word list, grounded in the decisions-doc culture table (§E).
+- City populations are a deterministic split of the planet's LIVE native population (largest share to the capital) — the split re-balances whenever the population moves, so the cities always sum to the tracker. Never stored, never stale.
+- Development state is session-only, in X.mapDev: founded-logged flags, low-goodwill streaks, abandoned city indices. A reload recomputes from live state (a goodwill collapse re-arms after 3 slow ticks — 90 seconds of runtime). No new localStorage key.
+- Founding: population ≥ 50% of max → one new city in the emptiest region (round-robin dealing puts it there by construction), once per crossing, logged in the feed. The city is derived from the level, so it exists while the planet is above half capacity and is gone if the population collapses below half — the map pictures real state.
+- Capital upgrade: production flow ≥ 10 → Trade Hub, ≥ 20 → Orbital Uplink (derived from flow(pid), no state).
+- Goodwill ≥ 85: growth lands through the deterministic re-balance, largest share to the capital — no separate random +1 to a random city, which would make the map non-deterministic. nativePopTick already adds the +2/tick; the split is where it lands.
+- Goodwill < 20 for 3+ slow ticks: one smallest non-capital city per tick is abandoned (greyed, pop 0, its share redistributed); the capital is never abandoned — it is the faction seat. Goodwill > 40 re-founds it.
+- Region: dominant natural resource = its rank in the planet's fixed resource profile (region 0 gets the planet's top resource); creatures dealt out by index % regionCount. Capital: faction seat — treaties are signed here, tribute is delivered here (shown by name in the planet panel). Civilization tiers are Phase 10 — the hook is recorded here (city tier is a function of the planet's tier) but no tiers are built.
+- Zoom: past ×2 on the selected planet, MAP+ reveals its regions and cities (capital 👑) via the mapZoomDetail data seam. The planet panel always has a 🗺️ PLANET MAP section, so the map is reachable without zooming. Cities and regions are tappable (data-speak-kind city/region) and speak via DESCRIBE. No new currency, no new resource, no spine change (one guarded call in spineSlow, same pattern as ingestTick/aceLinkTick), no scoring change.] ── */
+var MAP_ZOOM_CITIES=2; /* zoom past ×2 on the selected planet reveals its regions and cities */
+function mapHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0)}
+/* theme words per planet — region names + city name stems, grounded in the culture table (§E of the decisions doc). fn = what a non-capital city does here. */
+var PLANET_MAP_THEMES={
+ command:{regions:['Command','Logistics','Audit','Strategy','Watch'],cities:['Muster','Board','Barracks','Parade','Signal','Drill','Standard','Ember'],fn:'garrison town'},
+ social:{regions:['Feed','Trend','Echo','Story','Signal'],cities:['Loud','Fizz','Noodle','Post','Viral','Circle','Dusk','Share'],fn:'story hub'},
+ ebook:{regions:['Archive','Reading','Shelf','Ink','Binding'],cities:['Thorn','Page','Ink','Margin','Spine','Quill','Chapter','Vellum'],fn:'reading town'},
+ rnd:{regions:['Flask','Whiteboard','Bench','Trial','Core'],cities:['Flask','Bench','Trial','Beaker','Catalyst','Proof','Vial','Spark'],fn:'lab town'},
+ pleasure:{regions:['Promenade','Lights','Garden','Stage','Wine'],cities:['Lights','Dance','Song','Lantern','Spice','Bower','Revel','Bloom'],fn:'resort town'},
+ influencer:{regions:['Golden Hour','Feed','Studio','Stage','Lens'],cities:['Golden','Lens','Frame','Pose','Brand','Shine','Handle','Viral'],fn:'studio town'},
+ market:{regions:['Stalls','Haggle','Bargain','Coin','Bread'],cities:['Haggle','Stall','Coin','Bread','Barter','Scale','Deal','Shout'],fn:'trade hub'},
+ m2m:{regions:['Exchange','Ledger','Broker','Wire','Vault'],cities:['Ledger','Wire','Broker','Vault','Tick','Quote','Deal','Factor'],fn:'brokerage'},
+ veil:{regions:['Mist','Static','Hidden','Omen','Shroud'],cities:['Static','Mist','Veil','Omen','Whisper','Shade','Hush','Rune'],fn:'shrine town'},
+ farreach:{regions:['Frontier','Outpost','Trail','Rim','Harbor'],cities:['Outpost','Trail','Rim','Harbor','Beacon','Waypost','Drift','Reach'],fn:'waypost'},
+ hollow:{regions:['Vein','Deep','Shaft','Delve','Stone'],cities:['Stone','Vein','Shaft','Deep','Delve','Ore','Pick','Hollow'],fn:'mining town'},
+ assay:{regions:['Scale','Stamp','Proof','Weigh','Seal'],cities:['Scale','Stamp','Proof','Seal','Weigh','Measure','True','Mark'],fn:'weigh station'},
+ proving:{regions:['Stage','Rehearsal','Script','Curtain','House'],cities:['Stage','Curtain','Script','House','Role','Line','Act','Mask'],fn:'rehearsal hall'},
+ almanac:{regions:['Count','Forecast','Ledger','Star','Signal'],cities:['Count','Star','Ledger','Signal','Omen','Tally','Fate','Chart'],fn:'counting house'}};
+var CITY_SUFFIXES=['Town','Hold','Port','Falls','Gate','Reach','Field','Market'];
+function mapTheme(pid){return PLANET_MAP_THEMES[pid]||{regions:['North','East','South','West','Heart'],cities:['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta'],fn:'settlement'}}
+function capitalTier(pid){var f=flow(pid);return f>=20?2:(f>=10?1:0)}
+var CAPITAL_TIER_NAMES=['','Trade Hub','Orbital Uplink'];
+X.mapDev={}; /* session-only development state: foundedLogged, low-goodwill streak, abandoned city indices — derived state recomputes on reload */
+function mapDevState(pid){if(!X.mapDev[pid]){var f=false;try{f=!!mapFounded(pid)}catch(e){}X.mapDev[pid]={foundedLogged:f,streak:0,abandoned:[]}}return X.mapDev[pid]}
+function mapBaseCounts(pid){
+ var h=mapHash(pid),th=mapTheme(pid);
+ var regions=3+(h%3);
+ var cities=4+((h>>>3)%5); /* >>> not >> — mapHash returns an unsigned 32-bit value, and >> would sign-extend it negative */
+ if(cities<regions)cities=regions; /* 1–3 cities per region, always */
+ return {regions:regions,cities:cities}}
+function mapFounded(pid){return nativePop(pid)>=(NATIVE_POP_MAX[pid]||10)/2?1:0}
+function mapCityCount(pid){return mapBaseCounts(pid).cities+mapFounded(pid)}
+/* deterministic split of the planet's live population across its cities — largest share to the capital, exact sum, abandoned cities get 0 and their share redistributes */
+function mapSplitPop(pid,cityCount,abandoned){
+ var pop=nativePop(pid),n=cityCount;
+ if(pop<=0||n<=0)return Array.apply(null,Array(n)).map(function(){return 0});
+ var w=[],i,tot=0;
+ for(i=0;i<n;i++){w[i]=(abandoned.indexOf(i)>-1)?0:(i===0?2:1);tot+=w[i]}
+ if(!tot)return Array.apply(null,Array(n)).map(function(){return 0});
+ var shares=[],sum=0;
+ for(i=0;i<n;i++){shares[i]=Math.floor(pop*w[i]/tot);sum+=shares[i]}
+ var left=pop-sum;
+ for(i=0;left>0&&i<n*2;i++){var ix=i%n;if(w[ix]>0){shares[ix]++;left--}}
+ return shares}
+function mapLayout(pid){
+ var p=byId[pid];if(!p)return null;
+ var th=mapTheme(pid),base=mapBaseCounts(pid),founded=mapFounded(pid);
+ var dev=mapDevState(pid);
+ var nCities=base.cities+founded;
+ var prof=PLANET_RES_PROFILE[pid]||{ore:50,fuel:50,mineral:50,bio:50,exotic:50};
+ var resRank=NATRES.slice().sort(function(a,b){return (prof[b.id]||50)-(prof[a.id]||50)}).map(function(r){return r.id});
+ var crs=creatures(pid);
+ var regions=[],i;
+ for(i=0;i<base.regions;i++){
+  regions.push({ix:i,name:th.regions[i],resource:resRank[i%resRank.length],resName:(NATRES.filter(function(r){return r.id===resRank[i%resRank.length]})[0]||{}).name||'',creatures:crs.filter(function(c,ci){return ci%base.regions===i}).map(function(c){return c.name}),cities:[],pop:0})}
+ var shares=mapSplitPop(pid,nCities,dev.abandoned);
+ var cities=[];
+ for(i=0;i<nCities;i++){
+  var ri=i%base.regions;
+  var capital=i===0;
+  var name=capital?th.cities[0]+' City':th.cities[i%th.cities.length]+' '+CITY_SUFFIXES[i%CITY_SUFFIXES.length];
+  var c={ix:i,name:name,region:ri,regionName:th.regions[ri],fn:capital?'capital — seat of the native faction':th.fn,facility:capital?'treaty hall':(i%3===2?'scraper post':''),pop:shares[i],capital:capital,tier:capital?capitalTier(pid):0,abandoned:dev.abandoned.indexOf(i)>-1};
+  cities.push(c);regions[ri].cities.push(i);regions[ri].pop+=c.pop}
+ return {pid:pid,name:p.name,regions:regions,cities:cities,capital:cities[0],founded:!!founded,tier:capitalTier(pid)}}
+function mapDevTick(){
+ SHIM_PLANETS.forEach(function(p){
+  var pid=p.id,dev=mapDevState(pid),nv=natives(pid);
+  var founded=mapFounded(pid);
+  if(founded&&!dev.foundedLogged){dev.foundedLogged=true;log('sys','🗺️ A new city was founded on '+WORLD_NAME(pid)+' — the natives grew past half the planet\'s capacity, so the emptiest region gained a settlement.')}
+  if(!founded)dev.foundedLogged=false;
+  if(nv.goodwill<20){
+   dev.streak++;
+   if(dev.streak>=3){
+    var lay=mapLayout(pid);
+    var victim=null;
+    lay.cities.forEach(function(c){if(!c.capital&&!c.abandoned&&(!victim||c.pop<victim.pop))victim=c});
+    if(victim){dev.abandoned.push(victim.ix);log('sys','🗺️ '+victim.name+' on '+WORLD_NAME(pid)+' was abandoned — goodwill collapsed ('+nv.goodwill+'). Its natives scattered to the other cities; it can be re-founded when goodwill recovers above 40.')}
+   }}
+  else dev.streak=0;
+  if(nv.goodwill>40&&dev.abandoned.length){
+   var names=dev.abandoned.map(function(ix){return mapLayout(pid).cities[ix].name});
+   dev.abandoned=[];
+   log('sys','🗺️ Goodwill recovered on '+WORLD_NAME(pid)+' ('+nv.goodwill+') — '+names.join(', ')+' re-founded.')}})}
+/* zoom detail — the data seam for the canvas: null below the threshold, the regions + cities above it */
+function mapZoomDetail(pid){
+ if(!pid||!byId[pid])return null;
+ if(MAP.zoom<MAP_ZOOM_CITIES)return null;
+ var lay=mapLayout(pid);if(!lay)return null;
+ return {pid:pid,zoom:MAP.zoom,regions:lay.regions.map(function(r){return {name:r.name,resource:r.resName,cities:r.cities.length,pop:r.pop}}),cities:lay.cities.map(function(c){return {name:c.name,capital:c.capital,abandoned:c.abandoned,pop:c.pop}})}}
+function drawMapZoomDetail(g,cx,cy,s0,z){
+ var pid=X.selPlanet;if(!pid||!byId[pid])return;
+ var lay=mapLayout(pid);if(!lay)return;
+ var sp=byId[pid];if(hiddenP(sp))return;
+ var wp=wpos(sp),px=cx+wp.x*s0*z+MAP.px,py=cy+wp.y*s0*z+MAP.py;
+ var r=(sp.orbit?9:16)*s0*Math.sqrt(z);
+ g.strokeStyle='rgba(0,229,255,.35)';
+ if(g.setLineDash)g.setLineDash([4,4]);
+ g.beginPath();g.arc(px,py,r*2.6,0,7);g.stroke();
+ if(g.setLineDash)g.setLineDash([]);
+ lay.regions.forEach(function(rg,i){
+  var ang=-Math.PI/2+i*(Math.PI*2/lay.regions.length);
+  var rx=px+Math.cos(ang)*r*3.1,ry=py+Math.sin(ang)*r*3.1;
+  g.fillStyle='rgba(159,216,255,.9)';g.font='8px monospace';g.textAlign='center';
+  g.fillText(rg.name.toUpperCase()+' · '+rg.resName,rx,ry)});
+ lay.cities.forEach(function(c,i){
+  var ang=i*2.39996,rr=r*(2.1+0.35*(i%3));
+  var dx=px+Math.cos(ang)*rr,dy=py+Math.sin(ang)*rr;
+  g.fillStyle=c.abandoned?'rgba(120,120,120,.6)':'#ffd700';
+  g.beginPath();g.arc(dx,dy,c.capital?4:2.5,0,7);g.fill();
+  g.fillStyle=c.abandoned?'rgba(160,160,160,.85)':'#e1f0ff';g.font=(c.capital?'bold 9px monospace':'8px monospace');g.textAlign='center';
+  g.fillText((c.capital?'👑 ':'')+c.name,dx,dy-6)})}
+function planetMapHTML(pid){
+ var lay=mapLayout(pid);if(!lay)return '';
+ var cap=lay.capital;
+ var tierLine=cap.tier?(' · '+CAPITAL_TIER_NAMES[cap.tier]+' — production flow '+flow(pid)):'';
+ return '<div class="sect">🗺️ PLANET MAP — regions, cities & capital (real state, not decoration)</div>'+
+ '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':0" style="margin:4px 0"><div style="font-size:11px">👑 <b>Capital: '+esc(cap.name)+'</b>'+tierLine+'</div><div class="meta">Seat of the native faction — treaties are signed here, tribute is delivered here. Cities grow when the natives grow; a city goes grey when goodwill collapses.</div></div>'+
+ lay.regions.map(function(rg){
+  return '<div class="card" data-speak-kind="region" data-speak-id="'+esc(pid)+':'+rg.ix+'" style="margin:4px 0"><div style="font-size:11px">🗺️ <b>'+esc(rg.name)+'</b> — dominant '+esc(rg.resName)+' · '+rg.cities.length+' cit'+(rg.cities.length===1?'y':'ies')+' · '+rg.pop+' natives</div><div class="meta">Creatures: '+(rg.creatures.length?rg.creatures.map(esc).join(', '):'none living here')+'</div></div>'}).join('')+
+ lay.cities.map(function(c){
+  return '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':'+c.ix+'" style="margin:4px 0'+(c.abandoned?';opacity:.45':'')+'"><div style="font-size:11px">'+(c.capital?'👑 ':'🏘️ ')+'<b>'+esc(c.name)+'</b>'+(c.abandoned?' — ABANDONED':'')+' — '+esc(c.fn)+' · '+c.pop+' natives</div><div class="meta">'+esc(c.regionName)+(c.facility?' · '+esc(c.facility):'')+(c.capital&&c.tier?' · '+CAPITAL_TIER_NAMES[c.tier]:'')+(c.abandoned?' · abandoned — goodwill collapsed':'')+'</div></div>'}).join('')}
+/* DESCRIBE additions — city + region, generated from live state at tap time. */
+DESCRIBE.city=function(id){
+ var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+ var lay=mapLayout(pid);if(!lay||!lay.cities[ix])return '';
+ var c=lay.cities[ix];
+ var s=c.name+' — '+c.fn+' on '+WORLD_NAME(pid)+', in the '+c.regionName+' region. Population '+c.pop+' natives.';
+ if(c.capital)s+=' Capital — seat of the native faction; treaties are signed here.'+(c.tier?' '+CAPITAL_TIER_NAMES[c.tier]+'.':'');
+ if(c.facility)s+=' Has a '+c.facility+'.';
+ if(c.abandoned)s+=' Abandoned — goodwill collapsed.';
+ return s};
+DESCRIBE.region=function(id){
+ var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+ var lay=mapLayout(pid);if(!lay||!lay.regions[ix])return '';
+ var r=lay.regions[ix];
+ return r.name+' region on '+WORLD_NAME(pid)+' — dominant resource '+r.resName+'. '+r.cities.length+' cities, '+r.pop+' natives. Creatures: '+(r.creatures.length?r.creatures.join(', '):'none')+'.'};
 /* ── [DELIVERABLE AUDIT — "Audit the generated deliverables across all agents. If any output underperforms, equip the responsible agents with the tools and resources needed to ensure proper execution and quality outputs." Runs on every product, scores it, and fixes the weak ones.] ── */
 function qualityCheck(p){
  var issues=[],score=0;
@@ -4693,6 +4842,7 @@ function spineSlow(){
  scraperTick();
  try{ingestTick()}catch(e){/* web-ingest rotation (Phase 3.6) — never let a fetch stall the slow schedule */}
  nativePopTick();
+ try{mapDevTick()}catch(e){/* planet maps (Phase 3.7) — never stall the slow schedule */}
  treatyTick();
  bountyTick();
  try{breakerTick()}catch(e){/* circuit breaker check — never let a breaker fault stall the slow schedule */}
@@ -5091,6 +5241,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
  craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
+ map:{layout:mapLayout,detail:mapZoomDetail,tick:mapDevTick,tier:capitalTier,zoom:function(){return MAP.zoom},setZoom:function(z){MAP.zoom=z},html:planetMapHTML,draw:function(){var c=$('map7');if(c)drawMap7(c)}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
