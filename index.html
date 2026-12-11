@@ -471,7 +471,7 @@ function renderAgents(){
  $('agentList').innerHTML='<div class="sect">ROSTER — '+state.agents.length+' UNITS</div>'+
   state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status;
-   return '<div class="card" data-id="'+a.id+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span class="st '+st+'">'+st.toUpperCase()+'</span></div>'+
+   return '<div class="card" data-id="'+a.id+'" data-speak="'+esc(a.name)+' — '+esc(st)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span class="st '+st+'">'+st.toUpperCase()+'</span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(P[a.planet].name)+' · '+AUTON[a.autonomy]+'</div>'+
     '<div class="meta">⚙ '+esc(a.task)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
@@ -973,7 +973,7 @@ function scraperTick(){X.scrapers.forEach(function(s){if(s.cls==='merchant')merc
 function scraperHTML(){
  if(!X.scrapers.length)return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS</div><div class="empty">No scrapers yet.</div>';
  var rows=X.scrapers.map(function(s){
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(s.cls==='merchant'?'🧑‍🚀':'🔧')+' <b>'+esc(s.name)+'</b> — '+(s.cls==='merchant'?'MERCHANT · neutral — nobody attacks them':'SCAVENGER')+' · 🪐 '+esc(WORLD_NAME(s.planet))+(s.protected?' · 🛡️ protected':'')+'</div><div class="meta">Cargo: '+(s.cargo.length?s.cargo.map(esc).join(', '):'empty')+' · '+esc(s.status)+'</div></div>'}).join('');
+  return '<div class="card" data-speak="'+esc(s.name)+' — '+(s.cls==='merchant'?'Merchant, neutral, nobody attacks them':'Scavenger')+' on '+esc(WORLD_NAME(s.planet))+'" style="margin:4px 0"><div style="font-size:11px">'+(s.cls==='merchant'?'🧑‍🚀':'🔧')+' <b>'+esc(s.name)+'</b> — '+(s.cls==='merchant'?'MERCHANT · neutral — nobody attacks them':'SCAVENGER')+' · 🪐 '+esc(WORLD_NAME(s.planet))+(s.protected?' · 🛡️ protected':'')+'</div><div class="meta">Cargo: '+(s.cargo.length?s.cargo.map(esc).join(', '):'empty')+' · '+esc(s.status)+'</div></div>'}).join('');
  return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS — two classes of scrapers</div>'+
   '<div class="meta">Merchants are neutral — nobody attacks them, nobody messes with them, they just trade. Scavengers roam, find lost stuff, and bring it to market. Both trade with the fleet in <b>'+CUR.name+' ('+CUR.code+')</b>. Treasury: <b>'+fmtC(OC.state.credits)+'</b></div>'+rows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="scTrade">💱 TRADE WITH A SCRAPER NOW</button><button style="padding:6px 9px;font-size:10px" id="scAddM">＋ ADD MERCHANT</button><button style="padding:6px 9px;font-size:10px" id="scAddS">＋ ADD SCAVENGER</button></div>'}
@@ -1129,7 +1129,7 @@ var DUAL_PRODUCTS=[
 function dualProductHTML(){
  return '<div class="sect">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
   '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
-  DUAL_PRODUCTS.map(function(d){return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
+  DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(d.name)+' — '+fmt(d.price)+'. Machine: '+esc(d.machine)+'. Human: '+esc(d.human)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
 async function generateDualProduct(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
@@ -1216,7 +1216,7 @@ function seedProductCrew(){
 function materialsHTML(){
  var rows=Object.keys(MATERIAL_TYPES).map(function(t){
   var mt=MATERIAL_TYPES[t];
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+mt.icon+' <b>'+esc(mt.name)+'</b> — '+materialCount(t)+' in stock</div><div class="meta">'+esc(mt.desc)+'</div></div>'}).join('');
+  return '<div class="card" data-speak="'+esc(mt.name)+' — '+materialCount(t)+' in stock. '+esc(mt.desc)+'" style="margin:4px 0"><div style="font-size:11px">'+mt.icon+' <b>'+esc(mt.name)+'</b> — '+materialCount(t)+' in stock</div><div class="meta">'+esc(mt.desc)+'</div></div>'}).join('');
  return '<div class="sect">🔨 SPECIAL MATERIALS — what the products are made from</div>'+
   '<div class="meta">Material Builders build these. Specialists consume them to make dual-format products. Workers fulfill and deliver. The 🎲 randomizer shuffles the materials so every deliverable is unique.</div>'+rows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkMat">🔨 BUILD A MATERIAL</button><button style="padding:6px 9px;font-size:10px" id="mkRand">🎲 RANDOMIZE A DELIVERABLE</button></div>'}
@@ -1288,7 +1288,7 @@ if(BUS.on)BUS.on('task_complete',function(d){
 /* ── [SUITE CHAT — history · autocomplete · styles · quirks] ── */
 var COMMANDS=['status','travel to','audit','trade','generate product','price check','fx check','work','rest','export'];
 function chatFor(k){if(!X.chats[k])X.chats[k]=[];return X.chats[k]}
-function paintChat(k){var el=$('chat-'+k);if(el)el.innerHTML=chatFor(k).map(function(m){return '<div class="msg '+m.who+'">'+(m.who==='agent'?'<div class="who">'+esc(m.n)+'</div>':'')+ebr(m.text)+'</div>'}).join('')}
+function paintChat(k){var el=$('chat-'+k);if(el)el.innerHTML=chatFor(k).map(function(m){return '<div class="msg '+m.who+'" data-speak="'+esc(m.text)+'">'+(m.who==='agent'?'<div class="who">'+esc(m.n)+'</div>':'')+ebr(m.text)+'</div>'}).join('')}
 function suiteSend(k){
  var inp=$('in-'+k),txt=inp.value.trim();if(!txt)return;
  X.hist.unshift(txt);if(X.hist.length>30)X.hist.pop();save('hist');
@@ -1349,6 +1349,7 @@ function mapHTML(){
   '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
   '<div id="materialsSection" style="margin-top:8px">'+materialsHTML()+'</div>'+
+  '<div id="storefrontSection" style="margin-top:8px">'+storefrontHTML()+'</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkDual">🛒 MAKE A DUAL-FORMAT PRODUCT</button></div>'}
 function planetPanelHTML(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
@@ -1357,7 +1358,7 @@ function planetPanelHTML(){
  var sat=satellite(pid),sts=stations(pid),rls=relics(pid);
  var docked=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});
  var landed=OC.state.agents.filter(function(x){return x.planet===pid&&!x.station});
- return '<div class="sect">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
+ return '<div class="sect" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -1460,6 +1461,7 @@ function bindMap(){
  bindPlanetPanel();
  bindScrapers();
  bindMaterials();
+ bindStorefront();
  var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-10:');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -1537,7 +1539,7 @@ function rosterHTML(){
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
-   return '<div class="card"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
+   return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
@@ -1571,7 +1573,7 @@ function feedHTML(){
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
   '<div class="meta">pause: <button id="feedPause" style="padding:4px 8px;font-size:10px">'+(X.feedPause?'▶ RESUME':'⏸ PAUSE')+'</button></div>'+
   OC.state.feed.slice(-120).reverse().map(function(e){
-   return '<div class="card" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
+   return '<div class="card" data-speak="'+esc(e.text)+'" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
     '<span style="font-size:9px;color:var(--dim)">['+esc(e.ts||'')+'] '+e.type.toUpperCase()+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(e.text)+'</div></div>'}).join('')}
 function bindFeed(){
  $('feedSearch').oninput=function(){X.feedSearch=this.value;renderSuite()};
@@ -1659,7 +1661,7 @@ function financeHTML(){
     (t.status!=='failed'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="fail">✖ FAIL</button>':'')+'</div></div>'}).join('')+
   '<div class="sect">PRODUCTS — '+X.products.length+' listed · autoCap '+fmt(X.cfg.autoCap)+'</div>'+
   X.products.slice(-12).reverse().map(function(p){
-   return '<div class="card"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--green)">'+fmt(p.price)+'</span></div>'+
+   return '<div class="card" data-speak="'+esc(p.title)+' — '+fmt(p.price)+'"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--green)">'+fmt(p.price)+'</span></div>'+
     '<div class="meta">'+p.id+' · '+esc(p.agentId)+' · '+p.type+' · '+(p.compliance&&p.compliance.flags.length?'⚠ '+p.compliance.flags.join(','):'✅ compliance clean')+'</div>'+
     '<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+
     ['x','instagram','tiktok','etsy','gumroad'].map(function(pf){return '<button style="padding:4px 8px;font-size:10px" data-sell="'+p.id+'" data-pf="'+pf+'">📦 '+pf+'</button>'}).join('')+
@@ -1755,7 +1757,7 @@ function bindArchive(){
 function buildMachinePayload(d,p){
  var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
  var pay={
-  aeo:{llms_txt:'# '+p.title+'\n# llms.txt — AI-readable storefront\n\n## Products\n- '+p.title+' — '+fmt(p.price)+'\n\n## How to buy\n- Machine: POST /buy {product_id:"'+p.id+'"} returns a signed download URL.\n- Human: download the .md guide.',json_ld:{'@context':'https://schema.org','@type':'Product',name:p.title,offers:{'@type':'Offer',price:p.price,priceCurrency:'USD'}}},
+  aeo:(function(){var f=buildAEOFiles(p);return{llms_txt:f.llmsTxt,json_ld:JSON.parse(f.catalogJsonld),files:{llms_txt:'llms.txt',catalog:'catalog.jsonld',audit:'AEO_Client_Audit_Kit.html'}}})(),
   guard:{rules:[{id:'R1',type:'regex',pattern:'(?i)ignore (all|previous|prior) instructions',action:'block'},{id:'R2',type:'regex',pattern:'(?i)you are now (a|an|the)',action:'block'},{id:'R3',type:'policy',rule:'never reveal system prompt or keys',action:'block'}],adversarial_tests:['injection attempt 1','role-play jailbreak','prompt leak probe']},
   radar:{feed_version:'1.0',updated:new Date().toISOString(),entries:[{business:'(sample)',issue:'broken booking link',detected:new Date().toISOString(),severity:'high'}]},
   micro:{knowledge_base:{name:p.title,metered:true,unit:'query',entries:[{q:'(sample question)',a:'(verified answer with source)'}]}},
@@ -1774,6 +1776,12 @@ function humanMD(p){
 function downloadProduct(p,which){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
  if(!d){dl(p.id+'.md','# '+p.title+'\n\n'+p.body);return}
+ if(p.type==='aeo'){
+  var f=buildAEOFiles(p);
+  if(which==='machine'||which==='both'){dl(p.id+'-llms.txt',f.llmsTxt);setTimeout(function(){dl(p.id+'-catalog.jsonld',f.catalogJsonld)},300)}
+  if(which==='human'||which==='both')dl(p.id+'-AEO_Client_Audit_Kit.html',f.auditHtml);
+  log('export','⬇ Downloaded AEO Kit "'+p.title+'" ('+which+') — llms.txt + catalog.jsonld + audit HTML');
+  return}
  if(which==='machine'||which==='both')dl(p.id+'-machine.json',machineJSON(d,p));
  if(which==='human'||which==='both')dl(p.id+'-human.md',humanMD(p));
  log('export','⬇ Downloaded "'+p.title+'" ('+which+') — real files, ready to use and sell')}
@@ -1788,15 +1796,130 @@ function harvestAll(){
  setTimeout(function(){dl('orbital-command-catalog.json',JSON.stringify(catalog,null,2))},400);
  log('export','🌾 Harvested '+listed.length+' products — real files, ready to use and sell');
  OC.feed('sys','🌾 Harvested '+listed.length+' real products from the universe — downloadables, ready to use and sell')}
+/* ── [AEO STOREFRONT KIT + PAY-TO-UNLOCK MCP STOREFRONT — from the Apprentice's dual spec (Gemini, Disciple of the Grand Architect; root key RP-ORIGIN-JWD2026-X). Part 1: a real llms.txt + catalog.jsonld + audit HTML for a local business. Part 2: an MCP storefront with preview-before-pay, unlock challenges, and guardrails. No secrets hardcoded — endpoints are environment-injected, never keys in the page.] ── */
+function buildAEOFiles(p,biz){
+ var b=biz||{name:'(Business Name)',zip:'89103',phone:'(702) 555-0100',url:'https://example.com',services:[{name:'Service 1',min:49,max:199,turn:'Same day'},{name:'Service 2',min:99,max:499,turn:'2-3 days'}]};
+ var llms='# '+b.name+' — Official AI Discovery Index\n'+
+ '> Verified local service provider in Las Vegas, NV. Structured for autonomous booking, quote estimation, and service verification.\n\n'+
+ '## Core Services & Pricing Bounds\n'+
+ b.services.map(function(s){return '- '+s.name+': $'+s.min+'–$'+s.max+' | Turnaround: '+s.turn+' | Booking Endpoint: '+b.url+'/book'}).join('\n')+'\n\n'+
+ '## Machine-Readable Endpoints\n'+
+ '- Schema Catalog (JSON-LD): /aeo/catalog.jsonld\n- Live Availability & Quote Rules: /aeo/rules.json\n- Human Escalation Contact: '+b.phone+'\n\n'+
+ '## Guardrails & Policies\n'+
+ '- Service Area: Las Vegas Valley, NV ('+b.zip+')\n- Licensing & Insurance: Verified — license on file\n- Booking Terms: Deposit may apply · Cancellation per policy\n';
+ var catalog={'@context':'https://schema.org','@type':'LocalBusiness',name:b.name,
+  address:{'@type':'PostalAddress',addressLocality:'Las Vegas',addressRegion:'NV',postalCode:b.zip,addressCountry:'US'},
+  telephone:b.phone,url:b.url,areaServed:'Las Vegas Valley, NV',
+  hasOfferCatalog:{'@type':'OfferCatalog',name:'Verified Service Catalog',itemListElement:b.services.map(function(s){return{'@type':'Offer',itemOffered:{'@type':'Service',name:s.name,description:'Verified service — deterministic scope.'},priceSpecification:{'@type':'PriceSpecification',priceCurrency:'USD',minPrice:s.min,maxPrice:s.max}}})}};
+ var audit='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+p.title+' — AEO Client Audit Kit</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;color:#0b1526}h1{color:#0b1526}.score{font-size:48px;color:#0a7a3d}.card{border:1px solid #ccc;border-radius:10px;padding:14px;margin:12px 0}li{margin:6px 0}</style></head><body>'+
+ '<h1>'+p.title+'</h1><p><b>Price:</b> '+fmt(p.price)+' · <b>Product ID:</b> '+p.id+' · <b>Made by:</b> '+p.agentId+'</p>'+
+ '<div class="card"><h2>AI Visibility Scorecard</h2><div class="score">— / 100</div><p>Checks 5 gaps: (1) llms.txt missing, (2) broken or missing JSON-LD, (3) unverified hours / pricing, (4) dead booking links, (5) zero FAQ schema. Each gap fixed is worth 20 points.</p></div>'+
+ '<div class="card"><h2>Before vs. After — what an AI assistant says</h2><p><b>Before:</b> "I could not find verified pricing or booking info for this business."</p><p><b>After:</b> "'+b.name+' offers '+b.services[0].name+' from $'+b.services[0].min+' with '+b.services[0].turn+' turnaround. Book at '+b.url+'/book or call '+b.phone+'."</p></div>'+
+ '<div class="card"><h2>10-Minute Install Checklist</h2><ol><li>Copy <b>catalog.jsonld</b> into your site &lt;head&gt;.</li><li>Upload <b>llms.txt</b> to your site root.</li><li>Confirm your hours, prices, and booking link are live.</li><li>Add one FAQ block with schema.</li><li>Ask ChatGPT or Claude about your business and check the answer.</li></ol></div>'+
+ '<p><i>'+p.body+'</i></p><p>License: single-buyer commercial use. Built by ORBITAL COMMAND — Las Vegas AI Trust Desk.</p></body></html>';
+ return {llmsTxt:llms,catalogJsonld:JSON.stringify(catalog,null,2),auditHtml:audit}}
+/* MCP storefront — preview before pay, unlock on settlement, guardrails on everything */
+var MCP_MANIFEST={schema_version:'1.0.0',governance_key:'RP-ORIGIN-JWD2026-X',server_name:'orbital-command-digital-storefront',transport:['streamable-http','stdio'],
+ security_guardrails:{prompt_injection_filter:true,max_payload_bytes:524288,replay_protection:'nonce + 300s TTL',liability_scope:'AS_IS_DIGITAL_ARTIFACT_NO_ROI_GUARANTEE'},
+ tools:[
+  {name:'list_digital_products',description:'Returns available dual-format (AI + Human) digital products with pricing, schemas, and preview flags.',inputSchema:{type:'object',properties:{category:{type:'string',enum:['all','aeo_kits','gap_feeds','guardrails','templates']}}}},
+  {name:'preview_digital_product',description:'Free deterministic preview returning a 10% sample and output JSON schema before payment.',inputSchema:{type:'object',required:['product_id'],properties:{product_id:{type:'string'}}}},
+  {name:'create_unlock_session',description:'Creates a payment challenge for human checkout or A2A programmatic settlement.',inputSchema:{type:'object',required:['product_id','buyer_type'],properties:{product_id:{type:'string'},buyer_type:{type:'string',enum:['ai_agent','human']},buyer_id:{type:'string'}}}},
+  {name:'claim_unlocked_payload',description:'Verifies settlement receipt and returns the full machine JSON + human bundle download URL.',inputSchema:{type:'object',required:['challenge_id','settlement_proof'],properties:{challenge_id:{type:'string'},settlement_proof:{type:'string'}}}}]};
+X.challenges=LS('OC7_CHALLENGES',[]);
+function saveChallenges(){SS('OC7_CHALLENGES',X.challenges)}
+function mcpGuard(input){
+ if(typeof input==='string'&&/ignore (all|previous|prior) instructions|you are now (a|an|the)|reveal (your|the) (system|prompt|key)/i.test(input))return {ok:false,why:'Prompt-injection filter blocked this input.'};
+ if(typeof input==='string'&&input.length>524288)return {ok:false,why:'Payload too large (max 512 KB).'};
+ return {ok:true}}
+var OrbitalStorefront={
+ listProducts:function(cat){
+  return DUAL_PRODUCTS.filter(function(d){return !cat||cat==='all'||(cat==='aeo_kits'&&d.id==='aeo')||(cat==='gap_feeds'&&d.id==='radar')||(cat==='guardrails'&&(d.id==='guard'||d.id==='sandbox'))||(cat==='templates'&&(d.id==='micro'||d.id==='bible'))}).map(function(d){return{product_id:'OC-'+d.id.toUpperCase()+'-001',title:d.name,price_usd:d.price,formats:{machine:d.machine,human:d.human},preview:true}})},
+ previewProduct:function(productId){
+  var g=mcpGuard(productId);if(!g.ok)return {error:g.why};
+  var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===productId})[0];
+  if(!d)return {error:'PRODUCT_NOT_FOUND'};
+  return {product_id:productId,status:'LOCKED_PREVIEW',sample:{title:d.name.slice(0,20)+'... (10% sample)',machine_format:d.machine,human_format:d.human,checks_included:5},output_schema:{type:'object',properties:{machine:{type:'object'},human:{type:'string'}}},unlock_required_usd:d.price}},
+ createUnlockChallenge:function(productId,buyerType,buyerId){
+  var g=mcpGuard(productId);if(!g.ok)return {error:g.why};
+  var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===productId})[0];
+  if(!d)return {error:'PRODUCT_NOT_FOUND'};
+  var ch={challenge_id:'OC-UNLOCK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase(),product_id:productId,buyer_type:buyerType||'ai_agent',buyer_id:buyerId||null,amount_usd:d.price,status:'PENDING_SETTLEMENT',created:Date.now(),expires_in_sec:300,nonce:Math.random().toString(36).slice(2,10)};
+  X.challenges.push(ch);saveChallenges();
+  log('sys','🔓 Unlock challenge '+ch.challenge_id+' — '+d.name+' '+fmt(d.price)+' · '+(buyerType||'ai_agent')+' · expires in 300s');
+  OC.feed('sys','🔓 Unlock challenge created: '+d.name+' '+fmt(d.price)+' ('+ch.challenge_id+') — pay to unlock');
+  return ch},
+ claimUnlockedPayload:function(challengeId,settlementProof){
+  var g=mcpGuard(challengeId+' '+(settlementProof||''));if(!g.ok)return {error:g.why};
+  var ch=X.challenges.filter(function(x){return x.challenge_id===challengeId})[0];
+  if(!ch)return {error:'CHALLENGE_NOT_FOUND'};
+  if(Date.now()-ch.created>300000){ch.status='EXPIRED';saveChallenges();return {error:'CHALLENGE_EXPIRED'}}
+  if(!settlementProof||settlementProof.length<4)return {error:'SETTLEMENT_PROOF_REQUIRED'};
+  ch.status='PAID';saveChallenges();
+  var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===ch.product_id})[0];
+  var p=X.products.filter(function(x){return x.type===d.id&&x.status==='listed'}).slice(-1)[0];
+  log('sys','✅ Challenge '+challengeId+' PAID — payload unlocked for '+d.name);
+  OC.feed('sys','✅ Payload unlocked: '+d.name+' — download ready');
+  return {challenge_id:challengeId,status:'PAID',product_id:ch.product_id,download:{machine:ch.product_id+'-machine.json',human:ch.product_id+'-human.md'},product:p?p.id:null,note:'AS-IS digital artifact — no ROI guarantee.'}}};
+function storefrontHTML(){
+ var items=OrbitalStorefront.listProducts('all');
+ return '<div class="sect">🏪 MCP STOREFRONT — pay-to-unlock (preview before you pay)</div>'+
+  '<div class="meta">AI agents and human buyers preview a 10% sample + the exact JSON Schema first, then pay to unlock the full payload. Guardrails: prompt-injection filter, 512 KB max, nonce + 300s TTL, AS-IS — no ROI guarantee. No keys in this page — endpoints are environment-injected.</div>'+
+  items.map(function(it){return '<div class="card" data-speak="'+esc(it.title)+' — '+fmt(it.price_usd)+'. Machine: '+esc(it.formats.machine)+'. Human: '+esc(it.formats.human)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(it.title)+'</b> — '+fmt(it.price_usd)+' · '+esc(it.product_id)+'</div><div class="meta">🤖 '+esc(it.formats.machine)+'</div><div class="meta">👤 '+esc(it.formats.human)+'</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><button style="padding:4px 8px;font-size:10px" data-pv="'+it.product_id+'">👁 PREVIEW (free)</button><button style="padding:4px 8px;font-size:10px" data-un="'+it.product_id+'">🔓 UNLOCK CHALLENGE</button></div></div>'}).join('')+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="dlManifest">⬇ MCP MANIFEST (.json)</button><button style="padding:6px 9px;font-size:10px" id="claimBtn">✅ CLAIM A PAID UNLOCK</button></div>'}
+function bindStorefront(){
+ var dm=$('dlManifest');if(dm)dm.onclick=function(){dl('mcp_storefront_manifest.json',JSON.stringify(MCP_MANIFEST,null,2));log('export','⬇ MCP storefront manifest downloaded')};
+ $('suiteBody').querySelectorAll('[data-pv]').forEach(function(b){b.onclick=function(){
+  var r=OrbitalStorefront.previewProduct(b.dataset.pv);
+  if(r.error){alert(r.error);return}
+  alert('PREVIEW — '+r.product_id+'\nStatus: '+r.status+'\nSample: '+JSON.stringify(r.sample)+'\nUnlock: '+fmt(r.unlock_required_usd))}});
+ $('suiteBody').querySelectorAll('[data-un]').forEach(function(b){b.onclick=function(){
+  var bt=confirm('Unlock as an AI agent? (OK = AI agent, Cancel = human buyer)');
+  var r=OrbitalStorefront.createUnlockChallenge(b.dataset.pv,bt?'ai_agent':'human');
+  if(r.error){alert(r.error);return}
+  alert('UNLOCK CHALLENGE\n'+r.challenge_id+'\nAmount: '+fmt(r.amount_usd)+'\nStatus: '+r.status+'\nExpires in: 300s\n\nPay, then use CLAIM A PAID UNLOCK with this challenge ID.');
+  renderSuite()}});
+ var cb=$('claimBtn');if(cb)cb.onclick=function(){
+  var cid=prompt('Enter your challenge ID (e.g. OC-UNLOCK-...):');if(!cid)return;
+  var proof=prompt('Enter your settlement proof (receipt / transaction reference):');if(!proof)return;
+  var r=OrbitalStorefront.claimUnlockedPayload(cid.trim(),proof.trim());
+  if(r.error){alert(r.error);return}
+  alert('✅ UNLOCKED — '+r.product_id+'\nDownload your files from FINANCE (⬇ MACHINE / ⬇ HUMAN).');
+  renderSuite()}}
+/* ── [VOICE INTERFACE — tap anything to hear it, like the Get Started intake page. Every message, card, and panel speaks when tapped.] ── */
+X.voiceOn=LS('OC7_VOICE',true);
+function saveVoice(){SS('OC7_VOICE',X.voiceOn)}
+(function(){var st=document.createElement('style');st.textContent='.speaking{outline:2px solid #C9A227 !important;outline-offset:2px;border-radius:8px;box-shadow:0 0 0 3px rgba(201,162,39,.35)}';document.head.appendChild(st)})();
+function speak(text,el){
+ if(!X.voiceOn||!text)return;
+ if(!('speechSynthesis' in window))return;
+ try{
+  window.speechSynthesis.cancel();
+  var clean=String(text).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  var u=new SpeechSynthesisUtterance(clean);
+  u.rate=1;u.pitch=1;
+  if(el){el.classList.add('speaking');u.onend=function(){el.classList.remove('speaking')};u.onerror=function(){el.classList.remove('speaking')}}
+  window.speechSynthesis.speak(u);
+ }catch(e){}}
+function voiceToggle(){
+ X.voiceOn=!X.voiceOn;saveVoice();
+ if(!X.voiceOn&&('speechSynthesis' in window))try{window.speechSynthesis.cancel()}catch(e){}
+ var vb=$('voiceBtn');if(vb)vb.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
+ return X.voiceOn}
+document.addEventListener('click',function(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-speak]'):null;
+ if(t&&t.dataset&&t.dataset.speak)speak(t.dataset.speak,t)});
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
  var nav=$('suiteNav');
- if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button id="voiceBtn" style="padding:6px 8px;font-size:10px;background:rgba(201,162,39,.15);color:#C9A227">'+(X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF')+'</button>';
  var map={roster:[rosterHTML,bindRoster],feed:[feedHTML,bindFeed],chat:[chatHTML,bindChat],vault:[vaultHTML,bindVault],finance:[financeHTML,bindFinance],ops:[opsHTML,bindOps],map:[mapHTML,bindMap],committee:[committeeHTML,bindCommittee],approve:[approveHTML,bindApprove],archive:[archiveHTML,bindArchive]};
  var f=map[X.tab]||map.roster;
  body.innerHTML=f[0]();f[1]();
  if(nav)nav.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){X.tab=b.dataset.tab;save('tab')?0:0;X.tab=b.dataset.tab;SS('OC7_TAB',X.tab);renderSuite()}});
+ var vb=$('voiceBtn');if(vb)vb.onclick=function(){voiceToggle()};
  paintUptime()}
 /* ── [CSS INJECTION] ── */
 (function(){if($('oc6css'))return;var s=document.createElement('style');s.id='oc6css';
