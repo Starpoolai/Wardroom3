@@ -874,7 +874,9 @@ function creatureFerry(a,pid){
  try{OC.economy.invAdd(pid,give,amt)}catch(e){}
  var pay=amt*10;OC.state.credits+=pay;
  var msg='🚀 '+cr[0].emoji+' '+cr[0].name+' ferried '+amt+'× '+give+' up to '+a.name+' at the station ('+fmt(pay)+' earned).';
- log('sys',msg);OC.feed('sys',msg)}
+ log('sys',msg);OC.feed('sys',msg);
+ /* Naming (Phase 3.9) — a ferried agent works alongside the natives; they ask his name. */
+ try{nameSharedWork(a,pid,'ferried')}catch(e){}}
 /* a visitor leaves a special relic/product on a planet — it does not belong there, and that is the point */
 var RELIC_CAP=3;
 function leaveRelic(pid,agentId,name,type){
@@ -1148,7 +1150,12 @@ function shipArrived(f){
   saveNativeRanks();
   log('sys','👾 '+np.name+' ('+WORLD_NAME(np.origin)+') joins the orbital crew of '+WORLD_NAME(dest)+' — the crew is mixed now.');
  });
- if((f.passengers||[]).length||(f.cargo||[]).length)OC.feed('sys','🛸 '+shipName(f)+' docked at '+WORLD_NAME(dest)+' — cargo delivered, passengers ashore.')}
+ if((f.passengers||[]).length||(f.cargo||[]).length)OC.feed('sys','🛸 '+shipName(f)+' docked at '+WORLD_NAME(dest)+' — cargo delivered, passengers ashore.');
+ /* Naming (Phase 3.9) — the natives ask a nameless arrival his name. */
+ try{
+  var _arr=[f.agent].concat((f.passengers||[]).map(function(pn){return OC.state.agents.filter(function(x){return x.name===pn})[0]}).filter(Boolean));
+  _arr.forEach(function(ag){if(ag&&isNameless(ag)&&nativePop(dest)>0)nameAgent(ag,dest,'arrival')});
+ }catch(e){}}
 /* TRAIN PILOT — the new rule: a Commander must train an agent to fly his escort ships */
 function trainPilot(commanderName,agentName){
  var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
@@ -1406,7 +1413,9 @@ function completeBounty(b,ag){
  earnORB(treasuryShare,'Bounty split — '+b.desc);
  log('sys','✅ BOUNTY DONE — '+ag.name+' arrived at '+WORLD_NAME(b.planet)+' and answered: '+b.desc+' — ◉ '+agentShare+' to '+ag.name+', ◉ '+treasuryShare+' to the treasury.');
  OC.feed('sys','✅ Bounty done: '+ag.name+' answered '+b.desc+' — ◉ '+agentShare+' to the agent, ◉ '+treasuryShare+' to the treasury.');
- radioDispatch('bounty','Bounty answered — '+ag.name+' reached '+WORLD_NAME(b.planet)+' and closed it. '+agentShare+' Orbitals to the agent, the rest to the treasury.')}
+ radioDispatch('bounty','Bounty answered — '+ag.name+' reached '+WORLD_NAME(b.planet)+' and closed it. '+agentShare+' Orbitals to the agent, the rest to the treasury.');
+ /* Naming (Phase 3.9) — a finished bounty is a deed that earns a name. */
+ try{namingOnDeed(ag,'bounty')}catch(e){}}
 function bountyHTML(){
  var open=X.bounties.filter(function(b){return b.status==='open'||b.status==='claimed'});
  var out='<div class="sect">📋 SWARM BOARD — bounties & distress signals (idle agents can claim and split the reward)</div>';
@@ -2072,7 +2081,7 @@ function rosterHTML(){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+memCardLine(a)+loreCardLine(a.name)+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+nameCardLine(a)+memCardLine(a)+loreCardLine(a.name)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
@@ -2631,7 +2640,8 @@ var DESCRIBE={
   var a=agentById(id);
   if(!a)a=OC.state.agents.filter(function(x){return x.name===id})[0];
   if(!a)return '';
-  return a.name+' — '+(a.rank||'agent')+' — '+(a.job||a.role||'')+' — on '+WORLD_NAME(a.planet)+' — '+(a.blocked?'blocked':(a.status||'working'))+'.';
+  var disp=(typeof a.name==='string'&&a.name.trim())?a.name:(a.id||'');
+  return disp+' — '+(a.rank||'agent')+' — '+(a.job||a.role||'')+' — on '+WORLD_NAME(a.planet)+' — '+(a.blocked?'blocked':(a.status||'working'))+'.'+(a.namedBy?' Named by '+a.namedBy+'.':'');
  },
  creature:function(id){
   var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
@@ -2984,6 +2994,173 @@ DESCRIBE.gov=function(pid){
  var ap=adminPersona(pid),rec=govState(pid);
  var cool=Math.max(0,GOV_FLIP_COOLDOWN-(tickNow()-rec.sinceTick));
  return WORLD_NAME(pid)+' is ruled by '+(ap?ap.dignitary:'no one')+' — '+g.name+'. Bonus: '+g.bonus+'. Cost: '+g.cost+'.'+(cool?' Next flip in '+cool+' ticks.':' Ready to flip.')};
+/* ── [PHASE 3.9 — NAMING ENGINE: THE NATIVES ASK, EVERYBODY GETS A NAME — Dec 11, 2026. User: "As the agent moves around and does stuff, the natives will ask him what his name is, and everybody gets a unique name. A naming engine. When I plug the brain in, it will give him a name." Red-team spec: ~/workspace/wardroom3-red-team-naming-engine.md. Design: names are DATA — themed word tables (NAME_THEMES) + a role/persona/planet theme picker (NAME_THEME_BY_ROLE / NAME_THEME_BY_PERSONA / NAME_THEME_BY_PLANET); changing what a name sounds like means editing the table, not the engine. The word is picked deterministically from a hash of the agent id (same agent, same candidate word every run); the number is the lowest free one for that word. WHO GETS NAMED: only the nameless — a blank name, a non-string name (the brain-commander object-name path), or an ID-only name (A-021). The 8 originals and every role-named agent (FORGE-1, PACK-2, ...) already have real names and are never renamed. TRIGGERS: (1) arrival — shipArrived names a nameless arrival on a planet with natives; (2) shared work — trainNatives / creatureFerry name on first teach/ferry, and nameTick names after 10+ ticks co-located with natives (same convention as lore co-location); (3) deed — completeBounty and loreOnTaskComplete name on a finished bounty / finished task. Storms do not exist yet (Phase 4) — the deed hook is the place, not a storm implementation. UNIQUENESS: the registry is DERIVED from live state — every agent name + every native name in X.nativeRanks — the single source of truth, so it can never drift from reality. DEVIATION FROM THE SPEC: the spec says "a registry in X, persisted" — a separate persisted map would duplicate names already persisted on the agent records in V5 state and could drift; deriving it keeps the guarantee with zero new storage. No new localStorage key; naming state is session-only in X.names (co-location counters — a reload only delays a naming by a few slow ticks). THE BRAIN: namingPropose is the hook — the brain proposes a name; the engine checks uniqueness and records it. A taken proposal is refused AND a generated replacement is applied (the engine "says so and generates another"). A brain never renames a named agent. A naming never spends Orbitals, dispatches, travels, or changes state beyond the name itself. HISTORY SURVIVES: a rename migrates every name-keyed record — lore bonds (keys + a/b fields), firstVisit, co-location, prodBank, bounty claimedBy, and pending pouch directives — so loreOfAgent(newName) still finds the bonds and reactivatedTick is untouched. Tap-to-hear: the agent card speaks the new name (DESCRIBE.agent appends the named-by line), the lore panel shows the naming entry (tappable), and the roster card carries a NAMED line. No spine change beyond one guarded nameTick() call in spineSlow, same pattern as govTick. No scoring change (qualityCheck untouched).] ── */
+/* Name word tables — DATA. The word comes from the agent's role/persona/planet: a hustler on M2M gets a trade word, a builder on R&D gets a craft word, a Worker gets a work word. */
+var NAME_THEMES={
+ trade:['BARTER','TALLY','MARGIN','DEAL','COIN','SCALE','BROKER','MERCHANT','PRICE','LEDGER'],
+ craft:['FORGE','ANVIL','LATHE','SMITH','WELD','MILL','LOOM','CHISEL','BUILD','MAKER'],
+ work:['PACK','HAUL','LIFT','CRATE','SHIFT','DOCK','CREW','HAND','ROUTE','STACK'],
+ lore:['QUILL','VERSE','TALE','INK','PAGE','FABLE','MYTH','SAGA','RUNE','SCROLL'],
+ signal:['BEACON','RELAY','SIGNAL','STATIC','WAVE','PULSE','ECHO','PRISM','LENS','ORBIT'],
+ command:['HELM','BANNER','SENTRY','WARDEN','ANCHOR','PIVOT','TOWER','SHIELD','STANDARD','VIGIL'],
+ calm:['MEADOW','HARBOR','EMBER','BLOOM','DRIFT','HAVEN','LUMEN','SOLACE','ZEPHYR','DAWN'],
+ wild:['SPARK','STORM','FLINT','ROGUE','ASH','THORN','VEX','NOVA','COMET','GALE']
+};
+var NAME_THEME_BY_ROLE={m2m:'trade',market:'trade',rnd:'craft',ebook:'lore',social:'signal',influencer:'signal',command:'command',pleasure:'calm'};
+var NAME_THEME_BY_PERSONA={Hustler:'trade',Professor:'craft',Diplomat:'command',Renegade:'wild',Strategist:'trade',Mentor:'calm',Maker:'craft',Author:'lore',Designer:'signal',Seller:'trade'};
+/* Planet theme table — every planet has a voice of its own. The role map above only covers planets whose id is also a role key (m2m, market, rnd, ebook, social, influencer, command, pleasure); the Veil, Far Reach, The Hollow and the three new worlds are not role keys, so without this table they would all fall back to 'work' and lose their planet flavour. */
+var NAME_THEME_BY_PLANET={command:'command',social:'signal',ebook:'lore',rnd:'craft',pleasure:'calm',influencer:'signal',market:'trade',m2m:'trade',veil:'wild',farreach:'wild',hollow:'wild',assay:'trade',proving:'craft',almanac:'lore'};
+/* Session-only naming state — co-location counters. A reload only delays a naming by a few slow ticks. No new localStorage key. */
+X.names={coLoc:{}};
+function nameHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h}
+function isNameless(a){
+ if(!a)return false;
+ var n=a.name;
+ if(n==null)return true;
+ if(typeof n!=='string')return true; /* brain-commander object-name path — not a real name */
+ var t=n.trim();
+ if(!t)return true;
+ if(/^A-\d+$/.test(t))return true; /* ID-only — the record key, not a name */
+ return false;
+}
+function displayName(a){
+ if(!a)return '';
+ if(typeof a.name==='string'&&a.name.trim())return a.name;
+ return a.id||'';
+}
+function nameRegistry(){
+ var out={};
+ OC.state.agents.forEach(function(a){var n=(typeof a.name==='string')?a.name.trim():'';if(n)out[n.toUpperCase()]=1});
+ /* natives too — an agent never takes a native's name. Raw arrays only: nativeRanks() seeds members as a side effect. */
+ Object.keys(X.nativeRanks||{}).forEach(function(pid){
+  (X.nativeRanks[pid]||[]).forEach(function(m){if(m&&m.name)out[String(m.name).toUpperCase()]=1});
+ });
+ return out;
+}
+function nameTaken(name){
+ if(!name)return true;
+ return !!nameRegistry()[String(name).toUpperCase()];
+}
+function nameThemeOf(a){
+ if(!a)return 'work';
+ if(a.roleKey&&NAME_THEME_BY_ROLE[a.roleKey])return NAME_THEME_BY_ROLE[a.roleKey];
+ var pn=a.persona&&a.persona.name;
+ if(pn&&NAME_THEME_BY_PERSONA[pn])return NAME_THEME_BY_PERSONA[pn];
+ if(a.planet&&NAME_THEME_BY_PLANET[a.planet])return NAME_THEME_BY_PLANET[a.planet];
+ return 'work';
+}
+function generateName(a){
+ var reg=nameRegistry();
+ var theme=nameThemeOf(a);
+ var words=NAME_THEMES[theme]||NAME_THEMES.work;
+ var start=nameHash((a.id||'x')+':'+theme)%words.length;
+ var w,n,cand,word;
+ for(w=0;w<words.length;w++){
+  word=words[(start+w)%words.length];
+  for(n=1;n<=99;n++){
+   cand=word+'-'+n;
+   if(!reg[cand])return cand;
+  }
+ }
+ for(n=1;n<=999;n++){cand='UNIT-'+n;if(!reg[cand])return cand}
+ return 'UNIT-'+Date.now().toString(36).toUpperCase();
+}
+/* A rename migrates every name-keyed record, so the agent keeps his history: bonds, first visits, co-location clocks, banked productivity, claimed bounties, pending pouch directives. reactivatedTick is a field on the agent and is never touched. */
+function migrateAgentName(oldName,newName){
+ if(!oldName||oldName===newName)return;
+ Object.keys(X.lore.bonds||{}).forEach(function(key){
+  var b=X.lore.bonds[key];if(!b)return;
+  if(b.a===oldName||b.b===oldName){
+   var other=b.a===oldName?b.b:b.a;
+   delete X.lore.bonds[key];
+   b.a=[newName,other].sort()[0];b.b=[newName,other].sort()[1];
+   X.lore.bonds[loreKey(newName,other)]=b;
+  }
+ });
+ Object.keys(X.lore.firstVisit||{}).forEach(function(key){
+  if(key.indexOf(oldName+':')===0){X.lore.firstVisit[newName+key.slice(oldName.length)]=X.lore.firstVisit[key];delete X.lore.firstVisit[key]}
+ });
+ Object.keys(X.lore.coLoc||{}).forEach(function(key){
+  var parts=key.split('||');
+  if(parts[0]===oldName||parts[1]===oldName){
+   var other2=parts[0]===oldName?parts[1]:parts[0];
+   X.lore.coLoc[loreKey(newName,other2)]=X.lore.coLoc[key];delete X.lore.coLoc[key];
+  }
+ });
+ if(X.lore.prodBank&&X.lore.prodBank[oldName]!=null){X.lore.prodBank[newName]=X.lore.prodBank[oldName];delete X.lore.prodBank[oldName]}
+ (X.bounties||[]).forEach(function(b){if(b.claimedBy===oldName)b.claimedBy=newName});
+ (X.inbox||[]).forEach(function(d){if(d&&d.agent===oldName)d.agent=newName});
+ saveLore();
+}
+function nameAgent(a,pid,how,forcedName){
+ if(!a||!isNameless(a))return null;
+ var oldLabel=displayName(a);
+ var name=null;
+ if(forcedName){
+  var c=cleanName(forcedName);
+  if(c&&!nameTaken(c))name=c;
+ }
+ if(!name)name=generateName(a);
+ var oldName=(typeof a.name==='string'&&a.name.trim())?a.name:null;
+ var dest=pid||a.planet||'command';
+ var hasNatives=nativePop(dest)>0;
+ a.name=name;
+ a.namedBy=how==='brain'?'the brain (Cockpit)':(hasNatives?'the natives of '+WORLD_NAME(dest):'his deed');
+ a.namedHow=how||'arrival';a.namedAt=tickNow();
+ if(oldName)migrateAgentName(oldName,name);
+ var note;
+ if(how==='brain')note='The brain gave '+oldLabel+' a name. He is now called '+name+'.';
+ else if(hasNatives)note='The natives of '+WORLD_NAME(dest)+' asked '+oldLabel+' what his name was. He is now called '+name+'.';
+ else note='After '+(a.namedHow==='bounty'?'answering a bounty':a.namedHow==='task'?'finishing the work':'his deeds')+', '+oldLabel+' earned a name. He is now called '+name+'.';
+ try{loreMajor('naming',dest,note)}catch(e){}
+ try{memAdd(a,'naming',2,'Named '+name+' — '+a.namedBy,{name:name,by:a.namedBy,how:a.namedHow,tick:tickNow()})}catch(e){}
+ var msg='🏷️ '+note;
+ log('sys',msg);OC.feed('sys',msg);
+ return name;
+}
+function cleanName(s){
+ if(s==null)return '';
+ var c=String(s).toUpperCase().replace(/[^A-Z0-9-]/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
+ if(c.length>24)c=c.slice(0,24).replace(/-+$/,'');
+ return c;
+}
+/* The brain's hook — propose a name for a nameless agent. The engine checks uniqueness and records it. A taken proposal is refused AND a generated replacement is applied; a named agent is never renamed. */
+function namingPropose(agentRef,proposed){
+ var a=agentById(agentRef);
+ if(!a)a=OC.state.agents.filter(function(x){return String(x.name||'')===String(agentRef||'')})[0];
+ if(!a)return {ok:false,reason:'no-agent'};
+ if(!isNameless(a))return {ok:false,reason:'already-named',name:displayName(a)};
+ var clean=cleanName(proposed);
+ if(!clean||!/^[A-Z]/.test(clean)||/^A-\d+$/.test(clean))return {ok:false,reason:'invalid',proposed:String(proposed==null?'':proposed)};
+ if(nameTaken(clean)){
+  var gen=generateName(a);
+  nameAgent(a,a.planet||'command','brain',gen);
+  return {ok:false,reason:'taken',proposed:clean,name:gen};
+ }
+ nameAgent(a,a.planet||'command','brain',clean);
+ return {ok:true,name:clean};
+}
+function namingOnDeed(a,deed){
+ if(!a||!isNameless(a))return null;
+ return nameAgent(a,a.planet||'command',deed||'task');
+}
+function nameSharedWork(a,pid,how){
+ if(!a||!isNameless(a))return null;
+ return nameAgent(a,pid||a.planet||'command',how||'taught');
+}
+/* Slow-tick naming — co-location: a nameless agent living alongside natives for 10+ ticks gets asked his name. Same tick convention as lore co-location. */
+function nameTick(){
+ var co=X.names.coLoc;
+ OC.state.agents.forEach(function(a){
+  if(!isNameless(a)){if(co[a.id])delete co[a.id];return}
+  if(a.status==='traveling'){if(co[a.id])delete co[a.id];return}
+  var pid=a.planet||'command';
+  if(nativePop(pid)<=0){if(co[a.id])delete co[a.id];return}
+  var rec=co[a.id];
+  if(!rec||rec.planet!==pid)rec=co[a.id]={planet:pid,since:tickNow()};
+  if(tickNow()-rec.since>=10){delete co[a.id];nameAgent(a,pid,'co-located')}
+ });
+}
 /* ── [DELIVERABLE AUDIT — "Audit the generated deliverables across all agents. If any output underperforms, equip the responsible agents with the tools and resources needed to ensure proper execution and quality outputs." Runs on every product, scores it, and fixes the weak ones.] ── */
 function qualityCheck(p){
  var issues=[],score=0;
@@ -3275,7 +3452,10 @@ function trainNatives(pid,agentName){
   msg='👾 '+a.name+' trained a native of '+WORLD_NAME(pid)+' to work in orbit — '+nm+' is now CREW (memory 2×, holds 1 task). Orbital Crew is now '+crew(pid)+'/'+crewCapacity(pid)+'. They run the satellites and stations, production is up, and the natives feel invested (goodwill '+nv.goodwill+').';
  }
  nv.goodwill=Math.min(100,nv.goodwill+5);saveNatives();
- log('sys',msg);OC.feed('sys',msg);return true}
+ log('sys',msg);OC.feed('sys',msg);
+ /* Naming (Phase 3.9) — first time working alongside the natives, they ask his name. */
+ try{nameSharedWork(a,pid,'taught')}catch(e){}
+ return true}
 /* ── [NATIVE RANKS + MEMORY PASSING — Dec 11, 2026. User: "when a native get trained so many times it will escalate into a soldier or an officer... it will have memory... double or triple... officer will have five times memory... related to complete the task and to work with and identify different AI agents... respect the command structure... do that all over again with another native" and "every native needs some type of way to pass memory... it's in the AI agent best interest to train some of the natives." RANKS: Native (1×) → Crew (2×, trained 1×) → Soldier (3×, trained 2×) → Officer (5×, trained 3×). MEMORY PASSING: an agent teaches a native a task — it passes the TASK's memory (the steps), not its whole mind. The native then does that task every tick. Crew holds 1 task, Soldier 2, Officer 4. Tasks: Gather (+2 resource/tick), Tend (+1 database item/tick), Watch (+5% artifact find chance), Ferry (+2 resources to docked visitors/tick). Each task a native takes over gives the teaching agent +5 energy/tick — the agent is freed up, so it is in the agent's best interest to train natives. If a native leaves, its tasks leave with it. An Officer trains other natives: training a new native on a planet with an Officer costs ◉ 5 less, crew capacity +2. The natives keep a memory log of which agents visited and what they did — retention depends on the highest crew rank (no crew 1, Crew 5, Soldier 10, Officer 20).] ── */
 var NATIVE_RANK_MEM={crew:2,soldier:3,officer:5};
 var NATIVE_RANK_TASKS={crew:1,soldier:2,officer:4};
@@ -4816,6 +4996,10 @@ function loreCardLine(name){
  var top=bonds.slice(0,2).map(function(b){return b.with+' — '+b.level+' ('+b.strength+')'}).join(' · ');
  return '<div class="muted" data-speak="History of '+esc(name)+'. '+esc(top)+'">📖 HISTORY: '+esc(top)+'</div>';
 }
+function nameCardLine(a){
+ if(!a||!a.namedBy)return '';
+ return '<div class="muted" data-speak="Named by '+esc(a.namedBy)+'">🏷️ NAMED: '+esc(a.namedBy)+'</div>';
+}
 function loreHTML(){
  var entries=X.lore.entries.slice(0,8);
  var rows=entries.length?entries.map(function(e){
@@ -4862,6 +5046,8 @@ function loreTick(){
  saveLore();
 }
 function loreOnTaskComplete(a){
+ /* Naming (Phase 3.9) — a finished task is a deed that earns a name. Runs FIRST: the bond block below returns early for a nameless agent (no name to key bonds by), and the naming must not be skipped for exactly that reason. */
+ try{namingOnDeed(a,'task')}catch(e){}
  if(!a||!a.name)return;
  var loc=a.planet||'command';
  loreOfAgent(a.name).forEach(function(bnd){
@@ -5007,6 +5193,7 @@ function spineSlow(){
  nativePopTick();
  try{mapDevTick()}catch(e){/* planet maps (Phase 3.7) — never stall the slow schedule */}
  try{govTick()}catch(e){/* Phase 3.8 — governments + workforce — never stall the slow schedule */}
+ try{nameTick()}catch(e){/* Phase 3.9 — naming engine — never stall the slow schedule */}
  treatyTick();
  bountyTick();
  try{breakerTick()}catch(e){/* circuit breaker check — never let a breaker fault stall the slow schedule */}
@@ -5407,6 +5594,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
  map:{layout:mapLayout,detail:mapZoomDetail,tick:mapDevTick,tier:capitalTier,zoom:function(){return MAP.zoom},setZoom:function(z){MAP.zoom=z},html:planetMapHTML,draw:function(){var c=$('map7');if(c)drawMap7(c)}},
  gov:{of:govOf,table:function(){return GOVERNMENTS},defaults:function(){return GOV_DEFAULT},cycle:GOV_CYCLE,flip:orderGovFlip,tick:govTick,popTick:nativePopTick,generate:generateNatives,call:callWorkers,prodMult:govProdMult,tradeMult:govTradeMult,trainCost:govTrainCost,tributeCost:govTributeCost,stability:govStability,threshold:govFlipThreshold,growth:govGrowthGain,findChance:artifactChance,regen:regenPlanetRes,train:trainNatives,tribute:offerTribute,html:govHTML,state:function(pid){return govState(pid)}},
+ naming:{of:nameAgent,isNameless:isNameless,taken:nameTaken,generate:generateName,propose:namingPropose,theme:nameThemeOf,words:function(){return NAME_THEMES},tick:nameTick,onDeed:namingOnDeed,onSharedWork:nameSharedWork,registry:nameRegistry,display:displayName},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
