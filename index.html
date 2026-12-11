@@ -216,6 +216,8 @@ function completeTask(a){
  a.completed++;a.productivity=clamp(a.productivity+1,20,100);
  /* Hierarchical Memory (Phase 1) — training proficiency grows with use */
  if(window.OC7&&OC7.training)OC7.training.onTaskComplete(a);
+ /* History & Lore (Phase 3.5) — Trusted+ bonds on the same planet bank shared productivity */
+ if(window.OC7&&OC7.lore&&OC7.lore.onTaskComplete)OC7.lore.onTaskComplete(a);
  var lvl=skillLvl(a,a.planet);
  if(lvl>prevLvl){feed('sys','🌟 '+a.name+' leveled '+P[a.planet].name+' → LV'+lvl+' (+'+(lvl*10)+'% yield, −'+(lvl*6)+'% burn)');Bus.emit('level_up',{agent:a.name,level:lvl})}
  var outs=P[a.planet].produces||[];
@@ -1127,12 +1129,21 @@ function shipArrived(f){
   if(pa){pa.planet=dest;pa.status='working';pa.task=null;pa.productivity=Math.min(100,(pa.productivity||50)+5);
    log('sys','🛸 '+pa.name+' stepped off '+shipName(f)+' onto '+WORLD_NAME(dest)+' (+5 productivity for riding with the Commander).')}});
  /* bounty completion — if the pilot (or a passenger) claimed a bounty on this planet, arriving answers it */
- var claimants=[f.pilot].concat(f.passengers||[]);
+ var claimants=[f.agent?f.agent.name:null].concat(f.passengers||[]);
  claimants.forEach(function(cn){
   if(!cn)return;
   var ca=OC.state.agents.filter(function(x){return x.name===cn})[0];if(!ca)return;
   (X.bounties||[]).forEach(function(b){
    if(b.status==='claimed'&&b.claimedBy===cn&&b.planet===dest)completeBounty(b,ca)})});
+ /* History & Lore (Phase 3.5) — everyone aboard shares the flight; ferried natives join the destination orbital crew */
+ var aboard=[f.agent?f.agent.name:null].concat(f.passengers||[]).filter(function(n){return !!n});
+ for(var ai=0;ai<aboard.length;ai++)for(var aj=ai+1;aj<aboard.length;aj++)recordBondEvent(aboard[ai],aboard[aj],'flight','Shared the flight aboard '+shipName(f)+' to '+WORLD_NAME(dest)+'.');
+ (f.nativePassengers||[]).forEach(function(np){
+  var ranks=nativeRanks(dest);
+  ranks.push({name:np.name,rank:np.rank||'crew',memory:NATIVE_RANK_MEM[np.rank]||2,trainings:1,tasks:np.tasks||[],origin:np.origin});
+  saveNativeRanks();
+  log('sys','👾 '+np.name+' ('+WORLD_NAME(np.origin)+') joins the orbital crew of '+WORLD_NAME(dest)+' — the crew is mixed now.');
+ });
  if((f.passengers||[]).length||(f.cargo||[]).length)OC.feed('sys','🛸 '+shipName(f)+' docked at '+WORLD_NAME(dest)+' — cargo delivered, passengers ashore.')}
 /* TRAIN PILOT — the new rule: a Commander must train an agent to fly his escort ships */
 function trainPilot(commanderName,agentName){
@@ -1175,6 +1186,7 @@ function fleetHTML(){
    '<div class="meta">👨‍✈️ Pilot: <b>'+esc(pilot.name)+'</b> ('+(pilot.rank||'agent')+(pilot.pilot?' · 🚀 trained pilot':'')+') · ⛽ Fuel: <b>'+fuel+'%</b> · 🧭 Destination: <b>'+esc(WORLD_NAME(f.to))+'</b> · '+Math.round(f.dist||0)+'u · '+f.needTicks+' ticks · ◉ '+f.cost+'</div>'+
    '<div class="meta">🧑‍🤝‍🧑 Aboard: '+pass+'</div>'+
    '<div class="meta">📦 Cargo bay: '+cargo+'</div>'+
+   '<div class="meta">👾 Native passengers: '+((f.nativePassengers||[]).map(function(np){return esc(np.name)+' ('+esc(WORLD_NAME(np.origin))+')'}).join(', ')||'none')+'</div>'+
    '<div style="background:rgba(0,229,255,.12);border-radius:6px;height:8px;margin-top:4px"><div style="background:#00e5ff;height:8px;border-radius:6px;width:'+prog+'%"></div></div>'+
    '<div class="meta">'+prog+'% there</div></div>'}).join('');
  return '<div class="sect">🚀 FLEET — SHIPS IN FLIGHT ('+flights.length+'/'+OC.state.ships+' ships)</div>'+rows+
@@ -1217,7 +1229,9 @@ function constructionTick(){
    delete X.construction[pid];saveConstruction();
    var msg=c.type==='ring'?('🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.'):('✅ '+CONSTRUCTION_LABEL[c.type]+' finished around '+WORLD_NAME(pid)+' — it is in orbit now.');
    log('sys',msg);OC.feed('sys',msg);
-   radioDispatch('station',c.type==='ring'?('Station online — '+WORLD_NAME(pid)+' now has an artificial space ring. The planet is a manufacturing hub.'):('Station online — a '+CONSTRUCTION_LABEL[c.type].toLowerCase()+' just finished construction around '+WORLD_NAME(pid)+'. The fleet grows.'))}})}
+   radioDispatch('station',c.type==='ring'?('Station online — '+WORLD_NAME(pid)+' now has an artificial space ring. The planet is a manufacturing hub.'):('Station online — a '+CONSTRUCTION_LABEL[c.type].toLowerCase()+' just finished construction around '+WORLD_NAME(pid)+'. The fleet grows.'));
+   /* History & Lore (Phase 3.5) — a station/ring coming online is a major event */
+   loreMajor('construction',pid,'A '+CONSTRUCTION_LABEL[c.type].toLowerCase()+' finished construction around '+WORLD_NAME(pid)+' — the fleet grows.');}})}
 function constructionHTML(pid){
  var c=X.construction[pid];
  if(!c)return '';
@@ -1283,6 +1297,9 @@ function signTreaty(pid,type){
  log('sys','📜 Treaty signed on '+WORLD_NAME(pid)+' — '+tt.name+' (◉ 20 escrow, 10 ticks). '+tt.benefit);
  OC.feed('sys','📜 Treaty signed: '+tt.name+' on '+WORLD_NAME(pid)+' — escrow ◉ 20, 10 ticks');
  radioDispatch('treaty','Treaty signed on '+WORLD_NAME(pid)+' — '+tt.name+'. The natives and the fleet are bound by it now.');
+ /* History & Lore (Phase 3.5) — agents present witness the treaty together */
+ var witnesses=OC.state.agents.filter(function(a){return a.planet===pid&&a.status!=='traveling'});
+ for(var wi=0;wi<witnesses.length;wi++)for(var wj=wi+1;wj<witnesses.length;wj++)recordBondEvent(witnesses[wi].name,witnesses[wj].name,'treaty','Both present when the '+tt.name+' treaty was signed on '+WORLD_NAME(pid)+'.');
  return true}
 function treatyTick(){
  X.extracted={};
@@ -1367,7 +1384,7 @@ function claimBounty(id,agentName){
  b.claimedBy=agentName;b.status='claimed';saveBounties();
  log('sys','📋 '+agentName+' claimed the bounty: '+b.desc+' — travelling to '+WORLD_NAME(b.planet)+'.');
  if(ag.planet===b.planet){completeBounty(b,ag)}
- else{OC.travel(ag.name,b.planet)}
+ else{OC.travel(ag,b.planet)}
  return true}
 function completeBounty(b,ag){
  if(b.status==='done')return;
@@ -1404,6 +1421,7 @@ function generateNeededAgent(wantRank){
  setRank(a,rank);
  var prodTask={ebook:'Write a complete e-book draft, ready to sell',social:'Build a social campaign pack, ready to post',rnd:'Produce a data pack with real trends, ready to use',influencer:'Train a persona kit, ready to deploy',market:'Broker a real buyer deal and write the sales contract',m2m:'Package a data bundle, ready to trade',command:'Write an ops report with real numbers',pleasure:'Host a morale retreat plan, ready to run'}[p.id]||'Produce a real digital product, ready to sell';
  a.task=prodTask;a.progress=0;a.needTicks=8;a.blocked=false;
+ a.reactivatedTick=tickNow(); /* History & Lore (Phase 3.5) — a new agent's shared history starts at creation */
  log('sys','✦ GENERATED '+a.name+' → '+p.name+' — '+rankOf(a).cls+' '+rankOf(a).label+', Baby AI host onboard, smart agent for the job');
  OC.feed('sys','✦ AGENT GENERATOR: '+a.name+' deployed on '+p.name+' — '+rankOf(a).cls+' '+rankOf(a).label+', Baby AI host, real digital products');
  return a}
@@ -1608,7 +1626,10 @@ function transferTask(fromId,toId){
  if((f.hops||0)>=5){f.hopFrozen=true;var hm='[BREAKER] Hop cap reached — the task chain "'+task+'" ('+f.name+') has been handed off 5 times. The chain is frozen; no further handoff.';log('sys',hm);OC.feed('sys',hm);return log('flag','❌ E_HOP_CAP: '+f.name+' — task chain frozen at 5 hops')}
  if(Math.random()<0.2){f.flags=(f.flags||0)+1;audit('HANDOFF','R_FAIL','flag',f.name+'→'+t.name);return log('flag','❌ HANDOFF FAILED '+f.name+' → '+t.name+' (protocol mismatch) — task retained')}
  t.task=task;t.progress=pr;t.needTicks=nt;t.blocked=!!f.blocked;t.inputRes=f.inputRes;t.status='working';
- t.hops=(f.hops||0)+1;
+ /* Crew Chemistry + Lore (Phase 3.5) — Crewmates+ bond: the handoff does NOT increment the hop counter (cap still enforced above) */
+ var bonded=bondStrength(f.name,t.name)>=30;
+ t.hops=(f.hops||0)+(bonded?0:1);
+ recordBondEvent(f.name,t.name,'handoff','Handed off "'+task+'"'+(bonded?' — bonded crew, no hop counted (hop '+(f.hops||0)+'/5).':' — hop '+t.hops+'/5.'));
  /* Handoff signing folds into span traces (Phase 3) — a handoff IS a span */
  recordSpan(null,'handoff',t.name,'"'+task+'" from '+f.name,'handed to '+t.name+' (hop '+t.hops+'/5)',100);
  OC.execAction(f,'work','');
@@ -1705,6 +1726,7 @@ function planetPanelHTML(){
   '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
   '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
   '<div id="nativeCrewSection">'+nativeCrewHTML(pid)+'</div>'+
+  '<div id="chemSection">'+chemistryHTML(pid)+'</div>'+
   '<div id="treatySection">'+treatyHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
@@ -1966,6 +1988,7 @@ function rosterHTML(){
   '<button style="padding:6px 9px;font-size:10px" id="btnTrainAgent" data-speak="Train an agent in a training module">🎓 TRAIN AGENT</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="btnDirective" data-speak="Issue a directive from a Commander to an agent">📜 ISSUE DIRECTIVE</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="btnOffload" data-speak="Offload low priority memories to the Pleasure Planet vault">🧠 OFFLOAD TO VAULT</button></div>'+
+  loreHTML()+
   '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="sub_commander">◇ Class 2.5 — SUB-COMMANDER (relays directives)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
@@ -1973,7 +1996,7 @@ function rosterHTML(){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+memCardLine(a)+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+memCardLine(a)+loreCardLine(a)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
@@ -2027,6 +2050,8 @@ function bindRoster(){
   var a=OC.state.agents.filter(function(x){return x.name===aname.trim()})[0];
   if(!a){log('sys','Agent not found.');renderSuite();return}
   var n=offloadToVault(a.id);log('sys','🧠 Offloaded '+n+' entries to the vault for '+a.name+'.');renderSuite()};
+ /* History & Lore (Phase 3.5) — read the latest lore entry aloud */
+ var rl=$('btnReadLore');if(rl)rl.onclick=function(){loreReadLatest()};
  $('suiteBody').querySelectorAll('[data-fp]').forEach(function(b){b.onclick=function(){setFleetPct(+b.dataset.fp);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
@@ -2720,7 +2745,8 @@ function orbitTier(pid){
 function orbitBonus(pid){
  var t=orbitTier(pid);
  /* rank matters, not just headcount — Crew +5%, Soldier +10%, Officer +15% each */
- return t.mult*(1+Math.min(0.30,crewBonus(pid)))}
+ /* Crew Chemistry (Phase 3.5) — a mixed crew's synergy/friction scales production ×1.15 / ×0.90 */
+ return t.mult*(1+Math.min(0.30,crewBonus(pid)))*chemProdMult(pid)}
 function trainNatives(pid,agentName){
  var nv=natives(pid);
  if(nv.goodwill<70){log('sys','👾 The natives of '+WORLD_NAME(pid)+' do not trust you enough yet (goodwill '+nv.goodwill+'/100 — need 70). Treat them well first: tribute, fair trade, rest.');return false}
@@ -2798,19 +2824,27 @@ function rememberAgent(pid,agentName,action){
  saveNativeLog()}
 function nativeLog(pid){return X.nativeLog[pid]||[]}
 /* every tick, each trained native does the tasks it was taught — and the teaching agent gets its energy back */
-function nativeTaskTick(pid){
+function nativeTaskTick(pid,chem){
  var members=nativeRanks(pid);if(!members.length)return;
+ var mult=chemProdMult(pid);
+ /* Crew Chemistry (Phase 3.5) — a spat with no Worker on hand stalls the natives' work this tick: no output, no energy back */
+ var stalled=chem&&chem.effect==='FRICTION'&&chem.spat&&!chem.delegate;
  members.forEach(function(m){
   m.tasks.forEach(function(t){
    var ag=OC.state.agents.filter(function(a){return a.name===t.taughtBy})[0];
+   if(stalled)return;
    if(ag)ag.energy=Math.min(100,ag.energy+5);
-   if(t.task==='gather'){
-    var r=pick(NATRES);var st=planetRes(pid);st[r.id]=Math.min(100,st[r.id]+2);savePlanetRes()}
+   if(t.task==='gather'||t.task==='ferry'){
+    /* chemistry scales the yield — fractional banking keeps the ±15%/−10% honest over time.
+       Banked in integer milli-units: float math turns an exact 3.0 into 2.999999999999999 and silently eats a unit. */
+    var r=pick(NATRES);var st=planetRes(pid);
+    var bankMilli=Math.round((X.chemBank[pid]||0)*1000)+Math.round(2*mult*1000);
+    var whole=Math.floor(bankMilli/1000);bankMilli-=whole*1000;
+    X.chemBank[pid]=bankMilli/1000;saveChemBank();
+    st[r.id]=Math.min(100,st[r.id]+whole);savePlanetRes()}
    if(t.task==='tend'){
     var topics=BABYAI_MATERIAL[pid]||['The Planet Handbook'];
-    addPlanetData(pid,'Native note from '+m.name+' ('+m.rank+'): '+pick(topics)+' — the natives keep this planet resourced.','native '+m.name)}
-   if(t.task==='ferry'){
-    var r2=pick(NATRES);var st2=planetRes(pid);st2[r2.id]=Math.min(100,st2[r2.id]+2);savePlanetRes()}})});}
+    addPlanetData(pid,'Native note from '+m.name+' ('+m.rank+'): '+pick(topics)+' — the natives keep this planet resourced.','native '+m.name)}})});}
 /* teach a task — the agent passes the TASK's memory (the steps), not its whole mind */
 function teachTask(pid,taskId,agentName){
  var def=NATIVE_TASKS[taskId];if(!def)return 'Unknown task.';
@@ -2837,14 +2871,21 @@ function nativeCrewHTML(pid){
   var tasks=m.tasks.length?m.tasks.map(function(t){return (NATIVE_TASKS[t.task]||{}).icon+' '+(NATIVE_TASKS[t.task]||{}).name+' (taught by '+t.taughtBy+')'}).join(', '):'no tasks yet — teach one below';
   return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div><div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
  var logRows=nativeLog(pid).length?nativeLog(pid).slice(-8).reverse().map(function(e){return '<div class="meta">🧠 '+esc(e.agent)+' — '+esc(e.action)+' · '+new Date(e.at).toLocaleTimeString()+'</div>'}).join(''):'<div class="empty">The natives remember nothing yet — they forget everything unless a trained native is here to remember it.</div>';
- var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('');
+ var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('')+'<button style="padding:6px 9px;font-size:10px" id="btnFerryNative" data-speak="Ferry a trained native from this planet to another world">🚢 FERRY A NATIVE</button>';
  return '<div class="sect">🎓 TRAINED NATIVES — Crew → Soldier → Officer (memory 2× → 3× → 5×)</div>'+
   '<div class="meta">Train a native again and it escalates: Crew (memory 2×, holds 1 task) → Soldier (memory 3×, holds 2 tasks) → Officer (memory 5×, holds 4 tasks). The agent teaches the TASK, not its mind — the native learns the steps, never the agent\'s judgment. Every task a native takes over gives the teaching agent +5 energy per tick back. If a native leaves, its tasks leave with it.</div>'+rows+
   '<div class="sect">🧠 NATIVE MEMORY — which agents they remember, and what they did</div>'+logRows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+btns+'</div>'}
 function bindNativeCrew(pid){
  Object.keys(NATIVE_TASKS).forEach(function(k){
-  var b=$('teach-'+k);if(b)b.onclick=function(){var m=teachTask(pid,k);log('sys',m);renderSuite()}})}
+  var b=$('teach-'+k);if(b)b.onclick=function(){var m=teachTask(pid,k);log('sys',m);renderSuite()}});
+ /* Crew Chemistry (Phase 3.5) — ferry a trained native to another world to mix the orbital crew */
+ var fb=$('btnFerryNative');if(fb)fb.onclick=function(){
+  var aname=prompt('Ferry a native — which agent on '+WORLD_NAME(pid)+' escorts the native? Enter the agent\'s name:');
+  if(!aname)return;
+  var dest=prompt('Which planet should the native be ferried to? Enter the planet id (e.g. market, pleasure, veil):');
+  if(!dest)return;
+  var m=ferryNative(pid,aname.trim(),dest.trim());log('sys',m);renderSuite()};}
 function addSatellite(pid){
  return startConstruction(pid,'satellite')}
 function buildRing(pid){
@@ -3222,7 +3263,9 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
   if(!fuelCheck(a,toId))return false;
   var c=fuelCost(a.planet,toId,a);
   var ok=_ocTravel(a,toId);
-  if(ok){a.fuel=Math.max(0,agentFuel(a)-c);attachCargoToFlight(a,toId);}
+  if(ok){a.fuel=Math.max(0,agentFuel(a)-c);attachCargoToFlight(a,toId);
+   /* Overdrive Law 6 (Phase 3.5) — first entrance to a sector gets a relay rumor before arrival */
+   if(window.OC7&&OC7.lore&&OC7.lore.noteTravel)OC7.lore.noteTravel(a,toId);}
   return ok};
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
@@ -3372,6 +3415,8 @@ function issueDirective(commanderName,targetName,action,planetId,resource,priori
  log('sys',msg);OC.feed('sys',msg);
  /* Radio (Phase 3) — a Commander rewriting doctrine is a broadcast event (skipped for URGENT_ROUTE dispatches, which announce themselves) */
  if(!opts||!opts.quiet)radioDispatch('doctrine',c.name+' just rewrote doctrine — '+a.name+' has new orders: '+action+(resource?' '+resource:'')+' on '+WORLD_NAME(planetId)+'.');
+ /* History & Lore (Phase 3.5) — a directive chain is a shared event between Commander and target */
+ recordBondEvent(commanderName,targetName,'directive','Directive chain: '+action+' on '+WORLD_NAME(planetId)+'.');
  return msg}
 function activeForDirective(agentId){
  var now=tickNow();
@@ -3621,6 +3666,8 @@ function peerHandoff(reqCmdr,assistLead,responder,crisis){
  }
  /* Handoff signing folds into span traces (Phase 3) — a handoff IS a span */
  recordSpan(null,'handoff',responder.name,'URGENT — '+crisis.desc,'diverted to '+WORLD_NAME(crisis.planet)+' for '+reqCmdr.name,100);
+ /* History & Lore (Phase 3.5) — the responder and the requesting Commander share the crisis */
+ recordBondEvent(responder.name,reqCmdr.name,'handoff',responder.name+' diverted to '+WORLD_NAME(crisis.planet)+' for '+reqCmdr.name+'.');
  saveComms()}
 /* send the URGENT_ROUTE: the message goes through the bus (so RP static can delay or garble it) and the directive follows it */
 function dispatchUrgent(crisis,responder,reqCmdr){
@@ -3911,6 +3958,8 @@ function breakerTrip(reason){
  var msg='[BREAKER] Circuit breaker tripped — trading and mining frozen: '+reason+'.';
  log('sys',msg);OC.feed('sys',msg);
  radioDispatch('breaker','Circuit breaker tripped — trading frozen. '+reason+'. The fleet stands down until it clears.');
+ /* History & Lore (Phase 3.5) — a breaker trip is a major event */
+ loreMajor('breaker',null,'Circuit breaker tripped: '+reason+'. Trading frozen — the fleet stands down.');
  return true}
 function breakerRelease(){
  var reason=X.breakers.reason;
@@ -3935,6 +3984,288 @@ function spineTelemetry(){
  var snap={tick:tickNow(),agents:OC.state.agents.length,treasury:OC.state.credits,planets:{}};
  SHIM_PLANETS.forEach(function(p){var nv=natives(p.id);snap.planets[p.id]={goodwill:nv.goodwill}});
  X.telemetry=snap;return snap}
+/* ── [PHASE 3.5 — NATIVE CREW CHEMISTRY + AGENT HISTORY & LORE + OVERDRIVE STORY ENGINE, Dec 11, 2026. Chemistry: 11 planets → 55 unordered pairs, deterministic hash of the sorted pair (salted djb2 over 'crew:a:b'), 0–17 SYNERGY (+15% production, 10% bonding chance), 18–44 FRICTION (25% spat per slow tick: −10% production, natives delegate to a Worker or the task stalls), 45–99 NEUTRAL. Only mixed crews (2+ planet origins) are affected. Spread measured at build: 9 synergy / 15 friction / 31 neutral — the design target. Production effect flows through orbitBonus (product value) and nativeTaskTick resource yields (fractional banking). Lore: bonds grow only from REAL shared events (flight, bounty, directive, handoff, treaty, 10+ ticks co-located); nothing before reactivation is invented. Entries are written by the Overdrive generator below — deterministic template assembly from a 5-bullet State Delta, no LLM, no fetch, works offline. All lore/chemistry surfaces carry data-speak.] ── */
+function chemHash(a,b){var s='crew:'+[a,b].sort().join(':');var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0)%100}
+function chemStanding(a,b){if(a===b)return 'NEUTRAL';var s=chemHash(a,b);return s<=17?'SYNERGY':(s<=44?'FRICTION':'NEUTRAL')}
+function chemBandOf(score){return score<=17?'SYNERGY':(score<=44?'FRICTION':'NEUTRAL')}
+function chemOfCrew(pid,members){var origins={};members.forEach(function(m){origins[m.origin||pid]=true});var ids=Object.keys(origins);if(ids.length<2)return null;var pairs=[];for(var i=0;i<ids.length;i++)for(var j=i+1;j<ids.length;j++)pairs.push({a:ids[i],b:ids[j],score:chemHash(ids[i],ids[j])});return {origins:ids,pairs:pairs}}
+function orbitalCrew(pid){var members=nativeRanks(pid);var changed=false;members.forEach(function(m){if(!m.origin){m.origin=pid;changed=true}});if(changed)saveNativeRanks();return members}
+var chemistryEffectCache={};
+X.chemBank=LS('OC7_CHEMBANK',{});
+function saveChemBank(){save('chemBank')}
+function chemProdMult(pid){var fx=chemistryEffectCache&&chemistryEffectCache[pid];if(!fx)return 1;return fx.effect==='SYNERGY'?1.15:(fx.effect==='FRICTION'?0.9:1)}
+function chemistryTick(pid){
+ var members=orbitalCrew(pid);if(!members.length)return null;
+ var c=chemOfCrew(pid,members);if(!c)return null; /* single-planet crew: unaffected */
+ var t=tickNow();
+ var frictionPairs=c.pairs.filter(function(p){return chemBandOf(p.score)==='FRICTION'});
+ var spat=null;
+ for(var i=0;i<frictionPairs.length;i++){if(Math.random()<0.25){spat=frictionPairs[i];break}}
+ var synergyPairs=c.pairs.filter(function(p){return chemBandOf(p.score)==='SYNERGY'});
+ if(spat){
+  var busy=members.filter(function(m){return m.tasks&&m.tasks.length});
+  var delegate=null;
+  if(busy.length){
+   var workers=OC.state.agents.filter(function(a){return a.planet===pid&&a.status!=='traveling'&&rankOf(a).label==='WORKER'});
+   if(workers.length)delegate={worker:workers[0].name,tasks:busy.reduce(function(acc,m){return acc.concat(m.tasks.map(function(t){return t.task}))},[])};
+  }
+  X.lore.lastSpat[pid]={a:spat.a,b:spat.b,tick:t};
+  if(delegate){log('sys','[PLANET] Spat on '+WORLD_NAME(pid)+': '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash — '+delegate.worker+' takes over ('+delegate.tasks.join(', ')+') while they cool off.');OC.feed('sys','🪐 '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash on '+WORLD_NAME(pid)+' — '+delegate.worker+' steps in.');radioDispatch('breaker','Spats flare on '+WORLD_NAME(pid)+'. '+delegate.worker+' covers the work while the natives cool off.')}
+  else if(busy.length){log('sys','[PLANET] Spat on '+WORLD_NAME(pid)+': '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash — no Worker on hand, the work stalls this tick.');OC.feed('sys','🪐 Spat on '+WORLD_NAME(pid)+': '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash and the work stalls.');radioDispatch('breaker','A spat on '+WORLD_NAME(pid)+' stalls the work — no Worker on hand.')}
+  else{log('sys','[PLANET] Spat on '+WORLD_NAME(pid)+': '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash — no tasks to hand over, but the tension cuts production this tick.');OC.feed('sys','🪐 Spat on '+WORLD_NAME(pid)+': '+WORLD_NAME(spat.a)+' and '+WORLD_NAME(spat.b)+' natives clash.');radioDispatch('breaker','A spat on '+WORLD_NAME(pid)+' cuts production — the crews are not speaking.')}
+  loreFromSpat(pid,spat,delegate);
+  saveLore();
+  return {effect:'FRICTION',spat:spat,delegate:delegate};
+ }
+ if(synergyPairs.length&&Math.random()<0.10){
+  var pair=synergyPairs[0];
+  var na=natives(pair.a),nb=natives(pair.b);
+  na.goodwill=Math.min(100,na.goodwill+1);nb.goodwill=Math.min(100,nb.goodwill+1);saveNatives();
+  log('sys','[PLANET] Bonding on '+WORLD_NAME(pid)+': '+WORLD_NAME(pair.a)+' and '+WORLD_NAME(pair.b)+' crews share stories — goodwill +1 to both.');OC.feed('sys','🤝 '+WORLD_NAME(pair.a)+' and '+WORLD_NAME(pair.b)+' crews bond on '+WORLD_NAME(pid)+' — goodwill rises.');
+  radioDispatch('treaty','Crews from '+WORLD_NAME(pair.a)+' and '+WORLD_NAME(pair.b)+' are bonding on '+WORLD_NAME(pid)+'.');
+  saveLore();
+  return {effect:'SYNERGY',bonded:true};
+ }
+ if(synergyPairs.length)return {effect:'SYNERGY'};
+ return {effect:'NEUTRAL'};
+}
+function ferryNative(pid,agentName,destPid){
+ var ranks=nativeRanks(pid);if(!ranks.length)return 'No trained natives on '+WORLD_NAME(pid)+' to ferry.';
+ var ag=OC.state.agents.filter(function(a){return a.name===agentName})[0];
+ if(!ag||ag.planet!==pid)return agentName+' is not on '+WORLD_NAME(pid)+' to escort the native.';
+ if(!destPid||destPid===pid||!byId[destPid])return 'Pick a different destination planet.';
+ var order={crew:0,soldier:1,officer:2};
+ var escorted=ranks.slice().sort(function(x,y){return (order[x.rank]||0)-(order[y.rank]||0)})[0];
+ var idx=ranks.indexOf(escorted);if(idx<0)return 'No native available to ferry.';
+ ranks.splice(idx,1);saveNativeRanks();
+ var ok=OC.travel(ag,destPid);
+ if(!ok){ranks.splice(idx,0,escorted);saveNativeRanks();return ag.name+' cannot fly to '+WORLD_NAME(destPid)+' — the native stays home.'}
+ var fl=OC.state.flights.filter(function(f){return f.agent===ag})[0];
+ if(!fl){ranks.splice(idx,0,escorted);saveNativeRanks();return 'No flight found — the native stays home.'}
+ if(!fl.nativePassengers)fl.nativePassengers=[];
+ fl.nativePassengers.push({name:escorted.name,origin:pid,rank:escorted.rank||'crew',tasks:escorted.tasks||[]});
+ var msg='🚢 '+ag.name+' ferries '+escorted.name+' ('+(escorted.rank||'crew')+', '+WORLD_NAME(pid)+') aboard to '+WORLD_NAME(destPid)+' — the orbital crew there will be mixed.';
+ log('sys',msg);OC.feed('sys',msg);return msg;
+}
+function chemistryHTML(pid){
+ var members=orbitalCrew(pid);var c=chemOfCrew(pid,members);
+ var rows=SHIM_PLANETS.filter(function(p){return p.id!==pid}).map(function(p){
+  var st=chemStanding(pid,p.id);var icon=st==='SYNERGY'?'✨':(st==='FRICTION'?'⚡':'·');
+  return '<div class="row"><span>'+icon+' '+esc(WORLD_NAME(p.id))+'</span><b>'+st+'</b></div>';
+ }).join('');
+ var active=c?('<div class="row"><span>Active crew mix</span><b>'+c.origins.map(function(id){return esc(WORLD_NAME(id))}).join(' + ')+'</b></div><div class="row"><span>Pairs in play</span><b>'+c.pairs.map(function(pr){return esc(WORLD_NAME(pr.a))+'–'+esc(WORLD_NAME(pr.b))+' '+chemBandOf(pr.score)}).join(' · ')+'</b></div><div class="row"><span>This tick</span><b>'+(chemistryEffectCache[pid]?chemistryEffectCache[pid].effect:'—')+' (×'+chemProdMult(pid).toFixed(2)+' production)</b></div>'):'<div class="row"><span>Active crew mix</span><b>Single-planet crew — no chemistry</b></div>';
+ return '<div class="card" data-speak="Crew chemistry on '+esc(WORLD_NAME(pid))+'. Mixed crews from different planets spark synergy or friction."><b>🧪 CREW CHEMISTRY</b><div class="muted">Deterministic — the same two planets always get along, or don\'t, the same way. Ferry a native here from another world to mix the crew.</div>'+active+'<div class="muted">This planet\'s standing with every other world:</div>'+rows+'</div>';
+}
+/* ── Lore state & Overdrive generator ── */
+X.lore=LS('OC7_LORE',{bonds:{},entries:[],reactivatedTick:null,firstVisit:{},coLoc:{},lastColoc:{},lastSpat:{},prodBank:{}});
+['bonds','entries','firstVisit','coLoc','lastColoc','lastSpat','prodBank'].forEach(function(k){if(X.lore[k]==null)X.lore[k]=k==='entries'?[]:{}});
+function saveLore(){save('lore')}
+function loreInit(){
+ if(X.lore.reactivatedTick!==null)return;
+ X.lore.reactivatedTick=tickNow();
+ OC.state.agents.forEach(function(a){if(a.reactivatedTick===undefined)a.reactivatedTick=X.lore.reactivatedTick});
+ saveLore();
+}
+loreInit();
+function loreKey(a,b){return [a,b].sort().join('||')}
+function loreLevel(strength){return strength>=90?'Legends Together':(strength>=60?'Trusted':(strength>=30?'Crewmates':(strength>=10?'Acquaintances':'Strangers')))}
+function loreOfAgent(name){
+ var out=[];
+ Object.keys(X.lore.bonds).forEach(function(k){
+  var b=X.lore.bonds[k];var other=b.a===name?b.b:(b.b===name?b.a:null);
+  if(other!==null)out.push({with:other,strength:b.strength,level:loreLevel(b.strength),events:b.events});
+ });
+ out.sort(function(x,y){return y.strength-x.strength});return out;
+}
+function bondStrength(a,b){var k=loreKey(a,b);return X.lore.bonds[k]?X.lore.bonds[k].strength:0}
+function recordBondEvent(a,b,kind,note){
+ if(!a||!b||a===b)return null;
+ var k=loreKey(a,b);var prev=X.lore.bonds[k]?X.lore.bonds[k].strength:0;
+ var bnd=X.lore.bonds[k]||(X.lore.bonds[k]={a:[a,b].sort()[0],b:[a,b].sort()[1],strength:0,events:0,kindCounts:{},lastTick:0});
+ bnd.strength=Math.min(100,bnd.strength+1);bnd.events++;bnd.kindCounts[kind]=(bnd.kindCounts[kind]||0)+1;bnd.lastTick=tickNow();
+ var levelBefore=loreLevel(prev),levelAfter=loreLevel(bnd.strength);
+ var entry=generateLoreEntry({kind:kind,pov:a,other:b,note:note,levelBefore:levelBefore,levelAfter:levelAfter});
+ saveLore();
+ return {bond:bnd,levelCrossed:levelBefore!==levelAfter,entry:entry};
+}
+function loreCardLine(name){
+ var bonds=loreOfAgent(name);if(!bonds.length)return '';
+ var top=bonds.slice(0,2).map(function(b){return b.with+' — '+b.level+' ('+b.strength+')'}).join(' · ');
+ return '<div class="muted" data-speak="History of '+esc(name)+'. '+esc(top)+'">📖 HISTORY: '+esc(top)+'</div>';
+}
+function loreHTML(){
+ var entries=X.lore.entries.slice(0,8);
+ var rows=entries.length?entries.map(function(e){
+  return '<div class="row" style="display:block;padding:6px 0" data-speak="'+esc(e.text.replace(/<[^>]+>/g,' '))+'"><span class="muted">tick '+e.tick+' · '+esc(e.kind)+'</span><br>'+e.text+'</div>';
+ }).join(''):'<div class="muted">No lore yet — shared events will write themselves here.</div>';
+ return '<div class="card" data-speak="Lore. The shared history of the fleet, written as it happens."><b>📖 LORE</b> <span class="muted">· fleet reactivated tick '+X.lore.reactivatedTick+' · '+Object.keys(X.lore.bonds).length+' bonds</span><div style="text-align:left">'+rows+'</div><button class="btn" id="btnReadLore" data-speak="Read the latest lore entry aloud.">🔊 READ LATEST LORE</button></div>';
+}
+function loreReadLatest(){
+ var e=X.lore.entries[0];
+ if(!e){speak('No lore yet. The fleet has no shared history to read.');return}
+ speak('Latest lore. '+e.text.replace(/<[^>]+>/g,' '));
+}
+function loreTick(){
+ var t=tickNow();
+ var agents=OC.state.agents;
+ for(var i=0;i<agents.length;i++){
+  for(var j=i+1;j<agents.length;j++){
+   var a=agents[i],b=agents[j];
+   if(!a||!b||a.status==='traveling'||b.status==='traveling')continue;
+   var loc=a.planet||'command';
+   if((b.planet||'command')!==loc)continue;
+   var pair=loreKey(a.name,b.name);
+   var rec=X.lore.coLoc[pair]||(X.lore.coLoc[pair]={since:t,planet:loc});
+   if(rec.planet!==loc)rec={since:t,planet:loc};
+   X.lore.coLoc[pair]=rec;
+   if(t-rec.since>=10){
+    recordBondEvent(a.name,b.name,'co-located','Ten ticks shoulder to shoulder on '+WORLD_NAME(loc)+'.');
+    X.lore.coLoc[pair]={since:t,planet:loc};
+   }
+  }
+ }
+ /* memory passing: 10% per slow tick, a bonded agent shares one low-priority memory entry */
+ Object.keys(X.lore.bonds).forEach(function(k){
+  var bnd=X.lore.bonds[k];if(bnd.strength<10||Math.random()>=0.10)return;
+  var src=OC.state.agents.filter(function(x){return x.name===bnd.a})[0];
+  var dst=OC.state.agents.filter(function(x){return x.name===bnd.b})[0];
+  if(!src||!dst)return;
+  var mem=memOf(src);
+  var entry=mem.entries.filter(function(e){return (e.priority||3)<=3&&e.type!=='training'}).sort(function(x,y){return x.tick-y.tick})[0];
+  if(!entry)return;
+  OC7.memory.add(dst,entry.type,entry.priority,entry.summary,entry.data);
+  log('sys','[MEMORY] '+src.name+' passes a note to '+dst.name+': "'+entry.summary+'"');
+ });
+ saveLore();
+}
+function loreOnTaskComplete(a){
+ if(!a||!a.name)return;
+ var loc=a.planet||'command';
+ loreOfAgent(a.name).forEach(function(bnd){
+  if(bnd.strength<60)return;
+  var partner=OC.state.agents.filter(function(x){return x.name===bnd.with})[0];
+  if(!partner||(partner.planet||'command')!==loc)return;
+  [a.name,partner.name].forEach(function(nm){
+   /* banked in integer hundredths of a productivity point (+5 per shared completion; 100 = +1) — float 0.05s drift */
+   var bank=(X.lore.prodBank[nm]||0)+5;
+   var ag=OC.state.agents.filter(function(x){return x.name===nm})[0];
+   if(bank>=100&&ag){ag.productivity=Math.min(100,(ag.productivity||50)+1);bank-=100}
+   X.lore.prodBank[nm]=bank;
+  });
+ });
+ saveLore();
+}
+function loreFromSpat(pid,spat,delegate){
+ var pov=OC.state.agents.filter(function(a){return a.planet===pid})[0]||OC.state.agents[0];
+ generateLoreEntry({kind:'spat',pov:pov?pov.name:'ATLAS',planet:pid,note:'A '+WORLD_NAME(spat.a)+' native and a '+WORLD_NAME(spat.b)+' native clash on '+WORLD_NAME(pid)+(delegate?'; '+delegate.worker+' takes over ('+delegate.tasks.join(', ')+').':'; no Worker on hand, the work stalls.'),spat:spat,delegate:delegate});
+ saveLore();
+}
+function loreMajor(kind,planetId,note){
+ var pov=null;
+ if(planetId)pov=OC.state.agents.filter(function(a){return a.planet===planetId})[0];
+ if(!pov)pov=OC.state.agents.filter(function(a){return rankOf(a).label==='COMMANDER'})[0]||OC.state.agents[0];
+ if(!pov)return;
+ generateLoreEntry({kind:kind,pov:pov.name,planet:planetId||pov.planet,note:note});
+ saveLore();
+}
+function loreNoteTravel(ag,destPid){
+ if(!ag||!ag.name||!destPid)return;
+ var key=ag.name+':'+destPid;
+ if(X.lore.firstVisit[key]!==undefined)return; /* firstVisit stores a tick — 0 is a valid first tick, so test presence, not truthiness */
+ X.lore.firstVisit[key]=tickNow();
+ var rumor=generateLoreEntry({kind:'first-entrance',pov:ag.name,planet:destPid,note:ag.name+' is inbound to '+WORLD_NAME(destPid)+' for the first time — the relay channels are already gossiping.'});
+ if(rumor)log('sys','[RELAY] '+rumor.text.replace(/<[^>]+>/g,' ').split('.')[0]+'.');
+ saveLore();
+}
+/* ── OVERDRIVE STORY ENGINE — deterministic template assembly from the State Delta. No LLM, no fetch, no keys. ── */
+var SENSORY_LINES={
+ ship:'The hull hums under your boots, a low-fuel warning buzzing somewhere behind the bulkhead.',
+ station:'Station static crackles in your ears, ozone sharp on the back of your tongue.',
+ command:'The Command HQ floor thrums with the tick-spine, screens blinking in time.',
+ social:'A wall of trending feeds washes over you, every screen shouting at once.',
+ ebook:'Dust and old paper — the Nexus smells like a library that never closes.',
+ rnd:'Cold lab air, antiseptic and humming, the R&D benches glowing blue-white.',
+ pleasure:'Warm air and music bleeding through the walls — the Pleasure Planet never really sleeps.',
+ influencer:'Ring lights and perfume, a dozen cameras blinking for attention.',
+ market:'Spice, oil, and haggling voices — the Market floor is loud even at rest.',
+ m2m:'The Exchange floor clicks and clatters, deals closing faster than you can count.',
+ veil:'Cold dark and thin static — the Veil swallows sound whole.',
+ farreach:'Thin wind over bare rock, the Far Reach horizon too far to trust.',
+ hollow:'The Hollow is quiet in a way that feels watched, stone and cold breath.'
+};
+function voiceStyleOf(name){
+ var ag=OC.state.agents.filter(function(a){return a.name===name})[0];
+ var label=ag?rankOf(ag).label:'WORKER';
+ if(label==='COMMANDER'||label==='SUB-COMMANDER')return {open:'Copy that.',mid:'Hold position. Assess. Then move.',close:'Make it happen.'};
+ if(label==='SPECIALIST')return {open:'Okay, quick read —',mid:'the numbers don\'t lie, but the wiring might.',close:'Patch it, log it, move on.'};
+ if(label==='WORKER')return {open:'Long shift.',mid:'Do the job, keep your head down, get paid.',close:'That\'s the work. That\'s all it is.'};
+ return {open:'We see. We wait.',mid:'The ground tells you what it wants.',close:'We remember.'};
+}
+function buildStateDelta(povAgent,sectorId){
+ var ag=OC.state.agents.filter(function(a){return a.name===povAgent})[0]||null;
+ var pid=sectorId||(ag?ag.planet||'command':'command');
+ var isCommander=ag&&rankOf(ag).label==='COMMANDER';
+ var rumors=sectorRumors(pid);
+ var hooks=openHooks(pid);
+ var threats=[];
+ var nv=natives(pid);
+ if(nv.goodwill<40)threats.push('native goodwill on '+WORLD_NAME(pid)+' is low ('+nv.goodwill+')');
+ if(ag&&agentFuel(ag)<10)threats.push(povAgent+' is nearly out of fuel ('+Math.round(agentFuel(ag))+')');
+ if(ag&&(ag.strain||0)>=80)threats.push(povAgent+' is burned out (strain '+Math.round(ag.strain||0)+')');
+ if(X.breakers.frozen)threats.push('the circuit breaker is frozen — trade is halted');
+ var sensoryKey=(ag&&ag.status==='traveling')?'ship':(ag&&ag.station?'station':pid);
+ var bullets=[
+  'POV & Location: '+povAgent+' '+(ag?(ag.status==='traveling'?'is in transit':('is on '+WORLD_NAME(pid))):'is on record')+' — '+(ag?rankOf(ag).label:'agent')+' — sensory feed: '+(SENSORY_LINES[sensoryKey]||SENSORY_LINES.command),
+  'Timeline & Physical State: tick '+tickNow()+' · '+(ag?('strain '+Math.round(ag.strain||0)+' · fuel '+Math.round(agentFuel(ag))+' · energy '+Math.round(ag.energy||0)):'no agent state')+' · threats: '+(threats.length?threats.join('; '):'none immediate'),
+  'Knowledge Boundary: '+(isCommander?'Commander clearance — global:telemetry facts are in scope.':'Field agent — planet:'+pid+' and squad-channel facts only; no global:telemetry facts.')+' · sector: '+WORLD_NAME(pid),
+  'Sector Rumors: '+(rumors.length?rumors.join(' | '):'the relay is quiet here.'),
+  'Unresolved Hooks: '+(hooks.length?hooks.join(' | '):'none on the board.')
+ ];
+ return {pov:povAgent,planet:pid,isCommander:!!isCommander,bullets:bullets,rumors:rumors,hooks:hooks};
+}
+function sectorRumors(pid){
+ var out=[];var nv=natives(pid);
+ if(nv.craving){var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name||nv.craving;out.push('the natives here crave '+rn+' from '+nv.craveFromName)}
+ if(nv.goodwill<40)out.push('goodwill is thin on '+WORLD_NAME(pid)+' ('+nv.goodwill+') — the natives are talking');
+ var openBounties=(X.bounties||[]).filter(function(b){return b.planet===pid&&(b.status==='open'||b.status==='claimed')});
+ if(openBounties.length)out.push(openBounties.length+' open bounty'+(openBounties.length>1?'ies':'')+' on the Swarm Board here');
+ var friction=SHIM_PLANETS.filter(function(p){return p.id!==pid&&chemStanding(pid,p.id)==='FRICTION'}).map(function(p){return WORLD_NAME(p.id)});
+ if(friction.length)out.push('old friction with '+friction.slice(0,2).join(' and '));
+ if(X.lore.lastSpat[pid])out.push('a spat flared here recently — tempers still warm');
+ return out;
+}
+function openHooks(pid){
+ var out=[];
+ (X.bounties||[]).forEach(function(b){if((b.status==='open'||b.status==='claimed')&&b.planet===pid)out.push('bounty open: '+b.type+' (◉ '+b.reward+')')});
+ var cons=X.construction[pid];if(cons)out.push('construction in progress: '+cons.type);
+ var t=X.treaties[pid];if(t&&t.type)out.push('treaty active: '+t.type);
+ return out;
+}
+function generateLoreEntry(o){
+ var delta=buildStateDelta(o.pov,o.planet||null);
+ var vs=voiceStyleOf(o.pov);
+ var sensory=SENSORY_LINES[(function(){var ag=OC.state.agents.filter(function(a){return a.name===o.pov})[0];return (ag&&ag.status==='traveling')?'ship':(ag&&ag.station?'station':delta.planet)})()]||SENSORY_LINES.command;
+ var other=o.other||null;
+ var rumorLine=delta.rumors.length?('Word on the relay: '+delta.rumors[0]+'.'):'The relay is quiet tonight.';
+ var body='';
+ if(o.kind==='spat'&&o.spat){
+  var pa=WORLD_NAME(o.spat.a),pb=WORLD_NAME(o.spat.b);
+  body='<i>“'+vs.open+' '+pa+' crew wants it one way, '+pb+' crew wants it the other.”</i> The '+pa+' native drops the tool. The '+pb+' native picks it up, sets it down again, wrong on purpose. '+(o.delegate?('<i>“'+o.delegate.worker+' — cover the '+o.delegate.tasks.join(', ')+' while they cool off.”</i>'):'No Worker on hand — the task just sits there, stalled, while the two crews stare at each other.')+' '+vs.close;
+ }else if(o.kind==='first-entrance'){
+  body='<i>“'+vs.open+' First time in '+WORLD_NAME(delta.planet)+'. Everybody\'s already heard of us.”</i> The relay channels buzz before the ship even docks — '+o.pov+' is coming, and the sector is deciding what that means. '+rumorLine+' '+vs.close;
+ }else if(other){
+  var levelNote=o.levelCrossed?(' That makes them '+o.levelAfter+'.'):'';
+  body='<i>“'+vs.open+' '+other+' — you were there too.”</i> '+(o.note||'')+' '+vs.mid+levelNote+' '+rumorLine+' '+vs.close;
+ }else{
+  body='<i>“'+vs.open+'”</i> '+(o.note||'')+' '+vs.mid+' '+rumorLine+' '+vs.close;
+ }
+ var text=sensory+'<br>'+body;
+ var entry={tick:tickNow(),kind:o.kind||'lore',text:text,delta:delta.bullets,pov:o.pov};
+ X.lore.entries.unshift(entry);
+ if(X.lore.entries.length>100)X.lore.entries.length=100;
+ if(o.kind!=='first-entrance')log('sys','[LORE] '+text.replace(/<[^>]+>/g,' '));
+ return entry;
+}
 function spineSlow(){
  /* Slow sub-schedule — every 30th spine tick. Everything that used to run on the old 30-second wall-clock interval, now aligned with state.tick. */
  SHIM_PLANETS.forEach(function(p){if(Math.random()<0.15)spawnArtifact(p.id)});
@@ -3950,7 +4281,8 @@ function spineSlow(){
  treatyTick();
  bountyTick();
  try{breakerTick()}catch(e){/* circuit breaker check — never let a breaker fault stall the slow schedule */}
- SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
+ SHIM_PLANETS.forEach(function(p){var chem=chemistryTick(p.id);chemistryEffectCache[p.id]=chem;nativeTaskTick(p.id,chem)});
+ loreTick();
  constructionTick();
  OC.state.agents.forEach(function(a){
   if(a.planet==='pleasure')a.energy=Math.min(100,a.energy+10*abilityStrength('pleasure'));
@@ -4004,6 +4336,9 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  ledger:{hash:lineageHash,check:driftCheck,report:driftReport},
  memory:{promote:promoteSubCommander,train:trainAgent,offload:offloadToVault,tick:memoryTick,of:memOf,add:memAdd},
  training:{onTaskComplete:onTaskComplete,strainRate:strainRate,fuelDisc:fuelDisc,auditBonus:auditBonus},
+ lore:{bonds:function(){return X.lore.bonds},entries:function(){return X.lore.entries},of:loreOfAgent,record:recordBondEvent,tick:loreTick,delta:buildStateDelta,entry:generateLoreEntry,onTaskComplete:loreOnTaskComplete,noteTravel:loreNoteTravel,major:loreMajor,read:loreReadLatest,level:loreLevel},
+ chem:{hash:chemHash,standing:chemStanding,ofCrew:chemOfCrew,tick:chemistryTick,mult:chemProdMult,ferry:ferryNative,html:chemistryHTML},
+ overdrive:{delta:buildStateDelta,entry:generateLoreEntry,rumors:sectorRumors,hooks:openHooks,sensory:function(loc){return SENSORY_LINES[loc]||SENSORY_LINES.command},voice:voiceStyleOf},
  directives:{issue:issueDirective,activeFor:activeForDirective,applyTo:applyDirective},
  urgency:{tick:urgencyTick,route:routeUrgentResponse,send:sendMessage,handoff:peerHandoff},
  radio:{dispatch:radioDispatch,toggle:radioToggle,read:radioReadLatest,list:function(){return X.radio.dispatches}},
