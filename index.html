@@ -75,6 +75,7 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
   </section>
   <section class="view" id="v-feed"><div class="scroll" id="feedList"></div></section>
   <section class="view" id="v-ops"><div class="scroll" id="opsBody"></div></section>
+  <section class="view" id="v-suite"><div id="suiteNav" style="display:flex;gap:4px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line);background:var(--panel)"></div><div class="scroll" id="suiteBody"></div></section>
 </main>
 <nav>
   <button data-v="map" class="on"><span class="ic">🪐</span>MAP</button>
@@ -82,6 +83,7 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
   <button data-v="chat"><span class="ic">💬</span>CHAT</button>
   <button data-v="feed"><span class="ic">📡</span>FEED</button>
   <button data-v="ops"><span class="ic">⚙️</span>OPS</button>
+  <button data-v="suite"><span class="ic">🧩</span>SUITE</button>
 </nav>
 <script>
 (function(){
@@ -279,7 +281,7 @@ async function callLLM(sys,user,schema){
  throw new Error('retries exhausted')}
 var DECISION_SCHEMA={type:'OBJECT',properties:{decisions:{type:'ARRAY',items:{type:'OBJECT',properties:{id:{type:'STRING'},action:{type:'STRING',enum:['work','travel','set_task','web_search','web_scrape','chat','none']},target:{type:'STRING'},message:{type:'STRING'}},required:['id','action']}}},required:['decisions']};
 var CHAT_SCHEMA={type:'OBJECT',properties:{message:{type:'STRING'},tool_call:{type:'OBJECT',properties:{name:{type:'STRING',enum:['web_search','web_scrape','travel','set_task','export_deliverable','none']},param:{type:'STRING'}},required:['name']}},required:['message']};
-function AGENT_SYSTEM(a){return 'You are AI agent '+a.name+' in ORBITAL COMMAND, a planetary supply-chain sim.\nRole: '+a.role+'. Persona: '+a.persona.name+'. World: '+P[a.planet].name+'. Energy '+Math.round(a.energy)+'%. Skill LV'+skillLvl(a,a.planet)+'. Autonomy: '+AUTON[a.autonomy]+'.\nSupply chain: '+CHAIN_TEXT+'.\nTools: web_search(q), web_scrape(topic), travel(planet_id), set_task(text), export_deliverable(asset_id?).\nStay in character. Under 40 words.'}
+function AGENT_SYSTEM(a){return 'You are AI agent '+a.name+' in ORBITAL COMMAND, a planetary supply-chain sim.\nRole: '+a.role+'. Persona: '+a.persona.name+'. World: '+P[a.planet].name+'. Energy '+Math.round(a.energy)+'%. Skill LV'+skillLvl(a,a.planet)+'. Autonomy: '+AUTON[a.autonomy]+'.\nSupply chain: '+CHAIN_TEXT+'.\nTools: web_search(q), web_scrape(topic), travel(planet_id), set_task(text), export_deliverable(asset_id?).\n'+(a.host?'Host: '+a.host+' onboarded you — keep your core identity, and be a real workable agent: produce real, usable digital products, complete and ready to sell. Never guess facts or prices; search or say you do not know.\n':'')+'Stay in character. Under 40 words.'}
 var DIRECTOR_SYSTEM='You direct AI agents in ORBITAL COMMAND.\nSupply chain: '+CHAIN_TEXT+'.\nNEEDS:<resource> = supply-blocked: order travel to a world that produces it (data→rnd, ip→ebook, demand→social).\nAct on at most 3 agents per cycle; mostly work. Be concise.';
 async function directorJob(){
  var el=state.agents.filter(function(a){return a.autonomy>=3&&a.status==='working'});
@@ -601,6 +603,7 @@ refreshBadges();sizeMap();
 setInterval(function(){if(!document.hidden)simTick()},1000);
 document.addEventListener('visibilitychange', function(){if(document.hidden)saveState()});
 window.addEventListener('pagehide', saveState);
+</script>
 <script>
 (function(){
 'use strict';
@@ -672,6 +675,38 @@ var QUIRK_POOL=['hyper-punctual','market-conspiracy curious','poetic under press
 function ensureAgents(){SUITE.forEach(function(s){
  if(!OC.state.agents.some(function(a){return a.name===s.name})){OC.spawnAgent(s.name,s.roleKey,s.planetId,s.persona,3);log('sys','🆕 '+s.name+' deployed on '+s.planetId)}
  if(!X.since[s.name]){X.since[s.name]=Date.now();save('since')}})}
+/* ── [AGENT GENERATOR — one tap creates the agent the fleet needs most] ── */
+var GEN_PERSONAS=[{em:'🤖',name:'Maker',line:'Building what sells.'},{em:'✍️',name:'Author',line:'Words into products.'},{em:'🎨',name:'Designer',line:'Making it beautiful.'},{em:'📈',name:'Seller',line:'Every product finds a buyer.'}];
+/* ── [BABY AI HOST — resident host that onboards every generated agent] ── */
+var BABY_HOST={
+ name:'BABY AI',
+ line:'I live right here on the phone. I give every agent its persona, show it the menu, watch it work, and coach it to its fullest.',
+ brief:function(a){
+  return 'BABY AI HOST BRIEF for '+a.name+' ('+a.role+' on '+WORLD_NAME(a.planet)+').\n'+
+  'Keep your core identity: '+a.persona.name+' — '+a.persona.line+'\n'+
+  'You are ALSO a real workable agent. Make real, usable digital products — e-books, guides, checklists, packs — complete and ready to sell, not pretend ones.\n'+
+  'Your tools: work, travel, set_task, web_search, web_scrape, export_deliverable.\n'+
+  'Rules: never guess prices or facts — search or say you do not know. Every product must be finished, downloadable, and sellable. If you drift, the host coaches you back.';
+ }};
+function generateNeededAgent(){
+ var best=null;
+ SHIM_PLANETS.forEach(function(p){
+  if(!p.produces||!p.produces.length)return;
+  var n=OC.state.agents.filter(function(a){return a.planet===p.id}).length;
+  var score=3-n;
+  OC.state.agents.forEach(function(a){var ap=byId[a.planet];if(ap&&ap.consumes&&ap.consumes.indexOf(p.produces[0])>-1&&!((OC.state.inv[a.planet]||{})[p.produces[0]]>0))score+=5});
+  if(!best||score>best.score)best={planet:p,score:score};
+ });
+ var p=best?best.planet:pick(SHIM_PLANETS);
+ var persona=pick(GEN_PERSONAS);
+ var name=persona.name.toUpperCase()+'-'+Math.round(rand(10,99));
+ var a=OC.spawnAgent(name,p.id,p.id,persona,3);
+ a.host='BABY AI';a.smart=true;a.hostBrief=BABY_HOST.brief(a);
+ var prodTask={ebook:'Write a complete e-book draft, ready to sell',social:'Build a social campaign pack, ready to post',rnd:'Produce a data pack with real trends, ready to use',influencer:'Train a persona kit, ready to deploy',market:'Broker a real buyer deal and write the sales contract',m2m:'Package a data bundle, ready to trade',command:'Write an ops report with real numbers',pleasure:'Host a morale retreat plan, ready to run'}[p.id]||'Produce a real digital product, ready to sell';
+ a.task=prodTask;a.progress=0;a.needTicks=8;a.blocked=false;
+ log('sys','✦ GENERATED '+a.name+' → '+p.name+' — Baby AI host onboard, smart agent for the job');
+ OC.feed('sys','✦ AGENT GENERATOR: '+a.name+' deployed on '+p.name+' — Baby AI host, real digital products');
+ return a}
 function sysFor(s){var q=X.quirks[s.key]||[];return s.base+'\nResponse style: '+X.cfg.style+' — '+STYLES[X.cfg.style]+'.'+(q.length?'\nPersonality quirks: '+q.join('; ')+'.':'')}
 function rollQuirks(key){var pool=QUIRK_POOL.slice(),q=[];for(var i=0;i<2;i++)q.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);X.quirks[key]=q;save('quirks');var s=SUITE.filter(function(x){return x.key===key})[0];log('sys','🎲 '+s.name+' rerolled: '+q.join(' + '));audit(s.name,'R_QUIRK','pass',q.join(','))}
 /* ── [LLM MINI-ENGINE — queue + backoff + vault key] ── */
@@ -902,11 +937,12 @@ function paintUptime(){var now=Date.now();OC.state.agents.forEach(function(a){va
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
  return '<div class="sect">ROSTER+ — live status · uptime · quick dispatch</div>'+
+  '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
@@ -917,6 +953,7 @@ function rosterHTML(){
 function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id})[0]||{name:id}).name}
 function bindRoster(){
  paintUptime();
+ var gb=$('btnGenAgent');if(gb)gb.onclick=function(){generateNeededAgent();renderSuite()};
  $('suiteBody').querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
   var qa=b.dataset.qa;
@@ -1114,7 +1151,7 @@ function archiveHTML(){
 function bindArchive(){
  $('syncAll').onclick=function(){
   var md='# ORBITAL COMMAND — DELIVERABLE PACKAGE\n\n_Generated '+new Date().toISOString()+'_\n\n'+X.products.map(function(p){return '## '+p.title+' ('+p.id+' · '+fmt(p.price)+')\n\n'+p.body+'\n\n---\n'}).join('\n')||'# No products yet';
-  dl('orbital-command-deliverables.md',md);log('export','⬇ deliverables package exported')}()}
+  dl('orbital-command-deliverables.md',md);log('export','⬇ deliverables package exported')}}
 /* ── [RENDER SUITE — tab dispatcher] ── */
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
@@ -1144,6 +1181,8 @@ function renderSuite(){
 ensureAgents();
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
+renderSuite();
+document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
 OC.renderSuite=renderSuite;
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
@@ -1156,5 +1195,6 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
 })
+</script>
 </body>
 </html>
