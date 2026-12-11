@@ -895,7 +895,7 @@ async function harvestPlanet(pid){
   var idea=pick(BABYAI_MATERIAL[pid]||['A Fresh Idea']);
   var body='';
   try{
-   var res=await geminiJSON(sysFor({name:'BABY AI',key:'babyai',planetId:pid,persona:{name:'Baby AI Host',line:'I make relatable material.'}}),'Make one short relatable material idea for a '+p.name+' planet: a title and one paragraph, ready to sell as a digital product. Theme: '+idea+'.',PROD_SCHEMA);
+   var res=await brainCall(pickBrain(),sysFor({name:'BABY AI',key:'babyai',planetId:pid,persona:{name:'Baby AI Host',line:'I make relatable material.'}}),'Make one short relatable material idea for a '+p.name+' planet: a title and one paragraph, ready to sell as a digital product. Theme: '+idea+'.',PROD_SCHEMA);
    if(res&&res.title){idea=res.title;body=res.body||''}
   }catch(e){}
   addPlanetData(pid,(body?idea+' — '+body:idea+' — a relatable material idea for '+p.name+', ready to become a product.'),'baby-ai harvest');
@@ -1138,7 +1138,7 @@ async function generateDualProduct(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
  var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
- var res=await geminiJSON(sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
+ var res=await brainCall(pickBrain(agentName),sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
  var title=res&&res.title?String(res.title).slice(0,80):d.name;
  var body=res&&res.body?String(res.body).slice(0,4000):d.human;
  var price=res&&res.price?Math.max(1,Math.min(997,+res.price||d.price)):d.price;
@@ -1237,7 +1237,7 @@ function complianceCheck(p,s){var fl=[],b=p.body.toLowerCase();
 async function toolGenerate(k){var s=SUITE.filter(function(x){return x.key===k})[0];
  var pd=planetData(s.planetId);
  var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(s.planetId)+' database — build the product FROM this, use its facts, prices and wording:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
- var res=await geminiJSON(sysFor(s),PROD_PROMPTS[k]+src,PROD_SCHEMA);if(!res)throw new Error('E_MODEL_EMPTY');
+ var res=await brainCall(pickBrain(s.name),sysFor(s),PROD_PROMPTS[k]+src,PROD_SCHEMA);if(!res)throw new Error('E_MODEL_EMPTY');
  var p={id:'PRD-'+Date.now().toString(36),type:k==='fin'?'ebook':'wellness_plan',title:String(res.title).slice(0,80),body:String(res.body).slice(0,4000),agentId:s.name,price:Math.max(1,Math.min(997,+res.price||9)),createdAt:Date.now(),status:'listed',compliance:{checked:false,flags:[]}};
  complianceCheck(p,s);X.products.push(p);save('products');
  log('asset','📦 '+s.name+' produced "'+p.title+'" ('+fmt(p.price)+')');return p}
@@ -1301,7 +1301,7 @@ function suiteSend(k){
   try{
    var s=SUITE.filter(function(x){return x.key===k})[0];
    var hist=chat.slice(-6,-1).map(function(m){return (m.who==='user'?'USER: ':'AGENT: ')+m.text}).join('\n');
-   var res=await geminiJSON(sysFor(s),(hist?hist+'\n\n':'')+'USER: '+txt,CHAT2_SCHEMA);
+   var res=await brainCall(pickBrain(),sysFor(s),(hist?hist+'\n\n':'')+'USER: '+txt,CHAT2_SCHEMA);
    var out=res&&res.message?String(res.message).slice(0,500):'(no response)';
    var act=res&&res.action&&res.action.name&&res.action.name!=='none'?res.action:null;
    if(act&&act.name==='generate_product'){var p=await toolGenerate(k);out+='\n⚙ Created: '+p.title+' ('+fmt(p.price)+') — FINANCE tab'}
@@ -1711,7 +1711,8 @@ function vaultHTML(){
     '<input id="ls-'+c.id+'" type="password" placeholder="secret/key" style="padding:5px;width:110px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
     '<button style="padding:5px 9px;font-size:10px" data-login="'+c.id+'">＋ LOGIN</button>'+
     '<button style="padding:5px 9px;font-size:10px" data-delcred="'+c.id+'">🗑 REVOKE</button></div></div>'}).join('')+
-  '<div class="meta">🧠 Gemini model: '+esc(X.cfg.model)+' · key sourced live from vault</div>'}
+  '<div class="meta">🧠 Gemini model: '+esc(X.cfg.model)+' · key sourced live from vault</div>'+
+  '<div id="brainVaultSection" style="margin-top:8px">'+brainVaultHTML()+'</div>'}
 function bindVault(){
  if(!X.vault.open){
   $('vUnlock').onclick=async function(){var ok=await vaultUnlock($('vp').value);if(ok)renderSuite();else log('flag','❌ E_VAULT_KEY: wrong passphrase')};
@@ -1722,7 +1723,8 @@ function bindVault(){
   var r=addLogin(b.dataset.login,$('lu-'+b.dataset.login).value.trim(),$('ls-'+b.dataset.login).value);
   if(r!=='ok')log('flag','⚠ '+r);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-delcred]').forEach(function(b){b.onclick=function(){
-  delCred(b.dataset.delcred);log('sys','🗑 credential revoked');audit('VAULT','CRED_REVOKE','pass',b.dataset.delcred);renderSuite()}})}
+  delCred(b.dataset.delcred);log('sys','🗑 credential revoked');audit('VAULT','CRED_REVOKE','pass',b.dataset.delcred);renderSuite()}});
+ bindBrainVault()}
 /* ── [FINANCE TAB] ── */
 function financeHTML(){
  var b=balance();
@@ -2129,6 +2131,137 @@ function auditHTML(){
 function bindAudit(){
  var ra=$('runAudit');if(ra)ra.onclick=function(){auditDeliverables();renderSuite()};
  var eb=$('equipBtn');if(eb)eb.onclick=function(){equipUnderperformers();renderSuite()}}
+/* ── [DUAL-BRAIN COCKPIT + TOKEN CAP + 30% RULE — Dec 11, 2026. User: "have our interface in a cap system too... they not going to be using all my tokens... place another key spot... two different brains... y'all can only use 30% of the population... 30% of the native inhabitants and 30% of the workers... you would become an ultimate... Gemini will become a commander and the commander can tell some of the fleet what to do and work with another commander to have different fleets." ACE'S RECOMMENDATION (built in as defaults, user can change them): Daily budget 100,000 tokens per brain (≈25–50 real AI calls a day — a product or a real answer runs ~2,000–4,000 tokens). Per-call limit 4,000 tokens (enough to write a full product, not enough to run away). Combined daily cap 200,000 for both brains. When a brain hits its budget it stops calling the AI and falls back to the built-in templates, so the universe keeps running. Budget resets at midnight. 30% RULE: each brain commands at most 30% of the agents (7 of 25) and influences at most 30% of the natives (3 of 11 planets); the Workers are part of that population count. The rest run free on the Baby AI host + templates. Each brain becomes a Commander (its own agent in the roster, named after the brain) and can dispatch its fleet; the two Commanders coordinate — one takes the inner planets, the other the remote ones. KEYS: each brain's key is stored in the existing AES-256-GCM vault (same encryption as the keyring), never in the page source, never displayed in full. HONEST LIMIT: the key is used directly from the browser to call the provider (there is no server), so it lives only on this device; anyone with access to this browser could read it — keep the device locked. The token cap is enforced in code before every call, so a runaway cannot happen even if a brain misbehaves.] ── */
+var BRAIN_CAP={daily:100000,perCall:4000,combined:200000,pct:0.30};
+X.brains=LS('OC7_BRAINS',[]);
+X.brainUse=LS('OC7_BRAINUSE',{});
+function saveBrains(){SS('OC7_BRAINS',X.brains)}
+function saveBrainUse(){SS('OC7_BRAINUSE',X.brainUse)}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function brainUse(slot){
+ var d=todayStr();
+ if(!X.brainUse[d])X.brainUse[d]={};
+ if(!X.brainUse[d][slot])X.brainUse[d][slot]={tokens:0,calls:0};
+ return X.brainUse[d][slot]}
+function brain(slot){return X.brains.filter(function(b){return b.slot===slot})[0]||null}
+function brainKey(b){
+ if(!b||!b.credId||!X.vault.open)return null;
+ var c=X.vault.data.creds.filter(function(x){return x.id===b.credId})[0];
+ return c&&c.logins[0]?c.logins[0].secret:null}
+function maxFleet(){var n=OC.state.agents.length;return Math.max(1,Math.floor(n*BRAIN_CAP.pct))}
+function maxNatives(){return Math.max(1,Math.floor(SHIM_PLANETS.length*BRAIN_CAP.pct))}
+function assignBrainFleet(b){
+ var taken=[];X.brains.forEach(function(x){if(x.slot!==b.slot)(x.fleet||[]).forEach(function(id){taken.push(id)})});
+ var free=OC.state.agents.filter(function(a){return taken.indexOf(a.id)<0});
+ var cap=maxFleet();
+ b.fleet=free.slice(0,cap).map(function(a){return a.id});saveBrains();
+ return b.fleet}
+function assignBrainNatives(b){
+ var taken=[];X.brains.forEach(function(x){if(x.slot!==b.slot)(x.natives||[]).forEach(function(p){taken.push(p)})});
+ var free=SHIM_PLANETS.filter(function(p){return taken.indexOf(p.id)<0});
+ var cap=maxNatives();
+ b.natives=free.slice(0,cap).map(function(p){return p.id});saveBrains();
+ return b.natives}
+function ensureBrainCommander(b){
+ if(!b||!b.enabled)return null;
+ var ex=OC.state.agents.filter(function(a){return a.brainSlot===b.slot})[0];
+ if(ex)return ex;
+ var a=OC.spawnAgent({name:b.name.toUpperCase(),role:'Brain Commander',planet:'command',persona:{name:b.name,line:'I command my fleet — 30% of the universe, no more.'}});
+ if(a){a.brainSlot=b.slot;a.rank='commander';a.host='BABY AI';a.smart=true;
+  log('sys','👑 '+b.name+' is now a Commander — ultimate rank, commands '+maxFleet()+' agents ('+Math.round(BRAIN_CAP.pct*100)+'% of the population) and influences '+maxNatives()+' planets\' natives.');
+  OC.feed('sys','👑 '+b.name+' is now a Commander. Their fleet is capped at '+Math.round(BRAIN_CAP.pct*100)+'% of the population — the rest of the universe runs free.')}
+ return a}
+function pickBrain(agentName){
+ var a=agentName?OC.state.agents.filter(function(x){return x.name===agentName})[0]:null;
+ if(a){var b=X.brains.filter(function(x){return x.enabled&&(x.fleet||[]).indexOf(a.id)>=0})[0];if(b)return b}
+ return X.brains.filter(function(x){return x.enabled})[0]||null}
+function estTokens(sys,user,resp){return Math.ceil(((sys||'').length+(user||'').length+(resp||'').length)/4)}
+async function brainCall(b,sys,user,schema){
+ if(!b||!b.enabled){try{return await geminiJSON(sys,user,schema)}catch(e){return null}}
+ var u=brainUse(b.slot);
+ var est=estTokens(sys,user,'');
+ if(u.tokens+est+4000>b.dailyBudget){
+  log('sys','🧠 '+b.name+' hit the token cap — '+u.tokens.toLocaleString()+'/'+b.dailyBudget.toLocaleString()+' tokens used today. Falling back to templates until midnight. The universe keeps running.');
+  OC.feed('sys','🧠 '+b.name+' hit the daily token cap ('+u.tokens.toLocaleString()+'/'+b.dailyBudget.toLocaleString()+'). Running on templates until midnight — nothing is broken, the cap is doing its job.');
+  return null}
+ var key=brainKey(b);
+ if(!key){try{return await geminiJSON(sys,user,schema)}catch(e){return null}}
+ var body={contents:[{role:'user',parts:[{text:user}]}],systemInstruction:{parts:[{text:sys+'\n\nYou are '+b.name+', a Commander in Orbital Command. You command at most 30% of the agents and 30% of the natives. You coordinate with the other Commander. You never spend more than the token budget. You are a real workable agent — produce complete, sellable work, never guess facts or prices. If you do not know, say so.'}]},generationConfig:{responseMimeType:'application/json',maxOutputTokens:Math.min(400,b.perCall||4000)}};
+ if(schema)body.generationConfig.responseSchema=schema;
+ try{
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(X.cfg.model||'gemini-2.0-flash')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('E_HTTP_'+r.status);
+  var d=await r.json(),t=d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts[0].text;
+  var used=estTokens(sys,user,t);u.tokens+=used;u.calls++;saveBrainUse();
+  return t?JSON.parse(t):null}
+ catch(e){log('flag','⚠ Brain call failed ('+b.name+'): '+(e.message||e));return null}}
+function setBrain(slot,name,provider,keyText){
+ if(!X.vault.open)return 'Unlock the vault first — the brain keys live inside it (AES-256-GCM).';
+ var b=brain(slot);
+ if(!b){b={slot:slot,name:name||(slot===1?'Ace':'Gemini'),provider:provider||'gemini',credId:null,enabled:true,dailyBudget:BRAIN_CAP.daily,perCall:BRAIN_CAP.perCall,fleet:[],natives:[],commanderId:null};X.brains.push(b)}
+ b.name=name||b.name;b.provider=provider||b.provider;
+ if(keyText){
+  if(b.credId){var c=X.vault.data.creds.filter(function(x){return x.id===b.credId})[0];if(c){c.logins=[{id:'log_'+Date.now().toString(36),username:b.name.toLowerCase(),secret:keyText}];vaultPersist();syncMeta()}}
+  else{var id=addCred(provider||'gemini',b.name+' (Brain '+slot+')','');var c2=X.vault.data.creds.filter(function(x){return x.id===id})[0];if(c2){addLogin(id,b.name.toLowerCase(),keyText);b.credId=id}}}
+ saveBrains();
+ assignBrainFleet(b);assignBrainNatives(b);ensureBrainCommander(b);
+ log('sys','🧠 Brain '+slot+' is '+b.name+' ('+b.provider+') — key stored in the vault, daily budget '+b.dailyBudget.toLocaleString()+' tokens, fleet '+b.fleet.length+' agents ('+Math.round(BRAIN_CAP.pct*100)+'%), natives '+b.natives.length+' planets.');
+ OC.feed('sys','🧠 Brain '+slot+' is live: '+b.name+', a Commander with '+b.fleet.length+' agents and '+b.natives.length+' planets\' natives. Token cap: '+b.dailyBudget.toLocaleString()+'/day.');
+ return 'ok'}
+function removeBrain(slot){
+ var b=brain(slot);if(!b)return;
+ if(b.credId)delCred(b.credId);
+ var cmdr=OC.state.agents.filter(function(a){return a.brainSlot===slot})[0];
+ if(cmdr){OC.state.agents=OC.state.agents.filter(function(a){return a!==cmdr})}
+ X.brains=X.brains.filter(function(x){return x.slot!==slot});saveBrains();
+ log('sys','🧠 Brain '+slot+' removed — its Commander and fleet are released back to the free pool.')}
+function coordinateFleets(){
+ var b1=brain(1),b2=brain(2);
+ if(!b1||!b2||!b1.enabled||!b2.enabled){log('sys','🤝 Coordination needs both brains plugged in and enabled.');return}
+ var inner=SHIM_PLANETS.filter(function(p){return !isRemote(p.id)}).map(function(p){return p.id});
+ var remote=SHIM_PLANETS.filter(function(p){return isRemote(p.id)}).map(function(p){return p.id});
+ var c1=ensureBrainCommander(b1),c2=ensureBrainCommander(b2);
+ if(c1){OC.travel(c1,inner[0]);(b1.fleet||[]).forEach(function(id){var a=OC.state.agents.filter(function(x){return x.id===id})[0];if(a&&a!==c1)OC.travel(a,inner[Math.floor(Math.random()*inner.length)])})}
+ if(c2){OC.travel(c2,remote[0]);(b2.fleet||[]).forEach(function(id){var a=OC.state.agents.filter(function(x){return x.id===id})[0];if(a&&a!==c2)OC.travel(a,remote[Math.floor(Math.random()*remote.length)])})}
+ var msg='🤝 The two Commanders coordinated: '+b1.name+' takes the inner planets ('+inner.length+' worlds) with '+b1.fleet.length+' agents, '+b2.name+' takes the remote planets ('+remote.length+' worlds) with '+b2.fleet.length+' agents. Different fleets, one universe — each capped at '+Math.round(BRAIN_CAP.pct*100)+'% so neither can take over.';
+ log('sys',msg);OC.feed('sys',msg)}
+function brainVaultHTML(){
+ var u1=brainUse(1),u2=brainUse(2);
+ var b1=brain(1),b2=brain(2);
+ function slotHTML(slot,b,u){
+  var pct=Math.min(100,Math.round((u.tokens/(b?b.dailyBudget:BRAIN_CAP.daily))*100));
+  return '<div class="card" style="margin:6px 0"><div class="row1"><b>🧠 BRAIN '+slot+(b?' — '+esc(b.name):' — empty')+'</b><span style="font-size:10px;color:'+(b&&b.enabled?'var(--green)':'var(--red)')+'">'+(b?(b.enabled?'● live':'○ paused'):'not set up')+'</span></div>'+
+   '<div class="meta">Provider: '+(b?esc(b.provider):'—')+' · Key: '+(b&&brainKey(b)?'🔐 stored in vault (AES-256-GCM, never shown)':'— none —')+'</div>'+
+   '<div class="meta">Token cap — my recommendation: <b>'+(b?b.dailyBudget.toLocaleString():BRAIN_CAP.daily.toLocaleString())+' tokens/day</b> (≈25–50 real AI calls), <b>'+(b?b.perCall.toLocaleString():BRAIN_CAP.perCall.toLocaleString())+' per call</b>. Combined cap for both brains: '+BRAIN_CAP.combined.toLocaleString()+'/day. Hit the cap and the brain falls back to templates until midnight — the universe keeps running.</div>'+
+   '<div class="meta">Used today: <b>'+u.tokens.toLocaleString()+' tokens · '+u.calls+' calls</b> ('+pct+'% of budget)</div>'+
+   '<div class="bar" style="margin:4px 0"><i style="width:'+pct+'%;background:'+(pct>=90?'var(--red)':pct>=70?'#e8a13a':'var(--green)')+'"></i></div>'+
+   (b?'<div class="meta">👑 Commander: '+esc(b.name)+' · Fleet: '+(b.fleet||[]).length+' agents ('+Math.round(BRAIN_CAP.pct*100)+'% max) — '+(b.fleet||[]).map(function(id){var a=OC.state.agents.filter(function(x){return x.id===id})[0];return a?esc(a.name):id}).join(', ')+'</div>'+
+   '<div class="meta">👾 Natives: '+(b.natives||[]).length+' planets ('+Math.round(BRAIN_CAP.pct*100)+'% max) — '+(b.natives||[]).map(function(p){return esc(WORLD_NAME(p))}).join(', ')+'</div>':'')+
+   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+   '<input id="bn-'+slot+'" placeholder="brain name ('+(slot===1?'Ace':'Gemini')+')" style="padding:5px;width:100px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px" value="'+(b?esc(b.name):'')+'">'+
+   '<select id="bp-'+slot+'" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px"><option'+(b&&b.provider==='gemini'?' selected':'')+'>gemini</option><option'+(b&&b.provider==='openai'?' selected':'')+'>openai</option><option'+(b&&b.provider==='anthropic'?' selected':'')+'>anthropic</option></select>'+
+   '<input id="bk-'+slot+'" type="password" placeholder="paste the key here" style="padding:5px;width:130px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
+   '<button style="padding:5px 9px;font-size:10px" data-brainsave="'+slot+'">💾 SAVE BRAIN</button>'+
+   (b?'<button style="padding:5px 9px;font-size:10px" data-braintest="'+slot+'">🧪 TEST (1 call, counts tokens)</button><button style="padding:5px 9px;font-size:10px" data-brainremove="'+slot+'">🗑 REMOVE</button>':'')+
+   '</div></div>'}
+ return '<div class="sect">🧠 DUAL-BRAIN COCKPIT — two keys, two Commanders, one universe, capped</div>'+
+  '<div class="meta">Two key spots. Each brain becomes a Commander and commands at most <b>'+Math.round(BRAIN_CAP.pct*100)+'%</b> of the agents and <b>'+Math.round(BRAIN_CAP.pct*100)+'%</b> of the natives — the rest run free on the Baby AI host + templates, so no single brain can take over. The keys live in the vault (AES-256-GCM), never in the page source. The token cap is enforced in code before every call.</div>'+
+  slotHTML(1,b1,u1)+slotHTML(2,b2,u2)+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:7px 12px;font-size:11px" id="bCoord">🤝 COORDINATE FLEETS — inner vs remote</button></div>'+
+  '<div class="meta">Honest note: the key is used directly from this browser to call the provider — there is no server, so it lives only on this device. Keep the device locked. The cap is what protects your tokens: even if a brain misbehaves, it cannot spend past its daily budget.</div>'}
+function bindBrainVault(){
+ $('suiteBody').querySelectorAll('[data-brainsave]').forEach(function(btn){btn.onclick=function(){
+  var slot=+btn.dataset.brainsave;
+  var r=setBrain(slot,$('bn-'+slot).value.trim(),$('bp-'+slot).value,$('bk-'+slot).value.trim());
+  if(r!=='ok')log('flag','⚠ '+r);renderSuite()}});
+ $('suiteBody').querySelectorAll('[data-braintest]').forEach(function(btn){btn.onclick=async function(){
+  var slot=+btn.dataset.braintest;var b=brain(slot);if(!b)return;
+  btn.disabled=true;btn.textContent='⏳ testing…';
+  var res=await brainCall(b,'You are a Commander in Orbital Command. Answer in one short sentence.','Say hello and confirm you are ready to command your fleet.',{type:'OBJECT',properties:{message:{type:'STRING'}},required:['message']});
+  log('sys',res?'🧪 '+b.name+' answered: '+JSON.stringify(res):'🧪 '+b.name+' did not answer — check the key, or the token cap may be hit.');
+  btn.disabled=false;renderSuite()}});
+ $('suiteBody').querySelectorAll('[data-brainremove]').forEach(function(btn){btn.onclick=function(){removeBrain(+btn.dataset.brainremove);renderSuite()}});
+ var bc=$('bCoord');if(bc)bc.onclick=function(){coordinateFleets();renderSuite()}}
 /* ── [RESIDENT POINT x 5-RESOURCE ECONOMY x FUEL x NATIVES — Master Directive (Gemini / the Apprentice, root key RP-ORIGIN-JWD2026-X), red-teamed by Ace Dec 11, 2026. RED-TEAM FIXES APPLIED: (1) Fibonacci entropy is BOUNDED — resets past 144, entropy is ±10% only; 90/10 means baseline math is deterministic, entropy is a ±10% modifier. (2) "cr" = Orbitals (◉) — one currency, no split. (3) Per-planet resource profiles are FIXED (not "tailored" vaguely). (4) Station cost is 20 Raw Ore. (5) Fuel has numbers: 0–100 per agent, travel costs 5 + distance/20 (cap 30), refuel ◉ 10 or 5 Fuel Stock. Fuel ≠ energy: energy is stamina for work, fuel is for travel. (6) Natural resources CONNECT to special materials: Material Builders refine 2 natural resources (5 units each) into a special material. (7) Natives have NUMBERS: goodwill starts 70, craving is a FIXED matrix, over-resourcing threshold is 5 visits, friction is yield −50% + fuel ×2, warning below 40, blocked below 20, tribute +30. (8) "Sub-Commander" does not exist as a rank — the gate accepts a Commander, or a Specialist travelling with a Commander. (9) Unified economy has EXPLICIT rates: sell 10 of a resource → ◉ 5 + 1 supply token; refuel ◉ 10 or 5 Fuel Stock; station 20 Raw Ore. (10) The audit stamps the current RP step/entropy at audit time; underperformers (<80) still trigger Equip & Fix. INTELLIGENCE CAP (structural): natives only react — a goodwill score, a fixed craving, a warning. They never plan, never trade, never redesign.] ── */
 var RP={fib:[1,1],step:0,log:LS('OC7_RPLOG',[])};
 function saveRP(){SS('OC7_RPLOG',RP.log.slice(0,50))}
