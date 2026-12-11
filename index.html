@@ -592,7 +592,7 @@ $('btnSimMode').onclick=function(){
 window.OC={version:'5.0',AI_CONFIG:AI_CONFIG,Bus:Bus,
  get state(){return state},
  spawnAgent:spawnAgent,execAction:execAction,tools:TOOLS,feed:feed,
- saveState:saveState,travel:requestTravel,audit:runAudit,
+ saveState:saveState,travel:requestTravel,audit:runAudit,simTick:simTick,
  economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,inventory:function(){return state.inv}}};
 if(!loadState()){
  seedInv();
@@ -605,7 +605,7 @@ if(!loadState()){
  feed('sys','💡 Euclidean transit costs fuel · blocks create traits · 🔑/proxy to go LIVE.');
 }else feed('sys','💾 State restored — roster rebound, XP & traits migrated.');
 refreshBadges();sizeMap();
-setInterval(function(){if(!document.hidden)simTick()},1000);
+/* The 1-second sim tick is now driven by the Unified Tick Spine (V6) — one ordered pipeline per tick. Do not re-add a separate simTick interval here or the sim will tick twice. */
 document.addEventListener('visibilitychange', function(){if(document.hidden)saveState()});
 window.addEventListener('pagehide', saveState);
 })();
@@ -1260,7 +1260,7 @@ X.treaties=LS('OC7_TREATIES',{});
 X.extracted={};
 X.dockSuspended={};
 function saveTreaties(){SS('OC7_TREATIES',X.treaties)}
-function treatyOn(pid){var t=X.treaties[pid];if(!t)return null;if(tickNow()>t.expiresTick){delete X.treaties[pid];saveTreaties();return null}return t}
+function treatyOn(pid){var t=X.treaties[pid];if(!t)return null;if(tickNow()>t.expiresTick){earnORB(t.escrow||20,'Treaty escrow returned — '+TREATY_TYPES[t.type].name+' on '+WORLD_NAME(pid)+' honoured');log('sys','📜 Treaty expired on '+WORLD_NAME(pid)+' — honoured, ◉ '+(t.escrow||20)+' escrow returned.');delete X.treaties[pid];saveTreaties();return null}return t}
 function signTreaty(pid,type){
  var tt=TREATY_TYPES[type];if(!tt)return false;
  if(treatyOn(pid)){log('sys','📜 A treaty is already active on '+WORLD_NAME(pid)+'.');return false}
@@ -1980,6 +1980,7 @@ function feedHTML(){
  var q=X.feedSearch.toLowerCase();
  var list=OC.state.feed.filter(function(e){return (!X.feedFilter[e.type])&&(!q||e.text.toLowerCase().indexOf(q)>-1)});
  return '<div class="sect">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
+  spineHTML()+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
@@ -2053,7 +2054,7 @@ function bindVault(){
 /* ── [FINANCE TAB] ── */
 function financeHTML(){
  var b=balance();
- return '<div class="sect">FINANCE — confirmed balance '+fmt(b)+' · '+ledger.length+' tx</div>'+
+ return '<div class="sect">FINANCE — confirmed balance '+fmt(b)+' · '+ledger.filter(function(t){return t.type}).length+' tx</div>'+
   '<div class="card"><div class="row1"><b>New transaction</b></div>'+
   '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
   '<select id="txType" style="padding:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px"><option>expense</option><option>income</option></select>'+
@@ -2063,7 +2064,7 @@ function financeHTML(){
   '<input id="txHandle" placeholder="@handle" style="padding:6px;width:90px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
   '<input id="txMemo" placeholder="memo" style="padding:6px;width:110px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
   '<button id="txGo" style="padding:6px 10px;font-size:11px">→ CREATE</button></div></div>'+
-  ledger.slice(-15).reverse().map(function(t){
+  ledger.filter(function(t){return t.type}).slice(-15).reverse().map(function(t){
    var col=t.status==='confirmed'?'var(--green)':t.status==='pending'?'var(--amber)':t.status==='failed'||t.status==='flagged'?'var(--red)':'var(--cyan)';
    return '<div class="card"><div class="row1"><span>'+t.type.toUpperCase()+' '+fmt(t.amount)+' · '+esc(t.rail)+'</span><span style="font-size:10px;color:'+col+'">'+t.status.toUpperCase()+'</span></div>'+
     '<div class="meta">'+t.id+' · '+esc(t.agentId)+' · '+esc(t.memo||'—')+' · '+new Date(t.ts).toLocaleTimeString()+'</div>'+
@@ -2131,7 +2132,7 @@ async function directorCycle(){
  }catch(e){log('flag','⚠ DIRECTOR '+((e&&e.message)||e))}
  DIR.busy=false;if(X.tab==='committee')renderSuite()}
 function tickDirector(){DIR.tick++;if(DIR.tick%5===0)q2(directorCycle)}
-var _tickHook=setInterval(tickDirector,2000);
+/* The director tick is now driven by the Unified Tick Spine (every 2nd spine tick = every 2 seconds, same rate). Do not re-add a separate interval. */
 function committeeHTML(){
  return '<div class="sect">COMMITTEE — Director cycles every 5 ticks · '+DIR.decisions.length+' directives</div>'+
   (DIR.decisions.length?DIR.decisions.map(function(d){
@@ -3112,7 +3113,15 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
-setInterval(function(){
+/* ── [UNIFIED DETERMINISTIC TICK SPINE — Phase 0, Dec 11, 2026. One strict, ordered execution pipeline per tick. Every system reads and writes through this single spine instead of firing independent, competing loops — that is what caused the Batch 1 treaty/bounty expiry desync (the 30-second maintenance interval drifted from the 1-second tick count). The spine runs once per second (one tick = one second). SLOW SYSTEMS (RP, population, treaties, bounties, construction, artifacts, scrapers, harvest) run every 30th spine tick, counted in TICKS not wall-clock seconds — this preserves their current rates exactly (a treaty lasts 10 slow ticks = 5 minutes, a satellite takes 2 slow ticks = 60 seconds) while aligning them with state.tick. Steps 3 (Memory) and 4 (Urgency) are stubs until the memory system (Phase 1) and the comms bus (Phase 2) land — the spine calls OC7.memory.tick() and OC7.urgency.tick() only if they exist. The UI does NOT re-render every tick (that would break scroll/focus) — the spine commits state in order and writes a delta log; the UI renders from that committed state on demand. The v5 simTick interval and the director interval were removed — the spine is the ONLY tick loop now. Do not re-add them.] ── */
+X.spine={delta:[],lastAuditCount:-1};
+function spineTelemetry(){
+ /* Step 2 — Telemetry & Comms Ingestion: one clean snapshot of this tick for Commanders (the comms bus will flush local planet/squad/relay channels into global:telemetry here when it lands). */
+ var snap={tick:tickNow(),agents:OC.state.agents.length,treasury:OC.state.credits,planets:{}};
+ SHIM_PLANETS.forEach(function(p){var nv=natives(p.id);snap.planets[p.id]={goodwill:nv.goodwill}});
+ X.telemetry=snap;return snap}
+function spineSlow(){
+ /* Slow sub-schedule — every 30th spine tick. Everything that used to run on the old 30-second wall-clock interval, now aligned with state.tick. */
  SHIM_PLANETS.forEach(function(p){if(Math.random()<0.15)spawnArtifact(p.id)});
  if(!X.greeted)X.greeted={};
  OC.state.agents.forEach(function(a){
@@ -3120,32 +3129,48 @@ setInterval(function(){
    var key=a.id+'@'+a.planet;
    if(!X.greeted[key]){X.greeted[key]=1;creatureMeet(a,a.planet)}
   }});
- /* docked visitors get resources ferried up by the creatures */
  OC.state.agents.forEach(function(a){if(a.station&&a.status==='docked'&&Math.random()<0.5)creatureFerry(a,a.planet)});
- /* merchants & scavengers trade — the universe runs on Orbitals */
  scraperTick();
- /* Resident Point tick — bounded Fibonacci entropy across the economy + planet nodes */
- rpTick();
- /* Native population drift — they thrive when treated well, leave when mistreated */
  nativePopTick();
- /* Sovereign treaties — expiry, ore quota delivery, breach arbitration */
  treatyTick();
- /* Swarm Board — post bounties from real conditions, expire old ones */
  bountyTick();
- /* Trained natives do the tasks they were taught — and the teaching agent gets its energy back */
  SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
- /* Construction — satellites, stations and rings take time to build */
  constructionTick();
- /* Hosts & Tacticians — agents resting on Pleasure Planet or Command HQ recover energy (natives taking care of them) */
  OC.state.agents.forEach(function(a){
   if(a.planet==='pleasure')a.energy=Math.min(100,a.energy+10*abilityStrength('pleasure'));
   if(a.planet==='command')a.energy=Math.min(100,a.energy+5*abilityStrength('command'))});
- /* Space rings auto-produce — the factory in orbit makes one product per tick from the planet's database */
  try{ringAutoProduce()}catch(e){}
- /* harvest: one connected planet per tick, rotating — the universe keeps running */
  var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
-},30000);
+}
+function spineTick(){
+ if(document.hidden)return;
+ var d={tick:tickNow(),steps:{}};
+ /* Step 1 — Entropy & Environment: Resident Point Fibonacci advances on the slow sub-schedule (preserves its 30s rate — advancing it every second would cycle the 144-step Fibonacci in 144 seconds instead of 72 minutes). */
+ try{if(tickNow()%30===0){rpTick();d.steps.entropy='rp'}else{d.steps.entropy='—'}}catch(e){d.steps.entropy='ERR:'+(e&&e.message)}
+ /* Step 2 — Telemetry & Comms Ingestion */
+ try{spineTelemetry();d.steps.telemetry='ok'}catch(e){d.steps.telemetry='ERR:'+(e&&e.message)}
+ /* Step 3 — Memory, Offload & Training (stub until Phase 1 lands) */
+ try{if(window.OC7&&OC7.memory&&OC7.memory.tick){OC7.memory.tick();d.steps.memory='ok'}else{d.steps.memory='—'}}catch(e){d.steps.memory='ERR:'+(e&&e.message)}
+ /* Step 4 — Command & Proximity Urgency Routing (stub until Phase 2 lands) */
+ try{if(window.OC7&&OC7.urgency&&OC7.urgency.tick){OC7.urgency.tick();d.steps.urgency='ok'}else{d.steps.urgency='—'}}catch(e){d.steps.urgency='ERR:'+(e&&e.message)}
+ /* Step 5 — Agent Action, Fuel & Native Interaction (the v5 sim tick) */
+ try{OC.simTick();d.steps.agents='ok'}catch(e){d.steps.agents='ERR:'+(e&&e.message)}
+ /* Slow sub-schedule — every 30th tick, after the agents act so treaties/bounties/population see the current state */
+ try{if(tickNow()%30===0){spineSlow();d.steps.slow='ok'}else{d.steps.slow='—'}}catch(e){d.steps.slow='ERR:'+(e&&e.message)}
+ /* Director — every 2nd tick (same 2-second rate as the old interval; directorCycle runs every 5th DIR.tick = every 10 seconds) */
+ try{if(tickNow()%2===0)tickDirector()}catch(e){}
+ /* Step 6 — Audit, Equip & Fix & Snapshot Commit: score NEW deliverables only (skip when nothing changed), then write the delta log */
+ try{if(X.products.length!==X.spine.lastAuditCount){auditDeliverables();X.spine.lastAuditCount=X.products.length;d.steps.audit='scored'}else{d.steps.audit='—'}}catch(e){d.steps.audit='ERR:'+(e&&e.message)}
+ d.tick=tickNow();
+ X.spine.delta.push(d);if(X.spine.delta.length>50)X.spine.delta.shift();
+}
+setInterval(spineTick,1000);
+function spineHTML(){
+ var last=X.spine.delta[X.spine.delta.length-1];
+ if(!last)return '<div class="meta">⚙️ TICK SPINE — starting… one ordered pipeline per tick (entropy → telemetry → memory → urgency → agents → audit).</div>';
+ var errs=Object.keys(last.steps).filter(function(k){return String(last.steps[k]).indexOf('ERR')===0});
+ return '<div class="meta">⚙️ TICK SPINE — tick <b>'+last.tick+'</b> · entropy '+last.steps.entropy+' · telemetry '+last.steps.telemetry+' · memory '+last.steps.memory+' · urgency '+last.steps.urgency+' · agents '+last.steps.agents+' · slow '+last.steps.slow+' · audit '+last.steps.audit+(errs.length?' · ⚠️ '+errs.join(', '):' · ✅ all steps clean')+'</div>'}
 renderSuite();
 document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
@@ -3160,7 +3185,8 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation,
  treaties:{on:treatyOn,sign:signTreaty},signTreaty:signTreaty,
  bounties:{list:function(){return X.bounties},claim:claimBounty,post:postBounty},claimBounty:claimBounty,
- ledger:{hash:lineageHash,check:driftCheck,report:driftReport}};
+ ledger:{hash:lineageHash,check:driftCheck,report:driftReport},
+ spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
 })();
