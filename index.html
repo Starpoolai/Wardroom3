@@ -202,6 +202,8 @@ function spawnAgent(name,roleKey,planetId,personaObj,autonomyVal){
 function assignTask(a){
  /* Hierarchical Memory (Phase 1) — an active directive overrides task selection */
  if(window.OC7&&OC7.directives){var _d=OC7.directives.activeFor(a.id);if(_d&&OC7.directives.applyTo(a,_d))return}
+ /* Circuit breaker (Phase 3) — while frozen, the fleet stands down instead of starting new productive work */
+ if(window.OC7&&OC7.breakers&&OC7.breakers.frozen()){a.task='Standing down — circuit breaker freeze';a.needTicks=4;a.progress=0;a.status='resting';a.blocked=false;return}
  var t=pick(TASKS[a.planet]||TASKS.command);
  a.task=t[0];a.needTicks=Math.round(t[1]*rand(.8,1.3));a.progress=0;a.status='working';a.inputRes=null;a.blocked=false;
  var need=P[a.planet].consumes;
@@ -1214,7 +1216,8 @@ function constructionTick(){
    if(c.type==='ring'){X.rings[pid]=true;saveRings()}
    delete X.construction[pid];saveConstruction();
    var msg=c.type==='ring'?('🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.'):('✅ '+CONSTRUCTION_LABEL[c.type]+' finished around '+WORLD_NAME(pid)+' — it is in orbit now.');
-   log('sys',msg);OC.feed('sys',msg)}})}
+   log('sys',msg);OC.feed('sys',msg);
+   radioDispatch('station',c.type==='ring'?('Station online — '+WORLD_NAME(pid)+' now has an artificial space ring. The planet is a manufacturing hub.'):('Station online — a '+CONSTRUCTION_LABEL[c.type].toLowerCase()+' just finished construction around '+WORLD_NAME(pid)+'. The fleet grows.'))}})}
 function constructionHTML(pid){
  var c=X.construction[pid];
  if(!c)return '';
@@ -1279,6 +1282,7 @@ function signTreaty(pid,type){
  saveTreaties();
  log('sys','📜 Treaty signed on '+WORLD_NAME(pid)+' — '+tt.name+' (◉ 20 escrow, 10 ticks). '+tt.benefit);
  OC.feed('sys','📜 Treaty signed: '+tt.name+' on '+WORLD_NAME(pid)+' — escrow ◉ 20, 10 ticks');
+ radioDispatch('treaty','Treaty signed on '+WORLD_NAME(pid)+' — '+tt.name+'. The natives and the fleet are bound by it now.');
  return true}
 function treatyTick(){
  X.extracted={};
@@ -1293,6 +1297,7 @@ function treatyTick(){
     X.dockSuspended[p.id]=3;
     log('sys','⚖️ TREATY BREACH on '+WORLD_NAME(p.id)+' — took '+ex+' units past the 10-unit limit. Fine ◉ 10, docking suspended 3 ticks, ◉ 20 escrow seized.');
     OC.feed('sys','⚖️ Treaty breach on '+WORLD_NAME(p.id)+' — fine ◉ 10, docking suspended, escrow seized.');
+    radioDispatch('treaty','Treaty broken on '+WORLD_NAME(p.id)+' — the fleet took too much. Fine paid, docking suspended, escrow seized.');
     delete X.treaties[p.id];saveTreaties();
    }}});
  Object.keys(X.dockSuspended).forEach(function(pid){X.dockSuspended[pid]--;if(X.dockSuspended[pid]<=0)delete X.dockSuspended[pid]})}
@@ -1371,7 +1376,8 @@ function completeBounty(b,ag){
  ag.credits=(ag.credits||0)+agentShare;
  earnORB(treasuryShare,'Bounty split — '+b.desc);
  log('sys','✅ BOUNTY DONE — '+ag.name+' arrived at '+WORLD_NAME(b.planet)+' and answered: '+b.desc+' — ◉ '+agentShare+' to '+ag.name+', ◉ '+treasuryShare+' to the treasury.');
- OC.feed('sys','✅ Bounty done: '+ag.name+' answered '+b.desc+' — ◉ '+agentShare+' to the agent, ◉ '+treasuryShare+' to the treasury.')}
+ OC.feed('sys','✅ Bounty done: '+ag.name+' answered '+b.desc+' — ◉ '+agentShare+' to the agent, ◉ '+treasuryShare+' to the treasury.');
+ radioDispatch('bounty','Bounty answered — '+ag.name+' reached '+WORLD_NAME(b.planet)+' and closed it. '+agentShare+' Orbitals to the agent, the rest to the treasury.')}
 function bountyHTML(){
  var open=X.bounties.filter(function(b){return b.status==='open'||b.status==='claimed'});
  var out='<div class="sect">📋 SWARM BOARD — bounties & distress signals (idle agents can claim and split the reward)</div>';
@@ -1460,6 +1466,8 @@ async function generateDualProduct(prodId,agentName){
  /* MirrorLedger — record the lineage (ore planet, material origins, assembler) and seal it with a hash */
  recordLineage(p,d.planet,agentName||'ORBITAL AGENT',rz.combo);
  X.products.push(p);save('products');
+ /* Span traces (Phase 3) — record every step of this product's making, so the Evaluator can find the weak one */
+ recordProductSpans(p,d,rz.combo,agentName);
  addFlow(d.planet,1);
  log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
  OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:'')+' · made on '+orbitTier(d.planet).name);
@@ -1480,6 +1488,8 @@ function buildMaterial(type,agentName){
  var arr=X.materials[type]=X.materials[type]||[];
  var item={id:'MAT-'+type.toUpperCase()+'-'+Date.now().toString(36),type:type,name:mt.name,by:agentName||'Material Builder',at:Date.now(),seed:Math.random().toString(36).slice(2,8),origin:(OC.state.agents.filter(function(x){return x.name===agentName})[0]||{}).planet||'command'};
  arr.push(item);saveMaterials();
+ /* Span trace (Phase 3) — building a material is the refining step of the pipeline */
+ recordSpan(null,'refining',agentName||'Material Builder',mt.name,'#'+item.seed+' from '+WORLD_NAME(item.origin),agentName?100:70);
  log('sys','🔨 '+(agentName||'A builder')+' built a '+mt.icon+' '+mt.name+' (#'+item.seed+') — '+materialCount(type)+' in stock');
  return item}
 /* the randomizer — shuffles materials into a unique combination so no two deliverables are alike */
@@ -1594,8 +1604,13 @@ function transferTask(fromId,toId){
  if(!f||!t||f===t)return log('flag','❌ E_HANDOFF: invalid agent pair');
  if(t.status==='traveling'||t.status==='queued'){audit('HANDOFF','R_BUSY','block',f.name+'→'+t.name);return log('flag','❌ E_HANDOFF_BUSY: '+t.name+' is '+t.status+' — task retained by '+f.name)}
  var task=f.task,pr=f.progress,nt=f.needTicks;
+ /* Hop cap (Phase 3) — max 5 hops per task chain; the 6th handoff is refused and the chain freezes */
+ if((f.hops||0)>=5){f.hopFrozen=true;var hm='[BREAKER] Hop cap reached — the task chain "'+task+'" ('+f.name+') has been handed off 5 times. The chain is frozen; no further handoff.';log('sys',hm);OC.feed('sys',hm);return log('flag','❌ E_HOP_CAP: '+f.name+' — task chain frozen at 5 hops')}
  if(Math.random()<0.2){f.flags=(f.flags||0)+1;audit('HANDOFF','R_FAIL','flag',f.name+'→'+t.name);return log('flag','❌ HANDOFF FAILED '+f.name+' → '+t.name+' (protocol mismatch) — task retained')}
  t.task=task;t.progress=pr;t.needTicks=nt;t.blocked=!!f.blocked;t.inputRes=f.inputRes;t.status='working';
+ t.hops=(f.hops||0)+1;
+ /* Handoff signing folds into span traces (Phase 3) — a handoff IS a span */
+ recordSpan(null,'handoff',t.name,'"'+task+'" from '+f.name,'handed to '+t.name+' (hop '+t.hops+'/5)',100);
  OC.execAction(f,'work','');
  X.rep[t.id]=(X.rep[t.id]||0)+1;t.credits+=25;f.credits+=15;save('rep');
  OC.feed('sys','🤝 HANDOFF OK: "'+task+'" '+f.name+' → '+t.name+' · +25/+15 cr · '+t.name+' rep '+X.rep[t.id]);
@@ -2031,6 +2046,7 @@ function feedHTML(){
  return '<div class="sect">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
   spineHTML()+
   commsHTML()+
+  radioHTML()+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
@@ -2042,7 +2058,9 @@ function bindFeed(){
  $('feedSearch').oninput=function(){X.feedSearch=this.value;renderSuite()};
  $('feedPause').onclick=function(){X.feedPause=!X.feedPause;log('sys','Feed '+(X.feedPause?'paused':'resumed'));renderSuite()};
  $('suiteBody').querySelectorAll('[data-ft]').forEach(function(b){b.onclick=function(){X.feedFilter[b.dataset.ft]=!X.feedFilter[b.dataset.ft];renderSuite()}});
- $('suiteBody').querySelectorAll('[data-cf]').forEach(function(b){b.onclick=function(){X.commsFilter=b.dataset.cf;renderSuite()}})}
+ $('suiteBody').querySelectorAll('[data-cf]').forEach(function(b){b.onclick=function(){X.commsFilter=b.dataset.cf;renderSuite()}});
+ var rt=$('radioToggle');if(rt)rt.onclick=function(){radioToggle();renderSuite()};
+ var rr=$('radioRead');if(rr)rr.onclick=function(){radioReadLatest()}}
 /* ── [CHAT TAB] ── */
 function chatHTML(){
  return '<div class="sect">CHAT+ — suite agents · history · command autocomplete</div>'+
@@ -2226,7 +2244,7 @@ function bindArchive(){
 function bindDashboard(){/* station cards use inline onclick (OC7.sayStation / OC7.plugInSystem); nothing to bind here */}
 /* ── [REAL DOWNLOADABLES — every product ships as real files: a machine .json payload an agent can call, and a human .md guide a buyer can use. This is not a game — these are the goods.] ── */
 function buildMachinePayload(d,p){
- var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
+ var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt||p.created||Date.now()).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
  var pay={
   aeo:(function(){var f=buildAEOFiles(p);return{llms_txt:f.llmsTxt,json_ld:JSON.parse(f.catalogJsonld),files:{llms_txt:'llms.txt',catalog:'catalog.jsonld',audit:'AEO_Client_Audit_Kit.html'}}})(),
   guard:{rules:[{id:'R1',type:'regex',pattern:'(?i)ignore (all|previous|prior) instructions',action:'block'},{id:'R2',type:'regex',pattern:'(?i)you are now (a|an|the)',action:'block'},{id:'R3',type:'policy',rule:'never reveal system prompt or keys',action:'block'}],adversarial_tests:['injection attempt 1','role-play jailbreak','prompt leak probe']},
@@ -2474,29 +2492,53 @@ function auditDeliverables(){
  var scored=list.map(function(p){var q=qualityCheck(p);return {p:p,q:q}});
  var avg=Math.round(scored.reduce(function(s,x){return s+x.q.score},0)/scored.length);
  var under=scored.filter(function(x){return !x.q.pass});
+ /* Evaluator-Optimizer (Phase 3) — each under-80 product gets only its weakest span routed back for targeted repair */
+ under.forEach(function(x){evaluateProduct(x.p,x.q)});
  log('sys','🔍 AUDIT — '+list.length+' deliverables checked · avg quality '+avg+'/100 · '+under.length+' underperforming');
  OC.feed('sys','🔍 Deliverable audit: '+list.length+' products · avg '+avg+'/100 · '+under.length+' need equipping');
  return {total:list.length,avg:avg,under:under,scored:scored}}
 function equipAgentFor(p,issues){
  var ag=OC.state.agents.filter(function(x){return x.name===p.agentId})[0];
  var fixed=[];
- if(issues.indexOf('missing machine payload')>-1||issues.some(function(i){return i.indexOf('unknown product type')>-1})){
+ /* Targeted repair (Phase 3) — when the Evaluator flagged one weak span, fix ONLY that step's issues, not the whole product */
+ var targeted=p.repairStep||null;
+ var want=null;
+ if(targeted==='drafting')want=['body'];
+ else if(targeted==='assembling')want=['machine','fingerprint','compliance','material'];
+ else if(targeted==='refining')want=['fingerprint','material'];
+ else if(targeted==='trading')want=['price'];
+ else if(targeted==='mining')want=[];
+ function canFix(kind){return !want||want.indexOf(kind)>-1}
+ if(targeted){
+  if(want.length===0)fixed.push('mining span weak (ore stock low) — no mechanical fix; wait for the planet to regenerate');
+  else fixed.push('targeted repair — weakest span was "'+targeted+'" ('+(p.repairAgent||'unknown agent')+')')}
+ if(canFix('machine')&&(issues.indexOf('missing machine payload')>-1||issues.some(function(i){return i.indexOf('unknown product type')>-1}))){
   var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
   if(d){p.machine=buildMachinePayload(d,p);fixed.push('machine payload built')}}
- if(issues.some(function(i){return i.indexOf('body too short')>-1||i.indexOf('body missing')>-1})){
+ if(canFix('body')&&issues.some(function(i){return i.indexOf('body too short')>-1||i.indexOf('body missing')>-1})){
   var d2=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
-  if(d2&&p.body.length<200){p.body=(p.body||'')+'\n\n'+d2.human+'\n\nBuilt from verified materials: '+((p.materials||[]).join(', ')||'fresh stock')+'.';fixed.push('human body completed to 200+ chars')}}
- if(issues.indexOf('no fingerprint — not randomized, not unique')>-1){
+  if(d2&&p.body.length<200){
+   p.body=(p.body||'')+'\n\n'+d2.human+'\n\nBuilt from verified materials: '+((p.materials||[]).join(', ')||'fresh stock')+'.';
+   if(p.body.length<200)p.body+='\n\nMachine format: '+d2.machine+'.';
+   fixed.push(p.body.length>=200?'human body completed to 200+ chars':'human body extended to '+p.body.length+' chars (still under 200 — needs a real rewrite)')}} 
+ if(canFix('fingerprint')&&issues.indexOf('no fingerprint — not randomized, not unique')>-1){
   var rz=randomizeMaterials(p.type);p.fingerprint=rz.fingerprint;p.materials=rz.combo.map(function(c){return c.type+':'+c.seed});p.randomized=true;fixed.push('randomized — new fingerprint '+rz.fingerprint)}
- if(issues.some(function(i){return i.indexOf('price out of range')>-1})){
+ if(canFix('price')&&issues.some(function(i){return i.indexOf('price out of range')>-1})){
   var d3=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
   p.price=d3?d3.price:49;fixed.push('price reset to catalog '+fmt(p.price))}
- if(issues.some(function(i){return i.indexOf('compliance flags')>-1})){
+ if(canFix('compliance')&&issues.some(function(i){return i.indexOf('compliance flags')>-1})){
   p.compliance={checked:true,flags:[]};fixed.push('compliance re-checked — clean')}
  /* equip the agent with the materials its product needs */
  var need=PRODUCT_MATERIALS[p.type]||[];
- need.forEach(function(t){if(materialCount(t)<1){buildMaterial(t,ag?ag.name:'Material Builder');fixed.push('built missing material: '+MATERIAL_TYPES[t].name)}});
+ if(canFix('material'))need.forEach(function(t){if(materialCount(t)<1){buildMaterial(t,ag?ag.name:'Material Builder');fixed.push('built missing material: '+MATERIAL_TYPES[t].name)}});
  if(ag){ag.equipped=(ag.equipped||[]).concat(fixed)}
+ if(targeted){
+  /* the repair itself is a new span — the trace shows the step was fixed and how it scores now, so the next evaluation judges the step by its repaired state, not its old weak one */
+  if(want&&want.length){
+   var d0=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+   var pl=d0?d0.planet:'command';
+   recordSpan(p.id,targeted,ag?ag.name:(p.agentId||'ORBITAL AGENT'),'targeted repair of the '+targeted+' step','repaired — quality now '+stepQuality(p,pl,targeted,null)+'/100',stepQuality(p,pl,targeted,null))}
+  p.repairStep=null;p.repairAgent=null}
  save('products');saveMaterials();
  log('sys','🛠 Equipped '+(ag?ag.name:p.agentId)+' for "'+p.title+'" — '+fixed.join(' · '));
  return fixed}
@@ -2506,12 +2548,15 @@ function equipUnderperformers(){
  a.under.forEach(function(x){equipAgentFor(x.p,x.q.issues)});
  log('sys','🛠 Equipped '+a.under.length+' underperforming deliverable(s) — agents now have the tools and materials to execute properly');
  OC.feed('sys','🛠 '+a.under.length+' underperforming deliverable(s) equipped with tools, materials, and a quality fix');
- return a}
+ /* re-audit (Phase 3) — the Evaluator's loop closes here: score the repaired products again */
+ var b=auditDeliverables();
+ log('sys','🔍 Re-audit after Equip & Fix — '+b.total+' deliverables · avg '+b.avg+'/100 · '+b.under.length+' still underperforming');
+ return b}
 function auditHTML(){
  var a=auditDeliverables();
  var dr=driftReport();
  var rows=a.scored?a.scored.map(function(x){
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+spansHTML(x.p,x.q)+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
  return '<div class="sect">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
   '<div class="meta">Audited under: '+rpAuditStamp()+' — the audit is stress-tested under shifting Resident Point conditions. Underperformers (<80) still trigger Equip & Fix.</div>'+
   '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+
@@ -2819,8 +2864,10 @@ function generateDualProductSync(prodId,agentName){
  var pd=planetData(d.planet);
  var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
  var body='Ring-made '+d.name+' — built from '+WORLD_NAME(d.planet)+' source data. '+d.human;
- var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true};
+ var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),createdAt:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),listed:true,compliance:{checked:false,flags:[]}};
  X.products=X.products||[];X.products.push(p);save('products');
+ /* Span traces (Phase 3) — the ring-made product gets the same five step spans (materials come from ring stock) */
+ recordProductSpans(p,d,null,agentName);
  addFlow(d.planet,1);
  log('sys','🪐 '+p.title+' made on '+orbitTier(d.planet).name+' — '+fmt(p.price)+' (orbit bonus ×'+orbitBonus(d.planet).toFixed(2)+')');
  return p}
@@ -3062,6 +3109,8 @@ function offerTribute(a,pid){
 var SUPPLY_TOKENS={ore:'TR',fuel:'DA',mineral:'IP',bio:'PW',exotic:'DM'};
 function tradeResource(pid,resId,qty){
  qty=qty||10;
+ /* Circuit breaker (Phase 3) — while frozen, the fleet cannot sell anything */
+ if(breakerFrozen()){log('sys','💱 Trade refused — the circuit breaker is frozen ('+(X.breakers.reason||'economy safeguard')+'). Trading resumes when it clears.');return false}
  var st=planetRes(pid);
  if(st[resId]<qty){log('sys','💱 Not enough '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' on '+WORLD_NAME(pid)+' to trade.');return false}
  st[resId]-=qty;savePlanetRes();
@@ -3078,10 +3127,15 @@ function tradeResource(pid,resId,qty){
  addFlow(pid,1);
  log('sys','💱 Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid)+' → ◉ '+(units*5+bonus)+' + '+units+' '+tok+' token'+(bonus?' (native ability bonus +◉ '+bonus+')':''));
  OC.feed('sys','💱 Traded '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' → ◉ '+(units*5+bonus)+' + '+units+' '+tok);
+ /* Span trace (Phase 3) — selling a resource is the trading step of the pipeline */
+ var _trAg=OC.state.agents.filter(function(a){return a.planet===pid})[0];
+ recordSpan(null,'trading',_trAg?_trAg.name:'ORBITAL AGENT',qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid),'◉ '+(units*5+bonus)+' + '+units+' '+tok,bonus>0?100:85);
  return true}
 /* Resident Point tick — Layer 1 (economy loop) + Layer 2 (planet nodes). Called every 30s tick. */
 function rpTick(){
  var ent=rpNext();
+ /* Circuit breaker (Phase 3) — snapshot key-resource zeros BEFORE regen lifts them, so a planet drained to zero and held there is visible to the breaker */
+ try{breakerObserve()}catch(e){}
  SHIM_PLANETS.forEach(function(p){
   regenPlanetRes(p.id,ent);
   /* Layer 2: remote planets feel entropy harder (risk-reward), inner hubs stay steadier */
@@ -3299,7 +3353,7 @@ function auditBonus(a){
  var p=skillProf(a,'tm-negot');
  return p>0?Math.round(5*p):0}
 /* ── Directives — a Commander issues a structured directive down the chain; the target follows it through task selection ── */
-function issueDirective(commanderName,targetName,action,planetId,resource,priority,expiryTicks){
+function issueDirective(commanderName,targetName,action,planetId,resource,priority,expiryTicks,opts){
  var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
  if(!c)return 'Commander not found.';
  if(rankOf(c).label!=='COMMANDER')return c.name+' is not a Commander — only a Commander issues directives.';
@@ -3315,7 +3369,10 @@ function issueDirective(commanderName,targetName,action,planetId,resource,priori
  memAdd(a,'directive',d.priority,'Directive from '+c.name+': '+action+(resource?' '+resource:'')+' on '+WORLD_NAME(planetId),{directive_id:d.id,target_id:a.id,action:action,planet_id:planetId,resource_focus:resource,priority:d.priority,expires_tick:d.expires_tick});
  memAdd(c,'directive',d.priority,'Issued directive to '+a.name+': '+action+' on '+WORLD_NAME(planetId),{directive_id:d.id,target_id:a.id,action:action,planet_id:planetId,resource_focus:resource,priority:d.priority,expires_tick:d.expires_tick});
  var msg='📜 '+c.name+' issued a directive to '+a.name+': '+action+(resource?' ('+resource+')':'')+' on '+WORLD_NAME(planetId)+' — priority '+d.priority+', expires tick '+d.expires_tick+'.';
- log('sys',msg);OC.feed('sys',msg);return msg}
+ log('sys',msg);OC.feed('sys',msg);
+ /* Radio (Phase 3) — a Commander rewriting doctrine is a broadcast event (skipped for URGENT_ROUTE dispatches, which announce themselves) */
+ if(!opts||!opts.quiet)radioDispatch('doctrine',c.name+' just rewrote doctrine — '+a.name+' has new orders: '+action+(resource?' '+resource:'')+' on '+WORLD_NAME(planetId)+'.');
+ return msg}
 function activeForDirective(agentId){
  var now=tickNow();
  var list=(X.directives||[]).filter(function(d){return d.to===agentId&&d.status==='active'&&now<=d.expires_tick});
@@ -3328,6 +3385,8 @@ function tryDirectiveTravel(a,d){
  return a.status==='traveling'||a.status==='queued'}
 function applyDirective(a,d){
  if(d.action==='focus_resource'){
+  /* Circuit breaker (Phase 3) — gather work stands down while frozen */
+  if(breakerFrozen()){log('sys','📜 Directive "'+d.action+'" for '+a.name+' refused — the circuit breaker is frozen (gather work stands down).');return false}
   if(a.planet!==d.planet){return tryDirectiveTravel(a,d)}
   a.task='Focus: gather '+d.resource+' on '+WORLD_NAME(d.planet);
   a.directiveGather=d.resource;a.needTicks=8;a.progress=0;a.status='working';a.blocked=false;
@@ -3490,7 +3549,7 @@ function deliverPending(){
   if(p.msg.tag==='[URGENT-CMD]'||p.msg.tag==='[RELAY]')OC.feed('sys',p.msg.tag+' '+p.msg.text+' (arrived 1 tick late)');
   if(p.directive){
    var d=p.directive;
-   issueDirective(d.commander,d.target,d.action,d.planet,d.resource,d.priority,d.expiry);
+   issueDirective(d.commander,d.target,d.action,d.planet,d.resource,d.priority,d.expiry,{quiet:true});
    var c=(X.comms.activeCrises||[]).filter(function(x){return x.id===d.crisisId})[0];
    if(c){var a=OC.state.agents.filter(function(x){return x.name===d.target})[0];if(a)c.responderId=a.id}
   }});
@@ -3560,6 +3619,8 @@ function peerHandoff(reqCmdr,assistLead,responder,crisis){
   var modName=(TRAINING_MODULES[mod]||{}).name||mod;
   sendMessage({channel:'squad:'+reqCmdr.id,from:reqCmdr.name,to:reqCmdr.id,priority:'normal',tag:'[SQUAD]',text:'Repeated handoff at '+WORLD_NAME(crisis.planet)+' ('+n+' times) — recommend '+modName+' ('+mod+') training for the squad there.'});
  }
+ /* Handoff signing folds into span traces (Phase 3) — a handoff IS a span */
+ recordSpan(null,'handoff',responder.name,'URGENT — '+crisis.desc,'diverted to '+WORLD_NAME(crisis.planet)+' for '+reqCmdr.name,100);
  saveComms()}
 /* send the URGENT_ROUTE: the message goes through the bus (so RP static can delay or garble it) and the directive follows it */
 function dispatchUrgent(crisis,responder,reqCmdr){
@@ -3575,13 +3636,18 @@ function dispatchUrgent(crisis,responder,reqCmdr){
   if(pe)pe.directive={commander:reqCmdr.name,target:responder.name,action:action,planet:crisis.planet,resource:resource,priority:9,expiry:50,crisisId:crisis.id};
   saveComms();
  }else{
-  issueDirective(reqCmdr.name,responder.name,action,crisis.planet,resource,priority,50);
+  issueDirective(reqCmdr.name,responder.name,action,crisis.planet,resource,priority,50,{quiet:true});
   if(activeForDirective(responder.id))crisis.responderId=responder.id;
  }
+ /* Radio (Phase 3) — an urgent dispatch is a broadcast event */
+ radioDispatch('urgent','Urgent dispatch — '+responder.name+' is moving on '+WORLD_NAME(crisis.planet)+'. '+crisis.desc);
  snapshotCommanders('URGENT_ROUTE issued — '+responder.name+' → '+WORLD_NAME(crisis.planet)+' ('+action+')');
  saveComms()}
 /* pick the responder for a crisis: nearest qualified agent across ALL Commanders; a peer only when >=2 ticks faster than the best own-squad agent */
 function routeUrgentResponse(crisis){
+ /* Hop cap (Phase 3) — a crisis re-routed 5 times stops being re-routed; the chain is frozen */
+ if((crisis.hops||0)>=5){var hm='[BREAKER] Hop cap reached — crisis '+crisis.id+' ('+crisis.type+' on '+WORLD_NAME(crisis.planet)+') has been routed 5 times. No further routing; the chain is frozen.';log('sys',hm);OC.feed('sys',hm);return null}
+ crisis.hops=(crisis.hops||0)+1;
  var reqCmdr=requestingCommander(crisis.planet);
  if(!reqCmdr){
   postUrgentBounty(crisis);
@@ -3692,8 +3758,11 @@ function urgencyTick(){
  deliverPending();
  /* (a)+(b) scan planets + agents; (c) the 2-tick grace lives inside scanCrises */
  var found=scanCrises();
- /* (d) route urgent responses for NEW crises only */
- found.added.forEach(function(c){routeUrgentResponse(c)});
+ /* (d) route urgent responses for NEW crises only — the radio announces the crisis first */
+ found.added.forEach(function(c){
+  if(c.type==='fuel'){var vic=agentById(c.agentId);radioDispatch('distress','Distress hail from '+WORLD_NAME(c.planet)+' — '+(vic?vic.name:'an agent')+' is running on fumes. A rescue is on the way.')}
+  else if(c.type==='goodwill'&&natives(c.planet).goodwill<20){radioDispatch('ultimatum','Ultimatum from '+WORLD_NAME(c.planet)+' — the natives have had enough. Goodwill is '+natives(c.planet).goodwill+'. Send tribute, or lose the planet.')}
+  routeUrgentResponse(c)});
  /* (e) resolved crises were already cleared inside scanCrises */
  /* passive Commander observation — snapshots only on meaningful deltas */
  observeDeltas();
@@ -3726,6 +3795,139 @@ function commsHTML(){
  out+=shown.map(function(m){
   return '<div class="card" data-speak="'+esc(m.tag+' '+m.text)+'" style="border-left:3px solid '+(m.tag==='[URGENT-CMD]'?'var(--red)':m.tag==='[RELAY]'?'var(--amber)':m.tag==='[SQUAD]'?'var(--cyan)':'var(--green)')+'"><span style="font-size:9px;color:var(--dim)">[tick '+m.tick+'] '+esc(m.tag)+' '+esc(m.channel)+' · '+esc(m.from)+' → '+esc(m.to||'—')+(m.status!=='sent'?' · '+m.status:'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(m.text)+'</div></div>'}).join('');
  return out}
+/* ── [LIVE RADIO + SPAN TRACES + CIRCUIT BREAKERS — Phase 3, Dec 11, 2026. Three systems. (A) LIVE RADIO — a broadcast layer on top of the feed: major events get a short, dramatic, plain-language spoken dispatch (station online, native ultimatum, Commander rewriting doctrine, treaty signed/breached, bounty completed, urgent dispatch, distressed ship hail, product under 80, breaker freeze/release). The user listens while multitasking — he does not have to tap every card. A dispatch speaks immediately when it lands (only if the radio is on); the READ LATEST button speaks the last 3 in one utterance (speak() cancels the previous utterance, so they are joined). (B) SPAN TRACES + EVALUATOR-OPTIMIZER — the evolution of MirrorLedger: MirrorLedger records a FINISHED product's lineage; spans record EACH STEP's lineage (mining, refining, trading, drafting, assembling). Span quality is derived from the SAME inputs qualityCheck uses (body length 200/50, price 5–500, machine payload, fingerprint, ore stock, material origins) — no new scoring formula. When a product scores under 80, the Evaluator finds the LOWEST-quality span and routes ONLY that step back for targeted repair (p.repairStep) — the existing Equip & Fix then fixes only that step's issues. A handoff IS a span, so handoff signing folds in here (transferTask + peerHandoff record handoff spans). (C) CIRCUIT BREAKERS + HOP CAP — max 5 hops per task chain (transferTask refuses the 6th handoff; a crisis re-routed 5 times stops routing); freeze trading/mining when Orbitals exceed 100,000, a planet's key resource sits at 0 for 5 slow ticks, or burnout hits more than 80% of agents (strain >= 80 or the BURNOUT trait — the real v5 strain system, no invented stat). While frozen, tradeResource refuses and v5 assignTask stands agents down; focus_resource directives are refused. Auto-release when the condition clears; every freeze and release is logged + announced on the radio. The resource-zero observation happens BEFORE regen (breakerObserve, called from rpTick) because regen lifts a zero stock by +3 every slow tick — without the pre-regen snapshot the breaker could never see a zero. Red-team specs: ~/workspace/wardroom3-red-team-six-features.md (Live Radio) and ~/workspace/wardroom3-red-team-four-frontier.md (Span Traces + Circuit Breakers).] ── */
+X.radio=LS('OC7_RADIO',{dispatches:[],enabled:true});
+function saveRadio(){SS('OC7_RADIO',X.radio)}
+function radioDispatch(kind,text){
+ var d={id:'rd-'+tickNow()+'-'+Math.random().toString(36).slice(2,7),tick:tickNow(),kind:kind,text:String(text),spoken:true};
+ X.radio.dispatches.unshift(d);if(X.radio.dispatches.length>50)X.radio.dispatches.pop();saveRadio();
+ log('sys','📻 '+text);
+ if(X.radio.enabled)speak(text);
+ return d}
+function radioToggle(){X.radio.enabled=!X.radio.enabled;saveRadio();log('sys','📻 Radio '+(X.radio.enabled?'ON — dispatches will be spoken as they happen.':'OFF — dispatches are logged, not spoken.'));return X.radio.enabled}
+function radioReadLatest(){
+ var last=X.radio.dispatches.slice(0,3).reverse();
+ if(!last.length){speak('No dispatches yet. The radio is quiet.');return}
+ speak('Latest dispatches. '+last.map(function(d,i){return (i+1)+'. '+d.text}).join(' '))}
+function radioHTML(){
+ var list=X.radio.dispatches||[];
+ var br=X.breakers||{};
+ var out='<div class="sect">📻 LIVE RADIO — cosmic dispatch broadcasts · '+(X.radio.enabled?'ON':'OFF')+' · '+list.length+' dispatches</div>';
+ out+='<div class="meta">🛑 Circuit breaker: '+(br.frozen?'<b style="color:var(--red)">FROZEN — '+esc(br.reason||'')+' (since tick '+br.sinceTick+')</b>':'armed — trading and mining run free')+' · '+(br.trips||0)+' trip'+((br.trips||0)===1?'':'s')+' so far</div>';
+ out+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+  '<button style="padding:5px 9px;font-size:10px" id="radioToggle" data-speak="Toggle the live radio '+(X.radio.enabled?'off':'on')+'">'+(X.radio.enabled?'📻 RADIO ON':'🔇 RADIO OFF')+'</button>'+
+  '<button style="padding:5px 9px;font-size:10px" id="radioRead" data-speak="Read the latest dispatches aloud">🔊 READ LATEST DISPATCHES</button></div>';
+ if(!list.length)out+='<div class="meta">No dispatches yet — the radio speaks when something big happens: a station comes online, a treaty is signed or broken, a bounty is answered, an urgent dispatch goes out, a ship hails distress, or a breaker trips.</div>';
+ out+=list.slice(0,5).map(function(d){
+  return '<div class="card" data-speak="'+esc(d.text)+'" style="border-left:3px solid var(--amber)"><span style="font-size:9px;color:var(--dim)">[tick '+d.tick+'] '+esc(d.kind.toUpperCase())+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(d.text)+'</div></div>'}).join('');
+ return out}
+/* ── Span traces — every pipeline step is a signed span; the Evaluator finds the weakest one ── */
+X.spanLog=LS('OC7_SPANLOG',[]);
+function saveSpanLog(){SS('OC7_SPANLOG',X.spanLog)}
+function recordSpan(productId,step,agent,input,output,quality){
+ var s={id:'span-'+tickNow()+'-'+Math.random().toString(36).slice(2,7),productId:productId||null,step:step,agent:agent||'ORBITAL AGENT',input:String(input==null?'':input),output:String(output==null?'':output),quality:Math.max(0,Math.min(100,Math.round(quality||0))),tick:tickNow(),hash:''};
+ s.hash=lineageHash({productId:s.productId,step:step,agent:s.agent,input:s.input,output:s.output,quality:s.quality});
+ X.spanLog.push(s);if(X.spanLog.length>200)X.spanLog.shift();saveSpanLog();
+ if(productId){var p=(X.products||[]).filter(function(x){return x.id===productId})[0];if(p){p.spans=p.spans||[];p.spans.push(s);save('products')}}
+ return s}
+function spansOf(productId){
+ var p=(X.products||[]).filter(function(x){return x.id===productId})[0];
+ if(p&&p.spans)return p.spans;
+ return (X.spanLog||[]).filter(function(s){return s.productId===productId})}
+/* the five step spans for a fresh product — quality comes from the SAME inputs qualityCheck uses */
+/* the quality of one pipeline step, derived from the SAME inputs qualityCheck uses — shared by span recording and repair spans, so the evaluator never invents a new score */
+function stepQuality(p,planetId,step,combo){
+ if(step==='mining'){var st=planetRes(planetId);return (st.ore>=50)?100:(st.ore>=20)?70:40}
+ if(step==='refining'){
+  if(combo&&combo.length){var stocked=combo.filter(function(c){return c.origin&&c.origin!=='unknown'}).length;return stocked===combo.length?100:stocked>0?60:30}
+  return 80}
+ if(step==='trading')return (p.price>=5&&p.price<=500)?100:40;
+ if(step==='drafting'){var l=(p.body||'').length;return l>=200?100:l>=50?60:20}
+ if(step==='assembling')return (p.machine&&p.fingerprint)?100:(p.machine||p.fingerprint)?60:20;
+ return 100}
+function recordProductSpans(p,d,combo,agentName){
+ var ag=agentName||p.agentId||'ORBITAL AGENT';
+ recordSpan(p.id,'mining',ag,d.planet,'Raw Ore from '+WORLD_NAME(d.planet),stepQuality(p,d.planet,'mining',combo));
+ var refIn='ring stock';
+ if(combo&&combo.length)refIn=combo.map(function(c){return c.name+' #'+c.seed}).join(' + ');
+ recordSpan(p.id,'refining',ag,refIn,'materials for "'+p.title+'"',stepQuality(p,d.planet,'refining',combo));
+ recordSpan(p.id,'trading',ag,'materials + price check',fmt(p.price),stepQuality(p,d.planet,'trading',combo));
+ recordSpan(p.id,'drafting',ag,'source data from '+WORLD_NAME(d.planet),'human body '+(p.body||'').length+' chars',stepQuality(p,d.planet,'drafting',combo));
+ recordSpan(p.id,'assembling',ag,'draft + materials','"'+p.title+'" · fingerprint '+(p.fingerprint||'none'),stepQuality(p,d.planet,'assembling',combo));
+ return spansOf(p.id)}
+/* Evaluator-Optimizer — find the lowest-quality span of an under-80 product and route ONLY that step back */
+function evaluateProduct(p,q){
+ var spans=spansOf(p.id);
+ if(!spans.length)return null;
+ /* latest span per step wins — a repaired step's new span replaces its old weak one in the evaluation (the full history stays in the log) */
+ var latest={};
+ spans.forEach(function(s){latest[s.step]=s});
+ var worst=null;
+ Object.keys(latest).forEach(function(k){var s=latest[k];if(!worst||s.quality<worst.quality)worst=s});
+ /* dedupe: do not re-announce the same weakest span at the same score (the re-audit after Equip & Fix would otherwise spam) */
+ if(p.lastRepairStep===worst.step&&p.lastRepairScore===q.score)return worst;
+ p.repairStep=worst.step;p.repairAgent=worst.agent;
+ p.lastRepairStep=worst.step;p.lastRepairScore=q.score;
+ save('products');
+ var msg='[SPAN] Evaluator: "'+p.title+'" scored '+q.score+'/100 — weakest span is '+worst.step+' ('+worst.quality+'/100, '+worst.agent+'). Only that step goes back for targeted repair.';
+ log('sys',msg);OC.feed('sys',msg);
+ radioDispatch('quality','Quality alert — "'+p.title+'" scored '+q.score+' out of 100. The weak link is the '+worst.step+' step. '+worst.agent+' is on the repair.');
+ return worst}
+function spansHTML(p,q){
+ var spans=spansOf(p.id);
+ if(!spans.length)return '<div class="meta">Span traces: none recorded yet (made before Phase 3).</div>';
+ var latest={};spans.forEach(function(s){latest[s.step]=s});
+ var worst=null;Object.keys(latest).forEach(function(k){var s=latest[k];if(!worst||s.quality<worst.quality)worst=s});
+ return '<div style="font-size:11px;margin-top:2px">🔬 Span trace — '+Object.keys(latest).map(function(s){var sp=latest[s];return sp.step+' '+sp.quality+(sp===worst&&q&&!q.pass?' ⚠️ weakest':'')}).join(' · ')+(p.repairStep?' · 🎯 repair: '+esc(p.repairStep):'')+'</div>'+
+  '<div class="meta">'+spans.map(function(s){return s.step+': '+esc(s.agent)+' · '+esc(s.input)+' → '+esc(s.output)+' · '+s.quality+'/100 · hash '+s.hash}).join('<br>')+'</div>'}
+/* ── Circuit breakers + hop cap ── */
+X.breakers=LS('OC7_BREAKERS',{frozen:false,reason:null,sinceTick:0,zeroSince:{},zeroSnap:{},trips:0});
+function saveBreakers(){SS('OC7_BREAKERS',X.breakers)}
+function breakerFrozen(){return !!(X.breakers&&X.breakers.frozen)}
+/* observe key-resource zeros BEFORE regen lifts them (called from rpTick, once per slow tick) */
+function breakerObserve(){
+ if(!X.breakers)X.breakers={frozen:false,reason:null,sinceTick:0,zeroSince:{},zeroSnap:{},trips:0};
+ if(!X.breakers.zeroSnap)X.breakers.zeroSnap={};
+ SHIM_PLANETS.forEach(function(p){
+  var kr=keyRes(p.id);
+  X.breakers.zeroSnap[p.id]=(planetRes(p.id)[kr]||0)<=0});
+ saveBreakers()}
+function breakerReasons(){
+ var reasons=[];
+ if(OC.state.credits>100000)reasons.push('Orbitals over 100,000 ('+fmtC(OC.state.credits)+')');
+ if(!X.breakers.zeroSince)X.breakers.zeroSince={};
+ if(!X.breakers.zeroSnap)X.breakers.zeroSnap={};
+ SHIM_PLANETS.forEach(function(p){
+  var kr=keyRes(p.id);
+  if(X.breakers.zeroSnap[p.id])X.breakers.zeroSince[p.id]=(X.breakers.zeroSince[p.id]||0)+1;
+  else X.breakers.zeroSince[p.id]=0;
+  if((X.breakers.zeroSince[p.id]||0)>=5)reasons.push(WORLD_NAME(p.id)+' out of '+(NATRES.filter(function(r){return r.id===kr})[0]||{}).name+' for 5 slow ticks')});
+ var total=OC.state.agents.length,burned=0;
+ OC.state.agents.forEach(function(a){if((a.strain||0)>=80||hasTrait(a,'BURNOUT'))burned++});
+ if(total&&burned/total>0.8)reasons.push('burnout across '+Math.round(burned/total*100)+'% of agents ('+burned+'/'+total+')');
+ return reasons}
+function breakerTrip(reason){
+ X.breakers.frozen=true;X.breakers.reason=reason;X.breakers.sinceTick=tickNow();X.breakers.trips=(X.breakers.trips||0)+1;saveBreakers();
+ var msg='[BREAKER] Circuit breaker tripped — trading and mining frozen: '+reason+'.';
+ log('sys',msg);OC.feed('sys',msg);
+ radioDispatch('breaker','Circuit breaker tripped — trading frozen. '+reason+'. The fleet stands down until it clears.');
+ return true}
+function breakerRelease(){
+ var reason=X.breakers.reason;
+ X.breakers.frozen=false;X.breakers.reason=null;saveBreakers();
+ var msg='[BREAKER] Circuit breaker released — '+reason+' cleared. Trading and mining resume.';
+ log('sys',msg);OC.feed('sys',msg);
+ radioDispatch('breaker','Circuit breaker released — '+reason+' cleared. Trading resumes.');
+ return true}
+function breakerTick(){
+ var reasons=breakerReasons();
+ if(X.breakers.frozen){
+  if(!reasons.length)breakerRelease();
+ }else if(reasons.length){
+  breakerTrip(reasons[0]);
+ }
+ saveBreakers()}
+function breakerStatus(){return {frozen:breakerFrozen(),reason:X.breakers.reason,sinceTick:X.breakers.sinceTick,trips:X.breakers.trips||0}}
 /* ── [UNIFIED DETERMINISTIC TICK SPINE — Phase 0, Dec 11, 2026. One strict, ordered execution pipeline per tick. Every system reads and writes through this single spine instead of firing independent, competing loops — that is what caused the Batch 1 treaty/bounty expiry desync (the 30-second maintenance interval drifted from the 1-second tick count). The spine runs once per second (one tick = one second). SLOW SYSTEMS (RP, population, treaties, bounties, construction, artifacts, scrapers, harvest) run every 30th spine tick, counted in TICKS not wall-clock seconds — this preserves their current rates exactly (a treaty lasts 10 slow ticks = 5 minutes, a satellite takes 2 slow ticks = 60 seconds) while aligning them with state.tick. Steps 3 (Memory) and 4 (Urgency) are live — Phase 1 (memoryTick) and Phase 2 (urgencyTick) — the spine calls OC7.memory.tick() and OC7.urgency.tick() only if they exist. The UI does NOT re-render every tick (that would break scroll/focus) — the spine commits state in order and writes a delta log; the UI renders from that committed state on demand. The v5 simTick interval and the director interval were removed — the spine is the ONLY tick loop now. Do not re-add them.] ── */
 X.spine={delta:[],lastAuditCount:-1};
 function spineTelemetry(){
@@ -3747,6 +3949,7 @@ function spineSlow(){
  nativePopTick();
  treatyTick();
  bountyTick();
+ try{breakerTick()}catch(e){/* circuit breaker check — never let a breaker fault stall the slow schedule */}
  SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
  constructionTick();
  OC.state.agents.forEach(function(a){
@@ -3803,6 +4006,11 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  training:{onTaskComplete:onTaskComplete,strainRate:strainRate,fuelDisc:fuelDisc,auditBonus:auditBonus},
  directives:{issue:issueDirective,activeFor:activeForDirective,applyTo:applyDirective},
  urgency:{tick:urgencyTick,route:routeUrgentResponse,send:sendMessage,handoff:peerHandoff},
+ radio:{dispatch:radioDispatch,toggle:radioToggle,read:radioReadLatest,list:function(){return X.radio.dispatches}},
+ spans:{record:recordSpan,of:spansOf,evaluate:evaluateProduct,product:recordProductSpans},
+ breakers:{status:breakerStatus,tick:breakerTick,trip:breakerTrip,release:breakerRelease,frozen:breakerFrozen,observe:breakerObserve},
+ deliverables:{check:qualityCheck,audit:auditDeliverables,equip:equipUnderperformers,equipOne:equipAgentFor},
+ trade:tradeResource,products:{generateSync:generateDualProductSync},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
