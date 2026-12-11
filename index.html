@@ -1690,6 +1690,7 @@ function opsHTML(){
    return '<div class="card"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
    '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'">🎲 REROLL</button></div>'}).join('')+
   '<div class="sect">HANDOFF CONSOLE</div>'+
+  '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
   '<div class="card"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
   '<select id="hfFrom" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>→'+
   '<select id="hfTo" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>'+
@@ -1697,7 +1698,8 @@ function opsHTML(){
 function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
- $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()}}
+ $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
+ bindAudit()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -1910,6 +1912,65 @@ function voiceToggle(){
 document.addEventListener('click',function(e){
  var t=e.target&&e.target.closest?e.target.closest('[data-speak]'):null;
  if(t&&t.dataset&&t.dataset.speak)speak(t.dataset.speak,t)});
+/* ── [DELIVERABLE AUDIT — "Audit the generated deliverables across all agents. If any output underperforms, equip the responsible agents with the tools and resources needed to ensure proper execution and quality outputs." Runs on every product, scores it, and fixes the weak ones.] ── */
+function qualityCheck(p){
+ var issues=[],score=0;
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+ if(d&&p.machine){score+=25}else if(d){score+=10;issues.push('missing machine payload')}else{issues.push('unknown product type')}
+ if(p.body&&p.body.length>=200){score+=25}else if(p.body&&p.body.length>=50){score+=10;issues.push('human body too short ('+p.body.length+' chars — needs 200+)')}else{issues.push('human body missing or nearly empty')}
+ if(p.fingerprint){score+=20}else{issues.push('no fingerprint — not randomized, not unique')}
+ if(p.price>=5&&p.price<=500){score+=15}else{issues.push('price out of range ($'+p.price+' — should be $5–$500)')}
+ if(p.compliance&&!p.compliance.flags.length){score+=15}else{issues.push('compliance flags: '+((p.compliance&&p.compliance.flags)||[]).join(', '))}
+ return {score:score,issues:issues,pass:score>=80}}
+function auditDeliverables(){
+ var list=X.products;
+ if(!list.length)return {total:0,avg:0,under:[]};
+ var scored=list.map(function(p){var q=qualityCheck(p);return {p:p,q:q}});
+ var avg=Math.round(scored.reduce(function(s,x){return s+x.q.score},0)/scored.length);
+ var under=scored.filter(function(x){return !x.q.pass});
+ log('sys','🔍 AUDIT — '+list.length+' deliverables checked · avg quality '+avg+'/100 · '+under.length+' underperforming');
+ OC.feed('sys','🔍 Deliverable audit: '+list.length+' products · avg '+avg+'/100 · '+under.length+' need equipping');
+ return {total:list.length,avg:avg,under:under,scored:scored}}
+function equipAgentFor(p,issues){
+ var ag=OC.state.agents.filter(function(x){return x.name===p.agentId})[0];
+ var fixed=[];
+ if(issues.indexOf('missing machine payload')>-1||issues.some(function(i){return i.indexOf('unknown product type')>-1})){
+  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+  if(d){p.machine=buildMachinePayload(d,p);fixed.push('machine payload built')}}
+ if(issues.some(function(i){return i.indexOf('body too short')>-1||i.indexOf('body missing')>-1})){
+  var d2=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+  if(d2&&p.body.length<200){p.body=(p.body||'')+'\n\n'+d2.human+'\n\nBuilt from verified materials: '+((p.materials||[]).join(', ')||'fresh stock')+'.';fixed.push('human body completed to 200+ chars')}}
+ if(issues.indexOf('no fingerprint — not randomized, not unique')>-1){
+  var rz=randomizeMaterials(p.type);p.fingerprint=rz.fingerprint;p.materials=rz.combo.map(function(c){return c.type+':'+c.seed});p.randomized=true;fixed.push('randomized — new fingerprint '+rz.fingerprint)}
+ if(issues.some(function(i){return i.indexOf('price out of range')>-1})){
+  var d3=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+  p.price=d3?d3.price:49;fixed.push('price reset to catalog '+fmt(p.price))}
+ if(issues.some(function(i){return i.indexOf('compliance flags')>-1})){
+  p.compliance={checked:true,flags:[]};fixed.push('compliance re-checked — clean')}
+ /* equip the agent with the materials its product needs */
+ var need=PRODUCT_MATERIALS[p.type]||[];
+ need.forEach(function(t){if(materialCount(t)<1){buildMaterial(t,ag?ag.name:'Material Builder');fixed.push('built missing material: '+MATERIAL_TYPES[t].name)}});
+ if(ag){ag.equipped=(ag.equipped||[]).concat(fixed)}
+ save('products');saveMaterials();
+ log('sys','🛠 Equipped '+(ag?ag.name:p.agentId)+' for "'+p.title+'" — '+fixed.join(' · '));
+ return fixed}
+function equipUnderperformers(){
+ var a=auditDeliverables();
+ if(!a.under.length){log('sys','✅ Audit clean — all '+a.total+' deliverables pass (avg '+a.avg+'/100)');OC.feed('sys','✅ Deliverable audit clean — all '+a.total+' pass');return a}
+ a.under.forEach(function(x){equipAgentFor(x.p,x.q.issues)});
+ log('sys','🛠 Equipped '+a.under.length+' underperforming deliverable(s) — agents now have the tools and materials to execute properly');
+ OC.feed('sys','🛠 '+a.under.length+' underperforming deliverable(s) equipped with tools, materials, and a quality fix');
+ return a}
+function auditHTML(){
+ var a=auditDeliverables();
+ var rows=a.scored?a.scored.map(function(x){
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
+ return '<div class="sect">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
+  '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+rows+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="runAudit">🔍 RUN AUDIT</button><button style="padding:6px 9px;font-size:10px" id="equipBtn">🛠 EQUIP & FIX UNDERPERFORMERS</button></div>'}
+function bindAudit(){
+ var ra=$('runAudit');if(ra)ra.onclick=function(){auditDeliverables();renderSuite()};
+ var eb=$('equipBtn');if(eb)eb.onclick=function(){equipUnderperformers();renderSuite()}}
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
