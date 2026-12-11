@@ -447,9 +447,11 @@ cv.addEventListener('click',function(e){
   var crew=state.agents.filter(function(a){return a.planet===hit.id});
   var near=PLANETS.filter(function(p){return p.id!==hit.id}).map(function(p){var d=orbDist(hit.id,p.id);return{name:p.name,d:Math.round(d),t:transitTicks(d)}}).sort(function(a,b){return a.d-b.d}).slice(0,3);
   var inv=state.inv[hit.id]||{};
+  var pdn=0;try{var _pd=JSON.parse(localStorage.getItem('OC7_PLANETDATA')||'{}');pdn=((_pd[hit.id]||[]).length)}catch(e){}
   sheet.style.display='block';
   sheet.innerHTML='<b style="color:'+hit.color+'">'+esc(hit.name)+'</b><div class="meta">'+esc(hit.desc)+'</div>'+
    '<div class="chain">STOCK: '+(Object.keys(RES).map(function(r){return (inv[r]||0)+'×'+RES[r].tag}).join(' · ')||'empty')+'</div>'+
+   '<div class="chain">DATABASE: '+pdn+' items stored — agents build products from this (open the SUITE → MAP+ tab to add data)</div>'+
    '<div class="chain">NEAREST: '+near.map(function(n){return esc(n.name.split(' ')[0])+' '+n.d+'u/'+n.t+'t'}).join(' · ')+'</div>'+
    (crew.length?crew.map(function(a){return '<button class="pbtn" data-cid="'+a.id+'"><span>'+a.persona.em+'</span>'+esc(a.name)+' — '+esc(a.task)+'</button>'}).join(''):'<div class="meta">No agents here.</div>');
   sheet.querySelectorAll('[data-cid]').forEach(function(b){b.onclick=function(){openChat(b.dataset.cid)}})}
@@ -638,6 +640,217 @@ var X={cfg:LS('OC7_CFG',{model:'gemini-2.0-flash',autoCap:25,style:'tactical'}),
 function save(k){SS('OC7_'+k.toUpperCase(),X[k])}
 function log(type,text){X.acts.unshift({t:new Date().toLocaleTimeString(),type:type,text:String(text)});if(X.acts.length>150)X.acts.pop();save('acts')}
 function audit(agentId,rule,verdict,detail){X.audit.unshift({ts:Date.now(),agentId:agentId,rule:rule,verdict:verdict,detail:String(detail)});if(X.audit.length>200)X.audit.pop();save('audit')}
+/* ── [PLANET DATABASES — each planet is a little database; drag data in, agents build from it] ── */
+X.planetData=LS('OC7_PLANETDATA',{});
+function savePlanetData(){SS('OC7_PLANETDATA',X.planetData)}
+function planetData(pid){return X.planetData[pid]||[]}
+function addPlanetData(pid,text,source){
+ text=String(text==null?'':text).trim();if(!text)return null;
+ var arr=X.planetData[pid]=X.planetData[pid]||[];
+ var item={text:text.slice(0,2000),source:source||'manual',at:Date.now()};
+ arr.unshift(item);if(arr.length>50)arr.pop();
+ savePlanetData();
+ if(Math.random()<0.2)spawnArtifact(pid,true);
+ log('sys','💾 DATA → '+WORLD_NAME(pid)+': "'+text.slice(0,60)+(text.length>60?'…':'')+'" ('+source+')');
+ OC.feed('sys','💾 '+WORLD_NAME(pid)+' database +1 item ('+source+') — '+arr.length+' stored');
+ return item}
+function planetHookLink(pid,data){
+ var base=location.origin+location.pathname;
+ return base+'#hook-'+pid+'-'+encodeURIComponent(String(data||'').slice(0,500))}
+function readHookHash(){
+ var m=(location.hash||'').match(/^#hook-([a-z0-9]+)-(.+)$/);
+ if(!m)return false;
+ try{var txt=decodeURIComponent(m[2]);addPlanetData(m[1],txt,'hook');history.replaceState(null,'',location.pathname);return true}catch(e){return false}}
+async function resupplyPlanet(pid){
+ var p=byId[pid];if(!p)return 'Unknown planet.';
+ var q={ebook:'how to write and publish an ebook',social:'social media marketing strategy',rnd:'emerging technology trends',influencer:'AI influencer marketing',market:'online marketplace selling',m2m:'data trading marketplace',command:'business operations management',pleasure:'workplace wellness program'}[pid]||('about '+p.name);
+ var found=await OC.tools.web_search(q);
+ addPlanetData(pid,found,'smart-ai resupply');
+ log('sys','🔄 '+p.name+' resupplied by smart AI — fresh data stored');
+ return 'Resupplied '+p.name+' with fresh data.'}
+/* agents build products FROM their planet's database — sources ride on the asset */
+if(BUS.on)BUS.on('task_complete',function(d){
+ var a=OC.state.agents.filter(function(x){return x.name===d.agent})[0];if(!a)return;
+ var items=planetData(a.planet);
+ var asset=OC.state.assets.filter(function(x){return x.creator===a.name}).slice(-1)[0];
+ if(asset&&items.length){asset.sources=items.slice(0,3).map(function(it){return it.text.slice(0,120)});asset.planet=a.planet;
+  OC.feed('asset','📦 '+a.name+' built "'+asset.name+'" from '+WORLD_NAME(a.planet)+' data ('+items.length+' items stored)');
+  log('sys','📦 '+asset.name+' — built from '+WORLD_NAME(a.planet)+' database ('+items.length+' items)')}});
+/* ── [CREATURES — little natives on every planet; they trade, mine & harvest for visitors] ── */
+var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'}};
+var CREATURE_NAMES=['Pip','Zor','Milo','Nix','Vex','Luma','Orin','Tess','Bram','Kiki','Juno','Fizz'];
+var CREATURE_ROLES=['Trader','Miner','Harvester','Scout'];
+X.creatures=LS('OC7_CREATURES',{});X.artifacts=LS('OC7_ARTIFACTS',{});
+function saveCreatures(){SS('OC7_CREATURES',X.creatures)}function saveArtifacts(){SS('OC7_ARTIFACTS',X.artifacts)}
+function creatures(pid){if(!X.creatures[pid]||!X.creatures[pid].length)seedCreatures(pid);return X.creatures[pid]||[]}
+function artifacts(pid){return X.artifacts[pid]||[]}
+function seedCreatures(pid){
+ if(X.creatures[pid]&&X.creatures[pid].length)return;
+ var k=CREATURE_KIND[pid]||{emoji:'👾',kind:'Critter'};
+ var n=2+Math.floor(Math.random()*2),arr=[];
+ for(var i=0;i<n;i++){arr.push({name:pick(CREATURE_NAMES)+'-'+Math.round(rand(10,99)),emoji:k.emoji,kind:k.kind,role:pick(CREATURE_ROLES),mood:pick(['cheerful','curious','sleepy','busy'])})}
+ X.creatures[pid]=arr;saveCreatures()}
+var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping']};
+function spawnArtifact(pid,force){
+ var arr=X.artifacts[pid]=X.artifacts[pid]||[];
+ if(arr.length>=3)return null;
+ if(!force&&Math.random()>0.25)return null;
+ var names=ARTIFACT_NAMES[pid]||['A Strange Relic','A Glowing Shard','An Ancient Token'];
+ var roll=Math.random(),rarity=roll>0.97?'Legendary':roll>0.88?'Epic':roll>0.65?'Rare':'Common';
+ var val={Common:25,Rare:100,Epic:300,Legendary:1000}[rarity];
+ var art={name:pick(names),rarity:rarity,value:val,desc:'Hidden on '+WORLD_NAME(pid)+' — hard to find.',found:false,at:Date.now()};
+ arr.push(art);saveArtifacts();
+ log('sys','✨ An artifact spawned on '+WORLD_NAME(pid)+': "'+art.name+'" ('+rarity+', '+fmt(val)+')');
+ OC.feed('sys','✨ Artifact spawned on '+WORLD_NAME(pid)+' — "'+art.name+'" ('+rarity+')');
+ return art}
+/* a visitor arrives — creatures greet, trade and help harvest */
+function creatureMeet(a,pid){
+ var cr=creatures(pid);if(!cr.length)return 'No creatures here.';
+ var greet=cr[0];
+ var give=pick(['trend','data','ip','persona','demand']);
+ var amt=1+Math.floor(Math.random()*3);
+ try{OC.economy.invAdd(pid,give,amt)}catch(e){}
+ var msg=greet.emoji+' '+greet.name+' the '+greet.kind+' ('+greet.role+') greets '+a.name+' on '+WORLD_NAME(pid)+' — the creatures hand over '+amt+'× '+give+' and offer to trade.';
+ log('sys',msg);OC.feed('sys',msg);
+ return msg}
+/* trade: visitor gives data, creatures give resources + credits */
+function creatureTrade(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ var cr=creatures(pid);if(!cr.length)return 'No creatures on this planet.';
+ var trader=cr.filter(function(c){return c.role==='Trader'})[0]||cr[0];
+ var give=pick(['trend','data','ip','persona']);
+ var amt=2+Math.floor(Math.random()*3);
+ try{OC.economy.invAdd(pid,give,amt)}catch(e){}
+ var pay=amt*15;
+ OC.state.credits+=pay;
+ addPlanetData(pid,'Trade note from '+a.name+': visitors pay '+fmt(pay)+' for '+amt+'× '+give+' on '+WORLD_NAME(pid)+'.','creature trade');
+ var msg='🤝 '+trader.emoji+' '+trader.name+' traded with '+a.name+' — '+amt+'× '+give+' harvested for the visitor, '+fmt(pay)+' earned. The planet keeps a trade note in its database.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* explore: visitor hunts for artifacts — difficult, costs energy, big payoff */
+function explorePlanet(pid,agentId){
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ if(!a)return 'Agent not found.';
+ if(a.energy<20)return a.name+' is too tired to explore (needs 20 energy).';
+ a.energy-=20;
+ var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
+ var chance=0.12+scouts*0.08;
+ var hidden=artifacts(pid).filter(function(x){return !x.found});
+ var msg;
+ if(hidden.length&&Math.random()<chance){
+  var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();
+  OC.state.credits+=art.value;a.completed++;
+  msg='🏆 '+a.name+' FOUND IT — "'+art.name+'" ('+art.rarity+', '+fmt(art.value)+') on '+WORLD_NAME(pid)+'! After a hard hunt through the planet.';
+ }else{
+  msg='🔍 '+a.name+' searched '+WORLD_NAME(pid)+' for artifacts… nothing this time. The planet keeps its secrets. ('+Math.round(chance*100)+'% find chance'+(scouts?' — '+scouts+' Scout'+(scouts>1?'s':'')+' helping':'')+')';
+ }
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* ── [SATELLITES, SPACE STATIONS & VISITOR RELICS — orbit, dock, leave special stuff] ── */
+X.satellites=LS('OC7_SATELLITES',{});X.stations=LS('OC7_STATIONS',{});X.relics=LS('OC7_RELICS',{});
+function saveSatellites(){SS('OC7_SATELLITES',X.satellites)}function saveStations(){SS('OC7_STATIONS',X.stations)}function saveRelics(){SS('OC7_RELICS',X.relics)}
+function satellite(pid){return X.satellites[pid]||null}
+function stations(pid){return X.stations[pid]||[]}
+function relics(pid){return X.relics[pid]||[]}
+function seedOrbit(pid){
+ if(!X.satellites[pid]){X.satellites[pid]={name:'SAT-'+pid.toUpperCase()+'-01',status:'relaying'};saveSatellites()}
+ if(!X.stations[pid]||!X.stations[pid].length){
+  X.stations[pid]=[{id:'ST-'+pid.toUpperCase()+'-1',name:WORLD_NAME(pid)+' Station 1',capacity:2,visitors:[]}];
+  saveStations()}}
+function scaleStations(pid,delta){
+ var arr=stations(pid);
+ if(delta>0){if(arr.length>=3)return 'Max 3 stations per planet.';
+  arr.push({id:'ST-'+pid.toUpperCase()+'-'+(arr.length+1),name:WORLD_NAME(pid)+' Station '+(arr.length+1),capacity:2,visitors:[]})}
+ else{if(arr.length<=0)return 'No stations to remove.';
+  var st=arr[arr.length-1];
+  if(st.visitors.length)return 'Station '+st.name+' still has visitors docked — undock them first.';
+  arr.pop()}
+ saveStations();
+ log('sys','🛰 '+WORLD_NAME(pid)+' now has '+arr.length+' station'+(arr.length===1?'':'s')+' — '+(arr.length*2)+' visitor berths in orbit');
+ return WORLD_NAME(pid)+' stations: '+arr.length}
+/* a visitor docks at a station in orbit — no need to land on the planet */
+function dockAgent(a,pid){
+ var arr=stations(pid);
+ var st=null;
+ for(var i=0;i<arr.length;i++){if(arr[i].visitors.length<arr[i].capacity){st=arr[i];break}}
+ if(!st)return 'No free berth in orbit around '+WORLD_NAME(pid)+' — add a station to scale up.';
+ if(a.station){var old=stations(a.planet);old.forEach(function(s){var ix=s.visitors.indexOf(a.id);if(ix>-1)s.visitors.splice(ix,1)})}
+ st.visitors.push(a.id);
+ a.station=st.id;a.planet=pid;a.status='docked';
+ saveStations();
+ var msg='🛰 '+a.name+' docked at '+st.name+' in orbit around '+WORLD_NAME(pid)+' — setting up operations from the station. The creatures will ferry resources up.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function undockAgent(a){
+ if(!a.station)return 'Not docked.';
+ var arr=stations(a.planet);
+ arr.forEach(function(s){var ix=s.visitors.indexOf(a.id);if(ix>-1)s.visitors.splice(ix,1)});
+ saveStations();
+ var pid=a.planet;a.station=null;a.status='idle';
+ var msg='🛰 '+a.name+' undocked from orbit around '+WORLD_NAME(pid)+' and landed on the planet.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* creatures ferry resources up to docked visitors */
+function creatureFerry(a,pid){
+ var cr=creatures(pid);if(!cr.length)return;
+ var give=pick(['trend','data','ip','persona']);
+ var amt=1+Math.floor(Math.random()*2);
+ try{OC.economy.invAdd(pid,give,amt)}catch(e){}
+ var pay=amt*10;OC.state.credits+=pay;
+ var msg='🚀 '+cr[0].emoji+' '+cr[0].name+' ferried '+amt+'× '+give+' up to '+a.name+' at the station ('+fmt(pay)+' earned).';
+ log('sys',msg);OC.feed('sys',msg)}
+/* a visitor leaves a special relic/product on a planet — it does not belong there, and that is the point */
+var RELIC_CAP=3;
+function leaveRelic(pid,agentId,name,type){
+ var arr=X.relics[pid]=X.relics[pid]||[];
+ if(arr.length>=RELIC_CAP)return 'This planet already holds '+RELIC_CAP+' special relics — the cap is '+RELIC_CAP+'. Raise the cap to leave more.';
+ var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
+ var r={id:'REL-'+Date.now().toString(36),name:String(name||'Mystery Relic').slice(0,80),type:type||'special product',leftBy:a?a.name:'unknown visitor',planet:pid,at:Date.now()};
+ arr.push(r);saveRelics();
+ var msg='📦 '+(a?a.name:'A visitor')+' left a special relic on '+WORLD_NAME(pid)+': "'+r.name+'" ('+r.type+') — it does not belong here, and now it lives here.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+/* ── [PLANET LINKS — connect a planet to the web or a baby AI; it pulls relatable material so the universe keeps running] ── */
+X.planetLinks=LS('OC7_PLANETLINKS',{});
+function savePlanetLinks(){SS('OC7_PLANETLINKS',X.planetLinks)}
+function planetLink(pid){return X.planetLinks[pid]||'off'}
+function setPlanetLink(pid,mode){
+ X.planetLinks[pid]=mode;savePlanetLinks();
+ var label={off:'OFF',web:'🌐 WEB',babyai:'👶 BABY AI',both:'🔗 WEB + BABY AI'}[mode]||mode;
+ log('sys','🔌 '+WORLD_NAME(pid)+' connected to '+label+' — it will pull relatable material on its own');
+ return WORLD_NAME(pid)+' → '+label}
+var HARVEST_TOPICS={ebook:['how to write a cookbook','personal finance guide','children storybook ideas','home workout guide','beginner gardening book'],social:['viral social media post ideas','instagram growth tips','tiktok trends','small business social media'],rnd:['emerging technology trends','ai tools for small business','future of remote work','new gadget ideas'],influencer:['how to grow a personal brand','influencer marketing tips','content creator ideas','building an audience'],market:['best products to sell online','etsy shop ideas','handmade crafts that sell','digital products that sell'],m2m:['data marketplace ideas','how businesses trade data','api economy','b2b data exchange'],command:['small business operations','how to manage a team','business automation','daily business checklist'],pleasure:['workplace wellness ideas','stress relief techniques','mindfulness for busy people','self care routine']};
+var BABYAI_MATERIAL={ebook:['The 7-Day Meal Plan Cookbook','Budgeting for Beginners','The Little Garden Handbook','Bedtime Stories for Brave Kids'],social:['30 Days of Post Ideas','The Small Shop Social Kit','Captions That Get Replies','Reels Ideas for Beginners'],rnd:['The Tiny Tech Trends Report','AI Tools Worth Trying','The Future in 10 Pages','Gadgets That Save Time'],influencer:['The Personal Brand Starter','Grow Your First 1,000 Followers','Content Ideas for a Month','The Creator Playbook'],market:['The Etsy Starter Pack','Crafts That Sell','The Digital Product Menu','The Side Hustle Catalog'],m2m:['The Data Trade Handbook','APIs Explained Simply','The B2B Exchange Guide','Data Deals 101'],command:['The Daily Ops Checklist','The Small Team Playbook','Automate Your Busywork','The Owner Dashboard Guide'],pleasure:['The Calm at Work Kit','The 5-Minute Reset','Wellness for Busy People','The Self-Care Menu']};
+async function harvestPlanet(pid){
+ var mode=planetLink(pid);if(mode==='off')return null;
+ var p=byId[pid];if(!p)return null;
+ var msgs=[];
+ if(mode==='web'||mode==='both'){
+  var topic=pick(HARVEST_TOPICS[pid]||['small business ideas']);
+  try{
+   var found=await OC.tools.web_search(topic);
+   addPlanetData(pid,found,'web harvest: '+topic);
+   try{OC.economy.invAdd(pid,'data',1+Math.floor(Math.random()*2))}catch(e){}
+   msgs.push('🌐 web pulled "'+topic+'"');
+  }catch(e){msgs.push('🌐 web harvest failed')}
+ }
+ if(mode==='babyai'||mode==='both'){
+  var idea=pick(BABYAI_MATERIAL[pid]||['A Fresh Idea']);
+  var body='';
+  try{
+   var res=await geminiJSON(sysFor({name:'BABY AI',key:'babyai',planetId:pid,persona:{name:'Baby AI Host',line:'I make relatable material.'}}),'Make one short relatable material idea for a '+p.name+' planet: a title and one paragraph, ready to sell as a digital product. Theme: '+idea+'.',PROD_SCHEMA);
+   if(res&&res.title){idea=res.title;body=res.body||''}
+  }catch(e){}
+  addPlanetData(pid,(body?idea+' — '+body:idea+' — a relatable material idea for '+p.name+', ready to become a product.'),'baby-ai harvest');
+  try{OC.economy.invAdd(pid,'ip',1)}catch(e){}
+  msgs.push('👶 baby AI made "'+idea+'"');
+ }
+ var msg='🔄 '+p.name+' harvested — '+msgs.join(' · ');
+ log('sys',msg);OC.feed('sys',msg);
+ return msg}
+/* RELIC INDEX — every special thing, and which planet it is on */
+function relicIndexHTML(){
+ var all=[];
+ SHIM_PLANETS.forEach(function(p){relics(p.id).forEach(function(r){all.push({r:r,p:p})})});
+ if(!all.length)return '<div class="sect">📦 RELIC INDEX — where the special stuff is</div><div class="empty">No special relics left on any planet yet. Visitors can leave one from a planet’s panel.</div>';
+ return '<div class="sect">📦 RELIC INDEX — where the special stuff is ('+all.length+' items)</div>'+
+  all.map(function(x){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(x.r.name)+'</b> — '+esc(x.r.type)+'</div><div class="meta">🪐 '+esc(x.p.name)+' · left by '+esc(x.r.leftBy)+' · '+new Date(x.r.at).toLocaleDateString()+'</div></div>'}).join('')}
 /* ── [TOOL RACK — Gemini's concept, wired to REAL engine effects] ── */
 OC.state.toolAssignments=OC.state.toolAssignments||{};
 var TOOLS_RACK=[
@@ -755,7 +968,9 @@ function complianceCheck(p,s){var fl=[],b=p.body.toLowerCase();
  if(fl.indexOf('R3_PROHIBITED_CLAIM')>-1)p.status='draft';
  return fl}
 async function toolGenerate(k){var s=SUITE.filter(function(x){return x.key===k})[0];
- var res=await geminiJSON(sysFor(s),PROD_PROMPTS[k],PROD_SCHEMA);if(!res)throw new Error('E_MODEL_EMPTY');
+ var pd=planetData(s.planetId);
+ var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(s.planetId)+' database — build the product FROM this, use its facts, prices and wording:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var res=await geminiJSON(sysFor(s),PROD_PROMPTS[k]+src,PROD_SCHEMA);if(!res)throw new Error('E_MODEL_EMPTY');
  var p={id:'PRD-'+Date.now().toString(36),type:k==='fin'?'ebook':'wellness_plan',title:String(res.title).slice(0,80),body:String(res.body).slice(0,4000),agentId:s.name,price:Math.max(1,Math.min(997,+res.price||9)),createdAt:Date.now(),status:'listed',compliance:{checked:false,flags:[]}};
  complianceCheck(p,s);X.products.push(p);save('products');
  log('asset','📦 '+s.name+' produced "'+p.title+'" ('+fmt(p.price)+')');return p}
@@ -862,7 +1077,74 @@ function mapHTML(){
   SYSTEMS.map(function(s){return '<button style="padding:5px 9px;font-size:10px'+(MAP.collapsed[s.id]?';opacity:.5':'')+'" data-sys="'+s.id+'">'+(MAP.collapsed[s.id]?'▸':'▾')+' '+s.name+'</button>'}).join('')+
   '<button style="padding:5px 9px;font-size:10px" id="mzIn">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset">⌂ RESET</button></div>'+
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
-  '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'}
+  '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
+  '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
+  '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'}
+function planetPanelHTML(){
+ var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
+ var p=byId[pid],items=planetData(pid);
+ var cr=creatures(pid),arts=artifacts(pid);
+ var sat=satellite(pid),sts=stations(pid),rls=relics(pid);
+ var docked=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});
+ var landed=OC.state.agents.filter(function(x){return x.planet===pid&&!x.station});
+ return '<div class="sect">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
+  '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
+  '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
+  '<div style="font-size:11px;margin-top:4px">🛸 <b>'+sts.length+' station'+(sts.length===1?'':'s')+'</b> — '+(sts.length*2)+' visitor berths · '+docked.length+' docked now</div>'+
+  (sts.length?sts.map(function(s){return '<div class="meta">'+esc(s.name)+' — '+s.visitors.length+'/'+s.capacity+' berths'+(s.visitors.length?' · '+s.visitors.join(', '):'')+'</div>'}).join(''):'<div class="meta">No stations — visitors must land on the planet.</div>')+
+  '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
+  '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
+  '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="web">🌐 WEB</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="babyai">👶 BABY AI</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="both">🔗 BOTH</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="off">⭕ OFF</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdHarvest">🔄 HARVEST NOW</button></div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdDock">🛰 DOCK A VISITOR HERE</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdUndock">🛬 UNDOCK TO PLANET</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdScaleUp">＋ ADD STATION</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdScaleDown">－ REMOVE STATION</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdRelic">📦 LEAVE A RELIC HERE</button></div>'+
+  '<div class="sect">📦 SPECIAL RELICS ON THIS PLANET ('+rls.length+' / cap '+RELIC_CAP+')</div>'+
+  (rls.length?rls.map(function(r){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(r.name)+'</b> — '+esc(r.type)+'</div><div class="meta">left by '+esc(r.leftBy)+' · '+new Date(r.at).toLocaleDateString()+'</div></div>'}).join(''):'<div class="empty">Nothing special here yet — a visitor can leave a relic.</div>')+
+  '<div class="sect">👾 CREATURES ('+cr.length+' living here)</div>'+
+  (cr.length?cr.map(function(c){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty">No creatures yet.</div>')+
+  '<div class="sect">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
+  (arts.length?arts.map(function(x){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdTrade">🤝 TRADE WITH CREATURES</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdExplore">🔍 EXPLORE FOR ARTIFACTS</button></div>'+
+  (items.length?items.slice(0,5).map(function(it){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+ebr(it.text.slice(0,220))+'</div><div class="meta">'+esc(it.source)+' · '+new Date(it.at).toLocaleTimeString()+'</div></div>'}).join(''):'<div class="empty">No data yet — drag a file or text onto this planet, or paste below.</div>')+
+  '<div style="display:flex;gap:6px;margin-top:6px"><input id="pdText" placeholder="Paste info for '+esc(p.name)+'…"><button style="padding:7px 10px;font-size:11px" id="pdAdd">＋ ADD</button></div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdFile">📎 ADD FILE</button>'+
+  '<input type="file" id="pdFileInput" style="display:none">'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdResupply">🔄 RESUPPLY (smart AI)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdHook">🔗 COPY HOOK LINK</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdDispatch">🚀 DISPATCH AGENT HERE</button></div>'+
+  '<div class="meta">Hook: a hook link drops its data straight into this planet’s database when opened. (Client-side hook — no server. A true server webhook needs a backend.)</div>'}
+function bindPlanetPanel(){
+ var pid=X.selPlanet;if(!pid||!byId[pid])return;
+ var add=$('pdAdd');if(add)add.onclick=function(){var v=$('pdText').value.trim();if(v){addPlanetData(pid,v,'manual');$('pdText').value='';renderSuite()}};
+ var fi=$('pdFileInput'),fb=$('pdFile');
+ if(fb&&fi){fb.onclick=function(){fi.click()};fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){addPlanetData(pid,String(r.result||''),'file: '+f.name);renderSuite()};r.readAsText(f)}}
+ var rs=$('pdResupply');if(rs)rs.onclick=function(){rs.disabled=true;resupplyPlanet(pid).then(function(m){log('sys',m);rs.disabled=false;renderSuite()})};
+ var hk=$('pdHook');if(hk)hk.onclick=function(){var d=prompt('Data to send through '+WORLD_NAME(pid)+'’s hook:');if(d==null)return;var link=planetHookLink(pid,d);(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){log('sys','🔗 Hook link copied for '+WORLD_NAME(pid))},function(){prompt('Copy hook link:',link)})};
+ var dp=$('pdDispatch');if(dp)dp.onclick=function(){var id=prompt('Dispatch an agent to '+WORLD_NAME(pid)+'? Enter agent ID (e.g. A-003):');if(id){var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(a)OC.travel(a,pid);else alert('Agent not found')}};
+ var tr=$('pdTrade');if(tr)tr.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var a=here[0];creatureTrade(pid,a.id);renderSuite()};
+ var ex=$('pdExplore');if(ex)ex.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var a=here[0];explorePlanet(pid,a.id);renderSuite()};
+ var dk=$('pdDock');if(dk)dk.onclick=function(){var id=prompt('Dock which agent at '+WORLD_NAME(pid)+'’s station? Enter agent ID (e.g. A-003):');if(!id)return;var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(!a){alert('Agent not found');return}var m=dockAgent(a,pid);if(m)log('sys',m);renderSuite()};
+ var ud=$('pdUndock');if(ud)ud.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});if(!here.length){alert('No agent is docked here.');return}undockAgent(here[0]);renderSuite()};
+ var su=$('pdScaleUp');if(su)su.onclick=function(){var m=scaleStations(pid,1);if(m)log('sys',m);renderSuite()};
+ var sd=$('pdScaleDown');if(sd)sd.onclick=function(){var m=scaleStations(pid,-1);if(m)log('sys',m);renderSuite()};
+ var rl=$('pdRelic');if(rl)rl.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var nm=prompt('What special relic is '+here[0].name+' leaving on '+WORLD_NAME(pid)+'? (a product, a book, a special item — something that does not belong here)');if(nm==null)return;var tp=prompt('What kind of thing is it? (e.g. e-book, wellness plan, special product)','special product');var m=leaveRelic(pid,here[0].id,nm,tp||'special product');if(m)log('sys',m);renderSuite()};
+ var lk=document.querySelectorAll('#planetPanel [data-link]');
+ if(lk)lk.forEach(function(b){b.onclick=function(){setPlanetLink(pid,b.dataset.link);renderSuite()}});
+ var hv=$('pdHarvest');if(hv)hv.onclick=function(){if(planetLink(pid)==='off'){alert('Connect this planet first — pick WEB, BABY AI, or BOTH.');return}hv.disabled=true;harvestPlanet(pid).then(function(){hv.disabled=false;renderSuite()})}}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
  $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
@@ -883,9 +1165,18 @@ function bindMap(){
   else MAP.offsets[MAP.drag.id]={x:MAP.drag.ox.x+(e.clientX-MAP.drag.sx)*sc()/MAP.zoom,y:MAP.drag.ox.y+(e.clientY-MAP.drag.sy)*sc()/MAP.zoom}});
  c.addEventListener('pointerup',function(e){
   if(MAP.drag&&!MAP.drag.moved){var p=mapHit(c,e);
-   if(p){var id=prompt('Dispatch an agent to '+p.name+'? Enter agent ID (e.g. A-003), or cancel:');if(id){var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(a)OC.travel(a,p.id);else alert('Agent not found')}}}
+   if(p){X.selPlanet=p.id;renderSuite()}}
   if(MAP.drag&&!MAP.drag.pan)SS('OC7_OFFSETS',MAP.offsets);
   MAP.drag=null});
+ c.addEventListener('dragover',function(e){e.preventDefault()});
+ c.addEventListener('drop',function(e){
+  e.preventDefault();
+  var p=mapHit(c,e);if(!p)return;
+  var files=e.dataTransfer.files;
+  if(files&&files.length){var f=files[0];var r=new FileReader();r.onload=function(){addPlanetData(p.id,String(r.result||''),'dropped file: '+f.name);renderSuite()};r.readAsText(f);return}
+  var txt=e.dataTransfer.getData('text/plain')||e.dataTransfer.getData('text');
+  if(txt){addPlanetData(p.id,txt,'dropped text');renderSuite()}});
+ bindPlanetPanel();
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   if(MAP.pinch)MAP.zoom=clamp(MAP.zoom*(d/MAP.pinch),0.4,3);MAP.pinch=d}},{passive:false});
@@ -988,8 +1279,7 @@ function feedHTML(){
  var list=OC.state.feed.filter(function(e){return (!X.feedFilter[e.type])&&(!q||e.text.toLowerCase().indexOf(q)>-1)});
  return '<div class="sect">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
-  ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</
-'button>'}).join('')+
+  ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
   '<div class="meta">pause: <button id="feedPause" style="padding:4px 8px;font-size:10px">'+(X.feedPause?'▶ RESUME':'⏸ PAUSE')+'</button></div>'+
   OC.state.feed.slice(-120).reverse().map(function(e){
@@ -1199,8 +1489,24 @@ function renderSuite(){
 /* ── [BOOT] ── */
 ensureAgents();
 upgradeOriginals();
+readHookHash();
+SHIM_PLANETS.forEach(function(p){seedOrbit(p.id)});
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
+setInterval(function(){
+ SHIM_PLANETS.forEach(function(p){if(Math.random()<0.15)spawnArtifact(p.id)});
+ if(!X.greeted)X.greeted={};
+ OC.state.agents.forEach(function(a){
+  if(a.status==='idle'){
+   var key=a.id+'@'+a.planet;
+   if(!X.greeted[key]){X.greeted[key]=1;creatureMeet(a,a.planet)}
+  }});
+ /* docked visitors get resources ferried up by the creatures */
+ OC.state.agents.forEach(function(a){if(a.station&&a.status==='docked'&&Math.random()<0.5)creatureFerry(a,a.planet)});
+ /* harvest: one connected planet per tick, rotating — the universe keeps running */
+ var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
+ if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
+},30000);
 renderSuite();
 document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
