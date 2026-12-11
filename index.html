@@ -457,6 +457,7 @@ cv.addEventListener('click',function(e){
  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*(cv.width/r.width),my=(e.clientY-r.top)*(cv.height/r.height),hit=null;
  PLANETS.forEach(function(p){var pos=planetPos(p);if(Math.hypot(mx-pos.x,my-pos.y)<(p.orbit?26:36)*Math.max(S(),.6))hit=p});
  if(hit){state.selPlanet=hit.id;
+  if(window.OC7&&window.OC7.voice&&window.OC7.voice.describe)window.OC7.voice.tap(window.OC7.voice.describe.planet(hit.id));
   var crew=state.agents.filter(function(a){return a.planet===hit.id});
   var near=PLANETS.filter(function(p){return p.id!==hit.id}).map(function(p){var d=orbDist(hit.id,p.id);return{name:p.name,d:Math.round(d),t:transitTicks(d)}}).sort(function(a,b){return a.d-b.d}).slice(0,3);
   var inv=state.inv[hit.id]||{};
@@ -481,7 +482,7 @@ function renderAgents(){
  $('agentList').innerHTML='<div class="sect">ROSTER — '+state.agents.length+' UNITS</div>'+
   state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status;
-   return '<div class="card" data-id="'+a.id+'" data-speak="'+esc(a.name)+' — '+esc(st)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span class="st '+st+'">'+st.toUpperCase()+'</span></div>'+
+   return '<div class="card" data-id="'+a.id+'" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+esc(st)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span class="st '+st+'">'+st.toUpperCase()+'</span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(P[a.planet].name)+' · '+AUTON[a.autonomy]+'</div>'+
     '<div class="meta">⚙ '+esc(a.task)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
@@ -1182,7 +1183,7 @@ function fleetHTML(){
   var prog=Math.min(100,Math.round((f.progress||0)*100));
   var pass=(f.passengers||[]).map(function(pn){var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];return pa?esc(pa.name)+' ('+(pa.rank||'agent')+')':esc(pn)}).join(', ')||'—';
   var cargo=(f.cargo||[]).map(function(c){return c.kind==='product'?('📦 finished good: '+esc(c.name)+' ($'+c.price+')'):('⛏️ '+c.qty+'× '+esc(c.name)+' (raw, from '+esc(c.origin||'another planet')+')')}).join(' · ')||'empty';
-  return '<div class="card" data-speak="'+esc(shipName(f))+' — pilot '+esc(pilot.name)+' — fuel '+fuel+' percent — '+prog+' percent to '+esc(WORLD_NAME(f.to))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(shipName(f))+'</b>'+(f.escortOf?' · 🛡️ escort ship':'')+'</div>'+
+  return '<div class="card" data-speak-kind="ship" data-speak-id="'+esc(f.agent.id)+'" data-speak="'+esc(shipName(f))+' — pilot '+esc(pilot.name)+' — fuel '+fuel+' percent — '+prog+' percent to '+esc(WORLD_NAME(f.to))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(shipName(f))+'</b>'+(f.escortOf?' · 🛡️ escort ship':'')+'</div>'+
    '<div class="meta">👨‍✈️ Pilot: <b>'+esc(pilot.name)+'</b> ('+(pilot.rank||'agent')+(pilot.pilot?' · 🚀 trained pilot':'')+') · ⛽ Fuel: <b>'+fuel+'%</b> · 🧭 Destination: <b>'+esc(WORLD_NAME(f.to))+'</b> · '+Math.round(f.dist||0)+'u · '+f.needTicks+' ticks · ◉ '+f.cost+'</div>'+
    '<div class="meta">🧑‍🤝‍🧑 Aboard: '+pass+'</div>'+
    '<div class="meta">📦 Cargo bay: '+cargo+'</div>'+
@@ -1274,10 +1275,10 @@ function dashboardHTML(){
   var sst=ingestStatus(skey);
   var ssock=socketFor(skey);
   var sockLine='<div class="meta">🔌 Socket: <b>'+SOCKET_LABEL[ssock]+'</b>'+(sst.lastDeliveredBy?' · last feed via '+SOCKET_LABEL[sst.lastDeliveredBy]:'')+(sst.lastError?' · ⚠️ '+esc(sst.lastError):'')+(ssock==='relay'&&!X.relayUrl?' · Relay not deployed — falling back':'')+'</div>';
-  out+='<div class="card" data-speak="'+esc(st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing)+'" style="margin:4px 0"><div style="font-size:13px"><b>🛰️ '+esc(st.code)+'</b> <span style="font-size:11px;color:#888">'+esc(st.name)+'</span></div><div style="font-size:11px;margin-top:2px">'+ic+' <b>'+st.status.replace(/_/g,' ').toUpperCase()+'</b> — '+esc(st.doing)+'</div>'+sockLine+'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+(st.link?'<button class="btn" onclick="window.open(\''+st.link.replace(/'/g,'')+'\',\'_blank\')">🔗 OPEN</button>':'')+'<button class="btn" onclick="OC7.sayStation(\''+st.id+'\')">🔊 TELL ME</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'direct\');OC7.render()">🔌 DIRECT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'robot\');OC7.render()">🤖 ROBOT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'relay\');OC7.render()">📡 RELAY</button></div></div>'});
+  out+='<div class="card" data-speak-kind="station" data-speak-id="'+esc(st.id)+'" data-speak="'+esc(st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing)+'" style="margin:4px 0"><div style="font-size:13px"><b>🛰️ '+esc(st.code)+'</b> <span style="font-size:11px;color:#888">'+esc(st.name)+'</span></div><div style="font-size:11px;margin-top:2px">'+ic+' <b>'+st.status.replace(/_/g,' ').toUpperCase()+'</b> — '+esc(st.doing)+'</div>'+sockLine+'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+(st.link?'<button class="btn" onclick="window.open(\''+st.link.replace(/'/g,'')+'\',\'_blank\')">🔗 OPEN</button>':'')+'<button class="btn" onclick="OC7.sayStation(\''+st.id+'\')">🔊 TELL ME</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'direct\');OC7.render()">🔌 DIRECT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'robot\');OC7.render()">🤖 ROBOT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'relay\');OC7.render()">📡 RELAY</button></div></div>'});
  out+='<div style="margin-top:6px"><button class="btn" onclick="OC7.plugInSystem()">➕ PLUG IN A SYSTEM</button></div><div class="meta" style="margin-top:4px">Status is set by you and Ace — a command view, not a live wire. To make a station truly live, its system\'s API is wired in, one system at a time.</div>';
  return out}
-function sayStation(id){var st=stationById(id);if(!st)return;var t=st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;speak(t);log('sys','🔊 '+t)}
+function sayStation(id){var st=stationById(id);if(!st)return;var t=st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;speak(t,null,'tap');log('sys','🔊 '+t)}
 /* ===== BATCH 1 — SOVEREIGN TREATIES + MIRRORLEDGER + SWARM BOUNTIES ===== */
 function tickNow(){return (OC.state&&OC.state.tick)||0}
 /* ── [SOVEREIGN A2A TRADE TREATIES & AUTOMATED MEDIATION] ── */
@@ -1723,7 +1724,7 @@ function planetPanelHTML(){
  var sat=satellite(pid),sts=stations(pid),rls=relics(pid);
  var docked=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});
  var landed=OC.state.agents.filter(function(x){return x.planet===pid&&!x.station});
- return '<div class="sect" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
+ return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -1753,11 +1754,11 @@ function planetPanelHTML(){
   '<button style="padding:6px 9px;font-size:10px" id="pdScaleDown">－ REMOVE STATION</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdRelic">📦 LEAVE A RELIC HERE</button></div>'+
   '<div class="sect">📦 SPECIAL RELICS ON THIS PLANET ('+rls.length+' / cap '+RELIC_CAP+')</div>'+
-  (rls.length?rls.map(function(r){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(r.name)+'</b> — '+esc(r.type)+'</div><div class="meta">left by '+esc(r.leftBy)+' · '+new Date(r.at).toLocaleDateString()+'</div></div>'}).join(''):'<div class="empty">Nothing special here yet — a visitor can leave a relic.</div>')+
+  (rls.length?rls.map(function(r,i){return '<div class="card" data-speak-kind="relic" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(r.name)+'</b> — '+esc(r.type)+'</div><div class="meta">left by '+esc(r.leftBy)+' · '+new Date(r.at).toLocaleDateString()+'</div></div>'}).join(''):'<div class="empty">Nothing special here yet — a visitor can leave a relic.</div>')+
   '<div class="sect">👾 CREATURES ('+cr.length+' living here)</div>'+
-  (cr.length?cr.map(function(c){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty">No creatures yet.</div>')+
+  (cr.length?cr.map(function(c,i){return '<div class="card" data-speak-kind="creature" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty">No creatures yet.</div>')+
   '<div class="sect">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
-  (arts.length?arts.map(function(x){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
+  (arts.length?arts.map(function(x,i){return '<div class="card" data-speak-kind="artifact" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
   (isRemote(pid)?'<div class="sect">🚀 MISSIONS — hard to reach, rarely visited</div>'+
   '<div class="meta">This planet is far out — only Specialists and Commanders can reach it, and the trip costs Orbitals. The stuff here is special.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
@@ -1823,7 +1824,7 @@ function bindMap(){
   else MAP.offsets[MAP.drag.id]={x:MAP.drag.ox.x+(e.clientX-MAP.drag.sx)*sc()/MAP.zoom,y:MAP.drag.ox.y+(e.clientY-MAP.drag.sy)*sc()/MAP.zoom}});
  c.addEventListener('pointerup',function(e){
   if(MAP.drag&&!MAP.drag.moved){var p=mapHit(c,e);
-   if(p){X.selPlanet=p.id;renderSuite()}}
+   if(p){X.selPlanet=p.id;speak(DESCRIBE.planet(p.id),null,'tap');renderSuite()}}
   if(MAP.drag&&!MAP.drag.pan)SS('OC7_OFFSETS',MAP.offsets);
   MAP.drag=null});
  c.addEventListener('dragover',function(e){e.preventDefault()});
@@ -1973,7 +1974,7 @@ function pipelineHTML(){
   '<div class="meta">Every agent is on a planet for a reason. Every resource moves: taken → material → product → fulfilled → traded → harvested. Nothing sits still without a next step.</div>'+
   OC.state.agents.map(function(a){
    var st=agentStage(a);
-   return '<div class="card" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
+   return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
     '<div class="meta">WHY: '+esc(agentWhy(a))+'</div>'+
     '<div class="meta">NEXT ESCALATION: '+esc(st.next)+'</div>'+
     '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+a.id+'">⬆ ESCALATE — do the next step</button></div>'}).join('')}
@@ -2001,7 +2002,7 @@ function rosterHTML(){
   '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
-   return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
+   return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+memCardLine(a)+loreCardLine(a.name)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
@@ -2479,26 +2480,141 @@ function bindStorefront(){
 X.voiceOn=LS('OC7_VOICE',true);
 function saveVoice(){SS('OC7_VOICE',X.voiceOn)}
 (function(){var st=document.createElement('style');st.textContent='.speaking{outline:2px solid #C9A227 !important;outline-offset:2px;border-radius:8px;box-shadow:0 0 0 3px rgba(201,162,39,.35)}';document.head.appendChild(st)})();
-function speak(text,el){
+/* ── [TAP & TALK — VOICE QUEUE + TAPPABLE EVERYTHING — Dec 11, 2026. Two systems, one shared hook. (1) VOICE QUEUE: the old speak() cancelled whatever was playing, so last speaker won — a radio dispatch landing mid-tap cut the button's description off. Now exactly one utterance plays at a time: a tap cancels what is speaking and plays fully; a radio dispatch arriving while a tap (or anything) is speaking is QUEUED and drains in order when the tap ends (onend/onerror). A dispatch cut off by a tap is NOT re-spoken. cancel() is called ONLY by a tap and by the voice toggle — nothing else cancels speech. The queue lives in memory only (no localStorage key — a reload clears it, which is correct: a voice queue is not state). (2) TAPPABLE EVERYTHING: speakTextFor(el) composes a description from LIVE state at tap time — planet, station, agent, creature, artifact, relic, ship, ring — never a hardcoded string. Elements carry data-speak-kind + data-speak-id; a static data-speak stays as fallback. The Personas patch later changes only what the agent composer returns (persona line first, then the facts) through VOICE_OVERRIDES — no second hook, no second queue. Tapping never spends Orbitals, dispatches, travels, or changes state: speech describes the thing, it does not confirm an action. Red-team spec: ~/workspace/wardroom3-red-team-tap-talk.md] ── */
+var VOICE_Q={items:[],playing:null,tapSpeaking:false};
+var VOICE_SEQ=0;
+var VOICE_OVERRIDES={}; /* kind -> fn(id,el) — Personas registers 'agent' here; return text, or '' to fall through to DESCRIBE */
+function voicePlay(item){
+ item.seq=++VOICE_SEQ;
+ try{
+  var u=new SpeechSynthesisUtterance(item.text);
+  u.rate=1;u.pitch=1;
+  var el=item.el;
+  if(el)el.classList.add('speaking');
+  u.onend=function(){if(el)el.classList.remove('speaking');voiceDone(item)};
+  u.onerror=function(){if(el)el.classList.remove('speaking');voiceDone(item)};
+  VOICE_Q.playing=item;
+  window.speechSynthesis.speak(u);
+ }catch(e){voiceDone(item)}
+}
+function voiceDone(item){
+ if(!item||item.seq!==VOICE_SEQ)return; /* stale callback from an utterance a tap already cancelled */
+ if(VOICE_Q.playing===item)VOICE_Q.playing=null;
+ if(item.kind==='tap')VOICE_Q.tapSpeaking=false;
+ voiceDrain();
+}
+function voiceDrain(){
+ if(!X.voiceOn)return;
+ if(VOICE_Q.playing)return;
+ if(!('speechSynthesis' in window))return;
+ var next=VOICE_Q.items.shift();
+ if(!next)return;
+ voicePlay(next);
+}
+function speak(text,el,kind){
  if(!X.voiceOn||!text)return;
  if(!('speechSynthesis' in window))return;
- try{
-  window.speechSynthesis.cancel();
-  var clean=String(text).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-  if(!clean)return;
-  var u=new SpeechSynthesisUtterance(clean);
-  u.rate=1;u.pitch=1;
-  if(el){el.classList.add('speaking');u.onend=function(){el.classList.remove('speaking')};u.onerror=function(){el.classList.remove('speaking')}}
-  window.speechSynthesis.speak(u);
- }catch(e){}}
+ var clean=String(text).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ if(!clean)return;
+ if(kind==='tap'){
+  VOICE_SEQ++; /* invalidate any in-flight utterance callback before cancelling */
+  try{window.speechSynthesis.cancel()}catch(e){}
+  VOICE_Q.playing=null;VOICE_Q.tapSpeaking=true;
+  voicePlay({text:clean,el:el||null,kind:'tap'});
+ }else{
+  if(VOICE_Q.tapSpeaking||VOICE_Q.playing)VOICE_Q.items.push({text:clean,el:el||null,kind:'radio'});
+  else voicePlay({text:clean,el:el||null,kind:'radio'});
+ }
+}
+function speakTap(text,el){speak(text,el,'tap')}
+function speakRadio(text){speak(text,null,'radio')}
+function speakKindOf(el){
+ if(!el)return null;
+ var k=null;
+ try{k=el.getAttribute?el.getAttribute('data-speak-kind'):null}catch(e){}
+ if(!k&&el.dataset)k=el.dataset.speakKind||null;
+ return k||null}
+function speakIdOf(el){
+ if(!el)return null;
+ var v=null;
+ try{v=el.getAttribute?el.getAttribute('data-speak-id'):null}catch(e){}
+ if(!v&&el.dataset)v=el.dataset.speakId||null;
+ return v||null}
+/* DESCRIBE — one composer per kind, all generated from live state at tap time.
+   Personas patch hook: register VOICE_OVERRIDES.agent to prepend the persona line. */
+var DESCRIBE={
+ planet:function(pid){
+  var p=byId[pid];if(!p)return '';
+  var nv=natives(pid),pop=nativePop(pid),t=orbitTier(pid);
+  var dp=DUAL_PRODUCTS.filter(function(d){return d.planet===pid})[0];
+  var parts=[WORLD_NAME(pid)+' — '+(p.desc||'')];
+  parts.push('Natives: '+pop+', goodwill '+nv.goodwill+'.');
+  parts.push(dp?('Makes the '+dp.name+'.'):'No catalog product yet.');
+  parts.push('Socket: '+socketFor(pid)+'.');
+  parts.push('Orbit: '+t.name+', production times '+orbitBonus(pid).toFixed(2)+'.');
+  if(hasRing(pid))parts.push('Has a space ring.');
+  return parts.join(' ');
+ },
+ station:function(id){
+  var st=stationById(id);if(!st)return '';
+  return st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;
+ },
+ agent:function(id){
+  var a=agentById(id);
+  if(!a)a=OC.state.agents.filter(function(x){return x.name===id})[0];
+  if(!a)return '';
+  return a.name+' — '+(a.rank||'agent')+' — '+(a.job||a.role||'')+' — on '+WORLD_NAME(a.planet)+' — '+(a.blocked?'blocked':(a.status||'working'))+'.';
+ },
+ creature:function(id){
+  var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+  var cr=creatures(pid)[ix];if(!cr)return '';
+  return cr.name+' — a '+cr.kind+' on '+WORLD_NAME(pid)+'. Role: '+cr.role+'. Mood: '+cr.mood+'.';
+ },
+ artifact:function(id){
+  var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+  var x=artifacts(pid)[ix];if(!x)return '';
+  return x.name+' — '+x.rarity+' artifact on '+WORLD_NAME(pid)+', worth '+fmt(x.value)+(x.found?' — found by '+(x.foundBy||'someone')+'.':' — still hidden, hard to find.');
+ },
+ relic:function(id){
+  var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+  var r=relics(pid)[ix];if(!r)return '';
+  return r.name+' — a '+r.type+' relic on '+WORLD_NAME(pid)+', left by '+r.leftBy+'.';
+ },
+ ship:function(id){
+  var f=(OC.state.flights||[]).filter(function(x){return x.agent&&(x.agent.id===id||x.agent.name===id)})[0];
+  if(!f)return '';
+  var fuel=agentFuel(f.agent),prog=Math.min(100,Math.round((f.progress||0)*100));
+  return shipName(f)+' — pilot '+f.agent.name+' — fuel '+fuel+' percent — '+prog+' percent to '+WORLD_NAME(f.to)+'.';
+ },
+ ring:function(pid){
+  var t=orbitTier(pid);
+  return WORLD_NAME(pid)+' orbit — '+t.name+'. '+t.desc+' Production times '+orbitBonus(pid).toFixed(2)+'. Satellites '+sats(pid)+' of 3, stations '+stations(pid).length+' of 3, ring '+(hasRing(pid)?'built.':'not built yet.');
+ }
+};
+function speakTextFor(el){
+ if(!el)return '';
+ var kind=speakKindOf(el),id=speakIdOf(el);
+ if(kind&&id){
+  var ov=VOICE_OVERRIDES[kind];
+  if(ov){try{var t=ov(id,el);if(t)return t}catch(e){}}
+  var fn=DESCRIBE[kind];
+  if(fn){try{var d=fn(id);if(d)return d}catch(e){}}
+ }
+ return (el.dataset&&el.dataset.speak)||'';
+}
 function voiceToggle(){
  X.voiceOn=!X.voiceOn;saveVoice();
- if(!X.voiceOn&&('speechSynthesis' in window))try{window.speechSynthesis.cancel()}catch(e){}
+ if(!X.voiceOn){
+  VOICE_SEQ++;
+  VOICE_Q.items=[];VOICE_Q.playing=null;VOICE_Q.tapSpeaking=false;
+  if('speechSynthesis' in window)try{window.speechSynthesis.cancel()}catch(e){}}
  var vb=$('voiceBtn');if(vb)vb.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
  return X.voiceOn}
 document.addEventListener('click',function(e){
- var t=e.target&&e.target.closest?e.target.closest('[data-speak]'):null;
- if(t&&t.dataset&&t.dataset.speak)speak(t.dataset.speak,t)});
+ var t=e.target&&e.target.closest?e.target.closest('[data-speak],[data-speak-kind]'):null;
+ if(!t)return;
+ var txt=speakTextFor(t);
+ if(txt)speak(txt,t,'tap')});
 /* ── [DELIVERABLE AUDIT — "Audit the generated deliverables across all agents. If any output underperforms, equip the responsible agents with the tools and resources needed to ensure proper execution and quality outputs." Runs on every product, scores it, and fixes the weak ones.] ── */
 function qualityCheck(p){
  var issues=[],score=0;
@@ -2925,7 +3041,7 @@ function orbitHTML(pid){
  var tierIx=hasRing(pid)?4:stations(pid).length>=2?3:stations(pid).length>=1?2:sats(pid)>=2?1:0;
  return '<div class="sect">🚀 ORBITAL ESCALATION — from a satellite to a space ring</div>'+
   constructionHTML(pid)+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
+  '<div class="card" data-speak-kind="ring" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
   '<div class="meta">'+t.desc+'</div>'+
   '<div class="meta">Ladder: '+ladder.map(function(l,i){return i===tierIx?'<b>'+l+'</b>':l}).join(' → ')+'</div>'+
   '<div class="meta">👾 Orbital Crew (trained natives): <b>'+crew(pid)+'/'+crewCapacity(pid)+'</b> — Crew +5%, Soldier +10%, Officer +15% production each, and they cut the fuel cost of coming here. They only train when goodwill is 70+ (now '+natives(pid).goodwill+'). Over-mining a planet locks you out of training — the fastest path to a ring is to be a good partner, not a strip-miner.</div>'+
@@ -4063,8 +4179,8 @@ function radioDispatch(kind,text){
 function radioToggle(){X.radio.enabled=!X.radio.enabled;saveRadio();log('sys','📻 Radio '+(X.radio.enabled?'ON — dispatches will be spoken as they happen.':'OFF — dispatches are logged, not spoken.'));return X.radio.enabled}
 function radioReadLatest(){
  var last=X.radio.dispatches.slice(0,3).reverse();
- if(!last.length){speak('No dispatches yet. The radio is quiet.');return}
- speak('Latest dispatches. '+last.map(function(d,i){return (i+1)+'. '+d.text}).join(' '))}
+ if(!last.length){speak('No dispatches yet. The radio is quiet.',null,'tap');return}
+ speak('Latest dispatches. '+last.map(function(d,i){return (i+1)+'. '+d.text}).join(' '),null,'tap')}
 function radioHTML(){
  var list=X.radio.dispatches||[];
  var br=X.breakers||{};
@@ -4311,8 +4427,8 @@ function loreHTML(){
 }
 function loreReadLatest(){
  var e=X.lore.entries[0];
- if(!e){speak('No lore yet. The fleet has no shared history to read.');return}
- speak('Latest lore. '+e.text.replace(/<[^>]+>/g,' '));
+ if(!e){speak('No lore yet. The fleet has no shared history to read.',null,'tap');return}
+ speak('Latest lore. '+e.text.replace(/<[^>]+>/g,' '),null,'tap');
 }
 function loreTick(){
  var t=tickNow();
@@ -4561,6 +4677,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  trade:tradeResource,products:{generateSync:generateDualProductSync},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
+ voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,on:function(){return X.voiceOn}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
