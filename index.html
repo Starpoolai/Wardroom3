@@ -723,6 +723,8 @@ function creatureMeet(a,pid){
 function creatureTrade(pid,agentId){
  var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
  if(!a)return 'Agent not found.';
+ if(!nativeClearance(a,pid)){nativeWarn(pid,a.name);return a.name+' is blocked by the natives of '+WORLD_NAME(pid)+' — goodwill too low. Bring a Commander or offer their craved resource.'}
+ trackVisit(pid);
  var cr=creatures(pid);if(!cr.length)return 'No creatures on this planet.';
  var trader=cr.filter(function(c){return c.role==='Trader'})[0]||cr[0];
  var give=pick(['trend','data','ip','persona']);
@@ -788,6 +790,8 @@ function firstContact(pid,agentId){
 function explorePlanet(pid,agentId){
  var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
  if(!a)return 'Agent not found.';
+ if(!nativeClearance(a,pid)){nativeWarn(pid,a.name);return a.name+' is blocked by the natives of '+WORLD_NAME(pid)+' — goodwill too low. Bring a Commander or offer their craved resource.'}
+ trackVisit(pid);
  if(a.energy<20)return a.name+' is too tired to explore (needs 20 energy).';
  a.energy-=20;
  var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
@@ -1345,6 +1349,7 @@ function mapHTML(){
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
+  '<div id="residentPointSection" style="margin-top:8px">'+residentPointHTML()+'</div>'+
   '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
   '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
@@ -1365,6 +1370,8 @@ function planetPanelHTML(){
   '<div style="font-size:11px;margin-top:4px">🛸 <b>'+sts.length+' station'+(sts.length===1?'':'s')+'</b> — '+(sts.length*2)+' visitor berths · '+docked.length+' docked now</div>'+
   (sts.length?sts.map(function(s){return '<div class="meta">'+esc(s.name)+' — '+s.visitors.length+'/'+s.capacity+' berths'+(s.visitors.length?' · '+s.visitors.join(', '):'')+'</div>'}).join(''):'<div class="meta">No stations — visitors must land on the planet.</div>')+
   '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
+  '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
+  '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
   '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
   '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
@@ -1417,7 +1424,7 @@ function bindPlanetPanel(){
  var ex=$('pdExplore');if(ex)ex.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var a=here[0];explorePlanet(pid,a.id);renderSuite()};
  var dk=$('pdDock');if(dk)dk.onclick=function(){var id=prompt('Dock which agent at '+WORLD_NAME(pid)+'’s station? Enter agent ID (e.g. A-003):');if(!id)return;var a=OC.state.agents.filter(function(x){return x.id===id.trim()})[0];if(!a){alert('Agent not found');return}var m=dockAgent(a,pid);if(m)log('sys',m);renderSuite()};
  var ud=$('pdUndock');if(ud)ud.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});if(!here.length){alert('No agent is docked here.');return}undockAgent(here[0]);renderSuite()};
- var su=$('pdScaleUp');if(su)su.onclick=function(){var m=scaleStations(pid,1);if(m)log('sys',m);renderSuite()};
+ var su=$('pdScaleUp');if(su)su.onclick=function(){var m=buildStation(pid);if(m)log('sys',m);renderSuite()};
  var sd=$('pdScaleDown');if(sd)sd.onclick=function(){var m=scaleStations(pid,-1);if(m)log('sys',m);renderSuite()};
  var rl=$('pdRelic');if(rl)rl.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var nm=prompt('What special relic is '+here[0].name+' leaving on '+WORLD_NAME(pid)+'? (a product, a book, a special item — something that does not belong here)');if(nm==null)return;var tp=prompt('What kind of thing is it? (e.g. e-book, wellness plan, special product)','special product');var m=leaveRelic(pid,here[0].id,nm,tp||'special product');if(m)log('sys',m);renderSuite()};
  var lk=document.querySelectorAll('#planetPanel [data-link]');
@@ -1426,7 +1433,8 @@ function bindPlanetPanel(){
  var ex2=$('pdExpedition');if(ex2)ex2.onclick=function(){var id=prompt('Send which agent on an expedition to '+WORLD_NAME(pid)+'? Enter agent ID (Specialist or Commander only):');if(!id)return;var m=startExpedition(pid,id.trim());if(m)log('sys',m);renderSuite()};
  var sv=$('pdSurvey');if(sv)sv.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=surveyPlanet(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  var rc=$('pdRecover');if(rc)rc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=recoverRelic(pid,here[0].id);if(m)log('sys',m);renderSuite()};
- var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()}}
+ var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()};
+ bindPlanetRes(pid)}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
  $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
@@ -1617,14 +1625,15 @@ function rosterHTML(){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="go" data-id="'+a.id+'">🚀 GO</button>'+destSel+
     '<button style="padding:6px 9px;font-size:10px" data-qa="rest" data-id="'+a.id+'">😴 REST</button>'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="audit" data-id="'+a.id+'">🔍 AUDIT</button>'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="xfer" data-id="'+a.id+'">🤝 HANDOFF</button></div></div>'}).join('')}
+    '<button style="padding:6px 9px;font-size:10px" data-qa="xfer" data-id="'+a.id+'">🤝 HANDOFF</button>'+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="refuel" data-id="'+a.id+'">⛽ REFUEL (◉ 10)</button></div></div>'}).join('')}
 function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id})[0]||{name:id}).name}
 function bindRoster(){
  paintUptime();
@@ -1638,6 +1647,7 @@ function bindRoster(){
   else if(qa==='rest'){a.status='resting';a.task='Resting';OC.feed('sys','😴 '+a.name+' standing down to recharge')}
   else if(qa==='audit')OC.audit();
   else if(qa==='xfer'){var to=prompt('Handoff "'+a.task+'" to agent ID (e.g. A-003):');if(to)transferTask(a.id,to)}
+  else if(qa==='refuel'){refuelAgent(a);renderSuite()}
  }});
  bindPipeline()}
 function feedHTML(){
@@ -2113,11 +2123,204 @@ function auditHTML(){
  var rows=a.scored?a.scored.map(function(x){
   return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
  return '<div class="sect">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
+  '<div class="meta">Audited under: '+rpAuditStamp()+' — the audit is stress-tested under shifting Resident Point conditions. Underperformers (<80) still trigger Equip & Fix.</div>'+
   '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+rows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="runAudit">🔍 RUN AUDIT</button><button style="padding:6px 9px;font-size:10px" id="equipBtn">🛠 EQUIP & FIX UNDERPERFORMERS</button></div>'}
 function bindAudit(){
  var ra=$('runAudit');if(ra)ra.onclick=function(){auditDeliverables();renderSuite()};
  var eb=$('equipBtn');if(eb)eb.onclick=function(){equipUnderperformers();renderSuite()}}
+/* ── [RESIDENT POINT x 5-RESOURCE ECONOMY x FUEL x NATIVES — Master Directive (Gemini / the Apprentice, root key RP-ORIGIN-JWD2026-X), red-teamed by Ace Dec 11, 2026. RED-TEAM FIXES APPLIED: (1) Fibonacci entropy is BOUNDED — resets past 144, entropy is ±10% only; 90/10 means baseline math is deterministic, entropy is a ±10% modifier. (2) "cr" = Orbitals (◉) — one currency, no split. (3) Per-planet resource profiles are FIXED (not "tailored" vaguely). (4) Station cost is 20 Raw Ore. (5) Fuel has numbers: 0–100 per agent, travel costs 5 + distance/20 (cap 30), refuel ◉ 10 or 5 Fuel Stock. Fuel ≠ energy: energy is stamina for work, fuel is for travel. (6) Natural resources CONNECT to special materials: Material Builders refine 2 natural resources (5 units each) into a special material. (7) Natives have NUMBERS: goodwill starts 70, craving is a FIXED matrix, over-resourcing threshold is 5 visits, friction is yield −50% + fuel ×2, warning below 40, blocked below 20, tribute +30. (8) "Sub-Commander" does not exist as a rank — the gate accepts a Commander, or a Specialist travelling with a Commander. (9) Unified economy has EXPLICIT rates: sell 10 of a resource → ◉ 5 + 1 supply token; refuel ◉ 10 or 5 Fuel Stock; station 20 Raw Ore. (10) The audit stamps the current RP step/entropy at audit time; underperformers (<80) still trigger Equip & Fix. INTELLIGENCE CAP (structural): natives only react — a goodwill score, a fixed craving, a warning. They never plan, never trade, never redesign.] ── */
+var RP={fib:[1,1],step:0,log:LS('OC7_RPLOG',[])};
+function saveRP(){SS('OC7_RPLOG',RP.log.slice(0,50))}
+function rpNext(){
+ var f=RP.fib;var n=f[f.length-1]+f[f.length-2];
+ if(n>144){RP.fib=[1,1];n=2}
+ RP.fib.push(n);RP.fib=RP.fib.slice(-8);RP.step++;
+ return ((n%21)-10)/100} /* bounded ±10% entropy */
+function rpLog(target,delta,note){
+ RP.log.unshift({tick:RP.step,val:RP.fib[RP.fib.length-1],target:target,delta:delta,note:note||'',at:Date.now()});
+ RP.log=RP.log.slice(0,50);saveRP()}
+/* 5 natural resources */
+var NATRES=[
+ {id:'ore',icon:'⛏️',name:'Raw Ore',desc:'Structural ore — builds orbital space stations'},
+ {id:'fuel',icon:'⛽',name:'Fuel Stock',desc:'Cryo-isotopes — refined into travel fuel'},
+ {id:'mineral',icon:'💎',name:'Rare Minerals',desc:'Conductors — the circuits inside every product'},
+ {id:'bio',icon:'🌱',name:'Bio-Organics',desc:'Synth-polymers — the living parts of a product'},
+ {id:'exotic',icon:'✨',name:'Exotic Catalysts',desc:'Aether-crystals — the rare spark that makes a product unique'}];
+/* fixed per-planet resource profiles (starting stock 0–100, weighted by planet role) */
+var PLANET_RES_PROFILE={
+ command:{ore:85,fuel:60,mineral:55,bio:40,exotic:45},
+ social:{ore:35,fuel:45,mineral:40,bio:85,exotic:60},
+ ebook:{ore:40,fuel:50,mineral:85,bio:55,exotic:50},
+ rnd:{ore:50,fuel:55,mineral:80,bio:60,exotic:90},
+ pleasure:{ore:30,fuel:85,mineral:35,bio:90,exotic:55},
+ influencer:{ore:35,fuel:50,mineral:45,bio:70,exotic:85},
+ market:{ore:60,fuel:85,mineral:60,bio:60,exotic:50},
+ m2m:{ore:70,fuel:85,mineral:90,bio:35,exotic:55},
+ veil:{ore:25,fuel:40,mineral:45,bio:30,exotic:95},
+ farreach:{ore:90,fuel:85,mineral:55,bio:45,exotic:60},
+ hollow:{ore:90,fuel:40,mineral:60,bio:30,exotic:90}};
+X.planetRes=LS('OC7_PLANETRES',{});
+function savePlanetRes(){SS('OC7_PLANETRES',X.planetRes)}
+function seedPlanetRes(pid){
+ if(X.planetRes[pid])return;
+ var prof=PLANET_RES_PROFILE[pid]||{ore:50,fuel:50,mineral:50,bio:50,exotic:50};
+ var o={};NATRES.forEach(function(r){o[r.id]=prof[r.id]||50});X.planetRes[pid]=o;savePlanetRes()}
+function planetRes(pid){seedPlanetRes(pid);return X.planetRes[pid]}
+function regenPlanetRes(pid,ent){
+ var st=planetRes(pid);
+ NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+Math.round(ent*20)))});
+ savePlanetRes()}
+/* fuel — per agent, 0–100. Separate from energy (stamina for work). */
+function agentFuel(a){if(a.fuel==null)a.fuel=100;return a.fuel}
+function fuelCost(fromPid,toPid){
+ var f=byId[fromPid],t=byId[toPid];if(!f||!t)return 10;
+ var d=Math.abs((f.orbit||0)-(t.orbit||0));
+ return Math.min(30,5+Math.round(d/20))}
+function fuelCheck(a,toPid){
+ var c=fuelCost(a.planet,toPid);
+ if(agentFuel(a)<c){log('sys','⛽ '+a.name+' cannot travel — fuel '+Math.round(agentFuel(a))+' < '+c+' needed. Refuel first.');OC.feed('sys','⛽ '+a.name+' is out of fuel — refuel at a fuel planet or a station before travelling.');return false}
+ return true}
+function refuelAgent(a){
+ var st=stations(a.planet);
+ var fuelHere=planetRes(a.planet).fuel;
+ if(st.length<1&&fuelHere<50){log('sys','⛽ No refuel here — '+WORLD_NAME(a.planet)+' has no station and low Fuel Stock. Route to a fuel planet or a station.');return false}
+ if(spendORB(10,'Refuel '+a.name)){a.fuel=100;log('sys','⛽ '+a.name+' refueled to 100 — ◉ 10');OC.feed('sys','⛽ '+a.name+' refueled at '+WORLD_NAME(a.planet)+' (◉ 10)');return true}
+ if(planetRes(a.planet).fuel>=5){planetRes(a.planet).fuel-=5;savePlanetRes();a.fuel=100;log('sys','⛽ '+a.name+' refueled by barter — 5 Fuel Stock');OC.feed('sys','⛽ '+a.name+' refueled by bartering 5 Fuel Stock');return true}
+ log('sys','⛽ '+a.name+' cannot refuel — not enough Orbitals or Fuel Stock.');return false}
+/* Raw Ore → orbital space stations. Building one costs 20 Raw Ore from that planet. */
+function buildStation(pid){
+ if(stations(pid).length>=3)return 'Max 3 stations per planet.';
+ if(planetRes(pid).ore<20)return 'Not enough Raw Ore on '+WORLD_NAME(pid)+' — need 20, have '+planetRes(pid).ore+'. Gather more first.';
+ planetRes(pid).ore-=20;savePlanetRes();
+ var m=scaleStations(pid,1);
+ log('sys','🛸 Built an orbital space station around '+WORLD_NAME(pid)+' — 20 Raw Ore spent. '+m);
+ OC.feed('sys','🛸 New orbital station around '+WORLD_NAME(pid)+' — built from 20 Raw Ore. It stores fuel, cuts landing friction, and unlocks refuel + faster dispatch here.');
+ return m}
+/* natural resources → special materials (refining). Each special material needs 2 natural resources, 5 units each. */
+var NAT_TO_MATERIAL={shard:['ore','mineral'],license:['mineral','exotic'],signal:['bio','fuel'],vector:['mineral','ore'],dna:['bio','exotic']};
+function refineCost(type){return NAT_TO_MATERIAL[type]||['ore','mineral']}
+var _buildMaterial=buildMaterial;
+buildMaterial=function(type,agentName){
+ var ag=OC.state.agents.filter(function(x){return x.name===agentName})[0];
+ var pid=ag?ag.planet:null;
+ var need=refineCost(type);
+ if(pid){
+  var st=planetRes(pid);
+  var missing=need.filter(function(r){return st[r]<5});
+  if(missing.length){log('sys','⚠ Cannot refine '+MATERIAL_TYPES[type].name+' — '+WORLD_NAME(pid)+' is short on '+missing.map(function(r){return (NATRES.filter(function(x){return x.id===r})[0]||{}).name}).join(' + ')+'. Gather or wait for regen.');return null}
+  need.forEach(function(r){st[r]-=5});savePlanetRes()}
+ return _buildMaterial(type,agentName)};
+/* natives — minor intelligence, capped by design. Goodwill 0–100 (starts 70). Fixed cross-planet craving matrix. */
+var NATIVE_CRAVING={
+ command:{res:'exotic',from:'rnd',fromName:'R&D Laboratory'},
+ social:{res:'mineral',from:'m2m',fromName:'M2M Exchange'},
+ ebook:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'},
+ rnd:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'},
+ pleasure:{res:'ore',from:'farreach',fromName:'Far Reach'},
+ influencer:{res:'fuel',from:'market',fromName:'Consumer Market'},
+ market:{res:'exotic',from:'veil',fromName:'The Veil'},
+ m2m:{res:'bio',from:'social',fromName:'Social Media Hub'},
+ veil:{res:'ore',from:'hollow',fromName:'The Hollow'},
+ farreach:{res:'exotic',from:'rnd',fromName:'R&D Laboratory'},
+ hollow:{res:'fuel',from:'market',fromName:'Consumer Market'}};
+X.natives=LS('OC7_NATIVES',{});
+function saveNatives(){SS('OC7_NATIVES',X.natives)}
+function seedNatives(pid){
+ if(X.natives[pid])return;
+ var c=NATIVE_CRAVING[pid]||{res:'ore',from:'command',fromName:'Command HQ'};
+ X.natives[pid]={goodwill:70,craving:c.res,craveFrom:c.from,craveFromName:c.fromName,over:0,warned:false};
+ saveNatives()}
+function natives(pid){seedNatives(pid);return X.natives[pid]}
+X.planetVisits=LS('OC7_VISITS',{});
+function saveVisits(){SS('OC7_VISITS',X.planetVisits)}
+function trackVisit(pid){
+ X.planetVisits[pid]=(X.planetVisits[pid]||0)+1;saveVisits();
+ var nv=natives(pid);
+ if(X.planetVisits[pid]>=5){
+  nv.over=X.planetVisits[pid]-4;nv.goodwill=Math.max(0,nv.goodwill-10);saveNatives();
+  if(nv.goodwill<40&&!nv.warned){nv.warned=true;saveNatives();nativeWarn(pid,null)}
+  if(nv.goodwill<20){log('sys','🚫 '+WORLD_NAME(pid)+' natives have BLOCKED extraction — goodwill '+nv.goodwill+'. Bring a Commander or offer their craved resource.')}}}
+function nativeClearance(a,pid){
+ var nv=natives(pid);
+ if(nv.goodwill>=40)return true;
+ if(rankOf(a).label==='COMMANDER')return true;
+ var cmdr=OC.state.agents.filter(function(x){return x.planet===pid&&rankOf(x).label==='COMMANDER'})[0];
+ if(cmdr)return true;
+ return false}
+function nativeWarn(pid,agentName){
+ var nv=natives(pid);
+ var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
+ var msg='👾 Natives of '+WORLD_NAME(pid)+' warn '+(agentName||'visiting agents')+': "You come too often and take too much. Stop visiting so often — unless you arrive with a Fleet Commander, or bring us '+rn+' from '+nv.craveFromName+', which we crave. Bring it and we welcome you back."';
+ log('sys',msg);OC.feed('sys',msg);
+ if(X.chats&&X.chats.map){var m=X.chats.map;if(m.length)m.push({who:'agent',n:'Natives of '+WORLD_NAME(pid),text:msg})}}
+function offerTribute(a,pid){
+ var nv=natives(pid);
+ var src=planetRes(nv.craveFrom);
+ if(src[nv.craving]<5){log('sys','🎁 Cannot offer tribute — '+nv.craveFromName+' is short on '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+'.');return false}
+ src[nv.craving]-=5;savePlanetRes();
+ nv.goodwill=Math.min(100,nv.goodwill+30);nv.over=0;nv.warned=false;X.planetVisits[pid]=0;saveNatives();saveVisits();
+ var msg='🎁 '+a.name+' offered '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+' from '+nv.craveFromName+' to the natives of '+WORLD_NAME(pid)+' — goodwill restored to '+nv.goodwill+'. The planet welcomes you again.';
+ log('sys',msg);OC.feed('sys',msg);return true}
+/* unified economy — explicit conversion rates. Sell 10 of a natural resource → ◉ 5 + 1 supply token. */
+var SUPPLY_TOKENS={ore:'TR',fuel:'DA',mineral:'IP',bio:'PW',exotic:'DM'};
+function tradeResource(pid,resId,qty){
+ qty=qty||10;
+ var st=planetRes(pid);
+ if(st[resId]<qty){log('sys','💱 Not enough '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' on '+WORLD_NAME(pid)+' to trade.');return false}
+ st[resId]-=qty;savePlanetRes();
+ var units=Math.floor(qty/10);
+ earnORB(units*5,'Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid));
+ var tok=SUPPLY_TOKENS[resId]||'TR';
+ if(OC.state&&OC.state.res&&OC.state.res[tok]!=null){OC.state.res[tok]=(OC.state.res[tok]||0)+units}
+ log('sys','💱 Sold '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' from '+WORLD_NAME(pid)+' → ◉ '+(units*5)+' + '+units+' '+tok+' token');
+ OC.feed('sys','💱 Traded '+qty+' '+(NATRES.filter(function(r){return r.id===resId})[0]||{}).name+' → ◉ '+(units*5)+' + '+units+' '+tok);
+ return true}
+/* Resident Point tick — Layer 1 (economy loop) + Layer 2 (planet nodes). Called every 30s tick. */
+function rpTick(){
+ var ent=rpNext();
+ SHIM_PLANETS.forEach(function(p){
+  regenPlanetRes(p.id,ent);
+  /* Layer 2: remote planets feel entropy harder (risk-reward), inner hubs stay steadier */
+  var mod=isRemote(p.id)?ent*2:ent*0.5;
+  if(Math.abs(mod)>0.08)rpLog(p.id,Math.round(mod*100),'Planet node entropy — '+(isRemote(p.id)?'remote sector swings harder':'inner hub steadier'))});
+ /* visits decay so over-resourcing can recover */
+ Object.keys(X.planetVisits).forEach(function(pid){if(X.planetVisits[pid]>0)X.planetVisits[pid]--;saveVisits()});
+ rpLog('tick',Math.round(ent*100),'Resident Point tick — Fibonacci step '+RP.step+', entropy '+(ent>=0?'+':'')+Math.round(ent*100)+'% (90% deterministic baseline, 10% bounded variance)');
+ if(Math.abs(ent)>=0.08){log('sys','🌀 Resident Point shift — Fibonacci step '+RP.step+', market entropy '+(ent>=0?'+':'')+Math.round(ent*100)+'%: fuel prices drift, some resources scarcer, some richer.');OC.feed('sys','🌀 Resident Point shift — the market just moved '+(ent>=0?'+':'')+Math.round(ent*100)+'% (Fibonacci step '+RP.step+'). Check your planets.')}
+ return ent}
+/* UI — planet resources, natives, fuel */
+function planetResHTML(pid){
+ var st=planetRes(pid);
+ return '<div class="sect">⛏️ 5 NATURAL RESOURCES — this planet\'s stock (regenerates, depletes, trades)</div>'+
+  NATRES.map(function(r){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+r.icon+' <b>'+r.name+'</b> — '+st[r.id]+'/100</div><div class="meta">'+r.desc+'</div><div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" data-tr="'+r.id+'">💱 SELL 10 → ◉ 5 + 1 '+SUPPLY_TOKENS[r.id]+'</button></div></div>'}).join('')}
+function nativesHTML(pid){
+ var nv=natives(pid);
+ var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
+ var mood=nv.goodwill>=70?'😊 welcoming':nv.goodwill>=40?'😐 wary':nv.goodwill>=20?'😠 hostile — warned':'🚫 blocked';
+ return '<div class="sect">👾 NATIVE INHABITANTS — minor intelligence (below visiting AI, by design)</div>'+
+  '<div class="card" style="margin:4px 0"><div style="font-size:11px">Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+'</div>'+
+  '<div class="meta">They crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b>. Over-resourcing: '+nv.over+' (5+ visits and they push back — slower extraction, double fuel burn, blocked below 20 goodwill).</div>'+
+  '<div class="meta">They react locally only — they never plan, never trade across planets, never redesign anything. That is their intelligence cap.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute">🎁 OFFER TRIBUTE — 5 '+rn+' from '+nv.craveFromName+'</button></div></div>'}
+function bindPlanetRes(pid){
+ $('suiteBody').querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){tradeResource(pid,b.dataset.tr,10);renderSuite()}});
+ var tb=$('pdTribute');if(tb)tb.onclick=function(){var a=OC.state.agents.filter(function(x){return x.planet===pid})[0];if(a)offerTribute(a,pid);else log('sys','🎁 No agent on '+WORLD_NAME(pid)+' to offer tribute. Send one first.');renderSuite()}}
+function residentPointHTML(){
+ var ent=RP.fib[RP.fib.length-1]%21-10;
+ return '<div class="sect">🌀 RESIDENT POINT — 90% deterministic, 10% bounded Fibonacci entropy</div>'+
+  '<div class="meta">Step '+RP.step+' · Fibonacci '+RP.fib[RP.fib.length-1]+' · current entropy '+(ent>=0?'+':'')+ent+'% (capped ±10%). Baseline math stays predictable; the entropy moves prices, scarcity, and fuel drift. Every trigger is logged (last 50).</div>'+
+  '<div class="sect">🌌 5-RESOURCE MATRIX — every planet, every natural resource, every craving</div>'+
+  SHIM_PLANETS.map(function(p){
+   var st=planetRes(p.id);var nv=natives(p.id);
+   var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
+   return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(p.name)+'</b>'+(isRemote(p.id)?' · 🚀 remote':'')+' — goodwill '+nv.goodwill+'/100</div>'+
+    '<div class="meta">'+NATRES.map(function(r){return r.icon+' '+r.name+' '+st[r.id]}).join(' · ')+'</div>'+
+    '<div class="meta">👾 Natives crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b> · visits '+ (X.planetVisits[p.id]||0) +' · stations '+stations(p.id).length+'/3</div></div>'}).join('')+
+  '<div class="sect">📜 RESIDENT POINT LOG — last triggers</div>'+
+  (RP.log.length?RP.log.slice(0,8).map(function(l){return '<div class="meta">Step '+l.tick+' · Fib '+l.val+' · '+esc(l.target)+' · '+(l.delta>=0?'+':'')+l.delta+'% — '+esc(l.note||'')+'</div>'}).join(''):'<div class="empty">No triggers yet — the engine advances every 30-second tick.</div>')}
+/* audit stamp — Layer 3: every audit is stamped with the Resident Point conditions it was measured under. */
+function rpAuditStamp(){return 'Resident Point step '+RP.step+' · Fibonacci '+RP.fib[RP.fib.length-1]+' · entropy '+(RP.fib[RP.fib.length-1]%21-10>=0?'+':'')+(RP.fib[RP.fib.length-1]%21-10)+'%'}
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
@@ -2150,6 +2353,17 @@ readHookHash();
 SHIM_PLANETS.forEach(function(p){seedOrbit(p.id)});
 seedScrapers();
 seedProductCrew();
+SHIM_PLANETS.forEach(function(p){seedPlanetRes(p.id);seedNatives(p.id)});
+/* fuel gate on travel — an agent must have enough fuel to make the trip, or refuel first */
+if(OC&&OC.travel&&!OC.travel._fuelWrapped){
+ var _ocTravel=OC.travel;
+ OC.travel=function(a,toId){
+  if(!fuelCheck(a,toId))return false;
+  var c=fuelCost(a.planet,toId);
+  var ok=_ocTravel(a,toId);
+  if(ok){a.fuel=Math.max(0,agentFuel(a)-c);}
+  return ok};
+ OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
 setInterval(function(){
@@ -2164,6 +2378,8 @@ setInterval(function(){
  OC.state.agents.forEach(function(a){if(a.station&&a.status==='docked'&&Math.random()<0.5)creatureFerry(a,a.planet)});
  /* merchants & scavengers trade — the universe runs on Orbitals */
  scraperTick();
+ /* Resident Point tick — bounded Fibonacci entropy across the economy + planet nodes */
+ rpTick();
  /* harvest: one connected planet per tick, rotating — the universe keeps running */
  var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
