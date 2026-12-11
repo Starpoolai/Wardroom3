@@ -717,6 +717,7 @@ function creatureMeet(a,pid){
  var amt=1+Math.floor(Math.random()*3);
  try{OC.economy.invAdd(pid,give,amt)}catch(e){}
  var msg=greet.emoji+' '+greet.name+' the '+greet.kind+' ('+greet.role+') greets '+a.name+' on '+WORLD_NAME(pid)+' — the creatures hand over '+amt+'× '+give+' and offer to trade.';
+ rememberAgent(pid,a.name,'was greeted by the creatures');
  log('sys',msg);OC.feed('sys',msg);
  return msg}
 /* trade: visitor gives data, creatures give resources + credits */
@@ -734,6 +735,7 @@ function creatureTrade(pid,agentId){
  OC.state.credits+=pay;
  addPlanetData(pid,'Trade note from '+a.name+': visitors pay '+fmt(pay)+' for '+amt+'× '+give+' on '+WORLD_NAME(pid)+'.','creature trade');
  var msg='🤝 '+trader.emoji+' '+trader.name+' traded with '+a.name+' — '+amt+'× '+give+' harvested for the visitor, '+fmt(pay)+' earned. The planet keeps a trade note in its database.';
+ rememberAgent(pid,a.name,'traded with the creatures');
  log('sys',msg);OC.feed('sys',msg);return msg}
 /* ── [MISSIONS — new task types for the hard-to-reach planets] ── */
 function isRemote(pid){return !!(byId[pid]&&byId[pid].remote)}
@@ -795,8 +797,8 @@ function explorePlanet(pid,agentId){
  if(a.energy<20)return a.name+' is too tired to explore (needs 20 energy).';
  a.energy-=20;
  var scouts=creatures(pid).filter(function(c){return c.role==='Scout'}).length;
- /* Seers (The Veil natives) know where things hide — artifacts are +10% easier to find, scaled by their Influence */
- var chance=0.12+scouts*0.08+(pid==='veil'?0.10*abilityStrength('veil'):0);
+ /* Seers (The Veil natives) know where things hide — artifacts are +10% easier to find, scaled by their Influence. Watch natives add +5% each. */
+ var chance=0.12+scouts*0.08+(pid==='veil'?0.10*abilityStrength('veil'):0)+watchBonus(pid);
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  var msg;
  if(hidden.length&&Math.random()<chance){
@@ -806,8 +808,9 @@ function explorePlanet(pid,agentId){
  }else{
   msg='🔍 '+a.name+' searched '+WORLD_NAME(pid)+' for artifacts… nothing this time. The planet keeps its secrets. ('+Math.round(chance*100)+'% find chance'+(scouts?' — '+scouts+' Scout'+(scouts>1?'s':'')+' helping':'')+')';
  }
- log('sys',msg);OC.feed('sys',msg);return msg}
-/* ── [SATELLITES, SPACE STATIONS & VISITOR RELICS — orbit, dock, leave special stuff] ── */
+ log('sys',msg);OC.feed('sys',msg);
+ rememberAgent(pid,a.name,'explored '+WORLD_NAME(pid)+' for artifacts');
+ return msg}
 X.satellites=LS('OC7_SATELLITES',{});X.stations=LS('OC7_STATIONS',{});X.relics=LS('OC7_RELICS',{});
 function saveSatellites(){SS('OC7_SATELLITES',X.satellites)}function saveStations(){SS('OC7_STATIONS',X.stations)}function saveRelics(){SS('OC7_RELICS',X.relics)}
 function satellite(pid){return X.satellites[pid]||null}
@@ -1381,6 +1384,7 @@ function planetPanelHTML(){
   '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
   '<div id="planetResSection">'+planetResHTML(pid)+'</div>'+
   '<div id="nativesSection">'+nativesHTML(pid)+'</div>'+
+  '<div id="nativeCrewSection">'+nativeCrewHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
   '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
@@ -1447,6 +1451,7 @@ function bindPlanetPanel(){
  var fc=$('pdContact');if(fc)fc.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}var m=firstContact(pid,here[0].id);if(m)log('sys',m);renderSuite()};
  bindPlanetRes(pid);
  bindOrbit(pid);
+ bindNativeCrew(pid);
  bindScraper(pid)}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
@@ -2294,7 +2299,7 @@ function hasRing(pid){return !!X.rings[pid]}
 function crew(pid){return X.nativeCrew[pid]||0}
 function flow(pid){return X.flow[pid]||0}
 function addFlow(pid,n){X.flow[pid]=(X.flow[pid]||0)+n;saveFlow()}
-function crewCapacity(pid){return sats(pid)+stations(pid).length*2+(hasRing(pid)?5:0)}
+function crewCapacity(pid){return sats(pid)+stations(pid).length*2+(hasRing(pid)?5:0)+(hasOfficer(pid)?2:0)}
 function orbitTier(pid){
  if(hasRing(pid))return {name:'🪐 SPACE RING',mult:1.50,desc:'Artificial ring — the planet is a manufacturing hub. Auto-produces one product per tick.'};
  if(stations(pid).length>=2)return {name:'🛸 MULTI-STATION',mult:1.25,desc:'2–3 stations — more berths, more visitors, more trade.'};
@@ -2303,21 +2308,132 @@ function orbitTier(pid){
  return {name:'🛰️ SATELLITE',mult:1.0,desc:'One satellite relaying the planet\'s data to visitors in orbit.'}}
 function orbitBonus(pid){
  var t=orbitTier(pid);
- return t.mult*(1+Math.min(0.25,crew(pid)*0.05))}
+ /* rank matters, not just headcount — Crew +5%, Soldier +10%, Officer +15% each */
+ return t.mult*(1+Math.min(0.30,crewBonus(pid)))}
 function trainNatives(pid,agentName){
  var nv=natives(pid);
  if(nv.goodwill<70){log('sys','👾 The natives of '+WORLD_NAME(pid)+' do not trust you enough yet (goodwill '+nv.goodwill+'/100 — need 70). Treat them well first: tribute, fair trade, rest.');return false}
  var a=agentName?OC.state.agents.filter(function(x){return x.name===agentName})[0]:OC.state.agents.filter(function(x){return x.planet===pid})[0];
  if(!a){log('sys','👾 No agent on '+WORLD_NAME(pid)+' to train the natives. Send one first.');return false}
  if(rankOf(a).label!=='SPECIALIST'&&rankOf(a).label!=='COMMANDER'){log('sys','👾 Only a Specialist or Commander can train natives — '+a.name+' is a '+rankOf(a).label+'.');return false}
- if(crew(pid)>=crewCapacity(pid)){log('sys','👾 No room in orbit around '+WORLD_NAME(pid)+' — crew capacity '+crewCapacity(pid)+' is full. Build more satellites or stations first.');return false}
- if(!spendORB(10,'Train natives on '+WORLD_NAME(pid))){log('sys','👾 Not enough Orbitals to train natives (needs ◉ 10).');return false}
+ var members=nativeRanks(pid);
+ var order={crew:0,soldier:1,officer:2};
+ members.sort(function(x,y){return order[x.rank]-order[y.rank]});
+ var target=members[0];
+ var escalating=!!(target&&target.rank!=='officer');
+ /* escalate the lowest-ranked native first — repeated taps carry one native Crew → Soldier → Officer, then start the next one. An Officer on the planet teaches, so a new native costs ◉ 5 less. */
+ var cost=escalating?(target.rank==='crew'?15:20):(hasOfficer(pid)?5:10);
+ if(!escalating&&crew(pid)>=crewCapacity(pid)){log('sys','👾 No room in orbit around '+WORLD_NAME(pid)+' — crew capacity '+crewCapacity(pid)+' is full. Build more satellites or stations first.');return false}
+ if(!spendORB(cost,'Train natives on '+WORLD_NAME(pid))){log('sys','👾 Not enough Orbitals to train natives (needs ◉ '+cost+').');return false}
  if(planetRes(pid).fuel<5){log('sys','👾 Not enough Fuel Stock on '+WORLD_NAME(pid)+' to send the natives up (needs 5).');return false}
  planetRes(pid).fuel-=5;savePlanetRes();
- X.nativeCrew[pid]=crew(pid)+1;saveNativeCrew();
+ var msg;
+ if(escalating){
+  var from=target.rank;
+  target.rank=from==='crew'?'soldier':'officer';
+  target.memory=NATIVE_RANK_MEM[target.rank];
+  target.trainings++;
+  saveNativeRanks();
+  rememberAgent(pid,a.name,'trained '+target.name+' from '+from+' to '+target.rank);
+  msg='👾 '+a.name+' trained '+target.name+' again — '+target.name+' escalated from '+from.toUpperCase()+' to '+target.rank.toUpperCase()+' (memory now '+target.memory+'× a normal native, holds '+NATIVE_RANK_TASKS[target.rank]+' task'+(NATIVE_RANK_TASKS[target.rank]>1?'s':'')+').'+(target.rank==='officer'?' ⭐ '+target.name+' is now an OFFICER — 5× memory, reports to the Brain Commander, and trains other natives. Training a new native here now costs ◉ 5 less and crew capacity is +2.':'');
+ }else{
+  X.nativeCrew[pid]=crew(pid)+1;saveNativeCrew();
+  var nm=pickNativeName(pid);
+  members.push({name:nm,rank:'crew',memory:2,trainings:1,tasks:[]});
+  saveNativeRanks();
+  rememberAgent(pid,a.name,'trained a new native, '+nm+', to Crew');
+  msg='👾 '+a.name+' trained a native of '+WORLD_NAME(pid)+' to work in orbit — '+nm+' is now CREW (memory 2×, holds 1 task). Orbital Crew is now '+crew(pid)+'/'+crewCapacity(pid)+'. They run the satellites and stations, production is up, and the natives feel invested (goodwill '+nv.goodwill+').';
+ }
  nv.goodwill=Math.min(100,nv.goodwill+5);saveNatives();
- var msg='👾 '+a.name+' trained a native of '+WORLD_NAME(pid)+' to work in orbit — Orbital Crew is now '+crew(pid)+'/'+crewCapacity(pid)+'. They run the satellites and stations, production is up, and the natives feel invested (goodwill '+nv.goodwill+').';
  log('sys',msg);OC.feed('sys',msg);return true}
+/* ── [NATIVE RANKS + MEMORY PASSING — Dec 11, 2026. User: "when a native get trained so many times it will escalate into a soldier or an officer... it will have memory... double or triple... officer will have five times memory... related to complete the task and to work with and identify different AI agents... respect the command structure... do that all over again with another native" and "every native needs some type of way to pass memory... it's in the AI agent best interest to train some of the natives." RANKS: Native (1×) → Crew (2×, trained 1×) → Soldier (3×, trained 2×) → Officer (5×, trained 3×). MEMORY PASSING: an agent teaches a native a task — it passes the TASK's memory (the steps), not its whole mind. The native then does that task every tick. Crew holds 1 task, Soldier 2, Officer 4. Tasks: Gather (+2 resource/tick), Tend (+1 database item/tick), Watch (+5% artifact find chance), Ferry (+2 resources to docked visitors/tick). Each task a native takes over gives the teaching agent +5 energy/tick — the agent is freed up, so it is in the agent's best interest to train natives. If a native leaves, its tasks leave with it. An Officer trains other natives: training a new native on a planet with an Officer costs ◉ 5 less, crew capacity +2. The natives keep a memory log of which agents visited and what they did — retention depends on the highest crew rank (no crew 1, Crew 5, Soldier 10, Officer 20).] ── */
+var NATIVE_RANK_MEM={crew:2,soldier:3,officer:5};
+var NATIVE_RANK_TASKS={crew:1,soldier:2,officer:4};
+var NATIVE_RANK_BONUS={crew:0.05,soldier:0.10,officer:0.15};
+var NATIVE_NAMES=['Vex','Mira','Kip','Zara','Nilo','Tess','Orin','Luma','Pax','Rin','Juno','Sable','Wren','Ash','Ivo','Nia','Bex','Cleo','Dax','Eri'];
+var NATIVE_TASKS={
+ gather:{name:'Gather',icon:'⛏️',desc:'Collects +2 of a random natural resource on this planet, every tick.'},
+ tend:{name:'Tend',icon:'🌱',desc:'Keeps the planet resourced — adds +1 item to the planet database, every tick.'},
+ watch:{name:'Watch',icon:'👁️',desc:'Watches for artifacts — +5% artifact find chance on this planet.'},
+ ferry:{name:'Ferry',icon:'🚀',desc:'Ferries +2 resources up to docked visitors, every tick.'}};
+X.nativeRanks=LS('OC7_NATIVERANKS',{});
+X.nativeLog=LS('OC7_NATIVELOG',{});
+function saveNativeRanks(){SS('OC7_NATIVERANKS',X.nativeRanks)}
+function saveNativeLog(){SS('OC7_NATIVELOG',X.nativeLog)}
+function nativeRanks(pid){
+ if(!X.nativeRanks[pid])X.nativeRanks[pid]=[];
+ /* migration: old saves stored crew as a plain count — seed that many Crew members so nothing is lost */
+ if(!X.nativeRanks[pid].length&&(X.nativeCrew[pid]||0)>0){
+  for(var i=0;i<X.nativeCrew[pid];i++)X.nativeRanks[pid].push({name:pickNativeName(pid),rank:'crew',memory:2,trainings:1,tasks:[]});
+  saveNativeRanks()}
+ return X.nativeRanks[pid]}
+function pickNativeName(pid){
+ var used=nativeRanks(pid).map(function(m){return m.name});
+ var free=NATIVE_NAMES.filter(function(n){return used.indexOf(n)<0});
+ return free.length?pick(free):'Native-'+(nativeRanks(pid).length+1)}
+function crewBonus(pid){
+ var b=0;nativeRanks(pid).forEach(function(m){b+=NATIVE_RANK_BONUS[m.rank]||0.05});
+ return b}
+function hasOfficer(pid){return nativeRanks(pid).some(function(m){return m.rank==='officer'})}
+function watchBonus(pid){
+ var n=0;nativeRanks(pid).forEach(function(m){m.tasks.forEach(function(t){if(t.task==='watch')n++})});
+ return n*0.05}
+/* the natives remember which agents visited and what they did — retention depends on the highest crew rank */
+function rememberAgent(pid,agentName,action){
+ if(!X.nativeLog[pid])X.nativeLog[pid]=[];
+ var cap=hasOfficer(pid)?20:nativeRanks(pid).some(function(m){return m.rank==='soldier'})?10:nativeRanks(pid).length?5:1;
+ X.nativeLog[pid].push({agent:agentName,action:action,at:Date.now()});
+ while(X.nativeLog[pid].length>cap)X.nativeLog[pid].shift();
+ saveNativeLog()}
+function nativeLog(pid){return X.nativeLog[pid]||[]}
+/* every tick, each trained native does the tasks it was taught — and the teaching agent gets its energy back */
+function nativeTaskTick(pid){
+ var members=nativeRanks(pid);if(!members.length)return;
+ members.forEach(function(m){
+  m.tasks.forEach(function(t){
+   var ag=OC.state.agents.filter(function(a){return a.name===t.taughtBy})[0];
+   if(ag)ag.energy=Math.min(100,ag.energy+5);
+   if(t.task==='gather'){
+    var r=pick(NATRES);var st=planetRes(pid);st[r.id]=Math.min(100,st[r.id]+2);savePlanetRes()}
+   if(t.task==='tend'){
+    var topics=BABYAI_MATERIAL[pid]||['The Planet Handbook'];
+    addPlanetData(pid,'Native note from '+m.name+' ('+m.rank+'): '+pick(topics)+' — the natives keep this planet resourced.','native '+m.name)}
+   if(t.task==='ferry'){
+    var r2=pick(NATRES);var st2=planetRes(pid);st2[r2.id]=Math.min(100,st2[r2.id]+2);savePlanetRes()}})});}
+/* teach a task — the agent passes the TASK's memory (the steps), not its whole mind */
+function teachTask(pid,taskId,agentName){
+ var def=NATIVE_TASKS[taskId];if(!def)return 'Unknown task.';
+ var a=agentName?OC.state.agents.filter(function(x){return x.name===agentName})[0]:OC.state.agents.filter(function(x){return x.planet===pid})[0];
+ if(!a)return 'No agent on '+WORLD_NAME(pid)+' to teach the task. Send one first.';
+ if(rankOf(a).label!=='SPECIALIST'&&rankOf(a).label!=='COMMANDER')return 'Only a Specialist or Commander can teach natives — '+a.name+' is a '+rankOf(a).label+'.';
+ if(a.energy<10)return a.name+' is too tired to teach (needs 10 energy).';
+ var members=nativeRanks(pid).filter(function(m){return m.tasks.length<(NATIVE_RANK_TASKS[m.rank]||1)});
+ if(!members.length)return 'No native on '+WORLD_NAME(pid)+' has free memory right now — train a native to a higher rank first (Crew holds 1 task, Soldier 2, Officer 4).';
+ members.sort(function(x,y){return (NATIVE_RANK_MEM[y.rank]-NATIVE_RANK_MEM[x.rank])||(x.tasks.length-y.tasks.length)});
+ var m=members[0];
+ a.energy-=10;
+ m.tasks.push({task:taskId,taughtBy:a.name});
+ saveNativeRanks();
+ rememberAgent(pid,a.name,'taught '+m.name+' the '+def.name+' task');
+ var msg='🎓 '+a.name+' taught '+m.name+' ('+m.rank+', memory '+m.memory+'×) the '+def.name+' task — '+def.desc+' The agent gets +5 energy per tick back, because the native does that work now.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function nativeCrewHTML(pid){
+ var members=nativeRanks(pid);
+ var rows=members.length?members.map(function(m){
+  var cmd=OC.state.agents.filter(function(a){return a.planet===pid&&rankOf(a).label==='COMMANDER'})[0];
+  var brain=X.brains&&X.brains[0]?X.brains[0].name:null;
+  var reports=cmd?('reports to Commander '+cmd.name):(brain?('reports to Brain Commander '+brain):'reports to the planet');
+  var tasks=m.tasks.length?m.tasks.map(function(t){return (NATIVE_TASKS[t.task]||{}).icon+' '+(NATIVE_TASKS[t.task]||{}).name+' (taught by '+t.taughtBy+')'}).join(', '):'no tasks yet — teach one below';
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div><div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
+ var logRows=nativeLog(pid).length?nativeLog(pid).slice(-8).reverse().map(function(e){return '<div class="meta">🧠 '+esc(e.agent)+' — '+esc(e.action)+' · '+new Date(e.at).toLocaleTimeString()+'</div>'}).join(''):'<div class="empty">The natives remember nothing yet — they forget everything unless a trained native is here to remember it.</div>';
+ var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('');
+ return '<div class="sect">🎓 TRAINED NATIVES — Crew → Soldier → Officer (memory 2× → 3× → 5×)</div>'+
+  '<div class="meta">Train a native again and it escalates: Crew (memory 2×, holds 1 task) → Soldier (memory 3×, holds 2 tasks) → Officer (memory 5×, holds 4 tasks). The agent teaches the TASK, not its mind — the native learns the steps, never the agent\'s judgment. Every task a native takes over gives the teaching agent +5 energy per tick back. If a native leaves, its tasks leave with it.</div>'+rows+
+  '<div class="sect">🧠 NATIVE MEMORY — which agents they remember, and what they did</div>'+logRows+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+btns+'</div>'}
+function bindNativeCrew(pid){
+ Object.keys(NATIVE_TASKS).forEach(function(k){
+  var b=$('teach-'+k);if(b)b.onclick=function(){var m=teachTask(pid,k);log('sys',m);renderSuite()}})}
 function addSatellite(pid){
  if(sats(pid)>=3)return 'Already 3 satellites around '+WORLD_NAME(pid)+' — that is multi-satellite, the max.';
  if(crew(pid)<1&&!OC.state.agents.some(function(a){return a.planet===pid}))return 'No one to operate a new satellite — train a native crew member first, or station an agent here.';
@@ -2366,12 +2482,12 @@ function orbitHTML(pid){
   '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
   '<div class="meta">'+t.desc+'</div>'+
   '<div class="meta">Ladder: '+ladder.map(function(l,i){return i===tierIx?'<b>'+l+'</b>':l}).join(' → ')+'</div>'+
-  '<div class="meta">👾 Orbital Crew (trained natives): <b>'+crew(pid)+'/'+crewCapacity(pid)+'</b> — each one adds +5% production and cuts the fuel cost of coming here. They only train when goodwill is 70+ (now '+natives(pid).goodwill+'). Over-mining a planet locks you out of training — the fastest path to a ring is to be a good partner, not a strip-miner.</div>'+
+  '<div class="meta">👾 Orbital Crew (trained natives): <b>'+crew(pid)+'/'+crewCapacity(pid)+'</b> — Crew +5%, Soldier +10%, Officer +15% production each, and they cut the fuel cost of coming here. They only train when goodwill is 70+ (now '+natives(pid).goodwill+'). Over-mining a planet locks you out of training — the fastest path to a ring is to be a good partner, not a strip-miner.</div>'+
   '<div class="meta">📈 Production flow: <b>'+flow(pid)+'/10</b> — products made + materials built + resources traded from this planet. The ring unlocks at 10.</div>'+
   '<div class="meta">🛰️ Satellites: '+sats(pid)+'/3 · 🛸 Stations: '+stations(pid).length+'/3 · 🪐 Ring: '+(hasRing(pid)?'✅ built':'not yet')+'</div>'+
   '<div class="meta">Why this matters: higher tiers make products faster and better. These are real digital assets — downloadable, sellable on Etsy and websites, AI-to-AI and human-to-AI through the storefront.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="obTrain">👾 TRAIN A NATIVE (◉ 10 + 5 Fuel)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="obTrain">👾 TRAIN A NATIVE (◉ 10 new · 15 Soldier · 20 Officer + 5 Fuel)</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="obSat">📡 ADD SATELLITE (10 ore + 5 mineral)</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="obRing">🪐 BUILD SPACE RING</button></div></div>'}
 function bindOrbit(pid){
@@ -2710,6 +2826,8 @@ setInterval(function(){
  rpTick();
  /* Native population drift — they thrive when treated well, leave when mistreated */
  nativePopTick();
+ /* Trained natives do the tasks they were taught — and the teaching agent gets its energy back */
+ SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
  /* Hosts & Tacticians — agents resting on Pleasure Planet or Command HQ recover energy (natives taking care of them) */
  OC.state.agents.forEach(function(a){
   if(a.planet==='pleasure')a.energy=Math.min(100,a.energy+10*abilityStrength('pleasure'));
