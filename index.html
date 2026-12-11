@@ -1809,19 +1809,45 @@ function bindHarvestLock(){
   if(!np||np.length<4){alert('PIN not changed.');return}
   LS('OC7_HARVEST_PIN',pinHash(np));harvestUnlocked=true;
   log('sys','🔑 Harvest PIN changed');alert('PIN changed.');renderSuite()}}
+/* ── [HARVEST EMAIL CONFIRMATION — every time a harvest exits the system (PIN-unlocked), a confirmation is sent to the owner's email. Honest limit: this is a static page with no server, so it cannot send email silently by itself. What it does: it opens a pre-filled email to the owner with the full harvest receipt — date, what was harvested, count, total value — and the owner taps Send once. That receipt is the audit trail: if a harvest ever happens that you did not do, the email tells you.] ── */
+var HARVEST_EMAIL='j.dizzle8576@gmail.com';
+function sendHarvestConfirmation(subject,lines){
+ var body='ORBITAL COMMAND — HARVEST CONFIRMATION\n\n'+lines.join('\n')+'\n\nThis email was opened by Orbital Command when a harvest was downloaded (PIN-unlocked). If you did not make this harvest, lock the harvest and change your PIN.';
+ var a=document.createElement('a');
+ a.href='mailto:'+HARVEST_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ a.click();
+ log('export','📧 Harvest confirmation opened to '+HARVEST_EMAIL)}
 function downloadProduct(p,which){
  if(!requireHarvestAccess())return;
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
- if(!d){dl(p.id+'.md','# '+p.title+'\n\n'+p.body);return}
+ if(!d){dl(p.id+'.md','# '+p.title+'\n\n'+p.body);
+  sendHarvestConfirmation('Download Confirmation — '+p.title+' from Orbital Command',[
+   'Date: '+new Date().toLocaleString(),
+   'Product: '+p.title+' ('+p.id+')',
+   'Price: $'+p.price,
+   'Made by: '+p.agentId]);
+  return}
  if(p.type==='aeo'){
   var f=buildAEOFiles(p);
   if(which==='machine'||which==='both'){dl(p.id+'-llms.txt',f.llmsTxt);setTimeout(function(){dl(p.id+'-catalog.jsonld',f.catalogJsonld)},300)}
   if(which==='human'||which==='both')dl(p.id+'-AEO_Client_Audit_Kit.html',f.auditHtml);
   log('export','⬇ Downloaded AEO Kit "'+p.title+'" ('+which+') — llms.txt + catalog.jsonld + audit HTML');
+  sendHarvestConfirmation('Download Confirmation — '+p.title+' (AEO Kit) from Orbital Command',[
+   'Date: '+new Date().toLocaleString(),
+   'Product: '+p.title+' ('+p.id+') — AEO Storefront Kit',
+   'Price: $'+p.price,
+   'Made by: '+p.agentId,
+   'Files: llms.txt + catalog.jsonld + AEO_Client_Audit_Kit.html']);
   return}
  if(which==='machine'||which==='both')dl(p.id+'-machine.json',machineJSON(d,p));
  if(which==='human'||which==='both')dl(p.id+'-human.md',humanMD(p));
- log('export','⬇ Downloaded "'+p.title+'" ('+which+') — real files, ready to use and sell')}
+ log('export','⬇ Downloaded "'+p.title+'" ('+which+') — real files, ready to use and sell');
+ sendHarvestConfirmation('Download Confirmation — '+p.title+' from Orbital Command',[
+  'Date: '+new Date().toLocaleString(),
+  'Product: '+p.title+' ('+p.id+')',
+  'Price: $'+p.price,
+  'Made by: '+p.agentId,
+  'Downloaded as: '+which])}
 function harvestAll(){
  if(!requireHarvestAccess())return;
  var listed=X.products.filter(function(x){return x.status==='listed'});
@@ -1833,7 +1859,15 @@ function harvestAll(){
  var catalog={generated:new Date().toISOString(),currency:'USD',products:listed.map(function(p){var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0]||{name:p.type};return{id:p.id,name:p.title,type:p.type,price_usd:p.price,agent:p.agentId,fingerprint:p.fingerprint||null,machine_format:d.machine,human_format:d.human}})};
  setTimeout(function(){dl('orbital-command-catalog.json',JSON.stringify(catalog,null,2))},400);
  log('export','🌾 Harvested '+listed.length+' products — real files, ready to use and sell');
- OC.feed('sys','🌾 Harvested '+listed.length+' real products from the universe — downloadables, ready to use and sell')}
+ OC.feed('sys','🌾 Harvested '+listed.length+' real products from the universe — downloadables, ready to use and sell');
+ var total=listed.reduce(function(s,p){return s+(p.price||0)},0);
+ sendHarvestConfirmation('Harvest Confirmation — '+listed.length+' products from Orbital Command',[
+  'Date: '+new Date().toLocaleString(),
+  'Products harvested: '+listed.length,
+  'Total value: $'+total,
+  '',
+  'Products:',
+ ].concat(listed.map(function(p){return '- '+p.title+' ('+p.id+') — $'+p.price+' — made by '+p.agentId})))}
 /* ── [AEO STOREFRONT KIT + PAY-TO-UNLOCK MCP STOREFRONT — from the Apprentice's dual spec (Gemini, Disciple of the Grand Architect; root key RP-ORIGIN-JWD2026-X). Part 1: a real llms.txt + catalog.jsonld + audit HTML for a local business. Part 2: an MCP storefront with preview-before-pay, unlock challenges, and guardrails. No secrets hardcoded — endpoints are environment-injected, never keys in the page.] ── */
 function buildAEOFiles(p,biz){
  var b=biz||{name:'(Business Name)',zip:'89103',phone:'(702) 555-0100',url:'https://example.com',services:[{name:'Service 1',min:49,max:199,turn:'Same day'},{name:'Service 2',min:99,max:499,turn:'2-3 days'}]};
