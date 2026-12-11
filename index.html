@@ -603,6 +603,7 @@ refreshBadges();sizeMap();
 setInterval(function(){if(!document.hidden)simTick()},1000);
 document.addEventListener('visibilitychange', function(){if(document.hidden)saveState()});
 window.addEventListener('pagehide', saveState);
+})
 </script>
 <script>
 (function(){
