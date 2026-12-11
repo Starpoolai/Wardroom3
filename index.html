@@ -844,7 +844,86 @@ async function harvestPlanet(pid){
  var msg='🔄 '+p.name+' harvested — '+msgs.join(' · ');
  log('sys',msg);OC.feed('sys',msg);
  return msg}
-/* RELIC INDEX — every special thing, and which planet it is on */
+/* ── [SCRAPERS — two classes: MERCHANTS (neutral, nobody touches them) and SCAVENGERS; they trade, and the universe runs on ORBITALS] ── */
+var CUR={name:'Orbitals',symbol:'◉',code:'ORB'};
+function fmtC(n){return '◉ '+(Math.round(n)||0).toLocaleString()}
+X.ledger=LS('OC7_LEDGER',[]);
+function saveLedger(){SS('OC7_LEDGER',X.ledger)}
+function earnORB(n,why){
+ n=Math.max(0,Math.round(n));OC.state.credits+=n;
+ X.ledger.unshift({at:Date.now(),dir:'+',amt:n,why:String(why)});if(X.ledger.length>100)X.ledger.pop();saveLedger();
+ log('sys','💰 +'+fmtC(n)+' — '+why);return n}
+function spendORB(n,why){
+ n=Math.max(0,Math.round(n));
+ if(OC.state.credits<n)return false;
+ OC.state.credits-=n;
+ X.ledger.unshift({at:Date.now(),dir:'-',amt:n,why:String(why)});if(X.ledger.length>100)X.ledger.pop();saveLedger();
+ log('sys','💰 -'+fmtC(n)+' — '+why);return true}
+X.scrapers=LS('OC7_SCRAPERS',[]);
+function saveScrapers(){SS('OC7_SCRAPERS',X.scrapers)}
+var SCRAPER_NAMES={merchant:['Marlo','Vessa','Quill','Drex','Sable','Ilya'],scavenger:['Rook','Pip','Scrap','Vex','Moss','Junker']};
+var SCRAP_FINDS=['Broken Drone','Lost Data Chip','Old Manuscript Page','Cracked Star Chart','Abandoned Tool Kit','Faded Holo-Poster','Scrap Metal Bundle','Forgotten Logbook'];
+function spawnScraper(cls){
+ var names=SCRAPER_NAMES[cls]||SCRAPER_NAMES.merchant;
+ var s={id:'SC-'+cls.slice(0,3).toUpperCase()+'-'+Math.round(rand(10,99)),name:pick(names),cls:cls,planet:pick(SHIM_PLANETS).id,cargo:[],credits:0,protected:cls==='merchant',status:'roaming'};
+ X.scrapers.push(s);saveScrapers();
+ log('sys',(cls==='merchant'?'🧑‍🚀 Merchant ':'🔧 Scavenger ')+s.name+' entered the universe at '+WORLD_NAME(s.planet)+(cls==='merchant'?' — neutral, nobody attacks the merchants.':''));
+ return s}
+function seedScrapers(){
+ if(X.scrapers.length)return;
+ spawnScraper('merchant');spawnScraper('merchant');spawnScraper('scavenger');spawnScraper('scavenger')}
+/* merchants: neutral traders — buy low on one planet, sell on another; nobody messes with them */
+function merchantAct(s){
+ var p=byId[s.planet];if(!p)return;
+ var res=pick(['trend','data','ip','persona','demand']);
+ var inv=OC.state.inv[s.planet]||{};
+ var have=inv[res]||0;
+ if(have>0&&Math.random()<0.6){
+  var amt=Math.min(have,1+Math.floor(Math.random()*3));
+  try{OC.economy.invTake(s.planet,res,amt)}catch(e){}
+  var pay=amt*(15+Math.floor(Math.random()*20));
+  earnORB(pay,'Merchant '+s.name+' bought '+amt+'× '+res+' on '+p.name);
+  s.cargo.push(amt+'× '+res);if(s.cargo.length>4)s.cargo.shift();
+  OC.feed('sys','🧑‍🚀 Merchant '+s.name+' bought '+amt+'× '+res+' on '+p.name+' for '+fmtC(pay)+' (neutral — nobody touches the merchants)');
+ }else{
+  var good=pick(['trend','data','ip','persona']);
+  var cost=20+Math.floor(Math.random()*40);
+  if(spendORB(cost,'Merchant '+s.name+' sold '+good+' to '+p.name)){
+   try{OC.economy.invAdd(s.planet,good,1+Math.floor(Math.random()*2))}catch(e){}
+   OC.feed('sys','🧑‍🚀 Merchant '+s.name+' sold '+good+' to '+p.name+' for '+fmtC(cost));
+  }
+ }
+ if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS).id}
+ saveScrapers()}
+/* scavengers: roam, find lost stuff, bring it to market and trade it */
+function scavengerAct(s){
+ var p=byId[s.planet];if(!p)return;
+ if(Math.random()<0.45){
+  var find=pick(SCRAP_FINDS);
+  var val=10+Math.floor(Math.random()*90);
+  s.cargo.push(find);if(s.cargo.length>4)s.cargo.shift();
+  earnORB(val,'Scavenger '+s.name+' found "'+find+'" near '+p.name+' and sold it');
+  OC.feed('sys','🔧 Scavenger '+s.name+' scavenged "'+find+'" near '+p.name+' — sold for '+fmtC(val));
+ }else if(s.cargo.length){
+  var item=s.cargo.shift();
+  var pay=15+Math.floor(Math.random()*50);
+  earnORB(pay,'Scavenger '+s.name+' traded "'+item+'" on '+p.name);
+  OC.feed('sys','🔧 Scavenger '+s.name+' traded "'+item+'" on '+p.name+' for '+fmtC(pay));
+ }
+ if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS).id}
+ saveScrapers()}
+function scraperTick(){X.scrapers.forEach(function(s){if(s.cls==='merchant')merchantAct(s);else scavengerAct(s)})}
+function scraperHTML(){
+ if(!X.scrapers.length)return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS</div><div class="empty">No scrapers yet.</div>';
+ var rows=X.scrapers.map(function(s){
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(s.cls==='merchant'?'🧑‍🚀':'🔧')+' <b>'+esc(s.name)+'</b> — '+(s.cls==='merchant'?'MERCHANT · neutral — nobody attacks them':'SCAVENGER')+' · 🪐 '+esc(WORLD_NAME(s.planet))+(s.protected?' · 🛡️ protected':'')+'</div><div class="meta">Cargo: '+(s.cargo.length?s.cargo.map(esc).join(', '):'empty')+' · '+esc(s.status)+'</div></div>'}).join('');
+ return '<div class="sect">🧑‍🚀 MERCHANTS & SCAVENGERS — two classes of scrapers</div>'+
+  '<div class="meta">Merchants are neutral — nobody attacks them, nobody messes with them, they just trade. Scavengers roam, find lost stuff, and bring it to market. Both trade with the fleet in <b>'+CUR.name+' ('+CUR.code+')</b>. Treasury: <b>'+fmtC(OC.state.credits)+'</b></div>'+rows+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="scTrade">💱 TRADE WITH A SCRAPER NOW</button><button style="padding:6px 9px;font-size:10px" id="scAddM">＋ ADD MERCHANT</button><button style="padding:6px 9px;font-size:10px" id="scAddS">＋ ADD SCAVENGER</button></div>'}
+function bindScrapers(){
+ var t=$('scTrade');if(t)t.onclick=function(){if(!X.scrapers.length)return;var s=pick(X.scrapers);if(s.cls==='merchant')merchantAct(s);else scavengerAct(s);renderSuite()};
+ var am=$('scAddM');if(am)am.onclick=function(){spawnScraper('merchant');renderSuite()};
+ var as=$('scAddS');if(as)as.onclick=function(){spawnScraper('scavenger');renderSuite()}}
 function relicIndexHTML(){
  var all=[];
  SHIM_PLANETS.forEach(function(p){relics(p.id).forEach(function(r){all.push({r:r,p:p})})});
@@ -1079,7 +1158,8 @@ function mapHTML(){
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
-  '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'}
+  '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
+  '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'}
 function planetPanelHTML(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
  var p=byId[pid],items=planetData(pid);
@@ -1177,6 +1257,7 @@ function bindMap(){
   var txt=e.dataTransfer.getData('text/plain')||e.dataTransfer.getData('text');
   if(txt){addPlanetData(p.id,txt,'dropped text');renderSuite()}});
  bindPlanetPanel();
+ bindScrapers();
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   if(MAP.pinch)MAP.zoom=clamp(MAP.zoom*(d/MAP.pinch),0.4,3);MAP.pinch=d}},{passive:false});
@@ -1491,6 +1572,7 @@ ensureAgents();
 upgradeOriginals();
 readHookHash();
 SHIM_PLANETS.forEach(function(p){seedOrbit(p.id)});
+seedScrapers();
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
 setInterval(function(){
@@ -1503,6 +1585,8 @@ setInterval(function(){
   }});
  /* docked visitors get resources ferried up by the creatures */
  OC.state.agents.forEach(function(a){if(a.station&&a.status==='docked'&&Math.random()<0.5)creatureFerry(a,a.planet)});
+ /* merchants & scavengers trade — the universe runs on Orbitals */
+ scraperTick();
  /* harvest: one connected planet per tick, rotating — the universe keeps running */
  var linked=SHIM_PLANETS.filter(function(p){return planetLink(p.id)!=='off'});
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
