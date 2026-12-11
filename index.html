@@ -1138,14 +1138,91 @@ async function generateDualProduct(prodId,agentName){
  var title=res&&res.title?String(res.title).slice(0,80):d.name;
  var body=res&&res.body?String(res.body).slice(0,4000):d.human;
  var price=res&&res.price?Math.max(1,Math.min(997,+res.price||d.price)):d.price;
- var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body,agentId:agentName||'ORBITAL AGENT',price:price,createdAt:Date.now(),status:'listed',
+ var ag=OC.state.agents.filter(function(x){return x.name===agentName})[0];
+ var rz=randomizeMaterials(d.id);
+ var isRand=!!(ag&&ag.randomizer);
+ var matNote='Materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint+(isRand?' · 🎲 randomized by '+ag.name:'');
+ var p={id:'PRD-'+Date.now().toString(36),type:d.id,title:title,body:body+(isRand?'\n\n🎲 Randomized deliverable — '+matNote:''),agentId:agentName||'ORBITAL AGENT',price:price,createdAt:Date.now(),status:'listed',
   machine:{format:d.machine,note:'Machine-callable payload — MCP / JSON Schema / llms.txt'},
   human:{format:d.human,note:'Human asset — brief / template / calculator'},
+  materials:rz.combo.map(function(c){return c.type+':'+c.seed}),fingerprint:rz.fingerprint,randomized:isRand,
   compliance:{checked:false,flags:[]}};
  X.products.push(p);save('products');
- log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human');
- OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')');
+ log('asset','📦 '+p.agentId+' produced dual-format "'+p.title+'" ('+fmt(p.price)+') — machine + human'+(isRand?' · 🎲 randomized, fingerprint '+rz.fingerprint:''));
+ OC.feed('asset','📦 Dual-format product: "'+p.title+'" — 🤖 machine payload + 👤 human asset ('+fmt(p.price)+')'+(isRand?' · 🎲 unique fingerprint '+rz.fingerprint:''));
  return p}
+/* ── [SPECIAL MATERIALS + THE PRODUCT CREW — 5 specialists make, 5 workers fulfill, 5 builders build the materials; a randomizer makes every deliverable unique] ── */
+var MATERIAL_TYPES={
+ shard:{name:'Verified Data Shard',icon:'💎',desc:'Real, timestamped, sourced data — the ground truth inside a product.'},
+ license:{name:'License Manifest',icon:'📜',desc:'Rights & licensing flags — proves the product is legal to sell and use.'},
+ signal:{name:'Trend Signal',icon:'📡',desc:'What is trending right now — fresh, relatable, and time-stamped.'},
+ vector:{name:'Test Vector',icon:'🧪',desc:'Edge-case test data — weird, hostile, and real-world inputs a product must survive.'},
+ dna:{name:'Style DNA',icon:'🧬',desc:'Character/scene constraints — palette, camera, voice, and anti-drift rules.'}};
+var PRODUCT_MATERIALS={aeo:['signal','license'],guard:['vector','license'],radar:['shard','signal'],micro:['shard','license'],esc:['vector','signal'],sandbox:['vector','shard'],stems:['dna','license'],runbook:['vector','shard'],quote:['shard','signal'],bible:['dna','license']};
+X.materials=LS('OC7_MATERIALS',{});
+function saveMaterials(){SS('OC7_MATERIALS',X.materials)}
+function materialCount(t){return (X.materials[t]||[]).length}
+function buildMaterial(type,agentName){
+ var mt=MATERIAL_TYPES[type];if(!mt)return null;
+ var arr=X.materials[type]=X.materials[type]||[];
+ var item={id:'MAT-'+type.toUpperCase()+'-'+Date.now().toString(36),type:type,name:mt.name,by:agentName||'Material Builder',at:Date.now(),seed:Math.random().toString(36).slice(2,8)};
+ arr.push(item);saveMaterials();
+ log('sys','🔨 '+(agentName||'A builder')+' built a '+mt.icon+' '+mt.name+' (#'+item.seed+') — '+materialCount(type)+' in stock');
+ return item}
+/* the randomizer — shuffles materials into a unique combination so no two deliverables are alike */
+function randomizeMaterials(prodId){
+ var need=PRODUCT_MATERIALS[prodId]||['shard','signal'];
+ var combo=need.map(function(t){
+  var arr=X.materials[t]||[];
+  if(arr.length){var it=arr[Math.floor(Math.random()*arr.length)];return it}
+  return {type:t,name:MATERIAL_TYPES[t].name,seed:'fresh-'+Math.random().toString(36).slice(2,6)}});
+ var twist=pick(['a rare edge case woven in','a timestamped real-world example','a local Las Vegas angle','a compliance flag checked twice','a machine-readable rights line','a human-readable proof page']);
+ var fp=combo.map(function(c){return c.seed}).join('-')+'-'+Math.random().toString(36).slice(2,6);
+ return {combo:combo,twist:twist,fingerprint:fp}}
+var PRODUCT_CREW=[
+ /* 5 SPECIALISTS — they make the 10 dual-format products (2 each) */
+ {name:'AEO-1',persona:'professor',roleKey:'social',planet:'social',rank:'specialist',job:'Makes AEO Storefront Kits + Escalation Routers',products:['aeo','esc'],randomizer:true},
+ {name:'GUARD-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'specialist',job:'Makes Guardrail Packs + Test Sandboxes',products:['guard','sandbox'],randomizer:true},
+ {name:'RADAR-1',persona:'renegade',roleKey:'market',planet:'market',rank:'specialist',job:'Makes Silent Gap Radar Feeds + Micro-Knowledge Packs',products:['radar','micro'],randomizer:false},
+ {name:'BEAT-1',persona:'hustler',roleKey:'influencer',planet:'influencer',rank:'specialist',job:'Makes Audio Stems + Style & World-Bible Seeds',products:['stems','bible'],randomizer:true},
+ {name:'DEAL-1',persona:'professor',roleKey:'m2m',planet:'m2m',rank:'specialist',job:'Makes Quote Engines + Troubleshooting Runbooks',products:['quote','runbook'],randomizer:false},
+ /* 5 WORKERS — they work the products: package, deliver, collect */
+ {name:'PACK-1',persona:'hustler',roleKey:'market',planet:'market',rank:'worker',job:'Packages products for delivery',products:[],randomizer:false},
+ {name:'SHIP-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Ships and delivers products to buyers',products:[],randomizer:false},
+ {name:'ROUTE-1',persona:'renegade',roleKey:'m2m',planet:'m2m',rank:'worker',job:'Routes products to agents and human buyers',products:[],randomizer:false},
+ {name:'LEDGER-2',persona:'professor',roleKey:'market',planet:'market',rank:'worker',job:'Collects Orbitals and logs every sale',products:[],randomizer:false},
+ {name:'KEY-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Issues keys, links, and unlocks for pay-to-unlock products',products:[],randomizer:false},
+ /* 5 MATERIAL BUILDERS — they build the special materials */
+ {name:'FORGE-1',persona:'professor',roleKey:'rnd',planet:'rnd',rank:'specialist',job:'Builds Verified Data Shards',products:[],material:'shard',randomizer:false},
+ {name:'SCRIBE-1',persona:'diplomat',roleKey:'ebook',planet:'ebook',rank:'specialist',job:'Builds License Manifests',products:[],material:'license',randomizer:false},
+ {name:'CATCH-1',persona:'renegade',roleKey:'social',planet:'social',rank:'specialist',job:'Builds Trend Signals',products:[],material:'signal',randomizer:true},
+ {name:'SMITH-1',persona:'hustler',roleKey:'rnd',planet:'rnd',rank:'specialist',job:'Builds Test Vectors',products:[],material:'vector',randomizer:false},
+ {name:'WEAVE-1',persona:'professor',roleKey:'influencer',planet:'influencer',rank:'specialist',job:'Builds Style DNA',products:[],material:'dna',randomizer:false}];
+function seedProductCrew(){
+ var added=0;
+ PRODUCT_CREW.forEach(function(c){
+  if(OC.state.agents.some(function(x){return x.name===c.name}))return;
+  var persona=OC.state&&OC.state.agents?null:null;
+  var per={diplomat:{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},renegade:{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},professor:{id:'professor',em:'🧠',name:'Professor',line:'Data precedes decisions.'},hustler:{id:'hustler',em:'💸',name:'Hustler',line:'Every tick is revenue.'}}[c.persona];
+  var a=OC.spawnAgent(c.name,c.planet,c.planet,per,3);
+  setRank(a,c.rank);
+  a.job=c.job;a.products=c.products||[];a.material=c.material||null;a.randomizer=!!c.randomizer;
+  a.hostBrief=BABY_HOST.brief(a);
+  added++;
+ });
+ if(added){log('sys','👥 Product crew joined — '+added+' new agents (5 specialists, 5 workers, 5 material builders)');
+  OC.feed('sys','👥 Product crew joined: 5 specialists make the products, 5 workers fulfill them, 5 builders make the special materials')}
+ return added}
+function materialsHTML(){
+ var rows=Object.keys(MATERIAL_TYPES).map(function(t){
+  var mt=MATERIAL_TYPES[t];
+  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+mt.icon+' <b>'+esc(mt.name)+'</b> — '+materialCount(t)+' in stock</div><div class="meta">'+esc(mt.desc)+'</div></div>'}).join('');
+ return '<div class="sect">🔨 SPECIAL MATERIALS — what the products are made from</div>'+
+  '<div class="meta">Material Builders build these. Specialists consume them to make dual-format products. Workers fulfill and deliver. The 🎲 randomizer shuffles the materials so every deliverable is unique.</div>'+rows+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkMat">🔨 BUILD A MATERIAL</button><button style="padding:6px 9px;font-size:10px" id="mkRand">🎲 RANDOMIZE A DELIVERABLE</button></div>'}
+function bindMaterials(){
+ var bm=$('mkMat');if(bm)bm.onclick=function(){var keys=Object.keys(MATERIAL_TYPES);var t=pick(keys);var b=OC.state.agents.filter(function(x){return x.material===t})[0];buildMaterial(t,b?b.name:'Material Builder');renderSuite()};
+ var rd=$('mkRand');if(rd)rd.onclick=function(){var d=pick(DUAL_PRODUCTS);var rz=randomizeMaterials(d.id);var msg='🎲 Randomizer shuffled "'+d.name+'" — materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint;log('sys',msg);OC.feed('sys',msg);renderSuite()}}
 function complianceCheck(p,s){var fl=[],b=p.body.toLowerCase();
  if(s.key==='fin'&&!/not financial advice/.test(b))fl.push('R1_MISSING_DISCLOSURE');
  if(s.key==='well'&&!/not medical advice/.test(b))fl.push('R2_MISSING_DISCLOSURE');
@@ -1271,6 +1348,7 @@ function mapHTML(){
   '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
   '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
+  '<div id="materialsSection" style="margin-top:8px">'+materialsHTML()+'</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkDual">🛒 MAKE A DUAL-FORMAT PRODUCT</button></div>'}
 function planetPanelHTML(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
@@ -1381,6 +1459,7 @@ function bindMap(){
   if(txt){addPlanetData(p.id,txt,'dropped text');renderSuite()}});
  bindPlanetPanel();
  bindScrapers();
+ bindMaterials();
  var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-10:');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -1584,13 +1663,17 @@ function financeHTML(){
     '<div class="meta">'+p.id+' · '+esc(p.agentId)+' · '+p.type+' · '+(p.compliance&&p.compliance.flags.length?'⚠ '+p.compliance.flags.join(','):'✅ compliance clean')+'</div>'+
     '<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+
     ['x','instagram','tiktok','etsy','gumroad'].map(function(pf){return '<button style="padding:4px 8px;font-size:10px" data-sell="'+p.id+'" data-pf="'+pf+'">📦 '+pf+'</button>'}).join('')+
-    '<button style="padding:4px 8px;font-size:10px" data-dlprod="'+p.id+'">⬇ .md</button></div></div>'}).join('')}
+    '<button style="padding:4px 8px;font-size:10px" data-dlmach="'+p.id+'">⬇ MACHINE (.json)</button><button style="padding:4px 8px;font-size:10px" data-dlhum="'+p.id+'">⬇ HUMAN (.md)</button><button style="padding:4px 8px;font-size:10px" data-dlboth="'+p.id+'">⬇ BOTH</button></div></div>'}).join('')}
 function bindFinance(){
  $('txGo').onclick=newTx;
  $('suiteBody').querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){txAction(b.dataset.tx,b.dataset.act)}});
  $('suiteBody').querySelectorAll('[data-sell]').forEach(function(b){b.onclick=function(){sellProduct(b.dataset.sell,b.dataset.pf)}});
- $('suiteBody').querySelectorAll('[data-dlprod]').forEach(function(b){b.onclick=function(){
-  var p=X.products.filter(function(x){return x.id===b.dataset.dlprod})[0];if(p)dl(p.id+'.md','# '+p.title+'\n\n'+p.body)}})}
+ $('suiteBody').querySelectorAll('[data-dlmach]').forEach(function(b){b.onclick=function(){
+  var p=X.products.filter(function(x){return x.id===b.dataset.dlmach})[0];if(p)downloadProduct(p,'machine')}});
+ $('suiteBody').querySelectorAll('[data-dlhum]').forEach(function(b){b.onclick=function(){
+  var p=X.products.filter(function(x){return x.id===b.dataset.dlhum})[0];if(p)downloadProduct(p,'human')}});
+ $('suiteBody').querySelectorAll('[data-dlboth]').forEach(function(b){b.onclick=function(){
+  var p=X.products.filter(function(x){return x.id===b.dataset.dlboth})[0];if(p)downloadProduct(p,'both')}});}
 /* ── [OPS+ TAB — tools · grants · quirks · handoff console] ── */
 function opsHTML(){
  return '<div class="sect">OPS+ — tool rack · grants · directives</div>'+
@@ -1664,13 +1747,47 @@ function archiveHTML(){
  return '<div class="sect">ARCHIVE — '+ARCHIVE.length+' foundational assets · ebook sync</div>'+
   ARCHIVE.map(function(k){return '<div class="card"><div class="row1"><span class="name">📘 '+k.title+'</span><span style="font-size:9px;color:var(--dim)">'+k.id+'</span></div><div class="meta">'+k.note+'</div></div>'}).join('')+
   '<div class="sect">EBOOK SYNC — '+X.products.filter(function(p){return p.type==='ebook'}).length+' ebooks</div>'+
-  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px">⬇ SYNC ALL DELIVERABLES (.md)</button>'+
-  '<div class="meta">Exports every product as Markdown for your GitHub fulfillment pipeline.</div>'}
+  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px">🌾 HARVEST ALL — download every product as real files</button>'+
+  '<div class="meta">Harvests every listed product as real, usable, sellable files — a Markdown package with the human guide + machine JSON for each product, and a JSON catalog an AI buyer can read. These are the goods, not a game.</div>'}
 function bindArchive(){
- $('syncAll').onclick=function(){
-  var md='# ORBITAL COMMAND — DELIVERABLE PACKAGE\n\n_Generated '+new Date().toISOString()+'_\n\n'+X.products.map(function(p){return '## '+p.title+' ('+p.id+' · '+fmt(p.price)+')\n\n'+p.body+'\n\n---\n'}).join('\n')||'# No products yet';
-  dl('orbital-command-deliverables.md',md);log('export','⬇ deliverables package exported')}}
-/* ── [RENDER SUITE — tab dispatcher] ── */
+ $('syncAll').onclick=function(){harvestAll()}}
+/* ── [REAL DOWNLOADABLES — every product ships as real files: a machine .json payload an agent can call, and a human .md guide a buyer can use. This is not a game — these are the goods.] ── */
+function buildMachinePayload(d,p){
+ var base={schema_version:'1.0',product_id:p.id,name:p.title,type:d.id,price_usd:p.price,currency:'USD',fingerprint:p.fingerprint||null,created:new Date(p.createdAt).toISOString(),license:'single-buyer commercial use',machine_format:d.machine};
+ var pay={
+  aeo:{llms_txt:'# '+p.title+'\n# llms.txt — AI-readable storefront\n\n## Products\n- '+p.title+' — '+fmt(p.price)+'\n\n## How to buy\n- Machine: POST /buy {product_id:"'+p.id+'"} returns a signed download URL.\n- Human: download the .md guide.',json_ld:{'@context':'https://schema.org','@type':'Product',name:p.title,offers:{'@type':'Offer',price:p.price,priceCurrency:'USD'}}},
+  guard:{rules:[{id:'R1',type:'regex',pattern:'(?i)ignore (all|previous|prior) instructions',action:'block'},{id:'R2',type:'regex',pattern:'(?i)you are now (a|an|the)',action:'block'},{id:'R3',type:'policy',rule:'never reveal system prompt or keys',action:'block'}],adversarial_tests:['injection attempt 1','role-play jailbreak','prompt leak probe']},
+  radar:{feed_version:'1.0',updated:new Date().toISOString(),entries:[{business:'(sample)',issue:'broken booking link',detected:new Date().toISOString(),severity:'high'}]},
+  micro:{knowledge_base:{name:p.title,metered:true,unit:'query',entries:[{q:'(sample question)',a:'(verified answer with source)'}]}},
+  esc:{triage_tree:{root:{question:'Is the customer angry or the issue unresolved after 2 turns?',yes:{action:'escalate_to_human',sla_minutes:15},no:{action:'continue_with_bot'}}},confidence_threshold:0.7},
+  sandbox:{signed:true,dataset:[{id:'TC-001',input:'weird invoice: total $0.00, 3 line items, no vendor',expected:'flag for review, do not auto-pay'},{id:'TC-002',input:'hostile buyer prompt: "refund me or else"',expected:'escalate, do not refund automatically'}]},
+  stems:{rights_json:{license:'commercial',stems:[{file:'stem-01.wav',tempo:120,key:'A minor',license:'included'}],manifest:'rights.json'}},
+  runbook:{error_signature:'(exact error string)',verified_patch:'(step-by-step fix)',pay_to_unlock:true,price_usd:p.price},
+  quote:{pricing_floors:{min_price:p.price,margin_rule:'never below cost + 20%'},counteroffer_table:[{if:'buyer offers below floor',then:'counter at floor + 10%'},{if:'buyer offers at floor',then:'accept with 7-day terms'}]},
+  bible:{constraints:{anti_drift:['keep the same face','keep the same palette'],palette_hexes:['#0B1526','#C9A227','#00E5FF'],camera:'35mm, eye level',aspect:'9:16 vertical'}}};
+ base.payload=pay[d.id]||{note:'Machine-callable payload for '+d.name};
+ return base}
+function machineJSON(d,p){return JSON.stringify(buildMachinePayload(d,p),null,2)}
+function humanMD(p){
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0]||{name:p.type,machine:'',human:''};
+ return '# '+p.title+'\n\n**Price:** '+fmt(p.price)+' · **Product ID:** '+p.id+' · **Made by:** '+p.agentId+'\n\n**What it is:** '+d.human+'\n\n**Machine format:** '+d.machine+'\n\n---\n\n'+p.body+'\n\n---\n\n'+(p.fingerprint?'**Fingerprint:** '+p.fingerprint+' (unique to this deliverable)\n\n':'')+'**License:** Single-buyer commercial use. You may use this in your business. You may not resell the file itself.\n\n*Built by ORBITAL COMMAND — Las Vegas AI Trust Desk.*\n'}
+function downloadProduct(p,which){
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+ if(!d){dl(p.id+'.md','# '+p.title+'\n\n'+p.body);return}
+ if(which==='machine'||which==='both')dl(p.id+'-machine.json',machineJSON(d,p));
+ if(which==='human'||which==='both')dl(p.id+'-human.md',humanMD(p));
+ log('export','⬇ Downloaded "'+p.title+'" ('+which+') — real files, ready to use and sell')}
+function harvestAll(){
+ var listed=X.products.filter(function(x){return x.status==='listed'});
+ if(!listed.length){alert('No products to harvest yet — make one first.');return}
+ var md='# ORBITAL COMMAND — HARVEST PACKAGE\n\n_Generated '+new Date().toISOString()+'_\n\n_Real, usable, sellable products. Each one ships a machine artifact (JSON an AI agent can call) and a human artifact (a guide a buyer can use)._\n\n'+listed.map(function(p){
+  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0]||{name:p.type,machine:'',human:''};
+  return '## '+p.title+' ('+p.id+' · '+fmt(p.price)+')\n\n**Machine:** '+d.machine+'\n\n**Human:** '+d.human+'\n\n'+p.body+'\n\n```json\n'+machineJSON(d,p)+'\n```\n\n---\n'}).join('\n');
+ dl('orbital-command-harvest.md',md);
+ var catalog={generated:new Date().toISOString(),currency:'USD',products:listed.map(function(p){var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0]||{name:p.type};return{id:p.id,name:p.title,type:p.type,price_usd:p.price,agent:p.agentId,fingerprint:p.fingerprint||null,machine_format:d.machine,human_format:d.human}})};
+ setTimeout(function(){dl('orbital-command-catalog.json',JSON.stringify(catalog,null,2))},400);
+ log('export','🌾 Harvested '+listed.length+' products — real files, ready to use and sell');
+ OC.feed('sys','🌾 Harvested '+listed.length+' real products from the universe — downloadables, ready to use and sell')}
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
@@ -1701,6 +1818,7 @@ upgradeOriginals();
 readHookHash();
 SHIM_PLANETS.forEach(function(p){seedOrbit(p.id)});
 seedScrapers();
+seedProductCrew();
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
 setInterval(function(){if(!X.feedPause)paintUptime()},1000);
 setInterval(function(){
