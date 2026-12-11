@@ -1529,6 +1529,81 @@ function drawMap7(c){
 var STATUS_COLOR={working:'var(--green)',traveling:'var(--cyan)',resting:'var(--amber)',queued:'var(--amber)',blocked:'var(--red)'};
 function up(a){var s=Math.floor((Date.now()-(X.since[a.name]||Date.now()))/1000);var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+'h ':'')+m+'m'}
 function paintUptime(){var now=Date.now();OC.state.agents.forEach(function(a){var el=$('up-'+a.id);if(el)el.textContent=up(a)})}
+/* ── [ESCALATION PIPELINE — the logic behind everything. Every agent on a planet is there for a REASON (their WHY), and every resource moves through a pipeline with a NEXT step. Stages: ARRIVE → GATHER → PROCESS → BUILD → FULFILL → TRADE → HARVEST. A resource is taken, turned into a material, made into a product, fulfilled by a worker, traded by a merchant or scavenger, and harvested by the owner. Nothing sits still without a reason and a next escalation.] ── */
+var PIPELINE=[
+ {id:'arrive',icon:'🚀',name:'ARRIVE',desc:'Land on the planet with a mission — why you are here.'},
+ {id:'gather',icon:'⛏️',name:'GATHER',desc:'Take the resource the planet holds — data, a trend, a signal.'},
+ {id:'process',icon:'⚙️',name:'PROCESS',desc:'Turn the raw resource into a special material.'},
+ {id:'build',icon:'🏭',name:'BUILD',desc:'Use the material to make a dual-format product.'},
+ {id:'fulfill',icon:'📦',name:'FULFILL',desc:'Package, ship, route, collect Orbitals, issue the key.'},
+ {id:'trade',icon:'🤝',name:'TRADE',desc:'Merchants and scavengers move it — or it sells.'},
+ {id:'harvest',icon:'🌾',name:'HARVEST',desc:'The owner downloads the real product. The loop starts again.'}];
+function agentWhy(a){
+ var planet=WORLD_NAME(a.planet);
+ if(a.job&&/build/i.test(a.job)&&a.material){
+  var mt=MATERIAL_TYPES[a.material];
+  return 'Build '+(mt?mt.name:a.material)+' — the raw stock the products on '+planet+' are made from.'}
+ if(a.products&&a.products.length){
+  var names=a.products.map(function(pid){var d=DUAL_PRODUCTS.filter(function(x){return x.id===pid})[0];return d?d.name:pid}).join(' + ');
+  return 'Make '+names+' from '+planet+' — take its resources and turn them into real products.'}
+ if(a.job)return a.job.charAt(0).toUpperCase()+a.job.slice(1)+' — every product that comes off '+planet+'.';
+ if(rankOf(a).label==='COMMANDER')return 'Command the fleet on '+planet+' and direct the work.';
+ return 'Run '+a.role+' on '+planet+' — keep the operation moving.'}
+function agentStage(a){
+ /* returns {stage, stageIx, next} — where this agent is in the pipeline and what escalates next */
+ var r=rankOf(a);
+ if(a.material){ /* Material Builder */
+  if(materialCount(a.material)<1)return {stage:'process',stageIx:2,next:'BUILD the material — '+(MATERIAL_TYPES[a.material]?MATERIAL_TYPES[a.material].name:a.material)+' is out of stock'};
+  return {stage:'build',stageIx:3,next:'HAND IT OVER — a Specialist now has the material to build a product'}}
+ if(a.products&&a.products.length){
+  var made=X.products.filter(function(p){return p.agentId===a.name});
+  if(!made.length){
+   var need=PRODUCT_MATERIALS[a.products[0]]||['shard','signal'];
+   var missing=need.filter(function(t){return materialCount(t)<1});
+   if(missing.length)return {stage:'gather',stageIx:1,next:'GATHER the resource — missing: '+missing.map(function(t){return MATERIAL_TYPES[t].name}).join(' + ')};
+   return {stage:'build',stageIx:3,next:'BUILD the product — materials are in stock, make '+((DUAL_PRODUCTS.filter(function(x){return x.id===a.products[0]})[0]||{}).name||a.products[0])}}
+  var unlisted=made.filter(function(p){return p.status!=='listed'});
+  if(unlisted.length)return {stage:'fulfill',stageIx:4,next:'FULFILL "'+unlisted[0].title+'" — package, ship, route, collect, issue the key'};
+  var sold=made.filter(function(p){return p.status==='sold'});
+  if(sold.length)return {stage:'harvest',stageIx:6,next:'HARVEST — "'+sold[0].title+'" is sold, download it in ARCHIVE'};
+  return {stage:'trade',stageIx:5,next:'TRADE "'+made[0].title+'" — it is listed, merchants and scavengers can move it'}}
+ if(r.label==='COMMANDER')return {stage:'arrive',stageIx:0,next:'DIRECT — dispatch the fleet and point a Specialist at a product'};
+ if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
+  var open=X.products.filter(function(p){return p.status==='listed'});
+  if(open.length)return {stage:'fulfill',stageIx:4,next:a.job.toUpperCase()+' "'+open[0].title+'" — fulfill it so it can trade'};
+  return {stage:'gather',stageIx:1,next:'WAIT FOR WORK — no product to fulfill yet, a Specialist is building one'}}
+ if(!a.completed)return {stage:'arrive',stageIx:0,next:'GATHER — new on '+WORLD_NAME(a.planet)+', take its first resource'};
+ return {stage:'gather',stageIx:1,next:'GATHER — take the next resource from '+WORLD_NAME(a.planet)}}
+function escalateAgent(a){
+ var st=agentStage(a);
+ if(a.material){buildMaterial(a.material,a.name);log('sys','⬆ '+a.name+' escalated: PROCESS → built '+(MATERIAL_TYPES[a.material]?MATERIAL_TYPES[a.material].name:a.material));OC.feed('sys','⬆ '+a.name+' escalated — built the material, next: a Specialist builds the product');renderSuite();return}
+ if(a.products&&a.products.length){
+  var made=X.products.filter(function(p){return p.agentId===a.name});
+  if(!made.length){
+   var need=PRODUCT_MATERIALS[a.products[0]]||['shard','signal'];
+   var missing=need.filter(function(t){return materialCount(t)<1});
+   if(missing.length){missing.forEach(function(t){buildMaterial(t,a.name)});log('sys','⬆ '+a.name+' escalated: GATHER → built missing materials ('+missing.join(', ')+')');OC.feed('sys','⬆ '+a.name+' escalated — gathered the missing materials, next: build the product');renderSuite();return}
+   generateDualProduct(a.products[0],a.name);log('sys','⬆ '+a.name+' escalated: BUILD → making '+a.products[0]);OC.feed('sys','⬆ '+a.name+' escalated — building the product, next: fulfill it');return}
+  var unlisted=made.filter(function(p){return p.status!=='listed'});
+  if(unlisted.length){unlisted[0].status='listed';save('products');log('sys','⬆ '+a.name+' escalated: FULFILL → "'+unlisted[0].title+'" listed');OC.feed('sys','⬆ '+a.name+' escalated — "'+unlisted[0].title+'" fulfilled and listed, next: trade it');renderSuite();return}
+  log('sys','⬆ '+a.name+' is at TRADE/HARVEST — product is listed, ready to trade or harvest');OC.feed('sys','⬆ '+a.name+' is at TRADE — the product is listed, next: trade or harvest it');renderSuite();return}
+ if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
+  log('sys','⬆ '+a.name+' escalated: FULFILL → '+a.job+' on the next listed product');OC.feed('sys','⬆ '+a.name+' escalated — '+a.job+' in progress');renderSuite();return}
+ log('sys','⬆ '+a.name+' escalated: '+st.stage.toUpperCase()+' → '+st.next);OC.feed('sys','⬆ '+a.name+' escalated — '+st.next);renderSuite()}
+function pipelineHTML(){
+ var flow=PIPELINE.map(function(s,i){return '<span style="font-size:10px;color:var(--amber)">'+s.icon+' '+s.name+(i<PIPELINE.length-1?' →':'')+'</span>'}).join(' ');
+ return '<div class="sect">⬆ ESCALATION PIPELINE — why they are here, and what happens next</div>'+
+  '<div class="meta">'+flow+'</div>'+
+  '<div class="meta">Every agent is on a planet for a reason. Every resource moves: taken → material → product → fulfilled → traded → harvested. Nothing sits still without a next step.</div>'+
+  OC.state.agents.map(function(a){
+   var st=agentStage(a);
+   return '<div class="card" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
+    '<div class="meta">WHY: '+esc(agentWhy(a))+'</div>'+
+    '<div class="meta">NEXT ESCALATION: '+esc(st.next)+'</div>'+
+    '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+a.id+'">⬆ ESCALATE — do the next step</button></div>'}).join('')}
+function bindPipeline(){
+ $('suiteBody').querySelectorAll('[data-esc]').forEach(function(b){b.onclick=function(){
+  var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];if(a)escalateAgent(a)}})}
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
  return '<div class="sect">ROSTER+ — live status · uptime · quick dispatch</div>'+
@@ -1537,6 +1612,7 @@ function rosterHTML(){
   '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
+  '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
@@ -1562,7 +1638,8 @@ function bindRoster(){
   else if(qa==='rest'){a.status='resting';a.task='Resting';OC.feed('sys','😴 '+a.name+' standing down to recharge')}
   else if(qa==='audit')OC.audit();
   else if(qa==='xfer'){var to=prompt('Handoff "'+a.task+'" to agent ID (e.g. A-003):');if(to)transferTask(a.id,to)}
- }})}
+ }});
+ bindPipeline()}
 function feedHTML(){
  var counts={};['sys','flag','trade','sale','asset'].forEach(function(t){counts[t]=OC.state.feed.filter(function(e){return e.type===t}).length});
  var q=X.feedSearch.toLowerCase();
