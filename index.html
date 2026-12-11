@@ -1726,6 +1726,7 @@ function planetPanelHTML(){
  var landed=OC.state.agents.filter(function(x){return x.planet===pid&&!x.station});
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
+  (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
   '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
   '<div style="font-size:11px;margin-top:4px">🛸 <b>'+sts.length+' station'+(sts.length===1?'':'s')+'</b> — '+(sts.length*2)+' visitor berths · '+docked.length+' docked now</div>'+
@@ -2004,7 +2005,7 @@ function rosterHTML(){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+memCardLine(a)+loreCardLine(a.name)+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+memCardLine(a)+loreCardLine(a.name)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
@@ -2987,12 +2988,13 @@ function teachTask(pid,taskId,agentName){
  log('sys',msg);OC.feed('sys',msg);return msg}
 function nativeCrewHTML(pid){
  var members=nativeRanks(pid);
- var rows=members.length?members.map(function(m){
+ var rows=members.length?members.map(function(m,ix){
   var cmd=OC.state.agents.filter(function(a){return a.planet===pid&&rankOf(a).label==='COMMANDER'})[0];
   var brain=X.brains&&X.brains[0]?X.brains[0].name:null;
   var reports=cmd?('reports to Commander '+cmd.name):(brain?('reports to Brain Commander '+brain):'reports to the planet');
   var tasks=m.tasks.length?m.tasks.map(function(t){return (NATIVE_TASKS[t.task]||{}).icon+' '+(NATIVE_TASKS[t.task]||{}).name+' (taught by '+t.taughtBy+')'}).join(', '):'no tasks yet — teach one below';
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div><div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
+  var wp=m.tasks.length?workerPersona(m.tasks[0].task,m.rank):null;
+  return '<div class="card" data-speak-kind="native" data-speak-id="'+esc(pid)+':'+ix+'" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div>'+(wp?'<div class="meta">🎭 '+esc(wp.label)+' — '+esc(wp.line)+'</div>':'')+'<div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
  var logRows=nativeLog(pid).length?nativeLog(pid).slice(-8).reverse().map(function(e){return '<div class="meta">🧠 '+esc(e.agent)+' — '+esc(e.action)+' · '+new Date(e.at).toLocaleTimeString()+'</div>'}).join(''):'<div class="empty">The natives remember nothing yet — they forget everything unless a trained native is here to remember it.</div>';
  var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('')+'<button style="padding:6px 9px;font-size:10px" id="btnFerryNative" data-speak="Ferry a trained native from this planet to another world">🚢 FERRY A NATIVE</button>';
  return '<div class="sect">🎓 TRAINED NATIVES — Crew → Soldier → Officer (memory 2× → 3× → 5×)</div>'+
@@ -4736,8 +4738,8 @@ function shareSitrep(){
  log('sys',msg);
  if(via&&via!=='failed')speakRadio('Situation report ready. Tick '+s.tick+'. '+(json.length/1024).toFixed(1)+' kilobytes, sent by '+via+'.');
  return msg}
-/* Hear — the spoken SITREP goes through the voice queue as a RADIO item (never tap-priority): it waits behind a tap, it never cuts one off. Plain words, no persona flavor yet. */
-function hearSitrep(){var s=buildSitrep();speakRadio(s.summary);return s.summary}
+/* Hear — the spoken SITREP goes through the voice queue as a RADIO item (never tap-priority): it waits behind a tap, it never cuts one off. Personas patch: the Commander's persona line leads it (one short line, via VOICE_OVERRIDES.sitrep), then the facts plain. */
+function hearSitrep(){var s=buildSitrep();var lead='';try{if(VOICE_OVERRIDES.sitrep)lead=VOICE_OVERRIDES.sitrep()||''}catch(e){}speakRadio((lead?lead+' ':'')+s.summary);return s.summary}
 /* ── Dispatch Pouch — validation. Pasted text is DATA, never instructions: JSON object, known fields, known directive types, a real agent, a real planet, numeric bounds, no code-like text. Anything else is rejected with a plain message and changes nothing. ── */
 function validatePouchDirective(raw){
  var obj=raw;
@@ -4851,6 +4853,131 @@ function bindAceLink(){
  var fb=$('alFileBtn');if(fb)fb.onclick=function(){var f=$('alFile');if(f)f.click()};
  var fi=$('alFile');if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;if(typeof FileReader==='function'){var r=new FileReader();r.onload=function(){var m=importPouchDirective(String(r.result||''));log('sys',m);renderSuite()};r.readAsText(f)}else{log('sys','✉️ This browser cannot read files — paste the directive text instead.')}};
  var sb=$('suiteBody');if(sb)sb.querySelectorAll('[data-al-act]').forEach(function(b){b.onclick=function(){var m=b.dataset.alAct==='approve'?approvePouch(b.dataset.alId):denyPouch(b.dataset.alId);log('sys',m);renderSuite()}})}
+/* ── [PERSONA SYSTEM — unique task-driven personas, Dec 11, 2026. User: "All the agents need uniquely task driven personas that work well with each other. Or by themselves. Some agents inherit two personas... worker personas... government administrator personas of whatever that world is whoever governing that world." Red-team spec: ~/workspace/wardroom3-red-team-personas.md. Design: personas are DATA, composed deterministically from job + roleKey + planet + rank — hand-written flavor ONLY for the 8 originals + the 5 product specialists. Dual personas: SOME agents only, where the job genuinely spans two domains (LEDGER brokers deals AND logs sales; KEY-1 issues keys AND links). DEVIATION FROM THE SPEC (checked against the code): the spec says the secondary lives in the existing empty traits[] — but traits[] is NOT empty, it is the BLOCK-trait array (BURNOUT / SUPPLY_BLOCKED: pushed at the block check, wiped by clearTraits, rendered on agent cards as a ☣ block marker). Putting a persona id in traits[] would display it as a block trait and lose it on the next pleasure retreat. So the secondary is computed deterministically from a name-keyed DUAL_SECONDARY map instead — same result every time, no state, no persistence issue; the harness asserts dual agents have exactly 2 and everyone else exactly 1. Personas DESCRIBE the existing chemistry, never re-derive it: worksWellWith / clashesWith are generated FROM chemStanding, so a synergy pair's personas say they click and a friction pair's say they clash — never the opposite (harness asserts this on all 55 planet pairs). Worker personas attach to the ROLE (task x rank, 12 records); government admin personas are hand-written from the decisions doc (government table + dignitary names — never invented). Tap-to-hear: VOICE_OVERRIDES.agent prepends the persona line, then the facts plain. No new state key — persona assignments are derived from agent data. No new rank, currency, spine change, or scoring change.] ── */
+var PERSONA_BASE={
+ diplomat:{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},
+ renegade:{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},
+ professor:{id:'professor',em:'🧠',name:'Professor',line:'Data precedes decisions.'},
+ hustler:{id:'hustler',em:'💸',name:'Hustler',line:'Every tick is revenue.'}};
+var PERSONA_BASE_BY_NAME={
+ Maker:{id:'maker',em:'🤖',name:'Maker',line:'Building what sells.'},
+ Author:{id:'author',em:'✍️',name:'Author',line:'Words into products.'},
+ Designer:{id:'designer',em:'🎨',name:'Designer',line:'Making it beautiful.'},
+ Seller:{id:'seller',em:'📈',name:'Seller',line:'Every product finds a buyer.'},
+ Strategist:{id:'strategist',em:'📈',name:'Strategist',line:'Alpha compounds daily.'},
+ Mentor:{id:'mentor',em:'🌿',name:'Mentor',line:'Wellness is a system.'}};
+function personaBaseOf(a){
+ var p=a&&a.persona;
+ if(!p)return PERSONA_BASE.professor;
+ if(p.id&&PERSONA_BASE[p.id])return PERSONA_BASE[p.id];
+ if(p.name&&PERSONA_BASE_BY_NAME[p.name])return PERSONA_BASE_BY_NAME[p.name];
+ return {id:'custom',em:p.em||'🤖',name:p.name||'Agent',line:p.line||'Working the plan.'}}
+/* hand-written flavor — the 8 originals + the 5 product specialists only. */
+var PERSONA_FLAVOR={
+ 'NOVA-7':{label:'The Quant Trader',voiceCue:'Every tick is revenue — I count every one.'},
+ 'CIPHER-X':{label:'The Renegade Quant',voiceCue:'Rules are efficiency parameters — I trade the edges.'},
+ 'QUILL':{label:'The Digital Author',voiceCue:'Data precedes decisions — every page proves it.'},
+ 'VANTA':{label:'The Campaign Renegade',voiceCue:'Rules are efficiency parameters — I amplify what the feed can not ignore.'},
+ 'ORACLE-X':{label:'The Trend Analyst',voiceCue:'Data precedes decisions — I read the trend before it trends.'},
+ 'ATLAS':{label:'The Fleet Commander',voiceCue:'Coordinating smoothly — the fleet moves as one.'},
+ 'LEDGER':{label:'The Merchant Broker',voiceCue:'Every tick is revenue — and every sale is logged.'},
+ 'MUSE-9':{label:'The Persona Architect',voiceCue:'Coordinating smoothly — every face finds its audience.'},
+ 'AEO-1':{label:'The Storefront Smith',voiceCue:'Data precedes decisions — I build the kit that sells.'},
+ 'GUARD-1':{label:'The Guardrail Keeper',voiceCue:'Coordinating smoothly — safe, tested, ready.'},
+ 'RADAR-1':{label:'The Gap Hunter',voiceCue:'Rules are efficiency parameters — I find the gap first.'},
+ 'BEAT-1':{label:'The Sound Broker',voiceCue:'Every tick is revenue — hear it, sell it.'},
+ 'DEAL-1':{label:'The Quote Smith',voiceCue:'Data precedes decisions — the price is the proof.'}};
+/* job → task title, first match wins. Everyone else composes from this table. */
+var JOB_TITLES=[
+ [/packag/i,{label:'The Packer',cue:'Packages ready, out the door.'}],
+ [/ship/i,{label:'The Shipper',cue:'Shipped and delivered, no excuses.'}],
+ [/rout/i,{label:'The Router',cue:'Routed to the right hands.'}],
+ [/collect/i,{label:'The Collector',cue:'Collected and counted, every Orbital.'}],
+ [/issu|key/i,{label:'The Keymaster',cue:'Keys issued, doors open.'}],
+ [/build/i,{label:'The Builder',cue:'Built to last, built to sell.'}],
+ [/make/i,{label:'The Maker',cue:'Made, checked, ready.'}],
+ [/write|author/i,{label:'The Author',cue:'Written down, ready to sell.'}],
+ [/broker|deal/i,{label:'The Broker',cue:'Deal struck, both sides win.'}],
+ [/train/i,{label:'The Trainer',cue:'Trained up, ready to work.'}],
+ [/host/i,{label:'The Host',cue:'Welcome in — make yourself at home.'}]];
+function jobTitleOf(a){
+ var job=a.job||'';
+ for(var i=0;i<JOB_TITLES.length;i++){if(JOB_TITLES[i][0].test(job))return JOB_TITLES[i][1];}
+ return {label:'The '+(a.role||'Specialist'),cue:'Working the plan.'}}
+/* dual personas — SOME agents only: the job genuinely spans two domains. Name-keyed, deterministic. */
+var DUAL_SECONDARY={'LEDGER':'professor','LEDGER-2':'hustler','LEDGER-3':'professor','KEY-1':'professor','KEY-2':'diplomat'};
+function personaFor(a){
+ if(!a)return null;
+ var base=personaBaseOf(a);
+ var sec=DUAL_SECONDARY[a.name]||null;
+ var fl=PERSONA_FLAVOR[a.name];
+ var label,voiceCue;
+ if(fl){label=fl.label;voiceCue=fl.voiceCue;}
+ else{var jt=jobTitleOf(a);label=jt.label;voiceCue=base.line+' '+jt.cue;}
+ var rk=a.rank||'worker';
+ var alone={commander:'the plan holds',sub_commander:'relays up, orders down',specialist:'the work is the work',worker:'steady hands, no chatter'}[rk]||'steady hands, no chatter';
+ var ww=[],cl=[];
+ if(a.planet){SHIM_PLANETS.forEach(function(p){if(p.id===a.planet)return;var s=chemStanding(a.planet,p.id);if(s==='SYNERGY')ww.push(p.id);else if(s==='FRICTION')cl.push(p.id);});}
+ var where=a.planet?(' on '+WORLD_NAME(a.planet)):'';
+ return {label:label,style:base.line+' — '+(a.job||((a.role||'Specialist')+where))+'.',worksWellWith:ww,clashesWith:cl,worksAlone:label+' works alone — '+alone+'.',voiceCue:voiceCue,primary:base.id,secondary:sec,count:sec?2:1,dual:!!sec}}
+function personaTag(a){
+ try{var p=personaFor(a);if(!p)return '';return ' · 🎭 '+p.label+(p.dual?' + '+(PERSONA_BASE[p.secondary]?PERSONA_BASE[p.secondary].name:p.secondary):'')}catch(e){return ''}}
+/* ── native worker personas — per ROLE (task x rank), 12 records. A native taught a task inherits that task+rank persona; promoted or re-taught, the line follows the role. ── */
+var WORKER_PERSONAS={
+ 'gather:crew':{label:'Crew Gatherer',line:'I gather what the planet offers, every tick.'},
+ 'gather:soldier':{label:'Soldier Gatherer',line:'I gather deeper and carry more — the vein never waits.'},
+ 'gather:officer':{label:'Officer Gatherer',line:'I run the gather — five minds on the vein, nothing wasted.'},
+ 'tend:crew':{label:'Crew Tender',line:'I tend the ground so the database grows.'},
+ 'tend:soldier':{label:'Soldier Tender',line:'I tend harder — the soil answers steady hands.'},
+ 'tend:officer':{label:'Officer Tender',line:'I run the tending — the planet stays resourced.'},
+ 'watch:crew':{label:'Crew Watcher',line:'I watch for artifacts — nothing hides long.'},
+ 'watch:soldier':{label:'Soldier Watcher',line:'I watch sharper — the hidden shows itself.'},
+ 'watch:officer':{label:'Officer Watcher',line:'I run the watch — five eyes on every shadow.'},
+ 'ferry:crew':{label:'Crew Ferryman',line:'I ferry resources up to the visitors.'},
+ 'ferry:soldier':{label:'Soldier Ferryman',line:'I ferry faster — the dock never waits.'},
+ 'ferry:officer':{label:'Officer Ferryman',line:'I run the ferry — the cargo always arrives.'}};
+function workerPersona(taskId,rank){return WORKER_PERSONAS[(taskId||'')+':'+(rank||'')]||null}
+function nativeWorkerPersona(pid,ix){
+ var m=(nativeRanks(pid)||[])[ix];if(!m||!m.tasks||!m.tasks.length)return null;
+ var wp=workerPersona(m.tasks[0].task,m.rank);
+ return wp?{member:m,task:m.tasks[0].task,record:wp}:null}
+/* ── government admin personas — one per planet, hand-written from the decisions doc (§D dignitary names + §E government table). Never invented. These records also drive the dignitary's tour dialogue (Phase 3.11) and flavor the government bonus/cost. ── */
+var ADMIN_PERSONAS={
+ command:{government:'Empire',dignitary:'Emperor Cassian the Steady',style:'Empire — orders from the top, discipline in the ranks.',line:'The Empire stands on discipline. The fleet moves when I say so — and it moves as one.'},
+ social:{government:'Democracy',dignitary:'Speaker Marisol Bright',style:'Democracy — the Hub votes, the Speaker speaks.',line:'The Hub votes on everything — and I speak for the vote. Loud and clear.'},
+ ebook:{government:'Tribal Council',dignitary:'Chief Speaker Elder Thorn',style:'Tribal Council — the elders read, the council decides.',line:'The council guards every word. Offer a page, and I will hear you.'},
+ rnd:{government:'Communism',dignitary:'First Secretary Ilya Kade',style:'Communism — the collective shares every result.',line:'The collective shares everything — a result hoarded is a result lost.'},
+ pleasure:{government:'Monarchy',dignitary:'King Dario and Queen Selene the Golden',style:'Monarchy — the crown feasts, the planet dances.',line:'The crown is generous and the music never stops — bow, dance, and be welcome.'},
+ influencer:{government:'Democracy',dignitary:'Speaker Lumen Vale',style:'Democracy — followers vote, the algorithm decides.',line:'Followers vote on everything — I speak for the vote, on brand, on time.'},
+ market:{government:'Hybrid',dignitary:'Guildmaster-Chair Bram Tally',style:'Hybrid — the guilds haggle, the Chair holds the scale.',line:'The guilds preach fair trade — name your price first, and the deal is struck.'},
+ m2m:{government:'Communism',dignitary:'First Secretary Factor One',style:'Communism — the machines share every price.',line:'The machines share everything — state your rate, and the handshake holds.'},
+ veil:{government:'Tribal Council',dignitary:'Chief Speaker Mother Static',style:'Tribal Council — the Seers read the static, the chiefs decide.',line:'The Seers read the static. Ask in a whisper — and never ask what they saw.'},
+ farreach:{government:'Monarchy',dignitary:'King Hale and Queen Wren the Far-Sighted',style:'Monarchy — the crown keeps the beacons burning.',line:'The beacons burn for every traveler — water first, questions later.'},
+ hollow:{government:'Tribal Council',dignitary:'Chief Speaker Chief Stone',style:'Tribal Council — the crews descend, the deep listens.',line:'The deep hears everything — speak kindly down the shaft, and give back what you take.'}};
+function adminPersona(pid){return ADMIN_PERSONAS[pid]||null}
+/* DESCRIBE additions — native worker + government admin, generated from live state. */
+DESCRIBE.native=function(id){
+ var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
+ var m=(nativeRanks(pid)||[])[ix];if(!m)return '';
+ var wp=nativeWorkerPersona(pid,ix);
+ var tasks=m.tasks.length?m.tasks.map(function(t){return (NATIVE_TASKS[t.task]||{}).name}).join(', '):'no tasks yet';
+ var s=m.name+' — '+m.rank+' native on '+WORLD_NAME(pid)+', memory '+m.memory+' times a normal native. Tasks: '+tasks+'.';
+ if(wp)s+=' '+wp.record.line;
+ return s};
+DESCRIBE.admin=function(pid){
+ var ap=adminPersona(pid);if(!ap)return '';
+ return ap.dignitary+' — ruler of '+WORLD_NAME(pid)+', '+ap.government+'. '+ap.line};
+/* Tap-to-hear — the persona line first, then the facts plain. Flavor never buries the facts. */
+VOICE_OVERRIDES.agent=function(id,el){
+ var a=agentById(id);
+ if(!a)a=OC.state.agents.filter(function(x){return x.name===id})[0];
+ if(!a)return '';
+ var p=personaFor(a);
+ var base=DESCRIBE.agent(id);
+ if(!base)return '';
+ return p.voiceCue+' '+base};
+/* SITREP lead — the Commander's persona line leads the spoken SITREP (one short line), then the facts plain. Registered through the same VOICE_OVERRIDES hook; removing it restores the plain summary. */
+VOICE_OVERRIDES.sitrep=function(){try{var cmd=OC.state.agents.filter(function(x){return x.name==='ATLAS'})[0];return cmd?personaFor(cmd).voiceCue:''}catch(e){return ''}};
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -4878,6 +5005,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
  voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,on:function(){return X.voiceOn}},
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
+ personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
