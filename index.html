@@ -153,7 +153,7 @@ function loadState(){
   var inv=state.inv;state.inv={};
   PLANETS.forEach(function(p){state.inv[p.id]=Object.assign({},inv&&inv[p.id]||{})});
   state.flights=(state.flights||[]).map(function(f){var real=null;for(var i=0;i<state.agents.length;i++){if(state.agents[i].id===f.agent.id){real=state.agents[i];break}}return real?(f.agent=real,f):null}).filter(Boolean);
-  state.agents.forEach(function(a){if(a.status==='traveling'&&!state.flights.some(function(f){return f.agent===a})){a.status='working';assignTask(a)}});
+  state.agents.forEach(function(a){if(a.status==='traveling'&&!state.flights.some(function(f){return f.agent===a||(f.passengers||[]).indexOf(a.name)>=0})){a.status='working';assignTask(a)}});
   Bus.emit('state_loaded',{agents:state.agents.length,migratedFrom:v});
   return true;
  }catch(e){return false}}
@@ -393,7 +393,7 @@ function simTick(){
   seekSupply(a)});
  for(var i=state.flights.length-1;i>=0;i--){
   var f=state.flights[i];f.progress+=1/Math.max(f.needTicks,1);
-  if(f.progress>=1){var ag=f.agent;ag.planet=f.to;ag.status='working';ag.energy=clamp(ag.energy-5,0,100);assignTask(ag);state.flights.splice(i,1);feed('sys','🛸 '+ag.name+' docked at '+P[f.to].name)}}
+  if(f.progress>=1){var ag=f.agent;ag.planet=f.to;ag.status='working';ag.energy=clamp(ag.energy-5,0,100);assignTask(ag);state.flights.splice(i,1);feed('sys','🛸 '+ag.name+' docked at '+P[f.to].name);if(window.OC7&&OC7.shipArrived)OC7.shipArrived(f)}}
  if(Math.random()<0.15){if((AI_CONFIG.apiKey||AI_CONFIG.proxy)&&!AI_CONFIG.simMode)enqueue(m2mLiveJob);else m2mLocal()}
  marketSale();
  if(Math.random()<0.08)runAudit();
@@ -437,7 +437,7 @@ function drawMap(){
   ctx.fillStyle='#00e5ff';ctx.shadowColor='#00e5ff';ctx.shadowBlur=8;
   ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
   ctx.fillStyle='#9fd8ff';ctx.font='8px monospace';ctx.textAlign='center';
-  ctx.fillText(Math.round(f.dist)+'u·'+f.needTicks+'t·'+fmt(f.cost),mx,my-6)})}
+  ctx.fillText('🚀 '+f.agent.name+' → '+P[f.to].name+' · '+Math.round(f.progress*100)+'%',mx,my-6)})}
 function renderLoop(){
  if(uiDirty){uiDirty=false;renderAll()}
  if($('v-map').classList.contains('on'))drawMap();
@@ -1076,10 +1076,136 @@ function commanderEscort(a,pid){
  var n=Math.round(others.length*X.fleetPct/100);
  if(n<=0)return 0;
  var escort=others.slice(0,n);
- escort.forEach(function(x){OC.travel(x,pid);x.productivity=Math.min(100,(x.productivity||50)+5)});
- var msg='🚢 Commander '+a.name+' brings a fleet escort to '+WORLD_NAME(pid)+' — '+escort.length+' agent'+(escort.length===1?'':'s')+' ('+X.fleetPct+'% of the fleet) travel with them, +5 productivity for the escort.';
+ /* the commander's fleet: main ship + up to 2 escort ships (piloted by trained pilots). The escort agents ride as PASSENGERS — they do not get their own ships. */
+ var ships=commanderFleetShips(a,pid);
+ if(!ships.length)return 0;
+ escort.forEach(function(x,i){
+  var ship=ships[i%ships.length];
+  ship.passengers.push(x.name);x.status='traveling';x.task='Aboard '+shipName(ship)+' → '+WORLD_NAME(pid);x.productivity=Math.min(100,(x.productivity||50)+5)});
+ var pilots=pilotsTrained().filter(function(p){return p.planet===a.planet}).length;
+ var msg='🚢 Commander '+a.name+' travels with '+ships.length+' ship'+(ships.length===1?'':'s')+' (main ship'+(ships.length>1?' + '+(ships.length-1)+' escort'+(ships.length>2?'s':'')+' — piloted by trained pilots':'')+') to '+WORLD_NAME(pid)+' — '+escort.length+' agent'+(escort.length===1?'':'s')+' ('+X.fleetPct+'% of the fleet) ride aboard as passengers, +5 productivity each.'+(pilots<2?' ⚠️ Only '+pilots+' trained pilot'+(pilots===1?'':'s')+' on this planet — train more pilots for the full 3-ship fleet.':'');
  log('sys',msg);OC.feed('sys',msg);
  return escort.length}
+/* ── [SHIPS — visible fleet, cargo bay, commander's 3-ship fleet, TRAIN PILOT, construction progress — Dec 11, 2026. User: "I want to see the ships when agents is moving... if a satellite or something being made around the planet we can see the progress... I want to see the agents in a spaceship moving the destination, how much fuel do they have, and who's on that ship... what's in the cargo bay... finished goods... raw ore... stuff from other planets... a commander always travel with his main ship and two other ships... a commander have to train one of the agents." The core ALREADY has flights (state.flights: pilot, from, to, distance, cost, ticks, progress) and a fleet size (state.ships, starts at 2, more built in OPS). This builds on those — no parallel flight system. A ship = a flight + crew + cargo bay. Cargo loads automatically at launch: 5 units of the origin planet's most abundant natural resource + any finished product the pilot just made. On landing, resources go into the destination planet's stock and a finished product is sold there. COMMANDER'S FLEET: a Commander travels with his main ship + up to 2 escort ships, each piloted by a trained pilot. The escort agents (fleet-%) ride as PASSENGERS on those 3 ships (they do not get their own flights). TRAIN PILOT (the new rule): a Commander must train an agent to be a pilot — a Commander needs 2 pilots for his full 3-ship fleet. CONSTRUCTION: a satellite takes 2 ticks, a station 3 ticks, a ring 5 ticks to build — resources paid up front, progress shown in the planet panel, structure counts only when complete.] ── */
+function shipName(f){return '🚀 '+(f.escortOf?('ESCORT · '+f.agent.name+' (for Commander '+f.escortOf+')'):f.agent.name)+' → '+WORLD_NAME(f.to)}
+function buildCargo(a,fromPid){
+ var cargo=[];
+ var st=planetRes(fromPid);
+ var best=null;NATRES.forEach(function(r){if(!best||st[r.id]>st[best.id])best=r});
+ if(best&&st[best.id]>0)cargo.push({kind:'resource',resId:best.id,name:best.name,qty:5,origin:WORLD_NAME(fromPid)});
+ var prod=(X.products||[]).filter(function(p){return p.agentId===a.name&&p.status==='listed'}).slice(-1)[0];
+ if(prod)cargo.push({kind:'product',id:prod.id,name:prod.title,price:prod.price});
+ return cargo}
+function attachCargoToFlight(a,toId){
+ var f=OC.state.flights.filter(function(fl){return fl.agent===a})[0];
+ if(!f)return;
+ f.cargo=buildCargo(a,a.planet);
+ f.passengers=f.passengers||[];
+ f.fuelAtLaunch=agentFuel(a)}
+/* when a ship lands: deliver the cargo and land the passengers */
+function shipArrived(f){
+ var dest=f.to;
+ (f.cargo||[]).forEach(function(c){
+  if(c.kind==='resource'){
+   var st=planetRes(dest);st[c.resId]=Math.min(100,(st[c.resId]||0)+c.qty);savePlanetRes();
+   log('sys','📦 '+shipName(f)+' delivered '+c.qty+'× '+c.name+' (from '+c.origin+') to '+WORLD_NAME(dest)+'.')}
+  if(c.kind==='product'){
+   var p=(X.products||[]).filter(function(x){return x.id===c.id})[0];
+   if(p&&p.status!=='sold'){p.status='sold';saveProducts();earnORB(p.price,'Delivered and sold "'+p.title+'" on '+WORLD_NAME(dest));
+    log('sys','📦 '+shipName(f)+' delivered and sold the finished good "'+p.title+'" on '+WORLD_NAME(dest)+' — ◉ '+p.price+' earned.')}}});
+ (f.passengers||[]).forEach(function(pn){
+  var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];
+  if(pa){pa.planet=dest;pa.status='working';pa.task=null;pa.productivity=Math.min(100,(pa.productivity||50)+5);
+   log('sys','🛸 '+pa.name+' stepped off '+shipName(f)+' onto '+WORLD_NAME(dest)+' (+5 productivity for riding with the Commander).')}});
+ if((f.passengers||[]).length||(f.cargo||[]).length)OC.feed('sys','🛸 '+shipName(f)+' docked at '+WORLD_NAME(dest)+' — cargo delivered, passengers ashore.')}
+/* TRAIN PILOT — the new rule: a Commander must train an agent to fly his escort ships */
+function trainPilot(commanderName,agentName){
+ var c=OC.state.agents.filter(function(x){return x.name===commanderName})[0];
+ if(!c)return 'Commander not found.';
+ if(rankOf(c).label!=='COMMANDER')return c.name+' is not a Commander — only a Commander trains pilots.';
+ if(c.energy<10)return c.name+' is too tired to train a pilot (needs 10 energy).';
+ var a=OC.state.agents.filter(function(x){return x.name===agentName})[0];
+ if(!a)return 'Agent not found.';
+ if(a.planet!==c.planet)return a.name+' is not on '+WORLD_NAME(c.planet)+' with '+c.name+' — they must be on the same planet.';
+ if(rankOf(a).label==='COMMANDER')return 'A Commander cannot be trained as a pilot — pick a Specialist or Worker.';
+ if(a.pilot)return a.name+' is already a trained pilot.';
+ if(!spendORB(10,'Train '+a.name+' as a pilot — '+c.name))return 'Not enough Orbitals to train a pilot (needs ◉ 10).';
+ c.energy-=10;a.pilot=true;
+ var pilots=OC.state.agents.filter(function(x){return x.pilot}).length;
+ var msg='🚀 '+c.name+' trained '+a.name+' as a PILOT — '+a.name+' can now fly an escort ship in the Commander\'s fleet. Pilots trained: '+pilots+' (a Commander needs 2 for his full 3-ship fleet: main ship + 2 escorts).';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function pilotsTrained(){return OC.state.agents.filter(function(x){return x.pilot})}
+/* the commander's fleet: main ship + up to 2 escort ships (piloted by trained pilots), escort agents ride as passengers */
+function commanderFleetShips(a,pid){
+ var mainFlight=OC.state.flights.filter(function(f){return f.agent===a})[0];
+ var ships=[];
+ if(mainFlight){mainFlight.passengers=mainFlight.passengers||[];ships.push(mainFlight)}
+ var pilots=OC.state.agents.filter(function(x){return x.pilot&&x.id!==a.id&&x.planet===a.planet&&x.status==='idle'&&!x.station}).slice(0,2);
+ pilots.forEach(function(p){
+  var ok=OC.travel(p,pid);
+  if(ok){var f=OC.state.flights.filter(function(fl){return fl.agent===p})[0];if(f){f.escortOf=a.name;f.passengers=f.passengers||[];ships.push(f)}}});
+ return ships}
+/* FLEET section — every ship in flight, with pilot, passengers, cargo, fuel, destination, progress */
+function fleetHTML(){
+ var flights=OC.state.flights||[];
+ if(!flights.length)return '<div class="sect">🚀 FLEET — SHIPS IN FLIGHT</div><div class="empty">No ships in flight right now. Dispatch an agent and watch their ship cross the map.</div>';
+ var rows=flights.map(function(f){
+  var pilot=f.agent;
+  var fuel=agentFuel(pilot);
+  var prog=Math.min(100,Math.round((f.progress||0)*100));
+  var pass=(f.passengers||[]).map(function(pn){var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];return pa?esc(pa.name)+' ('+(pa.rank||'agent')+')':esc(pn)}).join(', ')||'—';
+  var cargo=(f.cargo||[]).map(function(c){return c.kind==='product'?('📦 finished good: '+esc(c.name)+' ($'+c.price+')'):('⛏️ '+c.qty+'× '+esc(c.name)+' (raw, from '+esc(c.origin||'another planet')+')')}).join(' · ')||'empty';
+  return '<div class="card" data-speak="'+esc(shipName(f))+' — pilot '+esc(pilot.name)+' — fuel '+fuel+' percent — '+prog+' percent to '+esc(WORLD_NAME(f.to))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(shipName(f))+'</b>'+(f.escortOf?' · 🛡️ escort ship':'')+'</div>'+
+   '<div class="meta">👨‍✈️ Pilot: <b>'+esc(pilot.name)+'</b> ('+(pilot.rank||'agent')+(pilot.pilot?' · 🚀 trained pilot':'')+') · ⛽ Fuel: <b>'+fuel+'%</b> · 🧭 Destination: <b>'+esc(WORLD_NAME(f.to))+'</b> · '+Math.round(f.dist||0)+'u · '+f.needTicks+' ticks · ◉ '+f.cost+'</div>'+
+   '<div class="meta">🧑‍🤝‍🧑 Aboard: '+pass+'</div>'+
+   '<div class="meta">📦 Cargo bay: '+cargo+'</div>'+
+   '<div style="background:rgba(0,229,255,.12);border-radius:6px;height:8px;margin-top:4px"><div style="background:#00e5ff;height:8px;border-radius:6px;width:'+prog+'%"></div></div>'+
+   '<div class="meta">'+prog+'% there</div></div>'}).join('');
+ return '<div class="sect">🚀 FLEET — SHIPS IN FLIGHT ('+flights.length+'/'+OC.state.ships+' ships)</div>'+rows+
+  '<div class="meta">A Commander always travels with his main ship + up to 2 escort ships — each escort ship needs a trained pilot. Train pilots from the roster. Build more ships in OPS (◉ 1,200 each).</div>'}
+/* ── [CONSTRUCTION — satellites, stations and rings take time to build; progress is visible] ── */
+X.construction=LS('OC7_CONSTRUCTION',{});
+function saveConstruction(){SS('OC7_CONSTRUCTION',X.construction)}
+var CONSTRUCTION_TICKS={satellite:2,station:3,ring:5};
+var CONSTRUCTION_LABEL={satellite:'🛰️ Satellite',station:'🛸 Space Station',ring:'🪐 Space Ring'};
+function startConstruction(pid,type){
+ if(X.construction[pid])return 'Already building '+CONSTRUCTION_LABEL[X.construction[pid].type]+' around '+WORLD_NAME(pid)+' — '+Math.round((1-X.construction[pid].ticksLeft/X.construction[pid].totalTicks)*100)+'% done.';
+ var st=planetRes(pid);
+ if(type==='satellite'){
+  if(sats(pid)>=3)return 'Already 3 satellites around '+WORLD_NAME(pid)+' — that is multi-satellite, the max.';
+  if(crew(pid)<1&&!OC.state.agents.some(function(a){return a.planet===pid}))return 'No one to operate a new satellite — train a native crew member first, or station an agent here.';
+  if(st.ore<10||st.mineral<5)return 'Not enough to build a satellite — need 10 Raw Ore + 5 Rare Minerals (have '+st.ore+' ore, '+st.mineral+' mineral).';
+  st.ore-=10;st.mineral-=5;savePlanetRes()}
+ if(type==='station'){
+  if(stations(pid).length>=3)return 'Max 3 stations per planet.';
+  if(st.ore<20)return 'Not enough Raw Ore on '+WORLD_NAME(pid)+' — need 20, have '+st.ore+'. Gather more first.';
+  st.ore-=20;savePlanetRes()}
+ if(type==='ring'){
+  if(hasRing(pid))return WORLD_NAME(pid)+' already has a space ring.';
+  if(stations(pid).length<3)return 'The ring needs 3 stations around '+WORLD_NAME(pid)+' first (have '+stations(pid).length+').';
+  if(crew(pid)<5)return 'The ring needs 5 trained native crew (have '+crew(pid)+'). Train more natives first.';
+  if(flow(pid)<10)return WORLD_NAME(pid)+' is not producing enough yet — production flow '+flow(pid)+'/10. Make more products, build more materials, trade more resources from this planet.';
+  if(st.ore<50||st.mineral<30||st.exotic<20)return 'Not enough to build the ring — need 50 Raw Ore + 30 Rare Minerals + 20 Exotic Catalysts (have '+st.ore+' ore, '+st.mineral+' mineral, '+st.exotic+' exotic).';
+  st.ore-=50;st.mineral-=30;st.exotic-=20;savePlanetRes()}
+ X.construction[pid]={type:type,ticksLeft:CONSTRUCTION_TICKS[type],totalTicks:CONSTRUCTION_TICKS[type]};
+ saveConstruction();
+ var msg=CONSTRUCTION_LABEL[type]+' construction started around '+WORLD_NAME(pid)+' — '+CONSTRUCTION_TICKS[type]+' ticks to build. Watch the progress in the planet panel.';
+ log('sys',msg);OC.feed('sys',msg);return msg}
+function constructionTick(){
+ Object.keys(X.construction).forEach(function(pid){
+  var c=X.construction[pid];c.ticksLeft--;
+  if(c.ticksLeft<=0){
+   if(c.type==='satellite'){X.orbitSats[pid]=sats(pid)+1;saveOrbitSats()}
+   if(c.type==='station'){scaleStations(pid,1)}
+   if(c.type==='ring'){X.rings[pid]=true;saveRings()}
+   delete X.construction[pid];saveConstruction();
+   var msg=c.type==='ring'?('🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.'):('✅ '+CONSTRUCTION_LABEL[c.type]+' finished around '+WORLD_NAME(pid)+' — it is in orbit now.');
+   log('sys',msg);OC.feed('sys',msg)}})}
+function constructionHTML(pid){
+ var c=X.construction[pid];
+ if(!c)return '';
+ var prog=Math.round((1-c.ticksLeft/c.totalTicks)*100);
+ return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+CONSTRUCTION_LABEL[c.type]+' under construction</b> — '+prog+'% done ('+c.ticksLeft+' tick'+(c.ticksLeft===1?'':'s')+' left)</div><div style="background:rgba(201,162,39,.2);border-radius:6px;height:8px;margin-top:4px"><div style="background:#C9A227;height:8px;border-radius:6px;width:'+prog+'%"></div></div><div class="meta">Watch it take shape around the planet — it counts for crew capacity and the orbit tier only once it is finished.</div></div>'}
 function generateNeededAgent(wantRank){
  var best=null;
  SHIM_PLANETS.forEach(function(p){
@@ -1362,6 +1488,7 @@ function mapHTML(){
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
   '<div id="residentPointSection" style="margin-top:8px">'+residentPointHTML()+'</div>'+
+  '<div id="fleetSection" style="margin-top:8px">'+fleetHTML()+'</div>'+
   '<div id="relicIndex" style="margin-top:8px">'+relicIndexHTML()+'</div>'+
   '<div id="scraperSection" style="margin-top:8px">'+scraperHTML()+'</div>'+
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
@@ -1636,12 +1763,14 @@ function rosterHTML(){
   '<div class="sect">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'">'+n+'%</button>'}).join('')+'</div>'+
   '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
+  '<div class="meta">🚀 Trained pilots: <b>'+pilotsTrained().length+'</b> — a Commander always travels with his main ship + up to 2 escort ships, and each escort ship needs a trained pilot. A Commander must train an agent to be a pilot (◉ 10 + 10 energy, same planet). '+(pilotsTrained().length?('Pilots: '+pilotsTrained().map(function(p){return esc(p.name)}).join(', ')+'.'):'No pilots yet — train one below.')+'</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="btnTrainPilot">🚀 TRAIN A PILOT</button></div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
   '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
-   return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+'</span>'+
+   return '<div class="card" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
@@ -1656,6 +1785,12 @@ function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id
 function bindRoster(){
  paintUptime();
  var gb=$('btnGenAgent');if(gb)gb.onclick=function(){var rs=$('genRank');generateNeededAgent(rs?rs.value:null);renderSuite()};
+ var tp=$('btnTrainPilot');if(tp)tp.onclick=function(){
+  var cname=prompt('Train a pilot — which Commander is doing the training? Enter the Commander\'s name (e.g. ATLAS):');
+  if(!cname)return;
+  var aname=prompt('Which agent on '+cname+'\'s planet should become a pilot? Enter the agent\'s name (e.g. NOVA-7):');
+  if(!aname)return;
+  var m=trainPilot(cname.trim(),aname.trim());log('sys',m);renderSuite()};
  $('suiteBody').querySelectorAll('[data-fp]').forEach(function(b){b.onclick=function(){setFleetPct(+b.dataset.fp);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
@@ -2435,25 +2570,9 @@ function bindNativeCrew(pid){
  Object.keys(NATIVE_TASKS).forEach(function(k){
   var b=$('teach-'+k);if(b)b.onclick=function(){var m=teachTask(pid,k);log('sys',m);renderSuite()}})}
 function addSatellite(pid){
- if(sats(pid)>=3)return 'Already 3 satellites around '+WORLD_NAME(pid)+' — that is multi-satellite, the max.';
- if(crew(pid)<1&&!OC.state.agents.some(function(a){return a.planet===pid}))return 'No one to operate a new satellite — train a native crew member first, or station an agent here.';
- var st=planetRes(pid);
- if(st.ore<10||st.mineral<5)return 'Not enough to build a satellite — need 10 Raw Ore + 5 Rare Minerals (have '+st.ore+' ore, '+st.mineral+' mineral).';
- st.ore-=10;st.mineral-=5;savePlanetRes();
- X.orbitSats[pid]=sats(pid)+1;saveOrbitSats();
- var msg='📡 A new satellite joined the orbit of '+WORLD_NAME(pid)+' — now '+sats(pid)+' satellites (multi-satellite). Relay is stronger, agents here work faster.';
- log('sys',msg);OC.feed('sys',msg);return msg}
+ return startConstruction(pid,'satellite')}
 function buildRing(pid){
- if(hasRing(pid))return WORLD_NAME(pid)+' already has a space ring.';
- if(stations(pid).length<3)return 'The ring needs 3 stations around '+WORLD_NAME(pid)+' first (have '+stations(pid).length+').';
- if(crew(pid)<5)return 'The ring needs 5 trained native crew (have '+crew(pid)+'). Train more natives first.';
- if(flow(pid)<10)return WORLD_NAME(pid)+' is not producing enough yet — production flow '+flow(pid)+'/10. Make more products, build more materials, trade more resources from this planet.';
- var st=planetRes(pid);
- if(st.ore<50||st.mineral<30||st.exotic<20)return 'Not enough to build the ring — need 50 Raw Ore + 30 Rare Minerals + 20 Exotic Catalysts (have '+st.ore+' ore, '+st.mineral+' mineral, '+st.exotic+' exotic).';
- st.ore-=50;st.mineral-=30;st.exotic-=20;savePlanetRes();
- X.rings[pid]=true;saveRings();
- var msg='🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.';
- log('sys',msg);OC.feed('sys',msg);return msg}
+ return startConstruction(pid,'ring')}
 function ringAutoProduce(){
  var made=[];
  SHIM_PLANETS.forEach(function(p){
@@ -2479,6 +2598,7 @@ function orbitHTML(pid){
  var ladder=['🛰️ SATELLITE','📡 MULTI-SATELLITE','🛸 SPACE STATION','🛸 MULTI-STATION','🪐 SPACE RING'];
  var tierIx=hasRing(pid)?4:stations(pid).length>=2?3:stations(pid).length>=1?2:sats(pid)>=2?1:0;
  return '<div class="sect">🚀 ORBITAL ESCALATION — from a satellite to a space ring</div>'+
+  constructionHTML(pid)+
   '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
   '<div class="meta">'+t.desc+'</div>'+
   '<div class="meta">Ladder: '+ladder.map(function(l,i){return i===tierIx?'<b>'+l+'</b>':l}).join(' → ')+'</div>'+
@@ -2624,13 +2744,7 @@ function refuelAgent(a){
  log('sys','⛽ '+a.name+' cannot refuel — not enough Orbitals or Fuel Stock.');return false}
 /* Raw Ore → orbital space stations. Building one costs 20 Raw Ore from that planet. */
 function buildStation(pid){
- if(stations(pid).length>=3)return 'Max 3 stations per planet.';
- if(planetRes(pid).ore<20)return 'Not enough Raw Ore on '+WORLD_NAME(pid)+' — need 20, have '+planetRes(pid).ore+'. Gather more first.';
- planetRes(pid).ore-=20;savePlanetRes();
- var m=scaleStations(pid,1);
- log('sys','🛸 Built an orbital space station around '+WORLD_NAME(pid)+' — 20 Raw Ore spent. '+m);
- OC.feed('sys','🛸 New orbital station around '+WORLD_NAME(pid)+' — built from 20 Raw Ore. It stores fuel, cuts landing friction, and unlocks refuel + faster dispatch here.');
- return m}
+ return startConstruction(pid,'station')}
 /* natural resources → special materials (refining). Each special material needs 2 natural resources, 5 units each. */
 var NAT_TO_MATERIAL={shard:['ore','mineral'],license:['mineral','exotic'],signal:['bio','fuel'],vector:['mineral','ore'],dna:['bio','exotic']};
 function refineCost(type){return NAT_TO_MATERIAL[type]||['ore','mineral']}
@@ -2805,7 +2919,7 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
   if(!fuelCheck(a,toId))return false;
   var c=fuelCost(a.planet,toId);
   var ok=_ocTravel(a,toId);
-  if(ok){a.fuel=Math.max(0,agentFuel(a)-c);}
+  if(ok){a.fuel=Math.max(0,agentFuel(a)-c);attachCargoToFlight(a,toId);}
   return ok};
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
@@ -2828,6 +2942,8 @@ setInterval(function(){
  nativePopTick();
  /* Trained natives do the tasks they were taught — and the teaching agent gets its energy back */
  SHIM_PLANETS.forEach(function(p){nativeTaskTick(p.id)});
+ /* Construction — satellites, stations and rings take time to build */
+ constructionTick();
  /* Hosts & Tacticians — agents resting on Pleasure Planet or Command HQ recover energy (natives taking care of them) */
  OC.state.agents.forEach(function(a){
   if(a.planet==='pleasure')a.energy=Math.min(100,a.energy+10*abilityStrength('pleasure'));
@@ -2848,7 +2964,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  chat:{send:suiteSend,render:renderSuggest},
  ops:{assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
- render:renderSuite,log:log,audit:audit};
+ render:renderSuite,log:log,audit:audit,shipArrived:shipArrived};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
 })();
