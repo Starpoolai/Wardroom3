@@ -2313,7 +2313,7 @@ function opsHTML(){
   SUITE.map(function(s){var q=X.quirks[s.key]||[];
    return '<div class="card" data-speak="auto"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
    '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'" data-confirm="1" data-speak="auto">🎲 REROLL</button></div>'}).join('')+
-  productionHTML()+designHTML()+
+  productionHTML()+designHTML()+factoryHTML()+
   '<div class="sect" data-speak="auto">HANDOFF CONSOLE</div>'+
   '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
   '<div class="card" data-speak="auto"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
@@ -2324,7 +2324,7 @@ function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
  $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
- bindAudit();bindAceLink();bindProduction();bindDesign()}
+ bindAudit();bindAceLink();bindProduction();bindDesign();bindFactory()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -5928,11 +5928,11 @@ function buildSitrep(compact){
  SHIM_PLANETS.forEach(function(p){var nv=natives(p.id);if(nv.goodwill<20)alerts.push('Natives on '+WORLD_NAME(p.id)+' are hostile (goodwill '+nv.goodwill+').')});
  if(!X.relayUrl)alerts.push('Relay not deployed — Relay systems fall back to Direct/Robot.');
  var log=shipLogCompute();
- var s={v:1,kind:'ace-link-sitrep',at:new Date().toISOString(),tick:tickNow(),orbitals:Math.round(OC.state.credits||0),
+ var s={v:2,kind:'ace-link-sitrep',at:new Date().toISOString(),tick:tickNow(),orbitals:Math.round(OC.state.credits||0),
   fleet:{total:agents.length,working:working,idle:idle,traveling:traveling,docked:docked,commanders:cmd},
   planets:planets,totalNatives:totalNatives,
   products:{total:(X.products||[]).length,listed:(X.products||[]).filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'}).length,buyerReady:(X.products||[]).filter(function(p){return truthReadiness(p).state==='buyer_ready'}).length,simulationInventory:(OC.state.assets||[]).length,top:top,under80:under},
-  alerts:alerts,shipLog:log};
+  alerts:alerts,shipLog:log,factory:X.factory?factorySitrep(compact):null};
  s.summary=sitrepSummaryText(s);
  return s}
 function sitrepSummaryText(s){
@@ -5946,7 +5946,7 @@ function sitrepJSON(s){
  if(j.length<=SITREP_MAX_BYTES)return j;
  j=JSON.stringify(buildSitrep(true));
  if(j.length<=SITREP_MAX_BYTES)return j;
- var c=buildSitrep(true);c.alerts=c.alerts.slice(0,2);c.summary=sitrepSummaryText(c);
+ var c=buildSitrep(true);c.alerts=c.alerts.slice(0,2);if(c.factory)c.factory={stateFingerprint:c.factory.stateFingerprint,pendingBridgeActions:c.factory.pendingBridgeActions,wip:{active:c.factory.wip.active,limit:3}};c.summary=sitrepSummaryText(c);
  return JSON.stringify(c)}
 /* Share — user tap ONLY. Share sheet first (mobile), then copy, then download. No fetch, no beacon, no background send — ever. */
 function shareSitrep(){
@@ -6815,6 +6815,1099 @@ function bindDesign(){
   renderSuite()}})}
 
 
+/* ── [PHASE 3.10d1 — RECORDED JOBS, SPOKEN FORMS, ACE BRIDGE, STANDARDS,
+   RADAR, CONTROLS, THINKERS — Dec 12, 2026. User approved 3.10d1 then 3.10d2.
+   One recorded state for the simulation, factory, swarm, and dashboard.
+   Deterministic code owns state, gates, hashes, and refusals. Baby AIs are
+   calculators; two bounded Thinkers may propose, never decide. D1 has NO
+   executors, usefulness passes, certification, packaging, listing, payment,
+   delivery, new agents/ranks/currency/clocks/models, or fake progress.
+   Assignments/travel/presence/projections are D2; schemas are reserved here.
+   Ambient ticks never advance a ticket. Scrapes, radar, brain text, and lore
+   never clear rights, pass tests, prove demand, or mark buyer-ready.] ── */
+function facRepair(v,def){var o=(v&&typeof v==='object'&&!Array.isArray(v))?v:{};Object.keys(def).forEach(function(k){
+ if(Array.isArray(def[k])){if(!Array.isArray(o[k]))o[k]=[]}
+ else if(def[k]&&typeof def[k]==='object'){if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}}
+ else if(o[k]==null)o[k]=def[k]});return o}
+X.factory=facRepair(LS('OC7_FACTORY',null),{version:1,seq:0,steps:{},events:[],blockers:[],assignments:[],transports:[],
+ inputs:[],evidenceLinks:[],fileRefs:[],rights:[],approvals:[],market:[],notes:[],packets:[],decisions:[],
+ dietPatches:[],dietOverrides:{},quarantine:[],radar:[],incidents:[],audits:[],sendbacks:[],thinkerProposals:[],externalTasks:[],encounters:[]});
+X.standardsState=facRepair(LS('OC7_STANDARDS',null),{version:1,results:[],waivers:[],profileProposals:[],blockedUses:[]});
+function saveFactory(){SS('OC7_FACTORY',X.factory)}
+function saveStandards(){SS('OC7_STANDARDS',X.standardsState)}
+function facId(p){X.factory.seq++;return p+'-'+String(X.factory.seq).padStart(4,'0')}
+function facCanonical(v){
+ if(v==null||typeof v!=='object')return JSON.stringify(v==null?null:v);
+ if(Array.isArray(v))return '['+v.map(facCanonical).join(',')+']';
+ return '{'+Object.keys(v).sort().filter(function(k){return v[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+facCanonical(v[k])}).join(',')+'}'}
+function facHash(v){return hash310(typeof v==='string'?v:facCanonical(v))}
+function facText(v,cap){return scrubSensitive(String(v==null?'':v)).trim().slice(0,cap||500)}
+function facSecretHit(v){return /\[secret removed\]/.test(scrubSensitive(typeof v==='string'?v:JSON.stringify(v||'')))}
+function facRefuse(reason){return {ok:false,reason:reason}}
+var JOB_STEP_STATES=['not_ready','ready','crew_proposed','crew_approved','traveling','present_ready','running','waiting_evidence','blocked','repair','complete','cancelled'];
+var ASSIGNMENT_SCHEMA={version:1,fields:['id','ticketId','stepId','actorId','role','desk','workstation','state','origin','destination','flightOrRelayId','energyAtApproval','goodwillAtApproval','skillBasis','toolBasis','explanation','approvedBy','approvalEventId','releaseReason'],
+ states:['proposed','approved','queued_for_ship','en_route','present','waiting','blocked','resting','released'],behavior:'Phase 3.10d2'};
+var TRANSPORT_SCHEMA={version:1,fields:['id','ticketId','people','cargoLots','digitalPacketIds','origin','destination','shipOrRelay','pilot','departedAt','arrivedAt','acceptedAt','custodyEventIds'],behavior:'Phase 3.10d2; cargo deducted at origin, never duplicated'};
+function jobStep(stepId,name,desk,station,role,tool,needs,outputs,blockers,escalation){
+ return {stepId:stepId,name:name,desk:desk,workstation:station,requiredRole:role,tool:tool,inputRefs:needs,
+  outputFiles:outputs,blockerTypes:blockers,escalationOwner:escalation,locationPolicy:'recorded in D2; D1 claims no presence',
+  maximumAttempts:2,events:['inputs_approved','blocker_opened','handoff_accepted','user_approved']}}
+var JOB_STEPS={
+ escalation_router:[
+  jobStep('approve_rules','Approve the trade rules','intake','Rules Desk','maker','spoken forms',['approved trade rules','escalation roles','forbidden actions'],[],['missing_input','rights'],'user'),
+  jobStep('line_check','Check the line','recipe','Rules Desk','desk','deterministic checks',['approved inputs','standards profile'],[],['stale_standard','budget'],'Ace'),
+  jobStep('make_core','Make the exact Router files','recipe','Rules Desk','maker','deterministic executor (not built yet)',['approved inputs'],['router.json','SOP.html','intake-template.json','scenario-tests.json'],['missing_tool'],'Ace'),
+  jobStep('scenario_proof','Independent scenario proof','proof','Proving Bench','checker','Phase 3.13 tests (not built yet)',['exact files and hashes'],[],['missing_tool','test_failure'],'checker'),
+  jobStep('buyer_check','Buyer and market check','buyer','Buyer Desk','desk','recorded evidence only',['named buyer problem'],[],['external_decision'],'user'),
+  jobStep('package','Package and draft release','package','Package Desk (dormant)','desk','Phase 3.14 packager (not built yet)',['tested exact hash'],[],['missing_tool','release'],'user')],
+ aeo_kit:[
+  jobStep('approve_facts','Approve one real business and its facts','intake','Storefront Bench','maker','spoken forms',['named approved business','approved facts','approved links and contact'],[],['missing_input','rights'],'user'),
+  jobStep('line_check','Check the line','recipe','Storefront Bench','desk','deterministic checks',['approved facts','standards profile'],[],['stale_standard','budget'],'Ace'),
+  jobStep('make_core','Make the exact AEO files','recipe','Storefront Bench','maker','deterministic executor (not built yet)',['approved facts'],['llms.txt','catalog.jsonld','AEO_Client_Audit_Kit.html','install-notes.md'],['missing_tool'],'Ace'),
+  jobStep('structure_proof','Independent structure and install proof','proof','Proving Bench','checker','Phase 3.13 tests (not built yet)',['exact files and hashes'],[],['missing_tool','test_failure'],'checker'),
+  jobStep('buyer_check','Client check','buyer','Buyer Desk','desk','recorded evidence only',['named business'],[],['external_decision'],'user'),
+  jobStep('package','Package and draft release','package','Package Desk (dormant)','desk','Phase 3.14 packager (not built yet)',['tested exact hash'],[],['missing_tool','release'],'user')],
+ provenance_passport:[
+  jobStep('collect_evidence','Collect the exact Router evidence','intake','Scale and Seal','maker','spoken forms',['exact Router ticket','sources','lineage and spans','tests','package hash'],[],['missing_input','missing_file'],'user'),
+  jobStep('line_check','Check the line','recipe','Scale and Seal','desk','deterministic checks',['frozen evidence','standards profile'],[],['stale_standard'],'Ace'),
+  jobStep('make_core','Make the exact Passport files','recipe','Scale and Seal','maker','deterministic executor (not built yet)',['frozen evidence'],['passport.html','passport.json','verifier-instructions.md'],['missing_tool'],'Ace'),
+  jobStep('hash_proof','Independent hash recompute','proof','Proving Bench','checker','Phase 3.13 tests (not built yet)',['exact files and hashes'],[],['missing_tool','test_failure'],'checker'),
+  jobStep('buyer_check','Buyer check','buyer','Buyer Desk','desk','recorded evidence only',['Router buyer'],[],['external_decision'],'user'),
+  jobStep('package','Package and draft release','package','Package Desk (dormant)','desk','Phase 3.14 packager (not built yet)',['tested exact hash'],[],['missing_tool','release'],'user')]};
+var TWIN_STATIONS={
+ patternry:{planetId:'patternry',station:'Pattern Table',operator:'SEAM-1',state:'awaiting_files',honest:'Seed packets and checklists only. No geometry, files, bench test, or product until a human or external tool supplies real files.'},
+ printforge:{planetId:'printforge',station:'Print Bench',operator:'LAYER-1',state:'awaiting_files',honest:'Seed packet and checklists only. No CAD, print files, test print, or product until real files and a recorded test print exist.'}};
+var DESKS={
+ intake:{id:'intake',name:'Intake Desk',job:'Recipe, buyer, problem, source, rights, and freshness must be real.',never:'Invent demand or client facts.'},
+ recipe:{id:'recipe',name:'Recipe/Line Desk',job:'Approved inputs, exact files, tools, maker/checker, WIP, and budget.',never:'Generate placeholders or change the promise silently.'},
+ proof:{id:'proof',name:'Proof/QA Desk',job:'Acceptance tests and exact-hash evidence. Tests are Phase 3.13.',never:'Pass by audit score or opinion.'},
+ buyer:{id:'buyer',name:'Buyer/Market Desk',job:'Sales, leads, comps, problems, and trends stay separate classes.',never:'Call search interest sales.'},
+ package:{id:'package',name:'Package Desk',job:'Dormant until Phase 3.14 packaging exists.',never:'Publish, finally price, collect money, or deliver.'}};
+function facEvent(type,ticketId,stepId,actor,summary,refs,idem){
+ idem=idem||facHash([type,ticketId,stepId,summary,tickNow(),X.factory.seq].join('|'));
+ var old=X.factory.events.filter(function(e){return e.idempotencyKey===idem})[0];if(old)return old;
+ var e={id:facId('EVT'),tick:tickNow(),at:Date.now(),ticketId:ticketId||null,stepId:stepId||null,actor:actor||'deterministic machinery',
+  type:type,refs:scrubDeep(refs||{}),source:(refs&&refs.source)||'deterministic tool',idempotencyKey:idem,summary:facText(summary,400)};
+ X.factory.events.push(e);if(X.factory.events.length>600)X.factory.events=X.factory.events.slice(-600);try{facEncounterFromEvent(e)}catch(err){}return e}
+function facTicketFiles(id){return X.factory.fileRefs.filter(function(f){return f.ticketId===id})}
+function facOpenBlockers(id){return X.factory.blockers.filter(function(b){return b.ticketId===id&&!b.resolutionEventId})}
+function facSyncBlockers(t,wanted){
+ var changed=false;
+ wanted.forEach(function(w){
+  var key=t.id+'|'+w.type+'|'+w.missing;
+  if(!X.factory.blockers.some(function(b){return b.key===key&&!b.resolutionEventId})){
+   var b={id:facId('BLK'),key:key,ticketId:t.id,stepId:w.stepId||null,type:w.type,missing:w.missing,owner:w.owner,
+    nextAction:w.nextAction,severity:w.severity||'blocking',openedTick:tickNow(),openedAt:Date.now(),
+    ambientMayContinue:true,resolutionEventId:null};
+   X.factory.blockers.push(b);facEvent('blocker_opened',t.id,b.stepId,'deterministic machinery','Blocker: '+w.missing+'. Owner: '+w.owner+'. Next: '+w.nextAction,{blockerId:b.id},'blk-'+key+'-'+b.id);changed=true}});
+ X.factory.blockers.forEach(function(b){
+  if(b.ticketId===t.id&&!b.resolutionEventId&&!b.manual&&!wanted.some(function(w){return t.id+'|'+w.type+'|'+w.missing===b.key})){
+   b.resolutionEventId=facEvent('blocker_resolved',t.id,b.stepId,'deterministic machinery','Blocker resolved by recorded evidence: '+b.missing,{blockerId:b.id},'res-'+b.id).id;changed=true}});
+ return changed}
+function syncJob(t){
+ if(!t||!JOB_STEPS[t.recipeId])return null;
+ var steps=JOB_STEPS[t.recipeId],files=facTicketFiles(t.id),step,state,wanted=[];
+ if(t.state==='cancelled'){step=steps[0];state='cancelled'}
+ else if((t.missing||[]).length){step=steps[0];state='waiting_evidence';
+  t.missing.forEach(function(m){wanted.push({type:'missing_input',missing:m,stepId:step.stepId,owner:'user',nextAction:'Record the approved input in the spoken form, or approve exact inputs in a packet.'})})}
+ else if(!files.length&&!(t.outputs||[]).length){step=steps[2];state='blocked';
+  wanted.push({type:'missing_tool',missing:'deterministic executor for '+t.recipeId+' (next build after 3.10d2)',stepId:step.stepId,owner:'Ace',nextAction:'Build the executor; D1 records jobs, it does not make files.'})}
+ else{step=steps[3];state='blocked';
+  wanted.push({type:'missing_tool',missing:'Phase 3.13 executable tests on exact hashes',stepId:step.stepId,owner:'Ace',nextAction:'Build 3.13; no test pass can be claimed in D1.'})}
+ if(t.state==='paused')wanted.push({type:'budget',missing:(t.blockers||[]).join('; ')||'ticket paused',stepId:step.stepId,owner:'user',nextAction:'Decide whether to resume; budgets never raise themselves.'});
+ if(t.state==='blocked'&&(t.failures||[]).length)wanted.push({type:'test_failure',missing:(t.blockers||[]).join('; ')||'recorded failure',stepId:step.stepId,owner:'Ace',nextAction:'Inspect the named failure; same failure twice stays blocked.'});
+ try{var g=standardsGate(t);if(g.state==='standard_stale'||g.state==='blocked_review')wanted.push({type:'stale_standard',missing:g.missing.join('; '),stepId:step.stepId,owner:'Ace',nextAction:'Recheck the official source and propose a new profile version.'})}catch(e){}
+ var prev=X.factory.steps[t.id];
+ var inst={ticketId:t.id,recipeId:t.recipeId,recipeVersion:t.recipeVersion,stepId:step.stepId,desk:step.desk,workstation:step.workstation,
+  attempt:(t.attempts||0)+1,state:state,inputRefs:X.factory.inputs.filter(function(i){return i.ticketId===t.id}).map(function(i){return i.id+'@'+i.hash}),
+  outputRefs:files.map(function(f){return f.id+'@'+f.hash}),tool:step.tool,standardsProfile:(standardsProfileFor(t.recipeId)||{}).id||null,
+  startedTick:prev&&prev.stepId===step.stepId?prev.startedTick:tickNow(),completedTick:null,
+  costActual:t.costActual,blockerIds:[],evidenceEventIds:[],progress:null,progressNote:'No percentage. Presence, ticks, and animation are never progress.'};
+ var changed=facSyncBlockers(t,wanted);
+ inst.blockerIds=facOpenBlockers(t.id).map(function(b){return b.id});
+ if(!prev||prev.stepId!==inst.stepId||prev.state!==inst.state){
+  facEvent('step_recorded',t.id,inst.stepId,'deterministic machinery','Current step is '+step.name+' at the '+DESKS[step.desk].name+', state '+state.replace(/_/g,' ')+'.',{},'step-'+t.id+'-'+inst.stepId+'-'+state+'-'+tickNow());changed=true}
+ X.factory.steps[t.id]=inst;
+ if(changed)saveFactory();
+ return inst}
+function syncAllJobs(){return (X.production.tickets||[]).map(syncJob).filter(Boolean)}
+function currentStep(t){return syncJob(t)}
+function desksFor(t){
+ var cur=syncJob(t);if(!cur)return [];
+ return Object.keys(DESKS).map(function(k){var d=DESKS[k];
+  return {ticketId:t.id,desk:k,name:d.name,operator:deskOperator(k),state:k==='package'?'dormant':(cur.desk===k?'current':'waiting'),
+   checklistVersion:1,required:(JOB_STEPS[t.recipeId].filter(function(s){return s.desk===k})[0]||{inputRefs:[]}).inputRefs,
+   present:(t.inputs||[]).slice(),missing:cur.desk===k?(t.missing||[]).slice():[],
+   evidenceIds:X.factory.evidenceLinks.filter(function(e){return e.ticketId===t.id}).map(function(e){return e.ingestId}),
+   blockers:cur.desk===k?facOpenBlockers(t.id).map(function(b){return b.missing}):[],
+   attempts:t.attempts||0,costActual:t.costActual,nextAction:cur.desk===k?((facOpenBlockers(t.id)[0]||{}).nextAction||'No blocker recorded.'):(k==='package'?'Dormant until Phase 3.14.':'Waiting for the current desk.'),
+   job:d.job,never:d.never,history:X.factory.events.filter(function(e){return e.ticketId===t.id}).slice(-8).map(function(e){return e.id})}})}
+/* Spoken-form evidence writers. Every writer validates, scrubs, hashes, and
+   is idempotent. A writer records evidence; it never clears rights, passes a
+   test, or marks anything buyer-ready. */
+function facGuardText(v,label){
+ if(facSecretHit(v))return label+' contains a secret pattern. Secrets are never recorded, shown, or spoken.';
+ var g=guardCheck(typeof v==='string'?v:JSON.stringify(v||''),{kind:'production',quiet:true});
+ if(g.blocked)return label+' hit a hard block: '+g.category+'.';
+ return null}
+function recordApprovedInput(ticketId,input,actor){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ input=input||{};var r=PRODUCTION_RECIPES[t.recipeId],name=facText(input.name||input.inputName,120),value=facText(input.value,3000);
+ if(r.requiredInputs.indexOf(name)<0)return facRefuse('Input must be one of this recipe required inputs: '+r.requiredInputs.join('; ')+'.');
+ if(!value)return facRefuse('The approved input itself is missing. Nothing was invented.');
+ var bad=facGuardText(value,'Approved input');if(bad)return facRefuse(bad);
+ if(t.recipeId==='aeo_kit'&&(!facText(input.source,200)||!facText(input.approvalRef,200)))
+  return facRefuse('AEO client facts need a recorded source and approval reference. A scrape or guess cannot become approved facts.');
+ var hash=facHash({ticketId:t.id,name:name,value:value});
+ var old=X.factory.inputs.filter(function(i){return i.hash===hash})[0];
+ if(old)return {ok:true,idempotent:true,record:old,reason:'That exact approved input is already recorded.'};
+ var rec={id:facId('IN'),ticketId:t.id,name:name,value:value,source:facText(input.source,200)||'user spoken form',
+  approvalRef:facText(input.approvalRef,200)||'user tap in Orbital Command',approvedBy:facText(input.approvedBy,80)||'user',
+  hash:hash,tick:tickNow(),at:Date.now(),evidenceClass:'owned_approved'};
+ X.factory.inputs.push(rec);
+ var names=(t.inputs||[]).slice();if(names.indexOf(name)<0)names.push(name);
+ updateTicket(t.id,{inputs:names});
+ facEvent('inputs_approved',t.id,(X.factory.steps[t.id]||{}).stepId,actor||'user','Approved input recorded: '+name+' ('+hash+').',{inputId:rec.id,hash:hash,source:'user tap'},'in-'+hash);
+ syncJob(t);saveFactory();
+ return {ok:true,record:rec,missing:t.missing.slice()}}
+function recordRights(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ var basis=facText(input.basis,40);
+ if(['original','generic','public-domain','licensed','user-design','approved-client-facts'].indexOf(basis)<0)return facRefuse('Rights basis must be original, generic, public-domain, licensed, user-design, or approved-client-facts.');
+ if(basis==='licensed'&&!facText(input.licenseRef,200))return facRefuse('Licensed work needs the license reference on file.');
+ if(!facText(input.attestation,600)&&basis!=='licensed')return facRefuse('A rights attestation is required.');
+ var bad=facGuardText(input,'Rights record');if(bad)return facRefuse(bad);
+ var rec={id:facId('RGT'),ticketId:t.id,basis:basis,attestation:facText(input.attestation,600),licenseRef:facText(input.licenseRef,200)||null,
+  state:'recorded_not_cleared',tick:tickNow(),at:Date.now(),limit:'Recorded basis only. Code, Ace, scrapes, and brains never clear rights or certify legality.'};
+ rec.hash=facHash(rec);X.factory.rights.push(rec);
+ facEvent('rights_recorded',t.id,null,'user','Rights basis recorded: '+basis+'. Not cleared.',{rightsId:rec.id},'rgt-'+rec.hash);
+ saveFactory();return {ok:true,record:rec}}
+function recordFileRef(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ if(input.blob!=null||input.data!=null||input.content!=null||input.base64!=null)return facRefuse('File bodies and blobs are refused here. Record a reference and hash only.');
+ var name=facText(input.name,160),hash=facText(input.hash,128),bytes=Number(input.bytes);
+ if(!name||!/^([a-f0-9]{64}|fnv1a-[a-f0-9]{8}|sha256-[a-f0-9]{64})$/i.test(hash)||!(bytes>0))
+  return facRefuse('A file reference needs a name, a SHA-256 hash (or labeled local FNV hash), and a real byte size.');
+ var old=X.factory.fileRefs.filter(function(f){return f.ticketId===t.id&&f.name===name&&f.hash===hash})[0];
+ if(old)return {ok:true,idempotent:true,record:old,reason:'That exact file reference is already recorded.'};
+ var rec={id:facId('FIL'),ticketId:t.id,name:name,format:facText(input.format,30)||name.split('.').pop(),role:facText(input.role,80)||'output',
+  hash:hash,hashKind:/fnv1a/.test(hash)?'local identity only, not release proof':'SHA-256',bytes:bytes,
+  source:facText(input.source,80)||'human or external tool',tick:tickNow(),at:Date.now()};
+ X.factory.fileRefs.push(rec);
+ facEvent('file_ref_recorded',t.id,null,'user','File reference recorded: '+name+', '+bytes+' bytes, '+hash+'. No test pass is claimed.',{fileId:rec.id,hash:hash},'fil-'+t.id+'-'+name+'-'+hash);
+ syncJob(t);saveFactory();return {ok:true,record:rec}}
+function facEvidenceItem(pid,ingestId){return planetData(pid).filter(function(i){return i.ingestId===ingestId})[0]||null}
+function facQuarantined(pid,ingestId){return X.factory.quarantine.some(function(q){return q.planetId===pid&&q.ingestId===ingestId&&!q.releasedAt})}
+function linkEvidence(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ var pid=facText(input.planetId,40)||t.planetId,it=facEvidenceItem(pid,facText(input.ingestId,120));
+ if(!it)return facRefuse('That classified evidence item does not exist on '+WORLD_NAME(pid)+'.');
+ if(facQuarantined(pid,it.ingestId))return facRefuse('Quarantined evidence supports nothing until released by the rules.');
+ if(dietItemState(it)!=='active')return facRefuse('That evidence is '+dietItemState(it)+', not current. History is kept; it cannot fill a current job.');
+ var old=X.factory.evidenceLinks.filter(function(e){return e.ticketId===t.id&&e.ingestId===it.ingestId})[0];
+ if(old)return {ok:true,idempotent:true,record:old};
+ var rec={id:facId('EVD'),ticketId:t.id,planetId:pid,ingestId:it.ingestId,contentHash:it.contentHash,evidenceClass:it.evidenceClass,
+  publisher:it.publisher||it.source,purpose:facText(input.purpose,200)||'background or checklist only',tick:tickNow(),at:Date.now(),
+  limit:'Evidence link only. It cannot fill client facts, clear rights, pass tests, prove demand, or mark buyer-ready.'};
+ X.factory.evidenceLinks.push(rec);saveFactory();return {ok:true,record:rec}}
+function recordManualBlocker(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ var missing=facText(input.missing||input.note,400);if(!missing)return facRefuse('Name the exact blocker.');
+ var bad=facGuardText(missing,'Blocker');if(bad)return facRefuse(bad);
+ var b={id:facId('BLK'),key:t.id+'|manual|'+missing,ticketId:t.id,stepId:(syncJob(t)||{}).stepId||null,
+  type:['missing_input','missing_file','missing_tool','stale_standard','rights','safety','budget','test_failure','external_decision','money','release'].indexOf(input.type)>-1?input.type:'external_decision',
+  missing:missing,owner:facText(input.owner,60)||'user',nextAction:facText(input.nextAction,300)||'Decide the next allowed action.',
+  severity:'blocking',openedTick:tickNow(),openedAt:Date.now(),ambientMayContinue:true,manual:true,resolutionEventId:null};
+ if(X.factory.blockers.some(function(x){return x.key===b.key&&!x.resolutionEventId}))return {ok:true,idempotent:true,reason:'That blocker is already open.'};
+ X.factory.blockers.push(b);facEvent('blocker_opened',t.id,b.stepId,'user','Blocker: '+missing,{blockerId:b.id},'mblk-'+b.id);
+ saveFactory();return {ok:true,record:b}}
+function recordApproval(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ var kind=facText(input.kind,60);
+ if(['inputs','scope','crew_plan','inspection','probe'].indexOf(kind)<0)
+  return facRefuse('D1 approvals are inputs, scope, crew plan, inspection, or probe only. Release, price, publishing, rights clearance, and buyer-ready cannot be approved here.');
+ var rec={id:facId('APR'),ticketId:t.id,kind:kind,note:facText(input.note,400),by:'user',tick:tickNow(),at:Date.now()};
+ rec.hash=facHash(rec);X.factory.approvals.push(rec);
+ facEvent('user_approved',t.id,null,'user','User approved '+kind+' for '+t.id+'.',{approvalId:rec.id,source:'user tap'},'apr-'+rec.hash);
+ saveFactory();return {ok:true,record:rec}}
+var MARKET_CLASSES=['paid_sale','client_deployment','refund_support','named_lead','operational_pain','interview','market_observation','community_problem','search_interest','reference_background'];
+function recordMarketEvidence(input){
+ input=input||{};var cls=facText(input.class,60);
+ if(MARKET_CLASSES.indexOf(cls)<0)return facRefuse('Market evidence class must stay on the ladder: '+MARKET_CLASSES.join(', ')+'.');
+ if(!facText(input.source,200)||!facText(input.observedFact,500))return facRefuse('A dated source and the observed fact are required. Trends without evidence are refused.');
+ var bad=facGuardText(input,'Market evidence');if(bad)return facRefuse(bad);
+ var rec={id:facId('MKT'),class:cls,source:facText(input.source,200),date:facText(input.date,40)||new Date().toISOString().slice(0,10),
+  geography:facText(input.geography,80)||null,buyer:facText(input.buyer,160)||null,problem:facText(input.problem,300)||null,
+  observedFact:facText(input.observedFact,500),recipeId:PRODUCTION_RECIPES[input.recipeId]?input.recipeId:null,
+  allowedUse:cls==='search_interest'?'investigate only, never demand':cls==='reference_background'?'vocabulary and standards only':'recorded evidence in its own class',
+  demandProof:['paid_sale','client_deployment'].indexOf(cls)>-1,expiresAt:Date.now()+(cls==='search_interest'?14:cls==='market_observation'?30:180)*864e5,
+  tick:tickNow(),at:Date.now()};
+ X.factory.market.push(rec);saveFactory();return {ok:true,record:rec}}
+/* Standards Registry + derived Gate. Official versions rechecked Dec 12, 2026
+   (report + build-time check). Drafts are watch-only. passed_profile is not
+   certified, legal, worldwide, future-compliant, or buyer-ready. */
+function stdRec(id,title,publisher,kind,url,version,status,days,limits){
+ var checked=Date.parse('2026-12-12T00:00:00Z');
+ return {id:id,family:id,title:title,publisher:publisher,kind:kind,officialUrl:url,versionUrl:url,changelogUrl:null,
+  version:version,status:status,publishedAt:null,checkedAt:'2026-12-12',validUntil:new Date(checked+days*864e5).toISOString().slice(0,10),
+  recheckEveryDays:days,jurisdictions:['US'],platforms:[],formats:[],licenseOrTerms:'Official page; identity and link recorded, text not copied',
+  attribution:publisher,sourceHash:hash310(id+'|'+version+'|'+url),summary:title,claimLimits:limits,
+  watch:{draftIds:[],expectedChange:'Recheck official source; never silently rewrite an active profile.',migrationRisk:'New version proposes a new profile version.'}}}
+var STANDARDS_REGISTRY={
+ json_schema_2020_12:stdRec('json_schema_2020_12','JSON Schema Draft 2020-12','JSON Schema','normative_format','https://json-schema.org/draft/2020-12','2020-12','published',90,['Parser proof is not usefulness.']),
+ wcag_22:stdRec('wcag_22','WCAG 2.2','W3C','normative_format','https://www.w3.org/TR/wcag/','2.2','published',30,['Automated scan cannot prove full conformance.']),
+ wcag_30_draft:stdRec('wcag_30_draft','WCAG 3.0 Working Draft','W3C','draft_watch','https://www.w3.org/TR/wcag-3.0/','Working Draft 2026-09-10','working_draft',30,['Watch only. Never a current compliance claim.']),
+ nist_ai_600_1:stdRec('nist_ai_600_1','NIST AI 600-1 Generative AI Profile (AI RMF 1.0)','NIST','voluntary_guidance','https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence','AI 600-1, July 2024','published',90,['Profile informed by, never NIST certified.']),
+ owasp_llm_2026:stdRec('owasp_llm_2026','OWASP Top 10 for LLM Applications','OWASP Foundation','voluntary_guidance','https://owasp.org/projects/top-10-for-large-language-model-applications','2026','published',30,['Testable Orbital controls only, never OWASP certification.']),
+ schemaorg_30_1:stdRec('schemaorg_30_1','Schema.org vocabulary','Schema.org','normative_format','https://schema.org/LocalBusiness','30.1 (2026-09-16)','published',30,['Vocabulary validity is not ranking.']),
+ google_search:stdRec('google_search','Google Search Central LocalBusiness structured data','Google','platform_contract','https://developers.google.com/search/docs/appearance/structured-data/local-business','checked 2026-12-12','platform_current',7,['Eligibility is not display, ranking, traffic, or revenue.']),
+ llms_txt_proposal:stdRec('llms_txt_proposal','llms.txt proposal','llms.txt proposal','proposal','https://llmstxt.org/','proposal checked 2026-12-12','proposal',30,['Proposal or convention only. Consumers may ignore it. Never an official web standard.']),
+ w3c_prov:stdRec('w3c_prov','W3C PROV','W3C','normative_format','https://www.w3.org/TR/prov-o/','Recommendation','published',90,['Inspired-by JSON must say so.']),
+ spdx_3_0_1:stdRec('spdx_3_0_1','SPDX specification','SPDX / Linux Foundation','normative_format','https://spdx.org/licenses/','3.0.1 stable; 3.1 release candidate watch-only','published',90,['License expression only where a real identifier fits.']),
+ slsa_1_2:stdRec('slsa_1_2','SLSA specification','SLSA','voluntary_guidance','https://slsa.dev/spec/v1.2/zonepage','1.2','published',90,['Concepts only. No SLSA level or attestation claim.']),
+ cpsc:stdRec('cpsc','CPSC recalls and product safety','U.S. Consumer Product Safety Commission','law_or_regulation','https://www.cpsc.gov/Recalls','checked 2026-12-12','platform_current',1,['Safety warnings do not silently expire. Page never certifies safety or legality.']),
+ '3mf_iso':stdRec('3mf_iso','3MF / ISO/IEC 25422:2025 suite','3MF Consortium / ISO','normative_format','https://3mf.io/spec/','ISO/IEC 25422:2025; consortium revisions named per packet','published',30,['Name ISO core versus consortium revision and extensions.']),
+ internal:stdRec('internal','Orbital internal profile','Orbital Command','internal_profile',null,'1','published',365,['Orbital compatibility, not industry certification.'])};
+function stdReq(id,standardId,title,level,risk,files,testId){
+ return {id:id,standardId:standardId,clauseOrSection:null,title:title,level:level,risk:risk,appliesWhen:'declared profile',
+  files:files||[],testId:testId||id,validator:{kind:'phase_3_13_or_named_human_tool',name:'not built in D1',version:null,location:'page or external',deterministic:true},
+  evidenceRequired:['exact file hashes','named validator and version','result on exact package hash'],
+  failureAction:level==='required'?'block':'warn',waiver:{allowed:['safety','legal','security','privacy','platform'].indexOf(risk)<0,who:'owner',reasonRequired:true,expiresAt:null},
+  buyerClaim:'Only the tested profile and version.',forbiddenClaim:'certified, legal, worldwide, future-compliant, tamper-proof'}}
+function stdProfile(id,recipeId,formats,platform,reqs,forbidden,dormant){
+ return {id:id,version:1,recipeId:recipeId,recipeVersion:1,formats:formats,platform:platform,jurisdictions:['US'],
+  buyerTypes:['human','agent'],effectiveAt:'2026-12-12',retiredAt:null,dormant:!!dormant,
+  standardRefs:reqs.map(function(r){return {standardId:r.standardId,version:(STANDARDS_REGISTRY[r.standardId]||{}).version,purpose:r.title}}),
+  requirements:reqs,claimTemplate:'Tested against '+id+' version 1 on the exact package hash, with warnings named.',
+  forbiddenClaims:forbidden,migration:{fromProfile:null,changes:[],retest:['all required requirements'],buyerImpact:'New versions never rewrite sold packages.'}}}
+var STANDARDS_PROFILES=[
+ stdProfile('escalation_router/1+json-html+direct+US','escalation_router',['json','html'],'direct',[
+  stdReq('router-json-schema','json_schema_2020_12','UTF-8 JSON, stable IDs, JSON Schema 2020-12 for router, intake, scenarios','required','interoperability',['router.json','intake-template.json','scenario-tests.json']),
+  stdReq('router-paths','internal','Every path ends in owner role, action, service level, fallback; no unreachable or contradictory required path','required','quality',['router.json']),
+  stdReq('router-authority','internal','No autonomous discount, refund, unlisted price, booking change, or medical/legal/financial decision','required','security',['router.json']),
+  stdReq('router-nist','nist_ai_600_1','Human oversight, failure recording, privacy, honest limits; profile informed by NIST','required','privacy',[]),
+  stdReq('router-owasp','owasp_llm_2026','Prompt injection, sensitive disclosure, excessive agency, improper output, misinformation, unbounded consumption scenarios','required','security',['scenario-tests.json']),
+  stdReq('router-wcag','wcag_22','Published WCAG profile checks plus human keyboard, phone, plain-language review','required','quality',['SOP.html']),
+  stdReq('router-scenarios','internal','At least 10 scenarios including angry, refund, unlisted price, emergency, missing info, injection, owner unavailable','required','quality',['scenario-tests.json']),
+  stdReq('router-wcag3-watch','wcag_30_draft','WCAG 3 draft watch','watch','quality',['SOP.html'])],
+  ['staffed support','legal compliance','guaranteed response time','guaranteed sales','NIST certified','OWASP certified']),
+ stdProfile('aeo_kit/1+llms-jsonld-html+client-website+US','aeo_kit',['llms.txt','json-ld','html','md'],'client-website',[
+  stdReq('aeo-facts','internal','One named real business; every fact traces to owned approved evidence and approval date','required','privacy',[]),
+  stdReq('aeo-schemaorg','schemaorg_30_1','Most specific LocalBusiness subtype; no invented ratings, reviews, awards, or prices','required','interoperability',['catalog.jsonld']),
+  stdReq('aeo-google','google_search','Google profile only when Google eligibility is targeted','required','platform',['catalog.jsonld']),
+  stdReq('aeo-llms','llms_txt_proposal','llms.txt proposal revision recorded; buyer told consumers may ignore it','required','quality',['llms.txt']),
+  stdReq('aeo-install','internal','URLs checked or marked unavailable; test install and rollback on exact files','required','quality',['install-notes.md']),
+  stdReq('aeo-wcag','wcag_22','Published WCAG profile checks for audit HTML','required','quality',['AEO_Client_Audit_Kit.html']),
+  stdReq('aeo-watch','wcag_30_draft','Draft and platform-change watch','watch','platform',[])],
+  ['official llms.txt standard','guaranteed AI recommendation','ranking','traffic','calls','revenue']),
+ stdProfile('provenance_passport/1+json-html+direct+US','provenance_passport',['json','html','md'],'direct',[
+  stdReq('passport-proof','internal','Exact Router ticket, versions, sources, lineage, maker/checker, SHA-256 hashes, tests, approvals, rights, license, limits','required','quality',['passport.json']),
+  stdReq('passport-schema','json_schema_2020_12','JSON Schema 2020-12, stable IDs, explicit version','required','interoperability',['passport.json']),
+  stdReq('passport-prov','w3c_prov','Entities, activities, agents distinguishable; inspired-by said plainly','required','quality',['passport.json']),
+  stdReq('passport-spdx','spdx_3_0_1','SPDX expression only where a real identifier fits','recommended','quality',['passport.json']),
+  stdReq('passport-slsa','slsa_1_2','Builder/materials concepts only; no SLSA level claim','recommended','security',['passport.json']),
+  stdReq('passport-hash','internal','Independent hash recompute; verifier works without Orbital Command','required','security',['verifier-instructions.md']),
+  stdReq('passport-wcag','wcag_22','Published WCAG profile checks and plain words','required','quality',['passport.html']),
+  stdReq('passport-limit','internal','Provenance and recorded evidence, not legality, quality certification, demand, or safety certification','required','legal',['passport.html','passport.json'])],
+  ['legally verified','blockchain-sealed','tamper-proof','certified quality','audit score as proof']),
+ stdProfile('eva_pattern_packet/1+pdf-svg-dxf+manual+US','eva_pattern_packet',['pdf','svg','dxf'],'manual',[
+  stdReq('eva-rights','internal','Original, generic, public-domain, licensed, or owner rights basis and attestation','required','legal',[]),
+  stdReq('eva-scale','internal','Millimeters canonical, test square page one, scale, paper, overlap, registration, page map','required','quality',[]),
+  stdReq('eva-files','internal','Tiled PDF exact size; SVG units and named parts, no scripts; DXF opened in a real tool','required','interoperability',[]),
+  stdReq('eva-safety','cpsc','CPSC and material safety before release; costume is not protective equipment','required','safety',[]),
+  stdReq('eva-bench','internal','Recorded bench test on exact file hashes','required','safety',[])],
+  ['protective equipment','franchise lookalike','fits everyone','safety certification'],true),
+ stdProfile('print_packet/1+3mf-stl+manual+US','print_packet',['3mf','stl'],'manual',[
+  stdReq('print-rights','internal','Rights basis and excluded-category check','required','legal',[]),
+  stdReq('print-3mf','3mf_iso','3MF names ISO core versus consortium revision and extensions; millimeters; opens in a real slicer','required','interoperability',[]),
+  stdReq('print-stl','internal','STL parseable, manifold by named tool, correct scale; STEP only from real CAD','required','quality',[]),
+  stdReq('print-safety','cpsc','CPSC recall and safety; no food-safe, structural, medical, vehicle, or electrical claim','required','safety',[]),
+  stdReq('print-test','internal','Test coupon and full test print on exact hashes','required','safety',[])],
+  ['print-ready without test print','food-safe','load-bearing','medical','vehicle','weapon','works on every printer'],true)];
+function standardsProfileFor(recipeId){return STANDARDS_PROFILES.filter(function(p){return p.recipeId===recipeId})[0]||null}
+function standardsGate(subject,opts){
+ opts=opts||{};var now=opts.now||Date.now();
+ var recipeId=typeof subject==='string'?subject:(subject&&subject.recipeId);
+ var t=(subject&&typeof subject==='object'&&subject.id&&PRODUCTION_RECIPES[recipeId])?subject:null;
+ var p=standardsProfileFor(recipeId);
+ if(!p)return {state:recipeId?'profile_missing':'not_applicable',missing:['approved standards profile'],warnings:[],claim:null};
+ var stale=[],warnings=[];
+ p.requirements.forEach(function(r){var s=STANDARDS_REGISTRY[r.standardId];
+  if(r.level==='watch'){warnings.push(r.title+' (watch only)');return}
+  if(X.standardsState.blockedUses.indexOf(r.standardId)>-1)stale.push(s.title+' use blocked by approved packet');
+  else if(!s||s.status==='unknown'||s.status==='withdrawn')stale.push(r.title+': standard status unknown or withdrawn');
+  else if(Date.parse(s.validUntil)<now){
+   if(r.level==='required'&&['safety','legal','security','privacy','platform'].indexOf(r.risk)>-1)stale.push(s.title+' past recheck date '+s.validUntil);
+   else warnings.push(s.title+' past recheck date; stale means no fresh evidence, not automatically wrong')}});
+ var files=t?facTicketFiles(t.id):(opts.files||[]);
+ var requiredFiles=(PRODUCTION_RECIPES[recipeId]||{}).requiredFiles||[];
+ var missingFiles=requiredFiles.filter(function(n){return !files.some(function(f){return f.name===n})});
+ if(p.dormant&&!files.length)return {state:'awaiting_files',profile:p,missing:['real files from a human or external tool','recorded bench test or test print'],warnings:warnings,claim:null};
+ if(stale.length)return {state:p.requirements.some(function(r){return r.risk==='safety'||r.risk==='legal'})&&files.length?'blocked_review':'standard_stale',profile:p,missing:stale,warnings:warnings,claim:null};
+ if(missingFiles.length||!files.length)return {state:'awaiting_files',profile:p,missing:missingFiles.length?missingFiles:['exact files'],warnings:warnings,claim:null};
+ var hashes=files.map(function(f){return f.hash});
+ var results=X.standardsState.results.filter(function(r){return r.profileId===p.id&&(!t||r.ticketId===t.id)&&(r.fileHashes||[]).every(function(h){return hashes.indexOf(h)>-1})});
+ var failed=[],missing=[];
+ p.requirements.filter(function(r){return r.level==='required'}).forEach(function(r){
+  var res=results.filter(function(x){return x.requirementId===r.id}).slice(-1)[0];
+  if(!res||res.state==='unavailable')missing.push(r.title+' — no validator result on exact hashes (Phase 3.13)');
+  else if(res.state==='fail')failed.push(r.title+': '+((res.defects||[]).join('; ')||'failed'));
+  else if(res.state!=='pass'&&res.state!=='not_applicable')missing.push(r.title+' — '+res.state)});
+ p.requirements.filter(function(r){return r.level==='recommended'}).forEach(function(r){
+  if(!results.some(function(x){return x.requirementId===r.id&&x.state==='pass'}))warnings.push(r.title+' (recommended, not a fake pass)')});
+ if(failed.length)return {state:'failed',profile:p,missing:failed,warnings:warnings,claim:null};
+ if(missing.length)return {state:'awaiting_validation',profile:p,missing:missing,warnings:warnings,claim:null};
+ return {state:warnings.length?'warning':'passed_profile',profile:p,missing:[],warnings:warnings,
+  claim:p.claimTemplate+' Passed profile is not certified, legal, worldwide, or buyer-ready. Owner approval stays separate.'}}
+function recordStandardsResult(input){
+ input=input||{};
+ if(input.state==='pass')return facRefuse('Validator passes are Phase 3.13 executable assurance. D1 records profiles and refuses missing evidence; it never fakes a pass.');
+ if(['fail','warning','not_applicable','unavailable'].indexOf(input.state)<0)return facRefuse('Result state must be fail, warning, not applicable, or unavailable in D1.');
+ if(!input.requirementId||!input.profileId||!input.validatorId||!input.validatorVersion||!(input.fileHashes||[]).length)
+  return facRefuse('Requirement, profile, named validator and version, and exact file hashes are required. AI looked at it is not a validator.');
+ var rec=scrubDeep({requirementId:String(input.requirementId),profileId:String(input.profileId),profileVersion:1,ticketId:input.ticketId||null,
+  packageHash:input.packageHash||null,fileHashes:input.fileHashes.slice(),validatorId:String(input.validatorId),validatorVersion:String(input.validatorVersion),
+  runAt:Date.now(),runBy:facText(input.runBy,80)||'named human tool',state:input.state,summary:facText(input.summary,400),defects:(input.defects||[]).map(function(d){return facText(d,200)}),evidenceRef:facText(input.evidenceRef,200)||null});
+ rec.outputHash=facHash(rec);X.standardsState.results.push(rec);saveStandards();return {ok:true,record:rec}}
+/* Every position gets a character. Existing inhabitants first; the only new
+   characters are NIXA and BRAM, resident Thinkers separate from the 35-agent
+   fleet (no rank, ship, brain cap, or command). Desks are assignments. */
+var THINKERS={
+ nixa:{id:'nixa',name:'NIXA',title:'Need Thinker',kind:'resident Thinker, not a fleet agent',
+  form:'tiny silver moth-like resident intelligence with long listening antennae',
+  home:'rnd',station:'Listening Loft at R&D Laboratory',pointerSlots:12,
+  persona:'Quiet, curious, and hard to impress. She listens for a real buyer problem under the noise and says what is still unproven.',
+  line:'I heard a problem. I have not heard a buyer yet.',
+  job:'Proposes what to make from buyer problems, radar, recorded feedback, and capacity.',
+  never:'No command, money, rights, test, demand, publishing, or buyer-ready authority. Proposals only; the user approves.'},
+ bram:{id:'bram',name:'BRAM',title:'Making Thinker',kind:'resident Thinker, not a fleet agent',
+  form:'small brass tortoise-like resident intelligence with a blueprint shell',
+  home:'command',station:'Making Table on Command HQ',pointerSlots:12,
+  persona:'Slow, exact, and stubborn about missing pieces. He will not call a plan ready while an input, tool, or test is absent.',
+  line:'Show me the inputs. Then we can talk about making.',
+  job:'Turns an approved idea into recipe, inputs, crew, tools, tests, and blockers.',
+  never:'No command, money, rights, test, demand, publishing, or buyer-ready authority. Proposals only; the user approves.'}};
+function thinkerStatus(id){
+ var p=X.factory.thinkerProposals.filter(function(x){return x.thinkerId===id&&x.state==='pending'}).slice(-1)[0];
+ var last=X.factory.thinkerProposals.filter(function(x){return x.thinkerId===id}).slice(-1)[0];
+ return {status:p?'proposal awaiting your tap':(last?'listening; last proposal '+last.state:'listening; no proposal yet'),
+  currentProposal:p||null,pointerSlotsUsed:Math.min(12,X.factory.thinkerProposals.filter(function(x){return x.thinkerId===id}).length+
+   X.factory.events.filter(function(e){return e.actor===THINKERS[id].name}).length),pointerSlots:12,
+  d2Hook:'D2 may show '+THINKERS[id].name+' at the '+THINKERS[id].station+' and on recorded job assignments; D1 claims no travel or presence beyond home station.'}}
+function facPosition(id,position,holder,home,station,why){
+ return {id:id,position:position,holder:holder,home:home,station:station,why:why,
+  status:'assigned; deterministic rules do the provable work',newCharacter:false}}
+var FACTORY_POSITIONS=[
+ facPosition('need_thinker','Need Thinker','NIXA','rnd','Listening Loft at R&D Laboratory','New resident Thinker: no existing inhabitant held the full-time need-thinking job.'),
+ facPosition('making_thinker','Making Thinker','BRAM','command','Making Table on Command HQ','New resident Thinker: no existing inhabitant held the full-time making-plan job.'),
+ facPosition('calculators','Deterministic calculators','BABY AI','command','Baby AI host desk','Existing resident host; calculators validate scores, gates, costs, and queues.'),
+ facPosition('intake_desk','Intake Desk keeper','KEY-1','command','Intake Desk, Command HQ','Existing Worker for keys, links, and records; ticket maker still owns recipe inputs.'),
+ facPosition('recipe_desk','Recipe/Line Desk keeper','BRAM','command','Making Table, Command HQ','Making Thinker keeps the plan; named maker operates the recipe.'),
+ facPosition('proof_desk','Proof/QA Desk keeper','STAGE-1','proving','Proving Bench, The Proving Ground','Existing scenario Specialist; independent checker per ticket still decides nothing by opinion.'),
+ facPosition('buyer_desk','Buyer/Market Desk keeper','LEDGER','market','Buyer Desk, Consumer Market','Existing market original.'),
+ facPosition('package_desk','Package Desk keeper (dormant)','PACK-1','market','Package Desk, Consumer Market','Existing Worker; dormant until 3.14.'),
+ facPosition('standards','Standards Registry keeper','SEAL-1','assay','Scale and Seal, The Assay','Existing provenance Specialist.'),
+ facPosition('radar','Early-signal radar operator','RADAR-1','market','Radar Room, Consumer Market','Existing radar Specialist; NIXA reads the signals.'),
+ facPosition('diets','Diet quarantine and versioning keeper','ORACLE-X','rnd','R&D Laboratory','Existing research original.'),
+ facPosition('bridge_pouch','Ace bridge pouch keeper','KEY-2','command','Dispatch Pouch, Command HQ','Existing second-shift Worker; Ace stays external, ATLAS commands inside.'),
+ facPosition('bridge_command','In-universe bridge counterpart','ATLAS','command','Command HQ','Commander receives approved work; user remains final authority.'),
+ facPosition('inspection','Inspection Packet preparer','SEAL-1','assay','Scale and Seal, The Assay','Ace inspects externally only after the user exports.'),
+ facPosition('health','Health and backup check','CIPHER-X','m2m','M2M Exchange','Existing systems original; read-only checks.'),
+ facPosition('wip_budget','WIP and budget guard','LEDGER-2','market','Consumer Market','Existing ledger Worker.'),
+ facPosition('duplicates','Duplicate and saturation blocker','SEAL-1','assay','The Assay','Hash identity, not a legal ruling.'),
+ facPosition('recipe_versions','Recipe version keeper','BRAM','command','Making Table, Command HQ','Future tickets only.'),
+ facPosition('sendback','Quality send-back keeper','STAGE-1','proving','The Proving Ground','Defects and loop limit; no test pass in D1.'),
+ facPosition('crew_conflicts','Crew conflict check','ATLAS','command','Command HQ','Assignment enforcement is D2.'),
+ facPosition('privacy','Privacy and secret audit','GUARD-1','command','Rules Desk, Command HQ','Findings by type only, never secret values.'),
+ facPosition('accessibility','Accessibility and speak-first audit','MUSE-9','influencer','AI Influencer World','Existing presentation original.'),
+ facPosition('incidents','Incident log keeper','LEDGER-3','market','Consumer Market','Append-only, no invented root cause.'),
+ facPosition('release_checklist','Release-readiness checklist keeper','PACK-1','market','Package Desk, Consumer Market','Checklist only; cannot mark buyer-ready.'),
+ facPosition('morning_page','Morning Page briefer','ATLAS','command','Command HQ','One next action from recorded state.'),
+ facPosition('cairo_counterpart','Cairo business-question counterpart','LEDGER','market','Buyer Desk, Consumer Market','Cairo stays external and only when assigned.'),
+ facPosition('apprentice_counterpart','Apprentice systems-question counterpart','ORACLE-X','rnd','R&D Laboratory','The Apprentice stays external and only when assigned.'),
+ facPosition('patternry_station','Pattern Table keeper','SEAM-1','patternry','Pattern Table, The Patternry','Existing twin Specialist.'),
+ facPosition('print_station','Print Bench keeper','LAYER-1','printforge','Print Bench, The Print Forge','Existing twin Specialist.')];
+FACTORY_POSITIONS[0].newCharacter=true;FACTORY_POSITIONS[1].newCharacter=true;
+function deskOperator(desk){return {intake:'KEY-1',recipe:'BRAM',proof:'STAGE-1',buyer:'LEDGER',package:'PACK-1'}[desk]||'ATLAS'}
+/* Diet quarantine, versioning, and radar from existing lawful evidence only. */
+function applyDietOverrides(){
+ Object.keys(X.factory.dietOverrides||{}).forEach(function(pid){var d=INFORMATION_DIETS[pid],o=X.factory.dietOverrides[pid];
+  if(d&&o){if(Array.isArray(o.queries)&&o.queries.length)d.queries=o.queries.slice();if(o.version)d.version=o.version;
+   SCRAPE_TOPICS[pid]=d.queries.slice()}})}
+function quarantineEvidence(pid,ingestId,reason,actor){
+ var it=facEvidenceItem(pid,ingestId);if(!it)return facRefuse('Evidence item not found.');
+ if(facQuarantined(pid,ingestId))return {ok:true,idempotent:true,reason:'Already quarantined. Quarantine is not deletion.'};
+ var rec={id:facId('QRN'),planetId:pid,ingestId:ingestId,contentHash:it.contentHash,reason:facText(reason,300)||'stale, duplicate, or off-recipe',
+  priorStatus:it.status||'active',by:actor||'user',tick:tickNow(),at:Date.now(),releasedAt:null,operator:'ORACLE-X'};
+ X.factory.quarantine.push(rec);saveFactory();return {ok:true,record:rec}}
+function releaseQuarantine(pid,ingestId){
+ var q=X.factory.quarantine.filter(function(x){return x.planetId===pid&&x.ingestId===ingestId&&!x.releasedAt})[0];
+ if(!q)return facRefuse('No open quarantine for that item.');
+ var it=facEvidenceItem(pid,ingestId);
+ if(!it||dietItemState(it)!=='active')return facRefuse('Release refused: deterministic freshness and source rules do not pass. Stale cannot be relabeled fresh.');
+ q.releasedAt=Date.now();saveFactory();return {ok:true,record:q}}
+function dietPatchDryRun(patch){
+ patch=patch||{};var d=dietFor(patch.planetId);if(!d)return facRefuse('Unknown planet diet.');
+ if((patch.addSources||[]).length)return facRefuse('A new source needs official identity, terms, rate limit, and recipe fit recorded first. D1 patches queries only.');
+ var add=(patch.addQueries||[]).map(function(q){return facText(q,80)}).filter(Boolean);
+ var remove=(patch.removeQueries||[]).map(function(q){return facText(q,80)}).filter(Boolean);
+ if(!add.length&&!remove.length)return facRefuse('Name a query to add or remove.');
+ if(add.some(function(q){return CODE_LIKE.test(q)||facSecretHit(q)}))return facRefuse('Query reads like code or a secret.');
+ var next=d.queries.filter(function(q){return remove.indexOf(q)<0});add.forEach(function(q){if(next.indexOf(q)<0)next.push(q)});
+ if(!next.length||next.length>12)return facRefuse('A diet keeps 1 to 12 exact queries.');
+ return {ok:true,planetId:patch.planetId,fromVersion:d.version,toVersion:d.version+1,addQueries:add,removeQueries:remove,nextQueries:next,
+  effect:'Future collection only. Old items keep the diet version that accepted them. Scrapes still cannot prove client facts, rights, tests, demand, sales, or buyer-readiness.',
+  operator:'ORACLE-X'}}
+function applyDietPatch(patch,actor){
+ var dry=dietPatchDryRun(patch);if(!dry.ok)return dry;
+ var d=dietFor(dry.planetId),prior={version:d.version,queries:d.queries.slice()};
+ var rec={id:facId('DIET'),planetId:dry.planetId,fromVersion:dry.fromVersion,toVersion:dry.toVersion,
+  reason:facText((patch||{}).reason,300)||'approved diet tuning',addQueries:dry.addQueries,removeQueries:dry.removeQueries,
+  prior:prior,expectedEffect:dry.effect,trialUntil:Date.now()+14*864e5,rollbackTo:dry.fromVersion,by:actor||'user',tick:tickNow(),at:Date.now(),operator:'ORACLE-X'};
+ X.factory.dietPatches.push(rec);
+ X.factory.dietOverrides[dry.planetId]={version:dry.toVersion,queries:dry.nextQueries};
+ applyDietOverrides();saveFactory();return {ok:true,record:rec,dryRun:dry}}
+function rollbackDiet(pid){
+ var rec=X.factory.dietPatches.filter(function(p){return p.planetId===pid}).slice(-1)[0];
+ if(!rec)return facRefuse('No diet patch to roll back on '+WORLD_NAME(pid)+'.');
+ X.factory.dietOverrides[pid]={version:rec.prior.version,queries:rec.prior.queries.slice()};
+ applyDietOverrides();saveFactory();
+ return {ok:true,reason:'Future collection rolled back to diet version '+rec.prior.version+'. History was not rewritten and no hazard was resurrected.'}}
+function deriveRadar(now){
+ now=now||Date.now();var out=[];
+ Object.keys(INFORMATION_DIETS).filter(function(pid){return INFORMATION_DIETS[pid].active}).forEach(function(pid){
+  var groups={};
+  planetData(pid).filter(function(i){return i.evidenceClass&&dietItemState(i,now)==='active'&&!facQuarantined(pid,i.ingestId)}).forEach(function(i){
+   var k=String(i.query||i.topic||i.title||'signal');(groups[k]=groups[k]||[]).push(i)});
+  Object.keys(groups).forEach(function(k){var items=groups[k],sources=Array.from(new Set(items.map(function(i){return i.sourceId})));
+   var recent=items.filter(function(i){return now-Number(i.fetchedAt||i.at||0)<7*864e5}).length;
+   var prior=items.length-recent,classes=Array.from(new Set(items.map(function(i){return i.evidenceClass})));
+   var searchOnly=classes.every(function(c){return c==='search_interest'||c==='reference_background'});
+   out.push({id:'RAD-'+facHash(pid+'|'+k).slice(6),category:k,planetId:pid,buyer:INFORMATION_DIETS[pid].buyer,
+    problem:INFORMATION_DIETS[pid].problem,recipeIds:INFORMATION_DIETS[pid].recipeIds.slice(),
+    observations:items.map(function(i){return {sourceId:i.sourceId,class:i.evidenceClass,at:i.fetchedAt||i.at,hash:i.contentHash,ingestId:i.ingestId}}),
+    baseline:'own source and query only; unlike units are never summed',velocity:recent+' current items in 7 days versus '+prior+' older current items',
+    acceleration:null,accelerationNote:'One spike is not acceleration; three comparable windows are required.',
+    novelty:recent>0?'recent classified evidence':'no recent item',crossSourceCount:sources.length,independence:sources.length>1?'more than one source family':'single source family; reposts do not count',
+    saturation:items.length>=8?'crowded in local evidence':'not crowded in local evidence',decay:recent?'not decayed':'cooling',
+    botRisk:'unknown from local metadata; never treated as buyers',evidenceStrength:classes.join(', '),
+    fit:INFORMATION_DIETS[pid].recipeIds.length?'enabled recipe fit':'seed only',
+    state:searchOnly?'watch':(sources.length>1?'investigate':'watch'),
+    reasons:['RADAR-1 derived this from existing lawful evidence only.','Trends are never demand or sales.'],
+    nextCheapTest:'Ask one named buyer or record one lawful dated observation.',expiresAt:now+14*864e5,operator:'RADAR-1'})})});
+ return out.sort(function(a,b){return b.crossSourceCount-a.crossSourceCount||b.observations.length-a.observations.length}).slice(0,12)}
+function recordProbe(input){
+ input=input||{};var sig=deriveRadar().filter(function(s){return s.id===input.signalId})[0];
+ var rec={id:facId('PRB'),signalId:facText(input.signalId,80)||null,category:facText(input.category,160)||(sig&&sig.category)||'',
+  buyer:facText(input.buyer,160)||(sig&&sig.buyer)||null,problem:facText(input.problem,300)||(sig&&sig.problem)||null,
+  recipeId:PRODUCTION_RECIPES[input.recipeId]?input.recipeId:((sig&&sig.recipeIds[0])||null),state:'probe',
+  nextCheapTest:facText(input.nextCheapTest,300)||'One named-buyer question or lawful dated observation.',
+  limit:'A probe is labeled a probe. It cannot bypass Truth or Standards Gates and is not demand.',tick:tickNow(),at:Date.now(),operator:'RADAR-1'};
+ if(!rec.category)return facRefuse('Name the signal category or a current radar signal.');
+ X.factory.radar.push(rec);saveFactory();return {ok:true,record:rec}}
+/* Bounded controls. Read-only checks never mutate; mutations are records the
+   user tapped. No money, price, publishing, rights, buyer-ready, secrets,
+   deletion, credential, or auto-approval action exists in this schema. */
+function facStorageBytes(){
+ var n=0,keys=0;try{if(typeof localStorage!=='undefined'&&typeof localStorage.length==='number'){
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('OC7_')===0){keys++;n+=k.length+(localStorage.getItem(k)||'').length}}}}catch(e){}
+ return {keys:keys,characters:n,approxKB:Math.round(n/102.4)/10,warning:n>3500000?'Storage pressure: export and compact before adding file bodies.':'No storage pressure measured.'}}
+function facHealth(){
+ var orphans=X.factory.events.filter(function(e){return e.ticketId&&!ticketById(e.ticketId)}).length;
+ return {operator:'CIPHER-X',schemaVersions:{factory:X.factory.version,standards:X.standardsState.version,production:X.production.version},
+  storage:facStorageBytes(),orphanEvents:orphans,activeTickets:productionActive().length,
+  scraperHealth:Object.keys(INFORMATION_DIETS).filter(function(p){return INFORMATION_DIETS[p].active}).map(function(p){return {planetId:p,counts:dietCounts(p)}}),
+  lastExport:X.factory.lastExport||null,snapshotHash:facHash({tickets:X.production.tickets.map(function(t){return [t.id,t.state,t.missing]}),events:X.factory.events.length}),
+  limit:'Read-only. No restore, overwrite, deletion, or credential access.'}}
+function facWipBudget(){
+ return {operator:'LEDGER-2',active:productionActive().length,limit:3,headroom:Math.max(0,3-productionActive().length),
+  tickets:productionActive().map(function(t){return {id:t.id,planetId:t.planetId,tokens:t.costActual.tokens,budget:t.costBudget.tokens,
+   percent:t.costBudget.tokens?Math.round(100*t.costActual.tokens/t.costBudget.tokens):0,calls:t.costActual.calls,humanMinutes:t.costActual.humanMinutes}}),
+  note:'Tokens, time, dollars, and Orbitals stay separate. Caps never raise themselves.'}}
+function facDuplicates(){
+ var seen={},dups=[];
+ X.factory.fileRefs.concat(X.factory.inputs).forEach(function(r){var h=r.hash;if(seen[h])dups.push({hash:h,first:seen[h],again:r.id});else seen[h]=r.id});
+ return {operator:'SEAL-1',exactDuplicates:dups,limit:'Exact-hash identity only, not an IP or legal ruling. Nothing is deleted.'}}
+function facCrewConflicts(){
+ var out=[],active=productionActive();
+ active.forEach(function(t){
+  if(t.makerAgentId===t.checkerAgentId)out.push(t.id+': maker equals checker');
+  if(active.filter(function(x){return x.makerAgentId===t.makerAgentId&&x.state==='making'}).length>1)out.push(t.makerAgentId+' has more than one making ticket');
+  if(X.factory.thinkerProposals.some(function(p){return p.ticketId===t.id&&p.authoredByAce}))out.push(t.id+': Ace-authored work needs an independent checker')});
+ return {operator:'ATLAS',conflicts:Array.from(new Set(out)),limit:'Detection in D1; assignment enforcement and presence are D2. Chemistry never overrides competence.'}}
+function facAudit(kind){
+ kind=['privacy','secret','accessibility','speak_first'].indexOf(kind)>-1?kind:'privacy';
+ var findings=[];
+ if(kind==='privacy'||kind==='secret'){
+  JSON.stringify({inputs:X.factory.inputs,notes:X.factory.notes,market:X.factory.market}).replace(/\[secret removed\]/g,function(){findings.push('secret pattern was scrubbed before storage');return ''});
+  if(!findings.length)findings.push('No secret value found in factory records; values are never printed.')}
+ else findings.push('New D1 cards carry spoken text and consequential buttons use the global speak-first confirm guard. Audible phone speech still needs the user ear test.');
+ var rec={id:facId('AUD'),kind:kind,operator:kind==='accessibility'||kind==='speak_first'?'MUSE-9':'GUARD-1',findings:findings,tick:tickNow(),at:Date.now()};
+ X.factory.audits.push(rec);saveFactory();return rec}
+function facSendBack(ticketId,input){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');input=input||{};
+ var defects=(input.defects||[input.defect]).map(function(d){return facText(d,240)}).filter(Boolean);
+ if(!defects.length)return facRefuse('Name at least one exact defect.');
+ var prior=X.factory.sendbacks.filter(function(s){return s.ticketId===t.id});
+ if(prior.length>=2)return facRefuse('Quality loop limit: two send-backs for this ticket version. The third loop refuses; the user decides.');
+ var rec={id:facId('SBK'),ticketId:t.id,defects:defects,severity:facText(input.severity,40)||'blocking',
+  fileHashes:facTicketFiles(t.id).map(function(f){return f.hash}),expectedFix:facText(input.expectedFix,300)||'Repair the named defects only.',
+  operator:'STAGE-1',tick:tickNow(),at:Date.now()};
+ X.factory.sendbacks.push(rec);
+ if(prior.some(function(s){return s.defects.some(function(d){return defects.indexOf(d)>-1})}))recordTicketFailure(t.id,'Same quality defect twice: '+defects[0]);
+ facEvent('quality_send_back',t.id,null,'STAGE-1','Sent back with defects: '+defects.join('; '),{sendbackId:rec.id},'sbk-'+rec.id);
+ saveFactory();return {ok:true,record:rec}}
+function facIncident(input){
+ input=input||{};var summary=facText(input.summary,500);if(!summary)return facRefuse('Name the incident from recorded evidence.');
+ var rec={id:facId('INC'),summary:summary,severity:facText(input.severity,40)||'noted',evidenceIds:(input.evidenceIds||[]).slice(0,10),
+  operator:'LEDGER-3',tick:tickNow(),at:Date.now(),limit:'Append-only. No invented root cause.'};
+ X.factory.incidents.push(rec);saveFactory();return {ok:true,record:rec}}
+function releaseChecklist(t){
+ if(!t)return null;var g=standardsGate(t),files=facTicketFiles(t.id);
+ var items=[
+  {id:'inputs',label:'Approved inputs recorded',done:!(t.missing||[]).length,missing:(t.missing||[]).join('; ')},
+  {id:'files',label:'Exact required files',done:PRODUCTION_RECIPES[t.recipeId].requiredFiles.every(function(n){return files.some(function(f){return f.name===n})}),missing:'executor and exact files'},
+  {id:'standards',label:'Standards profile',done:g.state==='passed_profile'||g.state==='warning',missing:g.state+': '+(g.missing||[]).join('; ')},
+  {id:'tests',label:'Phase 3.13 tests on exact hash',done:false,missing:'3.13 not built'},
+  {id:'rights',label:'Rights basis recorded (not cleared)',done:X.factory.rights.some(function(r){return r.ticketId===t.id}),missing:'rights record'},
+  {id:'package',label:'Phase 3.14 package',done:false,missing:'3.14 not built'},
+  {id:'owner',label:'Owner release approval',done:false,missing:'separate future user decision'}];
+ return {ticketId:t.id,operator:'PACK-1',items:items,buyerReady:false,limit:'Checklist only. It cannot mark buyer-ready, clear rights, price, publish, or deliver.'}}
+function babyCalculate(proposal){
+ /* BABY AI calculators: deterministic, no brain call, no authority. */
+ var r=PRODUCTION_RECIPES[proposal.recipeId],blockers=[],score=0;
+ if(r)score+=20;else blockers.push('no enabled recipe');
+ if(proposal.buyer)score+=20;else blockers.push('no named buyer');
+ if(proposal.problem)score+=20;else blockers.push('no buyer problem');
+ var ev=(proposal.evidenceIds||[]).map(function(id){
+   var found=null;Object.keys(X.planetData||{}).forEach(function(pid){var i=facEvidenceItem(pid,id);if(i)found=i});return found}).filter(Boolean);
+ if(ev.some(function(i){return ['owned_approved','internal_proof'].indexOf(i.evidenceClass)>-1}))score+=20;
+ else if(ev.some(function(i){return ['market_observation','community_problem','primary_standard'].indexOf(i.evidenceClass)>-1}))score+=10;
+ else if(ev.length)score+=3;
+ if(!ev.length)blockers.push('no recorded evidence item');
+ if(productionActive().length>=3)blockers.push('WIP full: 3 active tickets');else score+=10;
+ if(r&&productionActive().some(function(t){return t.planetId===r.planetId}))blockers.push('planet already has an active ticket');
+ if((proposal.inputsNeeded||[]).length)blockers.push('inputs still needed: '+proposal.inputsNeeded.join('; '));
+ return {calculator:'BABY AI',score:Math.min(100,score),eligibleForUserDecision:!!r&&!!proposal.buyer&&!!proposal.problem,
+  blockers:blockers,evidenceFound:ev.map(function(i){return i.ingestId}),
+  costs:r?{tokenCeiling:r.costModel.tokens,callCeiling:3,dollars:null,orbitals:'separate, never converted'}:null,
+  gates:{truth:'not buyer-ready',standards:r?standardsGate(r.id).state:'profile_missing',tests:'Phase 3.13',package:'Phase 3.14'},
+  limit:'A calculator score is not demand, proof, rights, or permission.'}}
+function actionLanes(t){
+ var cur=t?syncJob(t):null,blk=t?facOpenBlockers(t.id):[];
+ return [
+  {who:'You',can:['approve exact inputs','approve or deny packets and Thinker proposals','pause a job','export an Inspection Packet'],cannot:['be bypassed by any packet or brain']},
+  {who:'Ace (external)',can:['read a SITREP you send','inspect a packet you export','propose repairs and bounded directives'],cannot:['enter the phone silently','clear rights','pass tests','mark buyer-ready','spend or publish']},
+  {who:'Cairo (external)',can:['answer a Las Vegas AI Trust Desk business question when you assign one'],cannot:['act unassigned','speak for the Apprentice']},
+  {who:'The Apprentice (external)',can:['answer a systems question when you assign one'],cannot:['act unassigned','speak for Cairo']},
+  {who:'NIXA and BRAM',can:['propose what to make','propose how to make it'],cannot:['command','spend','clear rights','pass tests','mark buyer-ready']},
+  {who:'Inhabitants',can:t?['keep the recorded job at '+(cur?cur.workstation:'its station'),'name blockers: '+(blk.map(function(b){return b.missing}).join('; ')||'none')]:['keep desks and stations'],cannot:['create proof by being present']},
+  {who:'BABY AI calculators and machinery',can:['validate inputs','check standards records','hash evidence','refuse illegal transitions'],cannot:['invent evidence']},
+  {who:'Not available yet',can:[],cannot:['make files until executors exist','test usefulness until Phase 3.13','package until Phase 3.14','travel and presence projections until 3.10d2']}]}
+/* Ace bridge core. Unsigned honestly: no pinned public key exists yet, and a
+   signature would never replace the user tap. Never-list by schema absence. */
+function facStateFingerprint(){
+ return facHash({tick:tickNow(),tickets:X.production.tickets.map(function(t){return [t.id,t.recipeId,t.state,t.missing,t.costActual]}),
+  opportunities:X.production.opportunities.map(function(o){return [o.id,o.decision,o.score]}),
+  blockers:X.factory.blockers.filter(function(b){return !b.resolutionEventId}).map(function(b){return b.key})})}
+function factorySitrep(compact){
+ syncAllJobs();
+ var truth={};(X.products||[]).forEach(function(p){var s=truthReadiness(p).state;truth[s]=(truth[s]||0)+1});
+ var base={stateFingerprint:facStateFingerprint(),fingerprintNote:'FNV-1a staleness detector, not a security claim',
+  wip:facWipBudget(),truthGate:truth,pendingBridgeActions:pendingBridgeCount(),
+  decisions:{total:X.factory.decisions.length,approved:X.factory.decisions.filter(function(d){return d.decision==='approved'}).length,
+   denied:X.factory.decisions.filter(function(d){return d.decision==='denied'}).length},
+  thinkers:{nixa:thinkerStatus('nixa').status,bram:thinkerStatus('bram').status}};
+ if(compact)return base;
+ base.tickets=productionActive().map(function(t){var c=syncJob(t);return {id:t.id,recipe:t.recipeId,state:t.state,step:c.stepId,desk:c.desk,
+  operator:deskOperator(c.desk),maker:t.makerAgentId,checker:t.checkerAgentId,missing:t.missing,
+  blockers:facOpenBlockers(t.id).map(function(b){return {type:b.type,missing:b.missing,owner:b.owner,nextAction:b.nextAction}}),
+  attempts:t.attempts,costActual:t.costActual,costBudget:t.costBudget,standards:standardsGate(t).state}});
+ base.opportunities={count:X.production.opportunities.length,top:X.production.opportunities.slice().sort(function(a,b){return b.score-a.score}).slice(0,3)
+  .map(function(o){return {id:o.id,recipe:o.recipeId,buyerType:o.buyerType,score:o.score,missing:o.missing,decision:o.decision}})};
+ base.diets=Object.keys(INFORMATION_DIETS).filter(function(p){return INFORMATION_DIETS[p].active}).map(function(p){
+  var items=planetData(p);return {planetId:p,state:'active',version:INFORMATION_DIETS[p].version,items:items.length,
+   newestAgeMs:items.length?Date.now()-Math.max.apply(null,items.map(function(i){return Number(i.fetchedAt||i.at||0)})):null,
+   quarantined:dietCounts(p).quarantined+X.factory.quarantine.filter(function(q){return q.planetId===p&&!q.releasedAt}).length}});
+ base.dormantDiets=Object.keys(INFORMATION_DIETS).filter(function(p){return !INFORMATION_DIETS[p].active}).length;
+ base.design=(X.design.packets||[]).map(function(p){return {id:p.id,lanes:p.lanes,state:designReadiness(p).state,files:(p.files||[]).length,tests:(((p.tests||{}).results)||[]).length}});
+ base.brain={callsToday:(X.guardrails.calls||[]).filter(function(c){return new Date(c.at||Date.now()).toDateString()===new Date().toDateString()}).length,
+  tokensToday:combinedBrainTokens(),cooldown:Object.keys(X.guardrails.rate||{}).some(function(k){return Number(X.guardrails.rate[k].until)>Date.now()})};
+ try{var b=composeBriefing();base.oneNextAction={id:b.action.id,text:b.action.text}}catch(e){base.oneNextAction=null}
+ base.radar=deriveRadar().slice(0,4).map(function(s){return {id:s.id,category:s.category,state:s.state,evidence:s.evidenceStrength,limit:'trend is not demand'}});
+ return scrubDeep(base)}
+var BRIDGE_ACTORS=['ace','cairo','apprentice','guest','unknown'];
+var BRIDGE_ACTIONS={
+ note:{level:1,fields:['targetType','targetId','text'],undo:'A note cannot be un-written, only superseded.'},
+ prioritize_signal:{level:1,fields:['opportunityId','pin','expiresAt'],undo:'The pin can be removed; derived score is never falsified.'},
+ propose_opportunity:{level:2,fields:['recipeId','buyer','problem','sourceIds'],undo:'An opportunity can stay unapproved.'},
+ open_ticket:{level:2,fields:['recipeId','buyer','problem','inputs'],undo:'An opened ticket can be cancelled by the existing transition.'},
+ pause_ticket:{level:2,fields:['ticketId','reason'],undo:'A paused ticket can resume.'},
+ block_ticket:{level:2,fields:['ticketId','reason'],undo:'The blocker stays in history.'},
+ resume_ticket:{level:2,fields:['ticketId','reason'],undo:'It can be paused again.'},
+ record_failure:{level:2,fields:['ticketId','failure'],undo:'Failures append; history is never erased.'},
+ quarantine_evidence:{level:2,fields:['planetId','ingestId','reason'],undo:'Release only if freshness rules pass.'},
+ release_quarantine:{level:2,fields:['planetId','ingestId'],undo:'It can be quarantined again.'},
+ propose_diet_patch:{level:2,fields:['planetId','reason','addQueries','removeQueries'],undo:'Future collection can roll back.'},
+ rollback_diet:{level:2,fields:['planetId'],undo:'A new patch can be approved later.'},
+ propose_probe:{level:2,fields:['signalId','category','buyer','problem','recipeId','nextCheapTest'],undo:'A probe can stay a probe.'},
+ request_inspection:{level:2,fields:['ticketId'],undo:'Export still needs your separate tap.'},
+ control_audit:{level:1,fields:['kind'],undo:'Read-only findings append.'},
+ quality_send_back:{level:2,fields:['ticketId','defects','severity','expectedFix'],undo:'Defects stay in history.'},
+ record_incident:{level:2,fields:['summary','severity','evidenceIds'],undo:'Append-only.'},
+ sim_directive:{level:2,fields:['directive'],undo:'Existing directive expiry applies.'},
+ assign_crew:{level:2,fields:['ticketId'],reserved:'Phase 3.10d2 assignments'},
+ request_make:{level:2,fields:['ticketId'],reserved:'deterministic executors after 3.10d2'},
+ request_test:{level:2,fields:['ticketId'],reserved:'Phase 3.13 executable assurance'},
+ request_package:{level:2,fields:['ticketId'],reserved:'Phase 3.14 packaging'}};
+function pendingBridgeCount(){
+ return X.factory.packets.reduce(function(n,p){return n+p.actions.filter(function(a){return a.state==='pending'&&Date.parse(p.expiresAt)>Date.now()}).length},0)}
+function validateBridgePacket(raw){
+ var text=typeof raw==='string'?raw:JSON.stringify(raw||'');
+ if(text.length>16384)return facRefuse('Packet refused: over 16 KB. A packet is a work order, not a database.');
+ if(CODE_LIKE.test(text))return facRefuse('Packet refused: that reads like code. A packet is data.');
+ if(facSecretHit(text))return facRefuse('Packet refused: secret pattern. Secrets never ride in packets.');
+ var o;try{o=typeof raw==='string'?JSON.parse(raw):raw}catch(e){return facRefuse('Packet refused: not valid JSON.')}
+ if(!o||typeof o!=='object'||Array.isArray(o))return facRefuse('Packet refused: one JSON object required.');
+ var allowed=['kind','version','packetId','actorId','displayName','identityState','issuedAt','expiresAt','basedOn','summary','actions'];
+ var unknown=Object.keys(o).filter(function(k){return allowed.indexOf(k)<0});
+ if(unknown.length)return facRefuse('Packet refused: unknown field '+unknown[0]+'. Signed packets also refuse until a public key is pinned with the user; D1 packets are UNSIGNED.');
+ if(o.kind!=='ace-operator-packet'||o.version!==1)return facRefuse('Packet refused: kind ace-operator-packet, version 1 only.');
+ if(!facText(o.packetId,80)||BRIDGE_ACTORS.indexOf(o.actorId)<0)return facRefuse('Packet refused: packetId and a named actor are required.');
+ if(o.actorId==='unknown'||o.identityState!=='confirmed')return facRefuse('Packet refused: unknown or unconfirmed contributor cannot be credited or assigned authority. Identify Ace, Cairo, the Apprentice, or a named guest first.');
+ var exp=Date.parse(o.expiresAt),iss=Date.parse(o.issuedAt);
+ if(!exp||!iss||exp<=Date.now())return facRefuse('Packet refused: expired or missing dates.');
+ if(exp-iss>7*864e5)return facRefuse('Packet refused: expiry over 7 days.');
+ if(!Array.isArray(o.actions)||!o.actions.length||o.actions.length>5)return facRefuse('Packet refused: 1 to 5 actions.');
+ for(var i=0;i<o.actions.length;i++){var a=o.actions[i],spec=BRIDGE_ACTIONS[a.action];
+  if(!spec)return facRefuse('Packet refused: unknown action '+String(a.action)+'. Money, price, publishing, rights clearance, test passes, certification, buyer-ready, deletion, secrets, and auto-approval do not exist in this schema.');
+  if(!facText(a.actionId,80))return facRefuse('Packet refused: every action needs a stable actionId.');
+  var keys=Object.keys(a).filter(function(k){return ['action','actionId','preconditions'].concat(spec.fields).indexOf(k)<0});
+  if(keys.length)return facRefuse('Packet refused: unknown field '+keys[0]+' on '+a.action+'.');
+  if(/buyer[_ -]?ready|rights? (clear|cleared)|test(s)? passed|certified|final price|publish/i.test(JSON.stringify(a))&&a.action!=='note')
+   return facRefuse('Packet refused: an action claimed rights, tests, certification, price, publishing, or buyer-readiness.')}
+ o=scrubDeep(o);o.signatureState='UNSIGNED';o.summary=facText(o.summary,400);
+ o.actions=o.actions.map(function(a){a.state='pending';return a});
+ return {ok:true,packet:o,warning:o.basedOn&&o.basedOn.stateFingerprint&&o.basedOn.stateFingerprint!==facStateFingerprint()?'Drafted against an older SITREP. Preconditions will be rechecked at your tap.':null}}
+function importBridgePacket(raw){
+ var v=validateBridgePacket(raw);if(!v.ok)return v;
+ var old=X.factory.packets.filter(function(p){return p.packetId===v.packet.packetId})[0];
+ if(old)return {ok:true,idempotent:true,packet:old,reason:'That packet is already in the pouch or already decided. Nothing was duplicated.'};
+ v.packet.importedAt=Date.now();v.packet.warning=v.warning;
+ X.factory.packets.push(v.packet);if(X.factory.packets.length>100)X.factory.packets=X.factory.packets.slice(-100);
+ saveFactory();
+ return {ok:true,packet:v.packet,reason:'UNSIGNED packet from '+v.packet.actorId+' in the pouch. Nothing happens until you approve each action.'+(v.warning?' '+v.warning:'')}}
+function facPreconditions(a){
+ var bad=[];
+ (a.preconditions||[]).forEach(function(p){
+  if(p.kind==='ticket_state'){var t=ticketById(p.ticketId);if(!t||t.state!==p.state)bad.push('ticket '+p.ticketId+' is not '+p.state)}
+  else if(p.kind==='wip_below'){if(!(productionActive().length<Number(p.value)))bad.push('WIP is not below '+p.value)}
+  else if(p.kind==='no_active_planet'){if(productionActive().some(function(t){return t.planetId===p.planetId}))bad.push(p.planetId+' already has an active ticket')}
+  else bad.push('unknown precondition '+String(p.kind))});
+ return bad}
+function applyBridgeAction(packet,a){
+ var actor=packet.actorId+' (operator packet '+packet.packetId+', approved by Architect)';
+ if(a.action==='note'){
+  var rec={id:facId('NOTE'),targetType:facText(a.targetType,40),targetId:facText(a.targetId,80),text:facText(a.text,600),actor:actor,tick:tickNow(),at:Date.now()};
+  if(!rec.text||!rec.targetId)return facRefuse('A note needs a target and text.');
+  X.factory.notes.push(rec);return {ok:true,result:'Note appended to '+rec.targetId+'.'}}
+ if(a.action==='prioritize_signal'){
+  var o=X.production.opportunities.filter(function(x){return x.id===a.opportunityId})[0];
+  if(!o)return facRefuse('Opportunity not found.');
+  o.priorityPin={pin:Math.max(-10,Math.min(10,Number(a.pin)||0)),expiresAt:a.expiresAt||null,by:actor};saveProduction();
+  return {ok:true,result:'Priority pin recorded. Derived score stays '+o.score+'.'}}
+ if(a.action==='propose_opportunity'){
+  var opp=createOpportunity({recipeId:a.recipeId,buyer:a.buyer,problem:a.problem,sourceIds:a.sourceIds||[]});
+  return {ok:true,result:'Opportunity '+opp.id+' recorded as '+opp.decision+'.'}}
+ if(a.action==='open_ticket'){
+  var opened=openRecipeTicket(a.recipeId,{buyer:a.buyer,problem:a.problem});
+  if(!opened.ok)return opened;
+  var notes=[];
+  (a.inputs||[]).forEach(function(i){var r=recordApprovedInput(opened.ticket.id,i,actor);notes.push(r.ok?i.name+' approved by your tap ('+r.record.hash+')':'refused '+i.name+': '+r.reason)});
+  return {ok:true,result:'Ticket '+opened.ticket.id+' opened. '+(notes.join('; ')||'No inputs carried.'),ticketId:opened.ticket.id}}
+ if(['pause_ticket','block_ticket','resume_ticket'].indexOf(a.action)>-1){
+  var to=a.action==='pause_ticket'?'paused':a.action==='block_ticket'?'blocked':'approved_job';
+  var tr=transitionTicket(a.ticketId,to,facText(a.reason,300)+' — '+actor);
+  return tr.ok?{ok:true,result:a.ticketId+' is now '+to.replace(/_/g,' ')+'.'}:tr}
+ if(a.action==='record_failure'){var f=recordTicketFailure(a.ticketId,a.failure);return f.ok?{ok:true,result:'Failure recorded on '+a.ticketId+'.'}:f}
+ if(a.action==='quarantine_evidence'){var q=quarantineEvidence(a.planetId,a.ingestId,a.reason,actor);return q.ok?{ok:true,result:'Evidence quarantined by ORACLE-X. Not deleted.'}:q}
+ if(a.action==='release_quarantine'){var rq=releaseQuarantine(a.planetId,a.ingestId);return rq.ok?{ok:true,result:'Quarantine released by the freshness rules.'}:rq}
+ if(a.action==='propose_diet_patch'){var dp=applyDietPatch(a,actor);return dp.ok?{ok:true,result:'Diet version '+dp.record.toVersion+' for future collection. '+dp.dryRun.effect}:dp}
+ if(a.action==='rollback_diet')return rollbackDiet(a.planetId);
+ if(a.action==='propose_probe'){var pr=recordProbe(a);return pr.ok?{ok:true,result:'Probe recorded. A probe is not demand.'}:pr}
+ if(a.action==='request_inspection'){
+  if(!ticketById(a.ticketId))return facRefuse('Ticket not found.');
+  facEvent('inspection_requested',a.ticketId,null,actor,'Inspection requested. Export still needs the user tap.',{},'insp-'+packet.packetId+'-'+a.actionId);
+  return {ok:true,result:'Inspection requested for '+a.ticketId+'. Nothing was exported.'}}
+ if(a.action==='control_audit'){var au=facAudit(a.kind);return {ok:true,result:au.operator+' audit: '+au.findings.join(' ')}}
+ if(a.action==='quality_send_back'){var sb=facSendBack(a.ticketId,a);return sb.ok?{ok:true,result:'STAGE-1 sent it back with named defects.'}:sb}
+ if(a.action==='record_incident'){var inc=facIncident(a);return inc.ok?{ok:true,result:'Incident appended by LEDGER-3.'}:inc}
+ if(a.action==='sim_directive'){
+  var v=validatePouchDirective(a.directive);if(!v.ok)return facRefuse(v.reason);
+  var cmd=OC.state.agents.filter(function(x){try{return rankOf(x).label==='COMMANDER'}catch(e){return false}})[0];
+  if(!cmd)return facRefuse('No Commander in the fleet.');
+  var msg=issueDirective(cmd.name,v.parsed.target,v.parsed.type,v.parsed.planet,v.parsed.resource,v.parsed.priority,v.parsed.expires_ticks,{quiet:true});
+  return String(msg).indexOf('📜 ')===0?{ok:true,result:'Simulation directive issued by '+cmd.name+'.'}:facRefuse(String(msg))}
+ return facRefuse('Action not available.')}
+function decideBridgeAction(packetId,actionId,approve){
+ var p=X.factory.packets.filter(function(x){return x.packetId===packetId})[0];
+ if(!p)return facRefuse('Packet not found.');
+ var a=p.actions.filter(function(x){return x.actionId===actionId})[0];
+ if(!a)return facRefuse('Action not found.');
+ if(a.state!=='pending')return {ok:true,idempotent:true,reason:'Already decided: '+a.state+'. It cannot apply twice.'};
+ var result;
+ if(Date.parse(p.expiresAt)<=Date.now()){a.state='expired';result=facRefuse('Packet expired. It cannot be approved.')}
+ else if(!approve){a.state='denied';result={ok:true,result:'Denied. Nothing applied and no carried inputs were recorded.'}}
+ else if(BRIDGE_ACTIONS[a.action].reserved){a.state='refused';result=facRefuse(a.action+' is reserved until '+BRIDGE_ACTIONS[a.action].reserved+'. No state was simulated.')}
+ else{
+  var bad=facPreconditions(a);
+  if(bad.length){a.state='stale';result=facRefuse('Stale packet: '+bad.join('; ')+'. Nothing was half-applied.')}
+  else{result=applyBridgeAction(p,a);a.state=result.ok?'approved':'refused'}}
+ X.factory.decisions.push({packetId:p.packetId,actionId:a.actionId,action:a.action,actorId:p.actorId,signatureState:'UNSIGNED',
+  basedOn:p.basedOn||null,decision:a.state,tick:tickNow(),at:Date.now(),result:facText(result.result||result.reason,500)});
+ if(X.factory.decisions.length>300)X.factory.decisions=X.factory.decisions.slice(-300);
+ saveFactory();return result}
+function buildInspectionPacket(ticketId,opts){
+ opts=opts||{};var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ var files=facTicketFiles(t.id),g=standardsGate(t);
+ var inputs=X.factory.inputs.filter(function(i){return i.ticketId===t.id}).map(function(i){
+  return opts.redacted?{id:i.id,name:i.name,hash:i.hash,source:i.source,approvalRef:i.approvalRef,value:'[redacted: exact private value not inspected]'}:i});
+ var packet={kind:'orbital-inspection-packet',version:1,exportedAt:new Date().toISOString(),preparer:'SEAL-1',
+  manifest:{ticketId:t.id,productInstanceId:t.productInstanceId,recipeId:t.recipeId,recipeVersion:t.recipeVersion,planetId:t.planetId,
+   buyerType:t.buyerType,problem:t.problem,maker:t.makerAgentId,checker:t.checkerAgentId,state:t.state,
+   files:files,packageHash:t.packageHash,hashNote:'Recorded hashes only. FNV-1a is local identity; SHA-256 is required for release. A hash proves bytes, not quality or legality.',
+   redactions:opts.redacted?'Approved input values redacted.':'None requested.',
+   aceAuthored:X.factory.events.some(function(e){return e.ticketId===t.id&&/^ace /.test(e.actor)}),
+   conflict:'Ace cannot be independent checker of Ace-authored work.'},
+  ticket:scrubDeep(t),recipe:PRODUCTION_RECIPES[t.recipeId],approvedInputs:inputs,
+  evidence:X.factory.evidenceLinks.filter(function(e){return e.ticketId===t.id}),
+  marketEvidence:X.factory.market.filter(function(m){return !m.recipeId||m.recipeId===t.recipeId}),
+  tests:[],testsNote:'Honest empty list in D1. Executable tests are Phase 3.13.',
+  truthGate:{state:'not buyer-ready',missing:releaseChecklist(t).items.filter(function(i){return !i.done}).map(function(i){return i.label+': '+i.missing})},
+  standards:{profile:g.profile?g.profile.id:null,state:g.state,missing:g.missing,warnings:g.warnings},
+  desks:desksFor(t),events:X.factory.events.filter(function(e){return e.ticketId===t.id}),
+  blockers:facOpenBlockers(t.id),rights:X.factory.rights.filter(function(r){return r.ticketId===t.id}),
+  files:{},fileRefs:files,previews:{},
+  readme:files.length?'Exact recorded references only. No mock preview. Open the real files against these hashes.':'There is nothing to open yet. No executor has made files, and no mock screenshot is production.',
+  excluded:'Secrets, keys, vault, PINs, credentials, chats, unrelated planet data.'};
+ var json=JSON.stringify(packet,null,2);
+ if(json.length>262144)return facRefuse('Inspection Packet refused: '+json.length+' characters is over the 256 KB cap. No partial silent export.');
+ return {ok:true,packet:packet,json:json,bytes:json.length}}
+/* NIXA and BRAM think only when the user taps, through the existing Gemini
+   call ledger. No tick calls, no new model, no Director authority. */
+function thinkerContext(id,ticketId){
+ var t=ticketId?ticketById(ticketId):null;
+ return scrubDeep({thinker:THINKERS[id].name,recipes:Object.keys(PRODUCTION_RECIPES).map(function(k){var r=PRODUCTION_RECIPES[k];
+   return {id:r.id,name:r.name,buyer:r.buyer,problem:r.problem,requiredInputs:r.requiredInputs,requiredFiles:r.requiredFiles,maker:r.maker,checker:r.checker}}),
+  active:productionActive().map(function(x){return {id:x.id,recipe:x.recipeId,state:x.state,missing:x.missing,blockers:facOpenBlockers(x.id).map(function(b){return b.missing})}}),
+  ticket:t?{id:t.id,recipe:t.recipeId,state:t.state,missing:t.missing,inputs:(t.inputs||[]),files:facTicketFiles(t.id).map(function(f){return f.name})}:null,
+  radar:deriveRadar().slice(0,5).map(function(s){return {id:s.id,category:s.category,state:s.state,evidence:s.evidenceStrength,evidenceIds:s.observations.map(function(o){return o.ingestId})}}),
+  market:X.factory.market.slice(-8).map(function(m){return {class:m.class,buyer:m.buyer,problem:m.problem,fact:m.observedFact}}),
+  capacity:facWipBudget(),limits:'Trends are not demand. No executor, tests, or packaging yet. Propose only.'})}
+function validateThinkerProposal(id,raw,ticketId){
+ if(!raw||typeof raw!=='object')return facRefuse(THINKERS[id].name+' returned no structured proposal.');
+ var p={title:facText(raw.title,160),recipeId:PRODUCTION_RECIPES[raw.recipeId]?raw.recipeId:null,
+  buyer:facText(raw.buyer,160)||null,problem:facText(raw.problem,400)||null,why:facText(raw.why,600),
+  inputsNeeded:(raw.inputsNeeded||[]).map(function(x){return facText(x,160)}).filter(Boolean).slice(0,10),
+  steps:(raw.steps||[]).map(function(x){return facText(x,240)}).filter(Boolean).slice(0,10),
+  risks:(raw.risks||[]).map(function(x){return facText(x,240)}).filter(Boolean).slice(0,8),
+  evidenceIds:(raw.evidenceIds||[]).map(function(x){return facText(x,100)}).filter(Boolean).slice(0,10)};
+ if(!p.title||!p.recipeId)return facRefuse(THINKERS[id].name+' proposal refused: an enabled recipe and title are required.');
+ var bad=facGuardText(p,'Thinker proposal');if(bad)return facRefuse(bad);
+ if(/\b(guaranteed|will sell|buyer[- ]ready|rights? cleared|tests? passed|certified)\b/i.test(JSON.stringify(p)))
+  return facRefuse(THINKERS[id].name+' proposal refused: it claimed demand, rights, tests, certification, or buyer-readiness.');
+ var calc=babyCalculate(p);
+ p.evidenceIds=calc.evidenceFound; /* invented evidence IDs do not survive the calculator */
+ var rec=Object.assign({id:facId('THK'),thinkerId:id,thinker:THINKERS[id].name,ticketId:ticketId||null,state:'pending',
+  calculator:calc,tick:tickNow(),at:Date.now(),authoredByAce:false,
+  limit:'Proposal only. BABY AI calculators checked the record; the user approves or denies.'},p);
+ X.factory.thinkerProposals.push(rec);
+ facEvent('thinker_proposal',ticketId||null,null,THINKERS[id].name,THINKERS[id].name+' proposed: '+p.title+'. Awaiting your tap.',{proposalId:rec.id},'thk-'+rec.id);
+ saveFactory();return {ok:true,record:rec}}
+async function askThinker(id,ticketId){
+ var th=THINKERS[id];if(!th)return facRefuse('Unknown Thinker.');
+ var schema={type:'OBJECT',properties:{title:{type:'STRING'},recipeId:{type:'STRING'},buyer:{type:'STRING'},problem:{type:'STRING'},
+  why:{type:'STRING'},inputsNeeded:{type:'ARRAY',items:{type:'STRING'}},steps:{type:'ARRAY',items:{type:'STRING'}},
+  risks:{type:'ARRAY',items:{type:'STRING'}},evidenceIds:{type:'ARRAY',items:{type:'STRING'}}},
+  required:['title','recipeId','buyer','problem','why','inputsNeeded','steps','risks','evidenceIds']};
+ var res=await callLedger({kind:'production',purpose:'thinker_'+id,outputTokens:600,schema:schema,
+  sys:'You are '+th.name+', the '+th.title+' in Orbital Command. '+th.persona+' '+th.job+' Structured proposal only. You never command, spend, publish, clear rights, pass tests, prove demand, or mark buyer-ready. Use only evidence IDs in the context. Say what is missing.',
+  user:'Production context, limited and scrubbed: '+JSON.stringify(thinkerContext(id,ticketId))});
+ if(!res)return facRefuse(th.name+' could not think through the brain ledger: '+((X.guardrails.lastRefusal||{}).reason||'no Gemini key, cap, or cooldown')+' Deterministic desks and calculators still work.');
+ return validateThinkerProposal(id,res,ticketId)}
+function decideThinkerProposal(id,approve){
+ var p=X.factory.thinkerProposals.filter(function(x){return x.id===id})[0];
+ if(!p)return facRefuse('Proposal not found.');
+ if(p.state!=='pending')return {ok:true,idempotent:true,reason:'Already '+p.state+'.'};
+ if(!approve){p.state='denied';saveFactory();return {ok:true,result:'Denied. '+p.thinker+' keeps listening; nothing was made.'}}
+ p.state='approved';
+ if(p.thinkerId==='nixa'){
+  var o=createOpportunity({recipeId:p.recipeId,buyer:p.buyer,problem:p.problem,sourceIds:p.evidenceIds});
+  p.opportunityId=o.id;saveFactory();
+  return {ok:true,result:'NIXA proposal approved as opportunity '+o.id+' ('+o.decision+'). No ticket, files, or demand claim was created.'}}
+ X.factory.notes.push({id:facId('NOTE'),targetType:p.ticketId?'ticket':'recipe',targetId:p.ticketId||p.recipeId,
+  text:'BRAM making plan approved: '+p.steps.join('; ')+' Blockers: '+p.calculator.blockers.join('; '),actor:'BRAM, approved by user',tick:tickNow(),at:Date.now()});
+ saveFactory();
+ return {ok:true,result:'BRAM plan approved as a recorded plan only. Executors, tests, and packaging still do not exist.'}}
+/* Encounter history and lore hooks. Characters gain history only from people
+   they cross in RECORDED meetings, jobs, handoffs, flights, training,
+   blockers, repairs, or settlements. Bonds and reputation are derived from
+   those records alone: chemistry, ambient ticks, presence, brain text, and
+   lore prose can never create one, and a bond never grants competence,
+   command, rights, tests, demand, or buyer-readiness. D1 records the
+   crossing and claims no physical presence; D2 projects presence from its
+   assignments and flights and writes through this same door. */
+var ENCOUNTER_TYPES=['meeting','job','handoff','flight','training','blocker','repair','settlement'];
+var ENCOUNTER_CAPS={ledger:600,historyPerPerson:24,bondScore:100,participants:6};
+function facKnownPeople(){
+ var names=['NIXA','BRAM','BABY AI','Ace','Cairo','The Apprentice','You'];
+ FACTORY_POSITIONS.forEach(function(p){names.push(p.holder)});
+ (OC.state.agents||[]).forEach(function(a){names.push(a.name)});
+ return Array.from(new Set(names))}
+function recordEncounter(input){
+ input=input||{};
+ var type=facText(input.type,30);
+ if(ENCOUNTER_TYPES.indexOf(type)<0)return facRefuse('Encounter type must be a recorded meeting, job, handoff, flight, training, blocker, repair, or settlement.');
+ var known=facKnownPeople();
+ var people=Array.from(new Set((input.participants||[]).map(function(x){return facText(x,60)}).filter(Boolean))).slice(0,ENCOUNTER_CAPS.participants);
+ if(people.length<2)return facRefuse('An encounter needs at least two named people who came across each other.');
+ var unknown=people.filter(function(x){return known.indexOf(x)<0});
+ if(unknown.length)return facRefuse('Unknown person '+unknown[0]+'. Unidentified contributors gain no history, bond, or reputation until the user names them.');
+ var ref=input.refs||{},eventId=facText(ref.eventId||input.eventId,80)||null,
+  ticketId=facText(ref.ticketId||input.ticketId,80)||null,
+  recordedRef=facText(ref.flightId||ref.trainingId||ref.handoffId||ref.packetId||ref.recordedRef||input.recordedRef,120)||null;
+ if(eventId&&!X.factory.events.some(function(e){return e.id===eventId}))return facRefuse('That recorded event does not exist. Lore is never invented.');
+ if(ticketId&&!ticketById(ticketId))return facRefuse('That recorded ticket does not exist. Lore is never invented.');
+ if(!eventId&&!ticketId&&!recordedRef)return facRefuse('An encounter needs a recorded event, ticket, flight, training, handoff, or packet reference. Ambient ticks and animation are not history.');
+ var summary=facText(input.summary,400);
+ if(!summary)return facRefuse('Name what actually crossed between them, from the record.');
+ var bad=facGuardText(summary,'Encounter');if(bad)return facRefuse(bad);
+ var idem=facText(input.idempotencyKey,160)||facHash({type:type,people:people.slice().sort(),eventId:eventId,ticketId:ticketId,recordedRef:recordedRef,summary:summary});
+ var old=X.factory.encounters.filter(function(e){return e.idempotencyKey===idem})[0];
+ if(old)return {ok:true,idempotent:true,record:old,reason:'That recorded crossing is already in their history. It cannot count twice.'};
+ var rec={id:facId('ENC'),type:type,participants:people,summary:summary,
+  refs:scrubDeep({eventId:eventId,ticketId:ticketId,recordedRef:recordedRef,stepId:facText(ref.stepId,60)||null,planetId:facText(ref.planetId||input.planetId,40)||null,station:facText(ref.station||input.station,120)||null}),
+  tick:tickNow(),at:Date.now(),idempotencyKey:idem,presence:'recorded crossing only in D1; physical presence is a D2 assignment/flight record',
+  limit:'History only. It never proves competence, rights, tests, demand, or buyer-readiness.'};
+ X.factory.encounters.push(rec);
+ if(X.factory.encounters.length>ENCOUNTER_CAPS.ledger)X.factory.encounters=X.factory.encounters.slice(-ENCOUNTER_CAPS.ledger);
+ saveFactory();return {ok:true,record:rec}}
+function facEncounterFromEvent(e){
+ if(!FACTORY_POSITIONS||!FACTORY_POSITIONS.length||!e)return null;
+ var map={inputs_approved:'job',file_ref_recorded:'job',step_recorded:'job',rights_recorded:'job',
+  blocker_opened:'blocker',blocker_resolved:'settlement',quality_send_back:'repair',
+  user_approved:'settlement',inspection_requested:'handoff',thinker_proposal:'meeting'};
+ var type=map[e.type];if(!type)return null;
+ var people=[],t=e.ticketId?ticketById(e.ticketId):null;
+ function add(x){if(x&&people.indexOf(x)<0)people.push(x)}
+ if(t){add(t.makerAgentId);add(t.checkerAgentId);
+  var cur=X.factory.steps[t.id];if(cur)add(deskOperator(cur.desk));
+  if(type==='repair')add('STAGE-1');if(type==='handoff'){add('SEAL-1');add('Ace')}}
+ if(e.actor==='NIXA'||e.actor==='BRAM'){add(e.actor);add('BABY AI');add(e.actor==='NIXA'?'RADAR-1':'ATLAS')}
+ if(e.actor==='user')add('You');
+ if(/^ace /.test(e.actor))add('Ace');
+ if(people.length<2)return null;
+ return recordEncounter({type:type,participants:people,summary:e.summary,
+  refs:{eventId:e.id,ticketId:e.ticketId,stepId:e.stepId,planetId:t?t.planetId:null,
+   station:t&&X.factory.steps[t.id]?X.factory.steps[t.id].workstation:null},
+  idempotencyKey:'encounter-'+e.id})}
+function encounterHistory(name){
+ return X.factory.encounters.filter(function(e){return e.participants.indexOf(name)>-1})
+  .slice(-ENCOUNTER_CAPS.historyPerPerson)}
+function encounterBonds(name){
+ var by={};
+ X.factory.encounters.filter(function(e){return e.participants.indexOf(name)>-1}).forEach(function(e){
+  e.participants.filter(function(x){return x!==name}).forEach(function(x){
+   by[x]=by[x]||{person:x,encounters:0,types:{},lastTick:0,lastSummary:null};
+   by[x].encounters++;by[x].types[e.type]=(by[x].types[e.type]||0)+1;
+   if(e.tick>=by[x].lastTick){by[x].lastTick=e.tick;by[x].lastSummary=e.summary}})});
+ return Object.keys(by).map(function(k){var b=by[k];
+  /* Repeated recorded crossings, capped. A bond is familiarity from real
+     records, never trust, competence, or permission. */
+  b.score=Math.min(ENCOUNTER_CAPS.bondScore,b.encounters*10+Object.keys(b.types).length*5);
+  b.limit='Derived from recorded encounters only; chemistry and lore cannot raise it.';
+  return b}).sort(function(a,b){return b.score-a.score||b.encounters-a.encounters}).slice(0,12)}
+function encounterReputation(name){
+ var hs=X.factory.encounters.filter(function(e){return e.participants.indexOf(name)>-1}),types={};
+ hs.forEach(function(e){types[e.type]=(types[e.type]||0)+1});
+ var people=Array.from(new Set(hs.reduce(function(a,e){return a.concat(e.participants)},[]).filter(function(x){return x!==name})));
+ return {person:name,recordedEncounters:hs.length,peopleMet:people.length,types:types,
+  line:hs.length?name+' has '+hs.length+' recorded crossing'+(hs.length===1?'':'s')+' with '+people.length+' named '+(people.length===1?'person':'people')+'; latest: '+hs[hs.length-1].summary:
+   name+' has no recorded encounter yet. No history is invented.',
+  limit:'Reputation here is a count of recorded crossings only. It grants no rank, skill, command, or proof.',
+  d2Hook:'D2 assignments, flights, handoffs, and station presence write through recordEncounter and project this same history.'}}
+function recordExternalTask(input){
+ input=input||{};var actor=facText(input.actorId,30);
+ if(['ace','cairo','apprentice','guest'].indexOf(actor)<0)return facRefuse('Name Ace, Cairo, the Apprentice, or a named guest. Unknown contributors get no task, credit, or authority.');
+ var question=facText(input.question,500);if(!question)return facRefuse('Name the one bounded question.');
+ var bad=facGuardText(question,'External task');if(bad)return facRefuse(bad);
+ var counterpart={ace:'ATLAS',cairo:'LEDGER',apprentice:'ORACLE-X',guest:'ATLAS'}[actor];
+ var rec={id:facId('EXT'),actorId:actor,displayName:facText(input.displayName,80)||{ace:'Ace',cairo:'Cairo',apprentice:'The Apprentice',guest:'Named guest'}[actor],
+  identityState:'confirmed by user tap',question:question,ticketId:ticketById(input.ticketId)?input.ticketId:null,
+  inUniverseCounterpart:counterpart,state:'assigned',tick:tickNow(),at:Date.now(),
+  limit:'One bounded question. Cairo and the Apprentice stay separate; no silent write, money, rights, test, publishing, or buyer-ready authority.'};
+ X.factory.externalTasks.push(rec);saveFactory();return {ok:true,record:rec}}
+/* Speak-first D1 panels. Every card speaks its facts; every consequential
+   button carries data-confirm, so the global guard explains on the first tap,
+   changes nothing, and runs the handler once on the confirming tap. Inputs
+   carry spoken labels and placeholders. No native prompt in any new flow. */
+var FAC_FIELD='width:100%;box-sizing:border-box;padding:7px;margin-top:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px';
+function facBtn(id,label,speak,attrs){
+ return '<button style="padding:7px 10px;font-size:11px;margin-top:6px" '+(id?'id="'+id+'" ':'')+(attrs||'')+
+  ' data-confirm="1" data-speak="'+esc(speak)+'">'+esc(label)+'</button>'}
+function facInput(id,label,ph){
+ return '<label style="display:block;font-size:10px;margin-top:6px" data-speak="'+esc(label)+'">'+esc(label)+
+  '<input id="'+id+'" placeholder="'+esc(ph||label)+'" aria-label="'+esc(label)+'" style="'+FAC_FIELD+'"></label>'}
+function facArea(id,label,ph){
+ return '<label style="display:block;font-size:10px;margin-top:6px" data-speak="'+esc(label)+'">'+esc(label)+
+  '<textarea id="'+id+'" rows="3" placeholder="'+esc(ph||label)+'" aria-label="'+esc(label)+'" style="'+FAC_FIELD+'"></textarea></label>'}
+function facSelect(id,label,opts){
+ return '<label style="display:block;font-size:10px;margin-top:6px" data-speak="'+esc(label)+'">'+esc(label)+
+  '<select id="'+id+'" aria-label="'+esc(label)+'" style="'+FAC_FIELD+'">'+
+  opts.map(function(o){return '<option value="'+esc(Array.isArray(o)?o[0]:o)+'">'+esc(Array.isArray(o)?o[1]:o)+'</option>'}).join('')+'</select></label>'}
+function facCard(speak,inner){return '<div class="card" data-speak="'+esc(scrubSensitive(speak))+'" style="margin:4px 0">'+inner+'</div>'}
+function facSelectedTicket(){
+ var active=productionActive();
+ return active.filter(function(t){return t.id===X.factoryUiTicket})[0]||active[0]||null}
+function thinkerCardHTML(id,t){
+ var th=THINKERS[id],st=thinkerStatus(id),rep=encounterReputation(th.name),p=st.currentProposal;
+ var speak=th.name+', '+th.title+'. '+th.form+'. Home '+th.station+'. '+th.persona+' Line: '+th.line+' Status '+st.status+
+  '. Pointer memory '+st.pointerSlotsUsed+' of 12 slots. '+rep.line+' '+th.never;
+ return facCard(speak,'<div style="font-size:12px"><b>'+(id==='nixa'?'🦋':'🐢')+' '+th.name+' — '+th.title+'</b> · '+esc(st.status)+'</div>'+
+  '<div class="meta">'+esc(th.form)+' · '+esc(th.station)+' · pointer slots '+st.pointerSlotsUsed+'/12 · resident Thinker, separate from the 35-agent fleet</div>'+
+  '<div class="meta">“'+esc(th.line)+'” '+esc(th.job)+'</div><div class="meta">'+esc(rep.line)+'</div>'+
+  (p?'<div class="meta"><b>Proposal awaiting your tap:</b> '+esc(p.title)+' · BABY AI calculator '+p.calculator.score+'/100 · blockers '+esc(p.calculator.blockers.join('; ')||'none recorded')+'</div>'+
+   facBtn(null,'✅ APPROVE PROPOSAL','Approve '+th.name+' proposal '+p.title+' as a recorded opportunity or plan only. It makes no files, proves no demand, passes no test, and marks nothing buyer-ready.','data-fac-thinker-approve="'+p.id+'"')+
+   facBtn(null,'✖ DENY','Deny '+th.name+' proposal '+p.title+'. Nothing is made.','data-fac-thinker-deny="'+p.id+'"'):'')+
+  facBtn(null,'💭 ASK '+th.name,'Ask '+th.name+' for one structured proposal through the existing Gemini call ledger'+(t?' for ticket '+t.id:'')+'. This spends a bounded brain call only on your confirming tap. BABY AI calculators check it and you still approve or deny.','data-fac-ask-thinker="'+id+'"'))}
+function factoryHTML(){
+ if(!X.factory||!X.production)return '';
+ syncAllJobs();
+ var t=facSelectedTicket(),cur=t?syncJob(t):null,health=facHealth(),wip=facWipBudget(),radar=deriveRadar();
+ var out='<div class="sect" data-speak="Phase 3.10 d 1 recorded factory. Recorded jobs, named desks, spoken forms, standards, radar, controls, Ace bridge, NIXA and BRAM. No executor, test pass, package, or fake progress.">🏭 RECORDED FACTORY — 3.10d1 · '+wip.active+'/3 active · no fake progress</div>';
+ out+=thinkerCardHTML('nixa',t)+thinkerCardHTML('bram',t);
+ if(!t)out+=facCard('No active recorded job. Open one of the first three recipes above when a real buyer and inputs exist. NIXA may propose, BRAM may plan, and neither can invent a job.','<div class="meta">No active recorded job yet.</div>');
+ else{
+  var r=PRODUCTION_RECIPES[t.recipeId],blk=facOpenBlockers(t.id),g=standardsGate(t),check=releaseChecklist(t);
+  out+=facCard('Recorded job '+t.id+', '+r.name+'. Current step '+cur.stepId+' at '+cur.workstation+', '+DESKS[cur.desk].name+' kept by '+deskOperator(cur.desk)+'. State '+cur.state+'. Maker '+t.makerAgentId+', independent checker '+t.checkerAgentId+'. Blockers '+(blk.map(function(b){return b.missing+', owner '+b.owner+', next '+b.nextAction}).join('; ')||'none')+'. No percentage. Travel and presence are 3.10 d 2.',
+   '<div style="font-size:12px"><b>'+esc(t.id)+' — '+esc(r.name)+'</b> · '+esc(cur.state.replace(/_/g,' '))+'</div>'+
+   facSelect('facTicket','Recorded ticket',productionActive().map(function(x){return [x.id,x.id+' — '+PRODUCTION_RECIPES[x.recipeId].name]}))+
+   '<div class="meta">'+esc(cur.workstation)+' · '+esc(DESKS[cur.desk].name)+' · keeper '+deskOperator(cur.desk)+' · maker '+esc(t.makerAgentId)+' · checker '+esc(t.checkerAgentId)+'</div>'+
+   desksFor(t).map(function(d){return '<div class="meta">'+(d.state==='current'?'▶':d.state==='dormant'?'💤':'·')+' '+esc(d.name)+' ('+d.operator+') — '+esc(d.state)+': '+esc(d.nextAction)+'</div>'}).join('')+
+   '<div class="meta"><b>Standards, SEAL-1:</b> '+esc(g.state.replace(/_/g,' '))+' · '+esc((g.missing||[]).join('; ')||'nothing missing')+'</div>'+
+   '<div class="meta"><b>Release checklist, PACK-1:</b> '+check.items.map(function(i){return (i.done?'✓ ':'○ ')+esc(i.label)}).join(' · ')+'. Not buyer-ready.</div>');
+  out+=facCard('Spoken evidence forms for '+t.id+', kept by KEY-1. Record exact approved inputs, rights basis, file references and hashes, classified evidence, blockers, or bounded approvals. Secrets and file bodies are refused. Nothing here clears rights or passes a test.',
+   '<div style="font-size:11px"><b>🎙 SPOKEN FORMS — KEY-1</b></div>'+
+   facSelect('facInputName','Approved input name',r.requiredInputs)+
+   facArea('facInputValue','Exact approved input','Exact approved rules, roles, facts, or evidence reference. Never a secret.')+
+   facInput('facInputSource','Input source','Who or what supplied it')+
+   facInput('facInputApproval','Approval reference','Approval date or record; required for AEO client facts')+
+   facBtn('facSaveInput','💾 RECORD APPROVED INPUT','Record this exact approved input for '+t.id+', hashed and timestamped. It does not make files or prove a product.')+
+   facSelect('facRightsBasis','Rights basis',['original','generic','public-domain','licensed','user-design','approved-client-facts'])+
+   facInput('facRightsText','Rights attestation or license reference','Attestation, or the license reference on file')+
+   facBtn('facSaveRights','⚖ RECORD RIGHTS BASIS','Record the rights basis for '+t.id+'. Recorded is not cleared, and no code or brain certifies legality.')+
+   facInput('facFileName','File name','Exact file name, for example router.json')+
+   facInput('facFileHash','File SHA-256 hash','SHA-256 hash only; never file contents or secrets')+
+   facInput('facFileBytes','File byte size','Real byte size')+
+   facBtn('facSaveFile','# RECORD FILE REFERENCE','Record a file reference and hash for '+t.id+'. No blob is stored and no test pass is claimed.')+
+   facInput('facEvidenceId','Classified evidence item ID','Ingest ID from this ticket planet')+
+   facInput('facEvidencePurpose','Evidence purpose','Background or checklist purpose')+
+   facBtn('facLinkEvidence','🔗 LINK EVIDENCE','Link one current classified evidence item to '+t.id+'. A scrape cannot fill client facts, clear rights, pass tests, or prove demand.')+
+   facArea('facBlocker','Exact blocker or failure note','What is missing or failed, from recorded evidence')+
+   facBtn('facSaveBlocker','⛔ RECORD BLOCKER','Record this exact blocker on '+t.id+' with you as owner. Ambient simulation may continue; the ticket does not advance.')+
+   facSelect('facApprovalKind','Bounded approval',['inputs','scope','crew_plan','inspection','probe'])+
+   facBtn('facSaveApproval','✅ RECORD BOUNDED APPROVAL','Record one bounded approval for '+t.id+'. Release, price, publishing, rights clearance, and buyer-ready cannot be approved here.')+
+   facBtn('facInspection','🔎 EXPORT INSPECTION PACKET','Export the exact recorded Inspection Packet for '+t.id+', prepared by SEAL-1. Missing files stay missing, tests stay an honest empty list, and secrets are excluded.'));
+ }
+ out+=facCard('Early-signal radar, operated by RADAR-1 and read by NIXA. '+(radar.length?radar.slice(0,4).map(function(s){return s.category+', '+s.state+', '+s.evidenceStrength}).join('; '):'No current classified signal.')+' Trends are never demand or sales. One spike is not acceleration.',
+  '<div style="font-size:11px"><b>📡 EARLY-SIGNAL RADAR — RADAR-1</b></div>'+
+  (radar.length?radar.slice(0,5).map(function(s){return '<div class="meta">'+esc(s.state)+' · '+esc(s.category)+' · '+esc(s.evidenceStrength)+' · '+esc(s.velocity)+' · next: '+esc(s.nextCheapTest)+'</div>'}).join(''):'<div class="meta">No current classified signal.</div>')+
+  facSelect('facMarketClass','Market evidence class',MARKET_CLASSES)+
+  facInput('facMarketSource','Dated market source','Named source and date')+
+  facArea('facMarketFact','Observed market fact','Only what was observed; a listing is not a sale')+
+  facBtn('facSaveMarket','🧾 RECORD MARKET EVIDENCE','Record dated market evidence in its own class. Search interest stays investigate only and never becomes demand.'));
+ out+=facCard('Diet controls, kept by ORACLE-X. Quarantine is not deletion. A query patch changes future collection only, and stale evidence cannot be relabeled fresh.',
+  '<div style="font-size:11px"><b>🥗 DIET CONTROLS — ORACLE-X</b></div>'+
+  facSelect('facDietPlanet','Diet planet',Object.keys(INFORMATION_DIETS).filter(function(p){return INFORMATION_DIETS[p].active}).map(function(p){return [p,WORLD_NAME(p)+' version '+INFORMATION_DIETS[p].version]}))+
+  facInput('facDietItem','Evidence item ID to quarantine','Ingest ID')+
+  facBtn('facQuarantine','🧺 QUARANTINE ITEM','Quarantine that evidence item. It is kept in history and supports nothing until the freshness rules release it.')+
+  facInput('facDietQuery','Exact future diet query to add','One exact query; no new source')+
+  facBtn('facDietPatch','🥗 APPROVE DIET PATCH','Approve one exact query for future collection only. Old items keep their version and scrapes gain no new authority.')+
+  facBtn('facDietRollback','↩ ROLL BACK DIET','Roll future collection back to the prior diet version. History is not rewritten.'));
+ var pend=[];
+ X.factory.packets.forEach(function(p){p.actions.filter(function(a){return a.state==='pending'}).forEach(function(a){pend.push({p:p,a:a})})});
+ out+=facCard('Ace bridge, pouch kept by KEY-2, ATLAS commands inside. Packets are unsigned because no public key is pinned yet. Maximum five bounded actions, expiry and preconditions rechecked, and nothing applies until your tap. '+pend.length+' actions awaiting you. Money, price, publishing, rights clearance, test passes, certification, buyer-ready, deletion, secrets, and auto-approval do not exist in the schema.',
+  '<div style="font-size:11px"><b>🌉 ACE BRIDGE — KEY-2 + ATLAS · UNSIGNED</b></div>'+
+  facArea('facPacketText','Operator packet JSON','Paste one bounded packet from Ace, Cairo, the Apprentice, or a named guest')+
+  facBtn('facPacketImport','✉ IMPORT PACKET','Import and validate one unsigned bounded operator packet. Importing applies nothing; each action still needs your tap.')+
+  facBtn('facPacketFileBtn','📁 PACKET FILE','Choose one bounded operator packet file. Importing applies nothing.')+
+  '<input type="file" id="facPacketFile" accept=".json,text/plain" aria-label="Operator packet file" style="display:none">'+
+  pend.map(function(x){return '<div class="meta"><b>'+esc(x.p.actorId)+' · '+esc(x.a.action)+'</b> · '+esc(x.p.summary||x.p.packetId)+' · expires '+esc(x.p.expiresAt)+' · undo: '+esc(BRIDGE_ACTIONS[x.a.action].undo)+'</div>'+
+   facBtn(null,'✅ APPROVE ACTION','Approve '+x.a.action+' from unsigned packet '+x.p.packetId+' by '+x.p.actorId+'. Preconditions are rechecked now. Undo: '+BRIDGE_ACTIONS[x.a.action].undo,'data-fac-packet-approve="'+esc(x.p.packetId)+'|'+esc(x.a.actionId)+'"')+
+   facBtn(null,'✖ DENY ACTION','Deny '+x.a.action+' from packet '+x.p.packetId+'. Nothing applies and no carried inputs are recorded.','data-fac-packet-deny="'+esc(x.p.packetId)+'|'+esc(x.a.actionId)+'"')}).join('')+
+  facSelect('facExternalActor','External AI',[['ace','Ace'],['cairo','Cairo'],['apprentice','The Apprentice'],['guest','Named guest']])+
+  facInput('facExternalQuestion','One bounded external question','The exact question you assign')+
+  facBtn('facExternalSave','📨 RECORD EXTERNAL TASK','Record one bounded external question with identity kept separate. It sends nothing and grants no authority.'));
+ var conflicts=facCrewConflicts(),dups=facDuplicates();
+ out+=facCard('Deterministic controls. CIPHER-X health: '+health.storage.approxKB+' kilobytes, '+health.orphanEvents+' orphan events. LEDGER-2 work in progress '+wip.active+' of 3. SEAL-1 exact duplicates '+dups.exactDuplicates.length+'. ATLAS crew conflicts '+(conflicts.conflicts.join('; ')||'none')+'. Controls never spend, publish, delete, clear rights, or mark buyer-ready.',
+  '<div style="font-size:11px"><b>🎛 CONTROLS — CIPHER-X · LEDGER-2 · SEAL-1 · ATLAS</b></div>'+
+  '<div class="meta">Storage '+health.storage.approxKB+' KB · WIP '+wip.active+'/3 · duplicates '+dups.exactDuplicates.length+' · crew conflicts '+esc(conflicts.conflicts.join('; ')||'none')+' · incidents '+X.factory.incidents.length+'</div>'+
+  facBtn(null,'🛡 PRIVACY AUDIT','Run GUARD-1 privacy and secret audit. Findings name types only, never secret values.','data-fac-audit="privacy"')+
+  facBtn(null,'🔊 SPEAK-FIRST AUDIT','Run MUSE-9 accessibility and speak-first audit record. Audible phone speech still needs your ear test.','data-fac-audit="speak_first"'));
+ out+=facCard('Who can do what. '+actionLanes(t).map(function(l){return l.who+' can '+(l.can.join(', ')||'nothing yet')+'; cannot '+l.cannot.join(', ')}).join('. '),
+  '<div style="font-size:11px"><b>🧭 ACTION LANES</b></div>'+actionLanes(t).map(function(l){
+   return '<div class="meta"><b>'+esc(l.who)+':</b> '+(l.can.length?esc(l.can.join('; ')):'—')+'<br>Cannot: '+esc(l.cannot.join('; '))+'</div>'}).join(''));
+ out+=facCard('Every position has a named character. '+FACTORY_POSITIONS.map(function(p){return p.position+', '+p.holder+' at '+p.station}).join('; ')+'. Encounter history comes only from recorded meetings, jobs, handoffs, flights, training, blockers, repairs, and settlements.',
+  '<div style="font-size:11px"><b>👥 NAMED POSITIONS + ENCOUNTER HISTORY</b></div>'+
+  FACTORY_POSITIONS.map(function(p){var rep=encounterReputation(p.holder);
+   return '<div class="meta"><b>'+esc(p.holder)+'</b> — '+esc(p.position)+' · '+esc(p.station)+' · '+rep.recordedEncounters+' recorded crossings</div>'}).join('')+
+  '<div class="meta">Bonds and reputation are counts of recorded crossings only. D2 presence and flights project this same history.</div>');
+ return out}
+function facVal(id){var e=$(id);return e?e.value:''}
+function facDone(r,okText){
+ log(r&&r.ok?'sys':'flag','🏭 '+scrubSensitive((r&&(r.result||r.reason))||okText||'Recorded.'));
+ renderSuite();return r}
+function bindFactory(){
+ var body=$('suiteBody');if(!body||!X.factory)return;
+ var sel=$('facTicket');if(sel){if(facSelectedTicket())sel.value=facSelectedTicket().id;
+  sel.onchange=function(){X.factoryUiTicket=sel.value;renderSuite()}}
+ function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+ function tid(){var t=facSelectedTicket();return t?t.id:null}
+ on('facSaveInput',function(){facDone(recordApprovedInput(tid(),{name:facVal('facInputName'),value:facVal('facInputValue'),source:facVal('facInputSource'),approvalRef:facVal('facInputApproval')}),'Approved input recorded.')});
+ on('facSaveRights',function(){var b=facVal('facRightsBasis');facDone(recordRights(tid(),{basis:b,attestation:facVal('facRightsText'),licenseRef:b==='licensed'?facVal('facRightsText'):''}),'Rights basis recorded, not cleared.')});
+ on('facSaveFile',function(){facDone(recordFileRef(tid(),{name:facVal('facFileName'),hash:facVal('facFileHash'),bytes:Number(facVal('facFileBytes'))}),'File reference recorded. No test pass claimed.')});
+ on('facLinkEvidence',function(){var t=facSelectedTicket();facDone(linkEvidence(tid(),{planetId:t?t.planetId:null,ingestId:facVal('facEvidenceId'),purpose:facVal('facEvidencePurpose')}),'Classified evidence linked.')});
+ on('facSaveBlocker',function(){facDone(recordManualBlocker(tid(),{missing:facVal('facBlocker')}),'Blocker recorded. The ticket did not advance.')});
+ on('facSaveApproval',function(){facDone(recordApproval(tid(),{kind:facVal('facApprovalKind')}),'Bounded approval recorded.')});
+ on('facInspection',function(){
+  var r=buildInspectionPacket(tid(),{});
+  if(!r.ok){facDone(r);return}
+  try{
+   var blob=new Blob([r.json],{type:'application/json'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='inspection-'+tid()+'.json';a.click();
+   X.factory.lastExport={ticketId:tid(),at:Date.now(),bytes:r.bytes,hash:facHash(r.json)};saveFactory();
+   facDone({ok:true,result:'Inspection Packet exported by SEAL-1: exact records, missing files named, honest empty tests, secrets excluded.'});
+  }catch(e){facDone(facRefuse('This browser could not download the Inspection Packet. Nothing was sent.'))}});
+ on('facSaveMarket',function(){var t=facSelectedTicket();facDone(recordMarketEvidence({class:facVal('facMarketClass'),source:facVal('facMarketSource'),observedFact:facVal('facMarketFact'),recipeId:t?t.recipeId:null}),'Market evidence recorded in its own class.')});
+ on('facQuarantine',function(){facDone(quarantineEvidence(facVal('facDietPlanet'),facVal('facDietItem'),'user quarantine from diet controls'),'Evidence quarantined by ORACLE-X, not deleted.')});
+ on('facDietPatch',function(){facDone(applyDietPatch({planetId:facVal('facDietPlanet'),addQueries:[facVal('facDietQuery')],reason:'user diet tuning'}),'Diet patch approved for future collection only.')});
+ on('facDietRollback',function(){facDone(rollbackDiet(facVal('facDietPlanet')))});
+ on('facPacketImport',function(){facDone(importBridgePacket(facVal('facPacketText')))});
+ on('facPacketFileBtn',function(){var f=$('facPacketFile');if(f)f.click()});
+ var pf=$('facPacketFile');if(pf)pf.onchange=function(){var f=pf.files&&pf.files[0];if(!f)return;
+  if(typeof FileReader==='function'){var r=new FileReader();r.onload=function(){facDone(importBridgePacket(String(r.result||'')))};r.readAsText(f)}
+  else facDone(facRefuse('This browser cannot read files. Paste the packet instead.'))};
+ on('facExternalSave',function(){facDone(recordExternalTask({actorId:facVal('facExternalActor'),question:facVal('facExternalQuestion'),ticketId:tid()}),'Bounded external task recorded. Nothing was sent.')});
+ body.querySelectorAll('[data-fac-packet-approve]').forEach(function(b){b.onclick=function(){var x=b.dataset.facPacketApprove.split('|');facDone(decideBridgeAction(x[0],x[1],true))}});
+ body.querySelectorAll('[data-fac-packet-deny]').forEach(function(b){b.onclick=function(){var x=b.dataset.facPacketDeny.split('|');facDone(decideBridgeAction(x[0],x[1],false))}});
+ body.querySelectorAll('[data-fac-audit]').forEach(function(b){b.onclick=function(){var r=facAudit(b.dataset.facAudit);facDone({ok:true,result:r.operator+' audit: '+r.findings.join(' ')})}});
+ body.querySelectorAll('[data-fac-thinker-approve]').forEach(function(b){b.onclick=function(){facDone(decideThinkerProposal(b.dataset.facThinkerApprove,true))}});
+ body.querySelectorAll('[data-fac-thinker-deny]').forEach(function(b){b.onclick=function(){facDone(decideThinkerProposal(b.dataset.facThinkerDeny,false))}});
+ body.querySelectorAll('[data-fac-ask-thinker]').forEach(function(b){b.onclick=async function(){
+  var r=await askThinker(b.dataset.facAskThinker,tid());
+  facDone(r.ok?{ok:true,result:r.record.thinker+' proposed: '+r.record.title+'. BABY AI calculators checked it; awaiting your tap.'}:r)}})}
+applyDietOverrides();
+
 /* ── [MORNING PAGE / COMMANDER'S BRIEFING — Dec 12, 2026.
    One derived, deterministic card at the top of SUITE Roster: latest recorded
    changes, what is stuck, and exactly one next action. No new storage, clock,
@@ -6879,6 +7972,7 @@ function composeBriefing(opts){
  var low=SHIM_PLANETS.map(function(p){return {planetId:p.id,name:WORLD_NAME(p.id),goodwill:natives(p.id).goodwill}})
   .filter(function(x){return x.goodwill<40}).sort(function(a,b){return a.goodwill-b.goodwill});
  var pouch=(X.inbox||[]).filter(function(e){return e.status==='pending'});
+ var bridgePending=X.factory?pendingBridgeCount():0;
  var pendingTx=(X.ledger||[]).filter(function(t){return t&&t.type&&t.status==='pending'});
  var designPackets=((X.design&&X.design.packets)||[]).map(function(p){return {p:p,r:designReadiness(p)}});
  var designTest=designPackets.filter(function(x){return x.r.state==='awaiting_test'});
@@ -6931,6 +8025,7 @@ function composeBriefing(opts){
  if(crises.length)stuck.push(crises.length+' active simulation crisis'+(crises.length===1?'':'es')+
   '; first: '+briefingClean(crises[0].desc||crises[0].type)+'.');
  else if(low.length)stuck.push(low[0].name+' goodwill is '+low[0].goodwill+' of 100 in the simulation.');
+ if(bridgePending)stuck.push(bridgePending+' unsigned Ace bridge action'+(bridgePending===1?'':'s')+' awaiting your tap in Ops plus. KEY-2 holds the pouch; nothing applies without you.');
  if(pouch.length)stuck.push(pouch.length+' dispatch pouch proposal'+(pouch.length===1?'':'s')+' awaiting your tap.');
  if(pendingTx.length)stuck.push(pendingTx.length+' recorded transaction'+(pendingTx.length===1?'':'s')+
   ' pending. Pending is not paid or confirmed.');
@@ -6979,6 +8074,10 @@ function composeBriefing(opts){
   action={id:'goodwill:'+low[0].planetId,kind:'navigate',tab:'map',planetId:low[0].planetId,label:'OPEN '+low[0].name.toUpperCase(),
    text:'Look at '+low[0].name+': native goodwill is '+low[0].goodwill+' of 100.',
    why:'This opens the planet only. It does not spend Orbitals or offer tribute for you.'};
+ }else if(bridgePending){
+  action={id:'approval-bridge',kind:'navigate',tab:'ops',label:'OPEN ACE BRIDGE',
+   text:'Decide the '+bridgePending+' unsigned bounded bridge action'+(bridgePending===1?'':'s')+'.',
+   why:'Preconditions are rechecked at your tap. A packet does nothing until you approve or deny it yourself.'};
  }else if(pouch.length){
   action={id:'approval-pouch',kind:'navigate',tab:'ops',label:'OPEN DISPATCH POUCH',
    text:'Decide the '+pouch.length+' pending dispatch pouch proposal'+(pouch.length===1?'':'s')+'.',
@@ -6999,7 +8098,7 @@ function composeBriefing(opts){
  return {changed:changed,stuck:stuck,action:action,speech:speech,
   counts:{activeTickets:active.length,blockedTickets:blocked.length,products:products.length,
    buyerReady:buyerReady.length,readyForReview:readyReview.length,staleScrapers:scrapers.bad.length,
-   crises:crises.length,pendingApprovals:pouch.length+pendingTx.length},
+   crises:crises.length,pendingApprovals:pouch.length+pendingTx.length+bridgePending,pendingBridgeActions:bridgePending},
   limits:'Derived from this browser only. No last-seen snapshot, brain call, background work, or new authority.'}}
 function briefingHTML(){
  /* Roster renders once before the Phase 3.10 state block below; the module
@@ -7075,6 +8174,10 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  design:{categories:function(){return DESIGN_CATEGORIES},safety:function(){return DESIGN_SAFETY},checklists:function(){return DESIGN_LANE_CHECKLISTS},recipes:function(){return DESIGN_RECIPES_DISABLED},validate:validateDesignPacket,readiness:designReadiness,checklist:designChecklist,create:createDesignPacket,recordFile:recordDesignFile,recordTest:recordDesignTest,markdown:designMarkdown,html:designHTML,planetHTML:designPlanetHTML,state:function(){return X.design}},
  diets:{registry:function(){return INFORMATION_DIETS},sources:function(){return DIET_SOURCES},for:dietFor,validate:dietValidate,store:dietStore,counts:dietCounts,promptEvidence:dietPromptEvidence,audit:function(){return X.dietAudit}},
  briefing:{compose:composeBriefing,html:briefingHTML,execute:executeBriefingAction,scrapers:briefingScrapers},
+ factory:{steps:function(){return JOB_STEPS},stepStates:function(){return JOB_STEP_STATES},assignmentSchema:function(){return ASSIGNMENT_SCHEMA},transportSchema:function(){return TRANSPORT_SCHEMA},twinStations:function(){return TWIN_STATIONS},sync:syncJob,syncAll:syncAllJobs,currentStep:currentStep,desks:desksFor,blockers:facOpenBlockers,recordInput:recordApprovedInput,recordRights:recordRights,recordFileRef:recordFileRef,linkEvidence:linkEvidence,recordBlocker:recordManualBlocker,recordApproval:recordApproval,recordMarket:recordMarketEvidence,positions:function(){return FACTORY_POSITIONS},deskOperator:deskOperator,quarantine:quarantineEvidence,releaseQuarantine:releaseQuarantine,dietDryRun:dietPatchDryRun,dietPatch:applyDietPatch,dietRollback:rollbackDiet,radar:deriveRadar,probe:recordProbe,health:facHealth,wip:facWipBudget,duplicates:facDuplicates,crewConflicts:facCrewConflicts,audit:facAudit,sendBack:facSendBack,incident:facIncident,releaseChecklist:releaseChecklist,calculate:babyCalculate,actionLanes:actionLanes,externalTask:recordExternalTask,encounter:recordEncounter,encounterHistory:encounterHistory,encounterBonds:encounterBonds,encounterReputation:encounterReputation,encounterTypes:function(){return ENCOUNTER_TYPES},encounterCaps:function(){return ENCOUNTER_CAPS},html:factoryHTML,state:function(){return X.factory}},
+ standards:{registry:function(){return STANDARDS_REGISTRY},profiles:function(){return STANDARDS_PROFILES},profileFor:standardsProfileFor,gate:standardsGate,recordResult:recordStandardsResult,state:function(){return X.standardsState}},
+ bridge:{sitrep:factorySitrep,fingerprint:facStateFingerprint,actions:function(){return BRIDGE_ACTIONS},validate:validateBridgePacket,import:importBridgePacket,decide:decideBridgeAction,pending:pendingBridgeCount,inspection:buildInspectionPacket},
+ thinkers:{characters:function(){return THINKERS},status:thinkerStatus,context:thinkerContext,validate:validateThinkerProposal,ask:askThinker,decide:decideThinkerProposal},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
