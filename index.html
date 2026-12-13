@@ -1909,11 +1909,11 @@ function dualProductHTML(){
  return '<div class="sect" data-speak="auto">🛒 DUAL-FORMAT CATALOG IDEAS — target formats, not buyer-ready products</div>'+
   '<div class="meta">Each idea targets two synced artifacts: machine and human. A catalog price is a target only; nothing is listed or sellable until a tested package passes the Download Truth Gate.</div>'+
   DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(catalogSpeak(d))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — catalog idea · target '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
-async function generateDualProduct(prodId,agentName){
+async function generateDualProduct(prodId,agentName,opts){ opts=opts||{};
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
  var src=(typeof dietPromptEvidence==='function'?dietPromptEvidence(d.planet):'');
- var res=await brainCall(pickBrain(agentName),sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
+ var res=opts.localOnly?null:await brainCall(pickBrain(agentName),sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
  var title=res&&res.title?String(res.title).slice(0,80):d.name;
  var body=res&&res.body?String(res.body).slice(0,4000):d.human;
  var price=res&&res.price?Math.max(1,Math.min(997,+res.price||d.price)):d.price;
@@ -1974,12 +1974,12 @@ function buildEbookChapters(body,genre,count){
   var from=Math.floor(words.length*i/n),to=Math.floor(words.length*(i+1)/n);
   chapters.push({n:i+1,title:titles[i%titles.length],body:words.slice(from,to).join(' ')})}
  return chapters}
-async function generateCraftProduct(pid,agentName){
+async function generateCraftProduct(pid,agentName,opts){
  var c=craftFor(pid);
  if(!c){var d=pick(DUAL_PRODUCTS);return generateDualProduct(d.id,agentName)} /* random fallback ONLY when a planet has no craft mapping */
  if(c.seedOnly||!c.products.length){var _sr={ok:false,state:'awaiting_files',reason:WORLD_NAME(pid)+' is a Phase 3.10b seed. The sim has no CAD, pattern-unfolding, tiling, or slicer geometry, so it creates no product. A human or external tool must supply real files, then a recorded bench test must pass.'};log('flag','🧵 '+_sr.reason);return _sr}
  var spec=agentName||craftSpecialist(pid)||'ORBITAL AGENT'; /* the caller does the work when one is named (escalation); the mapped specialist is the default maker when no agent is named */
- return generateDualProduct(c.products[0],spec)}
+ return generateDualProduct(c.products[0],spec,opts)}
 /* ── [SPECIAL MATERIALS + THE PRODUCT CREW — 5 specialists make, 5 workers fulfill, 5 builders build the materials; a randomizer makes every deliverable unique] ── */
 var MATERIAL_TYPES={
  shard:{name:'Verified Data Shard',icon:'💎',desc:'Real, timestamped, sourced data — the ground truth inside a product.'},
@@ -2433,67 +2433,1159 @@ function agentWhy(a){
  if(a.job)return a.job.charAt(0).toUpperCase()+a.job.slice(1)+' — every product that comes off '+planet+'.';
  if(rankOf(a).label==='COMMANDER')return 'Command the fleet on '+planet+' and direct the work.';
  return 'Run '+a.role+' on '+planet+' — keep the operation moving.'}
+/* ── [ESCALATION, PHYSICAL JOURNEYS, HEADQUARTERS HELP + BOUNDED QUESTS —
+   Dec 13, 2026. Red-team method: the panel is a derivation, never a second
+   simulation. Recovery, flights, factory assignments, Heartbeat tickets,
+   conserved logistics, Dropworld handling, inspections/convoys/training,
+   tool custody, materials/products and planet duty keep their existing
+   records. The only new operational records live inside OC7_FACTORY:
+   a journey/help/incident ledger that references those records. A label
+   never moves a person. Preparation is visible for two ticks, then the
+   existing ship/fuel/treasury/flight gates decide departure; arrival comes
+   only from the core flight. Headquarters help and quests use the same
+   journey. Experience comes only from an existing supervised training
+   proof, artifacts only from recorded custody, and client/private cargo
+   is never stolen, exposed or lost. Ambient motion is never job progress.] ── */
+var ESC_CFG={version:1,prepareTicks:2,refreshTicks:3,maxJourneys:6,maxQuests:3,
+ maxHelp:12,questCooldownTicks:300,routineOrbitalsCap:200,incidentCooldownTicks:3000,
+ incidentFirstTick:10000,historyCap:160};
+var ESC_BOOT={version:1,seq:0,journeys:[],help:[],incidents:[],cooldowns:{},lastIncidentTick:null};
+var ESC_PANEL={lastTick:-999,fingerprint:'',stages:{},changed:{}};
+var ESC_BUSY={};
+function escState(){
+ if(!X.factory)return ESC_BOOT;
+ if(!X.factory.escalation||typeof X.factory.escalation!=='object')
+  X.factory.escalation={version:1,seq:0,journeys:[],help:[],incidents:[],cooldowns:{},lastIncidentTick:null};
+ var s=X.factory.escalation;
+ ['journeys','help','incidents'].forEach(function(k){if(!Array.isArray(s[k]))s[k]=[]});
+ if(!s.cooldowns||typeof s.cooldowns!=='object')s.cooldowns={};
+ return s}
+function escSave(){if(X.factory&&typeof saveFactory==='function')saveFactory();
+ try{if(OC.saveState)OC.saveState()}catch(e){}}
+function escId(p){var s=escState();s.seq=(s.seq||0)+1;return p+'-'+String(s.seq).padStart(4,'0')}
+function escHash(v){var s=typeof v==='string'?v:JSON.stringify(v),h=2166136261;
+ for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+ return ('00000000'+(h>>>0).toString(16)).slice(-8)}
+function escClean(v,cap){var s=String(v==null?'':v);
+ try{if(typeof scrubSensitive==='function')s=scrubSensitive(s)}catch(e){}
+ return s.replace(/\s+/g,' ').trim().slice(0,cap||420)}
+function escAgent(name){return (OC.state.agents||[]).filter(function(a){return a.name===name})[0]||null}
+function escFlight(a){return (OC.state.flights||[]).filter(function(f){
+ return f.agent===a||(f.agent&&f.agent.id===a.id)||(f.passengers||[]).indexOf(a.name)>-1})[0]||null}
+function escAssignment(name){return (((X.factory||{}).assignments)||[]).filter(function(x){
+ return x.actorId===name&&x.state!=='released'})[0]||null}
+function escTicket(id){return (((X.production||{}).tickets)||[]).filter(function(t){return t.id===id})[0]||null}
+function escClientTicket(t){if(!t)return false;
+ try{return typeof bpIsClientTicket==='function'&&bpIsClientTicket(t)}catch(e){return false}}
+function escActiveJourney(name){return escState().journeys.filter(function(j){
+ return j.agent===name&&['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1})[0]||null}
+function escOpenHelpFor(name){return escState().help.filter(function(h){
+ return h.requester===name&&['open','dispatched','blocked'].indexOf(h.state)>-1})[0]||null}
+function escEvent(text,refs){
+ text=escClean(text,520);OC.feed('sys',text);log('sys',text);
+ if(X.comms&&Array.isArray(X.comms.log)){
+  X.comms.log.push({id:'esc-'+tickNow()+'-'+escHash(text+JSON.stringify(refs||{})),
+   tick:tickNow(),channel:'sector:relay',from:(refs&&refs.from)||'ATLAS',
+   to:(refs&&refs.to)||'Command HQ',priority:(refs&&refs.urgency)||'normal',
+   tag:'[RELAY]',text:text,status:'sent',escalationRefs:refs||{}});
+  if(X.comms.log.length>100)X.comms.log=X.comms.log.slice(-100);
+  if(typeof saveComms==='function')saveComms()}
+ return text}
+function escStageIx(stage){var i=PIPELINE.map(function(x){return x.id}).indexOf(stage);return i<0?0:i}
+function escPlanMake(a,p){
+ p.agent=a.name;p.agentId=a.id;p.stageIx=escStageIx(p.stage);p.tick=tickNow();
+ p.location=a.planet;p.blocker=p.blocker||null;p.action=p.action||{kind:'refuse'};
+ p.next=p.next||'No recorded next step.';
+ p.actionText=p.actionText||(p.action.kind==='refuse'?
+  'Escalate '+a.name+'. This will refuse without changing work: '+(p.blocker||p.next):
+  'Escalate '+a.name+'. '+p.next);
+ p.fingerprint=escHash({a:a.id,stage:p.stage,source:p.source,stateKey:p.stateKey||p.state,
+  blocker:p.blocker,action:p.action,job:p.jobId||null,journey:p.journeyId||null,help:p.helpId||null});
+ p.speech=a.name+'. Why: '+agentWhy(a)+' Current stage '+PIPELINE[p.stageIx].name+
+  '. Current state: '+p.state+'. '+(p.blocker?'Blocker: '+p.blocker+'. ':'No current blocker recorded. ')+
+  'Next recorded action: '+p.next+' Updated tick '+tickNow()+'.';
+ return p}
+function escNeedsRest(a){try{return !!(OC.recovery&&OC.recovery.needs(a))}catch(e){
+ return a.status==='resting'||(a.energy||0)<=35||(a.strain||0)>=80}}
+function escAvailable(a,opts){opts=opts||{};
+ return !!a&&a.name!=='ATLAS'&&['working','idle'].indexOf(a.status)>-1&&!a.blocked&&
+  !escNeedsRest(a)&&!escFlight(a)&&!escActiveJourney(a.name)&&
+  (opts.allowAssignment||!escAssignment(a.name))&&
+  !(typeof activeForDirective==='function'&&activeForDirective(a.id))}
+function escShipFor(pid){
+ if(typeof shipEnsureAll!=='function'||!X.physics||!X.physics.migrated)return null;
+ var flying=(OC.state.flights||[]).map(function(f){return f.shipId}).filter(Boolean);
+ return shipEnsureAll().filter(function(sh){
+  return (!sh.planetId||sh.planetId===pid)&&flying.indexOf(sh.id)<0&&
+   !(X.physics.manifests||[]).some(function(m){return m.shipId===sh.id&&m.state==='aboard'})})[0]||null}
+function escRouteCost(from,to){try{return OC.economy.transitCost(OC.economy.dist(from,to))}catch(e){return 0}}
+function escRouteTicks(from,to){try{return Math.max(2,Math.round(OC.economy.dist(from,to)/
+ (16*(OC.state.warpLevel||1))))}catch(e){return 2}}
+function escJourneyBlocker(j,a){
+ if(!a)return 'named agent no longer lives in the universe';
+ if(j.state==='blocked'&&j.blockedPhase==='handoff')return j.blocker;
+ if(escNeedsRest(a)||a.status==='resting')
+  return 'rest first: energy '+Math.round(a.energy||0)+', strain '+Math.round(a.strain||0);
+ if(typeof breakerFrozen==='function'&&breakerFrozen())
+  return 'circuit breaker frozen: '+((X.breakers||{}).reason||'economy safeguard');
+ var _cg=typeof escClientCargoBlocker==='function'?escClientCargoBlocker(a):null;if(_cg&&j.from!==j.to)return _cg;
+ if(j.from===j.to)return null;
+ if(a.planet!==j.from)return a.name+' is no longer at the recorded departure base '+WORLD_NAME(j.from);
+ try{if(natives(j.to).goodwill<20)return WORLD_NAME(j.to)+' goodwill '+natives(j.to).goodwill+' below 20; host consent first'}catch(e){}
+ if((OC.state.flights||[]).length>=(OC.state.ships||0))
+  return 'ship unavailable: all '+OC.state.ships+' core flight slots are flying';
+ if(X.physics&&X.physics.migrated&&!escShipFor(j.from))
+  return 'no tracked ship is berthed at '+WORLD_NAME(j.from)+'; a ship does not teleport to the base';
+ var fuel=typeof fuelCost==='function'?fuelCost(j.from,j.to,a):0;
+ if(typeof agentFuel==='function'&&agentFuel(a)<fuel)
+  return 'fuel short: '+a.name+' has '+Math.round(agentFuel(a))+', route needs '+fuel;
+ var cost=escRouteCost(j.from,j.to);
+ if(j.authority==='hq_routine'&&cost>ESC_CFG.routineOrbitalsCap)
+  return 'over routine Headquarters cap: route costs ◉'+cost+', cap ◉'+ESC_CFG.routineOrbitalsCap+'; Johntrail gate';
+ if(OC.state.credits<cost)return 'treasury short: route costs ◉'+cost+', treasury ◉'+OC.state.credits;
+ return null}
+function escStartJourney(a,spec){
+ spec=spec||{};var s=escState();
+ var old=s.journeys.filter(function(j){return j.needKey===spec.needKey&&
+  ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1})[0];
+ if(old)return {ok:true,idempotent:true,journey:old,text:'That exact journey is already recorded once: '+old.id+'.'};
+ if(escActiveJourney(a.name))return {ok:false,reason:a.name+' already has one active recorded journey.'};
+ if(s.journeys.filter(function(j){return ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1}).length>=ESC_CFG.maxJourneys)
+  return {ok:false,reason:'Escalation journey cap '+ESC_CFG.maxJourneys+' reached; client and factory work keep priority.'};
+ if(spec.quest&&s.journeys.filter(function(j){return j.quest&&
+   ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1}).length>=ESC_CFG.maxQuests)
+  return {ok:false,reason:'Bounded quest cap '+ESC_CFG.maxQuests+' reached.'};
+ if(spec.quest&&tickNow()<(s.cooldowns[a.name]||0))
+  return {ok:false,reason:a.name+' quest cooldown runs until tick '+s.cooldowns[a.name]+'.'};
+ var j={id:escId(spec.quest?'QUEST':'JOURNEY'),version:1,agent:a.name,agentId:a.id,
+  kind:spec.kind||'assignment',quest:!!spec.quest,needKey:spec.needKey||(a.name+'|'+tickNow()),
+  reason:escClean(spec.reason||'Recorded escalation need.',300),jobId:spec.jobId||null,
+  helpId:spec.helpId||null,assignmentId:spec.assignmentId||null,toolId:spec.toolId||null,
+  material:spec.material||null,itemId:spec.itemId||null,incidentId:spec.incidentId||null,
+  from:a.planet,to:spec.to||a.planet,returnTo:spec.returnTo||null,leg:'outbound',
+  state:'preparing',createdTick:tickNow(),readyTick:tickNow()+ESC_CFG.prepareTicks,
+  nextTryTick:tickNow()+ESC_CFG.prepareTicks,authority:spec.authority||'johntrail_tap',
+  party:spec.party||[{name:a.name,role:spec.quest?'quest lead':'assigned agent'}],
+  pilot:a.name,shipId:null,blocker:null,evidence:null,outcome:null,
+  experience:{state:'none',limit:'Travel alone grants no experience, skill, license or competence.'},
+  rendezvous:spec.rendezvous||null,difficulty:spec.difficulty||null,
+  limit:'Existing ship, fuel, treasury, rest, goodwill, custody and arrival gates. No teleport, fake presence or ambient progress.'};
+ j.route={from:j.from,to:j.to,estimatedTicks:j.from===j.to?0:escRouteTicks(j.from,j.to),
+  orbitals:j.from===j.to?0:escRouteCost(j.from,j.to),
+  fuel:j.from===j.to?0:(typeof fuelCost==='function'?fuelCost(j.from,j.to,a):0)};
+ j.blocker=escJourneyBlocker(j,a);
+ if(j.blocker){j.state='blocked';j.blockedPhase='preparation';j.nextTryTick=tickNow()+10}
+ s.journeys.push(j);s.journeys=s.journeys.slice(-ESC_CFG.historyCap);
+ a.task=(j.state==='blocked'?'Preparation blocked at base — ':'Getting ready at base — ')+j.reason;
+ escEvent((j.quest?'🧭 QUEST ':'⬆ ESCALATION ')+j.id+': '+a.name+
+  (j.state==='blocked'?' cannot leave '+WORLD_NAME(j.from)+' yet. Blocker: '+j.blocker+'.':
+   ' is getting ready at '+WORLD_NAME(j.from)+(j.from===j.to?' for local work.':
+   ' to board for '+WORLD_NAME(j.to)+', about '+j.route.estimatedTicks+' ticks, ◉'+j.route.orbitals+', fuel '+j.route.fuel+'.'))+
+  ' Reason: '+j.reason,{from:a.name,journeyId:j.id,jobId:j.jobId});
+ escSave();return {ok:j.state!=='blocked',journey:j,blocked:j.state==='blocked',
+  text:j.state==='blocked'?a.name+' preparation is blocked at '+WORLD_NAME(j.from)+': '+j.blocker+'. The exact blocker is on the card, map, feed and comms.':
+   a.name+' is getting ready at '+WORLD_NAME(j.from)+' for '+j.reason+' Preparation takes '+ESC_CFG.prepareTicks+' ticks; no label jump.'}}
+function escCompleteJourney(j,outcome,evidence){
+ j.state='complete';j.completedTick=tickNow();j.outcome=escClean(outcome,420);
+ j.evidence=evidence||j.evidence;j.blocker=null;
+ if(j.quest)escState().cooldowns[j.agent]=tickNow()+ESC_CFG.questCooldownTicks;
+ var h=j.helpId&&escState().help.filter(function(x){return x.id===j.helpId})[0];
+ if(h&&h.state!=='complete'){h.state='complete';h.completedTick=tickNow();h.outcome=j.outcome;h.blocker=null}
+ escEvent('✅ '+j.id+' complete: '+j.outcome,{from:j.agent,journeyId:j.id,helpId:j.helpId,jobId:j.jobId});
+ escSave();return j}
+function escBlockJourney(j,blocker,phase){
+ j.state='blocked';j.blockedPhase=phase||'preparation';j.blocker=escClean(blocker,420);
+ j.nextTryTick=tickNow()+10;
+ var h=j.helpId&&escState().help.filter(function(x){return x.id===j.helpId})[0];
+ if(h&&h.state==='dispatched'){h.blocker=j.blocker}
+ escEvent('⛔ '+j.id+' blocked for '+j.agent+': '+j.blocker+'. No fake travel, help or completion.',
+  {from:j.agent,journeyId:j.id,helpId:j.helpId,jobId:j.jobId});
+ escSave();return j}
+function escDepart(j,a){
+ var blocker=escJourneyBlocker(j,a);if(blocker)return escBlockJourney(j,blocker,'preparation');
+ if(j.from===j.to){j.state='arrived';j.arrivedTick=tickNow();j.taskTick=tickNow()+1;escSave();return j}
+ var ship=escShipFor(j.from);j.shipId=ship?ship.id:null;
+ if(ship){ship.planetId=j.from;ship.pilot=a.name}
+ a.blocked=false;a.traits=(a.traits||[]).filter(function(t){return t!=='SUPPLY_BLOCKED'});
+ var ok=false;
+ if(j.kind==='assignment'&&j.assignmentId&&j.leg==='outbound'&&typeof launchAssignment==='function'){
+  var asn=(((X.factory||{}).assignments)||[]).filter(function(x){return x.id===j.assignmentId})[0];
+  var t=asn&&escTicket(asn.ticketId);
+  if(asn&&t){launchAssignment(asn,t);ok=asn.state==='en_route';
+   if(!ok)return escBlockJourney(j,asn.blocker||('factory assignment is '+asn.state.replace(/_/g,' ')),'preparation')}}
+ if(!ok)ok=OC.travel(a,j.to);
+ if(!ok)return escBlockJourney(j,'existing flight truth refused departure; recheck ship slot, fuel and treasury','preparation');
+ var f=escFlight(a);
+ if(f){f.escalationJourneyId=j.id;f.shipId=j.shipId;f.cargo=[];f.presenceReason=j.reason;
+  j.needTicks=f.needTicks;j.etaTick=tickNow()+f.needTicks}
+ j.state='traveling';j.departedTick=tickNow();j.blocker=null;j.blockedPhase=null;
+ escEvent('🚀 '+j.id+': '+a.name+' boarded '+(ship?ship.name:'the recorded core ship')+
+  ' at '+WORLD_NAME(j.from)+' and departed for '+WORLD_NAME(j.to)+
+  (j.etaTick?', ETA tick '+j.etaTick:'')+'. Pilot '+j.pilot+'. '+j.reason,
+  {from:a.name,journeyId:j.id,jobId:j.jobId,helpId:j.helpId});
+ escSave();return j}
+function escJourneyTask(j,a){
+ if(j.leg==='return')return escJourneyHandoff(j,a);
+ var r=null;
+ if(j.kind==='assignment'){
+  var asn=(((X.factory||{}).assignments)||[]).filter(function(x){return x.id===j.assignmentId})[0];
+  if(asn&&a.planet===(asn.destination||j.to)){asn.state='present';asn.arrivedTick=asn.arrivedTick||tickNow()}
+  return escCompleteJourney(j,a.name+' arrived and is present for recorded job '+(j.jobId||'assignment')+
+   '. Presence is not files, tests or product progress.',{assignmentId:j.assignmentId})}
+ if(j.kind==='material'){
+  var existingStock=materialCount(j.material)>0&&j.helpId;
+  if(existingStock)r={ok:true,existing:true};
+  else{var made=buildMaterial(j.material,a.name);
+   if(!made)return escBlockJourney(j,'recorded natural inputs changed before refining '+
+    ((MATERIAL_TYPES[j.material]||{}).name||j.material),'work');
+   j.materialId=made.id;r={ok:true,record:made}}
+  j.evidence={material:j.material,materialId:j.materialId||null,planetId:a.planet};
+  return escJourneyReturnOrComplete(j,a,existingStock?
+   a.name+' found the already-recorded '+((MATERIAL_TYPES[j.material]||{}).name||j.material)+' stock; nothing was refined twice.':
+   a.name+' refined one conserved '+((MATERIAL_TYPES[j.material]||{}).name||j.material)+
+   ' on '+WORLD_NAME(a.planet)+' from exact planet stock.')}
+ if(j.kind==='tool_borrow'||j.kind==='tool_retrieve'){
+  r=cdeBorrow(j.toolId,a.name,{ticketId:j.jobId,queue:true,why:j.reason});
+  if(!r.ok||r.queued)return escBlockJourney(j,r.reason||r.text,'work');
+  j.evidence={toolId:j.toolId,custody:a.name};
+  return escJourneyReturnOrComplete(j,a,a.name+' found and borrowed '+j.toolId+
+   ' under one recorded custody on '+WORLD_NAME(a.planet)+'.')}
+ if(j.kind==='tool_return'){
+  r=cdeReturn(j.toolId,a.name,{});
+  if(!r.ok)return escBlockJourney(j,r.reason,'work');
+  return escCompleteJourney(j,r.text,{toolId:j.toolId})}
+ if(j.kind==='tool_repair'){
+  r=cdeRepairDone(j.toolId,a.name);
+  if(!r.ok)return escBlockJourney(j,r.reason,'work');
+  j.experience={state:'recorded_repair_test',toolId:j.toolId,
+   limit:'Repair test proof only; no rank or broad competence.'};
+  return escJourneyReturnOrComplete(j,a,r.text)}
+ if(j.kind==='training'){
+  var tool=cdeToolById(j.toolId),trainer=(tool.operators||[]).filter(function(n){
+   var x=escAgent(n);return x&&x.planet===a.planet&&x.status!=='traveling'&&n!==a.name})[0];
+  if(!trainer)return escBlockJourney(j,'no licensed trainer is present on '+WORLD_NAME(a.planet)+
+   '; travel alone grants no experience','work');
+  r=cdeTrain(j.toolId,a.name,{checker:trainer});
+  if(!r.ok)return escBlockJourney(j,r.reason,'work');
+  j.experience={state:'supervised_sample_and_independent_test',toolId:j.toolId,
+   trainer:trainer,proof:r.license||null,limit:'Deterministic sample test only; no rank, authority or outside certification.'};
+  return escJourneyReturnOrComplete(j,a,a.name+' practiced '+j.toolId+' under '+trainer+
+   ' and passed the recorded sample test. Experience came from proof, not travel.')}
+ if(j.kind==='artifact_inspect'){
+  r=itemAnalyze(j.itemId,a.name);
+  if(!r.ok)return escBlockJourney(j,r.reason,'work');
+  j.evidence={itemId:j.itemId,analysis:r.record.analysis};
+  return escJourneyReturnOrComplete(j,a,a.name+' inspected recorded artifact '+j.itemId+
+   ' in custody. Contents, rights and value stay unproven; no treasure or payout was invented.')}
+ if(j.kind==='cargo_recovery')return escRecoverCargo(j,a);
+ if(j.kind==='help_arrive')
+  return escCompleteJourney(j,a.name+' arrived at '+WORLD_NAME(a.planet)+
+   ' for the recorded Headquarters help request. Arrival alone did not clear a gate.',{helpId:j.helpId});
+ return escCompleteJourney(j,a.name+' reached the recorded work point on '+WORLD_NAME(a.planet)+'.',{})}
+function escJourneyReturnOrComplete(j,a,outcome){
+ j.workOutcome=outcome;
+ if(j.returnTo&&j.returnTo===a.planet&&(j.helpId||j.kind==='cargo_recovery'||j.kind==='tool_retrieve')){
+  j.leg='return';return escJourneyHandoff(j,a)}
+ if(j.returnTo&&j.returnTo!==a.planet){
+  j.leg='return';j.from=a.planet;j.to=j.returnTo;j.state='preparing';
+  j.readyTick=tickNow()+ESC_CFG.prepareTicks;j.nextTryTick=j.readyTick;j.shipId=null;
+  j.route={from:j.from,to:j.to,estimatedTicks:escRouteTicks(j.from,j.to),
+   orbitals:escRouteCost(j.from,j.to),fuel:typeof fuelCost==='function'?fuelCost(j.from,j.to,a):0};
+  if(j.rendezvous){j.rendezvous.carrierSignal={who:a.name,planetId:a.planet,
+    carrying:j.toolId||j.material||j.incidentId||j.itemId||'recorded help',tick:tickNow()};
+   j.rendezvous.meetingPlanet=j.to}
+  a.task='Getting ready to escort the recorded piece back — '+j.reason;
+  escEvent('🧲 '+j.id+': two matching pieces are calling for each other. Need signal at '+
+   WORLD_NAME(j.to)+'; '+a.name+' has the recorded '+(j.toolId||j.material||j.incidentId||'help')+
+   ' on '+WORLD_NAME(j.from)+' and is preparing the escort route to the meeting point.',
+   {from:a.name,journeyId:j.id,helpId:j.helpId,jobId:j.jobId});
+  escSave();return j}
+ return escCompleteJourney(j,outcome,j.evidence)}
+function escJourneyHandoff(j,a){
+ var h=j.helpId&&escState().help.filter(function(x){return x.id===j.helpId})[0];
+ var receiverName=h?h.requester:(j.rendezvous&&j.rendezvous.needSignal&&j.rendezvous.needSignal.who);
+ var receiver=receiverName&&escAgent(receiverName);
+ if(receiverName&&receiverName!==a.name&&(!receiver||receiver.planet!==a.planet||receiver.status==='traveling'))
+  return escBlockJourney(j,'rendezvous held: '+receiverName+' is not present at '+
+   WORLD_NAME(a.planet)+'; custody does not teleport','handoff');
+ if(j.kind==='tool_retrieve'&&receiver&&receiver.name!==a.name){
+  if(!cdeLicensed(j.toolId,receiver.name))
+   return escBlockJourney(j,receiver.name+' has no '+j.toolId+' training proof; tool custody stays with '+a.name,'handoff');
+  var back=cdeReturn(j.toolId,a.name,{});if(!back.ok)return escBlockJourney(j,back.reason,'handoff');
+  var got=cdeBorrow(j.toolId,receiver.name,{ticketId:j.jobId,passOn:true,why:j.reason});
+  if(!got.ok)return escBlockJourney(j,got.reason,'handoff')}
+ if(j.kind==='cargo_recovery'){
+  var inc=escState().incidents.filter(function(x){return x.id===j.incidentId})[0];
+  var m=inc&&X.physics.manifests.filter(function(x){return x.id===inc.manifestId})[0];
+  if(!inc||!m)return escBlockJourney(j,'recovered manifest record is missing; no duplicate cargo was made','handoff');
+  m.state='aboard';m.carrier=inc.originalCarrier;m.custody=inc.originalCarrier+' custody after recovery';
+  var lot=X.physics.lots.filter(function(x){return x.id===m.objectId})[0];
+  var carrier=escAgent(inc.originalCarrier);
+  if(lot&&carrier)lot.holder='ship:'+carrier.id;
+  inc.state='recovered';inc.recoveredTick=tickNow();inc.handoff={from:a.name,to:inc.originalCarrier,
+   planetId:a.planet,tick:tickNow()};if(typeof physSave==='function')physSave()}
+ j.handoff={from:a.name,to:receiverName||a.name,planetId:a.planet,tick:tickNow(),
+  proof:j.evidence||j.workOutcome||'recorded journey'};
+ return escCompleteJourney(j,(j.workOutcome||j.reason)+' Escort rendezvous complete on '+
+  WORLD_NAME(a.planet)+'; custody handed to '+(receiverName||a.name)+' and work can resume under its original gates.',
+  j.evidence)}
+function escTick(){
+ if(!X.factory)return {ok:false,reason:'factory truth not loaded yet'};
+ var changed=[];
+ escState().journeys.slice().forEach(function(j){
+  if(['complete','cancelled'].indexOf(j.state)>-1)return;
+  var a=escAgent(j.agent);if(!a)return;
+  if(j.state==='traveling'){
+   var f=escFlight(a);
+   if(!f&&a.planet===j.to&&a.status!=='traveling'){
+    j.state='arrived';j.arrivedTick=tickNow();j.taskTick=tickNow()+1;
+    var ship=X.physics&&X.physics.ships.filter(function(x){return x.id===j.shipId})[0];
+    if(ship){ship.planetId=j.to;ship.pilot=a.name;if(typeof physSave==='function')physSave()}
+    a.task='Arrived — finding the recorded tool, input, person or work point: '+j.reason;
+    escEvent('🛸 '+j.id+': '+a.name+' arrived at '+WORLD_NAME(j.to)+
+     ' and is finding the recorded piece. Arrival is not completion.',
+     {from:a.name,journeyId:j.id,jobId:j.jobId,helpId:j.helpId});changed.push(j)}
+   else if(!f&&a.planet===j.from)changed.push(escBlockJourney(j,
+    'flight record is missing after reload; nobody was moved by the panel','preparation'));
+   return}
+  if(j.state==='arrived'&&tickNow()>=(j.taskTick||0)){changed.push(escJourneyTask(j,a));return}
+  if(j.state==='blocked'&&tickNow()>=(j.nextTryTick||0)){
+   if(j.blockedPhase==='handoff'||j.blockedPhase==='work'){
+    j.state='arrived';j.taskTick=tickNow();changed.push(escJourneyTask(j,a));return}
+   var b=escJourneyBlocker(j,a);
+   if(b){j.blocker=b;j.nextTryTick=tickNow()+10;escSave();return}
+   j.state='preparing';j.readyTick=tickNow()+ESC_CFG.prepareTicks;j.blocker=null;
+   escEvent('⬆ '+j.id+': blocker cleared. '+a.name+' is getting ready again at '+WORLD_NAME(j.from)+'.',
+    {from:a.name,journeyId:j.id});changed.push(j);return}
+  if(j.state==='preparing'&&tickNow()>=j.readyTick)changed.push(escDepart(j,a))});
+ escIncidentTick();
+ return {ok:true,changed:changed}}
+function escHelper(names,opts){
+ var pool=(names||[]).map(escAgent).filter(function(a){return escAvailable(a,opts)});
+ if(pool.length)return pool[0];
+ if(names&&names.length)return null;
+ return OC.state.agents.filter(function(a){return escAvailable(a,opts)}).
+  sort(function(a,b){return (a.rank==='worker'?0:1)-(b.rank==='worker'?0:1)||b.energy-a.energy})[0]||null}
+function escMaterialPlanet(type,from){
+ var need=typeof refineCost==='function'?refineCost(type):[];
+ return SHIM_PLANETS.filter(function(p){return p.id!=='dropworld'&&
+  need.every(function(r){return planetRes(p.id)[r]>=5})}).
+  sort(function(a,b){return (a.id===from?0:1)-(b.id===from?0:1)||
+   escRouteCost(from,a.id)-escRouteCost(from,b.id)})[0]||null}
+function escRequestHelp(a,need){
+ need=need||{};var s=escState();
+ var key=need.needKey||(a.name+'|'+need.kind+'|'+(need.jobId||need.toolId||need.material||need.itemId||''));
+ var old=s.help.filter(function(h){return h.needKey===key&&
+  ['open','dispatched','blocked'].indexOf(h.state)>-1})[0];
+ if(old)return {ok:true,idempotent:true,help:old,
+  text:'Headquarters already has that exact help request once: '+old.id+'. '+
+   (old.blocker?'Blocker: '+old.blocker:'Responder '+(old.responder||'not assigned yet')+'.')};
+ if(s.help.filter(function(h){return ['open','dispatched','blocked'].indexOf(h.state)>-1}).length>=ESC_CFG.maxHelp)
+  return {ok:false,reason:'Headquarters help cap '+ESC_CFG.maxHelp+' reached; client-critical work keeps priority.'};
+ var h={id:escId('HELP'),version:1,needKey:key,requester:a.name,planetId:a.planet,
+  kind:need.kind||'assignment',need:escClean(need.need||'Recorded help needed.',320),
+  jobId:need.jobId||null,toolId:need.toolId||null,material:need.material||null,
+  itemId:need.itemId||null,logisticsId:need.logisticsId||null,urgency:need.urgency||'routine',
+  tried:escClean(need.tried||'Checked local recorded state, rest, custody and gates.',300),
+  chain:[a.name,WORLD_NAME(a.planet)+' dispatcher','SHIP-1','ATLAS / Command HQ'],
+  dispatcher:'SHIP-1',authority:'ATLAS / Command HQ routine only',state:'open',
+  createdTick:tickNow(),responder:null,journeyId:null,blocker:null,outcome:null,
+  privacy:'Ticket code and non-private need only. No private client detail.',
+  limit:'Routine authority only. Big spending, client/private, rights, tests, Heartbeat and Johntrail gates still wait.'};
+ s.help.push(h);s.help=s.help.slice(-ESC_CFG.historyCap);
+ escEvent('📡 HELP '+h.id+': '+a.name+' contacted Headquarters from '+WORLD_NAME(a.planet)+
+  ' through '+h.chain.join(' → ')+'. Need: '+h.need+(h.jobId?' Job '+h.jobId+'.':'')+
+  ' Urgency '+h.urgency+'. Tried: '+h.tried,{from:a.name,to:'Command HQ',helpId:h.id,jobId:h.jobId,urgency:h.urgency});
+ var d=escDispatchHelp(h);escSave();
+ return {ok:!!d.ok,help:h,dispatch:d,text:d.text||d.reason}}
+function escHelpBlock(h,blocker){
+ h.state='blocked';h.blocker=escClean(blocker,420);
+ escEvent('⛔ Headquarters answer for '+h.id+': '+h.blocker+
+  '. No fake helper, teleport or log-only resolution.',{from:'ATLAS',helpId:h.id,jobId:h.jobId});
+ escSave();return {ok:false,help:h,reason:h.blocker,
+  text:'Headquarters recorded '+h.id+' and answered with the exact blocker: '+h.blocker+'.'}}
+function escDispatchJourney(h,helper,spec){
+ spec.helpId=h.id;spec.authority=spec.authority||'hq_routine';
+ spec.rendezvous=spec.rendezvous||{needSignal:{who:h.requester,planetId:h.planetId,need:h.need,tick:h.createdTick},
+  carrierSignal:{who:helper.name,planetId:helper.planet,carrying:'not yet',tick:tickNow()},
+  meetingPlanet:spec.returnTo||h.planetId};
+ var r=escStartJourney(helper,spec);
+ if(!r.journey)return escHelpBlock(h,r.reason);
+ h.state='dispatched';h.responder=helper.name;h.journeyId=r.journey.id;h.blocker=r.journey.blocker;
+ escEvent('🧭 Headquarters dispatched '+helper.name+' for '+h.id+' as '+r.journey.id+
+  '. Route '+WORLD_NAME(r.journey.from)+' → '+WORLD_NAME(r.journey.to)+
+  (r.journey.returnTo?' → rendezvous '+WORLD_NAME(r.journey.returnTo):'')+
+  '. '+(r.journey.blocker?'Preparation blocker: '+r.journey.blocker+'.':'Preparation is visible before departure.'),
+  {from:'ATLAS',helpId:h.id,journeyId:r.journey.id,jobId:h.jobId});
+ escSave();return {ok:true,help:h,journey:r.journey,
+  text:'Headquarters assigned '+helper.name+' to '+h.id+'. '+r.text}}
+function escDispatchHelp(h){
+ var a=escAgent(h.requester);
+ if(!a)return escHelpBlock(h,'requester no longer lives in the universe');
+ if(h.kind==='gate')return escHelpBlock(h,h.need);
+ if(h.kind==='material'){
+  var builder=OC.state.agents.filter(function(x){return x.material===h.material})[0];
+  if(!builder||!escAvailable(builder))return escHelpBlock(h,
+   'named material builder '+(builder?builder.name:'missing')+' is resting, traveling, blocked or on recorded work');
+  var pid=escMaterialPlanet(h.material,builder.planet);
+  if(!pid)return escHelpBlock(h,'no planet has the exact conserved natural inputs for '+h.material);
+  return escDispatchJourney(h,builder,{kind:'material',quest:true,material:h.material,to:pid.id,
+   returnTo:a.planet,needKey:'help|'+h.id+'|material',
+   reason:'Quest to refine one conserved '+((MATERIAL_TYPES[h.material]||{}).name||h.material)+
+    ' and escort it to '+a.name+'.',
+   party:[{name:builder.name,role:'material builder'},{name:'SHIP-1',role:'Headquarters dispatcher'}]})}
+ if(h.kind==='tool'){
+  var tool=typeof cdeToolState==='function'&&cdeToolState(h.toolId);
+  if(!tool)return escHelpBlock(h,'shared tool is not in the recorded registry');
+  if(tool.status!=='REAL')return escHelpBlock(h,h.toolId+' is '+tool.status+': '+tool.limit);
+  if(tool.state==='borrowed'&&tool.holder!==a.name){
+   if(cdeLicensed(h.toolId,a.name))cdeBorrow(h.toolId,a.name,{queue:true,ticketId:h.jobId,why:h.need});
+   return escHelpBlock(h,h.toolId+' custody is with '+tool.holder+'; '+a.name+' is queued or must wait for return')}
+  var names=(tool.operators||[]).filter(function(n){return n!==a.name});
+  var helper=escHelper(names);
+  if(!helper)return escHelpBlock(h,'no licensed '+h.toolId+' operator is available without stealing recorded work');
+  return escDispatchJourney(h,helper,{kind:tool.state==='repair'?'tool_repair':'tool_retrieve',
+   quest:true,toolId:h.toolId,jobId:h.jobId,to:tool.homePlanetId,returnTo:a.planet,
+   needKey:'help|'+h.id+'|tool',
+   reason:(tool.state==='repair'?'Quest to repair and test ':'Quest to retrieve ')+h.toolId+
+    ' and escort it to '+a.name+'.',
+   party:[{name:helper.name,role:'licensed tool carrier'},{name:'SHIP-1',role:'Headquarters dispatcher'}]})}
+ if(h.kind==='supply'){
+  var j=X.physics&&X.physics.logistics&&X.physics.logistics.jobs.filter(function(x){return x.id===h.logisticsId})[0];
+  if(!j)return escHelpBlock(h,'no conserved logistics job is recorded for this shortage');
+  if(['aboard','repositioning'].indexOf(j.state)>-1){h.state='dispatched';h.responder=j.carrier||j.owner;
+   escSave();return {ok:true,help:h,text:'Headquarters confirms conserved supply route '+j.id+
+    ' is '+j.state+' with '+(j.carrier||j.owner)+'. No duplicate dispatch.'}}
+  if(tickNow()<(j.nextTryTick||0))return escHelpBlock(h,(j.blocker||'supply route backoff')+
+   '; next bounded try tick '+j.nextTryTick);
+  var launched=logisticsLaunch(j);
+  if(!launched.ok)return escHelpBlock(h,j.blocker||launched.reason||'supply route refused');
+  h.state='dispatched';h.responder=j.carrier||j.owner;h.blocker=null;escSave();
+  return {ok:true,help:h,text:'Headquarters launched conserved supply route '+j.id+
+   ' with '+(j.carrier||j.owner)+'. Exact lot and manifest only.'}}
+ if(h.kind==='fuel'){
+  var ok=typeof refuelAgent==='function'&&refuelAgent(a);
+  if(!ok)return escHelpBlock(h,'no exact recorded fuel lot can refuel '+a.name+' on '+WORLD_NAME(a.planet));
+  h.state='complete';h.outcome='Refueled from exact recorded fuel stock.';h.completedTick=tickNow();escSave();
+  return {ok:true,help:h,text:'Headquarters authorized an exact recorded refuel for '+a.name+'. No free fuel.'}}
+ if(h.kind==='artifact'||h.kind==='assignment'){
+  var item=h.itemId?itemById(h.itemId):(((X.physics||{}).items)||[]).filter(function(x){
+   return !x.analysis&&['artifact','relic','scrap','tool'].indexOf(x.kind)>-1&&
+    !escState().journeys.some(function(j){return j.itemId===x.id&&
+     ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1})})[0];
+  if(!item)return escHelpBlock(h,'no real recorded artifact, tool, supply route or client-safe assignment is waiting; Headquarters invents no quest');
+  if(!escAvailable(a))return escHelpBlock(h,a.name+' is not available for a quest without stealing recorded work or rest');
+  h.itemId=item.id;
+  return escDispatchJourney(h,a,{kind:'artifact_inspect',quest:true,itemId:item.id,to:item.planetId,
+   returnTo:a.planet===item.planetId?null:a.planet,needKey:'help|'+h.id+'|artifact|'+item.id,
+   reason:'Bounded quest to inspect recorded artifact '+item.id+' in existing custody on '+
+    WORLD_NAME(item.planetId)+'.',
+   party:[{name:a.name,role:'quest lead'},{name:'SEAL-1',role:'custody checker by ledger'},
+    {name:'SHIP-1',role:'Headquarters dispatcher'}]})}
+ return escHelpBlock(h,'Headquarters has no routine recorded action for this need; the original gate remains')}
+function escQuest(input){
+ input=input||{};var a=escAgent(input.agent);
+ if(!a)return {ok:false,reason:'Named available agent required.'};
+ if(!escAvailable(a))return {ok:false,reason:a.name+' is resting, blocked, traveling or on recorded work; quests never steal client-critical crew.'};
+ if(input.kind==='training'){
+  var tool=cdeToolById(input.toolId);
+  if(!tool||tool.status!=='REAL')return {ok:false,reason:'Real recorded shared tool required.'};
+  if(cdeLicensed(input.toolId,a.name))return {ok:true,idempotent:true,text:a.name+' already holds that training proof.'};
+  return escStartJourney(a,{kind:'training',quest:true,toolId:tool.id,to:tool.homePlanetId,
+   returnTo:a.planet===tool.homePlanetId?null:a.planet,authority:input.authority||'hq_routine',
+   needKey:'quest|training|'+a.name+'|'+tool.id,
+   reason:'Quest for supervised '+tool.id+' practice and an independent sample test.',
+   party:[{name:a.name,role:'trainee'},{name:tool.operators[0],role:'licensed trainer/checker'}]})}
+ if(input.kind==='artifact'){
+  var item=itemById(input.itemId);
+  if(!item)return {ok:false,reason:'Existing recorded artifact required; no treasure is invented.'};
+  return escStartJourney(a,{kind:'artifact_inspect',quest:true,itemId:item.id,to:item.planetId,
+   returnTo:a.planet===item.planetId?null:a.planet,authority:input.authority||'hq_routine',
+   needKey:'quest|artifact|'+item.id,reason:'Quest to inspect recorded artifact '+item.id+' in custody.',
+   party:[{name:a.name,role:'quest lead'},{name:'SEAL-1',role:'custody checker by ledger'}]})}
+ if(input.kind==='tool'){
+  var st=cdeToolState(input.toolId);
+  if(!st||st.status!=='REAL'||!cdeLicensed(input.toolId,a.name))
+   return {ok:false,reason:'Real tool and recorded training proof required.'};
+  return escStartJourney(a,{kind:'tool_retrieve',quest:true,toolId:st.id,to:st.homePlanetId,
+   returnTo:input.returnTo||a.planet,authority:input.authority||'hq_routine',
+   needKey:'quest|tool|'+st.id+'|'+a.name,reason:'Quest to retrieve '+st.id+' under one custody.'})}
+ return {ok:false,reason:'Quest kind must be training, artifact or tool, tied to a real recorded need.'}}
+function escCargoClass(m){
+ if(!m)return 'resource';
+ if(m.kind==='capsule')return 'private_sealed';
+ var asn=escAssignment(m.carrier),t=(m.ticketId&&escTicket(m.ticketId))||(asn&&escTicket(asn.ticketId));
+ if(escClientTicket(t))return 'client';
+ if(t&&t.heartbeat&&t.heartbeat.lane==='research')return 'research';
+ if(t)return 'universe';
+ return m.kind==='lot'?'resource':'universe'}
+function escCargoIncident(manifestId,opts){
+ opts=opts||{};var s=escState();
+ var m=(((X.physics||{}).manifests)||[]).filter(function(x){return x.id===manifestId})[0];
+ if(!m||m.state!=='aboard')return {ok:false,reason:'Exact aboard manifest required.'};
+ var old=s.incidents.filter(function(x){return x.manifestId===m.id&&
+  ['diverted','recovering','held_for_review'].indexOf(x.state)>-1})[0];
+ if(old)return {ok:true,idempotent:true,incident:old,text:'That cargo incident is already recorded once.'};
+ if(s.incidents.some(function(x){return ['diverted','recovering','held_for_review'].indexOf(x.state)>-1}))
+  return {ok:false,reason:'One cargo incident at a time; no incident flood or client starvation.'};
+ if(!opts.force&&(tickNow()<ESC_CFG.incidentFirstTick||
+   (s.lastIncidentTick!=null&&tickNow()-s.lastIncidentTick<ESC_CFG.incidentCooldownTicks)))
+  return {ok:false,reason:'Rare cargo incident cooldown.'};
+ var cls=escCargoClass(m),carrier=escAgent(m.carrier);
+ var inc={id:escId('CARGO'),version:1,manifestId:m.id,objectId:m.objectId,class:cls,
+  originalCarrier:m.carrier,origin:m.origin,destination:m.destination,createdTick:tickNow(),
+  checkpoint:m.origin,state:'held_for_review',clues:[
+   'manifest '+m.id+' hash/custody chain','last checkpoint '+WORLD_NAME(m.origin),
+   'ship '+(m.shipId||'recorded core ship'),'exact object '+m.objectId],
+  guard:typeof escGuardLevel==='function'?escGuardLevel(cls,m.origin,m.destination,{mass:m.mass,bytes:m.bytes}):null,
+  limit:'Conserved exact manifest. No combat, harm, random deletion, duplicate cargo or fake recovery.'};
+ if(cls==='client'||cls==='private_sealed'){
+  inc.outcome='Attempted diversion stopped. Client/private cargo was never stolen, exposed or lost; held for review under original custody.';
+  s.incidents.push(inc);s.lastIncidentTick=tickNow();
+  escEvent('🛡️ '+inc.id+': attempted diversion stopped at '+WORLD_NAME(m.origin)+
+   '. Client/private cargo stays sealed under original custody and is held for review. Ticket detail is not shown.',
+   {from:'ATLAS',incidentId:inc.id});escSave();
+  return {ok:true,incident:inc,text:inc.outcome}}
+ if(carrier&&carrier.status==='traveling')
+  return {ok:false,reason:'Cargo incidents are checkpoint records, never mid-flight deletion.'};
+ inc.state='diverted';inc.location=m.origin;
+ inc.difficulty={distanceTicks:escRouteTicks(m.origin,m.destination),
+  escort:m.mass>20||m.bytes>4*1024*1024,inspection:true,
+  label:(m.mass>20||escRouteTicks(m.origin,m.destination)>25)?'hard':'easy',
+  basis:'distance, escort mass, fuel, licensed custody skill and inspection; never combat'};
+ m.state='diverted';m.custody='diverted checkpoint custody '+inc.id;
+ var lot=X.physics.lots.filter(function(x){return x.id===m.objectId})[0];
+ if(lot)lot.holder='incident:'+inc.id;
+ s.incidents.push(inc);s.lastIncidentTick=tickNow();
+ if(typeof physSave==='function')physSave();
+ escEvent('🚨 '+inc.id+': '+cls+' cargo manifest '+m.id+' was diverted at '+
+  WORLD_NAME(m.origin)+'. Exact cargo is conserved, not deleted or duplicated. Clues: '+
+  inc.clues.join('; ')+'. Recovery is '+inc.difficulty.label+' by '+inc.difficulty.basis+'.',
+  {from:'ATLAS',incidentId:inc.id});
+ var helper=escHelper(inc.difficulty.label==='hard'?['SEAL-1','SHIP-1','ROUTE-1']:
+  ['SHIP-1','ROUTE-1','SHIP-2','ROUTE-2']);
+ if(!helper){inc.blocker='no available recovery lead without stealing recorded work';escSave();
+  return {ok:true,incident:inc,text:'Cargo diverted and tracked. '+inc.blocker+'.'}}
+ var rendezvous=carrier&&carrier.status!=='traveling'?carrier.planet:m.destination;
+ var r=escStartJourney(helper,{kind:'cargo_recovery',quest:true,incidentId:inc.id,
+  to:inc.location,returnTo:rendezvous,authority:'hq_routine',difficulty:inc.difficulty,
+  needKey:'cargo-recovery|'+inc.id,
+  reason:'Headquarters recovery quest to track exact manifest '+m.id+' through its checkpoints and escort it to '+m.carrier+'.',
+  party:[{name:helper.name,role:'recovery lead'},{name:'SEAL-1',role:'manifest inspector'},
+   {name:'SHIP-1',role:'Headquarters dispatcher'}],
+  rendezvous:{needSignal:{who:m.carrier,planetId:rendezvous,need:'exact manifest '+m.id,tick:tickNow()},
+   carrierSignal:{who:helper.name,planetId:helper.planet,carrying:'tracking clues',tick:tickNow()},
+   meetingPlanet:rendezvous}});
+ inc.journeyId=r.journey&&r.journey.id;inc.state=r.journey?'recovering':'diverted';
+ inc.blocker=r.journey?r.journey.blocker:r.reason;escSave();
+ return {ok:true,incident:inc,journey:r.journey,text:'Cargo tracked. '+(r.text||r.reason)}}
+function escRecoverCargo(j,a){
+ var inc=escState().incidents.filter(function(x){return x.id===j.incidentId})[0];
+ var m=inc&&X.physics.manifests.filter(function(x){return x.id===inc.manifestId})[0];
+ if(!inc||!m||m.state!=='diverted')return escBlockJourney(j,
+  'exact diverted manifest is not at the recorded checkpoint; no duplicate was made','work');
+ if(inc.difficulty.label==='hard'&&['SEAL-1','SHIP-1','ROUTE-1'].indexOf(a.name)<0)
+  return escBlockJourney(j,'hard recovery needs SEAL-1, SHIP-1 or ROUTE-1 custody skill and inspection','work');
+ m.state='recovered_escort';m.custody=a.name+' recovery custody';
+ var lot=X.physics.lots.filter(function(x){return x.id===m.objectId})[0];
+ if(lot)lot.holder='recovery:'+a.id;
+ inc.inspection={by:a.name,tick:tickNow(),manifestId:m.id,objectId:m.objectId,
+  result:'exact manifest and object match; no contents or value invented'};
+ if(typeof physSave==='function')physSave();
+ j.evidence={incidentId:inc.id,manifestId:m.id,inspection:inc.inspection};
+ return escJourneyReturnOrComplete(j,a,a.name+' tracked the clues, inspected exact manifest '+
+  m.id+' and recovered the same conserved cargo without combat or duplication.')}
+function escIncidentTick(){
+ var s=escState();
+ if(tickNow()<ESC_CFG.incidentFirstTick||tickNow()%500!==0)return null;
+ if(s.lastIncidentTick!=null&&tickNow()-s.lastIncidentTick<ESC_CFG.incidentCooldownTicks)return null;
+ if(s.incidents.some(function(x){return ['diverted','recovering','held_for_review'].indexOf(x.state)>-1}))return null;
+ var rows=(((X.physics||{}).manifests)||[]).filter(function(m){
+  var c=escAgent(m.carrier);return m.state==='aboard'&&c&&c.status!=='traveling'&&
+   ['resource','universe','research'].indexOf(escCargoClass(m))>-1});
+ if(!rows.length)return null;
+ var m=rows[parseInt(escHash(tickNow()+'|'+rows.map(function(x){return x.id}).join(',')),16)%rows.length];
+ if(parseInt(escHash(m.id+'|'+tickNow()),16)%6!==0)return null;
+ return escCargoIncident(m.id,{})}
+function escJourneyPlan(a,stage,state,blocker,spec,source,jobId){
+ var route=spec.to===a.planet?'stay on '+WORLD_NAME(a.planet)+' and work':
+  'get ready at '+WORLD_NAME(a.planet)+' for '+ESC_CFG.prepareTicks+' ticks, board a tracked ship, fly about '+
+  escRouteTicks(a.planet,spec.to)+' ticks to '+WORLD_NAME(spec.to)+' for ◉'+escRouteCost(a.planet,spec.to)+
+  ' and fuel '+(typeof fuelCost==='function'?fuelCost(a.planet,spec.to,a):0)+', arrive, then find the recorded piece';
+ return escPlanMake(a,{stage:stage,source:source||'journey',state:state,blocker:blocker,jobId:jobId||spec.jobId,
+  next:route+'. '+spec.reason+' Ship, fuel, rest, goodwill, treasury and custody gates can still refuse departure.',
+  action:{kind:'journey',spec:spec},
+  actionText:'Escalate '+a.name+'. This records one physical journey: '+route+'. '+spec.reason+
+   ' No teleport or fake presence.'})}
+function escHelpPlan(a,stage,state,blocker,need,source){
+ return escPlanMake(a,{stage:stage,source:source||'help',state:state,blocker:blocker,jobId:need.jobId,
+  next:'contact Headquarters through the chain with the exact need, job, location, urgency and what was tried. ATLAS and SHIP-1 may assign a helper, tool, supply route, ship, training, repair or inspection, or answer with the exact gate.',
+  action:{kind:'help',need:need},
+  actionText:'Escalate '+a.name+'. This contacts Headquarters once for: '+need.need+
+   ' A helper must physically prepare and travel; routine authority only.'})}
+function escJourneyStatePlan(a,j){
+ var f=escFlight(a),eta=f?Math.max(0,Math.ceil((f.needTicks||0)*(1-(f.progress||0)))):null;
+ var stage=j.kind==='material'?'process':j.kind==='assignment'?'arrive':
+  j.kind==='cargo_recovery'?'fulfill':j.kind==='training'?'process':'gather';
+ var state=j.id+' '+(j.quest?'quest ':'journey ')+j.state.replace(/_/g,' ')+
+  ': '+WORLD_NAME(j.from)+' → '+WORLD_NAME(j.to)+
+  (j.shipId?', ship '+j.shipId:'')+', pilot '+j.pilot+
+  (eta!=null?', '+eta+' ticks left':j.state==='preparing'?', preparation until tick '+j.readyTick:'')+
+  '. '+j.reason+(j.rendezvous?' Need signal and carrier signal meet on '+
+   WORLD_NAME(j.rendezvous.meetingPlanet)+'.':'');
+ return escPlanMake(a,{stage:stage,source:'journey',state:state,stateKey:j.id+'|'+j.state+'|'+j.leg,
+  blocker:j.blocker,jobId:j.jobId,journeyId:j.id,helpId:j.helpId,etaTicks:eta,
+  next:j.state==='blocked'?'clear the exact preparation, work or rendezvous blocker; bounded retry tick '+j.nextTryTick+'.':
+   j.state==='traveling'?'arrive by the recorded flight, then find the tool, input, person or work point.':
+   j.state==='arrived'?'do the recorded work or custody handoff on the next tick.':
+   'finish visible preparation, board only if every gate passes, then travel.',
+  action:{kind:'refuse'},
+  actionText:'Escalate '+a.name+'. The journey is already recorded once and will not duplicate. '+
+   (j.blocker?'Exact blocker: '+j.blocker+'.':'Current state: '+j.state+'.')})}
+function escFactoryPlan(a,asn){
+ var t=escTicket(asn.ticketId);
+ if(!t)return escPlanMake(a,{stage:'arrive',source:'factory',state:'assignment '+asn.id+' has no ticket record',
+  blocker:'ticket record missing',next:'Headquarters must repair the recorded assignment; nobody travels on a broken reference.',
+  action:{kind:'refuse'}});
+ var client=escClientTicket(t),cur=null,blockers=[];
+ try{cur=typeof syncJob==='function'?syncJob(t):null}catch(e){}
+ try{blockers=typeof facOpenBlockers==='function'?facOpenBlockers(t.id):[]}catch(e){}
+ var step=cur?cur.stepId:(t.heartbeat?'heartbeat':asn.stepId||t.state);
+ var stage=/make|heartbeat/.test(step)?'build':/proof|test|package/.test(step)?'fulfill':'gather';
+ var safeBlocker=blockers.length?(client?
+   blockers.map(function(b){return b.type.replace(/_/g,' ')+' owned by '+b.owner}).join('; '):
+   blockers.map(function(b){return escClean(b.missing,180)}).join('; ')):
+  (t.blockers&&t.blockers.length?(client?'recorded client ticket gate':escClean(t.blockers.join('; '),300)):null);
+ var base=(t.heartbeat?'Heartbeat job ':'Factory job ')+t.id+', '+asn.role+' at '+
+  (asn.workstation||'recorded workstation')+', step '+String(step).replace(/_/g,' ')+
+  ', assignment '+asn.state.replace(/_/g,' ')+(client?'. Ticket code only; private client detail hidden':'')+'.';
+ var dest=asn.destination||t.planetId;
+ if(asn.state==='resting'||escNeedsRest(a))return escPlanMake(a,{stage:stage,source:'factory',
+  state:base+' Resting or recovery due.',blocker:'rest first: energy '+Math.round(a.energy||0)+
+  ', strain '+Math.round(a.strain||0),jobId:t.id,next:'recover; the assignment and evidence stay exactly recorded.',
+  action:{kind:'refuse'}});
+ if(t.recipeId==='escalation_router'&&typeof l1Status==='function'){
+  var ls=l1Status(t);
+  if(ls.state==='ready_to_make'&&a.name==='GUARD-1'&&a.planet===dest)
+   return escPlanMake(a,{stage:'build',source:'factory',state:base+' Exact rules approved.',
+    blocker:null,jobId:t.id,next:'GUARD-1 makes the four deterministic draft files once. STAGE-1 still tests independently.',
+    action:{kind:'line1_make',ticketId:t.id},
+    actionText:'Escalate GUARD-1. Make the four exact Line #1 draft files for '+t.id+
+     ' from the approved hash. No test pass, buyer-ready claim or sale.'});
+  if(ls.state==='awaiting_test'&&a.name==='STAGE-1')
+   return escPlanMake(a,{stage:'fulfill',source:'factory',state:base+' Exact files wait for independent tests.',
+    blocker:null,jobId:t.id,next:'STAGE-1 runs the executable exact-hash tests by recorded relay. Maker and checker stay different.',
+    action:{kind:'line1_test',ticketId:t.id},
+    actionText:'Escalate STAGE-1. Independently test exact draft files for '+t.id+
+     '. Final release, rights, price and storefront gates remain.'});
+  if(['awaiting_rules','awaiting_johntrail_rules_approval','tested_draft','hard_blocked','file_drift'].indexOf(ls.state)>-1)
+   return escPlanMake(a,{stage:stage,source:'factory',state:base,
+    blocker:client?'recorded client ticket gate: '+ls.state.replace(/_/g,' '):escClean(ls.blocker,320),
+    jobId:t.id,next:client?'the named owner clears the ticket gate; private detail stays inside the ticket.':ls.next,
+    action:{kind:'refuse'}})}
+ if(a.planet!==dest&&asn.state!=='waiting')
+  return escJourneyPlan(a,'arrive',base,safeBlocker,
+   {kind:'assignment',assignmentId:asn.id,jobId:t.id,to:dest,
+    needKey:'assignment|'+asn.id,reason:'Travel to the recorded workstation for '+t.id+'.',
+    party:[{name:a.name,role:asn.role},{name:'ATLAS',role:'command'}]},'factory',t.id);
+ var toolId=(t.toolIds||[]).filter(function(id){return typeof cdeToolById==='function'&&cdeToolById(id)})[0];
+ if(toolId&&a.name===t.makerAgentId){
+  var tool=cdeToolState(toolId);
+  if(tool.status!=='REAL')return escPlanMake(a,{stage:stage,source:'factory',state:base,
+   blocker:toolId+' is '+tool.status+': '+tool.limit,jobId:t.id,
+   next:'wait for the real external or missing executor; no placeholder is manufactured.',action:{kind:'refuse'}});
+  if(!(tool.state==='borrowed'&&tool.holder===a.name)){
+   if(!cdeLicensed(toolId,a.name))
+    return escJourneyPlan(a,'process',base,a.name+' has no '+toolId+' training proof',
+     {kind:'training',quest:true,toolId:toolId,jobId:t.id,to:tool.homePlanetId,
+      returnTo:a.planet===tool.homePlanetId?null:a.planet,needKey:'training|'+t.id+'|'+a.name+'|'+toolId,
+      reason:'Supervised '+toolId+' practice and sample test for '+t.id+'.'},'factory',t.id);
+   if(tool.state==='borrowed'||tool.state==='repair')
+    return escHelpPlan(a,'gather',base,toolId+' is '+tool.state+' with '+(tool.holder||'repair custody'),
+     {kind:'tool',toolId:toolId,jobId:t.id,need:'Recorded tool '+toolId+' for '+t.id+'.',
+      tried:'Checked custody, training and ticket gates.'},'factory');
+   if(a.planet!==tool.homePlanetId)
+    return escJourneyPlan(a,'gather',base,toolId+' is home on '+WORLD_NAME(tool.homePlanetId),
+     {kind:'tool_borrow',toolId:toolId,jobId:t.id,to:tool.homePlanetId,returnTo:a.planet,
+      needKey:'tool|'+t.id+'|'+toolId,reason:'Find, borrow and escort '+toolId+' back to '+t.id+'.',
+      rendezvous:{needSignal:{who:a.name,planetId:a.planet,need:toolId,tick:tickNow()},
+       carrierSignal:{who:a.name,planetId:a.planet,carrying:'not yet',tick:tickNow()},meetingPlanet:a.planet}},
+     'factory',t.id);
+   return escPlanMake(a,{stage:'gather',source:'factory',state:base,blocker:null,jobId:t.id,
+    next:'borrow '+toolId+' here under one recorded custody, then work under the ticket gates.',
+    action:{kind:'tool_borrow',toolId:toolId,ticketId:t.id},
+    actionText:'Escalate '+a.name+'. Borrow '+toolId+' on '+WORLD_NAME(a.planet)+' for '+t.id+'.'})}}
+ if(t.heartbeat&&t.state==='awaiting_tool'&&typeof uhCrewReady==='function'&&uhCrewReady(t).ready&&
+    X.factory.heartbeat&&X.factory.heartbeat.orders&&!X.factory.heartbeat.paused&&!X.factory.heartbeat.killed)
+  return escPlanMake(a,{stage:'build',source:'heartbeat',state:base+' Crew is physically ready.',
+   blocker:null,jobId:t.id,next:'run the approved deterministic Heartbeat executor and independent checker once.',
+   action:{kind:'heartbeat_finish',ticketId:t.id},
+   actionText:'Escalate '+a.name+'. Finish approved Heartbeat job '+t.id+
+    ' through its existing tool, maker, checker and shelf gates.'});
+ return escPlanMake(a,{stage:stage,source:t.heartbeat?'heartbeat':'factory',state:base,
+  blocker:safeBlocker||'recorded evidence, executor, rights, test or owner gate has not cleared',
+  jobId:t.id,next:client?'the named ticket owner clears the recorded gate; ambient ticks do not advance the client job.':
+   ((blockers[0]&&blockers[0].nextAction)||'wait for the named evidence or executor; presence is not progress.'),
+  action:{kind:'refuse'}})}
+function escLogisticsJobs(){
+ if(ESC_PANEL.logTick===tickNow()&&ESC_PANEL.logJobs)return ESC_PANEL.logJobs;
+ try{ESC_PANEL.logJobs=X.physics&&X.physics.migrated&&typeof logisticsEnsureJobs==='function'?logisticsEnsureJobs():[]}catch(e){ESC_PANEL.logJobs=[]}
+ ESC_PANEL.logTick=tickNow();return ESC_PANEL.logJobs}
+function escDomain(a){
+ try{var ch=typeof uhCharter==='function'&&uhCharter(a.planet);
+  if(ch)return ch.domain+' — '+ch.why}catch(e){}
+ var c=craftFor(a.planet);return c?c.label:'sealed Dropworld custody'}
+
+function escGuardBoost(cls,origin,destination){
+ return escState().incidents.filter(function(x){return x.class===cls&&
+  (x.state==='recovered'||x.state==='held_for_review')&&
+  (x.origin===origin||x.destination===destination)}).length?1:0}
+function escGuardLevel(cls,origin,destination,opts){
+ opts=opts||{};var client=cls==='client'||cls==='private_sealed';
+ var route=(origin&&destination&&origin!==destination)?escRouteTicks(origin,destination):0;
+ var boost=escGuardBoost(cls,origin,destination);
+ var ships=client?4:cls==='research'?2:1;
+ if(route>25)ships+=1;if((opts.mass||0)>20||(opts.bytes||0)>4*1024*1024)ships+=1;
+ ships=Math.min(12,ships+boost);
+ var g={class:cls,level:client?'GUARD 3 — CLIENT':ships>=3?'GUARD 2 — ESCORTED':'GUARD 1 — ROUTINE',
+  seal:client?'🟡🔒 gold seal':cls==='research'?'🟣 research mark':cls==='universe'?'🔵 universe mark':'⚪ resource mark',
+  escortShips:ships,soldiers:ships*10,
+  formation:{lead:Math.min(1,ships),flank:Math.max(0,ships-2),rear:ships>1?1:0},
+  twoPersonCustody:client,supervisor:client||ships>=3,echoInspection:client,
+  checkpoints:client?['departure seal','Echo checkpoint','receiver + local inspector','escort return']:
+   ['departure','receiver handoff'],exactHashes:true,incidentBoost:boost,
+  limit:'Formation only where recorded escort capacity allows. Client cargo waits rather than traveling exposed. No combat or harm.'};
+ g.speech=g.level+', '+g.seal+', '+ships+' escort ships (lead '+g.formation.lead+', flank '+
+  g.formation.flank+', rear '+g.formation.rear+'), '+g.soldiers+' aggregate Soldiers'+
+  (client?', two-person custody, named supervisor, Ace Echo inspection and checkpoints, exact hashes':'')+
+  (boost?', raised after a recorded incident on this route':'')+'. '+g.limit;
+ return g}
+function escClientCargoBlocker(a){
+ if(!X.factory||typeof bpCargoClass!=='function')return null;
+ var tr=(X.factory.transports||[]).filter(function(x){
+  return (x.carrier===a.name||x.pilot===a.name)&&x.shipOrRelay!=='relay'&&
+   ['reserved','queued_for_ship','blocked','forming'].indexOf(x.state)>-1&&
+   bpCargoClass(x)==='client'})[0];
+ if(!tr)return null;
+ var ops=typeof bpOps==='function'?bpOps():{convoys:[]};
+ var c=ops.convoys.filter(function(x){return x.transportId===tr.id&&
+  ['forming','en_route'].indexOf(x.state)>-1})[0];
+ var declared=false;try{declared=typeof bpDeclaration==='function'&&!!bpDeclaration(tr)}catch(e){}
+ if(c&&declared&&tr.seal&&c.commanderAccepted)return null;
+ var g=escGuardLevel('client',tr.origin,tr.destination,{});
+ return 'client cargo '+tr.ticketId+' is more guarded and waits exposed travel: '+g.speech+
+  ' Missing: '+[!declared&&'maker declaration',!tr.seal&&'clean two-person inspection and recorder seal',
+  !c&&'recorded convoy capacity',c&&!c.commanderAccepted&&'convoy commander acceptance'].filter(Boolean).join(', ')}
+function escSupplyJobFor(a){
+ var jobs=escLogisticsJobs().filter(function(j){
+  return ['planned','blocked','aboard','repositioning'].indexOf(j.state)>-1});
+ return jobs.filter(function(j){return j.carrier===a.name})[0]||
+  (a.blocked&&jobs.filter(function(j){return j.destination===a.planet})[0])||
+  jobs.filter(function(j){return j.owner===a.name})[0]||null}
+function escSupplyPlan(a,j){
+ var name=j.resource;try{name=supplyResourceName(j.economy,j.resource)}catch(e){}
+ var guard=escGuardLevel('resource',j.source||a.planet,j.destination,{mass:j.quantity});
+ var state='Conserved supply '+j.id+': '+j.quantity+' '+name+' for '+WORLD_NAME(j.destination)+
+  ', '+j.state+', owner '+j.owner+(j.carrier?', carrier '+j.carrier:'')+
+  (j.source?', source '+WORLD_NAME(j.source):'')+(j.shipId?', ship '+j.shipId:'')+
+  (j.manifestId?', manifest '+j.manifestId:'')+'. '+guard.speech;
+ if(['aboard','repositioning'].indexOf(j.state)>-1)
+  return escPlanMake(a,{stage:'fulfill',source:'logistics',state:state,stateKey:j.id+'|'+j.state,
+   blocker:null,jobId:j.id,next:j.nextAction+' Delivery only on recorded arrival.',
+   action:{kind:'refuse'},actionText:'Escalate '+a.name+'. Supply route '+j.id+
+    ' is already recorded once; this refuses a duplicate dispatch.'});
+ if(tickNow()<(j.nextTryTick||0))
+  return escPlanMake(a,{stage:'gather',source:'logistics',state:state,stateKey:j.id+'|'+j.state+'|'+j.nextTryTick,
+   blocker:(j.blocker||'bounded supply backoff')+'; next try tick '+j.nextTryTick,jobId:j.id,
+   next:j.nextAction,action:{kind:'refuse'}});
+ if(a.name===j.owner)
+  return escPlanMake(a,{stage:'gather',source:'logistics',state:state,stateKey:j.id+'|'+j.state+'|due',
+   blocker:j.blocker,jobId:j.id,
+   next:'try one conserved logistics launch: exact stock, healthy carrier, tracked ship, fuel, routine cap and manifest, or the exact blocker.',
+   action:{kind:'logistics_launch',logisticsId:j.id},
+   actionText:'Escalate '+a.name+'. Attempt conserved supply route '+j.id+' once. No stock is minted and no duplicate lot is made.'});
+ return escHelpPlan(a,'gather',state,j.blocker||name+' shortage on '+WORLD_NAME(a.planet),
+  {kind:'supply',logisticsId:j.id,jobId:j.id,need:'Conserved '+name+' supply route '+j.id+' to '+WORLD_NAME(j.destination)+'.',
+   tried:'Checked blocked post, logistics job, owner, carrier and backoff.',urgency:j.escalation||'routine'},'logistics')}
+function escRecordedPlan(a){
+ if(!X.factory)return null;
+ var ops=null;try{ops=typeof bpOps==='function'?bpOps():null}catch(e){}
+ if(ops){
+  var c=ops.convoys.filter(function(x){return ['forming','en_route','accepted','returning'].indexOf(x.state)>-1&&
+   [x.supervisorName||x.subCommander,x.officer,x.carrier].indexOf(a.name)>-1})[0];
+  if(c){var g=escGuardLevel(c.class,c.origin,c.destination,{});
+   return escPlanMake(a,{stage:'fulfill',source:'convoy',
+    state:'Recorded convoy '+c.id+' for '+(c.ticketId||'cargo')+', '+c.state.replace(/_/g,' ')+', '+
+     WORLD_NAME(c.origin)+' → '+WORLD_NAME(c.destination)+'. '+g.speech+
+     ' Recorded formation: lead '+c.formation.lead+', cargo '+c.formation.cargo+', flank '+
+     c.formation.flank+', rear '+c.formation.rear+', '+c.soldiers+' Soldiers, supervisor '+
+     (c.supervisorName||c.subCommander)+', manifest '+c.manifestHash+'.',
+    stateKey:c.id+'|'+c.state,blocker:c.class==='client'&&c.state==='forming'&&!c.commanderAccepted?
+     'client convoy waits for declaration, clean two-person inspection, recorder seal and commander acceptance':null,
+    jobId:c.ticketId,next:'follow the recorded checkpoints; custody moves only on arrival and receiver acceptance.',
+    action:{kind:'refuse'},actionText:'Escalate '+a.name+'. The convoy is already recorded once and its gates do not move on a label.'})}
+  var ins=ops.inspections.filter(function(x){return ['complete','closed','cancelled'].indexOf(x.state)<0&&
+   [x.inspector,x.recorder,x.commander,x.receiver,x.localInspector].indexOf(a.name)>-1})[0];
+  if(ins)return escPlanMake(a,{stage:'fulfill',source:'inspection',
+   state:'Ace Echo inspection '+ins.id+' for '+(ins.ticketId||ins.transportId||'recorded cargo')+', '+
+    String(ins.state).replace(/_/g,' ')+'. Ticket code only.',
+   stateKey:ins.id+'|'+ins.state,blocker:ins.blocker||'independent inspector, different recorder and commander acceptance must finish in order',
+   jobId:ins.ticketId||null,next:'finish the named inspection step; the maker never clears their own cargo.',
+   action:{kind:'refuse'}})}
+ var trainees=((X.pilotCorps||{}).trainees)||[];
+ var tr=trainees.filter(function(x){return (x.personName===a.name||x.name===a.name||x.personId===a.id)&&
+  ['awaiting_arrival','arrived','in_training'].indexOf(x.state)>-1})[0];
+ if(tr)return escPlanMake(a,{stage:'process',source:'training',
+  state:'Pilot training '+tr.id+', '+String(tr.state).replace(/_/g,' ')+' at '+(tr.stationId||'recorded station')+
+   (tr.readyTick?', ready tick '+tr.readyTick:'')+'.',
+  stateKey:tr.id+'|'+tr.state,blocker:tr.blocker||'practice, supervised job and independent test are not finished',
+  next:'finish recorded training; no instant license or competence.',action:{kind:'refuse'}});
+ if(typeof cdeLibrary==='function'){
+  var l=cdeLibrary(),held=Object.keys(l.custody).filter(function(id){
+   return l.custody[id].holder===a.name&&l.custody[id].state==='borrowed'})[0];
+  if(held){var tool=cdeToolById(held);
+   if(a.planet===tool.homePlanetId)return escPlanMake(a,{stage:'gather',source:'tool',
+    state:a.name+' holds '+held+' with no factory assignment.',stateKey:'tool|'+held,blocker:null,
+    next:'return '+held+' home under recorded custody so the queue can move.',
+    action:{kind:'tool_return',toolId:held},
+    actionText:'Escalate '+a.name+'. Return '+held+' on '+WORLD_NAME(a.planet)+'.'});
+   return escJourneyPlan(a,'gather',a.name+' holds '+held+' away from home.',null,
+    {kind:'tool_return',toolId:held,to:tool.homePlanetId,needKey:'tool-return|'+held,
+     reason:'Escort '+held+' home to '+WORLD_NAME(tool.homePlanetId)+' and return custody.'},'tool',null)}
+  var q=l.queue.filter(function(x){return x.who===a.name})[0];
+  if(q)return escPlanMake(a,{stage:'gather',source:'tool',
+   state:a.name+' is queued for '+q.toolId+'.',stateKey:'queue|'+q.toolId,
+   blocker:q.toolId+' has one recorded custody elsewhere',jobId:q.ticketId,
+   next:'wait for return or repair; Headquarters does not duplicate the tool.',action:{kind:'refuse'}})}
+ return null}
+function escDropCard(){
+ if(!X.physics||!X.physics.migrated||typeof templateDropState!=='function')return null;
+ var st=templateDropState();if(!st)return null;
+ var caps=templateCapsules();
+ var queue=caps.filter(function(c){return ['queued','working'].indexOf(c.handling.state)>-1});
+ var ready=caps.filter(function(c){return c.handling.state==='ready'});
+ var blocked=caps.filter(function(c){return c.handling.state==='blocked'});
+ var due=queue.length&&(st.lastWorkTick==null||tickNow()-st.lastWorkTick>=TEMPLATE_DROP_CFG.workEveryTicks);
+ return {st:st,caps:caps,queue:queue,ready:ready,blocked:blocked,due:due,
+  speech:'Dropworld Sifter queue. SIFT and the named Indexer Sifters: '+queue.length+' queued or working, '+
+   ready.length+' handling ready, '+blocked.length+' blocked. '+
+   st.workers.map(function(w){return w.name+' '+(tickNow()<(w.restUntil||0)?'resting until tick '+w.restUntil:(w.current||'waiting'))}).join('; ')+
+   '. Next: '+(queue[0]?queue[0].id+' '+(queue[0].handling.next||'').replace(/_/g,' '):'no capsule waiting')+
+   '. Handling is not a voyage, product, rights clearance or Heartbeat manufacture.'}}
 function agentStage(a){
- /* returns {stage, stageIx, next} — where this agent is in the pipeline and what escalates next */
- var r=rankOf(a);
- if(a.material){ /* Material Builder */
-  if(materialCount(a.material)<1)return {stage:'process',stageIx:2,next:'BUILD the material — '+(MATERIAL_TYPES[a.material]?MATERIAL_TYPES[a.material].name:a.material)+' is out of stock'};
-  return {stage:'build',stageIx:3,next:'HAND IT OVER — a Specialist now has the material to build a product'}}
- if(a.products&&a.products.length){
-  var made=X.products.filter(function(p){return p.agentId===a.name});
-  if(!made.length){
-   var craftPid=craftProductFor(a.planet)||a.products[0]; /* planet craft tools — the specialist builds its planet's craft */
-   var need=PRODUCT_MATERIALS[craftPid]||['shard','signal'];
-   var missing=need.filter(function(t){return materialCount(t)<1});
-   if(missing.length)return {stage:'gather',stageIx:1,next:'GATHER the resource — missing: '+missing.map(function(t){return MATERIAL_TYPES[t].name}).join(' + ')};
-   return {stage:'build',stageIx:3,next:'BUILD the product — materials are in stock, make '+((DUAL_PRODUCTS.filter(function(x){return x.id===craftPid})[0]||{}).name||craftPid)}}
+ if(!a)return {stage:'arrive',stageIx:0,state:'No named agent.',blocker:'agent missing',next:'No recorded step.',action:{kind:'refuse'}};
+ var j=X.factory?escActiveJourney(a.name):null;
+ if(j)return escJourneyStatePlan(a,j);
+ var f=escFlight(a);
+ if(f){var eta=Math.max(0,Math.ceil((f.needTicks||0)*(1-(f.progress||0))));
+  return escPlanMake(a,{stage:'arrive',source:'travel',
+   state:'Traveling '+WORLD_NAME(f.from)+' → '+WORLD_NAME(f.to)+', '+Math.round((f.progress||0)*100)+
+    ' percent, '+eta+' ticks left'+(f.factoryTicketId?', job '+f.factoryTicketId:'')+
+    (f.presenceReason?'. Reason: '+escClean(f.presenceReason,200):'. Legacy flight reason is not recorded')+'.',
+   stateKey:'flight|'+f.from+'|'+f.to,blocker:null,jobId:f.factoryTicketId||null,etaTicks:eta,
+   next:'arrive by the recorded flight. Travel is not job progress.',action:{kind:'refuse'},
+   actionText:'Escalate '+a.name+'. They are already flying once; this refuses a duplicate ship.'})}
+ if(a.status==='queued')return escPlanMake(a,{stage:'arrive',source:'travel',
+  state:'Queued at '+WORLD_NAME(a.planet)+(a.pendingTravelTo?' for '+WORLD_NAME(a.pendingTravelTo):'')+'.',
+  stateKey:'queued|'+a.pendingTravelTo,blocker:'ship unavailable: all '+OC.state.ships+' core flight slots are flying',
+  next:'wait for a recorded flight to arrive; queued waiting is rest, not strain.',action:{kind:'refuse'}});
+ if(a.status==='resting'||escNeedsRest(a)){
+  var resting=a.status==='resting';
+  return escPlanMake(a,{stage:'arrive',source:'recovery',
+   state:(resting?'Resting':'Recovery due')+' on '+WORLD_NAME(a.planet)+': energy '+Math.round(a.energy||0)+
+    ', strain '+Math.round(a.strain||0)+', duty '+(a.dutyTicks||0)+'.',
+   stateKey:'rest|'+resting,blocker:'rest first until energy 80 and strain 10 or below',
+   next:resting?'recover; assignments, evidence and history stay exactly recorded.':'stand down into bounded rest now.',
+   action:resting?{kind:'refuse'}:{kind:'rest'},
+   actionText:resting?'Escalate '+a.name+'. They are resting; this refuses to pull them back early.':
+    'Escalate '+a.name+'. Start bounded rest now. No work, travel or competence is claimed.'})}
+ var cargoBlock=escClientCargoBlocker(a);
+ if(cargoBlock)return escPlanMake(a,{stage:'fulfill',source:'cargo_guard',
+  state:'Guarded client cargo at '+WORLD_NAME(a.planet)+'. Ticket code only; private detail hidden.',
+  stateKey:'client-guard',blocker:cargoBlock,
+  next:'form the full recorded guard or keep the cargo sealed at base. It never travels exposed.',
+  action:{kind:'refuse'}});
+ var asn=X.factory?escAssignment(a.name):null;
+ if(asn)return escFactoryPlan(a,asn);
+ if(X.factory){
+  var hb=(((X.production||{}).tickets)||[]).filter(function(t){return t.heartbeat&&
+   (t.makerAgentId===a.name||t.checkerAgentId===a.name)&&
+   ['tested_draft','cancelled','complete'].indexOf(t.state)<0})[0];
+  if(hb)return escPlanMake(a,{stage:'build',source:'heartbeat',
+   state:'Heartbeat job '+hb.id+', '+String(hb.state).replace(/_/g,' ')+', no physical assignment recorded for '+a.name+'.',
+   stateKey:hb.id+'|'+hb.state,
+   blocker:!(X.factory.heartbeat&&X.factory.heartbeat.orders)?'Heartbeat standing orders are off; Johntrail gate':
+    escClean((hb.blockers||[]).join('; ')||'physical crew, tool or executor gate has not cleared',300),
+   jobId:hb.id,next:'the approved Heartbeat manager records crew and gates; escalation starts no orders and manufactures by no label.',
+   action:{kind:'refuse'}})}
+ var _hh=X.factory?escOpenHelpFor(a.name):null;
+ if(_hh&&(_hh.state!=='blocked'||tickNow()-_hh.createdTick<300)){
+  var _hj=_hh.journeyId&&escState().journeys.filter(function(x){return x.id===_hh.journeyId})[0];
+  return escPlanMake(a,{stage:'gather',source:'headquarters',
+   state:'Headquarters '+_hh.id+' '+_hh.state+': '+_hh.need+' Chain '+_hh.chain.join(' → ')+
+    (_hh.responder?'. Responder '+_hh.responder:'')+(_hj?'. '+_hj.id+' '+_hj.state+', '+
+     WORLD_NAME(_hj.from)+' → '+WORLD_NAME(_hj.to)+(_hj.etaTick?', ETA tick '+_hj.etaTick:''):'')+'.',
+   stateKey:_hh.id+'|'+_hh.state+'|'+(_hj&&_hj.state),blocker:_hh.blocker||(_hj&&_hj.blocker),
+   jobId:_hh.jobId,helpId:_hh.id,journeyId:_hh.journeyId,
+   next:_hh.state==='blocked'?'clear the exact Headquarters blocker; a fresh request is allowed after tick '+(_hh.createdTick+300)+'.':
+    'the named helper physically prepares, travels, arrives and hands off; no duplicate dispatch.',
+   action:{kind:'refuse'},actionText:'Escalate '+a.name+'. Headquarters request '+_hh.id+
+    ' is already recorded once. '+(_hh.blocker?'Exact blocker: '+_hh.blocker+'.':'No duplicate dispatch.')})}
+ if(_hh&&_hh.state==='blocked'){_hh.state='expired';escSave()}
+ var sj=X.physics?escSupplyJobFor(a):null;
+ if(sj&&(a.blocked||sj.carrier===a.name||sj.owner===a.name))return escSupplyPlan(a,sj);
+ if(a.blocked)return escHelpPlan(a,'gather','Blocked at post on '+WORLD_NAME(a.planet)+': '+escClean(a.task||'supply shortage',220)+'.',
+  'recorded input is missing and no conserved logistics job is current',
+  {kind:'assignment',need:'A real recorded assignment or supply route for '+a.name+' on '+WORLD_NAME(a.planet)+'.',
+   tried:'Checked post, supply jobs, rest and assignments.'},'blocked');
+ var drop=escDropCard();
+ if(a.name==='SEAL-1'&&drop&&drop.queue.length){
+  if(drop.due)return escPlanMake(a,{stage:'process',source:'dropworld',
+   state:drop.speech,stateKey:'sifter|'+drop.queue.length+'|'+drop.st.lastWorkTick,blocker:null,
+   next:'supervise one bounded Sifter cadence: two resident workers, recorded steps and rest caps.',
+   action:{kind:'sifter_tick'},
+   actionText:'Escalate SEAL-1. Run one due Dropworld Sifter cadence only. No voyage, product or rights claim.'});
+  return escPlanMake(a,{stage:'process',source:'dropworld',state:drop.speech,
+   stateKey:'sifter-wait|'+drop.st.lastWorkTick,
+   blocker:'Sifter cadence not due until tick '+((drop.st.lastWorkTick||0)+TEMPLATE_DROP_CFG.workEveryTicks),
+   next:'wait for the bounded cadence; spam taps do not speed custody work.',action:{kind:'refuse'}})}
+ var rec=escRecordedPlan(a);if(rec)return rec;
+ if(a.name==='ATLAS'){
+  var s=escState(),open=s.help.filter(function(h){return ['open','blocked'].indexOf(h.state)>-1})[0];
+  var inc=s.incidents.filter(function(x){return ['diverted','recovering','held_for_review'].indexOf(x.state)>-1})[0];
+  if(open||inc)return escPlanMake(a,{stage:'arrive',source:'headquarters',
+   state:'Command HQ: '+(open?'help '+open.id+' '+open.state+' — '+open.need:'')+
+    (inc?' Cargo '+inc.id+' '+inc.state.replace(/_/g,' ')+', '+escGuardLevel(inc.class,inc.origin,inc.destination,{}).speech:''),
+   stateKey:'hq|'+(open&&open.id)+'|'+(inc&&inc.id),
+   blocker:(open&&open.blocker)||(inc&&inc.blocker)||'named responders and gates must finish the recorded route',
+   helpId:open&&open.id,next:'dispatch stays routine and recorded; big, client, private and spending gates wait for Johntrail.',
+   action:{kind:'refuse'}});
+  return escPlanMake(a,{stage:'arrive',source:'headquarters',
+   state:'Command HQ on '+WORLD_NAME(a.planet)+'. No open help, cargo incident or routine order is recorded.',
+   stateKey:'hq-clear',blocker:'no real recorded routine order; Headquarters invents no fleet motion',
+   next:'wait for a recorded need or Johntrail order. Ambient dots are not a dispatch.',action:{kind:'refuse'}})}
+ if(a.material){
+  var mt=MATERIAL_TYPES[a.material],need=typeof refineCost==='function'?refineCost(a.material):[];
+  if(materialCount(a.material)>0)return escHelpPlan(a,'build',
+   mt.name+' stock is '+materialCount(a.material)+'. '+a.name+' is on '+WORLD_NAME(a.planet)+'.',
+   'no recorded demand or factory job is asking for another '+mt.name,
+   {kind:'assignment',need:'A real recorded job or bounded quest for '+a.name+'; material stock already exists.',
+    tried:'Checked stock, assignments, supply, tools and rest.'},'material');
+  var local=need.every(function(r){return planetRes(a.planet)[r]>=5});
+  if(local)return escPlanMake(a,{stage:'process',source:'material',
+   state:mt.name+' is out of stock. Exact inputs are here: '+need.join(' + ')+', 5 each.',
+   stateKey:'material-local|'+a.material,blocker:null,
+   next:'stay here and refine one conserved '+mt.name+' from exact planet stock.',
+   action:{kind:'material',material:a.material},
+   actionText:'Escalate '+a.name+'. Refine one '+mt.name+' here, deducting 5 each of '+need.join(' and ')+'.'});
+  var pid=escMaterialPlanet(a.material,a.planet);
+  if(pid)return escJourneyPlan(a,'process',mt.name+' is out of stock and '+WORLD_NAME(a.planet)+' lacks exact inputs.',
+   'inputs are on '+WORLD_NAME(pid.id),
+   {kind:'material',material:a.material,to:pid.id,needKey:'material|'+a.name+'|'+a.material,
+    reason:'Travel to exact conserved inputs and refine one '+mt.name+'.'},'material',null);
+  return escPlanMake(a,{stage:'process',source:'material',state:mt.name+' is out of stock.',
+   stateKey:'material-none',blocker:'no planet has 5 each of '+need.join(' + ')+'; stock is not minted',
+   next:'wait for recorded extraction or supply. Waiting creates nothing.',action:{kind:'refuse'}})}
+ var craft=craftFor(a.planet);
+ if((a.products&&a.products.length)||(craft&&craft.seedOnly&&(craft.specialists||[]).indexOf(a.name)>-1)){
+  if(craft&&craft.seedOnly)return escPlanMake(a,{stage:'build',source:'product',
+   state:WORLD_NAME(a.planet)+' is seed only: '+craft.label+'.',stateKey:'seed-only',
+   blocker:'real human or external files and a recorded bench test are missing',
+   next:'keep the packet checklist honest; no geometry, product or buyer-ready claim is made here.',
+   action:{kind:'refuse'}});
+  var made=(X.products||[]).filter(function(p){return p.agentId===a.name});
   var unproven=made.filter(function(p){return truthReadiness(p).state!=='buyer_ready'});
-  if(unproven.length)return {stage:'fulfill',stageIx:4,next:'PROVE "'+unproven[0].title+'" — Truth Gate '+truthReadiness(unproven[0]).state+'; missing '+truthReadiness(unproven[0]).missing.join('; ')};
-  var sold=made.filter(function(p){return p.status==='sold'});
-  if(sold.length)return {stage:'harvest',stageIx:6,next:'HARVEST — buyer-ready "'+sold[0].title+'" moved in the simulation; real sale still needs a recorded marketplace order'};
-  var listed=made.filter(function(p){return p.status==='listed'});
-  if(listed.length)return {stage:'trade',stageIx:5,next:'TRADE "'+listed[0].title+'" — buyer-ready and listed'};
-  return {stage:'fulfill',stageIx:4,next:'OWNER LISTING — "'+made[0].title+'" is buyer-ready but not listed'}}
- if(r.label==='COMMANDER')return {stage:'arrive',stageIx:0,next:'DIRECT — dispatch the fleet and point a Specialist at a product'};
+  if(unproven.length){var tr2=truthReadiness(unproven[0]);
+   return escPlanMake(a,{stage:'fulfill',source:'product',
+    state:'Existing draft "'+escClean(unproven[0].title,90)+'", Truth Gate '+tr2.state+'.',
+    stateKey:'draft|'+unproven[0].id+'|'+tr2.state,
+    blocker:'PROVE "'+escClean(unproven[0].title,90)+'" first; missing '+tr2.missing.slice(0,4).join('; '),
+    next:'clear exact files, independent tests, rights and owner gates. No second placeholder is manufactured.',
+    action:{kind:'refuse'}})}
+  if(made.length){var listed=made.filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'});
+   return escPlanMake(a,{stage:listed.length?'trade':'fulfill',source:'product',
+    state:listed.length?'Buyer-ready listed package is recorded.':'Buyer-ready package is not listed.',
+    stateKey:'ready|'+made[0].id,blocker:listed.length?'a real recorded marketplace order is required; simulation trade is not a sale':
+     'Johntrail listing, price, license and storefront gates',
+    next:'owner and marketplace evidence decide the next step.',action:{kind:'refuse'}})}
+  var cp=craftProductFor(a.planet);
+  if(!cp){var home=SHIM_PLANETS.filter(function(p){var c=craftFor(p.id);
+     return c&&(c.products||[]).indexOf(a.products[0])>-1})[0];
+   if(home)return escJourneyPlan(a,'arrive','No craft bench for '+a.name+' on '+WORLD_NAME(a.planet)+'.',
+    'recorded craft planet is '+WORLD_NAME(home.id),
+    {kind:'help_arrive',to:home.id,needKey:'craft-planet|'+a.name,
+     reason:'Travel to the recorded craft planet before any draft work.'},'product',null);
+   return escPlanMake(a,{stage:'build',source:'product',state:'No recorded craft bench.',
+    blocker:'planet craft mapping missing',next:'Headquarters must record a real bench first.',action:{kind:'refuse'}})}
+  var mats=PRODUCT_MATERIALS[cp]||['shard','signal'];
+  var missing=mats.filter(function(t){return materialCount(t)<1});
+  if(missing.length)return escHelpPlan(a,'gather',
+   'Craft '+cp+' on '+WORLD_NAME(a.planet)+' needs '+mats.map(function(t){return MATERIAL_TYPES[t].name}).join(' + ')+'.',
+   'missing '+missing.map(function(t){return MATERIAL_TYPES[t].name}).join(' + '),
+   {kind:'material',material:missing[0],
+    need:'One conserved '+MATERIAL_TYPES[missing[0]].name+' escorted to '+a.name+' for the recorded craft bench.',
+    tried:'Checked material stock, rest, assignments and tools.'},'product');
+  return escPlanMake(a,{stage:'build',source:'product',
+   state:'Exact materials are in stock for one local '+cp+' draft on '+WORLD_NAME(a.planet)+'.',
+   stateKey:'craft|'+cp+'|'+mats.map(materialCount).join(','),blocker:null,
+   next:'make one local-only unverified draft and consume the exact material seeds. No external AI call, test pass, rights, demand, listing or sale.',
+   action:{kind:'craft',planetId:a.planet,productId:cp,materials:mats},
+   actionText:'Escalate '+a.name+'. Make one local-only unverified '+cp+' draft here and consume '+
+    mats.map(function(t){return MATERIAL_TYPES[t].name}).join(' and ')+'. Then the Truth Gate holds it.'})}
  if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
-  var open=X.products.filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'});
-  if(open.length)return {stage:'fulfill',stageIx:4,next:a.job.toUpperCase()+' "'+open[0].title+'" — fulfill it so it can trade'};
-  return {stage:'gather',stageIx:1,next:'WAIT FOR WORK — no buyer-ready listed product to fulfill yet'}}
- if(!a.completed)return {stage:'arrive',stageIx:0,next:'GATHER — new on '+WORLD_NAME(a.planet)+', take its first resource'};
- return {stage:'gather',stageIx:1,next:'GATHER — take the next resource from '+WORLD_NAME(a.planet)}}
-function escalateAgent(a){
- var st=agentStage(a);
- if(a.material){buildMaterial(a.material,a.name);log('sys','⬆ '+a.name+' escalated: PROCESS → built '+(MATERIAL_TYPES[a.material]?MATERIAL_TYPES[a.material].name:a.material));OC.feed('sys','⬆ '+a.name+' escalated — built the material, next: a Specialist builds the product');renderSuite();return}
- if(a.products&&a.products.length){
-  var made=X.products.filter(function(p){return p.agentId===a.name});
-  if(!made.length){
-   var need=PRODUCT_MATERIALS[craftProductFor(a.planet)||a.products[0]]||['shard','signal'];
-   var missing=need.filter(function(t){return materialCount(t)<1});
-   if(missing.length){missing.forEach(function(t){buildMaterial(t,a.name)});log('sys','⬆ '+a.name+' escalated: GATHER → built missing materials ('+missing.join(', ')+')');OC.feed('sys','⬆ '+a.name+' escalated — gathered the missing materials, next: build the product');renderSuite();return}
-   var cp=craftProductFor(a.planet)||a.products[0];
-   generateCraftProduct(a.planet,a.name);log('sys','⬆ '+a.name+' escalated: BUILD → making '+cp+' (craft of '+WORLD_NAME(a.planet)+')');OC.feed('sys','⬆ '+a.name+' escalated — building the product, next: fulfill it');return}
-  var unproven=made.filter(function(p){return truthReadiness(p).state!=='buyer_ready'});
-  if(unproven.length){var _tr=truthReadiness(unproven[0]);log('flag','⬆ '+a.name+' at FULFILL — "'+unproven[0].title+'" is '+_tr.state+', not listed. Missing: '+_tr.missing.join('; '));OC.feed('sys','⬆ '+a.name+' — Truth Gate held "'+unproven[0].title+'" at '+_tr.state+'. No placeholder gets listed.');renderSuite();return}
-  var listed=made.filter(function(p){return p.status==='listed'});
-  if(!listed.length){log('flag','⬆ '+a.name+' — buyer-ready but not listed; owner listing approval required.');renderSuite();return}
-  log('sys','⬆ '+a.name+' is at TRADE/HARVEST — buyer-ready product is listed');OC.feed('sys','⬆ '+a.name+' is at TRADE — buyer-ready and listed');renderSuite();return}
- if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
-  log('sys','⬆ '+a.name+' escalated: FULFILL → '+a.job+' only when a buyer-ready listed product exists');OC.feed('sys','⬆ '+a.name+' escalated — '+a.job+' in progress');renderSuite();return}
- log('sys','⬆ '+a.name+' escalated: '+st.stage.toUpperCase()+' → '+st.next);OC.feed('sys','⬆ '+a.name+' escalated — '+st.next);renderSuite()}
-function pipelineHTML(){
- var flow=PIPELINE.map(function(s,i){return '<span style="font-size:10px;color:var(--amber)">'+s.icon+' '+s.name+(i<PIPELINE.length-1?' →':'')+'</span>'}).join(' ');
- return '<div class="sect" data-speak="auto">⬆ ESCALATION PIPELINE — why they are here, and what happens next</div>'+
-  '<div class="meta">'+flow+'</div>'+
-  '<div class="meta">Every agent is on a planet for a reason. Every resource moves: taken → material → product → fulfilled → traded → harvested. Nothing sits still without a next step.</div>'+
-  OC.state.agents.map(function(a){
-   var st=agentStage(a);
-   return '<div class="card" data-pipeline="1" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
-    '<div class="meta">WHY: '+esc(agentWhy(a))+'</div>'+
-    '<div class="meta">NEXT ESCALATION: '+esc(st.next)+'</div>'+
-    '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+a.id+'" data-confirm="1" data-speak="auto">⬆ ESCALATE — do the next step</button></div>'}).join('')}
+  var open2=(X.products||[]).filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'});
+  if(!open2.length)return escHelpPlan(a,'fulfill',
+   a.job+' on '+WORLD_NAME(a.planet)+'. No buyer-ready listed product, recorded order or manifest is waiting.',
+   'no real fulfillment work; a package, shipment, key, buyer or sale is never faked',
+   {kind:'assignment',need:'A real recorded artifact, supply, tool or client-safe assignment for '+a.name+'.',
+    tried:'Checked products, manifests, supply, tools and rest.'},'fulfillment');
+  return escPlanMake(a,{stage:'fulfill',source:'fulfillment',
+   state:'Buyer-ready listed package exists, but no recorded order or manifest names '+a.name+'.',
+   stateKey:'fulfill-gate',blocker:'recorded order, custody manifest and receiver are required',
+   next:'Headquarters records the exact order before hands move.',action:{kind:'refuse'}})}
+ return escHelpPlan(a,'gather',
+  'Planet duty on '+WORLD_NAME(a.planet)+': '+escClean(escDomain(a),240)+
+   '. Ambient task: '+escClean(a.task||'local duty',160)+' (ambient, not job progress).',
+  'no factory, supply, tool, training, inspection or client-safe job is recorded',
+  {kind:'assignment',need:'A real recorded assignment or bounded quest for '+a.name+' in '+WORLD_NAME(a.planet)+' domain.',
+   tried:'Checked recovery, factory, Heartbeat, supply, Dropworld, inspections, convoys, training, tools and materials.'},'domain')}
+async function escalateAgent(a,opts){
+ opts=opts||{};
+ if(!a)return {ok:false,text:'No named agent. Nothing changed.'};
+ if(ESC_BUSY[a.id])return {ok:false,idempotent:true,text:a.name+' escalation is already running once; the double tap changed nothing.'};
+ ESC_BUSY[a.id]=true;
+ var plan=agentStage(a),result=null;
+ try{
+  if(opts.planFingerprint&&opts.planFingerprint!==plan.fingerprint)
+   result={ok:false,changedPlan:true,text:'The recorded plan changed before the confirming tap, so the old description was not executed. Now: '+plan.state+' '+(plan.blocker?'Blocker: '+plan.blocker+'.':'')+' Read the fresh card and tap again.'};
+  else{
+   var k=plan.action.kind;
+   if(k==='refuse')result={ok:false,refused:true,text:'Escalation refused for '+a.name+': '+(plan.blocker||plan.next)+' No log-only progress was claimed.'};
+   else if(k==='rest'){a.status='resting';a.blocked=false;a.dutyTicks=0;
+    a.task='Resting — bounded recovery until energy 80 and strain 10 or below';
+    result={ok:true,text:a.name+' stood down into bounded rest. Assignments and evidence stay recorded.'}}
+   else if(k==='journey'){var jr=escStartJourney(a,plan.action.spec);
+    result={ok:!!jr.journey,blocked:jr.blocked,journey:jr.journey,text:jr.text||jr.reason}}
+   else if(k==='help'){var hr=escRequestHelp(a,plan.action.need);
+    result={ok:!!hr.help,help:hr.help,text:hr.text||hr.reason}}
+   else if(k==='material'){var made=buildMaterial(plan.action.material,a.name);
+    result=made?{ok:true,record:made,text:a.name+' refined one conserved '+MATERIAL_TYPES[plan.action.material].name+' from exact planet stock.'}:
+     {ok:false,text:'Refining refused: exact inputs changed. No stock was minted.'}}
+   else if(k==='craft'){
+    var seeds={};
+    plan.action.materials.forEach(function(t){seeds[t]=(X.materials[t]||[])[0]});
+    if(plan.action.materials.some(function(t){return !seeds[t]}))
+     result={ok:false,text:'Draft refused: exact material stock changed. Nothing was manufactured.'};
+    else{
+     var p=await generateCraftProduct(plan.action.planetId,a.name,{localOnly:true});
+     if(!p||p.ok===false)result={ok:false,text:(p&&p.reason)||'Local draft executor refused. Materials stay in stock.'};
+     else{plan.action.materials.forEach(function(t){
+       X.materials[t]=(X.materials[t]||[]).filter(function(x){return x!==seeds[t]})});
+      saveMaterials();p.escalation={state:'unverified_draft',consumedSeeds:plan.action.materials.map(function(t){return t+':'+seeds[t].seed}),
+       limit:'Local-only draft. Truth Gate, rights, independent tests, owner, listing and real order still apply.'};
+      save('products');
+      result={ok:true,product:p,text:a.name+' made one local-only unverified draft "'+p.title+'" and consumed the exact material seeds. It is not buyer-ready, listed or sold.'}}}}
+   else if(k==='tool_borrow'){var br=cdeBorrow(plan.action.toolId,a.name,{ticketId:plan.action.ticketId,queue:true,why:plan.next});
+    result={ok:!!br.ok,text:br.text||br.reason}}
+   else if(k==='tool_return'){var rr=cdeReturn(plan.action.toolId,a.name,{});
+    result={ok:!!rr.ok,text:rr.text||rr.reason}}
+   else if(k==='line1_make'){var lm=l1Make(plan.action.ticketId,{});
+    result={ok:!!lm.ok,text:lm.text||lm.result||lm.reason||'Line #1 maker gate answered.'}}
+   else if(k==='line1_test'){var lt=l1Test(plan.action.ticketId,{});
+    result={ok:!!lt.ok,text:lt.text||lt.result||lt.reason||'Line #1 independent test gate answered.'}}
+   else if(k==='heartbeat_finish'){var t=escTicket(plan.action.ticketId),hf=t?uhFinish(t,{}):{ok:false,reason:'ticket missing'};
+    result={ok:!!hf.ok,text:hf.text||hf.result||hf.reason||'Heartbeat executor gate answered.'}}
+   else if(k==='logistics_launch'){
+    var lj=escLogisticsJobs().filter(function(x){return x.id===plan.action.logisticsId})[0];
+    var lr=lj?logisticsLaunch(lj):{ok:false,reason:'logistics job missing'};
+    result={ok:!!lr.ok,job:lj,text:lr.ok?'Conserved supply route '+lj.id+' is '+lj.state+' with '+(lj.carrier||lj.owner)+'. Exact lot and manifest only.':
+     'Supply launch refused: '+((lj&&lj.blocker)||lr.reason)+'.'}}
+   else if(k==='sifter_tick'){var dr=dropHandlingTick({force:true});
+    result={ok:!!dr.ok&&!!(dr.worked||[]).length,worked:dr.worked,
+     text:(dr.worked||[]).length?'One bounded Sifter cadence recorded: '+dr.worked.map(function(w){return w.by+' '+w.step.replace(/_/g,' ')+' '+w.capsuleId}).join('; ')+'.':
+      'Sifter cadence refused: '+(dr.reason||'no resident worker or capsule was due')+'.'}}
+   else result={ok:false,text:'Unknown recorded action refused. Nothing changed.'};
+  }
+  if(result&&result.text&&['journey','help'].indexOf(plan.action.kind)<0){
+   OC.feed(result.ok?'sys':'flag',(result.ok?'⬆ ':'⛔ ')+result.text);
+   log(result.ok?'sys':'flag',(result.ok?'⬆ ':'⛔ ')+result.text)}
+ }catch(e){result={ok:false,text:'Escalation stopped safely: '+escClean(e&&e.message||e,200)+'. No completion is claimed.'}}
+ finally{delete ESC_BUSY[a.id]}
+ result.plan=plan;result.freshPlan=agentStage(a);
+ try{escRefreshPanel(true)}catch(e){}
+ return result}
+function escPanelInner(){
+ var s=escState(),active=s.journeys.filter(function(j){return ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1});
+ var help=s.help.filter(function(h){return ['open','dispatched','blocked'].indexOf(h.state)>-1});
+ var inc=s.incidents.filter(function(x){return ['diverted','recovering','held_for_review'].indexOf(x.state)>-1});
+ var flow=PIPELINE.map(function(x,i){return '<span style="font-size:10px;color:var(--amber)">'+x.icon+' '+x.name+(i<PIPELINE.length-1?' →':'')+'</span>'}).join(' ');
+ var head='Escalation pipeline, updated tick '+tickNow()+'. '+active.length+' physical journeys or quests, '+
+  help.length+' Headquarters help requests, '+inc.length+' cargo incidents. One recorded truth: recovery, flights, factory, Heartbeat, supply, Dropworld, inspections, convoys, training, tools, materials and planet duty. Ambient motion is never job progress.';
+ var drop=escDropCard();
+ var cards=OC.state.agents.map(function(a){
+  var p=agentStage(a),changed=ESC_PANEL.changed[a.id];
+  return '<div class="card" data-pipeline="1" data-esc-card="'+esc(a.id)+'" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(p.speech)+'">'+
+   '<div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[p.stageIx].icon+' '+PIPELINE[p.stageIx].name+'</span></div>'+
+   '<div class="meta">WHY: '+esc(agentWhy(a))+'</div>'+
+   '<div class="meta">NOW · tick '+tickNow()+': '+esc(p.state)+'</div>'+
+   (changed?'<div class="meta">CHANGED: '+esc(changed)+'</div>':'')+
+   '<div class="meta">'+(p.blocker?'BLOCKER: '+esc(p.blocker):'BLOCKER: none recorded')+'</div>'+
+   '<div class="meta">NEXT RECORDED ACTION: '+esc(p.next)+'</div>'+
+   '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+esc(a.id)+'" data-esc-plan="'+p.fingerprint+'" data-confirm="1" data-speak="auto">⬆ ESCALATE — do the next step</button></div>'}).join('');
+ return '<div class="sect" data-speak="'+esc(head)+'">⬆ ESCALATION PIPELINE — tick '+tickNow()+' · '+active.length+' journeys · '+help.length+' HQ help · '+inc.length+' cargo</div>'+
+  '<div class="meta">'+flow+'</div><div class="meta" data-speak="'+esc(head)+'">'+esc(head)+'</div>'+
+  (inc.length?inc.map(function(x){var g=escGuardLevel(x.class,x.origin,x.destination,{});
+    var txt=x.id+', '+x.class+' cargo, '+x.state.replace(/_/g,' ')+'. '+(x.outcome||('Exact manifest '+x.manifestId+' conserved. Clues: '+x.clues.join('; ')+'. Difficulty '+(x.difficulty?x.difficulty.label+' by '+x.difficulty.basis:'recorded')+'.'))+' '+g.speech;
+    return '<div class="card" data-cargo-incident="'+esc(x.id)+'" data-speak="'+esc(txt)+'"><div class="meta">🛡️ '+esc(txt)+'</div></div>'}).join(''):'')+
+  (drop?'<div class="card" data-sifter-queue="1" data-speak="'+esc(drop.speech)+'"><div class="meta">🪣 '+esc(drop.speech)+'</div></div>':'')+cards}
+function pipelineHTML(){return '<div id="escalationPipeline">'+escPanelInner()+'</div>'}
+function escRefreshPanel(force){
+ if(typeof document==='undefined'||document.hidden)return false;
+ var el=$('escalationPipeline');if(!el)return false;
+ if(!force&&tickNow()-ESC_PANEL.lastTick<ESC_CFG.refreshTicks)return false;
+ var plans=OC.state.agents.map(agentStage);
+ var fp=escHash(plans.map(function(p){return p.fingerprint}).join('|')+'|'+
+  escState().journeys.map(function(j){return j.id+j.state}).join(','));
+ plans.forEach(function(p){var old=ESC_PANEL.stages[p.agentId];
+  var now=p.stage+'|'+(p.stateKey||p.state);
+  if(old&&old!==now)ESC_PANEL.changed[p.agentId]='stage or recorded state changed at tick '+tickNow();
+  ESC_PANEL.stages[p.agentId]=now});
+ var body=$('suiteBody'),scroll=body?body.scrollTop:null;
+ var active=document.activeElement,focusEsc=active&&active.dataset&&active.dataset.esc;
+ el.innerHTML=escPanelInner();bindPipeline();
+ if(body&&scroll!=null)body.scrollTop=scroll;
+ if(focusEsc){var b=el.querySelector('[data-esc="'+focusEsc+'"]');if(b&&b.focus)b.focus()}
+ try{reapplyArm()}catch(e){}
+ ESC_PANEL.lastTick=tickNow();ESC_PANEL.fingerprint=fp;return true}
 function bindPipeline(){
- $('suiteBody').querySelectorAll('[data-esc]').forEach(function(b){b.onclick=function(){
-  var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];if(a)escalateAgent(a)}})}
+ var root=$('escalationPipeline')||$('suiteBody');if(!root)return;
+ root.querySelectorAll('[data-esc]').forEach(function(b){
+  if(b._escBound)return;b._escBound=true;
+  b.onclick=function(e){
+   if(e)e._ocResultSpoken=true;
+   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];
+   if(!a)return;
+   return escalateAgent(a,{planFingerprint:b.dataset.escPlan}).then(function(r){
+    try{speak(r.text,null,'tap')}catch(err){}
+    return r})}})}
+function escMarkers(){
+ if(!X.factory)return [];
+ return escState().journeys.filter(function(j){
+  return ['preparing','blocked','traveling','arrived'].indexOf(j.state)>-1}).map(function(j){
+  var a=escAgent(j.agent),f=a&&escFlight(a);
+  var p1=byId[j.from],p2=byId[j.to],w1=wpos(p1),w2=wpos(p2);
+  var t=f?Math.max(0,Math.min(1,f.progress||0)):j.state==='arrived'?1:0;
+  return {kind:'escalation_journey',id:j.id,agent:j.agent,quest:j.quest,state:j.state,
+   from:j.from,to:j.to,progress:t,x:w1.x+(w2.x-w1.x)*t,y:w1.y+(w2.y-w1.y)*t,
+   route:{from:w1,to:w2},shipId:j.shipId,pilot:j.pilot,blocker:j.blocker,
+   rendezvous:j.rendezvous,etaTick:j.etaTick||null,
+   label:(j.state==='preparing'?'🧳 GETTING READY ':j.state==='blocked'?'⛔ BLOCKED ':
+    j.state==='arrived'?'🔎 ARRIVED ':'🚀 ')+j.agent,
+   speech:j.id+': '+j.agent+' '+j.state+', '+WORLD_NAME(j.from)+' to '+WORLD_NAME(j.to)+'. '+j.reason+
+    (j.blocker?' Blocker: '+j.blocker+'.':'')+
+    (j.rendezvous?' Need signal and carrier signal meet on '+WORLD_NAME(j.rendezvous.meetingPlanet)+'.':'')+
+    ' Panel and map use this same recorded journey. Ambient dots are not proof.'}})}
+
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
  return briefingHTML()+((typeof rosterJobsHTML==='function'&&X.factory)?rosterJobsHTML():'')+
@@ -3606,7 +4698,10 @@ function buttonDescribe(el){
   if(ds.qa==='xfer')return 'Handoff '+(a&&a.task?('"'+a.task+'"'):'the task')+' from '+nm+'. A prompt asks which agent receives it.';
   if(ds.qa==='refuel')return 'Refuel '+nm+' for 10 Orbitals. Fuel now '+(a?Math.round(agentFuel(a)):'unknown')+' percent.';
  }
- if(ds.esc){var ea=agentById(ds.esc);return 'Escalate '+(ea?ea.name:'the agent')+' — do the next pipeline step now.'}
+ if(ds.esc){var ea=agentById(ds.esc);if(!ea)return 'Escalate the agent. No named agent is recorded, so this will be refused.';
+  var _ep=agentStage(ea);
+  if(ds.escPlan&&ds.escPlan!==_ep.fingerprint)return 'Escalate '+ea.name+'. The recorded plan changed since this card was drawn, so the confirming tap will refuse the old description and refresh the card. Now: '+_ep.state;
+  return _ep.actionText}
  if(ds.fp)return 'Set the Commander fleet escort to '+ds.fp+' percent of the idle fleet.';
  if(ds.send){var s=SUITE.filter(function(x){return x.key===ds.send})[0];var mv=fieldValue('in-'+ds.send);
   return 'Send a message to '+(s?s.name:ds.send)+(mv?(': "'+mv+'"'):' — the message box is empty')+'.'}
@@ -3650,6 +4745,7 @@ function confirmKey(el){
  /* Stable identities for navigation and lock controls: a tick or rerender
     may rebuild the element or change nearby counts, but it is not an edit
     and it must never silently disarm the confirming tap. */
+ if(ds.esc)return 'esc|'+ds.esc+'|'+(ds.escPlan||'');
  if(ds.tab)return 'suite-tab|'+ds.tab;
  if(ds.feedAction)return 'feed|'+(ds.feedWhere||'')+'|'+ds.feedAction;
  if(el.id==='voiceBtn')return 'voiceBtn|'+(X.voiceOn?'on':'off');
@@ -5547,7 +6643,7 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
   return ok};
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
-setInterval(function(){paintUptime();try{feedSpeedTick()}catch(e){}},1000);
+setInterval(function(){paintUptime();try{feedSpeedTick()}catch(e){}try{escRefreshPanel(false)}catch(e){}},1000);
 /* ── [HIERARCHICAL MEMORY SYSTEM — Phase 1, Dec 11, 2026. The agent-side memory system — the complement to the native memory (Crew → Soldier → Officer ranks, teachTask, native memory log). Tiered memory by rank: Commander 20 slots, Sub-Commander 12, Standard Agent 8. Sub-Commander is a real promotable rank (a Commander promotes a Specialist for ◉ 10). Directives flow down the chain (Commander → Sub-Commander → Agent) and modify task selection. Pleasure Planet is the offload vault (low-priority entries only, capped). Training modules store a TrainingReceipt in receiver memory and MODIFY FUTURE BEHAVIOR — not a text note. Training entries never decay. The spine calls memoryTick() as its Step 3. Red-team spec: ~/workspace/wardroom3-red-team-hierarchical-memory.md. set_cap directives are NOT implemented (a policy, not a task — future work).] ── */
 var MEM_SLOTS={commander:20,sub_commander:12,specialist:8,worker:8};
 var VAULT_CAP_PER_ENTITY=50,VAULT_CAP_TOTAL=200;
@@ -6640,7 +7736,7 @@ function spineTick(){
  /* Step 4 — Command & Proximity Urgency Routing (Phase 2 — comms bus live) */
  try{if(window.OC7&&OC7.urgency&&OC7.urgency.tick){OC7.urgency.tick();d.steps.urgency='ok'}else{d.steps.urgency='—'}}catch(e){d.steps.urgency='ERR:'+(e&&e.message)}
  /* Step 5 — Agent Action, Fuel & Native Interaction (the v5 sim tick) */
- try{OC.simTick();d.steps.agents='ok'}catch(e){d.steps.agents='ERR:'+(e&&e.message)}
+ try{OC.simTick();try{escTick()}catch(e2){}d.steps.agents='ok'}catch(e){d.steps.agents='ERR:'+(e&&e.message)}
  try{if(typeof ppTick==='function'&&X.physicsProtocols)ppTick()}catch(e){}
  /* Slow sub-schedule — every 30th tick, after the agents act so treaties/bounties/population see the current state */
  try{if(tickNow()%30===0){spineSlow();d.steps.slow='ok'}else{d.steps.slow='—'}}catch(e){d.steps.slow='ERR:'+(e&&e.message)}
@@ -19286,7 +20382,7 @@ function bpPlanetAgentMarkers(pid){var p=byId[pid];if(!p)return [];var w=wpos(p)
    speech:a.actorId+' on '+WORLD_NAME(pid)+', '+a.role+' at '+(a.workstation||'recorded workstation')+
     ', state '+String(a.state).replace(/_/g,' ')+', job '+a.ticketId+
     '. Marker follows the recorded assignment; no fake presence, teleport or job progress.'}})}
-function bpMovementMarkers(){return {ships:bpFlightMarkers(),convoys:bpConvoyMarkers(),echo:bpEchoMarkers(),presence:bpAllPresence(),
+function bpMovementMarkers(){return {ships:bpFlightMarkers(),convoys:bpConvoyMarkers(),echo:bpEchoMarkers(),presence:bpAllPresence(),escalation:(typeof escMarkers==='function'?escMarkers():[]),
  planets:SHIM_PLANETS.reduce(function(x,p){return x.concat(bpPlanetAgentMarkers(p.id))},[]).slice(0,24),
  natives:(typeof lcNativeMarkers==='function'?SHIM_PLANETS.reduce(function(x,p){return x.concat(lcNativeMarkers(p.id))},[]).slice(0,32):[]),reducedMotion:bpReducedMotion(),limit:'Recorded flights and assignments only. Idle dots are ambient, never job progress.'}}
 function drawAgentMovement(g,cx,cy,s0,z){var m=bpMovementMarkers();
@@ -19299,7 +20395,14 @@ function drawAgentMovement(g,cx,cy,s0,z){var m=bpMovementMarkers();
   g.fillText(f.label+' · '+Math.round(f.progress*100)+'%',x,y+20)});
  m.planets.forEach(function(a){if(!a.present)return;var x=cx+a.x*s0*z+MAP.px,y=cy+a.y*s0*z+MAP.py;
   g.fillStyle='#ffd98a';g.beginPath();g.arc(x,y,3.5,0,7);g.fill();
-  g.fillStyle='#ffe9b8';g.font='7px monospace';g.textAlign='center';g.fillText(a.agent,x,y-6)});bpDrawConvoys(g,cx,cy,s0,z);bpDrawEcho(g,cx,cy,s0,z)}
+  g.fillStyle='#ffe9b8';g.font='7px monospace';g.textAlign='center';g.fillText(a.agent,x,y-6)});(m.escalation||[]).forEach(function(j){var x=cx+j.x*s0*z+MAP.px,y=cy+j.y*s0*z+MAP.py;
+  var ax=cx+j.route.from.x*s0*z+MAP.px,ay=cy+j.route.from.y*s0*z+MAP.py;
+  var bx=cx+j.route.to.x*s0*z+MAP.px,by=cy+j.route.to.y*s0*z+MAP.py;
+  g.strokeStyle=j.state==='blocked'?'rgba(255,90,90,.8)':'rgba(120,255,190,.7)';
+  g.setLineDash([4,4]);g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();g.setLineDash([]);
+  g.fillStyle=j.state==='blocked'?'#ff5a5a':'#78ffbe';g.beginPath();g.arc(x,y,4,0,7);g.fill();
+  g.font='bold 7px monospace';g.textAlign='center';g.fillText(j.label,x,y-8)});
+ bpDrawConvoys(g,cx,cy,s0,z);bpDrawEcho(g,cx,cy,s0,z)}
 function bpDrawConvoys(g,cx,cy,s0,z){bpConvoyMarkers().forEach(function(c){
   var x=cx+c.x*s0*z+MAP.px,y=cy+c.y*s0*z+MAP.py,ind=c.indicator||{};
   g.strokeStyle=ind.color||'#ffd98a';g.lineWidth=c.class==='client'?3:1.5;
@@ -22501,6 +23604,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  pilotCorps:{config:function(){return modularClone(PLC_CFG)},stations:function(){return modularClone(PLC_CFG.stations)},forPlanet:plcForPlanet,descriptors:plcDescriptors,enrollNative:plcEnrollNative,confirmArrival:plcConfirmArrival,enrollAgent:plcEnrollAgent,startTraining:plcStartTraining,completeTraining:plcCompleteTraining,licenses:plcLicenses,validLicense:plcValidLicense,legacyPilots:plcLegacyPilots,legacyRoute:plcLegacyRoute,incident:plcIncident,assignSoldier:plcAssignSoldier,payDebt:plcPayDebt,audit:plcAudit,assignPilot:plcAssignPilot,launch:plcLaunch,html:plcHTML,planetHTML:plcPlanetHTML,mapHTML:plcMapHTML,state:function(){return plcState()}},
  aceEcho:{descriptor:aeDescriptor,method:function(){return modularClone(ACE_ECHO_METHOD)},identity:aeIdentity,snapshot:aeSnapshot,brief:aeBrief,redTeam:aeRedTeam,testPlan:aeTestPlan,proposal:aeProposal,packet:aePacket,handoff:aePacket,accessHistory:aeAccessHistory,memory:aeMemory,answer:function(q){return aeAnswer(aeDescriptor(),q,{})},html:aeHTML,state:function(){return X.aceEcho}},
  ops:{generateAgent:generateNeededAgent,assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks,escalate:escalateAgent},
+ escalation:{version:1,config:ESC_CFG,state:escState,plan:agentStage,escalate:escalateAgent,tick:escTick,refresh:escRefreshPanel,html:pipelineHTML,markers:escMarkers,help:escRequestHelp,quest:escQuest,incident:escCargoIncident,guard:escGuardLevel,journey:escStartJourney,sifter:escDropCard},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
  render:renderSuite,log:log,audit:audit,shipArrived:shipArrived,
  stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation,
