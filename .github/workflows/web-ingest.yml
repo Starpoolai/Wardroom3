@@ -1,8 +1,8 @@
 # Web Ingest — Robot socket (Phase 3.6, Wardroom3)
 #
 # The Robot is one of three web-ingest sockets. On a schedule (hourly) it fetches
-# the public web — Wikipedia summaries for every planet's scrape topics, the
-# Hacker News front page RSS (an extra source for R&D + Consumer Market), and the
+# the public web — Phase 3.10c tailored Information Diets for five ACTIVE
+# planets (Command HQ, Social/AEO, Assay, Patternry, Print Forge), and the
 # public links of the Dashboard stations — and writes the results into
 # data/web-ingest.json, committed to this repo. The page reads that file like any
 # other repo file: no server, no monthly bill, and it keeps working even if a
@@ -13,8 +13,8 @@
 # or Relay socket, and the planet panel shows the "last robot run" time so a stale
 # feed is visible, never silent.
 #
-# Per-planet scrape topics stay exactly as they are in the sim (SCRAPE_TOPICS) —
-# the Robot changes HOW the info arrives, not WHAT each planet looks for.
+# Other 11 diets are data in the page, dormant/reference-only. No bulk social,
+# marketplace, or review scraping; no unfiltered trends called demand.
 name: Web Ingest (Robot socket)
 
 on:
@@ -40,24 +40,29 @@ jobs:
             const { mkdirSync, writeFileSync } = require('node:fs');
 
             const TOPICS = {
-              command: ['business operations', 'management strategy', 'small business systems'],
-              social: ['viral trends', 'social media marketing', 'influencer rates'],
-              ebook: ['ebook trends', 'self-publishing', 'knowledge products'],
-              rnd: ['new AI tools', 'research methods', 'product testing'],
-              pleasure: ['entertainment trends', 'events', 'hospitality'],
-              influencer: ['creator economy', 'viral formats', 'audience growth'],
-              market: ['market prices', 'what people are buying', 'local listings'],
-              m2m: ['AI market data', 'API pricing', 'agent tools'],
-              veil: ['rare artifacts', 'mystery', 'hidden knowledge'],
-              farreach: ['frontier exploration', 'remote outposts', 'long-haul travel'],
-              hollow: ['rare minerals', 'deep mining', 'hidden resources'],
-              assay: ['verification standards', 'audit methods', 'provenance tech', 'certification news'],
-              proving: ['scenario planning', 'business simulations', 'rehearsal methods', 'what-if analysis'],
-              almanac: ['market forecasts', 'trend predictions', 'demand signals', 'price movements'],
-              // Phase 3.10b twins: generic craft subjects only. Popular
-              // costumes/toys are category trend signals, never templates.
+              command: ['incident management', 'escalation', 'service-level agreement', 'decision table'],
+              social: ['structured data', 'schema.org', 'local business', 'web accessibility'],
+              assay: ['provenance', 'audit trail', 'chain of custody', 'cryptographic hash function'],
               patternry: ['sewing pattern', 'pattern making', 'costume construction', 'EVA foam'],
               printforge: ['3D printing', 'fused filament fabrication', '3D printing materials', 'additive manufacturing'],
+            };
+            // Named official sources: metadata/link only, never wholesale body copy.
+            const OFFICIAL = {
+              command: [
+                { sourceId: 'nist', title: 'NIST AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
+                { sourceId: 'owasp', title: 'OWASP Top 10 for LLM Applications', url: 'https://owasp.org/www-project-top-10-for-large-language-model-applications/' }],
+              social: [
+                { sourceId: 'schemaorg', title: 'Schema.org LocalBusiness', url: 'https://schema.org/LocalBusiness' },
+                { sourceId: 'google_search', title: 'Google LocalBusiness structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
+                { sourceId: 'llms_txt', title: 'llms.txt proposal', url: 'https://llmstxt.org/' }],
+              assay: [
+                { sourceId: 'w3c_prov', title: 'W3C PROV-O', url: 'https://www.w3.org/TR/prov-o/' },
+                { sourceId: 'spdx', title: 'SPDX License List', url: 'https://spdx.org/licenses/' },
+                { sourceId: 'slsa', title: 'SLSA Provenance', url: 'https://slsa.dev/spec/v1.0/provenance' }],
+              patternry: [{ sourceId: 'cpsc', title: 'CPSC Recalls and Safety', url: 'https://www.cpsc.gov/Recalls' }],
+              printforge: [
+                { sourceId: '3mf', title: '3MF Specification', url: 'https://3mf.io/specification/' },
+                { sourceId: 'cpsc', title: 'CPSC Recalls and Safety', url: 'https://www.cpsc.gov/Recalls' }],
             };
 
             // Dashboard stations with a public link the Robot can fetch.
@@ -65,16 +70,8 @@ jobs:
             // link are skipped too. A station that blocks bots just records
             // status 'failed'; the page falls back to the other sockets.
             const STATION_LINKS = {
-              shield: 'https://www.instagram.com/lasvegas.ai.trustdesk/',
               gateway: 'https://muse.ai/s/get-started-xak76fxtxlpyxrc/kRRGDAKkFtZS8wr_hiM7mlD2NyXJSHokVo8tkj6p9xo',
             };
-
-            // Extra RSS source — a genuinely different slice of the web from
-            // Wikipedia, for R&D + Consumer Market (brain diversity).
-            const HN_RSS = 'https://hnrss.org/frontpage';
-            // Real public demand SIGNAL (search interest, not sales): Google's
-            // Trending Now RSS for the US. No key. If it fails, demand stays [].
-            const TRENDS_RSS = 'https://trends.google.com/trending/rss?geo=US';
 
             const UA = { 'User-Agent': 'Wardroom3-Robot/1.0 (hourly web ingest; contact: lasvegas.ai.trustdesk@gmail.com)' };
 
@@ -119,42 +116,10 @@ jobs:
                   title: d.title || topic,
                   summary: String(d.extract).slice(0, 500),
                   url: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || url,
-                  source: 'wikipedia',
+                  source: 'wikipedia', sourceId: 'wikipedia', evidenceClass: 'reference_background', query: topic,
                   fetchedAt: Date.now(),
                 };
               } catch { return null; }
-            }
-
-            function parseRss(xml) {
-              const items = [];
-              const blocks = String(xml).match(/<item>[\s\S]*?<\/item>/g) || [];
-              for (const b of blocks.slice(0, 5)) {
-                const title = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
-                const link = (b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
-                const clean = title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
-                if (clean) items.push({ topic: 'front page', title: clean, summary: clean, url: link.trim(), source: 'hnrss frontpage', fetchedAt: Date.now() });
-              }
-              return items;
-            }
-
-            function parseTrends(xml) {
-              const items = [];
-              const blocks = String(xml).match(/<item>[\s\S]*?<\/item>/g) || [];
-              for (const b of blocks.slice(0, 10)) {
-                const title = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
-                const link = (b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
-                const traffic = (b.match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/) || [])[1] || '';
-                const clean = title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
-                if (clean) items.push({
-                  topic: 'demand signals',
-                  title: clean,
-                  summary: 'Trending US search: ' + clean + (traffic ? ' (approx. traffic ' + traffic.trim() + ')' : '') + '. Search interest signal, not a sales figure.',
-                  url: link.trim() || ('https://trends.google.com/trending?geo=US&q=' + encodeURIComponent(clean)),
-                  source: 'google trends us rss',
-                  fetchedAt: Date.now(),
-                });
-              }
-              return items;
             }
 
             async function stationFetch(id, url) {
@@ -184,24 +149,22 @@ jobs:
               });
             }
 
-            // Hacker News front page → R&D + Consumer Market (extra source).
-            try {
-              const r = await get(HN_RSS);
-              if (r.ok) {
-                const hn = parseRss(await r.text());
-                if (hn.length) {
-                  topics.rnd = (topics.rnd || []).concat(hn);
-                  topics.market = (topics.market || []).concat(hn);
-                }
-              }
-            } catch { /* RSS is a bonus source — a failure just means no HN items this run */ }
-
-            let demand = [];
-            try {
-              const r = await get(TRENDS_RSS);
-              if (r.ok) demand = parseTrends(await r.text());
-            } catch { demand = []; /* honest empty — never fake demand */ }
-
+            async function officialMetadata(rec) {
+              try {
+                const r = await get(rec.url);
+                if (!r.ok) return null;
+                const html = await r.text();
+                const t = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || rec.title).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 160);
+                return { topic: rec.title, query: rec.title, title: t || rec.title,
+                  summary: 'Official source metadata only: ' + (t || rec.title) + '. Open the canonical link; no body copy stored.',
+                  url: rec.url, source: rec.sourceId, sourceId: rec.sourceId,
+                  evidenceClass: 'primary_standard', fetchedAt: Date.now() };
+              } catch { return null; } // honest empty on failure
+            }
+            for (const [pid, list] of Object.entries(OFFICIAL)) {
+              for (const rec of list) { const it = await officialMetadata(rec); if (it) topics[pid].push(it); }
+            }
+            const demand = []; // unfiltered search interest is not demand; never fake it
             const stations = {};
             for (const [id, url] of Object.entries(STATION_LINKS)) {
               stations[id] = await stationFetch(id, url);
@@ -210,8 +173,7 @@ jobs:
             const out = {
               generatedAt: Date.now(),
               generatedBy: 'web-ingest.yml',
-              // demand: Google Trends US search-interest signals, routed by the
-              // page into Consumer Market + R&D. Not sales data; [] on failure.
+              // demand stays []: unfiltered trends prove neither buyers nor sales.
               demand,
               topics,
               stations,
