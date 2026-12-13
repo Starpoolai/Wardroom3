@@ -57,20 +57,20 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
 </head>
 <body>
 <header>
-  <div class="logo">ORBITAL<span>::</span>COMMAND</div>
+  <div class="logo" data-speak-kind="kpi" data-speak-id="header">ORBITAL<span>::</span>COMMAND</div>
   <div id="kpis"></div>
-  <div class="api-badge off" id="btnSimMode">⏸ LOCAL</div>
-  <div class="api-badge" id="btnConfigAPI">🔑 KEY</div>
+  <div class="api-badge off" id="btnSimMode" data-confirm="1" data-speak="auto">⏸ LOCAL</div>
+  <div class="api-badge" id="btnConfigAPI" data-confirm="1" data-speak="API key settings. Opens prompts for a Gemini API key and an optional proxy. Keys stay on this device only.">🔑 KEY</div>
 </header>
 <main>
   <section class="view on" id="v-map"><div id="mapWrap"><canvas id="starmap"></canvas><div id="pSheet"></div></div></section>
   <section class="view" id="v-agents"><div class="scroll" id="agentList"></div></section>
   <section class="view" id="v-chat">
-    <div id="chatHead" style="padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)"></div>
+    <div id="chatHead" data-speak="auto" style="padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)"></div>
     <div class="scroll" id="chatLog"></div>
     <div id="chatBar">
       <input id="chatText" placeholder="Directive… (status / travel to / audit / trade / search / export)">
-      <button class="primary" id="btnSend">➤</button>
+      <button class="primary" id="btnSend" data-confirm="1" data-speak="auto">➤</button>
     </div>
   </section>
   <section class="view" id="v-feed"><div class="scroll" id="feedList"></div></section>
@@ -78,12 +78,12 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
   <section class="view" id="v-suite"><div id="suiteNav" style="display:flex;gap:4px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line);background:var(--panel)"></div><div class="scroll" id="suiteBody"></div></section>
 </main>
 <nav>
-  <button data-v="map" class="on"><span class="ic">🪐</span>MAP</button>
-  <button data-v="agents"><span class="ic">🤖</span>AGENTS</button>
-  <button data-v="chat"><span class="ic">💬</span>CHAT</button>
-  <button data-v="feed"><span class="ic">📡</span>FEED</button>
-  <button data-v="ops"><span class="ic">⚙️</span>OPS</button>
-  <button data-v="suite"><span class="ic">🧩</span>SUITE</button>
+  <button data-v="map" data-nav="1" data-self-speak="1" data-speak="Map. The star map of all fourteen planets. Tap a planet or a ship to hear about it." class="on"><span class="ic">🪐</span>MAP</button>
+  <button data-v="agents" data-nav="1" data-self-speak="1" data-speak="Agents. The roster of every agent. Tap an agent to hear about them."><span class="ic">🤖</span>AGENTS</button>
+  <button data-v="chat" data-nav="1" data-self-speak="1" data-speak="Chat. Talk to the selected agent."><span class="ic">💬</span>CHAT</button>
+  <button data-v="feed" data-nav="1" data-self-speak="1" data-speak="Feed. The latest events across the universe."><span class="ic">📡</span>FEED</button>
+  <button data-v="ops" data-nav="1" data-self-speak="1" data-speak="Ops. Fleet operations — ships, warp, dispatch, audit."><span class="ic">⚙️</span>OPS</button>
+  <button data-v="suite" data-nav="1" data-self-speak="1" data-speak="Suite. The expansion tabs — roster, feed, chat, vault, finance, ops, map, dashboard, committee, approve, archive."><span class="ic">🧩</span>SUITE</button>
 </nav>
 <script>
 (function(){
@@ -458,6 +458,18 @@ function renderLoop(){
 requestAnimationFrame(renderLoop);
 cv.addEventListener('click',function(e){
  var r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*(cv.width/r.width),my=(e.clientY-r.top)*(cv.height/r.height),hit=null;
+ /* Tap & Talk extension: ships are tappable on the main map too — same bezier
+    math as drawMap, checked before planets so a boat over a planet speaks. */
+ var shipHit=null;
+ state.flights.forEach(function(f){
+  var a=planetPos(P[f.from]),b=planetPos(P[f.to]);
+  var mx2=(a.x+b.x)/2,my2=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+  var cx2=mx2-dy/len*30,cy2=my2+dx/len*30,t=f.progress;
+  var x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx2+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy2+t*t*b.y;
+  if(Math.hypot(mx-x,my-y)<22*Math.max(S(),.6))shipHit=f});
+ if(shipHit){
+  if(window.OC7&&window.OC7.voice&&window.OC7.voice.describe)window.OC7.voice.tap(window.OC7.voice.describe.ship(shipHit.agent.id));
+  return}
  PLANETS.forEach(function(p){var pos=planetPos(p);if(Math.hypot(mx-pos.x,my-pos.y)<(p.orbit?26:36)*Math.max(S(),.6))hit=p});
  if(hit){state.selPlanet=hit.id;
   if(window.OC7&&window.OC7.voice&&window.OC7.voice.describe)window.OC7.voice.tap(window.OC7.voice.describe.planet(hit.id));
@@ -466,11 +478,11 @@ cv.addEventListener('click',function(e){
   var inv=state.inv[hit.id]||{};
   var pdn=0;try{var _pd=JSON.parse(localStorage.getItem('OC7_PLANETDATA')||'{}');pdn=((_pd[hit.id]||[]).length)}catch(e){}
   sheet.style.display='block';
-  sheet.innerHTML='<b style="color:'+hit.color+'">'+esc(hit.name)+'</b><div class="meta">'+esc(hit.desc)+'</div>'+
-   '<div class="chain">STOCK: '+(Object.keys(RES).map(function(r){return (inv[r]||0)+'×'+RES[r].tag}).join(' · ')||'empty')+'</div>'+
-   '<div class="chain">DATABASE: '+pdn+' items stored — agents build products from this (open the SUITE → MAP+ tab to add data)</div>'+
-   '<div class="chain">NEAREST: '+near.map(function(n){return esc(n.name.split(' ')[0])+' '+n.d+'u/'+n.t+'t'}).join(' · ')+'</div>'+
-   (crew.length?crew.map(function(a){return '<button class="pbtn" data-cid="'+a.id+'"><span>'+a.persona.em+'</span>'+esc(a.name)+' — '+esc(a.task)+'</button>'}).join(''):'<div class="meta">No agents here.</div>');
+  sheet.innerHTML='<b style="color:'+hit.color+'" data-speak-kind="planet" data-speak-id="'+hit.id+'">'+esc(hit.name)+'</b><div class="meta" data-speak="auto">'+esc(hit.desc)+'</div>'+
+   '<div class="chain" data-speak="'+esc(hit.name)+' stock: '+esc(Object.keys(RES).map(function(r){return (inv[r]||0)+' '+RES[r].label}).join(', '))+'.">STOCK: '+(Object.keys(RES).map(function(r){return (inv[r]||0)+'×'+RES[r].tag}).join(' · ')||'empty')+'</div>'+
+   '<div class="chain" data-speak="'+esc(hit.name)+' database: '+pdn+' items stored. Agents build products from this data. Open the Suite, Map plus tab to add data.">DATABASE: '+pdn+' items stored — agents build products from this (open the SUITE → MAP+ tab to add data)</div>'+
+   '<div class="chain" data-speak="Nearest to '+esc(hit.name)+': '+esc(near.map(function(n){return n.name+', '+n.d+' units, '+n.t+' ticks'}).join('. '))+'.">NEAREST: '+near.map(function(n){return esc(n.name.split(' ')[0])+' '+n.d+'u/'+n.t+'t'}).join(' · ')+'</div>'+
+   (crew.length?crew.map(function(a){return '<button class="pbtn" data-cid="'+a.id+'" data-confirm="1" data-speak="Open chat with '+esc(a.name)+', currently: '+esc(a.task)+'"><span>'+a.persona.em+'</span>'+esc(a.name)+' — '+esc(a.task)+'</button>'}).join(''):'<div class="meta" data-speak="No agents on '+esc(hit.name)+' right now.">No agents here.</div>');
   sheet.querySelectorAll('[data-cid]').forEach(function(b){b.onclick=function(){openChat(b.dataset.cid)}})}
  else sheet.style.display='none'});
 /* UI sync — event-driven */
@@ -479,41 +491,43 @@ function showView(v){
  $('v-'+v).classList.add('on');
  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
  if(v==='map')sizeMap()}
-document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){showView(b.dataset.v)}});
-function renderKPIs(){$('kpis').innerHTML=[['REV',fmt(state.revenue)],['M2M',fmt(state.m2mVolume)],['ASSETS',state.assetsProduced],['FLEET',state.flights.length+'/'+state.ships],['CREDITS',fmt(state.credits)]].map(function(k){return '<div class="kpi"><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join('')}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){showView(b.dataset.v);if(window.OC7&&window.OC7.voice)window.OC7.voice.tap(b.dataset.speak||b.textContent)}});
+function renderKPIs(){$('kpis').innerHTML=[['REV','rev',fmt(state.revenue)],['M2M','m2m',fmt(state.m2mVolume)],['ASSETS','assets',state.assetsProduced],['FLEET','fleet',state.flights.length+'/'+state.ships],['CREDITS','credits',fmt(state.credits)]].map(function(k){return '<div class="kpi" data-speak-kind="kpi" data-speak-id="'+k[1]+'"><small>'+k[0]+'</small><b>'+k[2]+'</b></div>'}).join('')}
 function renderAgents(){
- $('agentList').innerHTML='<div class="sect">ROSTER — '+state.agents.length+' UNITS</div>'+
+ $('agentList').innerHTML='<div class="sect" data-speak="Roster. '+state.agents.length+' agents. Tap an agent to hear about them. The chat button opens chat.">ROSTER — '+state.agents.length+' UNITS</div>'+
   state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status;
    return '<div class="card" data-id="'+a.id+'" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+esc(st)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span class="st '+st+'">'+st.toUpperCase()+'</span></div>'+
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(P[a.planet].name)+' · '+AUTON[a.autonomy]+'</div>'+
     '<div class="meta">⚙ '+esc(a.task)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
-    '<div class="meta">⚡'+Math.round(a.energy)+'% · 💳'+fmt(a.credits)+' · 🏅'+a.completed+' · 🎓LV'+skillLvl(a,a.planet)+(a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+'</div></div>'}).join('');
- $('agentList').querySelectorAll('.card[data-id]').forEach(function(c){c.onclick=function(){openChat(c.dataset.id)}})}
+    '<div class="meta">⚡'+Math.round(a.energy)+'% · 💳'+fmt(a.credits)+' · 🏅'+a.completed+' · 🎓LV'+skillLvl(a,a.planet)+(a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+'</div>'+
+    '<button class="pbtn" data-chat="'+a.id+'" data-confirm="1" data-speak="Open chat with '+esc(a.name)+' on '+esc(P[a.planet].name)+'">💬 CHAT WITH '+esc(a.name)+'</button></div>'}).join('');
+ $('agentList').querySelectorAll('.card[data-id]').forEach(function(c){c.onclick=function(){openChat(c.dataset.id)}});
+ $('agentList').querySelectorAll('[data-chat]').forEach(function(b){b.onclick=function(){openChat(b.dataset.chat)}})}
 function renderFeed(){
  if(!$('v-feed').classList.contains('on'))return;
- $('feedList').innerHTML=state.feed.slice(0,60).map(function(e){return '<div class="ev t-'+e.type+'"><span class="ts">'+e.t+'</span>'+ebr(e.text)+'</div>'}).join('')}
+ $('feedList').innerHTML=state.feed.slice(0,60).map(function(e){return '<div class="ev t-'+e.type+'" data-speak="'+esc(e.text)+'"><span class="ts">'+e.t+'</span>'+ebr(e.text)+'</div>'}).join('')}
 function renderOps(){
- $('opsBody').innerHTML='<div class="sect">FLEET OPS</div><div class="grid2">'+
-  '<button id="btnShip">🛠 SHIP<br>1,200 cr</button><button id="btnWarp">🚀 WARP '+state.warpLevel+'<br>'+(2000*state.warpLevel)+' cr</button>'+
-  '<button id="btnDispatch">📡 DISPATCH</button><button id="btnAudit">🔍 AUDIT</button></div>'+
-  '<div class="sect">TOOLKIT</div><button class="primary" id="btnDlLatest" style="width:100%;margin-bottom:8px">💾 DOWNLOAD LATEST DELIVERABLE (.md)</button>'+
-  '<div class="sect">CREATE AGENT</div><div class="card"><input id="newName" placeholder="Agent name…" style="margin-bottom:8px">'+
+ $('opsBody').innerHTML='<div class="sect" data-speak="auto">FLEET OPS</div><div class="grid2">'+
+  '<button id="btnShip" data-confirm="1" data-speak="auto">🛠 SHIP<br>1,200 cr</button><button id="btnWarp" data-confirm="1" data-speak="auto">🚀 WARP '+state.warpLevel+'<br>'+(2000*state.warpLevel)+' cr</button>'+
+  '<button id="btnDispatch" data-confirm="1" data-speak="auto">📡 DISPATCH</button><button id="btnAudit" data-confirm="1" data-speak="auto">🔍 AUDIT</button></div>'+
+  '<div class="sect" data-speak="auto">TOOLKIT</div><button class="primary" id="btnDlLatest" style="width:100%;margin-bottom:8px" data-confirm="1" data-speak="auto">💾 DOWNLOAD LATEST DELIVERABLE (.md)</button>'+
+  '<div class="sect" data-speak="auto">CREATE AGENT</div><div class="card" data-speak="auto"><input id="newName" placeholder="Agent name…" style="margin-bottom:8px">'+
   '<select id="newRole">'+Object.keys(ROLES).map(function(p){return '<option value="'+p+'">'+ROLES[p]+' → '+P[p].name+'</option>'}).join('')+'</select>'+
   '<select id="newPersona" style="margin-top:8px">'+PERSONAS.map(function(p){return '<option value="'+p.id+'">'+p.em+' '+p.name+'</option>'}).join('')+'</select>'+
   '<select id="newAuton" style="margin-top:8px">'+[1,2,3].map(function(k){return '<option value="'+k+'">'+AUTON[k]+'</option>'}).join('')+'</select>'+
-  '<button class="primary" id="btnCreate" style="width:100%;margin-top:10px">✦ CREATE</button></div>'+
-  '<div class="sect">SUPPLY CHAIN</div>'+
+  '<button class="primary" id="btnCreate" style="width:100%;margin-top:10px" data-confirm="1" data-speak="auto">✦ CREATE</button></div>'+
+  '<div class="sect" data-speak="auto">SUPPLY CHAIN</div>'+
   PLANETS.filter(function(p){return (p.consumes&&p.consumes.length)||(p.produces&&p.produces.length)}).map(function(p){
    var st=state.inv[p.id]||{},cnt=Object.keys(RES).filter(function(r){return (st[r]||0)>0}).map(function(r){return st[r]+'×'+RES[r].tag}).join(' ')||'empty';
    var ch=((p.consumes||[]).map(function(r){return RES[r].tag}).join('+')||'—')+' → '+((p.produces||[]).map(function(r){return RES[r].tag}).join('+')||'SALE');
    var sh=(p.consumes||[]).some(function(r){return !(st[r]>0)});
-   return '<div class="card"><div class="row1"><span class="name">'+esc(p.name)+'</span><span class="chain">'+ch+'</span></div><div class="meta" style="color:'+(sh?'var(--red)':'var(--dim)')+'">'+(sh?'⚠ SHORTAGE · ':'')+cnt+'</div></div>'}).join('')+
-  '<div class="sect">MARKETPLACE</div>'+
+   return '<div class="card" data-speak="'+esc(p.name)+' supply chain. '+(sh?'Shortage. ':'')+'Stock: '+esc(cnt)+'."><div class="row1"><span class="name">'+esc(p.name)+'</span><span class="chain">'+ch+'</span></div><div class="meta" style="color:'+(sh?'var(--red)':'var(--dim)')+'">'+(sh?'⚠ SHORTAGE · ':'')+cnt+'</div></div>'}).join('')+
+  '<div class="sect" data-speak="auto">MARKETPLACE</div>'+
   (state.assets.length?state.assets.slice(-10).reverse().map(function(a){
-   return '<div class="card"><div class="row1"><span>'+esc(a.name)+'</span><span style="color:'+(a.status==='sold'?'var(--green)':'var(--cyan)')+';font-size:11px">'+fmt(a.price)+' '+a.status.toUpperCase()+'</span></div><div class="meta">by '+esc(a.creator)+'</div><button class="pbtn" data-dl="'+a.id+'">💾 DOWNLOAD (.md)</button></div>'}).join(''):'<div class="empty">No IP yet.</div>')+
-  '<div class="sect">EXPORT / RESET</div><button class="primary" id="btnExport" style="width:100%;margin-bottom:8px">⬇ EXPORT STATE (JSON)</button><button class="warn" id="btnReset" style="width:100%">⚠️ RESET ALL</button>';
+   return '<div class="card" data-speak="'+esc(a.name)+' — '+fmt(a.price)+', '+a.status+', by '+esc(a.creator)+'."><div class="row1"><span>'+esc(a.name)+'</span><span style="color:'+(a.status==='sold'?'var(--green)':'var(--cyan)')+';font-size:11px">'+fmt(a.price)+' '+a.status.toUpperCase()+'</span></div><div class="meta">by '+esc(a.creator)+'</div><button class="pbtn" data-dl="'+a.id+'" data-confirm="1" data-speak="Download '+esc(a.name)+' as a markdown file">💾 DOWNLOAD (.md)</button></div>'}).join(''):'<div class="empty" data-speak="No intellectual property yet. Agents have not produced a sellable asset.">No IP yet.</div>')+
+  '<div class="sect" data-speak="auto">EXPORT / RESET</div><button class="primary" id="btnExport" style="width:100%;margin-bottom:8px" data-confirm="1" data-speak="auto">⬇ EXPORT STATE (JSON)</button><button class="warn" id="btnReset" style="width:100%" data-confirm="1" data-speak="auto">⚠️ RESET ALL</button>';
  $('btnShip').onclick=function(){if(state.credits<1200){feed('flag','🛠 Need 1,200 cr.');return}state.credits-=1200;state.ships++;feed('sys','🛠 Fleet → '+state.ships)};
  $('btnWarp').onclick=function(){var c=2000*state.warpLevel;if(state.credits<c){feed('flag','🚀 Need '+c+' cr.');return}state.credits-=c;state.warpLevel+=0.5;feed('sys','🚀 Warp LV '+state.warpLevel)};
  $('btnDispatch').onclick=function(){
@@ -547,7 +561,7 @@ function openChat(agentId){
  renderChat();showView('chat')}
 function renderChat(){
  var log=$('chatLog'),m=state.selAgent?state.chats[state.selAgent]:[];
- log.innerHTML=m.map(function(x){return '<div class="msg '+x.who+'">'+(x.who==='agent'?'<div class="who">'+esc(x.n)+'</div>':'')+ebr(x.text)+'</div>'}).join('');
+ log.innerHTML=m.map(function(x){return '<div class="msg '+x.who+'" data-speak="'+esc((x.who==='agent'?x.n+': ':'You: ')+x.text)+'">'+(x.who==='agent'?'<div class="who">'+esc(x.n)+'</div>':'')+ebr(x.text)+'</div>'}).join('');
  log.scrollTop=log.scrollHeight}
 function statusLine(a){return '📋 '+P[a.planet].name+' LV'+skillLvl(a,a.planet)+' · "'+a.task+'" ('+Math.round(a.progress)+'/'+a.needTicks+') · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 💳'+fmt(a.credits)+(a.traits.length?' · ☣'+a.traits.join('/'):'')}
 function fallbackReply(a,txt){
@@ -585,7 +599,7 @@ function sendChat(){
   setTimeout(function(){state.chats[a.id].push({who:'agent',n:a.name,text:fallbackReply(a,txt)});capChats(a);renderChat()},400);
  }}
 $('btnSend').onclick=sendChat;
-$('chatText').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat()});
+$('chatText').addEventListener('keydown',function(e){if(e.key==='Enter')$('btnSend').click()}); /* speak-first: Enter taps the confirmed send button */
 function refreshBadges(){
  var live=(AI_CONFIG.apiKey||AI_CONFIG.proxy)&&!AI_CONFIG.simMode;
  $('btnSimMode').textContent=live?'🤖 AI: LIVE':'⏸ LOCAL';
@@ -995,12 +1009,12 @@ function scavengerAct(s){
  saveScrapers()}
 function scraperTick(){X.scrapers.forEach(function(s){if(s.cls==='merchant')merchantAct(s);else scavengerAct(s)})}
 function scraperHTML(){
- if(!X.scrapers.length)return '<div class="sect">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div><div class="empty">No scrapers yet.</div>';
+ if(!X.scrapers.length)return '<div class="sect" data-speak="auto">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div><div class="empty" data-speak="auto">No scrapers yet.</div>';
  var rows=X.scrapers.map(function(s){
   return '<div class="card" data-speak="'+esc(s.name)+' — '+(s.cls==='merchant'?'Merchant, neutral, nobody attacks them':'Scavenger')+' on '+esc(WORLD_NAME(s.planet))+'" style="margin:4px 0"><div style="font-size:11px">'+(s.cls==='merchant'?'🧑‍🚀':'🔧')+' <b>'+esc(s.name)+'</b> — '+(s.cls==='merchant'?'MERCHANT · neutral — nobody attacks them':'SCAVENGER')+' · 🪐 '+esc(WORLD_NAME(s.planet))+(s.protected?' · 🛡️ protected':'')+'</div><div class="meta">Cargo: '+(s.cargo.length?s.cargo.map(esc).join(', '):'empty')+' · '+esc(s.status)+'</div></div>'}).join('');
- return '<div class="sect">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div>'+
+ return '<div class="sect" data-speak="auto">🧑‍🚀 UNIVERSE SCRAPERS — Merchants & Scavengers (they scrape the universe, moving goods between planets — NOT the web; the planets scrape the web)</div>'+
   '<div class="meta">Merchants are neutral — nobody attacks them, nobody messes with them, they just trade. Scavengers roam, find lost stuff, and bring it to market. Both trade with the fleet in <b>'+CUR.name+' ('+CUR.code+')</b>. Treasury: <b>'+fmtC(OC.state.credits)+'</b></div>'+rows+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="scTrade">💱 TRADE WITH A SCRAPER NOW</button><button style="padding:6px 9px;font-size:10px" id="scAddM">＋ ADD MERCHANT</button><button style="padding:6px 9px;font-size:10px" id="scAddS">＋ ADD SCAVENGER</button></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="scTrade" data-confirm="1" data-speak="auto">💱 TRADE WITH A SCRAPER NOW</button><button style="padding:6px 9px;font-size:10px" id="scAddM" data-confirm="1" data-speak="auto">＋ ADD MERCHANT</button><button style="padding:6px 9px;font-size:10px" id="scAddS" data-confirm="1" data-speak="auto">＋ ADD SCAVENGER</button></div>'}
 function bindScrapers(){
  var t=$('scTrade');if(t)t.onclick=function(){if(!X.scrapers.length)return;var s=pick(X.scrapers);if(s.cls==='merchant')merchantAct(s);else scavengerAct(s);renderSuite()};
  var am=$('scAddM');if(am)am.onclick=function(){spawnScraper('merchant');renderSuite()};
@@ -1008,9 +1022,9 @@ function bindScrapers(){
 function relicIndexHTML(){
  var all=[];
  SHIM_PLANETS.forEach(function(p){relics(p.id).forEach(function(r){all.push({r:r,p:p})})});
- if(!all.length)return '<div class="sect">📦 RELIC INDEX — where the special stuff is</div><div class="empty">No special relics left on any planet yet. Visitors can leave one from a planet’s panel.</div>';
- return '<div class="sect">📦 RELIC INDEX — where the special stuff is ('+all.length+' items)</div>'+
-  all.map(function(x){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(x.r.name)+'</b> — '+esc(x.r.type)+'</div><div class="meta">🪐 '+esc(x.p.name)+' · left by '+esc(x.r.leftBy)+' · '+new Date(x.r.at).toLocaleDateString()+'</div></div>'}).join('')}
+ if(!all.length)return '<div class="sect" data-speak="auto">📦 RELIC INDEX — where the special stuff is</div><div class="empty" data-speak="auto">No special relics left on any planet yet. Visitors can leave one from a planet’s panel.</div>';
+ return '<div class="sect" data-speak="auto">📦 RELIC INDEX — where the special stuff is ('+all.length+' items)</div>'+
+  all.map(function(x){return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">📦 <b>'+esc(x.r.name)+'</b> — '+esc(x.r.type)+'</div><div class="meta">🪐 '+esc(x.p.name)+' · left by '+esc(x.r.leftBy)+' · '+new Date(x.r.at).toLocaleDateString()+'</div></div>'}).join('')}
 /* ── [TOOL RACK — Gemini's concept, wired to REAL engine effects] ── */
 OC.state.toolAssignments=OC.state.toolAssignments||{};
 var TOOLS_RACK=[
@@ -1186,7 +1200,7 @@ function commanderFleetShips(a,pid){
 /* FLEET section — every ship in flight, with pilot, passengers, cargo, fuel, destination, progress */
 function fleetHTML(){
  var flights=OC.state.flights||[];
- if(!flights.length)return '<div class="sect">🚀 FLEET — SHIPS IN FLIGHT</div><div class="empty">No ships in flight right now. Dispatch an agent and watch their ship cross the map.</div>';
+ if(!flights.length)return '<div class="sect" data-speak-kind="fleet" data-speak-id="all">🚀 FLEET — SHIPS IN FLIGHT</div><div class="empty" data-speak-kind="fleet" data-speak-id="all">No ships in flight right now. Dispatch an agent and watch their ship cross the map.</div>';
  var rows=flights.map(function(f){
   var pilot=f.agent;
   var fuel=agentFuel(pilot);
@@ -1200,7 +1214,7 @@ function fleetHTML(){
    '<div class="meta">👾 Native passengers: '+((f.nativePassengers||[]).map(function(np){return esc(np.name)+' ('+esc(WORLD_NAME(np.origin))+')'}).join(', ')||'none')+'</div>'+
    '<div style="background:rgba(0,229,255,.12);border-radius:6px;height:8px;margin-top:4px"><div style="background:#00e5ff;height:8px;border-radius:6px;width:'+prog+'%"></div></div>'+
    '<div class="meta">'+prog+'% there</div></div>'}).join('');
- return '<div class="sect">🚀 FLEET — SHIPS IN FLIGHT ('+flights.length+'/'+OC.state.ships+' ships)</div>'+rows+
+ return '<div class="sect" data-speak-kind="fleet" data-speak-id="all">🚀 FLEET — SHIPS IN FLIGHT ('+flights.length+'/'+OC.state.ships+' ships)</div>'+rows+
   '<div class="meta">A Commander always travels with his main ship + up to 2 escort ships — each escort ship needs a trained pilot. Train pilots from the roster. Build more ships in OPS (◉ 1,200 each).</div>'}
 /* ── [CONSTRUCTION — satellites, stations and rings take time to build; progress is visible] ── */
 X.construction=LS('OC7_CONSTRUCTION',{});
@@ -1247,7 +1261,7 @@ function constructionHTML(pid){
  var c=X.construction[pid];
  if(!c)return '';
  var prog=Math.round((1-c.ticksLeft/c.totalTicks)*100);
- return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+CONSTRUCTION_LABEL[c.type]+' under construction</b> — '+prog+'% done ('+c.ticksLeft+' tick'+(c.ticksLeft===1?'':'s')+' left)</div><div style="background:rgba(201,162,39,.2);border-radius:6px;height:8px;margin-top:4px"><div style="background:#C9A227;height:8px;border-radius:6px;width:'+prog+'%"></div></div><div class="meta">Watch it take shape around the planet — it counts for crew capacity and the orbit tier only once it is finished.</div></div>'}
+ return '<div class="card" data-speak-kind="construction" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+CONSTRUCTION_LABEL[c.type]+' under construction</b> — '+prog+'% done ('+c.ticksLeft+' tick'+(c.ticksLeft===1?'':'s')+' left)</div><div style="background:rgba(201,162,39,.2);border-radius:6px;height:8px;margin-top:4px"><div style="background:#C9A227;height:8px;border-radius:6px;width:'+prog+'%"></div></div><div class="meta">Watch it take shape around the planet — it counts for crew capacity and the orbit tier only once it is finished.</div></div>'}
 /* ===== SYSTEM DASHBOARD — plug the user's real systems in as space stations ===== */
 /* A business system is built, not natural: it has a crew, a purpose and a status — that is a station, sitting between the planets. A station can grow into a planet when the system gets big enough. Each system gets a code name. Status is set by the user and Ace (updated when something changes) — a command view, not a live API wire. */
 var DEFAULT_STATIONS=[
@@ -1285,8 +1299,8 @@ function dashboardHTML(){
   var sst=ingestStatus(skey);
   var ssock=socketFor(skey);
   var sockLine='<div class="meta">🔌 Socket: <b>'+SOCKET_LABEL[ssock]+'</b>'+(sst.lastDeliveredBy?' · last feed via '+SOCKET_LABEL[sst.lastDeliveredBy]:'')+(sst.lastError?' · ⚠️ '+esc(sst.lastError):'')+(ssock==='relay'&&!X.relayUrl?' · Relay not deployed — falling back':'')+'</div>';
-  out+='<div class="card" data-speak-kind="station" data-speak-id="'+esc(st.id)+'" data-speak="'+esc(st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing)+'" style="margin:4px 0"><div style="font-size:13px"><b>🛰️ '+esc(st.code)+'</b> <span style="font-size:11px;color:#888">'+esc(st.name)+'</span></div><div style="font-size:11px;margin-top:2px">'+ic+' <b>'+st.status.replace(/_/g,' ').toUpperCase()+'</b> — '+esc(st.doing)+'</div>'+sockLine+'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+(st.link?'<button class="btn" onclick="window.open(\''+st.link.replace(/'/g,'')+'\',\'_blank\')">🔗 OPEN</button>':'')+'<button class="btn" onclick="OC7.sayStation(\''+st.id+'\')">🔊 TELL ME</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'direct\');OC7.render()">🔌 DIRECT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'robot\');OC7.render()">🤖 ROBOT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'relay\');OC7.render()">📡 RELAY</button></div></div>'});
- out+='<div style="margin-top:6px"><button class="btn" onclick="OC7.plugInSystem()">➕ PLUG IN A SYSTEM</button></div><div class="meta" style="margin-top:4px">Status is set by you and Ace — a command view, not a live wire. To make a station truly live, its system\'s API is wired in, one system at a time.</div>';
+  out+='<div class="card" data-speak-kind="station" data-speak-id="'+esc(st.id)+'" data-speak="'+esc(st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing)+'" style="margin:4px 0"><div style="font-size:13px"><b>🛰️ '+esc(st.code)+'</b> <span style="font-size:11px;color:#888">'+esc(st.name)+'</span></div><div style="font-size:11px;margin-top:2px">'+ic+' <b>'+st.status.replace(/_/g,' ').toUpperCase()+'</b> — '+esc(st.doing)+'</div>'+sockLine+'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+(st.link?'<button class="btn" onclick="window.open(\''+st.link.replace(/'/g,'')+'\',\'_blank\')" data-confirm="1" data-speak="auto">🔗 OPEN</button>':'')+'<button class="btn" onclick="OC7.sayStation(\''+st.id+'\')" data-self-speak="1" data-speak="Tell me about this station.">🔊 TELL ME</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'direct\');OC7.render()" data-confirm="1" data-speak="auto">🔌 DIRECT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'robot\');OC7.render()" data-confirm="1" data-speak="auto">🤖 ROBOT</button><button class="btn" onclick="OC7.ingest.setSocket(\''+skey+'\',\'relay\');OC7.render()" data-confirm="1" data-speak="auto">📡 RELAY</button></div></div>'});
+ out+='<div style="margin-top:6px"><button class="btn" onclick="OC7.plugInSystem()" data-confirm="1" data-speak="auto">➕ PLUG IN A SYSTEM</button></div><div class="meta" style="margin-top:4px">Status is set by you and Ace — a command view, not a live wire. To make a station truly live, its system\'s API is wired in, one system at a time.</div>';
  return out}
 function sayStation(id){var st=stationById(id);if(!st)return;var t=st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;speak(t,null,'tap');log('sys','🔊 '+t)}
 /* ===== BATCH 1 — SOVEREIGN TREATIES + MIRRORLEDGER + SWARM BOUNTIES ===== */
@@ -1338,10 +1352,10 @@ function treatyTick(){
 function dockSuspended(pid){return (X.dockSuspended[pid]||0)>0}
 function treatyHTML(pid){
  var t=treatyOn(pid);
- var out='<div class="sect">📜 SOVEREIGN TREATIES — lock in fuel rates, ore quotas, and non-depletion limits with this planet\'s natives</div>';
- if(t){var tt=TREATY_TYPES[t.type];out+='<div class="card" style="margin:4px 0"><div style="font-size:11px">'+tt.icon+' <b>'+tt.name+'</b> — active, '+(t.expiresTick-tickNow())+' ticks left · escrow ◉ 20</div><div class="meta">'+tt.benefit+'</div></div>'}
- else{out+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin:4px 0">'+Object.keys(TREATY_TYPES).map(function(k){var tt=TREATY_TYPES[k];return '<button class="btn" data-speak="Sign a '+tt.name+' treaty on '+WORLD_NAME(pid)+'. '+tt.desc+'" onclick="OC7.signTreaty(\''+pid+'\',\''+k+'\')">'+tt.icon+' '+tt.name+' (◉ 20)</button>'}).join('')+'</div><div class="meta">Needs goodwill 50+. Signing costs ◉ 20 escrow (returned if honoured for 10 ticks). Break a non-depletion treaty and the arbitration gate fines ◉ 10, suspends docking 3 ticks, and seizes the escrow.</div>'}
- if(dockSuspended(pid))out+='<div class="card" style="margin:4px 0"><div style="font-size:11px">🚫 Docking suspended on '+WORLD_NAME(pid)+' — '+X.dockSuspended[pid]+' tick(s) left (treaty breach).</div></div>';
+ var out='<div class="sect" data-speak="auto">📜 SOVEREIGN TREATIES — lock in fuel rates, ore quotas, and non-depletion limits with this planet\'s natives</div>';
+ if(t){var tt=TREATY_TYPES[t.type];out+='<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">'+tt.icon+' <b>'+tt.name+'</b> — active, '+(t.expiresTick-tickNow())+' ticks left · escrow ◉ 20</div><div class="meta">'+tt.benefit+'</div></div>'}
+ else{out+='<div style="display:flex;gap:4px;flex-wrap:wrap;margin:4px 0">'+Object.keys(TREATY_TYPES).map(function(k){var tt=TREATY_TYPES[k];return '<button class="btn" data-speak="Sign a '+tt.name+' treaty on '+WORLD_NAME(pid)+'. '+tt.desc+'" onclick="OC7.signTreaty(\''+pid+'\',\''+k+'\')" data-confirm="1">'+tt.icon+' '+tt.name+' (◉ 20)</button>'}).join('')+'</div><div class="meta">Needs goodwill 50+. Signing costs ◉ 20 escrow (returned if honoured for 10 ticks). Break a non-depletion treaty and the arbitration gate fines ◉ 10, suspends docking 3 ticks, and seizes the escrow.</div>'}
+ if(dockSuspended(pid))out+='<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">🚫 Docking suspended on '+WORLD_NAME(pid)+' — '+X.dockSuspended[pid]+' tick(s) left (treaty breach).</div></div>';
  return out}
 /* ── [MIRRORLEDGER v2 — lineage & drift audit] ── */
 /* Every product gets an immutable lineage (which planet mined the ore, which materials went in and where they came from, which agent assembled it) and a hash. If the lineage is edited after creation, the recomputed hash will not match and the product is flagged DRIFT. The hash is a simple checksum, not a cryptographic signature — it catches drift and display spoofing, not a determined attacker with access to the code. */
@@ -1362,10 +1376,10 @@ function driftCheck(p){
  if(bad.length)return {ok:false,reason:'material origin '+bad[0]+' is not a real planet'};
  return {ok:true,reason:'verified'}}
 function lineageHTML(p){
- if(!p.lineage)return '<div class="meta">MirrorLedger: no lineage recorded (made before the ledger).</div>';
+ if(!p.lineage)return '<div class="meta" data-speak="auto">MirrorLedger: no lineage recorded (made before the ledger).</div>';
  var d=driftCheck(p);
  var icon=d.ok?'✅ VERIFIED':'⚠️ DRIFT';
- return '<div style="font-size:11px;margin-top:2px">'+icon+' — ore from <b>'+WORLD_NAME(p.lineage.orePlanet)+'</b> · materials from <b>'+(p.lineage.materials||[]).map(function(o){return o==='unknown'?'unknown':WORLD_NAME(o)}).join(', ')+'</b> · assembled by <b>'+esc(p.lineage.assembler)+'</b>'+(p.lineage.craft?' · craft <b>'+esc(p.lineage.craft)+'</b>':'')+(p.lineage.socket?' · via <b>'+esc(SOCKET_LABEL[p.lineage.socket]||p.lineage.socket)+'</b>':'')+' · hash <b>'+p.lineageHash+'</b>'+(d.ok?'':'<br>⚠️ '+d.reason)+'</div>'}
+ return '<div data-speak="auto" style="font-size:11px;margin-top:2px">'+icon+' — ore from <b>'+WORLD_NAME(p.lineage.orePlanet)+'</b> · materials from <b>'+(p.lineage.materials||[]).map(function(o){return o==='unknown'?'unknown':WORLD_NAME(o)}).join(', ')+'</b> · assembled by <b>'+esc(p.lineage.assembler)+'</b>'+(p.lineage.craft?' · craft <b>'+esc(p.lineage.craft)+'</b>':'')+(p.lineage.socket?' · via <b>'+esc(SOCKET_LABEL[p.lineage.socket]||p.lineage.socket)+'</b>':'')+' · hash <b>'+p.lineageHash+'</b>'+(d.ok?'':'<br>⚠️ '+d.reason)+'</div>'}
 function driftReport(){
  var list=X.products||[];
  var checked=list.filter(function(p){return p.lineage&&p.lineageHash});
@@ -1418,11 +1432,11 @@ function completeBounty(b,ag){
  try{namingOnDeed(ag,'bounty')}catch(e){}}
 function bountyHTML(){
  var open=X.bounties.filter(function(b){return b.status==='open'||b.status==='claimed'});
- var out='<div class="sect">📋 SWARM BOARD — bounties & distress signals (idle agents can claim and split the reward)</div>';
+ var out='<div class="sect" data-speak="auto">📋 SWARM BOARD — bounties & distress signals (idle agents can claim and split the reward)</div>';
  if(!open.length)out+='<div class="meta">No open bounties right now. A bounty appears when a ship runs low on fuel, a planet is over-taxed, or a construction project needs hands.</div>';
  open.forEach(function(b){
   var idle=OC.state.agents.filter(function(a){return a.status==='idle'});
-  out+='<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+(b.type==='rescue'?'🆘':b.type==='relief'?'🛟':'🏗️')+' '+esc(b.desc)+'</b> — ◉ '+b.reward+' · '+WORLD_NAME(b.planet)+' · '+(b.deadline-tickNow())+' ticks left'+(b.claimedBy?' · claimed by <b>'+esc(b.claimedBy)+'</b>':'')+'</div>'+(b.status==='open'?'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+idle.slice(0,5).map(function(a){return '<button class="btn" data-speak="Send '+a.name+' to answer this bounty on '+WORLD_NAME(b.planet)+'" onclick="OC7.claimBounty(\''+b.id+'\',\''+a.name+'\')">Send '+esc(a.name)+'</button>'}).join('')+(idle.length>5?'<span class="meta">+'+(idle.length-5)+' more idle</span>':'')+(idle.length?'':'<span class="meta">No idle agents right now.</span>')+'</div>':'')+'</div>'});
+  out+='<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+(b.type==='rescue'?'🆘':b.type==='relief'?'🛟':'🏗️')+' '+esc(b.desc)+'</b> — ◉ '+b.reward+' · '+WORLD_NAME(b.planet)+' · '+(b.deadline-tickNow())+' ticks left'+(b.claimedBy?' · claimed by <b>'+esc(b.claimedBy)+'</b>':'')+'</div>'+(b.status==='open'?'<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">'+idle.slice(0,5).map(function(a){return '<button class="btn" data-speak="Send '+a.name+' to answer this bounty on '+WORLD_NAME(b.planet)+'" onclick="OC7.claimBounty(\''+b.id+'\',\''+a.name+'\')" data-confirm="1">Send '+esc(a.name)+'</button>'}).join('')+(idle.length>5?'<span class="meta">+'+(idle.length-5)+' more idle</span>':'')+(idle.length?'':'<span class="meta">No idle agents right now.</span>')+'</div>':'')+'</div>'});
  return out}
 function generateNeededAgent(wantRank){
  var best=null;
@@ -1489,9 +1503,9 @@ var DUAL_PRODUCTS=[
  {id:'rehearsal',name:'Rehearsal Report',planet:'proving',price:69,machine:'Scenario pack JSON + one live run report (what broke, what sold)',human:'Rehearse a business decision in a living economy before you make it — a price change, a launch, a rush, a crisis — run through 33 agents and 14 planets and handed back as a report of what broke and what sold. This pack sells scenario templates plus one live run each; truly reproducible rehearsals arrive with Phase 8 seeded RNG, and the report says so.',prompt:'Create a Rehearsal Report: pick one business decision (a price change, a launch, a rush, or a crisis), rehearse it in a living economy, and hand back a report of what broke and what sold — plus a scenario template the buyer can run again. Say clearly this is one live run, not a reproducible simulation. Title, body, fair price.'},
  {id:'forecast',name:'Sealed Forecast Pack',planet:'almanac',price:29,machine:'Dated sealed forecast JSON + hash + resolution score at The Reckoning',human:'A dated, sealed, scored forecast for a small business — the prediction is hashed and sealed before the outcome, then opened and scored in public at The Reckoning. The product is the forecast plus the proof it was sealed plus the score. Wrong forecasts are printed, not hidden: forecasts are scored, never guaranteed, and the planet’s historical hit rate is printed on the cover.',prompt:'Create a Sealed Forecast Pack: one dated prediction for a small business, sealed with a hash before the outcome, plus a scorecard for when it opens at The Reckoning. Print the historical hit rate on the cover and say clearly the forecast is scored, never guaranteed. Title, body, fair price.'}];
 function dualProductHTML(){
- return '<div class="sect">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
+ return '<div class="sect" data-speak="auto">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
   '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
-  DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(d.name)+' — '+fmt(d.price)+'. Machine: '+esc(d.machine)+'. Human: '+esc(d.human)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
+  DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(catalogSpeak(d))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
 async function generateDualProduct(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
@@ -1637,9 +1651,9 @@ function materialsHTML(){
  var rows=Object.keys(MATERIAL_TYPES).map(function(t){
   var mt=MATERIAL_TYPES[t];
   return '<div class="card" data-speak="'+esc(mt.name)+' — '+materialCount(t)+' in stock. '+esc(mt.desc)+'" style="margin:4px 0"><div style="font-size:11px">'+mt.icon+' <b>'+esc(mt.name)+'</b> — '+materialCount(t)+' in stock</div><div class="meta">'+esc(mt.desc)+'</div></div>'}).join('');
- return '<div class="sect">🔨 SPECIAL MATERIALS — what the products are made from</div>'+
+ return '<div class="sect" data-speak="auto">🔨 SPECIAL MATERIALS — what the products are made from</div>'+
   '<div class="meta">Material Builders build these. Specialists consume them to make dual-format products. Workers fulfill and deliver. The 🎲 randomizer shuffles the materials so every deliverable is unique.</div>'+rows+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkMat">🔨 BUILD A MATERIAL</button><button style="padding:6px 9px;font-size:10px" id="mkRand">🎲 RANDOMIZE A DELIVERABLE</button></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkMat" data-confirm="1" data-speak="auto">🔨 BUILD A MATERIAL</button><button style="padding:6px 9px;font-size:10px" id="mkRand" data-confirm="1" data-speak="auto">🎲 RANDOMIZE A DELIVERABLE</button></div>'}
 function bindMaterials(){
  var bm=$('mkMat');if(bm)bm.onclick=function(){var keys=Object.keys(MATERIAL_TYPES);var t=pick(keys);var b=OC.state.agents.filter(function(x){return x.material===t})[0];buildMaterial(t,b?b.name:'Material Builder');renderSuite()};
  var rd=$('mkRand');if(rd)rd.onclick=function(){var d=pick(DUAL_PRODUCTS);var rz=randomizeMaterials(d.id);var msg='🎲 Randomizer shuffled "'+d.name+'" — materials: '+rz.combo.map(function(c){return c.name+' #'+c.seed}).join(' + ')+' · twist: '+rz.twist+' · fingerprint '+rz.fingerprint;log('sys',msg);OC.feed('sys',msg);renderSuite()}}
@@ -1738,7 +1752,7 @@ function suiteSend(k){
 function histNav(k,dir){var inp=$('in-'+k);if(!X.hist.length)return;X.histIdx=(X.histIdx==null?0:Math.max(0,Math.min(X.hist.length-1,X.histIdx+dir)));inp.value=X.hist[X.histIdx]||''}
 function renderSuggest(k,q){var el=$('sug-'+k);if(!el)return;
  var m=COMMANDS.filter(function(c){return !q||c.indexOf(q.toLowerCase())>-1}).slice(0,4);
- el.innerHTML=m.map(function(c){return '<button style="margin:2px;padding:4px 8px;font-size:10px" data-s="'+c+'">'+c+'…</button>'}).join('');
+ el.innerHTML=m.map(function(c){return '<button style="margin:2px;padding:4px 8px;font-size:10px" data-s="'+c+'" data-speak="auto">'+c+'…</button>'}).join('');
  el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var inp=$('in-'+k);inp.value=b.dataset.s+' ';inp.focus();renderSuggest(k,b.dataset.s)}})}
 /* ── [COMPAT SHIMS — v5 internals mirrored locally] ── */
 function skillLvl(a,p){return Math.min(5,Math.floor(((a.skills||{})[p]||0)/3))}
@@ -1769,10 +1783,10 @@ function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
 function mapHTML(){
- return '<div class="sect">STAR MAP+ — pinch/wheel zoom · drag pan · drag planets (persists) · tap a planet to open it & hear about it · 🚀 DISPATCH AGENT HERE sends an agent</div>'+
+ return '<div class="sect" data-speak="auto">STAR MAP+ — pinch/wheel zoom · drag pan · drag planets (persists) · tap a planet to open it & hear about it · 🚀 DISPATCH AGENT HERE sends an agent</div>'+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
-  SYSTEMS.map(function(s){return '<button style="padding:5px 9px;font-size:10px'+(MAP.collapsed[s.id]?';opacity:.5':'')+'" data-sys="'+s.id+'">'+(MAP.collapsed[s.id]?'▸':'▾')+' '+s.name+'</button>'}).join('')+
-  '<button style="padding:5px 9px;font-size:10px" id="mzIn">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset">⌂ RESET</button></div>'+
+  SYSTEMS.map(function(s){return '<button style="padding:5px 9px;font-size:10px'+(MAP.collapsed[s.id]?';opacity:.5':'')+'" data-sys="'+s.id+'" data-nav="1" data-self-speak="1" data-speak="auto">'+(MAP.collapsed[s.id]?'▸':'▾')+' '+s.name+'</button>'}).join('')+
+  '<button style="padding:5px 9px;font-size:10px" id="mzIn" data-nav="1" data-self-speak="1" data-speak="Zoom in.">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut" data-nav="1" data-self-speak="1" data-speak="Zoom out.">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset" data-nav="1" data-self-speak="1" data-speak="Reset the map view.">⌂ RESET</button><button style="padding:5px 9px;font-size:10px" id="mapSummary" data-speak-kind="mapsummary" data-speak-id="all">🔊 MAP SUMMARY</button></div>'+
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
@@ -1784,7 +1798,7 @@ function mapHTML(){
   '<div id="catalogSection" style="margin-top:8px">'+dualProductHTML()+'</div>'+
   '<div id="materialsSection" style="margin-top:8px">'+materialsHTML()+'</div>'+
   '<div id="storefrontSection" style="margin-top:8px">'+storefrontHTML()+'</div>'+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkDual">🛒 MAKE A DUAL-FORMAT PRODUCT</button></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="mkDual" data-confirm="1" data-speak="auto">🛒 MAKE A DUAL-FORMAT PRODUCT</button></div>'}
 function planetPanelHTML(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return '<div class="meta">Tap a planet to open its database — drag data onto it, paste it in, or send it through its hook. Agents build products from whatever is stored here.</div>';
  var p=byId[pid],items=planetData(pid);
@@ -1797,8 +1811,8 @@ function planetPanelHTML(){
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
   govHTML(pid)+
   '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
-  '<div class="sect">🛰 ORBIT — satellite & space stations</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
+  '<div class="sect" data-speak="auto">🛰 ORBIT — satellite & space stations</div>'+
+  '<div class="card" data-speak-kind="orbit" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
   '<div style="font-size:11px;margin-top:4px">🛸 <b>'+sts.length+' station'+(sts.length===1?'':'s')+'</b> — '+(sts.length*2)+' visitor berths · '+docked.length+' docked now</div>'+
   (sts.length?sts.map(function(s){return '<div class="meta">'+esc(s.name)+' — '+s.visitors.length+'/'+s.capacity+' berths'+(s.visitors.length?' · '+s.visitors.join(', '):'')+'</div>'}).join(''):'<div class="meta">No stations — visitors must land on the planet.</div>')+
   '<div class="meta">👥 Landed: '+(landed.length?landed.map(function(a){return esc(a.name)}).join(', '):'none')+' · Docked: '+(docked.length?docked.map(function(a){return esc(a.name)}).join(', '):'none')+'</div></div>'+
@@ -1809,45 +1823,45 @@ function planetPanelHTML(){
   '<div id="treatySection">'+treatyHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
-  '<div class="sect">🔌 CONNECTED TO — so the universe keeps running</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
+  '<div class="sect" data-speak="auto">🔌 CONNECTED TO — so the universe keeps running</div>'+
+  '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
   '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" data-link="web">🌐 WEB</button>'+
-  '<button style="padding:6px 9px;font-size:10px" data-link="babyai">👶 BABY AI</button>'+
-  '<button style="padding:6px 9px;font-size:10px" data-link="both">🔗 BOTH</button>'+
-  '<button style="padding:6px 9px;font-size:10px" data-link="off">⭕ OFF</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdHarvest">🔄 HARVEST NOW</button></div>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="web" data-confirm="1" data-speak="auto">🌐 WEB</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="babyai" data-confirm="1" data-speak="auto">👶 BABY AI</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="both" data-confirm="1" data-speak="auto">🔗 BOTH</button>'+
+  '<button style="padding:6px 9px;font-size:10px" data-link="off" data-confirm="1" data-speak="auto">⭕ OFF</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdHarvest" data-confirm="1" data-speak="auto">🔄 HARVEST NOW</button></div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdDock">🛰 DOCK A VISITOR HERE</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdUndock">🛬 UNDOCK TO PLANET</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdScaleUp">＋ ADD STATION</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdScaleDown">－ REMOVE STATION</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdRelic">📦 LEAVE A RELIC HERE</button></div>'+
-  '<div class="sect">📦 SPECIAL RELICS ON THIS PLANET ('+rls.length+' / cap '+RELIC_CAP+')</div>'+
-  (rls.length?rls.map(function(r,i){return '<div class="card" data-speak-kind="relic" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(r.name)+'</b> — '+esc(r.type)+'</div><div class="meta">left by '+esc(r.leftBy)+' · '+new Date(r.at).toLocaleDateString()+'</div></div>'}).join(''):'<div class="empty">Nothing special here yet — a visitor can leave a relic.</div>')+
-  '<div class="sect">👾 CREATURES ('+cr.length+' living here)</div>'+
-  (cr.length?cr.map(function(c,i){return '<div class="card" data-speak-kind="creature" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty">No creatures yet.</div>')+
-  '<div class="sect">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
-  (arts.length?arts.map(function(x,i){return '<div class="card" data-speak-kind="artifact" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
-  (isRemote(pid)?'<div class="sect">🚀 MISSIONS — hard to reach, rarely visited</div>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdDock" data-confirm="1" data-speak="auto">🛰 DOCK A VISITOR HERE</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdUndock" data-confirm="1" data-speak="auto">🛬 UNDOCK TO PLANET</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdScaleUp" data-confirm="1" data-speak="auto">＋ ADD STATION</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdScaleDown" data-confirm="1" data-speak="auto">－ REMOVE STATION</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdRelic" data-confirm="1" data-speak="auto">📦 LEAVE A RELIC HERE</button></div>'+
+  '<div class="sect" data-speak="auto">📦 SPECIAL RELICS ON THIS PLANET ('+rls.length+' / cap '+RELIC_CAP+')</div>'+
+  (rls.length?rls.map(function(r,i){return '<div class="card" data-speak-kind="relic" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">📦 <b>'+esc(r.name)+'</b> — '+esc(r.type)+'</div><div class="meta">left by '+esc(r.leftBy)+' · '+new Date(r.at).toLocaleDateString()+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">Nothing special here yet — a visitor can leave a relic.</div>')+
+  '<div class="sect" data-speak="auto">👾 CREATURES ('+cr.length+' living here)</div>'+
+  (cr.length?cr.map(function(c,i){return '<div class="card" data-speak-kind="creature" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No creatures yet.</div>')+
+  '<div class="sect" data-speak="auto">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
+  (arts.length?arts.map(function(x,i){return '<div class="card" data-speak-kind="artifact" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
+  (isRemote(pid)?'<div class="sect" data-speak="auto">🚀 MISSIONS — hard to reach, rarely visited</div>'+
   '<div class="meta">This planet is far out — only Specialists and Commanders can reach it, and the trip costs Orbitals. The stuff here is special.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdExpedition">🚀 EXPEDITION (◉ 50)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdSurvey">🔭 SURVEY (◉ 20)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdRecover">📦 RECOVER RELIC</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdContact">👽 FIRST CONTACT</button></div>':'')+
+  '<button style="padding:6px 9px;font-size:10px" id="pdExpedition" data-confirm="1" data-speak="auto">🚀 EXPEDITION (◉ 50)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdSurvey" data-confirm="1" data-speak="auto">🔭 SURVEY (◉ 20)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdRecover" data-confirm="1" data-speak="auto">📦 RECOVER RELIC</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdContact" data-confirm="1" data-speak="auto">👽 FIRST CONTACT</button></div>':'')+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdTrade">🤝 TRADE WITH CREATURES</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdExplore">🔍 EXPLORE FOR ARTIFACTS</button></div>'+
-  (items.length?items.slice(0,5).map(function(it){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+ebr(it.text.slice(0,220))+'</div><div class="meta">'+esc(it.source)+' · '+new Date(it.at).toLocaleTimeString()+'</div></div>'}).join(''):'<div class="empty">No data yet — drag a file or text onto this planet, or paste below.</div>')+
-  '<div style="display:flex;gap:6px;margin-top:6px"><input id="pdText" placeholder="Paste info for '+esc(p.name)+'…"><button style="padding:7px 10px;font-size:11px" id="pdAdd">＋ ADD</button></div>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdTrade" data-confirm="1" data-speak="auto">🤝 TRADE WITH CREATURES</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdExplore" data-confirm="1" data-speak="auto">🔍 EXPLORE FOR ARTIFACTS</button></div>'+
+  (items.length?items.slice(0,5).map(function(it){return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">'+ebr(it.text.slice(0,220))+'</div><div class="meta">'+esc(it.source)+' · '+new Date(it.at).toLocaleTimeString()+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No data yet — drag a file or text onto this planet, or paste below.</div>')+
+  '<div style="display:flex;gap:6px;margin-top:6px"><input id="pdText" placeholder="Paste info for '+esc(p.name)+'…"><button style="padding:7px 10px;font-size:11px" id="pdAdd" data-confirm="1" data-speak="auto">＋ ADD</button></div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdFile">📎 ADD FILE</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdFile" data-confirm="1" data-speak="auto">📎 ADD FILE</button>'+
   '<input type="file" id="pdFileInput" style="display:none">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdResupply">🔄 RESUPPLY (smart AI)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdHook">🔗 COPY HOOK LINK</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdDispatch">🚀 DISPATCH AGENT HERE</button></div>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdResupply" data-confirm="1" data-speak="auto">🔄 RESUPPLY (smart AI)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdHook" data-confirm="1" data-speak="auto">🔗 COPY HOOK LINK</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdDispatch" data-confirm="1" data-speak="auto">🚀 DISPATCH AGENT HERE</button></div>'+
   '<div class="meta">Hook: a hook link drops its data straight into this planet’s database when opened. (Client-side hook — no server. A true server webhook needs a backend.)</div>'}
 function bindPlanetPanel(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return;
@@ -1879,10 +1893,11 @@ function bindPlanetPanel(){
  bindNativeCrew(pid);
  bindScraper(pid)}
 function bindMap(){
- $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];renderSuite()}});
- $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25)};
- $('mzOut').onclick=function(){MAP.zoom=Math.max(0.4,MAP.zoom/1.25)};
- $('mzReset').onclick=function(){MAP.zoom=1;MAP.px=0;MAP.py=0};
+ $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];var sy=SYSTEMS.filter(function(x){return x.id===b.dataset.sys})[0];renderSuite();speak((sy?sy.name:b.dataset.sys)+(MAP.collapsed[b.dataset.sys]?' collapsed. Its planets are in one box on the map.':' expanded. Its planets are showing.'),null,'tap')}});
+ function zoomSay(){speak('Zoom times '+MAP.zoom.toFixed(2)+(MAP.zoom>=2?' — regions and cities showing on the selected planet.':'.'),null,'tap')}
+ $('mzIn').onclick=function(){MAP.zoom=Math.min(3,MAP.zoom*1.25);zoomSay()};
+ $('mzOut').onclick=function(){MAP.zoom=Math.max(0.4,MAP.zoom/1.25);zoomSay()};
+ $('mzReset').onclick=function(){MAP.zoom=1;MAP.px=0;MAP.py=0;speak('Map reset. Zoom times 1, centered.',null,'tap')};
  var c=$('map7');sizeMap7(c);
  if(MAP.loop)cancelAnimationFrame(MAP.loop);
  mapLoop(c);
@@ -1897,8 +1912,10 @@ function bindMap(){
   if(MAP.drag.pan){MAP.px=MAP.drag.opx+(e.clientX-MAP.drag.sx)*sc();MAP.py=MAP.drag.opy+(e.clientY-MAP.drag.sy)*sc()}
   else MAP.offsets[MAP.drag.id]={x:MAP.drag.ox.x+(e.clientX-MAP.drag.sx)*sc()/MAP.zoom,y:MAP.drag.ox.y+(e.clientY-MAP.drag.sy)*sc()/MAP.zoom}});
  c.addEventListener('pointerup',function(e){
-  if(MAP.drag&&!MAP.drag.moved){var p=mapHit(c,e);
-   if(p){X.selPlanet=p.id;speak(DESCRIBE.planet(p.id),null,'tap');renderSuite()}}
+  if(MAP.drag&&!MAP.drag.moved){var f=shipHit7(c,e);
+   if(f){speak(DESCRIBE.ship(f.agent.id),null,'tap')}
+   else{var p=mapHit(c,e);
+   if(p){X.selPlanet=p.id;speak(DESCRIBE.planet(p.id),null,'tap');renderSuite()}}}
   if(MAP.drag&&!MAP.drag.pan)SS('OC7_OFFSETS',MAP.offsets);
   MAP.drag=null});
  c.addEventListener('dragover',function(e){e.preventDefault()});
@@ -1925,6 +1942,17 @@ function mapHit(c,e){
  SHIM_PLANETS.forEach(function(p){if(hiddenP(p))return;var w=wpos(p);
   var px=cx+w.x*s0*MAP.zoom+MAP.px,py=cy+w.y*s0*MAP.zoom+MAP.py;
   var d=Math.hypot(mx-px,my-py);if(d<30*s0&&d<bd){bd=d;best=p}});
+ return best}
+/* Tap & Talk extension: MAP+ ships are tappable — same linear math as
+   drawMap7, checked before planets so a boat over a planet speaks. */
+function shipHit7(c,e){
+ var r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*(c.width/r.width),my=(e.clientY-r.top)*(c.height/r.height);
+ var s0=Math.min(c.width,c.height)/520,cx=c.width/2,cy=c.height/2,best=null,bd=1e9;
+ (OC.state.flights||[]).forEach(function(f){var p1=byId[f.from],p2=byId[f.to];if(!p1||!p2||hiddenP(p1)||hiddenP(p2))return;
+  var w1=wpos(p1),w2=wpos(p2);
+  var ax=cx+w1.x*s0*MAP.zoom+MAP.px,ay=cy+w1.y*s0*MAP.zoom+MAP.py,bx=cx+w2.x*s0*MAP.zoom+MAP.px,by2=cy+w2.y*s0*MAP.zoom+MAP.py;
+  var t=f.progress||0,x=ax+(bx-ax)*t,y=ay+(by2-ay)*t;
+  var d=Math.hypot(mx-x,my-y);if(d<26*s0+10&&d<bd){bd=d;best=f}});
  return best}
 function sizeMap7(c){var d=window.devicePixelRatio||1;c.width=Math.max(c.clientWidth,1)*d;c.height=Math.max(c.clientHeight,1)*d}
 function mapLoop(c){if(!c.isConnected){MAP.loop=null;return}drawMap7(c);MAP.loop=requestAnimationFrame(function(){mapLoop(c)})}
@@ -2046,36 +2074,36 @@ function escalateAgent(a){
  log('sys','⬆ '+a.name+' escalated: '+st.stage.toUpperCase()+' → '+st.next);OC.feed('sys','⬆ '+a.name+' escalated — '+st.next);renderSuite()}
 function pipelineHTML(){
  var flow=PIPELINE.map(function(s,i){return '<span style="font-size:10px;color:var(--amber)">'+s.icon+' '+s.name+(i<PIPELINE.length-1?' →':'')+'</span>'}).join(' ');
- return '<div class="sect">⬆ ESCALATION PIPELINE — why they are here, and what happens next</div>'+
+ return '<div class="sect" data-speak="auto">⬆ ESCALATION PIPELINE — why they are here, and what happens next</div>'+
   '<div class="meta">'+flow+'</div>'+
   '<div class="meta">Every agent is on a planet for a reason. Every resource moves: taken → material → product → fulfilled → traded → harvested. Nothing sits still without a next step.</div>'+
   OC.state.agents.map(function(a){
    var st=agentStage(a);
-   return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
+   return '<div class="card" data-pipeline="1" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — why: '+esc(agentWhy(a))+' — now at '+PIPELINE[st.stageIx].name+' — next: '+esc(st.next)+'"><div class="row1"><span class="name">'+a.persona.em+' '+esc(a.name)+'</span><span style="font-size:10px;color:var(--amber)">'+PIPELINE[st.stageIx].icon+' '+PIPELINE[st.stageIx].name+'</span></div>'+
     '<div class="meta">WHY: '+esc(agentWhy(a))+'</div>'+
     '<div class="meta">NEXT ESCALATION: '+esc(st.next)+'</div>'+
-    '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+a.id+'">⬆ ESCALATE — do the next step</button></div>'}).join('')}
+    '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-esc="'+a.id+'" data-confirm="1" data-speak="auto">⬆ ESCALATE — do the next step</button></div>'}).join('')}
 function bindPipeline(){
  $('suiteBody').querySelectorAll('[data-esc]').forEach(function(b){b.onclick=function(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];if(a)escalateAgent(a)}})}
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
- return '<div class="sect">ROSTER+ — live status · uptime · quick dispatch</div>'+
-  '<div class="sect">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
-  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'">'+n+'%</button>'}).join('')+'</div>'+
+ return '<div class="sect" data-speak="auto">ROSTER+ — live status · uptime · quick dispatch</div>'+
+  '<div class="sect" data-speak="auto">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'" data-confirm="1" data-speak="auto">'+n+'%</button>'}).join('')+'</div>'+
   '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
   '<div class="meta">🚀 Trained pilots: <b>'+pilotsTrained().length+'</b> — a Commander always travels with his main ship + up to 2 escort ships, and each escort ship needs a trained pilot. A Commander must train an agent to be a pilot (◉ 10 + 10 energy, same planet). '+(pilotsTrained().length?('Pilots: '+pilotsTrained().map(function(p){return esc(p.name)}).join(', ')+'.'):'No pilots yet — train one below.')+'</div>'+
-  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="btnTrainPilot">🚀 TRAIN A PILOT</button></div>'+
-  '<div class="sect">🧠 HIERARCHICAL MEMORY — Commanders 20 slots · Sub-Commanders 12 · Agents 8 · Pleasure Planet vault offload</div>'+
+  '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="btnTrainPilot" data-confirm="1" data-speak="auto">🚀 TRAIN A PILOT</button></div>'+
+  '<div class="sect" data-speak="auto">🧠 HIERARCHICAL MEMORY — Commanders 20 slots · Sub-Commanders 12 · Agents 8 · Pleasure Planet vault offload</div>'+
   '<div class="meta">'+memoryStatusLine()+'</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="btnPromote" data-speak="Promote a Specialist to Sub-Commander for 10 Orbitals">⬆ PROMOTE TO SUB-COMMANDER (◉ 10)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="btnTrainAgent" data-speak="Train an agent in a training module">🎓 TRAIN AGENT</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="btnDirective" data-speak="Issue a directive from a Commander to an agent">📜 ISSUE DIRECTIVE</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="btnOffload" data-speak="Offload low priority memories to the Pleasure Planet vault">🧠 OFFLOAD TO VAULT</button></div>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnPromote" data-speak="Promote a Specialist to Sub-Commander for 10 Orbitals" data-confirm="1">⬆ PROMOTE TO SUB-COMMANDER (◉ 10)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnTrainAgent" data-speak="Train an agent in a training module" data-confirm="1">🎓 TRAIN AGENT</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnDirective" data-speak="Issue a directive from a Commander to an agent" data-confirm="1">📜 ISSUE DIRECTIVE</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="btnOffload" data-speak="Offload low priority memories to the Pleasure Planet vault" data-confirm="1">🧠 OFFLOAD TO VAULT</button></div>'+
   loreHTML()+
   '<div style="display:flex;gap:6px;margin-bottom:8px"><select id="genRank" style="flex:1;padding:8px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px"><option value="specialist">◆ Class 2 — SPECIALIST (makes products)</option><option value="sub_commander">◇ Class 2.5 — SUB-COMMANDER (relays directives)</option><option value="commander">★ Class 3 — COMMANDER (directs the fleet)</option><option value="worker">● Class 1 — WORKER (does tasks)</option></select></div>'+
-  '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
+  '<button class="primary" id="btnGenAgent" style="width:100%;margin-bottom:8px" data-confirm="1" data-speak="auto">✦ GENERATE SMART AGENT — Baby AI hosts the agent we need most</button>'+
   '<div style="margin-bottom:8px">'+pipelineHTML()+'</div>'+
   OC.state.agents.map(function(a){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
@@ -2084,12 +2112,12 @@ function rosterHTML(){
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+nameCardLine(a)+memCardLine(a)+loreCardLine(a.name)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'">⚙ WORK</button>'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="go" data-id="'+a.id+'">🚀 GO</button>'+destSel+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="rest" data-id="'+a.id+'">😴 REST</button>'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="audit" data-id="'+a.id+'">🔍 AUDIT</button>'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="xfer" data-id="'+a.id+'">🤝 HANDOFF</button>'+
-    '<button style="padding:6px 9px;font-size:10px" data-qa="refuel" data-id="'+a.id+'">⛽ REFUEL (◉ 10)</button></div></div>'}).join('')}
+    '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'" data-confirm="1" data-speak="auto">⚙ WORK</button>'+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="go" data-id="'+a.id+'" data-confirm="1" data-speak="auto">🚀 GO</button>'+destSel+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="rest" data-id="'+a.id+'" data-confirm="1" data-speak="auto">😴 REST</button>'+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="audit" data-id="'+a.id+'" data-confirm="1" data-speak="auto">🔍 AUDIT</button>'+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="xfer" data-id="'+a.id+'" data-confirm="1" data-speak="auto">🤝 HANDOFF</button>'+
+    '<button style="padding:6px 9px;font-size:10px" data-qa="refuel" data-id="'+a.id+'" data-confirm="1" data-speak="auto">⛽ REFUEL (◉ 10)</button></div></div>'}).join('')}
 function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id})[0]||{name:id}).name}
 function bindRoster(){
  paintUptime();
@@ -2153,14 +2181,14 @@ function feedHTML(){
  var counts={};['sys','flag','trade','sale','asset'].forEach(function(t){counts[t]=OC.state.feed.filter(function(e){return e.type===t}).length});
  var q=X.feedSearch.toLowerCase();
  var list=OC.state.feed.filter(function(e){return (!X.feedFilter[e.type])&&(!q||e.text.toLowerCase().indexOf(q)>-1)});
- return '<div class="sect">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
+ return '<div class="sect" data-speak="auto">FEED+ — '+list.length+' shown · '+OC.state.feed.length+' total</div>'+
   spineHTML()+
   commsHTML()+
   radioHTML()+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
-  ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'">'+t+' ('+counts[t]+')</button>'}).join('')+
+  ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'" data-nav="1" data-speak="auto">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
-  '<div class="meta">pause: <button id="feedPause" style="padding:4px 8px;font-size:10px">'+(X.feedPause?'▶ RESUME':'⏸ PAUSE')+'</button></div>'+
+  '<div class="meta">pause: <button id="feedPause" style="padding:4px 8px;font-size:10px" data-confirm="1" data-speak="auto">'+(X.feedPause?'▶ RESUME':'⏸ PAUSE')+'</button></div>'+
   OC.state.feed.slice(-120).reverse().map(function(e){
    return '<div class="card" data-speak="'+esc(e.text)+'" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
     '<span style="font-size:9px;color:var(--dim)">['+esc(e.ts||'')+'] '+e.type.toUpperCase()+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(e.text)+'</div></div>'}).join('')}
@@ -2173,21 +2201,21 @@ function bindFeed(){
  var rr=$('radioRead');if(rr)rr.onclick=function(){radioReadLatest()}}
 /* ── [CHAT TAB] ── */
 function chatHTML(){
- return '<div class="sect">CHAT+ — suite agents · history · command autocomplete</div>'+
+ return '<div class="sect" data-speak="auto">CHAT+ — suite agents · history · command autocomplete</div>'+
   SUITE.map(function(s){
-   return '<div class="card"><div class="row1"><span class="name">'+s.persona.em+' '+s.name+'</span>'+
+   return '<div class="card" data-speak="Chat with '+esc(s.name)+', '+esc(s.persona.name)+' on '+esc(WORLD_NAME(s.planetId))+'. Tap a message to hear it."><div class="row1"><span class="name">'+s.persona.em+' '+s.name+'</span>'+
     '<span style="font-size:10px;color:var(--dim)">'+s.persona.name+' · 🪐 '+WORLD_NAME(s.planetId)+'</span></div>'+
-    '<div id="chat-'+s.key+'" style="max-height:180px;overflow-y:auto;margin:6px 0">'+chatFor(s.key).map(function(m){return '<div class="msg '+m.who+'">'+(m.who==='agent'?'<div class="who">'+esc(m.n)+'</div>':'')+ebr(m.text)+'</div>'}).join('')+'</div>'+
+    '<div id="chat-'+s.key+'" style="max-height:180px;overflow-y:auto;margin:6px 0">'+chatFor(s.key).map(function(m){return '<div class="msg '+m.who+'" data-speak="'+esc((m.who==='agent'?m.n+': ':'You: ')+m.text)+'">'+(m.who==='agent'?'<div class="who">'+esc(m.n)+'</div>':'')+ebr(m.text)+'</div>'}).join('')+'</div>'+
     '<div id="sug-'+s.key+'"></div>'+
     '<div style="display:flex;gap:6px"><input id="in-'+s.key+'" placeholder="Message '+s.name+'… (↑/↓ history)" style="flex:1;padding:7px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:12px">'+
-    '<button style="padding:7px 12px;font-size:11px" data-send="'+s.key+'">➤</button>'+
-    '<button style="padding:7px 9px;font-size:11px" title="reroll quirks" data-quirk="'+s.key+'">🎲</button></div></div>'}).join('')}
+    '<button style="padding:7px 12px;font-size:11px" data-send="'+s.key+'" data-confirm="1" data-speak="auto">➤</button>'+
+    '<button style="padding:7px 9px;font-size:11px" title="reroll quirks" data-quirk="'+s.key+'" data-confirm="1" data-speak="auto">🎲</button></div></div>'}).join('')}
 function bindChat(){
  SUITE.forEach(function(s){
   paintChat(s.key);renderSuggest(s.key,'');
   var inp=$('in-'+s.key);
   inp.onkeydown=function(e){
-   if(e.key==='Enter')suiteSend(s.key);
+   if(e.key==='Enter'){var sb=$('suiteBody').querySelector('[data-send="'+s.key+'"]');if(sb)sb.click()}
    else if(e.key==='ArrowUp'){e.preventDefault();histNav(s.key,-1)}
    else if(e.key==='ArrowDown'){e.preventDefault();histNav(s.key,1)}};
   $('suiteBody').querySelector('[data-send="'+s.key+'"]').onclick=function(){suiteSend(s.key)};
@@ -2196,26 +2224,26 @@ function bindChat(){
 var PLATFORMS=['gemini','cashapp','venmo','paypal','gumroad','etsy','x','instagram','tiktok','youtube','github','telegram'];
 function vaultHTML(){
  if(!X.vault.open){
-  return '<div class="sect">VAULT — AES-256-GCM keyring (locked)</div>'+
-   '<div class="card"><input id="vp" type="password" placeholder="master passphrase" style="width:100%;padding:8px;margin-bottom:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px">'+
-   '<button id="vUnlock" style="padding:7px 12px;font-size:11px">🔓 UNLOCK</button> '+
-   '<button id="vSetup" style="padding:7px 12px;font-size:11px">🆕 INITIALIZE KEYRING</button>'+
+  return '<div class="sect" data-speak="auto">VAULT — AES-256-GCM keyring (locked)</div>'+
+   '<div class="card" data-speak="Locked vault. Type the master passphrase, then unlock or initialize the keyring. The passphrase is never spoken."><input id="vp" type="password" placeholder="master passphrase" style="width:100%;padding:8px;margin-bottom:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px">'+
+   '<button id="vUnlock" style="padding:7px 12px;font-size:11px" data-confirm="1" data-speak="auto">🔓 UNLOCK</button> '+
+   '<button id="vSetup" style="padding:7px 12px;font-size:11px" data-confirm="1" data-speak="auto">🆕 INITIALIZE KEYRING</button>'+
    '<div class="meta">Keys are stored device-side only (PBKDF2 150k · AES-GCM 256). Nothing leaves this browser except API calls you trigger.</div></div>'}
- return '<div class="sect">VAULT — '+X.vault.data.creds.length+' credentials · unlocked</div>'+
-  '<div class="card"><div class="row1"><b>Add credential</b></div>'+
+ return '<div class="sect" data-speak="auto">VAULT — '+X.vault.data.creds.length+' credentials · unlocked</div>'+
+  '<div class="card" data-speak="Add a credential. Choose a platform, an optional label, and scopes."><div class="row1"><b>Add credential</b></div>'+
   '<select id="vcPlat" style="padding:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+PLATFORMS.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select>'+
   '<input id="vcLabel" placeholder="label (optional)" style="padding:6px;margin-left:4px;width:90px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
   '<input id="vcScopes" placeholder="scopes csv" style="padding:6px;margin-left:4px;width:90px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
-  '<button id="vcAdd" style="padding:6px 10px;font-size:11px">＋ CREDENTIAL</button></div>'+
+  '<button id="vcAdd" style="padding:6px 10px;font-size:11px" data-confirm="1" data-speak="auto">＋ CREDENTIAL</button></div>'+
   X.vault.data.creds.map(function(c){
-   return '<div class="card"><div class="row1"><span class="name">🔑 '+esc(c.platform)+' · '+esc(c.label||'—')+'</span><span style="font-size:10px;color:'+ (c.status==='active'?'var(--green)':'var(--red)')+'">'+c.status+'</span></div>'+
+   return '<div class="card" data-speak="Credential '+esc(c.platform)+(c.label?(', '+esc(c.label)):'')+', '+esc(c.status)+', '+c.logins.length+' logins. Secrets are never spoken."><div class="row1"><span class="name">🔑 '+esc(c.platform)+' · '+esc(c.label||'—')+'</span><span style="font-size:10px;color:'+ (c.status==='active'?'var(--green)':'var(--red)')+'">'+c.status+'</span></div>'+
     '<div class="meta">'+c.id+' · '+c.logins.length+' login(s) · scopes: '+esc(c.scopes.join(',')||'—')+'</div>'+
     c.logins.map(function(l){return '<div class="meta" style="color:#9fd8ff">👤 '+esc(l.username)+(l.mfa?' · 🔒mfa':'')+'</div>'}).join('')+
     '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
     '<input id="lu-'+c.id+'" placeholder="username" style="padding:5px;width:100px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
     '<input id="ls-'+c.id+'" type="password" placeholder="secret/key" style="padding:5px;width:110px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
-    '<button style="padding:5px 9px;font-size:10px" data-login="'+c.id+'">＋ LOGIN</button>'+
-    '<button style="padding:5px 9px;font-size:10px" data-delcred="'+c.id+'">🗑 REVOKE</button></div></div>'}).join('')+
+    '<button style="padding:5px 9px;font-size:10px" data-login="'+c.id+'" data-confirm="1" data-speak="auto">＋ LOGIN</button>'+
+    '<button style="padding:5px 9px;font-size:10px" data-delcred="'+c.id+'" data-confirm="1" data-speak="auto">🗑 REVOKE</button></div></div>'}).join('')+
   '<div class="meta">🧠 Gemini model: '+esc(X.cfg.model)+' · key sourced live from vault</div>'+
   '<div id="brainVaultSection" style="margin-top:8px">'+brainVaultHTML()+'</div>'}
 function bindVault(){
@@ -2233,8 +2261,8 @@ function bindVault(){
 /* ── [FINANCE TAB] ── */
 function financeHTML(){
  var b=balance();
- return '<div class="sect">FINANCE — confirmed balance '+fmt(b)+' · '+ledger.filter(function(t){return t.type}).length+' tx</div>'+
-  '<div class="card"><div class="row1"><b>New transaction</b></div>'+
+ return '<div class="sect" data-speak="auto">FINANCE — confirmed balance '+fmt(b)+' · '+ledger.filter(function(t){return t.type}).length+' tx</div>'+
+  '<div class="card" data-speak="auto"><div class="row1"><b>New transaction</b></div>'+
   '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">'+
   '<select id="txType" style="padding:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px"><option>expense</option><option>income</option></select>'+
   '<select id="txRail" style="padding:6px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px"><option>internal</option><option>cashapp</option><option>venmo</option><option>zelle</option></select>'+
@@ -2242,24 +2270,24 @@ function financeHTML(){
   '<input id="txAgent" placeholder="agent" value="MIDAS" style="padding:6px;width:80px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
   '<input id="txHandle" placeholder="@handle" style="padding:6px;width:90px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
   '<input id="txMemo" placeholder="memo" style="padding:6px;width:110px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:11px">'+
-  '<button id="txGo" style="padding:6px 10px;font-size:11px">→ CREATE</button></div></div>'+
+  '<button id="txGo" style="padding:6px 10px;font-size:11px" data-confirm="1" data-speak="auto">→ CREATE</button></div></div>'+
   ledger.filter(function(t){return t.type}).slice(-15).reverse().map(function(t){
    var col=t.status==='confirmed'?'var(--green)':t.status==='pending'?'var(--amber)':t.status==='failed'||t.status==='flagged'?'var(--red)':'var(--cyan)';
-   return '<div class="card"><div class="row1"><span>'+t.type.toUpperCase()+' '+fmt(t.amount)+' · '+esc(t.rail)+'</span><span style="font-size:10px;color:'+col+'">'+t.status.toUpperCase()+'</span></div>'+
+   return '<div class="card" data-speak="auto"><div class="row1"><span>'+t.type.toUpperCase()+' '+fmt(t.amount)+' · '+esc(t.rail)+'</span><span style="font-size:10px;color:'+col+'">'+t.status.toUpperCase()+'</span></div>'+
     '<div class="meta">'+t.id+' · '+esc(t.agentId)+' · '+esc(t.memo||'—')+' · '+new Date(t.ts).toLocaleTimeString()+'</div>'+
-    (t.link?'<div class="meta">💳 <a href="'+esc(t.link)+'" target="_blank" style="color:var(--cyan)">'+esc(t.link)+'</a></div>':'')+
+    (t.link?'<div class="meta">💳 <a href="'+esc(t.link)+'" target="_blank" data-confirm="1" data-speak="Open the payment link for this '+esc(t.type)+' of '+fmt(t.amount)+' on '+esc(t.rail)+'. This leaves Orbital Command." style="color:var(--cyan)">'+esc(t.link)+'</a></div>':'')+
     (t.error?'<div class="meta" style="color:var(--red)">⚠ '+esc(t.error.code)+' — '+esc(t.error.message)+'</div>':'')+
-    '<div style="display:flex;gap:5px;margin-top:6px">'+(t.status==='pending'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="approve">✅ APPROVE</button>':'')+
-    (t.status==='approved'||t.status==='flagged'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="confirm">💰 CONFIRM</button>':'')+
-    (t.error&&t.error.retryable?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="retry">↻ RETRY</button>':'')+
-    (t.status!=='failed'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="fail">✖ FAIL</button>':'')+'</div></div>'}).join('')+
-  '<div class="sect">PRODUCTS — '+X.products.length+' listed · autoCap '+fmt(X.cfg.autoCap)+'</div>'+
+    '<div style="display:flex;gap:5px;margin-top:6px">'+(t.status==='pending'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="approve" data-confirm="1" data-speak="auto">✅ APPROVE</button>':'')+
+    (t.status==='approved'||t.status==='flagged'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="confirm" data-confirm="1" data-speak="auto">💰 CONFIRM</button>':'')+
+    (t.error&&t.error.retryable?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="retry" data-confirm="1" data-speak="auto">↻ RETRY</button>':'')+
+    (t.status!=='failed'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="fail" data-confirm="1" data-speak="auto">✖ FAIL</button>':'')+'</div></div>'}).join('')+
+  '<div class="sect" data-speak="auto">PRODUCTS — '+X.products.length+' listed · autoCap '+fmt(X.cfg.autoCap)+'</div>'+
   X.products.slice(-12).reverse().map(function(p){
-   return '<div class="card" data-speak="'+esc(p.title)+' — '+fmt(p.price)+'"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--green)">'+fmt(p.price)+'</span></div>'+
+   return '<div class="card" data-speak="'+esc(productSpeak(p))+'"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--green)">'+fmt(p.price)+'</span></div>'+
     '<div class="meta">'+p.id+' · '+esc(p.agentId)+' · '+p.type+' · '+(p.compliance&&p.compliance.flags.length?'⚠ '+p.compliance.flags.join(','):'✅ compliance clean')+'</div>'+
     '<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+
-    ['x','instagram','tiktok','etsy','gumroad'].map(function(pf){return '<button style="padding:4px 8px;font-size:10px" data-sell="'+p.id+'" data-pf="'+pf+'">📦 '+pf+'</button>'}).join('')+
-    '<button style="padding:4px 8px;font-size:10px" data-dlmach="'+p.id+'">⬇ MACHINE (.json)</button><button style="padding:4px 8px;font-size:10px" data-dlhum="'+p.id+'">⬇ HUMAN (.md)</button><button style="padding:4px 8px;font-size:10px" data-dlboth="'+p.id+'">⬇ BOTH</button></div></div>'}).join('')}
+    ['x','instagram','tiktok','etsy','gumroad'].map(function(pf){return '<button style="padding:4px 8px;font-size:10px" data-sell="'+p.id+'" data-pf="'+pf+'" data-confirm="1" data-speak="auto">📦 '+pf+'</button>'}).join('')+
+    '<button style="padding:4px 8px;font-size:10px" data-dlmach="'+p.id+'" data-confirm="1" data-speak="auto">⬇ MACHINE (.json)</button><button style="padding:4px 8px;font-size:10px" data-dlhum="'+p.id+'" data-confirm="1" data-speak="auto">⬇ HUMAN (.md)</button><button style="padding:4px 8px;font-size:10px" data-dlboth="'+p.id+'" data-confirm="1" data-speak="auto">⬇ BOTH</button></div></div>'}).join('')}
 function bindFinance(){
  $('txGo').onclick=newTx;
  $('suiteBody').querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){txAction(b.dataset.tx,b.dataset.act)}});
@@ -2272,23 +2300,23 @@ function bindFinance(){
   var p=X.products.filter(function(x){return x.id===b.dataset.dlboth})[0];if(p)downloadProduct(p,'both')}});}
 /* ── [OPS+ TAB — tools · grants · quirks · handoff console] ── */
 function opsHTML(){
- return '<div class="sect">OPS+ — tool rack · grants · directives</div>'+
+ return '<div class="sect" data-speak="auto">OPS+ — tool rack · grants · directives</div>'+
   TOOLS_RACK.map(function(t){
    var h=toolHolder(t.id),ha=OC.state.agents.filter(function(a){return a.id===h})[0];
-   return '<div class="card"><div class="row1"><span class="name">'+t.icon+' '+t.name+'</span><span style="font-size:10px;color:var(--amber)">'+(ha?'→ '+esc(ha.name):'unassigned')+'</span></div>'+
+   return '<div class="card" data-speak="auto"><div class="row1"><span class="name">'+t.icon+' '+t.name+'</span><span style="font-size:10px;color:var(--amber)">'+(ha?'→ '+esc(ha.name):'unassigned')+'</span></div>'+
     '<div class="meta">'+t.desc+'</div><div class="meta">holder: '+esc(h||'—')+'</div>'+
     '<select id="toolSel-'+t.id+'" style="padding:5px;margin-top:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
     '<option value="">— unassign —</option>'+OC.state.agents.map(function(a){return '<option value="'+a.id+'"'+(h===a.id?' selected':'')+'>'+esc(a.name)+'</option>'}).join('')+'</select></div>'}).join('')+
-  '<div class="sect">QUIRKS</div>'+
+  '<div class="sect" data-speak="auto">QUIRKS</div>'+
   SUITE.map(function(s){var q=X.quirks[s.key]||[];
-   return '<div class="card"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
-   '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'">🎲 REROLL</button></div>'}).join('')+
-  '<div class="sect">HANDOFF CONSOLE</div>'+
+   return '<div class="card" data-speak="auto"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
+   '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'" data-confirm="1" data-speak="auto">🎲 REROLL</button></div>'}).join('')+
+  '<div class="sect" data-speak="auto">HANDOFF CONSOLE</div>'+
   '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
-  '<div class="card"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
+  '<div class="card" data-speak="auto"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
   '<select id="hfFrom" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>→'+
   '<select id="hfTo" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+OC.state.agents.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join('')+'</select>'+
-  '<button id="hfGo" style="padding:5px 10px;font-size:10px">🤝 TRANSFER TASK</button></div></div>'+aceLinkHTML()}
+  '<button id="hfGo" style="padding:5px 10px;font-size:10px" data-confirm="1" data-speak="auto">🤝 TRANSFER TASK</button></div></div>'+aceLinkHTML()}
 function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
@@ -2313,27 +2341,27 @@ async function directorCycle(){
 function tickDirector(){DIR.tick++;if(DIR.tick%5===0)q2(directorCycle)}
 /* The director tick is now driven by the Unified Tick Spine (every 2nd spine tick = every 2 seconds, same rate). Do not re-add a separate interval. */
 function committeeHTML(){
- return '<div class="sect">COMMITTEE — Director cycles every 5 ticks · '+DIR.decisions.length+' directives</div>'+
+ return '<div class="sect" data-speak="auto">COMMITTEE — Director cycles every 5 ticks · '+DIR.decisions.length+' directives</div>'+
   (DIR.decisions.length?DIR.decisions.map(function(d){
-   return '<div class="card"><div class="row1"><span class="name">🏛 '+esc(d.d)+'</span><span style="font-size:9px;color:var(--dim)">'+d.ts+'</span></div>'+
+   return '<div class="card" data-speak="auto"><div class="row1"><span class="name">🏛 '+esc(d.d)+'</span><span style="font-size:9px;color:var(--dim)">'+d.ts+'</span></div>'+
    '<div class="meta">focus: '+esc(d.agent)+(d.why?' · '+esc(d.why):'')+'</div></div>'}).join(''):
   '<div class="meta">No directives yet — Director batch will fire on the next 5-tick boundary (needs a gemini credential in VAULT).</div>')+
-  '<button id="dirNow" style="padding:6px 10px;font-size:11px;margin-top:8px">⚡ RUN CYCLE NOW</button>'}
+  '<button id="dirNow" style="padding:6px 10px;font-size:11px;margin-top:8px" data-confirm="1" data-speak="auto">⚡ RUN CYCLE NOW</button>'}
 function bindCommittee(){var b=$('dirNow');if(b)b.onclick=function(){q2(directorCycle)}}
 /* ── [APPROVE — owner permission gate] ── */
 function approveHTML(){
  var pend=ledger.filter(function(t){return t.status==='pending'});
  var overCap=X.products.filter(function(p){return p.price>X.cfg.autoCap&&p.status==='listed'});
- return '<div class="sect">APPROVE GATE — '+pend.length+' pending tx · '+overCap.length+' over-cap products</div>'+
+ return '<div class="sect" data-speak="auto">APPROVE GATE — '+pend.length+' pending tx · '+overCap.length+' over-cap products</div>'+
   '<div class="meta">Owner tap required for: tx over '+fmt(X.cfg.autoCap)+' · all rail transfers · product publication over cap.</div>'+
   pend.map(function(t){
-   return '<div class="card"><div class="row1"><span>'+t.type.toUpperCase()+' '+fmt(t.amount)+' · '+esc(t.rail)+'</span><span style="font-size:10px;color:var(--amber)">PENDING</span></div>'+
+   return '<div class="card" data-speak="auto"><div class="row1"><span>'+t.type.toUpperCase()+' '+fmt(t.amount)+' · '+esc(t.rail)+'</span><span style="font-size:10px;color:var(--amber)">PENDING</span></div>'+
     '<div class="meta">'+t.id+' · '+esc(t.agentId)+' · '+esc(t.memo||'')+'</div>'+
-    '<div style="display:flex;gap:5px;margin-top:6px"><button style="padding:5px 9px;font-size:10px" data-tx="'+t.id+'" data-act="approve">✅ GRANT</button><button style="padding:5px 9px;font-size:10px" data-tx="'+t.id+'" data-act="fail">✖ DENY</button></div></div>'}).join('')+
-  '<div class="sect">OVER-CAP PRODUCTS</div>'+
+    '<div style="display:flex;gap:5px;margin-top:6px"><button style="padding:5px 9px;font-size:10px" data-tx="'+t.id+'" data-act="approve" data-confirm="1" data-speak="auto">✅ GRANT</button><button style="padding:5px 9px;font-size:10px" data-tx="'+t.id+'" data-act="fail" data-confirm="1" data-speak="auto">✖ DENY</button></div></div>'}).join('')+
+  '<div class="sect" data-speak="auto">OVER-CAP PRODUCTS</div>'+
   (overCap.length?overCap.map(function(p){
-   return '<div class="card"><div class="row1"><span>'+esc(p.title)+'</span><span style="font-size:11px;color:var(--amber)">'+fmt(p.price)+' &gt; cap</span></div>'+
-   '<button style="padding:5px 9px;font-size:10px" data-cap="'+p.id+'">🔓 RELEASE TO MARKET</button></div>'}).join(''):'<div class="meta">Nothing over cap.</div>')}
+   return '<div class="card" data-speak="auto"><div class="row1"><span>'+esc(p.title)+'</span><span style="font-size:11px;color:var(--amber)">'+fmt(p.price)+' &gt; cap</span></div>'+
+   '<button style="padding:5px 9px;font-size:10px" data-cap="'+p.id+'" data-confirm="1" data-speak="auto">🔓 RELEASE TO MARKET</button></div>'}).join(''):'<div class="meta">Nothing over cap.</div>')}
 function bindApprove(){
  $('suiteBody').querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){txAction(b.dataset.tx,b.dataset.act);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-cap]').forEach(function(b){b.onclick=function(){
@@ -2342,10 +2370,10 @@ function bindApprove(){
 /* ── [ARCHIVE — 25-asset knowledge base + ebook sync] ── */
 var ARCHIVE=['Agent Autonomy Patterns','M2M Exchange Mechanics','Supply-Chain Economy Design','Trend Array Forecasting','Data Pack Provenance','Content IP Lifecycle','Persona Weight Tuning','Demand Signal Processing','Compliance Rulebook R1–R9','Disclosure Law Basics','Digital Product Pricing','Ebook Production Pipeline','Handoff Protocol Standards','Audit Trail Best Practices','Reputation Systems','Trait Dynamics: Burnout','Supply Block Recovery','Tool Rack Economics','Vault Security (AES-GCM)','Rate Limiting & Backoff','Orbital Flight Math','Fleet Capacity Planning','Committee Governance','Owner Permission Gates','Export & Fulfillment Flow'].map(function(t,i){return{id:'KB-'+(i+1),title:t,note:'Foundational asset — synthesized from fleet operations history.'}});
 function archiveHTML(){
- return '<div class="sect">ARCHIVE — '+ARCHIVE.length+' foundational assets · ebook sync</div>'+
-  ARCHIVE.map(function(k){return '<div class="card"><div class="row1"><span class="name">📘 '+k.title+'</span><span style="font-size:9px;color:var(--dim)">'+k.id+'</span></div><div class="meta">'+k.note+'</div></div>'}).join('')+
-  '<div class="sect">EBOOK SYNC — '+X.products.filter(function(p){return p.type==='ebook'}).length+' ebooks</div>'+
-  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px">🌾 HARVEST ALL — download every product as real files</button>'+
+ return '<div class="sect" data-speak="auto">ARCHIVE — '+ARCHIVE.length+' foundational assets · ebook sync</div>'+
+  ARCHIVE.map(function(k){return '<div class="card" data-speak="auto"><div class="row1"><span class="name">📘 '+k.title+'</span><span style="font-size:9px;color:var(--dim)">'+k.id+'</span></div><div class="meta">'+k.note+'</div></div>'}).join('')+
+  '<div class="sect" data-speak="auto">EBOOK SYNC — '+X.products.filter(function(p){return p.type==='ebook'}).length+' ebooks</div>'+
+  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px" data-confirm="1" data-speak="auto">🌾 HARVEST ALL — download every product as real files</button>'+
   '<div class="meta">Harvests every listed product as real, usable, sellable files — a Markdown package with the human guide + machine JSON for each product, and a JSON catalog an AI buyer can read. These are the goods, not a game.</div>'+
   '<div id="harvestLockSection" style="margin-top:8px">'+harvestLockHTML()+'</div>'}
 function bindArchive(){
@@ -2390,10 +2418,10 @@ function requireHarvestAccess(){
  alert('Wrong PIN — harvest stays locked.');return false}
 function lockHarvest(){harvestUnlocked=false;log('sys','🔒 Harvest locked');OC.feed('sys','🔒 Harvest locked');renderSuite()}
 function harvestLockHTML(){
- return '<div class="sect">🔒 HARVEST LOCK — only you can harvest</div>'+
+ return '<div class="sect" data-speak="auto">🔒 HARVEST LOCK — only you can harvest</div>'+
   '<div class="meta">'+(harvestPINSet()?(harvestUnlocked?'Unlocked for this session — tap LOCK when you are done.':'Locked. Your PIN is required to download anything.'): 'No PIN set yet — the first harvest will ask you to set one (4–6 digits, your choice).')+' Your products live only in THIS browser — a visitor on their own device gets an empty universe and cannot see or take your harvest.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  (harvestPINSet()?'<button style="padding:6px 9px;font-size:10px" id="lockHarvestBtn">🔒 LOCK HARVEST</button><button style="padding:6px 9px;font-size:10px" id="changePinBtn">🔑 CHANGE PIN</button>':'')+
+  (harvestPINSet()?'<button style="padding:6px 9px;font-size:10px" id="lockHarvestBtn" data-confirm="1" data-speak="auto">🔒 LOCK HARVEST</button><button style="padding:6px 9px;font-size:10px" id="changePinBtn" data-confirm="1" data-speak="auto">🔑 CHANGE PIN</button>':'')+
   '</div>'}
 function bindHarvestLock(){
  var lb=$('lockHarvestBtn');if(lb)lb.onclick=function(){lockHarvest()};
@@ -2530,10 +2558,10 @@ var OrbitalStorefront={
   return {challenge_id:challengeId,status:'PAID',product_id:ch.product_id,download:{machine:ch.product_id+'-machine.json',human:ch.product_id+'-human.md'},product:p?p.id:null,note:'AS-IS digital artifact — no ROI guarantee.'}}};
 function storefrontHTML(){
  var items=OrbitalStorefront.listProducts('all');
- return '<div class="sect">🏪 MCP STOREFRONT — pay-to-unlock (preview before you pay)</div>'+
+ return '<div class="sect" data-speak="auto">🏪 MCP STOREFRONT — pay-to-unlock (preview before you pay)</div>'+
   '<div class="meta">AI agents and human buyers preview a 10% sample + the exact JSON Schema first, then pay to unlock the full payload. Guardrails: prompt-injection filter, 512 KB max, nonce + 300s TTL, AS-IS — no ROI guarantee. No keys in this page — endpoints are environment-injected.</div>'+
-  items.map(function(it){return '<div class="card" data-speak="'+esc(it.title)+' — '+fmt(it.price_usd)+'. Machine: '+esc(it.formats.machine)+'. Human: '+esc(it.formats.human)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(it.title)+'</b> — '+fmt(it.price_usd)+' · '+esc(it.product_id)+'</div><div class="meta">🤖 '+esc(it.formats.machine)+'</div><div class="meta">👤 '+esc(it.formats.human)+'</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><button style="padding:4px 8px;font-size:10px" data-pv="'+it.product_id+'">👁 PREVIEW (free)</button><button style="padding:4px 8px;font-size:10px" data-un="'+it.product_id+'">🔓 UNLOCK CHALLENGE</button></div></div>'}).join('')+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="dlManifest">⬇ MCP MANIFEST (.json)</button><button style="padding:6px 9px;font-size:10px" id="claimBtn">✅ CLAIM A PAID UNLOCK</button></div>'}
+  items.map(function(it){return '<div class="card" data-speak="'+esc(storefrontSpeak(it))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(it.title)+'</b> — '+fmt(it.price_usd)+' · '+esc(it.product_id)+'</div><div class="meta">🤖 '+esc(it.formats.machine)+'</div><div class="meta">👤 '+esc(it.formats.human)+'</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><button style="padding:4px 8px;font-size:10px" data-pv="'+it.product_id+'" data-confirm="1" data-speak="auto">👁 PREVIEW (free)</button><button style="padding:4px 8px;font-size:10px" data-un="'+it.product_id+'" data-confirm="1" data-speak="auto">🔓 UNLOCK CHALLENGE</button></div></div>'}).join('')+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="dlManifest" data-confirm="1" data-speak="auto">⬇ MCP MANIFEST (.json)</button><button style="padding:6px 9px;font-size:10px" id="claimBtn" data-confirm="1" data-speak="auto">✅ CLAIM A PAID UNLOCK</button></div>'}
 function bindStorefront(){
  var dm=$('dlManifest');if(dm)dm.onclick=function(){dl('mcp_storefront_manifest.json',JSON.stringify(MCP_MANIFEST,null,2));log('export','⬇ MCP storefront manifest downloaded')};
  $('suiteBody').querySelectorAll('[data-pv]').forEach(function(b){b.onclick=function(){
@@ -2556,10 +2584,13 @@ function bindStorefront(){
 /* ── [VOICE INTERFACE — tap anything to hear it, like the Get Started intake page. Every message, card, and panel speaks when tapped.] ── */
 X.voiceOn=LS('OC7_VOICE',true);
 function saveVoice(){SS('OC7_VOICE',X.voiceOn)}
-(function(){var st=document.createElement('style');st.textContent='.speaking{outline:2px solid #C9A227 !important;outline-offset:2px;border-radius:8px;box-shadow:0 0 0 3px rgba(201,162,39,.35)}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='.speaking{outline:2px solid #C9A227 !important;outline-offset:2px;border-radius:8px;box-shadow:0 0 0 3px rgba(201,162,39,.35)} .armed{outline:2px solid #ffb020 !important;outline-offset:2px;box-shadow:0 0 0 3px rgba(255,176,32,.4)} [data-speak],[data-speak-kind]{cursor:pointer}';document.head.appendChild(st)})();
 /* ── [TAP & TALK — VOICE QUEUE + TAPPABLE EVERYTHING — Dec 11, 2026. Two systems, one shared hook. (1) VOICE QUEUE: the old speak() cancelled whatever was playing, so last speaker won — a radio dispatch landing mid-tap cut the button's description off. Now exactly one utterance plays at a time: a tap cancels what is speaking and plays fully; a radio dispatch arriving while a tap (or anything) is speaking is QUEUED and drains in order when the tap ends (onend/onerror). A dispatch cut off by a tap is NOT re-spoken. cancel() is called ONLY by a tap and by the voice toggle — nothing else cancels speech. The queue lives in memory only (no localStorage key — a reload clears it, which is correct: a voice queue is not state). (2) TAPPABLE EVERYTHING: speakTextFor(el) composes a description from LIVE state at tap time — planet, station, agent, creature, artifact, relic, ship, ring — never a hardcoded string. Elements carry data-speak-kind + data-speak-id; a static data-speak stays as fallback. The Personas patch later changes only what the agent composer returns (persona line first, then the facts) through VOICE_OVERRIDES — no second hook, no second queue. Tapping never spends Orbitals, dispatches, travels, or changes state: speech describes the thing, it does not confirm an action. Red-team spec: ~/workspace/wardroom3-red-team-tap-talk.md] ── */
 var VOICE_Q={items:[],playing:null,tapSpeaking:false};
 var VOICE_SEQ=0;
+var VOICE_TAP_SEQ=0; /* increments only on tap-priority speech — the confirm guard uses it to avoid talking over a handler's own refusal/result */
+var VOICE_ALERT_SEQ=0;
+var VOICE_OFF_PENDING=false; /* voice-off speaks its confirmation first, then mutes when that utterance ends */
 var VOICE_OVERRIDES={}; /* kind -> fn(id,el) — Personas registers 'agent' here; return text, or '' to fall through to DESCRIBE */
 function voicePlay(item){
  item.seq=++VOICE_SEQ;
@@ -2578,6 +2609,7 @@ function voiceDone(item){
  if(!item||item.seq!==VOICE_SEQ)return; /* stale callback from an utterance a tap already cancelled */
  if(VOICE_Q.playing===item)VOICE_Q.playing=null;
  if(item.kind==='tap')VOICE_Q.tapSpeaking=false;
+ if(VOICE_OFF_PENDING&&item.kind==='tap'){VOICE_OFF_PENDING=false;if(X.voiceOn)voiceToggle();return}
  voiceDrain();
 }
 function voiceDrain(){
@@ -2594,6 +2626,7 @@ function speak(text,el,kind){
  var clean=String(text).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  if(!clean)return;
  if(kind==='tap'){
+  VOICE_TAP_SEQ++;
   VOICE_SEQ++; /* invalidate any in-flight utterance callback before cancelling */
   try{window.speechSynthesis.cancel()}catch(e){}
   VOICE_Q.playing=null;VOICE_Q.tapSpeaking=true;
@@ -2625,23 +2658,35 @@ var DESCRIBE={
   var nv=natives(pid),pop=nativePop(pid),t=orbitTier(pid);
   var dp=DUAL_PRODUCTS.filter(function(d){return d.planet===pid})[0];
   var parts=[WORLD_NAME(pid)+' — '+(p.desc||'')];
+  try{var gv=govTable(pid);parts.push('Government: '+gv.name+'. '+gv.bonus+'.')}catch(e){}
   parts.push('Natives: '+pop+', goodwill '+nv.goodwill+'.');
   parts.push(dp?('Makes the '+dp.name+'.'):'No catalog product yet.');
+  parts.push('Database: '+planetData(pid).length+' items stored.');
+  var here=OC.state.agents.filter(function(a){return a.planet===pid});
+  parts.push(here.length?('Agents here: '+here.map(function(a){return a.name}).join(', ')+'.'):'No agents here right now.');
   parts.push('Socket: '+socketFor(pid)+'.');
   parts.push('Orbit: '+t.name+', production times '+orbitBonus(pid).toFixed(2)+'.');
   if(hasRing(pid))parts.push('Has a space ring.');
+  if(pid==='command')parts.push('Command HQ collects a 10 percent tax on sales.');
   return parts.join(' ');
  },
  station:function(id){
   var st=stationById(id);if(!st)return '';
-  return st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing;
+  return st.code+' — '+st.name+'. Status '+st.status+'. '+st.doing+' Socket: '+socketFor(stationIngestKey(id))+'.';
  },
  agent:function(id){
   var a=agentById(id);
   if(!a)a=OC.state.agents.filter(function(x){return x.name===id})[0];
   if(!a)return '';
   var disp=(typeof a.name==='string'&&a.name.trim())?a.name:(a.id||'');
-  return disp+' — '+(a.rank||'agent')+' — '+(a.job||a.role||'')+' — on '+WORLD_NAME(a.planet)+' — '+(a.blocked?'blocked':(a.status||'working'))+'.'+(a.namedBy?' Named by '+a.namedBy+'.':'');
+  var out=disp+' — '+(a.rank||'agent')+' — '+(a.job||a.role||'')+' — on '+WORLD_NAME(a.planet)+' — '+(a.blocked?'blocked':(a.status||'working'))+'.';
+  if(a.task)out+=' Task: '+a.task+'.';
+  out+=' Energy '+Math.round(a.energy||0)+' percent, fuel '+Math.round(agentFuel(a))+' percent.';
+  if(a.blocked||(a.traits&&a.traits.length))out+=' Blocked: '+((a.traits||[]).join(', ')||'yes')+'.';
+  out+=' Wallet '+fmt(a.credits||0)+', '+(a.completed||0)+' tasks completed.';
+  if(a.pilot)out+=' Trained pilot.';
+  if(a.namedBy)out+=' Named by '+a.namedBy+'.';
+  return out;
  },
  creature:function(id){
   var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
@@ -2661,16 +2706,91 @@ var DESCRIBE={
  ship:function(id){
   var f=(OC.state.flights||[]).filter(function(x){return x.agent&&(x.agent.id===id||x.agent.name===id)})[0];
   if(!f)return '';
-  var fuel=agentFuel(f.agent),prog=Math.min(100,Math.round((f.progress||0)*100));
-  return shipName(f)+' — pilot '+f.agent.name+' — fuel '+fuel+' percent — '+prog+' percent to '+WORLD_NAME(f.to)+'.';
+  var fuel=Math.round(agentFuel(f.agent)),prog=Math.min(100,Math.round((f.progress||0)*100));
+  var left=Math.max(0,Math.ceil((f.needTicks||0)*(1-(f.progress||0))));
+  var parts=[];
+  parts.push((f.escortOf?('Escort ship for Commander '+f.escortOf):'Ship')+', piloted by '+f.agent.name+(f.agent.pilot?', trained pilot':'')+'.');
+  parts.push('Flying '+(f.from?('from '+WORLD_NAME(f.from)+' '):'')+'to '+WORLD_NAME(f.to)+', '+prog+' percent there, '+left+' tick'+(left===1?'':'s')+' left.');
+  parts.push('Fuel '+fuel+' percent. Distance '+Math.round(f.dist||0)+' units, cost '+(f.cost||0)+' Orbitals.');
+  var pass=(f.passengers||[]).filter(Boolean);
+  parts.push(pass.length?('Aboard: '+pass.join(', ')+'.'):'No passengers aboard.');
+  var nats=f.nativePassengers||[];
+  if(nats.length)parts.push('Native passengers: '+nats.map(function(np){return np.name+' of '+WORLD_NAME(np.origin)}).join(', ')+'.');
+  var cargo=f.cargo||[];
+  parts.push(cargo.length?('Cargo bay: '+cargo.map(function(c){return c.kind==='product'?('finished good '+c.name+', '+fmt(c.price||0)):((c.qty||0)+' '+c.name+' from '+(c.origin||'another planet'))}).join('; ')+'.'):'Cargo bay empty.');
+  return parts.join(' ');
  },
  ring:function(pid){
   var t=orbitTier(pid);
   return WORLD_NAME(pid)+' orbit — '+t.name+'. '+t.desc+' Production times '+orbitBonus(pid).toFixed(2)+'. Satellites '+sats(pid)+' of 3, stations '+stations(pid).length+' of 3, ring '+(hasRing(pid)?'built.':'not built yet.');
  }
 };
+/* DESCRIBE additions — Tap & Talk extension (Dec 12, 2026): chrome, fleet,
+   construction, orbit, map summary, Resident Point. All live-state. */
+DESCRIBE.kpi=function(id){
+ var st=OC.state;
+ if(id==='rev')return 'Revenue so far: '+fmt(st.revenue)+'.';
+ if(id==='m2m')return 'Machine-to-machine volume: '+fmt(st.m2mVolume)+'.';
+ if(id==='assets')return 'Assets produced: '+st.assetsProduced+'.';
+ if(id==='fleet')return 'Fleet: '+st.flights.length+' of '+st.ships+' ships in flight.';
+ if(id==='credits')return 'Credits: '+fmt(st.credits)+' Orbitals.';
+ if(id==='header')return 'Orbital Command. Credits '+fmt(st.credits)+' Orbitals. Revenue '+fmt(st.revenue)+'. Machine-to-machine volume '+fmt(st.m2mVolume)+'. Assets produced '+st.assetsProduced+'. Fleet '+st.flights.length+' of '+st.ships+' ships in flight. '+st.agents.length+' agents across 14 planets.';
+ return '';
+};
+DESCRIBE.fleet=function(){
+ var fl=OC.state.flights||[];
+ if(!fl.length)return 'Fleet: no ships in flight right now. '+OC.state.ships+' ships docked and ready. Dispatch an agent and watch their ship cross the map.';
+ return 'Fleet: '+fl.length+' of '+OC.state.ships+' ships in flight. '+fl.map(function(f){return f.agent.name+' to '+WORLD_NAME(f.to)+', '+Math.min(100,Math.round((f.progress||0)*100))+' percent there'}).join('. ')+'. Tap a ship card to hear who and what is aboard.';
+};
+DESCRIBE.construction=function(pid){
+ var c=X.construction&&X.construction[pid];
+ if(!c)return 'No construction around '+WORLD_NAME(pid)+' right now.';
+ var prog=Math.round((1-c.ticksLeft/c.totalTicks)*100);
+ return CONSTRUCTION_LABEL[c.type].replace(/^[^A-Za-z]+/,'')+' under construction around '+WORLD_NAME(pid)+', '+prog+' percent built, '+c.ticksLeft+' tick'+(c.ticksLeft===1?'':'s')+' left. It counts for crew capacity and the orbit tier only once finished.';
+};
+DESCRIBE.orbit=function(pid){
+ var sat=satellite(pid),sts=stations(pid);
+ var docked=OC.state.agents.filter(function(x){return x.planet===pid&&x.station});
+ var landed=OC.state.agents.filter(function(x){return x.planet===pid&&!x.station});
+ var parts=['Orbit of '+WORLD_NAME(pid)+'.'];
+ parts.push(sat?('Satellite '+sat.name+', '+sat.status+', relays planet data to visitors in orbit.'):'No satellite yet.');
+ parts.push(sts.length+' station'+(sts.length===1?'':'s')+', '+(sts.length*2)+' visitor berths, '+docked.length+' docked now.');
+ sts.forEach(function(s){parts.push(s.name+': '+s.visitors.length+' of '+s.capacity+' berths'+(s.visitors.length?', '+s.visitors.join(', '):'')+'.')});
+ parts.push('Landed: '+(landed.length?landed.map(function(a){return a.name}).join(', '):'none')+'. Docked: '+(docked.length?docked.map(function(a){return a.name}).join(', '):'none')+'.');
+ return parts.join(' ');
+};
+DESCRIBE.mapsummary=function(){
+ var inv=ECON.inventory(),fl=OC.state.flights||[];
+ var blocked=OC.state.agents.filter(function(a){return a.blocked}).length;
+ var collapsed=SYSTEMS.filter(function(s){return MAP.collapsed[s.id]}).map(function(s){return s.name});
+ var full=SHIM_PLANETS.filter(function(p){return OC.state.agents.filter(function(a){return a.planet===p.id}).length>2+OC.state.ships}).map(function(p){return p.name});
+ var short=SHIM_PLANETS.filter(function(p){var st=inv[p.id]||{};return p.consumes&&p.consumes.some(function(k){return !(st[k]>0)})}).map(function(p){return p.name});
+ return 'Map summary. Zoom times '+MAP.zoom.toFixed(2)+(MAP.zoom>=2?', regions and cities showing on the selected planet':'')+'. '+
+  'Fleet '+fl.length+' of '+OC.state.ships+' ships in flight. Credits '+fmt(OC.state.credits)+' Orbitals. '+
+  OC.state.agents.length+' agents, '+blocked+' blocked. '+
+  'Raw grids: Trend Array '+((inv.rnd||{}).trend||0)+', Data Pack '+((inv.rnd||{}).data||0)+', Content IP '+((inv.ebook||{}).ip||0)+', Persona Weights '+((inv.influencer||{}).persona||0)+', Market Demand '+((inv.social||{}).demand||0)+'. '+
+  (full.length?('Full planets: '+full.join(', ')+'. '):'')+(short.length?('Short planets: '+short.join(', ')+'. '):'')+
+  (collapsed.length?('Collapsed systems: '+collapsed.join(', ')+'. '):'All systems expanded. ')+
+  (X.selPlanet?('Selected planet: '+WORLD_NAME(X.selPlanet)+'.'):'No planet selected.');
+};
+DESCRIBE.resident=function(){
+ var ent=RP.fib[RP.fib.length-1]%21-10;
+ return 'Resident Point. Step '+RP.step+', Fibonacci '+RP.fib[RP.fib.length-1]+', current entropy '+(ent>=0?'plus ':'minus ')+Math.abs(ent)+' percent, capped at plus or minus 10 percent. Baseline math stays predictable; the entropy moves prices, scarcity, and fuel drift. Every trigger is logged, last 50.';
+};
+function cleanSpeakText(s){
+ return String(s==null?'':s).replace(/◉/g,' Orbitals ').replace(/\s+/g,' ').trim();
+}
+function elSpeakText(el){
+ var t='';
+ try{t=el.textContent||''}catch(e){}
+ t=cleanSpeakText(t);
+ if(t.length>360)t=t.slice(0,357)+'...';
+ return t;
+}
 function speakTextFor(el){
  if(!el)return '';
+ /* Pipeline cards speak why/next (their data-speak), not the generic agent line. */
+ try{if(el.getAttribute&&el.getAttribute('data-pipeline')&&el.dataset&&el.dataset.speak)return el.dataset.speak}catch(e){}
  var kind=speakKindOf(el),id=speakIdOf(el);
  if(kind&&id){
   var ov=VOICE_OVERRIDES[kind];
@@ -2678,7 +2798,9 @@ function speakTextFor(el){
   var fn=DESCRIBE[kind];
   if(fn){try{var d=fn(id);if(d)return d}catch(e){}}
  }
- return (el.dataset&&el.dataset.speak)||'';
+ var ds=(el.dataset&&el.dataset.speak)||'';
+ if(ds==='auto')return elSpeakText(el);
+ return ds;
 }
 function voiceToggle(){
  X.voiceOn=!X.voiceOn;saveVoice();
@@ -2688,11 +2810,374 @@ function voiceToggle(){
   if('speechSynthesis' in window)try{window.speechSynthesis.cancel()}catch(e){}}
  var vb=$('voiceBtn');if(vb)vb.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
  return X.voiceOn}
-document.addEventListener('click',function(e){
- var t=e.target&&e.target.closest?e.target.closest('[data-speak],[data-speak-kind]'):null;
- if(!t)return;
- var txt=speakTextFor(t);
- if(txt)speak(txt,t,'tap')});
+/* UI toggle speaks its own confirmation; programmatic voiceToggle() stays
+   silent so harnesses and internal callers never get a surprise utterance. */
+function voiceToggleUI(){
+ if(X.voiceOn){
+  if(!('speechSynthesis' in window))return voiceToggle();
+  VOICE_OFF_PENDING=true;
+  speak('Voice off.',null,'tap');
+  return false;
+ }
+ voiceToggle();
+ speak('Voice on. Everything speaks when you tap it.',null,'tap');
+ return true}
+/* ── [TAP & TALK EXTENSION — SPEAK-FIRST + EVERYTHING SPEAKS — Dec 12, 2026.
+   User taps: "Both — everything speaks" and "Fix speak-first before 3.10."
+   Audit: ~/workspace/wardroom3-tappable-audit.md. The old delegated listener
+   ran in the bubble phase alongside each button's own onclick, so a speaking
+   action button spoke AND executed on the same tap, and a silent button nested
+   in a speaking card executed while the card described itself. Now:
+   (1) A CAPTURE-phase guard sees the tap before any onclick. A [data-confirm]
+       action's first tap speaks its full description + "Tap again to do it"
+       and stops the event — it never spends Orbitals, dispatches, travels, or
+       changes state. The second tap on the same armed button (session-only
+       arm, ~6s, keyed by stable identity so a re-render does not lose it)
+       runs the handler once; the bubble listener then speaks the result —
+       the newest feed/log line the handler produced, or "Done" — unless the
+       handler already tap-spoke its own refusal or opened a spoken dialog.
+   (2) Buttons beat parent cards: WORK/GO/REFUEL, station OPEN/socket,
+       PREVIEW/UNLOCK speak their own description, never the card's.
+   (3) Pure navigation (nav, tabs, filters, zoom) stays one tap and speaks
+       where he landed. Read-only speaks stay one tap (data-self-speak when
+       the handler speaks, so the delegated listener never cancels it).
+   (4) The main AGENTS card speaks without navigating; chat has its own
+       spoken, confirmed button.
+   (5) Every input/select speaks its label on tap/focus; select choices are
+       echoed; password/key/PIN values are NEVER spoken. Native prompt/alert/
+       confirm dialogs are spoken before they open and their outcome after —
+       in-page pickers remain the split remainder of audit step 7.
+   No new localStorage key, no spine step, no scoring/currency change.] ── */
+function tapAttr(el,n){try{return el&&el.getAttribute?el.getAttribute(n):null}catch(e){return null}}
+function isFieldEl(el){return !!(el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName||''))}
+function selPlanetName(){return X.selPlanet?WORLD_NAME(X.selPlanet):'the selected planet'}
+function fieldValue(id){var el=$(id);return el?String(el.value||'').trim():''}
+var SUITE_TAB_SPEECH={
+ roster:'Suite. Roster plus. Every agent, the pipeline, pilots, and memory.',
+ feed:'Suite. Feed plus. The tick spine, comms bus, live radio, and events.',
+ chat:'Suite. Chat. Talk to the suite agents.',
+ vault:'Suite. Vault. The encrypted keyring and the dual-brain cockpit.',
+ finance:'Suite. Finance. Balance, transactions, and products.',
+ ops:'Suite. Ops plus. Tool rack, quirks, audit, handoffs, and the Ace Link.',
+ map:'Suite. Map plus. The star map, planet panel, fleet, bounties, scrapers, catalog, and storefront.',
+ dashboard:'Suite. Dashboard. Your real systems as space stations.',
+ committee:'Suite. Committee. The Director and its directives.',
+ approve:'Suite. Approve. Pending transactions and over-cap products waiting for your tap.',
+ archive:'Suite. Archive. The knowledge base, harvest, and the harvest lock.'};
+var ACTION_SPEECH={
+ btnSend:function(){var a=agentById(OC.state.selAgent);var v=fieldValue('chatText');return 'Send a directive'+(a?' to '+a.name:'')+(v?(': "'+v+'"'):' — the directive box is empty')+'. A directive can dispatch, travel, audit, trade, search, or export.'},
+ btnSimMode:function(el){return 'Simulation mode badge. Currently '+elSpeakText(el)+'. Switching changes between local templates and live AI calls.'},
+ btnShip:'Build a ship for 1,200 credits. A bigger fleet means more agents can travel at once.',
+ btnWarp:function(el){return 'Upgrade warp. '+elSpeakText(el)+'. Ships cross the map faster.'},
+ btnDispatch:'Dispatch. Sends a queued or free agent travelling to another planet, if a ship is free.',
+ btnAudit:'Run the fleet audit now.',
+ btnDlLatest:'Download the latest deliverable as a markdown file.',
+ btnCreate:function(){return 'Create an agent'+(fieldValue('newName')?(' named '+fieldValue('newName')):' with a generated name')+', from the role, persona, and autonomy chosen above.'},
+ btnExport:'Export the whole state as a JSON file.',
+ btnReset:'Reset all. This wipes the universe back to the start. A confirmation dialog follows.',
+ scTrade:'Trade with a universe scraper now. A merchant or scavenger acts immediately.',
+ scAddM:'Add a merchant. Merchants are neutral — nobody attacks them, they just trade.',
+ scAddS:'Add a scavenger. Scavengers roam, find lost stuff, and bring it to market.',
+ mkMat:'Build a special material. A material builder makes one at random.',
+ mkRand:'Randomize a deliverable. Shuffles materials so the next product is unique, with its own fingerprint.',
+ mkDual:'Make a dual-format product. A spoken list follows — enter the number of the product to build.',
+ pdHarvest:function(){return 'Harvest now. '+selPlanetName()+' pulls fresh material through its link into its database.'},
+ pdDock:function(){return 'Dock a visitor at '+selPlanetName()+' station. A prompt asks which agent.'},
+ pdUndock:function(){return 'Undock to planet. The first docked agent lands on '+selPlanetName()+'.'},
+ pdScaleUp:function(){return 'Add a station around '+selPlanetName()+'. Construction takes time and Raw Ore.'},
+ pdScaleDown:function(){return 'Remove a station from '+selPlanetName()+'.'},
+ pdRelic:function(){return 'Leave a relic on '+selPlanetName()+'. Prompts ask what it is and what kind of thing it is.'},
+ pdExpedition:function(){return 'Expedition to '+selPlanetName()+' for 50 Orbitals. Specialist or Commander only — a prompt asks which agent.'},
+ pdSurvey:function(){return 'Survey '+selPlanetName()+' for 20 Orbitals, using an agent already there.'},
+ pdRecover:function(){return 'Recover a relic on '+selPlanetName()+', using an agent already there.'},
+ pdContact:function(){return 'First contact on '+selPlanetName()+', using an agent already there.'},
+ pdTrade:function(){return 'Trade with the creatures of '+selPlanetName()+' now.'},
+ pdExplore:function(){return 'Explore '+selPlanetName()+' for artifacts now.'},
+ pdAdd:function(){return 'Add the pasted info to the '+selPlanetName()+' database.'},
+ pdFile:function(){return 'Add a file to the '+selPlanetName()+' database. The file picker follows.'},
+ pdResupply:function(){return 'Resupply '+selPlanetName()+' with the smart AI. This can spend AI tokens.'},
+ pdHook:function(){return 'Copy a hook link for '+selPlanetName()+'. A prompt asks what data the link should carry.'},
+ pdDispatch:function(){return 'Dispatch an agent to '+selPlanetName()+'. A prompt asks for the agent ID. Remote planets cost 50 Orbitals for the long haul.'},
+ pdTribute:function(el){return elSpeakText(el)+'. Tribute restores native goodwill.'},
+ pdScrape:function(){return 'Scrape now. '+selPlanetName()+' pulls real data from the web through its socket chain.'},
+ btnTrainPilot:'Train a pilot for 10 Orbitals. Prompts ask which Commander trains which agent. Escort ships need trained pilots.',
+ btnGenAgent:'Generate a smart agent. The Baby AI hosts the agent we need most, at the rank chosen above.',
+ feedPause:function(el){return elSpeakText(el).indexOf('RESUME')>-1?'Resume the feed. Uptime and events paint again.':'Pause the feed painting. The universe keeps running.'},
+ vUnlock:'Unlock the vault with the master passphrase typed above. The passphrase is never spoken.',
+ vSetup:'Initialize the keyring with the master passphrase typed above, at least 6 characters. The passphrase is never spoken.',
+ vcAdd:function(){return 'Add a credential for '+(fieldValue('vcPlat')||'the chosen platform')+(fieldValue('vcLabel')?(', label '+fieldValue('vcLabel')):'')+'.'},
+ txGo:function(){return 'Create a transaction: '+(fieldValue('txType')||'expense')+', '+(fieldValue('txAmt')||'no amount')+' dollars, rail '+(fieldValue('txRail')||'internal')+', agent '+(fieldValue('txAgent')||'none')+(fieldValue('txMemo')?(', memo '+fieldValue('txMemo')):'')+'. Money actions still wait for approval where the gate requires it.'},
+ hfGo:'Transfer the task between the two agents chosen above.',
+ dirNow:'Run a Committee Director cycle now. This can spend AI tokens if a brain is live.',
+ syncAll:'Harvest all. Downloads every product as real files. The harvest PIN may be asked for — it is never spoken.',
+ lockHarvestBtn:'Lock the harvest. Downloads will need your PIN again.',
+ changePinBtn:'Change the harvest PIN. Prompts ask for the current and new PIN — neither is ever spoken.',
+ dlManifest:'Download the MCP storefront manifest as JSON.',
+ claimBtn:'Claim a paid unlock. Prompts ask for the challenge ID and settlement proof — the proof is never spoken.',
+ runAudit:'Run the deliverable audit. Every product is scored; 80 or above passes.',
+ equipBtn:'Equip and fix underperformers. Agents with weak products get the tools and materials they need.',
+ bCoord:'Coordinate fleets. The two brain Commanders split inner and remote planets.',
+ obTrain:function(){return 'Train a native on '+selPlanetName()+' — 10 Orbitals new, 15 Soldier, 20 Officer, plus 5 Fuel Stock.'},
+ obSat:function(){return 'Add a satellite around '+selPlanetName()+' — 10 Raw Ore and 5 Rare Minerals, built over time.'},
+ obRing:function(){return 'Build the space ring around '+selPlanetName()+' — needs 3 stations, 5 trained crew, production flow 10, and 50 Raw Ore, 30 Rare Minerals, 20 Exotic Catalysts.'}
+};
+var ACTION_RESULT={
+ vUnlock:'Checking the passphrase.',vSetup:'Setting up the keyring.',
+ pdResupply:'Resupply started.',pdHarvest:'Harvest started.',pdScrape:'Scrape started.',
+ dirNow:'Director cycle started.',btnSend:'Directive sent.',mkDual:'Working on it.',
+ pdFile:'File picker open.',alFileBtn:'File picker open.'};
+function tapContext(el){
+ var c=null;
+ try{c=el.closest?el.closest('[data-speak-kind]'):null}catch(e){}
+ if(!c||c===el)return null;
+ return {kind:speakKindOf(c),id:speakIdOf(c),el:c};
+}
+function contextName(el){
+ var c=tapContext(el);if(!c)return '';
+ if(c.kind==='agent'){var a=agentById(c.id);return a?a.name:''}
+ if(c.kind==='station'){var st=stationById(c.id);return st?st.code:''}
+ if(c.kind==='planet'||c.kind==='ring'||c.kind==='orbit'||c.kind==='gov')return WORLD_NAME(c.id);
+ if(c.kind==='region'||c.kind==='city'||c.kind==='native')return WORLD_NAME(String(c.id).split(':')[0]);
+ return '';
+}
+function productById(id){return (X.products||[]).filter(function(p){return p.id===id})[0]||null}
+function buttonDescribe(el){
+ if(!el)return '';
+ if(speakKindOf(el)){var kt=speakTextFor(el);if(kt)return kt}
+ var ds=el.dataset||{};
+ var explicit=ds.speak&&ds.speak!=='auto'?ds.speak:'';
+ if(explicit&&!ds.qa)return cleanSpeakText(explicit);
+ var label=elSpeakText(el);
+ var id=el.id||'';
+ if(id&&ACTION_SPEECH[id]){var v=ACTION_SPEECH[id];return typeof v==='function'?v(el):v}
+ if(id&&id.indexOf('teach-')===0)return 'Teach the '+id.slice(6)+' task to a trained native on '+selPlanetName()+'. The native learns the steps, never the agent judgment, and the teaching agent gets energy back.';
+ if(ds.qa){
+  var a=agentById(ds.id),nm=a?a.name:'the agent';
+  if(ds.qa==='work')return 'Put '+nm+' to work on '+(a?WORLD_NAME(a.planet):'their planet')+'.';
+  if(ds.qa==='go'){var sel=null;try{sel=el.parentElement&&el.parentElement.querySelector('.qa-dest')}catch(e){}
+   return 'Send '+nm+' travelling to '+(sel&&sel.value?WORLD_NAME(sel.value):'the destination chosen beside this button')+'. Travel costs fuel and a free ship.'}
+  if(ds.qa==='rest')return 'Rest '+nm+'. They stand down to recharge.';
+  if(ds.qa==='audit')return 'Run the fleet audit, from '+nm+' card.';
+  if(ds.qa==='xfer')return 'Handoff '+(a&&a.task?('"'+a.task+'"'):'the task')+' from '+nm+'. A prompt asks which agent receives it.';
+  if(ds.qa==='refuel')return 'Refuel '+nm+' for 10 Orbitals. Fuel now '+(a?Math.round(agentFuel(a)):'unknown')+' percent.';
+ }
+ if(ds.esc){var ea=agentById(ds.esc);return 'Escalate '+(ea?ea.name:'the agent')+' — do the next pipeline step now.'}
+ if(ds.fp)return 'Set the Commander fleet escort to '+ds.fp+' percent of the idle fleet.';
+ if(ds.send){var s=SUITE.filter(function(x){return x.key===ds.send})[0];var mv=fieldValue('in-'+ds.send);
+  return 'Send a message to '+(s?s.name:ds.send)+(mv?(': "'+mv+'"'):' — the message box is empty')+'.'}
+ if(ds.quirk||ds.qr){var qk=ds.quirk||ds.qr;var qs=SUITE.filter(function(x){return x.key===qk})[0];
+  return 'Reroll the quirks of '+(qs?qs.name:qk)+'.'}
+ if(ds.login||ds.delcred){var cr=(X.vault.data.creds||[]).filter(function(c){return c.id===(ds.login||ds.delcred)})[0];
+  return ds.login?('Add a login to '+(cr?cr.platform:'this credential')+'. The secret is never spoken.'):('Revoke the '+(cr?cr.platform:'')+' credential. This removes it from the keyring.')}
+ if(ds.tx){var t=(ledger||[]).filter(function(x){return x.id===ds.tx})[0];
+  var what=t?(t.type+' '+fmt(t.amount)+' on '+t.rail+', status '+t.status):'this transaction';
+  return ({approve:'Approve ',confirm:'Confirm ',retry:'Retry ',fail:'Fail or deny '}[ds.act]||'Act on ')+what+'.'}
+ if(ds.sell){var p=productById(ds.sell);return 'Sell '+(p?('"'+p.title+'" for '+fmt(p.price)):'this product')+' on '+ds.pf+'.'}
+ if(ds.dlmach||ds.dlhum||ds.dlboth){var dp=productById(ds.dlmach||ds.dlhum||ds.dlboth);
+  return 'Download '+(dp?('"'+dp.title+'"'):'this product')+' — '+(ds.dlmach?'the machine JSON':ds.dlhum?'the human markdown':'both files')+'. The harvest PIN may be asked for.'}
+ if(ds.cap){var cp=productById(ds.cap);return 'Release '+(cp?('"'+cp.title+'" at '+fmt(cp.price)):'this over-cap product')+' to the market.'}
+ if(ds.pv)return 'Preview '+ds.pv+' free — a 10 percent sample and the exact schema, before any payment.';
+ if(ds.un)return 'Create an unlock challenge for '+ds.un+'. A dialog asks AI agent or human buyer; payment is separate.';
+ if(ds.brainsave)return 'Save brain '+ds.brainsave+' with the name, provider, and key typed above. The key is stored in the vault and never spoken.';
+ if(ds.braintest)return 'Test brain '+ds.braintest+'. One real AI call — it counts tokens against the daily cap.';
+ if(ds.brainremove)return 'Remove brain '+ds.brainremove+' and its stored key.';
+ if(ds.link)return 'Connect '+selPlanetName()+' to '+({web:'the web — it pulls relatable stuff in on its own',babyai:'the Baby AI — it makes relatable material to sell',both:'both the web and the Baby AI',off:'nothing — nothing comes in on its own'}[ds.link]||ds.link)+'.';
+ if(ds.tr){var r=(typeof NATRES!=='undefined'?NATRES:[]).filter(function(x){return x.id===ds.tr})[0];
+  var stock=X.selPlanet&&typeof planetRes==='function'?planetRes(X.selPlanet)[ds.tr]:null;
+  return 'Sell 10 '+(r?r.name:ds.tr)+' from '+selPlanetName()+(stock!=null?(' — stock '+stock+' of 100'):'')+' for 5 Orbitals plus one supply token.'}
+ if(ds.alAct)return (ds.alAct==='approve'?'Approve':'Deny')+' this dispatch pouch directive. '+(ds.alAct==='approve'?'It applies only now, on your tap.':'It will not apply.');
+ if(ds.ft)return 'Toggle '+ds.ft+' messages in the feed. '+label+'.';
+ if(ds.sys){var sy=SYSTEMS.filter(function(x){return x.id===ds.sys})[0];
+  return (MAP.collapsed[ds.sys]?'Expand ':'Collapse ')+(sy?sy.name:ds.sys)+' on the map.'}
+ if(ds.s)return 'Suggestion: '+ds.s+'. Tapping fills the message box; sending still asks first.';
+ var ctx=contextName(el),c=tapContext(el);
+ if(c&&c.kind==='station'){
+  if(/OPEN/.test(label))return 'Open the '+ctx+' link in a new tab. This leaves Orbital Command.';
+  if(/DIRECT|ROBOT|RELAY/.test(label))return 'Switch the '+ctx+' station socket to '+label.replace(/^[^A-Za-z]+/,'')+'. This changes how its data is fetched.';
+ }
+ if(/PLUG IN A SYSTEM/.test(label))return 'Plug in a system. Prompts ask for its code, name, and link, and it becomes a station between the planets.';
+ if(label)return (ctx?ctx+' — ':'')+label+( /[.!?]$/.test(label)?'':'.');
+ return ctx?('Button on '+ctx+'.'):'Button.';
+}
+var CONFIRM_ARM={key:'',until:0,el:null};
+function confirmKey(el){
+ var ds=el.dataset||{},parts=[];
+ Object.keys(ds).sort().forEach(function(k){
+  if(k==='speak'||k==='result'||k==='confirm'||k==='selfSpeak'||k==='nav')return;
+  parts.push(k+'='+ds[k])});
+ var c=tapContext(el);
+ return [X.tab||'',X.selPlanet||'',el.id||'',parts.join('&'),elSpeakText(el),
+  c?(c.kind+':'+c.id):'',tapAttr(el,'onclick')||''].join('|');
+}
+function clearArm(){
+ if(CONFIRM_ARM.el&&CONFIRM_ARM.el.classList)try{CONFIRM_ARM.el.classList.remove('armed')}catch(e){}
+ CONFIRM_ARM={key:'',until:0,el:null};
+}
+function resultLine(before){
+ var f=(OC.state.feed||[])[0],a=(X.acts||[])[0];
+ if(f&&f!==before.feed)return cleanSpeakText(f.text);
+ if(a&&a!==before.act)return cleanSpeakText(a.text);
+ return '';
+}
+function tapCapture(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var field=null;try{field=t.closest('input,select,textarea')}catch(err){}
+ if(field&&isFieldEl(field)){speakFieldLabel(field);return}
+ var btn=null;try{btn=t.closest('button,[data-confirm]')}catch(err){}
+ if(btn&&(btn.tagName==='BUTTON'||tapAttr(btn,'data-confirm')!=null)){
+  if(btn.disabled)return;
+  if(tapAttr(btn,'data-confirm')==null)return; /* navigation / read-only: handler + bubble */
+  var key=confirmKey(btn),now=Date.now();
+  if(CONFIRM_ARM.key===key&&now<CONFIRM_ARM.until){
+   clearArm();
+   e._ocConfirm={el:btn,label:elSpeakText(btn),id:btn.id||'',tapSeq:VOICE_TAP_SEQ,alertSeq:VOICE_ALERT_SEQ,
+    before:{feed:(OC.state.feed||[])[0]||null,act:(X.acts||[])[0]||null}};
+   return; /* second tap: let the handler run exactly once */
+  }
+  clearArm();
+  CONFIRM_ARM={key:key,until:now+6000,el:btn};
+  if(btn.classList)try{btn.classList.add('armed')}catch(err){}
+  e._ocBlocked=true;
+  if(e.preventDefault)e.preventDefault();
+  if(e.stopPropagation)e.stopPropagation();
+  speak(buttonDescribe(btn)+' Tap again to do it.',btn,'tap');
+  return;
+ }
+ var card=null;try{card=t.closest('[data-speak],[data-speak-kind]')}catch(err){}
+ /* Main AGENTS card (the one carrying data-id): describe only, never navigate. */
+ if(card&&tapAttr(card,'data-id')&&speakKindOf(card)==='agent'){
+  e._ocBlocked=true;
+  if(e.preventDefault)e.preventDefault();
+  if(e.stopPropagation)e.stopPropagation();
+  var txt=speakTextFor(card);if(txt)speak(txt,card,'tap');
+ }
+}
+function tapBubble(e){
+ if(e._ocBlocked)return;
+ if(e._ocConfirm){
+  var c=e._ocConfirm;
+  if(VOICE_ALERT_SEQ!==c.alertSeq)return; /* a spoken alert already said the outcome */
+  var line=resultLine(c.before);
+  if(line){speak(line,null,'tap');return}
+  if(VOICE_TAP_SEQ!==c.tapSeq)return; /* handler spoke its own refusal / dialog outcome */
+  speak(ACTION_RESULT[c.id]||('Done'+(c.label?(' — '+c.label):'')+'.'),null,'tap');
+  return;
+ }
+ var t=e.target;if(!t||!t.closest)return;
+ var field=null;try{field=t.closest('input,select,textarea')}catch(err){}
+ if(field&&isFieldEl(field))return;
+ var btn=null;try{btn=t.closest('button,[data-confirm]')}catch(err){}
+ if(btn&&(btn.tagName==='BUTTON'||tapAttr(btn,'data-confirm')!=null)){
+  if(btn.disabled||tapAttr(btn,'data-confirm')!=null||tapAttr(btn,'data-self-speak')!=null)return;
+  var bt=buttonDescribe(btn);if(bt)speak(bt,btn,'tap');
+  return;
+ }
+ var card=null;try{card=t.closest('[data-speak],[data-speak-kind]')}catch(err){}
+ if(!card)return;
+ var txt=speakTextFor(card);
+ if(txt)speak(txt,card,'tap');
+}
+/* Inputs & selects — label on tap/focus, echo of select choices, secrets never. */
+var FIELD_LABELS={
+ chatText:'Directive box. Type status, travel to, audit, trade, search, or export.',
+ newName:'New agent name.',newRole:'New agent role and planet.',newPersona:'New agent persona.',
+ newAuton:'New agent autonomy.',pdText:'Paste info for the selected planet database.',
+ pdFileInput:'Planet database file picker.',genRank:'Rank for the generated smart agent.',
+ feedSearch:'Filter the feed by text.',vp:'Master passphrase. Secret field — its value is never spoken.',
+ vcPlat:'Credential platform.',vcLabel:'Credential label, optional.',vcScopes:'Credential scopes, comma separated.',
+ txType:'Transaction type.',txRail:'Transaction rail.',txAmt:'Transaction amount in dollars.',
+ txAgent:'Transaction agent.',txHandle:'Transaction handle.',txMemo:'Transaction memo.',
+ hfFrom:'Handoff from agent.',hfTo:'Handoff to agent.',alFile:'Directive file picker.'};
+function fieldLabel(el){
+ var id=el.id||'';
+ if(FIELD_LABELS[id])return FIELD_LABELS[id];
+ if(el.className&&String(el.className).indexOf('qa-dest')>-1)return 'Destination planet for the GO button beside it.';
+ if(id.indexOf('in-')===0){var s=SUITE.filter(function(x){return x.key===id.slice(3)})[0];return 'Message '+(s?s.name:id.slice(3))+' box.'}
+ if(id.indexOf('lu-')===0)return 'Login username.';
+ if(id.indexOf('ls-')===0)return 'Login secret or key. Secret field — its value is never spoken.';
+ if(id.indexOf('toolSel-')===0){var t=TOOLS_RACK.filter(function(x){return x.id===id.slice(8)})[0];return (t?t.name:'Tool')+' holder. Choosing an agent assigns the tool.'}
+ if(id.indexOf('bn-')===0)return 'Brain '+id.slice(3)+' name.';
+ if(id.indexOf('bp-')===0)return 'Brain '+id.slice(3)+' provider.';
+ if(id.indexOf('bk-')===0)return 'Brain '+id.slice(3)+' API key. Secret field — its value is never spoken.';
+ var ph=tapAttr(el,'placeholder');
+ if(ph)return cleanSpeakText(ph)+'.';
+ return id?('Field '+id+'.'):'Field.';
+}
+function selectChoiceText(el){
+ try{
+  var o=el.options&&el.options[el.selectedIndex];
+  if(o)return cleanSpeakText(o.text||o.value||'');
+ }catch(e){}
+ return cleanSpeakText(el.value||'');
+}
+var FIELD_SPOKEN={el:null,at:0};
+function speakFieldLabel(el){
+ var now=Date.now();
+ if(FIELD_SPOKEN.el===el&&now-FIELD_SPOKEN.at<700)return;
+ FIELD_SPOKEN={el:el,at:now};
+ var txt=fieldLabel(el);
+ if(el.tagName==='SELECT'){var cur=selectChoiceText(el);if(cur)txt+=' Currently '+cur+'.'}
+ speak(txt,el,'tap');
+}
+/* Description depth — catalog/storefront/finance cards speak audit + craft. */
+function catalogSpeak(d){
+ var made=(X.products||[]).filter(function(p){return p.type===d.id});
+ var last=made[made.length-1],spec=null;
+ try{spec=craftSpecialist(d.planet)}catch(e){}
+ return d.name+' — '+fmt(d.price)+'. Crafted on '+WORLD_NAME(d.planet)+(spec?(', specialist '+spec):'')+'. '+
+  (last?('Latest audit '+qualityCheck(last).score+' of 100, '+made.length+' made. '):'Not made yet — no audit score. ')+
+  'Machine: '+d.machine+'. Human: '+d.human;
+}
+function storefrontSpeak(it){
+ var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===it.product_id})[0];
+ return (d?catalogSpeak(d):(it.title+' — '+fmt(it.price_usd)+'.'))+' Storefront ID '+it.product_id+'. Preview is free; unlock needs payment.';
+}
+function productSpeak(p){
+ var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
+ var pid=(p.craft&&p.craft.planet)||(d&&d.planet)||p.planet;
+ var q=null;try{q=qualityCheck(p)}catch(e){}
+ return p.title+' — '+fmt(p.price)+', '+(p.status||'listed')+', by '+(p.agentId||'unknown')+
+  (pid?(', crafted on '+WORLD_NAME(pid)):'')+(q?('. Audit '+q.score+' of 100'+(q.pass?', passing.':', under 80.')):'.')+
+  (p.compliance&&p.compliance.flags&&p.compliance.flags.length?(' Compliance flags: '+p.compliance.flags.join(', ')+'.'):(p.compliance?' Compliance clean.':' Compliance not checked.'));
+}
+function installSpokenDialogs(){
+ if(window._ocSpokenDialogs)return;window._ocSpokenDialogs=true;
+ var secret=/key|pin|passphrase|password|secret|proof/i;
+ if(typeof window.prompt==='function'){
+  var nativePrompt=window.prompt;
+  window.prompt=function(msg,def){
+   speak(cleanSpeakText(msg),null,'tap');
+   var v=nativePrompt.call(window,msg,def);
+   if(v==null)speak('Cancelled.',null,'tap');
+   else if(secret.test(String(msg||''))||String(v).length>80)speak('Entered. Its value is not spoken.',null,'tap');
+   else speak('You entered '+cleanSpeakText(v)+'.',null,'tap');
+   return v};
+ }
+ if(typeof window.alert==='function'){
+  var nativeAlert=window.alert;
+  window.alert=function(msg){
+   VOICE_ALERT_SEQ++;
+   var t=cleanSpeakText(msg);if(t.length>520)t=t.slice(0,517)+'...';
+   speak(t,null,'tap');
+   return nativeAlert.call(window,msg)};
+ }
+ if(typeof window.confirm==='function'){
+  var nativeConfirm=window.confirm;
+  window.confirm=function(msg){
+   speak(cleanSpeakText(msg),null,'tap');
+   var v=nativeConfirm.call(window,msg);
+   speak(v?'Confirmed.':'Cancelled.',null,'tap');
+   return v};
+ }
+}
+installSpokenDialogs();
+document.addEventListener('click',tapCapture,true);
+document.addEventListener('click',tapBubble);
+document.addEventListener('focusin',function(e){if(isFieldEl(e.target))speakFieldLabel(e.target)});
+document.addEventListener('change',function(e){
+ var el=e.target;
+ if(el&&el.tagName==='SELECT')speak(fieldLabel(el)+' Set to '+selectChoiceText(el)+'.',el,'tap')});
+
 /* ── [PHASE 3.7 — PLANET MAPPING: REGIONS, CITIES, CAPITALS — Dec 11, 2026. User: "Each planet should have some type of mapping system. When we scroll in (zoom in on the map), we can see what certain things live at — the regions and the cities and the capitals of that planet's development." Red-team spec: ~/workspace/wardroom3-red-team-planet-maps.md. THE RULE: the map is a picture of real state, not decoration. Cities grow when population grows; a city is abandoned when goodwill collapses; the capital upgrades when production flows. If the map and the numbers ever disagree, the map is wrong.
 DESIGN — all derived, no new localStorage key:
 - Layout is DETERMINISTIC from a hash of the planet ID: 3–5 regions, 4–8 cities (1–3 per region), one capital (the largest city). Same planet, same map, every run. Names come from the planet's theme word list, grounded in the decisions-doc culture table (§E).
@@ -2819,10 +3304,10 @@ function planetMapHTML(pid){
  var lay=mapLayout(pid);if(!lay)return '';
  var cap=lay.capital;
  var tierLine=cap.tier?(' · '+CAPITAL_TIER_NAMES[cap.tier]+' — production flow '+flow(pid)):'';
- return '<div class="sect">🗺️ PLANET MAP — regions, cities & capital (real state, not decoration)</div>'+
+ return '<div class="sect" data-speak="auto">🗺️ PLANET MAP — regions, cities & capital (real state, not decoration)</div>'+
  '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':0" style="margin:4px 0"><div style="font-size:11px">👑 <b>Capital: '+esc(cap.name)+'</b>'+tierLine+'</div><div class="meta">Seat of the native faction — treaties are signed here, tribute is delivered here. Cities grow when the natives grow; a city goes grey when goodwill collapses.</div></div>'+
  lay.regions.map(function(rg){
-  return '<div class="card" data-speak-kind="region" data-speak-id="'+esc(pid)+':'+rg.ix+'" style="margin:4px 0"><div style="font-size:11px">🗺️ <b>'+esc(rg.name)+'</b> — dominant '+esc(rg.resName)+' · '+rg.cities.length+' cit'+(rg.cities.length===1?'y':'ies')+' · '+rg.pop+' natives</div><div class="meta">Creatures: '+(rg.creatures.length?rg.creatures.map(esc).join(', '):'none living here')+'</div><div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><button style="padding:5px 8px;font-size:10px" data-gov-gen="'+esc(pid)+':'+rg.ix+'" data-speak="Generate one native in the '+esc(rg.name)+' region — costs 10 Orbitals and 5 Fuel Stock. Region-born natives know the terrain and gather one extra '+esc(rg.resName)+' per slow tick.">🌱 GENERATE NATIVES — ◉ 10 + 5 Fuel</button><button style="padding:5px 8px;font-size:10px" data-gov-call="'+esc(pid)+':'+rg.ix+'" data-speak="Call up to 3 idle Workers down to '+esc(WORLD_NAME(pid))+' — 5 Orbitals each. Workers are called from the fleet, not generated.">📥 CALL WORKERS — ◉ 5 each</button></div></div>'}).join('')+
+  return '<div class="card" data-speak-kind="region" data-speak-id="'+esc(pid)+':'+rg.ix+'" style="margin:4px 0"><div style="font-size:11px">🗺️ <b>'+esc(rg.name)+'</b> — dominant '+esc(rg.resName)+' · '+rg.cities.length+' cit'+(rg.cities.length===1?'y':'ies')+' · '+rg.pop+' natives</div><div class="meta">Creatures: '+(rg.creatures.length?rg.creatures.map(esc).join(', '):'none living here')+'</div><div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><button style="padding:5px 8px;font-size:10px" data-gov-gen="'+esc(pid)+':'+rg.ix+'" data-speak="Generate one native in the '+esc(rg.name)+' region — costs 10 Orbitals and 5 Fuel Stock. Region-born natives know the terrain and gather one extra '+esc(rg.resName)+' per slow tick." data-confirm="1">🌱 GENERATE NATIVES — ◉ 10 + 5 Fuel</button><button style="padding:5px 8px;font-size:10px" data-gov-call="'+esc(pid)+':'+rg.ix+'" data-speak="Call up to 3 idle Workers down to '+esc(WORLD_NAME(pid))+' — 5 Orbitals each. Workers are called from the fleet, not generated." data-confirm="1">📥 CALL WORKERS — ◉ 5 each</button></div></div>'}).join('')+
  lay.cities.map(function(c){
   return '<div class="card" data-speak-kind="city" data-speak-id="'+esc(pid)+':'+c.ix+'" style="margin:4px 0'+(c.abandoned?';opacity:.45':'')+'"><div style="font-size:11px">'+(c.capital?'👑 ':'🏘️ ')+'<b>'+esc(c.name)+'</b>'+(c.abandoned?' — ABANDONED':'')+' — '+esc(c.fn)+' · '+c.pop+' natives</div><div class="meta">'+esc(c.regionName)+(c.facility?' · '+esc(c.facility):'')+(c.capital&&c.tier?' · '+CAPITAL_TIER_NAMES[c.tier]:'')+(c.abandoned?' · abandoned — goodwill collapsed':'')+'</div></div>'}).join('')}
 /* DESCRIBE additions — city + region, generated from live state at tap time. */
@@ -2983,11 +3468,11 @@ function callWorkers(pid,n){
 function govHTML(pid){
  var g=govTable(pid),rec=govState(pid),ap=adminPersona(pid);
  var cool=Math.max(0,GOV_FLIP_COOLDOWN-(tickNow()-rec.sinceTick));
- return '<div class="sect">🏛️ GOVERNMENT — '+esc(g.name)+' (ruled by '+(ap?esc(ap.dignitary):'—')+')</div>'+
+ return '<div class="sect" data-speak="auto">🏛️ GOVERNMENT — '+esc(g.name)+' (ruled by '+(ap?esc(ap.dignitary):'—')+')</div>'+
  '<div class="card" data-speak-kind="gov" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">'+g.icon+' <b>'+esc(g.name)+'</b> — '+esc(g.ruler)+'</div>'+
  '<div class="meta">Bonus: '+esc(g.bonus)+' · Cost: '+esc(g.cost)+'</div>'+
  '<div class="meta">Stability '+govStability(pid)+' · in place since tick '+rec.sinceTick+(cool?' · next flip in '+cool+' ticks':' · ready to flip')+'</div>'+
- '<div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" id="pdGovChange" data-speak="Change this planet’s government. Costs 20 Orbitals and 10 goodwill, with a 50 tick cooldown. A Commander or Sub-Commander must be on the planet.">🏛️ CHANGE GOVERNMENT — ◉ 20, −10 goodwill</button></div></div>'}
+ '<div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" id="pdGovChange" data-speak="Change this planet’s government. Costs 20 Orbitals and 10 goodwill, with a 50 tick cooldown. A Commander or Sub-Commander must be on the planet." data-confirm="1">🏛️ CHANGE GOVERNMENT — ◉ 20, −10 goodwill</button></div></div>'}
 DESCRIBE.gov=function(pid){
  if(!byId[pid])return '';
  var g=GOVERNMENTS[govOf(pid)];if(!g)return '';
@@ -3251,12 +3736,12 @@ function auditHTML(){
  var a=auditDeliverables();
  var dr=driftReport();
  var rows=a.scored?a.scored.map(function(x){
-  return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+spansHTML(x.p,x.q)+'</div>'}).join(''):'<div class="empty">No deliverables yet — make a product first.</div>';
- return '<div class="sect">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
+  return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+spansHTML(x.p,x.q)+'</div>'}).join(''):'<div class="empty" data-speak="auto">No deliverables yet — make a product first.</div>';
+ return '<div class="sect" data-speak="auto">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
   '<div class="meta">Audited under: '+rpAuditStamp()+' — the audit is stress-tested under shifting Resident Point conditions. Underperformers (<80) still trigger Equip & Fix.</div>'+
   '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+
   '<div class="meta">📒 MirrorLedger: '+dr.checked+' products carry a lineage · '+dr.drifted+' flagged DRIFT — a drifted product cannot be listed on the storefront until its lineage is fixed.</div>'+rows+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="runAudit">🔍 RUN AUDIT</button><button style="padding:6px 9px;font-size:10px" id="equipBtn">🛠 EQUIP & FIX UNDERPERFORMERS</button></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="runAudit" data-confirm="1" data-speak="auto">🔍 RUN AUDIT</button><button style="padding:6px 9px;font-size:10px" id="equipBtn" data-confirm="1" data-speak="auto">🛠 EQUIP & FIX UNDERPERFORMERS</button></div>'}
 function bindAudit(){
  var ra=$('runAudit');if(ra)ra.onclick=function(){auditDeliverables();renderSuite()};
  var eb=$('equipBtn');if(eb)eb.onclick=function(){equipUnderperformers();renderSuite()}}
@@ -3359,7 +3844,7 @@ function brainVaultHTML(){
  var b1=brain(1),b2=brain(2);
  function slotHTML(slot,b,u){
   var pct=Math.min(100,Math.round((u.tokens/(b?b.dailyBudget:BRAIN_CAP.daily))*100));
-  return '<div class="card" style="margin:6px 0"><div class="row1"><b>🧠 BRAIN '+slot+(b?' — '+esc(b.name):' — empty')+'</b><span style="font-size:10px;color:'+(b&&b.enabled?'var(--green)':'var(--red)')+'">'+(b?(b.enabled?'● live':'○ paused'):'not set up')+'</span></div>'+
+  return '<div class="card" style="margin:6px 0" data-speak="auto"><div class="row1"><b>🧠 BRAIN '+slot+(b?' — '+esc(b.name):' — empty')+'</b><span style="font-size:10px;color:'+(b&&b.enabled?'var(--green)':'var(--red)')+'">'+(b?(b.enabled?'● live':'○ paused'):'not set up')+'</span></div>'+
    '<div class="meta">Provider: '+(b?esc(b.provider):'—')+' · Key: '+(b&&brainKey(b)?'🔐 stored in vault (AES-256-GCM, never shown)':'— none —')+'</div>'+
    '<div class="meta">Token cap — my recommendation: <b>'+(b?b.dailyBudget.toLocaleString():BRAIN_CAP.daily.toLocaleString())+' tokens/day</b> (≈25–50 real AI calls), <b>'+(b?b.perCall.toLocaleString():BRAIN_CAP.perCall.toLocaleString())+' per call</b>. Combined cap for both brains: '+BRAIN_CAP.combined.toLocaleString()+'/day. Hit the cap and the brain falls back to templates until midnight — the universe keeps running.</div>'+
    '<div class="meta">Used today: <b>'+u.tokens.toLocaleString()+' tokens · '+u.calls+' calls</b> ('+pct+'% of budget)</div>'+
@@ -3370,13 +3855,13 @@ function brainVaultHTML(){
    '<input id="bn-'+slot+'" placeholder="brain name ('+(slot===1?'Ace':'Gemini')+')" style="padding:5px;width:100px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px" value="'+(b?esc(b.name):'')+'">'+
    '<select id="bp-'+slot+'" style="padding:5px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px"><option'+(b&&b.provider==='gemini'?' selected':'')+'>gemini</option><option'+(b&&b.provider==='openai'?' selected':'')+'>openai</option><option'+(b&&b.provider==='anthropic'?' selected':'')+'>anthropic</option></select>'+
    '<input id="bk-'+slot+'" type="password" placeholder="paste the key here" style="padding:5px;width:130px;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:6px;font-size:10px">'+
-   '<button style="padding:5px 9px;font-size:10px" data-brainsave="'+slot+'">💾 SAVE BRAIN</button>'+
-   (b?'<button style="padding:5px 9px;font-size:10px" data-braintest="'+slot+'">🧪 TEST (1 call, counts tokens)</button><button style="padding:5px 9px;font-size:10px" data-brainremove="'+slot+'">🗑 REMOVE</button>':'')+
+   '<button style="padding:5px 9px;font-size:10px" data-brainsave="'+slot+'" data-confirm="1" data-speak="auto">💾 SAVE BRAIN</button>'+
+   (b?'<button style="padding:5px 9px;font-size:10px" data-braintest="'+slot+'" data-confirm="1" data-speak="auto">🧪 TEST (1 call, counts tokens)</button><button style="padding:5px 9px;font-size:10px" data-brainremove="'+slot+'" data-confirm="1" data-speak="auto">🗑 REMOVE</button>':'')+
    '</div></div>'}
- return '<div class="sect">🧠 DUAL-BRAIN COCKPIT — two keys, two Commanders, one universe, capped</div>'+
+ return '<div class="sect" data-speak="auto">🧠 DUAL-BRAIN COCKPIT — two keys, two Commanders, one universe, capped</div>'+
   '<div class="meta">Two key spots. Each brain becomes a Commander and commands at most <b>'+Math.round(BRAIN_CAP.pct*100)+'%</b> of the agents and <b>'+Math.round(BRAIN_CAP.pct*100)+'%</b> of the natives — the rest run free on the Baby AI host + templates, so no single brain can take over. The keys live in the vault (AES-256-GCM), never in the page source. The token cap is enforced in code before every call.</div>'+
   slotHTML(1,b1,u1)+slotHTML(2,b2,u2)+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:7px 12px;font-size:11px" id="bCoord">🤝 COORDINATE FLEETS — inner vs remote</button></div>'+
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:7px 12px;font-size:11px" id="bCoord" data-confirm="1" data-speak="auto">🤝 COORDINATE FLEETS — inner vs remote</button></div>'+
   '<div class="meta">Honest note: the key is used directly from this browser to call the provider — there is no server, so it lives only on this device. Keep the device locked. The cap is what protects your tokens: even if a brain misbehaves, it cannot spend past its daily budget.</div>'}
 function bindBrainVault(){
  $('suiteBody').querySelectorAll('[data-brainsave]').forEach(function(btn){btn.onclick=function(){
@@ -3545,12 +4030,12 @@ function nativeCrewHTML(pid){
   var reports=cmd?('reports to Commander '+cmd.name):(brain?('reports to Brain Commander '+brain):'reports to the planet');
   var tasks=m.tasks.length?m.tasks.map(function(t){return (NATIVE_TASKS[t.task]||{}).icon+' '+(NATIVE_TASKS[t.task]||{}).name+' (taught by '+t.taughtBy+')'}).join(', '):'no tasks yet — teach one below';
   var wp=m.tasks.length?workerPersona(m.tasks[0].task,m.rank):null;
-  return '<div class="card" data-speak-kind="native" data-speak-id="'+esc(pid)+':'+ix+'" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div>'+(wp?'<div class="meta">🎭 '+esc(wp.label)+' — '+esc(wp.line)+'</div>':'')+'<div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
- var logRows=nativeLog(pid).length?nativeLog(pid).slice(-8).reverse().map(function(e){return '<div class="meta">🧠 '+esc(e.agent)+' — '+esc(e.action)+' · '+new Date(e.at).toLocaleTimeString()+'</div>'}).join(''):'<div class="empty">The natives remember nothing yet — they forget everything unless a trained native is here to remember it.</div>';
- var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('')+'<button style="padding:6px 9px;font-size:10px" id="btnFerryNative" data-speak="Ferry a trained native from this planet to another world">🚢 FERRY A NATIVE</button>';
- return '<div class="sect">🎓 TRAINED NATIVES — Crew → Soldier → Officer (memory 2× → 3× → 5×)</div>'+
+  return '<div class="card" data-speak-kind="native" data-speak-id="'+esc(pid)+':'+ix+'" style="margin:4px 0"><div style="font-size:11px">'+(m.rank==='officer'?'⭐':m.rank==='soldier'?'🎖️':'👾')+' <b>'+esc(m.name)+'</b> — '+m.rank.toUpperCase()+' · Memory <b>'+m.memory+'×</b> a normal native · '+m.trainings+' training'+(m.trainings>1?'s':'')+'</div><div class="meta">Tasks ('+m.tasks.length+'/'+(NATIVE_RANK_TASKS[m.rank]||1)+'): '+tasks+'</div>'+(wp?'<div class="meta">🎭 '+esc(wp.label)+' — '+esc(wp.line)+'</div>':'')+'<div class="meta">'+reports+' · respects the command structure — takes orders from Commanders, never from Workers.</div></div>'}).join(''):'<div class="empty" data-speak="auto">No trained natives yet on '+esc(WORLD_NAME(pid))+' — train one below and it will start remembering.</div>';
+ var logRows=nativeLog(pid).length?nativeLog(pid).slice(-8).reverse().map(function(e){return '<div class="meta">🧠 '+esc(e.agent)+' — '+esc(e.action)+' · '+new Date(e.at).toLocaleTimeString()+'</div>'}).join(''):'<div class="empty" data-speak="auto">The natives remember nothing yet — they forget everything unless a trained native is here to remember it.</div>';
+ var btns=Object.keys(NATIVE_TASKS).map(function(k){return '<button style="padding:6px 9px;font-size:10px" id="teach-'+k+'" data-confirm="1" data-speak="auto">'+NATIVE_TASKS[k].icon+' TEACH '+NATIVE_TASKS[k].name.toUpperCase()+'</button>'}).join('')+'<button style="padding:6px 9px;font-size:10px" id="btnFerryNative" data-speak="Ferry a trained native from this planet to another world" data-confirm="1">🚢 FERRY A NATIVE</button>';
+ return '<div class="sect" data-speak="auto">🎓 TRAINED NATIVES — Crew → Soldier → Officer (memory 2× → 3× → 5×)</div>'+
   '<div class="meta">Train a native again and it escalates: Crew (memory 2×, holds 1 task) → Soldier (memory 3×, holds 2 tasks) → Officer (memory 5×, holds 4 tasks). The agent teaches the TASK, not its mind — the native learns the steps, never the agent\'s judgment. Every task a native takes over gives the teaching agent +5 energy per tick back. If a native leaves, its tasks leave with it.</div>'+rows+
-  '<div class="sect">🧠 NATIVE MEMORY — which agents they remember, and what they did</div>'+logRows+
+  '<div class="sect" data-speak="auto">🧠 NATIVE MEMORY — which agents they remember, and what they did</div>'+logRows+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+btns+'</div>'}
 function bindNativeCrew(pid){
  Object.keys(NATIVE_TASKS).forEach(function(k){
@@ -3599,7 +4084,7 @@ function orbitHTML(pid){
  var t=orbitTier(pid);
  var ladder=['🛰️ SATELLITE','📡 MULTI-SATELLITE','🛸 SPACE STATION','🛸 MULTI-STATION','🪐 SPACE RING'];
  var tierIx=hasRing(pid)?4:stations(pid).length>=2?3:stations(pid).length>=1?2:sats(pid)>=2?1:0;
- return '<div class="sect">🚀 ORBITAL ESCALATION — from a satellite to a space ring</div>'+
+ return '<div class="sect" data-speak="auto">🚀 ORBITAL ESCALATION — from a satellite to a space ring</div>'+
   constructionHTML(pid)+
   '<div class="card" data-speak-kind="ring" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+t.name+'</b> — production ×'+orbitBonus(pid).toFixed(2)+'</div>'+
   '<div class="meta">'+t.desc+'</div>'+
@@ -3609,9 +4094,9 @@ function orbitHTML(pid){
   '<div class="meta">🛰️ Satellites: '+sats(pid)+'/3 · 🛸 Stations: '+stations(pid).length+'/3 · 🪐 Ring: '+(hasRing(pid)?'✅ built':'not yet')+'</div>'+
   '<div class="meta">Why this matters: higher tiers make products faster and better. These are real digital assets — downloadable, sellable on Etsy and websites, AI-to-AI and human-to-AI through the storefront.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="obTrain">👾 TRAIN A NATIVE (◉ 10 new · 15 Soldier · 20 Officer + 5 Fuel)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="obSat">📡 ADD SATELLITE (10 ore + 5 mineral)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="obRing">🪐 BUILD SPACE RING</button></div></div>'}
+  '<button style="padding:6px 9px;font-size:10px" id="obTrain" data-confirm="1" data-speak="auto">👾 TRAIN A NATIVE (◉ 10 new · 15 Soldier · 20 Officer + 5 Fuel)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="obSat" data-confirm="1" data-speak="auto">📡 ADD SATELLITE (10 ore + 5 mineral)</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="obRing" data-confirm="1" data-speak="auto">🪐 BUILD SPACE RING</button></div></div>'}
 function bindOrbit(pid){
  var tr=$('obTrain');if(tr)tr.onclick=function(){var here=OC.state.agents.filter(function(x){return x.planet===pid});if(!here.length){alert('No agent is on '+WORLD_NAME(pid)+' right now — dispatch one first.');return}trainNatives(pid,here[0].name);renderSuite()};
  var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
@@ -3687,18 +4172,18 @@ function planetScraperHTML(pid){
  var robotRun=(X.robotFeed&&X.robotFeed.generatedAt)?new Date(X.robotFeed.generatedAt).toLocaleTimeString():(st.lastRobotRun?new Date(st.lastRobotRun).toLocaleTimeString():'—');
  var relayNote=(sock==='relay'&&!X.relayUrl)?'<div class="meta">⚠️ Relay not deployed — falling back to Direct / Robot. Set the Worker URL below.</div>':'';
  var errLine=st.lastError?'<div class="meta">⚠️ Last error: '+esc(st.lastError)+'</div>':'';
- return '<div class="sect">🌐 PLANET WEB SCRAPER — this planet pulls real data from the web</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(WORLD_NAME(pid))+' is a web scraper.</b></div>'+
+ return '<div class="sect" data-speak="auto">🌐 PLANET WEB SCRAPER — this planet pulls real data from the web</div>'+
+  '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(WORLD_NAME(pid))+' is a web scraper.</b></div>'+
   '<div class="meta">It scrapes: '+topics.map(esc).join(' · ')+'</div>'+
   '<div class="meta">Socket: <b>'+SOCKET_LABEL[sock]+'</b> (primary) · fallback '+socketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+'</div>'+
   '<div class="meta">Last scrape: '+last+' · '+delivered+' · Last robot run: '+robotRun+' · Database: '+db+'/50 items</div>'+
   errLine+relayNote+
   '<div class="meta">The Baby AI is this planet\'s brain — it refines the raw scraped material into relatable, sellable material. Then agents build products from it, workers fulfill, merchants and scavengers trade, and you harvest.</div>'+
-  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="pdScrape">🌐 SCRAPE NOW</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdSocketDirect" data-speak="Switch socket to Direct">🔌 DIRECT</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdSocketRobot" data-speak="Switch socket to Robot">🤖 ROBOT</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdSocketRelay" data-speak="Switch socket to Relay">📡 RELAY</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdRelayUrl" data-speak="Set the Relay Worker URL">🔗 SET RELAY URL</button></div></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="pdScrape" data-confirm="1" data-speak="auto">🌐 SCRAPE NOW</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdSocketDirect" data-speak="Switch socket to Direct" data-confirm="1">🔌 DIRECT</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdSocketRobot" data-speak="Switch socket to Robot" data-confirm="1">🤖 ROBOT</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdSocketRelay" data-speak="Switch socket to Relay" data-confirm="1">📡 RELAY</button>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdRelayUrl" data-speak="Set the Relay Worker URL" data-confirm="1">🔗 SET RELAY URL</button></div></div>'}
 function bindScraper(pid){
  var sc=$('pdScrape');if(sc)sc.onclick=function(){sc.disabled=true;scrapeNow(pid).then(function(){sc.disabled=false;renderSuite()})};
  var pairs=[['pdSocketDirect','direct'],['pdSocketRobot','robot'],['pdSocketRelay','relay']];
@@ -4090,49 +4575,49 @@ function rpTick(){
 /* UI — planet resources, natives, fuel */
 function planetResHTML(pid){
  var st=planetRes(pid);
- return '<div class="sect">⛏️ 5 NATURAL RESOURCES — this planet\'s stock (regenerates, depletes, trades)</div>'+
-  NATRES.map(function(r){return '<div class="card" style="margin:4px 0"><div style="font-size:11px">'+r.icon+' <b>'+r.name+'</b> — '+st[r.id]+'/100</div><div class="meta">'+r.desc+'</div><div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" data-tr="'+r.id+'">💱 SELL 10 → ◉ 5 + 1 '+SUPPLY_TOKENS[r.id]+'</button></div></div>'}).join('')}
+ return '<div class="sect" data-speak="auto">⛏️ 5 NATURAL RESOURCES — this planet\'s stock (regenerates, depletes, trades)</div>'+
+  NATRES.map(function(r){return '<div class="card" data-speak="'+esc(WORLD_NAME(pid))+' '+esc(r.name)+' stock: '+st[r.id]+' of 100. '+esc(r.desc)+'" style="margin:4px 0"><div style="font-size:11px">'+r.icon+' <b>'+r.name+'</b> — '+st[r.id]+'/100</div><div class="meta">'+r.desc+'</div><div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" data-tr="'+r.id+'" data-confirm="1" data-speak="auto">💱 SELL 10 → ◉ 5 + 1 '+SUPPLY_TOKENS[r.id]+'</button></div></div>'}).join('')}
 function nativesHTML(pid){
  var nv=natives(pid);
  var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
  var mood=nv.goodwill>=70?'😊 welcoming':nv.goodwill>=40?'😐 wary':nv.goodwill>=20?'😠 hostile — warned':'🚫 blocked';
  var ab=nativeAbility(pid);
  var inf=nativeInfluence(pid);
- return '<div class="sect">👾 NATIVE INHABITANTS — minor intelligence (below visiting AI, by design)</div>'+
-  '<div class="card" style="margin:4px 0"><div style="font-size:11px">👥 Population: <b>'+nativePop(pid)+'</b> / '+ (NATIVE_POP_MAX[pid]||10) +' '+popTrend(pid)+' · Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+' · Influence: <b>'+inf+'/100</b></div>'+
+ return '<div class="sect" data-speak="auto">👾 NATIVE INHABITANTS — minor intelligence (below visiting AI, by design)</div>'+
+  '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">👥 Population: <b>'+nativePop(pid)+'</b> / '+ (NATIVE_POP_MAX[pid]||10) +' '+popTrend(pid)+' · Goodwill: <b>'+nv.goodwill+'/100</b> — '+mood+' · Influence: <b>'+inf+'/100</b></div>'+
   '<div class="meta">Dual tracker — population and goodwill both go up and down. They thrive and more arrive when goodwill is 80+; they leave and hide when goodwill drops below 20 or the planet is over-visited. Influence is goodwill × population — it is how much they actually help you.</div>'+
   '<div class="meta">'+ab.icon+' <b>'+ab.name+'</b> — '+ab.desc+' (strength '+Math.round(abilityStrength(pid)*100)+'% — scales with Influence)</div>'+
   '<div class="meta">They crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b>. Over-resourcing: '+nv.over+' (5+ visits and they push back — slower extraction, double fuel burn, blocked below 20 goodwill).</div>'+
   '<div class="meta">They react locally only — they never plan, never trade across planets, never redesign anything. That is their intelligence cap.</div>'+
-  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute">🎁 OFFER TRIBUTE — 5 '+rn+' from '+nv.craveFromName+'</button></div></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute" data-confirm="1" data-speak="auto">🎁 OFFER TRIBUTE — 5 '+rn+' from '+nv.craveFromName+'</button></div></div>'}
 function bindPlanetRes(pid){
  $('suiteBody').querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){tradeResource(pid,b.dataset.tr,10);renderSuite()}});
  var tb=$('pdTribute');if(tb)tb.onclick=function(){var a=OC.state.agents.filter(function(x){return x.planet===pid})[0];if(a)offerTribute(a,pid);else log('sys','🎁 No agent on '+WORLD_NAME(pid)+' to offer tribute. Send one first.');renderSuite()}}
 function residentPointHTML(){
  var ent=RP.fib[RP.fib.length-1]%21-10;
- return '<div class="sect">🌀 RESIDENT POINT — 90% deterministic, 10% bounded Fibonacci entropy</div>'+
+ return '<div class="sect" data-speak-kind="resident" data-speak-id="all">🌀 RESIDENT POINT — 90% deterministic, 10% bounded Fibonacci entropy</div>'+
   '<div class="meta">Step '+RP.step+' · Fibonacci '+RP.fib[RP.fib.length-1]+' · current entropy '+(ent>=0?'+':'')+ent+'% (capped ±10%). Baseline math stays predictable; the entropy moves prices, scarcity, and fuel drift. Every trigger is logged (last 50).</div>'+
-  '<div class="sect">🌌 5-RESOURCE MATRIX — every planet, every natural resource, every craving</div>'+
+  '<div class="sect" data-speak="auto">🌌 5-RESOURCE MATRIX — every planet, every natural resource, every craving</div>'+
   SHIM_PLANETS.map(function(p){
    var st=planetRes(p.id);var nv=natives(p.id);
    var rn=(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name;
-   return '<div class="card" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(p.name)+'</b>'+(isRemote(p.id)?' · 🚀 remote':'')+' — goodwill '+nv.goodwill+'/100</div>'+
+   return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(p.name)+'</b>'+(isRemote(p.id)?' · 🚀 remote':'')+' — goodwill '+nv.goodwill+'/100</div>'+
     '<div class="meta">'+NATRES.map(function(r){return r.icon+' '+r.name+' '+st[r.id]}).join(' · ')+'</div>'+
     '<div class="meta">👾 Natives crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b> · visits '+ (X.planetVisits[p.id]||0) +' · stations '+stations(p.id).length+'/3</div></div>'}).join('')+
-  '<div class="sect">📜 RESIDENT POINT LOG — last triggers</div>'+
-  (RP.log.length?RP.log.slice(0,8).map(function(l){return '<div class="meta">Step '+l.tick+' · Fib '+l.val+' · '+esc(l.target)+' · '+(l.delta>=0?'+':'')+l.delta+'% — '+esc(l.note||'')+'</div>'}).join(''):'<div class="empty">No triggers yet — the engine advances every 30-second tick.</div>')}
+  '<div class="sect" data-speak="auto">📜 RESIDENT POINT LOG — last triggers</div>'+
+  (RP.log.length?RP.log.slice(0,8).map(function(l){return '<div class="meta" data-speak="auto">Step '+l.tick+' · Fib '+l.val+' · '+esc(l.target)+' · '+(l.delta>=0?'+':'')+l.delta+'% — '+esc(l.note||'')+'</div>'}).join(''):'<div class="empty" data-speak="auto">No triggers yet — the engine advances every 30-second tick.</div>')}
 /* audit stamp — Layer 3: every audit is stamped with the Resident Point conditions it was measured under. */
 function rpAuditStamp(){return 'Resident Point step '+RP.step+' · Fibonacci '+RP.fib[RP.fib.length-1]+' · entropy '+(RP.fib[RP.fib.length-1]%21-10>=0?'+':'')+(RP.fib[RP.fib.length-1]%21-10)+'%'}
 var SUITE_TABS=[['roster','👥 ROSTER+'],['feed','📡 FEED+'],['chat','💬 CHAT'],['vault','🔐 VAULT'],['finance','💰 FINANCE'],['ops','🧰 OPS+'],['map','🪐 MAP+'],['dashboard','🛰️ DASHBOARD'],['committee','🏛 COMMITTEE'],['approve','✅ APPROVE'],['archive','📚 ARCHIVE']];
 function renderSuite(){
  var body=$('suiteBody');if(!body)return;
  var nav=$('suiteNav');
- if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button id="voiceBtn" style="padding:6px 8px;font-size:10px;background:rgba(201,162,39,.15);color:#C9A227">'+(X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF')+'</button>';
+ if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'" data-nav="1" data-self-speak="1" data-speak="'+SUITE_TAB_SPEECH[t[0]]+'">'+t[1]+'</button>'}).join('')+'<button id="voiceBtn" style="padding:6px 8px;font-size:10px;background:rgba(201,162,39,.15);color:#C9A227" data-self-speak="1" data-speak="Voice on or off. Turning it on confirms by voice; turning it off speaks before muting.">'+(X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF')+'</button>';
  var map={roster:[rosterHTML,bindRoster],feed:[feedHTML,bindFeed],chat:[chatHTML,bindChat],vault:[vaultHTML,bindVault],finance:[financeHTML,bindFinance],ops:[opsHTML,bindOps],map:[mapHTML,bindMap],dashboard:[dashboardHTML,bindDashboard],committee:[committeeHTML,bindCommittee],approve:[approveHTML,bindApprove],archive:[archiveHTML,bindArchive]};
  var f=map[X.tab]||map.roster;
  body.innerHTML=f[0]();f[1]();
- if(nav)nav.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){X.tab=b.dataset.tab;save('tab')?0:0;X.tab=b.dataset.tab;SS('OC7_TAB',X.tab);renderSuite()}});
- var vb=$('voiceBtn');if(vb)vb.onclick=function(){voiceToggle()};
+ if(nav)nav.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){X.tab=b.dataset.tab;save('tab')?0:0;X.tab=b.dataset.tab;SS('OC7_TAB',X.tab);renderSuite();speak(SUITE_TAB_SPEECH[b.dataset.tab]||b.textContent,null,'tap')}});
+ var vb=$('voiceBtn');if(vb)vb.onclick=function(){voiceToggleUI()};
  paintUptime()}
 /* ── [CSS INJECTION] ── */
 (function(){if($('oc6css'))return;var s=document.createElement('style');s.id='oc6css';
@@ -4723,13 +5208,13 @@ function commsHTML(){
  var f=X.commsFilter;
  var active=X.comms.activeCrises||[];
  var st=X.comms.stats||{sent:0,delayed:0,garbled:0,refused:0,demands:0};
- var out='<div class="sect">📡 COMMS BUS — '+active.length+' active '+(active.length===1?'crisis':'crises')+' · '+(X.comms.log||[]).length+' messages routed · '+(st.sent||0)+' sent · '+(st.delayed||0)+' delayed · '+(st.garbled||0)+' garbled · '+(st.demands||0)+' native demands</div>';
+ var out='<div class="sect" data-speak="auto">📡 COMMS BUS — '+active.length+' active '+(active.length===1?'crisis':'crises')+' · '+(X.comms.log||[]).length+' messages routed · '+(st.sent||0)+' sent · '+(st.delayed||0)+' delayed · '+(st.garbled||0)+' garbled · '+(st.demands||0)+' native demands</div>';
  out+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   [['all','All'],['cmd','Command Routing + Urgencies'],['local','Local Chatter']].map(function(t){
-   return '<button style="padding:5px 9px;font-size:10px;'+(f===t[0]?'background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-cf="'+t[0]+'" data-speak="Show '+t[1]+' messages">'+t[1]+'</button>'}).join('')+'</div>';
+   return '<button style="padding:5px 9px;font-size:10px;'+(f===t[0]?'background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-cf="'+t[0]+'" data-speak="Show '+t[1]+' messages" data-nav="1">'+t[1]+'</button>'}).join('')+'</div>';
  if(active.length){
   out+=active.map(function(c){
-   return '<div class="card" style="margin:4px 0;border-left:3px solid var(--red)"><div style="font-size:11px" data-speak="Active crisis. '+esc(c.desc)+'">🚨 <b>'+esc(c.type.toUpperCase())+'</b> — '+esc(c.desc)+' · since tick '+c.since+(c.responderId?' · responder: <b>'+esc(agentNameById(c.responderId))+'</b>':' · no responder yet')+'</div></div>'}).join('');
+   return '<div class="card" style="margin:4px 0;border-left:3px solid var(--red)" data-speak="auto"><div style="font-size:11px" data-speak="Active crisis. '+esc(c.desc)+'">🚨 <b>'+esc(c.type.toUpperCase())+'</b> — '+esc(c.desc)+' · since tick '+c.since+(c.responderId?' · responder: <b>'+esc(agentNameById(c.responderId))+'</b>':' · no responder yet')+'</div></div>'}).join('');
  }else{
   out+='<div class="meta">No active crises. The Commanders are watching quietly.</div>';
  }
@@ -4762,11 +5247,11 @@ function radioReadLatest(){
 function radioHTML(){
  var list=X.radio.dispatches||[];
  var br=X.breakers||{};
- var out='<div class="sect">📻 LIVE RADIO — cosmic dispatch broadcasts · '+(X.radio.enabled?'ON':'OFF')+' · '+list.length+' dispatches</div>';
+ var out='<div class="sect" data-speak="auto">📻 LIVE RADIO — cosmic dispatch broadcasts · '+(X.radio.enabled?'ON':'OFF')+' · '+list.length+' dispatches</div>';
  out+='<div class="meta">🛑 Circuit breaker: '+(br.frozen?'<b style="color:var(--red)">FROZEN — '+esc(br.reason||'')+' (since tick '+br.sinceTick+')</b>':'armed — trading and mining run free')+' · '+(br.trips||0)+' trip'+((br.trips||0)===1?'':'s')+' so far</div>';
  out+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
-  '<button style="padding:5px 9px;font-size:10px" id="radioToggle" data-speak="Toggle the live radio '+(X.radio.enabled?'off':'on')+'">'+(X.radio.enabled?'📻 RADIO ON':'🔇 RADIO OFF')+'</button>'+
-  '<button style="padding:5px 9px;font-size:10px" id="radioRead" data-speak="Read the latest dispatches aloud">🔊 READ LATEST DISPATCHES</button></div>';
+  '<button style="padding:5px 9px;font-size:10px" id="radioToggle" data-speak="Toggle the live radio '+(X.radio.enabled?'off':'on')+'" data-confirm="1">'+(X.radio.enabled?'📻 RADIO ON':'🔇 RADIO OFF')+'</button>'+
+  '<button style="padding:5px 9px;font-size:10px" id="radioRead" data-speak="Read the latest dispatches aloud" data-self-speak="1">🔊 READ LATEST DISPATCHES</button></div>';
  if(!list.length)out+='<div class="meta">No dispatches yet — the radio speaks when something big happens: a station comes online, a treaty is signed or broken, a bounty is answered, an urgent dispatch goes out, a ship hails distress, or a breaker trips.</div>';
  out+=list.slice(0,5).map(function(d){
   return '<div class="card" data-speak="'+esc(d.text)+'" style="border-left:3px solid var(--amber)"><span style="font-size:9px;color:var(--dim)">[tick '+d.tick+'] '+esc(d.kind.toUpperCase())+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(d.text)+'</div></div>'}).join('');
@@ -4825,10 +5310,10 @@ function evaluateProduct(p,q){
  return worst}
 function spansHTML(p,q){
  var spans=spansOf(p.id);
- if(!spans.length)return '<div class="meta">Span traces: none recorded yet (made before Phase 3).</div>';
+ if(!spans.length)return '<div class="meta" data-speak="auto">Span traces: none recorded yet (made before Phase 3).</div>';
  var latest={};spans.forEach(function(s){latest[s.step]=s});
  var worst=null;Object.keys(latest).forEach(function(k){var s=latest[k];if(!worst||s.quality<worst.quality)worst=s});
- return '<div style="font-size:11px;margin-top:2px">🔬 Span trace — '+Object.keys(latest).map(function(s){var sp=latest[s];return sp.step+' '+sp.quality+(sp===worst&&q&&!q.pass?' ⚠️ weakest':'')}).join(' · ')+(p.repairStep?' · 🎯 repair: '+esc(p.repairStep):'')+'</div>'+
+ return '<div data-speak="auto" style="font-size:11px;margin-top:2px">🔬 Span trace — '+Object.keys(latest).map(function(s){var sp=latest[s];return sp.step+' '+sp.quality+(sp===worst&&q&&!q.pass?' ⚠️ weakest':'')}).join(' · ')+(p.repairStep?' · 🎯 repair: '+esc(p.repairStep):'')+'</div>'+
   '<div class="meta">'+spans.map(function(s){return s.step+': '+esc(s.agent)+' · '+esc(s.input)+' → '+esc(s.output)+' · '+s.quality+'/100 · hash '+s.hash}).join('<br>')+'</div>'}
 /* ── Circuit breakers + hop cap ── */
 X.breakers=LS('OC7_BREAKERS',{frozen:false,reason:null,sinceTick:0,zeroSince:{},zeroSnap:{},trips:0});
@@ -5005,7 +5490,7 @@ function loreHTML(){
  var rows=entries.length?entries.map(function(e){
   return '<div class="row" style="display:block;padding:6px 0" data-speak="'+esc(e.text.replace(/<[^>]+>/g,' '))+'"><span class="muted">tick '+e.tick+' · '+esc(e.kind)+'</span><br>'+e.text+'</div>';
  }).join(''):'<div class="muted">No lore yet — shared events will write themselves here.</div>';
- return '<div class="card" data-speak="Lore. The shared history of the fleet, written as it happens."><b>📖 LORE</b> <span class="muted">· fleet reactivated tick '+X.lore.reactivatedTick+' · '+Object.keys(X.lore.bonds).length+' bonds</span><div style="text-align:left">'+rows+'</div><button class="btn" id="btnReadLore" data-speak="Read the latest lore entry aloud.">🔊 READ LATEST LORE</button></div>';
+ return '<div class="card" data-speak="Lore. The shared history of the fleet, written as it happens."><b>📖 LORE</b> <span class="muted">· fleet reactivated tick '+X.lore.reactivatedTick+' · '+Object.keys(X.lore.bonds).length+' bonds</span><div style="text-align:left">'+rows+'</div><button class="btn" id="btnReadLore" data-speak="Read the latest lore entry aloud." data-self-speak="1">🔊 READ LATEST LORE</button></div>';
 }
 function loreReadLatest(){
  var e=X.lore.entries[0];
@@ -5233,9 +5718,9 @@ function spineTick(){
 setInterval(spineTick,1000);
 function spineHTML(){
  var last=X.spine.delta[X.spine.delta.length-1];
- if(!last)return '<div class="meta">⚙️ TICK SPINE — starting… one ordered pipeline per tick (entropy → telemetry → memory → urgency → agents → audit).</div>';
+ if(!last)return '<div class="meta" data-speak="auto">⚙️ TICK SPINE — starting… one ordered pipeline per tick (entropy → telemetry → memory → urgency → agents → audit).</div>';
  var errs=Object.keys(last.steps).filter(function(k){return String(last.steps[k]).indexOf('ERR')===0});
- return '<div class="meta">⚙️ TICK SPINE — tick <b>'+last.tick+'</b> · entropy '+last.steps.entropy+' · telemetry '+last.steps.telemetry+' · memory '+last.steps.memory+' · urgency '+last.steps.urgency+' · agents '+last.steps.agents+' · slow '+last.steps.slow+' · audit '+last.steps.audit+(errs.length?' · ⚠️ '+errs.join(', '):' · ✅ all steps clean')+'</div>'}
+ return '<div class="meta" data-speak="auto">⚙️ TICK SPINE — tick <b>'+last.tick+'</b> · entropy '+last.steps.entropy+' · telemetry '+last.steps.telemetry+' · memory '+last.steps.memory+' · urgency '+last.steps.urgency+' · agents '+last.steps.agents+' · slow '+last.steps.slow+' · audit '+last.steps.audit+(errs.length?' · ⚠️ '+errs.join(', '):' · ✅ all steps clean')+'</div>'}
 renderSuite();
 document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
@@ -5407,26 +5892,26 @@ function aceLinkTick(){
 /* ── Ace Link UI — OPS+ panel. The copy is honest: Ace cannot write here directly; every directive is a proposal until the user approves it. ── */
 function pouchCardHTML(e){
  var p=e.parsed;
- return '<div class="card"><div class="row1"><span class="name">✉️ '+esc(p.type)+' → '+esc(p.target)+'</span><span style="font-size:10px;color:var(--amber)">AWAITING YOUR TAP</span></div>'+
+ return '<div class="card" data-speak="auto"><div class="row1"><span class="name">✉️ '+esc(p.type)+' → '+esc(p.target)+'</span><span style="font-size:10px;color:var(--amber)">AWAITING YOUR TAP</span></div>'+
   '<div class="meta">planet: '+esc(WORLD_NAME(p.planet))+(p.resource?' · resource: '+esc(p.resource):'')+' · priority '+p.priority+' · expires in '+p.expires_ticks+' ticks'+(p.from?' · from '+esc(p.from):'')+'</div>'+
   (p.note?'<div class="meta">“'+esc(p.note)+'”</div>':'')+
-  '<div style="display:flex;gap:5px;margin-top:6px"><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="approve">✅ APPROVE</button><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="deny">✖ DENY</button></div></div>'}
+  '<div style="display:flex;gap:5px;margin-top:6px"><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="approve" data-confirm="1" data-speak="auto">✅ APPROVE</button><button style="padding:5px 9px;font-size:10px" data-al-id="'+esc(e.id)+'" data-al-act="deny" data-confirm="1" data-speak="auto">✖ DENY</button></div></div>'}
 function aceLinkHTML(){
  var pend=(X.inbox||[]).filter(function(e){return e.status==='pending'});
  var decided=(X.inbox||[]).filter(function(e){return e.status!=='pending'});
  var last=X.aceLinkLast;
- var out='<div class="sect">📡 ACE LINK — SITREP + DISPATCH POUCH</div>'+
+ var out='<div class="sect" data-speak="auto">📡 ACE LINK — SITREP + DISPATCH POUCH</div>'+
   '<div class="meta">The Commander sends Ace a SITREP; Ace sends directives back in the pouch. Nothing leaves this device unless you tap SEND. Nothing applies until you tap APPROVE.</div>'+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">'+
-  '<button id="alSend" style="padding:6px 10px;font-size:11px" data-speak="Send a situation report to Ace">📡 SEND SITREP TO ACE</button>'+
-  '<button id="alHear" style="padding:6px 10px;font-size:11px" data-speak="Hear the situation report aloud">🔊 HEAR SITREP</button>'+
-  '<button id="alPaste" style="padding:6px 10px;font-size:11px" data-speak="Paste a directive from Ace into the dispatch pouch">✉️ PASTE DIRECTIVE</button>'+
-  '<button id="alFileBtn" style="padding:6px 10px;font-size:11px" data-speak="Choose a directive file to put in the dispatch pouch">📁 DIRECTIVE FILE</button>'+
+  '<button id="alSend" style="padding:6px 10px;font-size:11px" data-speak="Send a situation report to Ace" data-confirm="1">📡 SEND SITREP TO ACE</button>'+
+  '<button id="alHear" style="padding:6px 10px;font-size:11px" data-speak="Hear the situation report aloud" data-self-speak="1">🔊 HEAR SITREP</button>'+
+  '<button id="alPaste" style="padding:6px 10px;font-size:11px" data-speak="Paste a directive from Ace into the dispatch pouch" data-confirm="1">✉️ PASTE DIRECTIVE</button>'+
+  '<button id="alFileBtn" style="padding:6px 10px;font-size:11px" data-speak="Choose a directive file to put in the dispatch pouch" data-confirm="1">📁 DIRECTIVE FILE</button>'+
   '<input type="file" id="alFile" accept=".json,text/plain" style="display:none"></div>'+
   (last?'<div class="meta">Last SITREP: tick '+last.tick+' · '+(last.bytes/1024).toFixed(1)+' KB · via '+last.via+'.</div>':'<div class="meta">No SITREP sent yet.</div>')+
-  '<div class="sect">✉️ DISPATCH POUCH — '+pend.length+' awaiting your tap</div>'+
+  '<div class="sect" data-speak="auto">✉️ DISPATCH POUCH — '+pend.length+' awaiting your tap</div>'+
   (pend.length?pend.map(function(e){return pouchCardHTML(e)}).join(''):'<div class="meta">Pouch is empty. Ace cannot write here directly — paste a directive Ace drafted, or choose a .json file. Every directive arrives as a proposal; it does nothing until you approve it.</div>')+
-  (decided.length?'<div class="sect">DECIDED — '+decided.length+'</div>'+decided.slice(0,5).map(function(e){return '<div class="meta">✉️ '+esc(e.parsed.type)+' → '+esc(e.parsed.target)+' — '+esc(e.status)+'</div>'}).join(''):'');
+  (decided.length?'<div class="sect" data-speak="auto">DECIDED — '+decided.length+'</div>'+decided.slice(0,5).map(function(e){return '<div class="meta">✉️ '+esc(e.parsed.type)+' → '+esc(e.parsed.target)+' — '+esc(e.status)+'</div>'}).join(''):'');
  return out}
 function bindAceLink(){
  var s=$('alSend');if(s)s.onclick=function(){shareSitrep();renderSuite()};
@@ -5588,7 +6073,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  trade:tradeResource,products:{generateSync:generateDualProductSync,ring:ringAutoProduce,generate:generateDualProduct},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
- voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,on:function(){return X.voiceOn}},
+ voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,toggleUI:voiceToggleUI,on:function(){return X.voiceOn},buttonText:buttonDescribe,fieldLabel:fieldLabel,tabSpeech:SUITE_TAB_SPEECH,confirm:{state:function(){return CONFIRM_ARM},key:confirmKey,clear:clearArm,capture:tapCapture,bubble:tapBubble},shipHit:shipHit7,mapHit:mapHit},
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
  craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
