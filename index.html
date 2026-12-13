@@ -121,7 +121,8 @@ var PLANETS=[
  {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null,desc:'Rehearsal · scenario packs'},
  {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null,desc:'Forecasts · sealed packs'},
  {id:'patternry',name:'The Patternry',color:'#ffcf5c',orbit:660,speed:.000027,angle:1.35,consumes:null,produces:null,seedOnly:true,desc:'Flat templates · cut, sew, EVA foam · seed only, awaiting real files'},
- {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates · layer by layer · seed only, awaiting real files'}];
+ {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates · layer by layer · seed only, awaiting real files'},
+ {id:'dropworld',name:'Dropworld',color:'#c9a7ff',orbit:720,speed:.000023,angle:4.4,consumes:null,produces:null,dropOnly:true,desc:'Sealed drops from outside · SIFT and the Sifters · no web scrapers'}];
 var P={};PLANETS.forEach(function(p){P[p.id]=p});
 var RES={trend:{label:'Trend Array',tag:'TR',base:60},data:{label:'Data Pack',tag:'DA',base:90},ip:{label:'Content IP',tag:'IP',base:180},persona:{label:'Persona Weights',tag:'PW',base:150},demand:{label:'Market Demand',tag:'DM',base:40}};
 var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader',assay:'Provenance Assayer',proving:'Rehearsal Director',almanac:'Forecast Augur',patternry:'Pattern Keeper',printforge:'Print Keeper'};
@@ -661,6 +662,7 @@ X.planetData=LS('OC7_PLANETDATA',{});
 function savePlanetData(){SS('OC7_PLANETDATA',X.planetData)}
 function planetData(pid){return X.planetData[pid]||[]}
 function addPlanetData(pid,text,source,socket,meta){
+ if(pid==='dropworld')return null; /* sealed capsules only; no database/scraper path */
  text=String(text==null?'':text).trim();if(!text)return null;
  meta=meta||{};
  var arr=X.planetData[pid]=X.planetData[pid]||[];
@@ -673,7 +675,6 @@ function addPlanetData(pid,text,source,socket,meta){
  arr.unshift(item);while(arr.length>50)arr.pop();
  savePlanetData();
  if(!meta.quiet){
-  if(Math.random()<0.2)spawnArtifact(pid,true);
   log('sys','💾 DATA → '+WORLD_NAME(pid)+': "'+text.slice(0,60)+(text.length>60?'…':'')+'" ('+source+(socket?' · via '+socket:'')+')');
   OC.feed('sys','💾 '+WORLD_NAME(pid)+' database +1 item ('+source+') — '+arr.length+' stored');
  }
@@ -686,7 +687,7 @@ function readHookHash(){
  if(!m)return false;
  try{var txt=decodeURIComponent(m[2]);addPlanetData(m[1],txt,'hook');history.replaceState(null,'',location.pathname);return true}catch(e){return false}}
 async function resupplyPlanet(pid){
- var p=byId[pid];if(!p)return 'Unknown planet.';
+ var p=byId[pid];if(!p||pid==='dropworld')return 'Dropworld has no web resupply or scraper.';
  var q={ebook:'how to write and publish an ebook',social:'social media marketing strategy',rnd:'emerging technology trends',influencer:'AI influencer marketing',market:'online marketplace selling',m2m:'data trading marketplace',command:'business operations management',pleasure:'workplace wellness program'}[pid]||('about '+p.name);
  var found=await OC.tools.web_search(q);
  addPlanetData(pid,found,'smart-ai resupply');
@@ -702,7 +703,7 @@ if(BUS.on)BUS.on('task_complete',function(d){
   OC.feed('asset','📦 '+a.name+' built "'+asset.name+'" from '+WORLD_NAME(a.planet)+' data ('+items.length+' items stored)');
   log('sys','📦 '+asset.name+' — built from '+WORLD_NAME(a.planet)+' database ('+items.length+' items)')}});
 /* ── [CREATURES — little natives on every planet; they trade, mine & harvest for visitors] ── */
-var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'},veil:{emoji:'👁️',kind:'Veilwalker'},farreach:{emoji:'🌌',kind:'Farling'},hollow:{emoji:'🕳️',kind:'Hollow One'},assay:{emoji:'⚖️',kind:'Assayer'},proving:{emoji:'🎭',kind:'Understudy'},almanac:{emoji:'🔮',kind:'Forecaster'},patternry:{emoji:'🧵',kind:'Patterner'},printforge:{emoji:'🧱',kind:'Layerwright'}};
+var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'},veil:{emoji:'👁️',kind:'Veilwalker'},farreach:{emoji:'🌌',kind:'Farling'},hollow:{emoji:'🕳️',kind:'Hollow One'},assay:{emoji:'⚖️',kind:'Assayer'},proving:{emoji:'🎭',kind:'Understudy'},almanac:{emoji:'🔮',kind:'Forecaster'},patternry:{emoji:'🧵',kind:'Patterner'},printforge:{emoji:'🧱',kind:'Layerwright'},dropworld:{emoji:'🪣',kind:'Sifter'}};
 var CREATURE_NAMES=['Pip','Zor','Milo','Nix','Vex','Luma','Orin','Tess','Bram','Kiki','Juno','Fizz'];
 var CREATURE_ROLES=['Trader','Miner','Harvester','Scout'];
 X.creatures=LS('OC7_CREATURES',{});X.artifacts=LS('OC7_ARTIFACTS',{});
@@ -716,7 +717,8 @@ function seedCreatures(pid){
  for(var i=0;i<n;i++){arr.push({name:pick(CREATURE_NAMES)+'-'+Math.round(rand(10,99)),emoji:k.emoji,kind:k.kind,role:pick(CREATURE_ROLES),mood:pick(['cheerful','curious','sleepy','busy'])})}
  X.creatures[pid]=arr;saveCreatures()}
 var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping'],veil:['The Veil Shard','A Whisper From Beyond','The Unseen Map'],farreach:['The First Signal','A Beacon From Far Reach','The Lost Transmission'],hollow:['The Hollow Heart','The Core of Nothing','The Last Light'],patternry:['The True Measuring Tape','A Seam With No Stitches','The First Test Square'],printforge:['The Patient Nozzle','A Layer That Never Warped','The First Fit Coupon']};
-function spawnArtifact(pid,force){
+function spawnArtifact(pid,force,cause){
+ if(!cause||['survey','expedition','drop','task'].indexOf(cause.kind)<0||!cause.taskId||!X.physics||!X.physics.migrated||pid==='dropworld')return null; /* no ambient artifacts */
  var arr=X.artifacts[pid]=X.artifacts[pid]||[];
  if(arr.length>=3)return null;
  var isRemote=!!(byId[pid]&&byId[pid].remote);
@@ -725,11 +727,10 @@ function spawnArtifact(pid,force){
  var roll=Math.random(),rarity;
  if(isRemote){rarity=roll>0.85?'Legendary':roll>0.6?'Epic':roll>0.3?'Rare':'Common'}
  else{rarity=roll>0.97?'Legendary':roll>0.88?'Epic':roll>0.65?'Rare':'Common'}
- var val={Common:25,Rare:100,Epic:300,Legendary:1000}[rarity]*(isRemote?2:1);
- var art={name:pick(names),rarity:rarity,value:val,desc:'Hidden on '+WORLD_NAME(pid)+' — hard to find.',found:false,at:Date.now()};
- arr.push(art);saveArtifacts();
- log('sys','✨ An artifact spawned on '+WORLD_NAME(pid)+': "'+art.name+'" ('+rarity+', '+fmt(val)+')');
- OC.feed('sys','✨ Artifact spawned on '+WORLD_NAME(pid)+' — "'+art.name+'" ('+rarity+')');
+ var art={id:physId('ART'),name:pick(names),rarity:rarity,value:0,desc:'Recorded signal on '+WORLD_NAME(pid)+' — contents uninspected.',found:false,at:Date.now(),cause:cause};
+ arr.push(art);saveArtifacts();itemEnsureArtifact(pid,art,arr.length-1,cause);
+ log('sys','✨ A recorded '+cause.kind+' detected an artifact signal on '+WORLD_NAME(pid)+': "'+art.name+'" ('+rarity+'). No payout; analysis comes first.');
+ OC.feed('sys','✨ Artifact signal recorded on '+WORLD_NAME(pid)+' — "'+art.name+'" ('+rarity+')');
  return art}
 /* a visitor arrives — creatures greet, trade and help harvest */
 function creatureMeet(a,pid){
@@ -753,8 +754,7 @@ function creatureTrade(pid,agentId){
  var give=pick(['trend','data','ip','persona']);
  var amt=2+Math.floor(Math.random()*3);
  try{OC.economy.invAdd(pid,give,amt)}catch(e){}
- var pay=amt*15;
- OC.state.credits+=pay;
+ var pay=0; /* Task Physics: creature trade mints no Orbitals; recorded contracts pay from accounts */
  addPlanetData(pid,'Trade note from '+a.name+': visitors pay '+fmt(pay)+' for '+amt+'× '+give+' on '+WORLD_NAME(pid)+'.','creature trade');
  var msg='🤝 '+trader.emoji+' '+trader.name+' traded with '+a.name+' — '+amt+'× '+give+' harvested for the visitor, '+fmt(pay)+' earned. The planet keeps a trade note in its database.';
  rememberAgent(pid,a.name,'traded with the creatures');
@@ -776,7 +776,7 @@ function startExpedition(pid,agentId){
  a.energy-=30;
  OC.travel(a,pid);
  if(a.rank==='commander')commanderEscort(a,pid);
- var art=spawnArtifact(pid,true);
+ var _et=physTask('expedition',[a.name],pid,{costOrbitals:50},'traveling');var art=spawnArtifact(pid,true,{kind:'expedition',taskId:_et.id,by:a.name,summary:'Expedition order and route scan by '+a.name});
  var msg='🚀 EXPEDITION — '+a.name+' set off for '+WORLD_NAME(pid)+' (◉ 50, 30 energy). The long haul begins.'+(art?' An artifact stirs there: "'+art.name+'" ('+art.rarity+').':'');
  log('sys',msg);OC.feed('sys',msg);return msg}
 /* SURVEY: reveal what a remote planet is hiding */
@@ -784,7 +784,7 @@ function surveyPlanet(pid,agentId){
  var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
  if(!a)return 'Agent not found.';
  if(!spendORB(20,'Survey of '+WORLD_NAME(pid)+' — '+a.name))return 'Not enough Orbitals for a survey (needs ◉ 20).';
- if(Math.random()<0.5)spawnArtifact(pid,true);
+ var _st=physTask('artifact_survey',[a.name],pid,{costOrbitals:20});if(Math.random()<0.5)spawnArtifact(pid,true,{kind:'survey',taskId:_st.id,by:a.name,summary:'Named survey by '+a.name});
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  var msg='🔭 SURVEY — '+a.name+' scanned '+WORLD_NAME(pid)+': '+hidden.length+' hidden artifact'+(hidden.length===1?'':'s')+' detected'+(hidden.length?' — '+hidden.map(function(x){return '"'+x.name+'" ('+x.rarity+')'}).join(', '):' — nothing yet, but the planet is still hiding things.');
  log('sys',msg);OC.feed('sys',msg);return msg}
@@ -796,9 +796,9 @@ function recoverRelic(pid,agentId){
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  if(!hidden.length)return 'Nothing left to recover on '+WORLD_NAME(pid)+' — survey it again later.';
  a.energy-=30;
- var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();
- OC.state.credits+=art.value;a.completed++;
- var msg='📦 RECOVERY — '+a.name+' brought home "'+art.name+'" ('+art.rarity+', '+fmt(art.value)+') from '+WORLD_NAME(pid)+'!';
+ var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();itemRecovered(pid,art,a.name);
+ a.completed++; /* Task Physics: a find mints no Orbitals */
+ var msg='📦 RECOVERY — '+a.name+' brought home "'+art.name+'" ('+art.rarity+') from '+WORLD_NAME(pid)+'!';
  log('sys',msg);OC.feed('sys',msg);return msg}
 /* FIRST CONTACT: meet the creatures on a remote planet — they are rarer, and they remember */
 function firstContact(pid,agentId){
@@ -824,9 +824,9 @@ function explorePlanet(pid,agentId){
  var hidden=artifacts(pid).filter(function(x){return !x.found});
  var msg;
  if(hidden.length&&Math.random()<chance){
-  var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();
-  OC.state.credits+=art.value;a.completed++;
-  msg='🏆 '+a.name+' FOUND IT — "'+art.name+'" ('+art.rarity+', '+fmt(art.value)+') on '+WORLD_NAME(pid)+'! After a hard hunt through the planet.';
+  var art=hidden[0];art.found=true;art.foundBy=a.name;saveArtifacts();itemRecovered(pid,art,a.name);
+  a.completed++; /* Task Physics: a find mints no Orbitals */
+  msg='🏆 '+a.name+' FOUND IT — "'+art.name+'" ('+art.rarity+') on '+WORLD_NAME(pid)+'! After a hard hunt through the planet.';
  }else{
   msg='🔍 '+a.name+' searched '+WORLD_NAME(pid)+' for artifacts… nothing this time. The planet keeps its secrets. ('+Math.round(chance*100)+'% find chance'+(scouts?' — '+scouts+' Scout'+(scouts>1?'s':'')+' helping':'')+')';
  }
@@ -839,7 +839,7 @@ function satellite(pid){return X.satellites[pid]||null}
 function stations(pid){return X.stations[pid]||[]}
 function relics(pid){return X.relics[pid]||[]}
 function seedOrbit(pid){
- if(!X.satellites[pid]){X.satellites[pid]={name:'SAT-'+pid.toUpperCase()+'-01',status:'relaying'};saveSatellites()}
+ if(pid==='dropworld'){if(X.satellites[pid]){delete X.satellites[pid];saveSatellites()}}else if(!X.satellites[pid]){X.satellites[pid]={name:'SAT-'+pid.toUpperCase()+'-01',status:'relaying'};saveSatellites()}
  if(!X.stations[pid]||!X.stations[pid].length){
   X.stations[pid]=[{id:'ST-'+pid.toUpperCase()+'-1',name:WORLD_NAME(pid)+' Station 1',capacity:2,visitors:[]}];
   saveStations()}}
@@ -880,8 +880,8 @@ function creatureFerry(a,pid){
  var give=pick(['trend','data','ip','persona']);
  var amt=1+Math.floor(Math.random()*2);
  try{OC.economy.invAdd(pid,give,amt)}catch(e){}
- var pay=amt*10;OC.state.credits+=pay;
- var msg='🚀 '+cr[0].emoji+' '+cr[0].name+' ferried '+amt+'× '+give+' up to '+a.name+' at the station ('+fmt(pay)+' earned).';
+ var pay=0; /* no label-only Orbital payout */
+ var msg='🚀 '+cr[0].emoji+' '+cr[0].name+' ferried '+amt+'× legacy '+give+' label up to '+a.name+' at the station. No Orbitals were created.';
  log('sys',msg);OC.feed('sys',msg);
  /* Naming (Phase 3.9) — a ferried agent works alongside the natives; they ask his name. */
  try{nameSharedWork(a,pid,'ferried')}catch(e){}}
@@ -891,15 +891,18 @@ function leaveRelic(pid,agentId,name,type){
  var arr=X.relics[pid]=X.relics[pid]||[];
  if(arr.length>=RELIC_CAP)return 'This planet already holds '+RELIC_CAP+' special relics — the cap is '+RELIC_CAP+'. Raise the cap to leave more.';
  var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
- var r={id:'REL-'+Date.now().toString(36),name:String(name||'Mystery Relic').slice(0,80),type:type||'special product',leftBy:a?a.name:'unknown visitor',planet:pid,at:Date.now()};
- arr.push(r);saveRelics();
+ if(!a||a.planet!==pid||!X.physics||!X.physics.migrated)return 'A named agent must be present and the ledger ready. Relics do not teleport.';
+ var _rt=physTask('relic_drop',[a.name],pid,{name:String(name||'Mystery Relic').slice(0,80),type:type||'special item'});
+ var r={id:'REL-'+Date.now().toString(36),name:String(name||'Mystery Relic').slice(0,80),type:type||'special item',leftBy:a.name,planet:pid,at:Date.now(),cause:{kind:'drop',taskId:_rt.id,by:a.name,summary:'Present named agent left it in recorded custody'}};
+ arr.push(r);saveRelics();itemEnsureRelic(pid,r,arr.length-1,r.cause);
  var msg='📦 '+(a?a.name:'A visitor')+' left a special relic on '+WORLD_NAME(pid)+': "'+r.name+'" ('+r.type+') — it does not belong here, and now it lives here.';
  log('sys',msg);OC.feed('sys',msg);return msg}
 /* ── [PLANET LINKS — connect a planet to the web or a baby AI; it pulls relatable material so the universe keeps running] ── */
 X.planetLinks=LS('OC7_PLANETLINKS',{});
 function savePlanetLinks(){SS('OC7_PLANETLINKS',X.planetLinks)}
-function planetLink(pid){return X.planetLinks[pid]||'off'}
+function planetLink(pid){return pid==='dropworld'?'off':(X.planetLinks[pid]||'off')}
 function setPlanetLink(pid,mode){
+ if(pid==='dropworld'){X.planetLinks[pid]='off';savePlanetLinks();return 'Dropworld link stays OFF — no web scrapers.'}
  X.planetLinks[pid]=mode;savePlanetLinks();
  var label={off:'OFF',web:'🌐 WEB',babyai:'👶 BABY AI',both:'🔗 WEB + BABY AI'}[mode]||mode;
  log('sys','🔌 '+WORLD_NAME(pid)+' connected to '+label+' — it will pull relatable material on its own');
@@ -907,6 +910,7 @@ function setPlanetLink(pid,mode){
 var HARVEST_TOPICS={ebook:['how to write a cookbook','personal finance guide','children storybook ideas','home workout guide','beginner gardening book'],social:['viral social media post ideas','instagram growth tips','tiktok trends','small business social media'],rnd:['emerging technology trends','ai tools for small business','future of remote work','new gadget ideas'],influencer:['how to grow a personal brand','influencer marketing tips','content creator ideas','building an audience'],market:['best products to sell online','etsy shop ideas','handmade crafts that sell','digital products that sell'],m2m:['data marketplace ideas','how businesses trade data','api economy','b2b data exchange'],command:['small business operations','how to manage a team','business automation','daily business checklist'],pleasure:['workplace wellness ideas','stress relief techniques','mindfulness for busy people','self care routine'],patternry:['sewing pattern basics','EVA foam costume construction','pattern grading','costume measurement'],printforge:['3D printing basics','fused filament fabrication','3D printing materials','print tolerances']};
 var BABYAI_MATERIAL={ebook:['The 7-Day Meal Plan Cookbook','Budgeting for Beginners','The Little Garden Handbook','Bedtime Stories for Brave Kids'],social:['30 Days of Post Ideas','The Small Shop Social Kit','Captions That Get Replies','Reels Ideas for Beginners'],rnd:['The Tiny Tech Trends Report','AI Tools Worth Trying','The Future in 10 Pages','Gadgets That Save Time'],influencer:['The Personal Brand Starter','Grow Your First 1,000 Followers','Content Ideas for a Month','The Creator Playbook'],market:['The Etsy Starter Pack','Crafts That Sell','The Digital Product Menu','The Side Hustle Catalog'],m2m:['The Data Trade Handbook','APIs Explained Simply','The B2B Exchange Guide','Data Deals 101'],command:['The Daily Ops Checklist','The Small Team Playbook','Automate Your Busywork','The Owner Dashboard Guide'],pleasure:['The Calm at Work Kit','The 5-Minute Reset','Wellness for Busy People','The Self-Care Menu'],patternry:['Original Pattern Packet Brief','Measurement Checklist Brief'],printforge:['Original Print Packet Brief','Test Print Checklist Brief']};
 async function harvestPlanet(pid){
+ if(pid==='dropworld')return null;
  var mode=planetLink(pid);if(mode==='off')return null;
  var p=byId[pid];if(!p)return null;
  var msgs=[];
@@ -954,7 +958,7 @@ var SCRAPER_NAMES={merchant:['Marlo','Vessa','Quill','Drex','Sable','Ilya'],scav
 var SCRAP_FINDS=['Broken Drone','Lost Data Chip','Old Manuscript Page','Cracked Star Chart','Abandoned Tool Kit','Faded Holo-Poster','Scrap Metal Bundle','Forgotten Logbook'];
 function spawnScraper(cls){
  var names=SCRAPER_NAMES[cls]||SCRAPER_NAMES.merchant;
- var s={id:'SC-'+cls.slice(0,3).toUpperCase()+'-'+Math.round(rand(10,99)),name:pick(names),cls:cls,planet:pick(SHIM_PLANETS).id,cargo:[],credits:0,protected:cls==='merchant',status:'roaming'};
+ var s={id:'SC-'+cls.slice(0,3).toUpperCase()+'-'+Math.round(rand(10,99)),name:pick(names),cls:cls,planet:pick(SHIM_PLANETS.filter(function(x){return x.id!=='dropworld'})).id,cargo:[],credits:0,protected:cls==='merchant',status:'roaming'};
  X.scrapers.push(s);saveScrapers();
  log('sys',(cls==='merchant'?'🧑‍🚀 Merchant ':'🔧 Scavenger ')+s.name+' entered the universe at '+WORLD_NAME(s.planet)+(cls==='merchant'?' — neutral, nobody attacks the merchants.':''));
  return s}
@@ -963,6 +967,7 @@ function seedScrapers(){
  spawnScraper('merchant');spawnScraper('merchant');spawnScraper('scavenger');spawnScraper('scavenger')}
 /* merchants: neutral traders — buy low on one planet, sell on another; nobody messes with them */
 function merchantAct(s){
+ if(s.planet==='dropworld')s.planet='market';
  var p=byId[s.planet];if(!p)return;
  var res=pick(['trend','data','ip','persona','demand']);
  var inv=OC.state.inv[s.planet]||{};
@@ -982,24 +987,23 @@ function merchantAct(s){
    OC.feed('sys','🧑‍🚀 Merchant '+s.name+' sold '+good+' to '+p.name+' for '+fmtC(cost));
   }
  }
- if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS).id}
+ if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS.filter(function(x){return x.id!=='dropworld'})).id}
  saveScrapers()}
 /* scavengers: roam, find lost stuff, bring it to market and trade it */
 function scavengerAct(s){
- var p=byId[s.planet];if(!p)return;
- if(Math.random()<0.45){
-  var find=pick(SCRAP_FINDS);
-  var val=10+Math.floor(Math.random()*90);
-  s.cargo.push(find);if(s.cargo.length>4)s.cargo.shift();
-  earnORB(val,'Scavenger '+s.name+' found "'+find+'" near '+p.name+' and sold it');
-  OC.feed('sys','🔧 Scavenger '+s.name+' scavenged "'+find+'" near '+p.name+' — sold for '+fmtC(val));
+ if(s.planet==='dropworld')s.planet='market';
+ var p=byId[s.planet];if(!p||!X.physics||!X.physics.migrated)return;
+ if(Math.random()<0.45&&s.cargo.length<2){
+  var find=pick(SCRAP_FINDS),t=physTask('scavenger_search',[s.name],s.planet,{find:find});
+  var it=itemEnsureScrap(s.planet,find,s.name,{kind:'task',taskId:t.id,by:s.name,summary:'Named scavenger search'});
+  s.cargo.push(find+' ['+it.id+']');
+  OC.feed('sys','🔧 Scavenger '+s.name+' recorded "'+find+'" near '+p.name+' — uninspected, no instant Orbitals. Analysis comes first.');
  }else if(s.cargo.length){
-  var item=s.cargo.shift();
-  var pay=15+Math.floor(Math.random()*50);
-  earnORB(pay,'Scavenger '+s.name+' traded "'+item+'" on '+p.name);
-  OC.feed('sys','🔧 Scavenger '+s.name+' traded "'+item+'" on '+p.name+' for '+fmtC(pay));
+  var item=s.cargo.shift(),m=String(item).match(/\[(ITM-[^\]]+)\]/);
+  if(m)itemHandoff(m[1],s.planet,itemPlanetCustodian(s.planet),'Scavenger delivered it to the planet custodian; no label-only payout.');
+  OC.feed('sys','🔧 Scavenger '+s.name+' handed "'+item+'" to '+itemPlanetCustodian(s.planet)+' on '+p.name+'. No Orbitals were created.');
  }
- if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS).id}
+ if(Math.random()<0.5){s.planet=pick(SHIM_PLANETS.filter(function(x){return x.id!=='dropworld'})).id}
  saveScrapers()}
 function scraperTick(){X.scrapers.forEach(function(s){if(s.cls==='merchant')merchantAct(s);else scavengerAct(s)})}
 function scraperHTML(){
@@ -1022,20 +1026,14 @@ function relicIndexHTML(){
 /* ── [TOOL RACK — Gemini's concept, wired to REAL engine effects] ── */
 OC.state.toolAssignments=OC.state.toolAssignments||{};
 var TOOLS_RACK=[
- {id:'tool_scanner',name:'Diagnostic Scanner',icon:'🔍',effect:'audit_boost',desc:'Holder passes audits, sheds one flag per scan cycle, +1 reputation.'},
- {id:'tool_extractor',name:'Resource Extractor',icon:'⛏️',effect:'resource_boost',desc:'+1 bonus output resource on every completed production task.'},
- {id:'tool_optimizer',name:'Optimization Module',icon:'⚡',effect:'productivity_boost',desc:'+15% task progress per tick while equipped.'}];
+ {id:'tool_scanner',name:'Diagnostic Scanner',icon:'🔍',effect:'recorded_task_aid',desc:'Named inspection aid. It records who inspected what; it never passes an audit or grants reputation by itself.'},
+ {id:'tool_extractor',name:'Resource Extractor',icon:'⛏️',effect:'recorded_task_aid',desc:'Named extraction equipment for permitted deposit tasks. It creates no bonus resource.'},
+ {id:'tool_optimizer',name:'Optimization Module',icon:'⚡',effect:'recorded_task_aid',desc:'Named planning aid for recorded work. It grants no free progress.'}];
 function toolHolder(toolId){return OC.state.toolAssignments[toolId]||null}
 function assignTool(toolId,agentId){OC.state.toolAssignments[toolId]=agentId||null;OC.saveState();
  var a=OC.state.agents.filter(function(x){return x.id===agentId})[0];
  log('sys','🧰 '+toolId.replace('tool_','')+' equipped → '+(a?a.name:'unassigned'));OC.feed('sys','🧰 Tool rack updated: '+(a?a.name+' holds '+toolId.replace('tool_',''):'tool unassigned'))}
-if(BUS.on)BUS.on('task_complete',function(d){ /* Extractor: bonus resource on production */
- var holder=toolHolder('tool_extractor');if(!holder)return;
- var a=OC.state.agents.filter(function(x){return x.name===d.agent})[0];
- if(!a||a.id!==holder)return;
- var outs=(SHIM_PLANETS[a.planet]||{}).produces||[];
- if(outs.length){ECON.invAdd(a.planet,outs[0],1);
-  OC.feed('sys','⛏️ Extractor bonus: +1 '+SHIM_RES[outs[0]].tag+' for '+a.name)}});
+/* Task Physics: tools are custody records and task aids, never bonus-resource machines. */
 /* ── [VAULT — AES-256-GCM keyring, multi-credential + multi-login] ── */
 function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
 function ub64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
@@ -1117,7 +1115,7 @@ function buildCargo(a,fromPid){
  var cargo=[];
  var st=planetRes(fromPid);
  var best=null;NATRES.forEach(function(r){if(!best||st[r.id]>st[best.id])best=r});
- if(best&&st[best.id]>0)cargo.push({kind:'resource',resId:best.id,name:best.name,qty:5,origin:WORLD_NAME(fromPid)});
+ /* Task Physics: no automatic resource cargo. Only recorded lot manifests move stock. */
  var prod=(X.products||[]).filter(function(p){return p.agentId===a.name&&p.status==='listed'&&truthReadiness(p).state==='buyer_ready'}).slice(-1)[0];
  if(prod)cargo.push({kind:'product',id:prod.id,name:prod.title,price:prod.price});
  return cargo}
@@ -1201,7 +1199,8 @@ function fleetHTML(){
   var fuel=agentFuel(pilot);
   var prog=Math.min(100,Math.round((f.progress||0)*100));
   var pass=(f.passengers||[]).map(function(pn){var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];return pa?esc(pa.name)+' ('+(pa.rank||'agent')+')':esc(pn)}).join(', ')||'—';
-  var cargo=(f.cargo||[]).map(function(c){return c.kind==='product'?('📦 '+esc(cargoProductLabel(c))):('⛏️ '+c.qty+'× '+esc(c.name)+' (raw, from '+esc(c.origin||'another planet')+')')}).join(' · ')||'empty';
+  var _mans=(typeof cargoActiveFor==='function')?cargoActiveFor(pilot.name):[];
+  var cargo=_mans.map(function(m){return '📦 '+esc(m.type)+' · '+esc(m.name)+' · '+m.bytes+'B · '+esc(m.shipId)}).concat((f.cargo||[]).filter(function(c){return c.kind!=='manifest'}).map(function(c){return c.kind==='product'?('📦 '+esc(cargoProductLabel(c))):('⛏️ '+(c.qty||1)+'× '+esc(c.name||c.id))})).join(' · ')||'empty';
   return '<div class="card" data-speak-kind="ship" data-speak-id="'+esc(f.agent.id)+'" data-speak="'+esc(shipName(f))+' — pilot '+esc(pilot.name)+' — fuel '+fuel+' percent — '+prog+' percent to '+esc(WORLD_NAME(f.to))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(shipName(f))+'</b>'+(f.escortOf?' · 🛡️ escort ship':'')+'</div>'+
    '<div class="meta">👨‍✈️ Pilot: <b>'+esc(pilot.name)+'</b> ('+(pilot.rank||'agent')+(pilot.pilot?' · 🚀 trained pilot':'')+') · ⛽ Fuel: <b>'+fuel+'%</b> · 🧭 Destination: <b>'+esc(WORLD_NAME(f.to))+'</b> · '+Math.round(f.dist||0)+'u · '+f.needTicks+' ticks · ◉ '+f.cost+'</div>'+
    '<div class="meta">🧑‍🤝‍🧑 Aboard: '+pass+'</div>'+
@@ -1332,7 +1331,7 @@ function treatyTick(){
  SHIM_PLANETS.forEach(function(p){
   var t=X.treaties[p.id];if(!t)return;
   if(tickNow()>t.expiresTick){earnORB(20,'Treaty escrow returned — '+TREATY_TYPES[t.type].name+' on '+WORLD_NAME(p.id)+' honoured');log('sys','📜 Treaty expired on '+WORLD_NAME(p.id)+' — honoured, ◉ 20 escrow returned.');delete X.treaties[p.id];saveTreaties();return}
-  if(t.type==='ore'){var st=planetRes(p.id);st.ore=Math.min(100,st.ore+5);savePlanetRes()}
+  if(t.type==='ore'){/* quota is a permit cap; a treaty creates no ore */}
   if(t.type==='nondep'){
    var ex=X.extracted[p.id]||0;
    if(ex>10){
@@ -1769,13 +1768,14 @@ var SHIM_PLANETS=[
  {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null},
  {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null},
  {id:'patternry',name:'The Patternry',color:'#ffcf5c',orbit:660,speed:.000027,angle:1.35,consumes:null,produces:null,seedOnly:true,desc:'Flat templates you cut, sew, and foam. Seed only: packets and checklists, no geometry, no product until real files and a recorded test build exist'},
- {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates built layer by layer. Seed only: packets and checklists, no CAD or slicer, no product until real files and a recorded test print exist'}];
+ {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates built layer by layer. Seed only: packets and checklists, no CAD or slicer, no product until real files and a recorded test print exist'},
+ {id:'dropworld',name:'Dropworld',color:'#c9a7ff',orbit:720,speed:.000023,angle:4.4,consumes:null,produces:null,dropOnly:true,desc:'The drop field where sealed things from outside the universe land. SIFT and the Sifters live here. No Direct, Robot, Relay, information diet, or web scraper touches this planet'}];
 SHIM_PLANETS.forEach(function(p){p.angle+=Math.random()*6.28});
 (function(){var _a=SHIM_PLANETS.filter(function(p){return p.id==='patternry'})[0],_b=SHIM_PLANETS.filter(function(p){return p.id==='printforge'})[0];if(_a&&_b)_b.angle=_a.angle+0.2})(); /* twins stay close on the map */
 var byId={};SHIM_PLANETS.forEach(function(p){byId[p.id]=p});
 /* ── [MAP ENGINE — zoom · pan · collapsible systems · droppable planets · corner HUD] ── */
 var MAP={zoom:1,px:0,py:0,collapsed:{inner:false,outer:false},offsets:LS('OC7_OFFSETS',{}),drag:null,pinch:null,loop:null};
-var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']},{id:'new',name:'NEW WORLDS',ids:['assay','proving','almanac']},{id:'twins',name:'TWIN WORLDS',ids:['patternry','printforge']}];
+var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']},{id:'new',name:'NEW WORLDS',ids:['assay','proving','almanac']},{id:'twins',name:'TWIN WORLDS',ids:['patternry','printforge']},{id:'drop',name:'DROP FIELD',ids:['dropworld']}];
 function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1})[0]||null}
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
@@ -1786,7 +1786,7 @@ function mapHTML(){
   '<button style="padding:5px 9px;font-size:10px" id="mzIn" data-nav="1" data-self-speak="1" data-speak="Zoom in.">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut" data-nav="1" data-self-speak="1" data-speak="Zoom out.">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset" data-nav="1" data-self-speak="1" data-speak="Reset the map view.">⌂ RESET</button><button style="padding:5px 9px;font-size:10px" id="mapSummary" data-speak-kind="mapsummary" data-speak-id="all">🔊 MAP SUMMARY</button></div>'+
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
-  ((typeof mapJobsHTML==='function'&&X.factory)?'<div id="jobMarkers" style="margin-top:8px">'+mapJobsHTML()+'</div>':'')+
+  ((typeof mapJobsHTML==='function'&&X.factory)?'<div id="jobMarkers" style="margin-top:8px">'+mapJobsHTML()+'</div>':'')+((typeof physicsMapHTML==='function'&&X.physics)?physicsMapHTML():'')+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
   '<div id="residentPointSection" style="margin-top:8px">'+residentPointHTML()+'</div>'+
   '<div id="fleetSection" style="margin-top:8px">'+fleetHTML()+'</div>'+
@@ -1807,7 +1807,7 @@ function planetPanelHTML(){
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
-  govHTML(pid)+((typeof planetJobsHTML==='function'&&X.factory)?planetJobsHTML(pid):'')+((typeof visualPlanetHTML==='function'&&X.visuals)?visualPlanetHTML(pid):'')+
+  govHTML(pid)+((typeof planetJobsHTML==='function'&&X.factory)?planetJobsHTML(pid):'')+((typeof visualPlanetHTML==='function'&&X.visuals)?visualPlanetHTML(pid):'')+((typeof physicsPlanetHTML==='function'&&X.physics)?physicsPlanetHTML(pid):'')+((pid==='dropworld'&&typeof dropHTML==='function')?dropHTML():'')+
   '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
   '<div class="sect" data-speak="auto">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" data-speak-kind="orbit" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -1821,7 +1821,7 @@ function planetPanelHTML(){
   '<div id="treatySection">'+treatyHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
   '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+designPlanetHTML(pid)+
-  '<div class="sect" data-speak="auto">🔌 CONNECTED TO — so the universe keeps running</div>'+
+  (pid==='dropworld'?'':'<div class="sect" data-speak="auto">🔌 CONNECTED TO — so the universe keeps running</div>'+
   '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
   '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
@@ -1829,7 +1829,7 @@ function planetPanelHTML(){
   '<button style="padding:6px 9px;font-size:10px" data-link="babyai" data-confirm="1" data-speak="auto">👶 BABY AI</button>'+
   '<button style="padding:6px 9px;font-size:10px" data-link="both" data-confirm="1" data-speak="auto">🔗 BOTH</button>'+
   '<button style="padding:6px 9px;font-size:10px" data-link="off" data-confirm="1" data-speak="auto">⭕ OFF</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdHarvest" data-confirm="1" data-speak="auto">🔄 HARVEST NOW</button></div>'+
+  '<button style="padding:6px 9px;font-size:10px" id="pdHarvest" data-confirm="1" data-speak="auto">🔄 HARVEST NOW</button></div>')+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
   '<button style="padding:6px 9px;font-size:10px" id="pdDock" data-confirm="1" data-speak="auto">🛰 DOCK A VISITOR HERE</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdUndock" data-confirm="1" data-speak="auto">🛬 UNDOCK TO PLANET</button>'+
@@ -1841,7 +1841,7 @@ function planetPanelHTML(){
   '<div class="sect" data-speak="auto">👾 CREATURES ('+cr.length+' living here)</div>'+
   (cr.length?cr.map(function(c,i){return '<div class="card" data-speak-kind="creature" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+c.emoji+' <b>'+esc(c.name)+'</b> — '+esc(c.kind)+' · '+esc(c.role)+' · '+esc(c.mood)+'</div><div class="meta">'+(c.role==='Trader'?'Trades with visitors':c.role==='Miner'?'Mines resources for visitors':c.role==='Harvester'?'Harvests resources for visitors':'Scout — helps visitors find artifacts')+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No creatures yet.</div>')+
   '<div class="sect" data-speak="auto">✨ ARTIFACTS ('+arts.filter(function(x){return !x.found}).length+' hidden here)</div>'+
-  (arts.length?arts.map(function(x,i){return '<div class="card" data-speak-kind="artifact" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · '+fmt(x.value)+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No artifacts spawned yet — they appear over time, and when data is dropped on the planet.</div>')+
+  (arts.length?arts.map(function(x,i){return '<div class="card" data-speak-kind="artifact" data-speak-id="'+esc(pid)+':'+i+'" style="margin:4px 0"><div style="font-size:11px">'+(x.found?'🏆 ':'✨ ')+esc(x.name)+' — '+esc(x.rarity)+' · no instant Orbitals'+(x.found?' · found by '+esc(x.foundBy||''):' · still hidden — hard to find')+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No artifacts recorded yet — only a named survey, expedition, drop, or task can record one.</div>')+
   (isRemote(pid)?'<div class="sect" data-speak="auto">🚀 MISSIONS — hard to reach, rarely visited</div>'+
   '<div class="meta">This planet is far out — only Specialists and Commanders can reach it, and the trip costs Orbitals. The stuff here is special.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
@@ -1853,14 +1853,14 @@ function planetPanelHTML(){
   '<button style="padding:6px 9px;font-size:10px" id="pdTrade" data-confirm="1" data-speak="auto">🤝 TRADE WITH CREATURES</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdExplore" data-confirm="1" data-speak="auto">🔍 EXPLORE FOR ARTIFACTS</button></div>'+
   (items.length?items.slice(0,5).map(function(it){return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">'+ebr(it.text.slice(0,220))+'</div><div class="meta">'+esc(it.source)+' · '+new Date(it.at).toLocaleTimeString()+'</div></div>'}).join(''):'<div class="empty" data-speak="auto">No data yet — drag a file or text onto this planet, or paste below.</div>')+
-  '<div style="display:flex;gap:6px;margin-top:6px"><input id="pdText" placeholder="Paste info for '+esc(p.name)+'…"><button style="padding:7px 10px;font-size:11px" id="pdAdd" data-confirm="1" data-speak="auto">＋ ADD</button></div>'+
+  (pid==='dropworld'?'':'<div style="display:flex;gap:6px;margin-top:6px"><input id="pdText" placeholder="Paste info for '+esc(p.name)+'…"><button style="padding:7px 10px;font-size:11px" id="pdAdd" data-confirm="1" data-speak="auto">＋ ADD</button></div>')+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdFile" data-confirm="1" data-speak="auto">📎 ADD FILE</button>'+
+  (pid==='dropworld'?'':'<button style="padding:6px 9px;font-size:10px" id="pdFile" data-confirm="1" data-speak="auto">📎 ADD FILE</button>')+
   '<input type="file" id="pdFileInput" style="display:none">'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdResupply" data-confirm="1" data-speak="auto">🔄 RESUPPLY (smart AI)</button>'+
-  '<button style="padding:6px 9px;font-size:10px" id="pdHook" data-confirm="1" data-speak="auto">🔗 COPY HOOK LINK</button>'+
+  (pid==='dropworld'?'':'<button style="padding:6px 9px;font-size:10px" id="pdResupply" data-confirm="1" data-speak="auto">🔄 RESUPPLY (smart AI)</button>')+
+  (pid==='dropworld'?'':'<button style="padding:6px 9px;font-size:10px" id="pdHook" data-confirm="1" data-speak="auto">🔗 COPY HOOK LINK</button>')+
   '<button style="padding:6px 9px;font-size:10px" id="pdDispatch" data-confirm="1" data-speak="auto">🚀 DISPATCH AGENT HERE</button></div>'+
-  '<div class="meta">Hook: a hook link drops its data straight into this planet’s database when opened. (Client-side hook — no server. A true server webhook needs a backend.)</div>'}
+  (pid==='dropworld'?'':'<div class="meta">Hook: a hook link drops its data straight into this planet’s database when opened. (Client-side hook — no server. A true server webhook needs a backend.)</div>')}
 function bindPlanetPanel(){
  var pid=X.selPlanet;if(!pid||!byId[pid])return;
  var add=$('pdAdd');if(add)add.onclick=function(){var v=$('pdText').value.trim();if(v){addPlanetData(pid,v,'manual');$('pdText').value='';renderSuite()}};
@@ -1889,7 +1889,7 @@ function bindPlanetPanel(){
  bindPlanetRes(pid);
  bindOrbit(pid);
  bindNativeCrew(pid);bindDesign();
- bindScraper(pid)}
+ bindScraper(pid);if(typeof bindPhysics==='function')bindPhysics();if(typeof bindDrop==='function')bindDrop()}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];var sy=SYSTEMS.filter(function(x){return x.id===b.dataset.sys})[0];renderSuite();speak((sy?sy.name:b.dataset.sys)+(MAP.collapsed[b.dataset.sys]?' collapsed. Its planets are in one box on the map.':' expanded. Its planets are showing.'),null,'tap')}});
  function zoomSay(){speak('Zoom times '+MAP.zoom.toFixed(2)+(MAP.zoom>=2?' — regions and cities showing on the selected planet.':'.'),null,'tap')}
@@ -2175,7 +2175,7 @@ function bindRoster(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
   var qa=b.dataset.qa;
   if(qa==='work')OC.execAction(a,'work','');
-  else if(qa==='go'){var sel=b.parentElement.querySelector('.qa-dest');OC.travel(a,sel?sel.value:pick(SHIM_PLANETS).id)}
+  else if(qa==='go'){var sel=b.parentElement.querySelector('.qa-dest');OC.travel(a,sel?sel.value:pick(SHIM_PLANETS.filter(function(x){return x.id!=='dropworld'})).id)}
   else if(qa==='rest'){a.status='resting';a.task='Resting';OC.feed('sys','😴 '+a.name+' standing down to recharge')}
   else if(qa==='audit')OC.audit();
   else if(qa==='xfer'){var to=prompt('Handoff "'+a.task+'" to agent ID (e.g. A-003):');if(to)transferTask(a.id,to)}
@@ -2316,7 +2316,7 @@ function opsHTML(){
   SUITE.map(function(s){var q=X.quirks[s.key]||[];
    return '<div class="card" data-speak="auto"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
    '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'" data-confirm="1" data-speak="auto">🎲 REROLL</button></div>'}).join('')+
-  productionHTML()+designHTML()+factoryHTML()+visualHTML()+
+  productionHTML()+designHTML()+factoryHTML()+visualHTML()+((typeof physicsHTML==='function')?physicsHTML():'')+((typeof dropHTML==='function')?dropHTML():'')+
   '<div class="sect" data-speak="auto">HANDOFF CONSOLE</div>'+
   '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
   '<div class="card" data-speak="auto"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
@@ -2327,7 +2327,7 @@ function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
  $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
- bindAudit();bindAceLink();bindProduction();bindDesign();bindFactory();bindVisuals()}
+ bindAudit();bindAceLink();bindProduction();bindDesign();bindFactory();bindVisuals();if(typeof bindPhysics==='function')bindPhysics();if(typeof bindDrop==='function')bindDrop()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -2672,7 +2672,7 @@ var DESCRIBE={
   parts.push('Database: '+planetData(pid).length+' items stored.');
   var here=OC.state.agents.filter(function(a){return a.planet===pid});
   parts.push(here.length?('Agents here: '+here.map(function(a){return a.name}).join(', ')+'.'):'No agents here right now.');
-  parts.push('Socket: '+socketFor(pid)+'.');
+  parts.push(pid==='dropworld'?'No web scraper or socket.':'Socket: '+socketFor(pid)+'.');
   parts.push('Orbit: '+t.name+', production times '+orbitBonus(pid).toFixed(2)+'.');
   if(hasRing(pid))parts.push('Has a space ring.');
   if(pid==='command')parts.push('Command HQ collects a 10 percent tax on simulation trades, not real sales.');
@@ -2704,12 +2704,12 @@ var DESCRIBE={
  artifact:function(id){
   var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
   var x=artifacts(pid)[ix];if(!x)return '';
-  return x.name+' — '+x.rarity+' artifact on '+WORLD_NAME(pid)+', worth '+fmt(x.value)+(x.found?' — found by '+(x.foundBy||'someone')+'.':' — still hidden, hard to find.');
+  if(typeof itemMigrateAll==='function')itemMigrateAll();var it=(typeof itemById==='function'&&x.id)?itemById(x.id):null;return it?itemSpeak(it):x.name+' artifact record. No instant Orbitals.';
  },
  relic:function(id){
   var parts=String(id).split(':');var pid=parts[0],ix=+parts[1];
   var r=relics(pid)[ix];if(!r)return '';
-  return r.name+' — a '+r.type+' relic on '+WORLD_NAME(pid)+', left by '+r.leftBy+'.';
+  if(typeof itemMigrateAll==='function')itemMigrateAll();var it=(typeof itemById==='function')?itemById(r.id):null;return it?itemSpeak(it):r.name+' relic record.';
  },
  ship:function(id){
   var f=(OC.state.flights||[]).filter(function(x){return x.agent&&(x.agent.id===id||x.agent.name===id)})[0];
@@ -2724,8 +2724,10 @@ var DESCRIBE={
   parts.push(pass.length?('Aboard: '+pass.join(', ')+'.'):'No passengers aboard.');
   var nats=f.nativePassengers||[];
   if(nats.length)parts.push('Native passengers: '+nats.map(function(np){return np.name+' of '+WORLD_NAME(np.origin)}).join(', ')+'.');
-  var cargo=f.cargo||[];
-  parts.push(cargo.length?('Cargo bay: '+cargo.map(function(c){return c.kind==='product'?cargoProductLabel(c):((c.qty||0)+' '+c.name+' from '+(c.origin||'another planet'))}).join('; ')+'.'):'Cargo bay empty.');
+  var mans=(typeof cargoActiveFor==='function')?cargoActiveFor(f.agent.name):[];
+  var legacy=(f.cargo||[]).filter(function(c){return c.kind!=='manifest'}).map(function(c){return c.kind==='product'?cargoProductLabel(c):((c.qty||0)+' '+c.name+' from '+(c.origin||'another planet')+' (legacy cargo label)')});
+  var allCargo=mans.map(function(m){return m.type+' '+m.name+', '+m.bytes+' bytes, ship '+m.shipId}).concat(legacy);
+  parts.push(allCargo.length?('Exact cargo: '+allCargo.join('; ')+'.'):'Cargo bay empty of recorded manifests.');
   return parts.join(' ');
  },
  ring:function(pid){
@@ -3337,13 +3339,13 @@ DESCRIBE.region=function(id){
  return r.name+' region on '+WORLD_NAME(pid)+' — dominant resource '+r.resName+'. '+r.cities.length+' cities, '+r.pop+' natives. Creatures: '+(r.creatures.length?r.creatures.join(', '):'none')+'.'};
 /* ── [PHASE 3.8 — MAP WORKFORCE & PLANET GOVERNMENTS — Dec 11, 2026. User: "on the map, on a region, when you zoom in and it needs more workers or more natives, it could generate workers or generate more natives — people who know the terrain" and "some planets are ruled by a king and queen, some by an emperor, some are not ruled — they have a tribe of chiefs — some are a democracy, some are communism. Mix them... when a planet flips, the command would note it." Red-team spec: ~/workspace/wardroom3-red-team-workforce-governments.md. Design: governments are DATA (one bonus + one cost each in GOVERNMENTS — changing a bonus/cost means editing the table, not the flip logic); the assignment is deterministic per planet from the decisions-doc culture table (§D/§E). Workforce: NATIVES ARE GENERATED (born on the planet, in that region — they know the terrain: +1 of the region's dominant resource per slow tick), WORKERS ARE CALLED (summoned down from the fleet via OC.travel — the 10 existing Worker-rank agents; never conjured, or the fleet/brain-cap balance breaks silently — see the spec's honesty note). Ordered flips cost ◉ 20 and −10 goodwill with a 50-tick cooldown, ordered by a Commander/Sub-Commander ON that planet. Revolt flips are deterministic: goodwill below the threshold (20, or 30 for Hybrid — its stability −10) for 5+ slow ticks flips to the next government in the fixed cycle, goodwill resets to 30. EVERY flip emits a [SQUAD] message + a radio dispatch + a lore entry + a Commander-memory note — the flip travels up the chain. Effects apply where the underlying numbers are already computed (product price chain, population tick, regen, artifact chance, training/tribute costs) — never a recomputed economy. One new localStorage key, OC7_GOV (spec-mandated). No new rank, currency, fee table, or API key. No spine change beyond one guarded govTick() call in spineSlow, same pattern as mapDevTick. No scoring change (qualityCheck untouched).] ── */
 var GOVERNMENTS={
- monarchy:{name:'Monarchy',icon:'👑',ruler:'King & Queen',bonus:'Trade prices +10% (royal buyers pay premium)',cost:'Training a native costs +◉5 (royal court fees)',prod:0,trade:0.10,train:5,tribute:0,regen:0,artifact:0,growth:0,stability:0},
- empire:{name:'Empire',icon:'🦅',ruler:'Emperor',bonus:'Production +10% (centralized, disciplined)',cost:'Tribute costs +◉5 (the Emperor expects more)',prod:0.10,trade:0,train:0,tribute:5,regen:0,artifact:0,growth:0,stability:0},
- democracy:{name:'Democracy',icon:'🗳️',ruler:'Speaker',bonus:'Population growth +10% (people want to live there)',cost:'Production −5% (debate slows decisions)',prod:-0.05,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0.10,stability:0},
- communism:{name:'Communism',icon:'☭',ruler:'First Secretary',bonus:'Resource regen +1 per slow tick (collective pooling)',cost:'Trade prices −5% (no private profit)',prod:0,trade:-0.05,train:0,tribute:0,regen:1,artifact:0,growth:0,stability:0},
- tribal:{name:'Tribal Council',icon:'🏕️',ruler:'Council of Chiefs',bonus:'Artifact find +10% (elders know the land)',cost:'Production −5% (consensus takes time)',prod:-0.05,trade:0,train:0,tribute:0,regen:0,artifact:0.10,growth:0,stability:0},
- hybrid:{name:'Hybrid',icon:'⚖️',ruler:'Guildmaster-Chair',bonus:'Production +5%, trade prices +5%',cost:'Stability −10 — flips more easily (revolts at goodwill < 30, not < 20)',prod:0.05,trade:0.05,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:-10}};
-var GOV_DEFAULT={command:'empire',social:'democracy',ebook:'tribal',rnd:'communism',pleasure:'monarchy',influencer:'democracy',market:'hybrid',m2m:'communism',veil:'tribal',farreach:'monarchy',hollow:'tribal',assay:'democracy',proving:'hybrid',almanac:'monarchy',patternry:'hybrid',printforge:'communism'};
+ monarchy:{name:'Monarchy',icon:'👑',ruler:'King & Queen',bonus:'One ruler signs permits quickly',cost:'Court fee ◉2 on permits',prod:0,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:0,permitFee:2,procedure:'ruler signature'},
+ empire:{name:'Empire',icon:'🦅',ruler:'Emperor',bonus:'Central permit office and clear chain of command',cost:'Imperial fee ◉5 on service contracts',prod:0,trade:0,train:0,tribute:5,regen:0,artifact:0,growth:0,stability:0,permitFee:3,procedure:'central permit office'},
+ democracy:{name:'Democracy',icon:'🗳️',ruler:'Speaker',bonus:'Contracts are posted publicly',cost:'Public notice before major permits',prod:0,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:0,permitFee:1,procedure:'public posting and vote'},
+ communism:{name:'Communism',icon:'☭',ruler:'First Secretary',bonus:'Shared station queue and pooled planet account',cost:'Queue order is recorded and cannot be skipped',prod:0,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:0,permitFee:1,procedure:'shared queue'},
+ tribal:{name:'Tribal Council',icon:'🏕️',ruler:'Council of Chiefs',bonus:'Local crews and elders review land work',cost:'Council quorum for extraction permits',prod:0,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:0,permitFee:1,procedure:'council quorum'},
+ hybrid:{name:'Hybrid',icon:'⚖️',ruler:'Guildmaster-Chair',bonus:'Guild desk and council share approvals',cost:'Two signatures on major contracts',prod:0,trade:0,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:0,permitFee:2,procedure:'guild and council signatures'}};
+var GOV_DEFAULT={command:'empire',social:'democracy',ebook:'tribal',rnd:'communism',pleasure:'monarchy',influencer:'democracy',market:'hybrid',m2m:'communism',veil:'tribal',farreach:'monarchy',hollow:'tribal',assay:'democracy',proving:'hybrid',almanac:'monarchy',patternry:'hybrid',printforge:'communism',dropworld:'tribal'};
 var GOV_CYCLE=['monarchy','democracy','communism','tribal','empire','hybrid'];
 var GOV_FLIP_COST=20,GOV_FLIP_GOODWILL=10,GOV_FLIP_COOLDOWN=50,GOV_REVOLT_TICKS=5;
 var GEN_NATIVE_COST=10,GEN_NATIVE_FUEL=5,CALL_WORKER_COST=5,CALL_WORKER_MAX=3;
@@ -3358,7 +3360,7 @@ function govTradeMult(pid){return 1+((GOVERNMENTS[govOf(pid)]||{}).trade||0)}
 function govTrainCost(pid){return (GOVERNMENTS[govOf(pid)]||{}).train||0}
 function govTributeCost(pid){return (GOVERNMENTS[govOf(pid)]||{}).tribute||0}
 function govStability(pid){return 100+((GOVERNMENTS[govOf(pid)]||{}).stability||0)}
-function govFlipThreshold(pid){return govOf(pid)==='hybrid'?30:20}
+function govFlipThreshold(pid){return 20}
 /* Democracy growth: +10% of each growth event accumulates deterministically — +1 extra native per 10 growth events (5 at goodwill 85+, when gain is 2). No randomness, no fractional natives. */
 function govGrowthGain(pid,baseGain){
  var g=(GOVERNMENTS[govOf(pid)]||{}).growth||0;
@@ -3423,13 +3425,15 @@ function govTick(){
   var th=govFlipThreshold(pid);
   if(nv.goodwill<th){st.streak=(st.streak||0)+1;saveGov()}else if(st.streak){st.streak=0;saveGov()}
   if(st.streak>=GOV_REVOLT_TICKS){
-   var gw=nv.goodwill,from=st.type,to=GOV_CYCLE[(GOV_CYCLE.indexOf(from)+1)%GOV_CYCLE.length];
-   st.type=to;st.sinceTick=tickNow();st.streak=0;saveGov();
-   nv.goodwill=30;saveNatives();
-   govFlipNotify(pid,from,to,'Revolt after goodwill collapse ('+gw+' — the people flipped it themselves).',null)}
+   var gw=nv.goodwill,from=st.type,causes=(typeof physPoliticalCauses==='function'&&X.physics)?physPoliticalCauses(pid):['goodwill '+gw+' below 20 for '+GOV_REVOLT_TICKS+' slow ticks'];
+   var to=causes.join(' ').indexOf('fuel')>-1?'hybrid':causes.join(' ').indexOf('contract')>-1?'democracy':'tribal';
+   if(to===from)to=from==='democracy'?'tribal':'democracy';
+   st.type=to;st.sinceTick=tickNow();st.streak=0;st.causes=causes;saveGov();
+   /* No goodwill reset: the new charter inherits the same recorded problems. */
+   govFlipNotify(pid,from,to,'Charter fell from recorded causes: '+causes.join('; ')+'.',null)}
   /* Region-born natives know the terrain: +1 of their region's dominant resource per slow tick, per native. */
   var born=st.born||{},res=planetRes(pid),changed=false;
-  Object.keys(born).forEach(function(ix){var b=born[ix];if(b&&b.count>0&&b.res){var before=res[b.res]||0;res[b.res]=Math.min(100,before+b.count);if(res[b.res]!==before)changed=true}});
+  Object.keys(born).forEach(function(ix){var b=born[ix];if(b&&b.count>0&&b.res&&typeof physExtract==='function'&&X.physics)physExtract(pid,b.res,((adminPersona(pid)||{}).dignitary||'ATLAS'),Math.min(3,b.count),{ambient:true,crewLabel:'region-born natives'})});
   if(changed)savePlanetRes()});
  return true}
 /* ── Workforce — generate natives, call workers ── */
@@ -3993,7 +3997,7 @@ function nativeTaskTick(pid,chem){
     var bankMilli=Math.round((X.chemBank[pid]||0)*1000)+Math.round(2*mult*1000);
     var whole=Math.floor(bankMilli/1000);bankMilli-=whole*1000;
     X.chemBank[pid]=bankMilli/1000;saveChemBank();
-    st[r.id]=Math.min(100,st[r.id]+whole);savePlanetRes()}
+    if(whole>0&&typeof physExtract==='function'&&X.physics)physExtract(pid,r.id,((adminPersona(pid)||{}).dignitary||m.name),whole,{ambient:true,crewLabel:m.name+' trained native'})}
    if(t.task==='tend'){
     var topics=BABYAI_MATERIAL[pid]||['The Planet Handbook'];
     addPlanetData(pid,'Native note from '+m.name+' ('+m.rank+'): '+pick(topics)+' — the natives keep this planet resourced.','native '+m.name)}})});}
@@ -4095,8 +4099,8 @@ function bindOrbit(pid){
  var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
  var rg=$('obRing');if(rg)rg.onclick=function(){var m=buildRing(pid);if(m)log('sys',m);renderSuite()}}
 /* ── [NATIVE DUAL TRACKER + SPECIAL ABILITIES + PLANET WEB SCRAPERS — Dec 11, 2026. User: "we need some type of native dual tracker system where the inflection of the natives go up and low and I want different planets to have different amounts and every native of that planet have a special related ability to help the agents" and "the planets to me supposed to be the web scrapers." DUAL TRACKER: two numbers per planet, both going up and down — (1) Population (how many natives live there; different per planet) and (2) Goodwill (the "inflection," 0–100). Influence = goodwill × population ÷ max population (0–100) — how much the natives actually help. Population grows when goodwill ≥ 80 (they thrive, more arrive) and shrinks when goodwill < 20 or over-resourced (they leave/hide). SPECIAL ABILITY: every planet's natives have one unique ability that helps agents, and its strength scales with Influence. PLANET WEB SCRAPERS: the planets ARE web scrapers — they pull real data from the web into their databases (each planet has fixed scrape topics by theme). The merchants/scavengers are a DIFFERENT kind — universe scrapers (they roam between planets, trade, find lost stuff). The Baby AI is the planet's brain/refiner: it turns raw scraped material into product-ready material. Pipeline: planet scrapes web → Baby AI refines → agents build → workers fulfill → merchants/scavengers trade → owner harvests. HONEST LIMIT: on a static page the scrape uses the available search tool (Wikipedia summaries) — real and current, but not a full crawl of arbitrary sites (that needs a backend).] ── */
-var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4,assay:6,proving:8,almanac:5,patternry:8,printforge:7};
-var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8,assay:12,proving:15,almanac:10,patternry:15,printforge:14};
+var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4,assay:6,proving:8,almanac:5,patternry:8,printforge:7,dropworld:6};
+var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8,assay:12,proving:15,almanac:10,patternry:15,printforge:14,dropworld:12};
 X.nativePop=LS('OC7_NATIVEPOP',{});
 X.lastScrape=LS('OC7_LASTSCRAPE',{});
 function saveNativePop(){SS('OC7_NATIVEPOP',X.nativePop)}
@@ -4242,6 +4246,7 @@ async function scrapeNow(pid){
  if(r.dormant)return WORLD_NAME(pid)+' information diet is dormant. Saved items are preserved; no new public collection until its recipe wave.';
  return r.ok?('Scraped '+WORLD_NAME(pid)+' for "'+r.topic+'" via '+SOCKET_LABEL[r.via]+(r.count?' — '+r.count+' new item'+(r.count>1?'s':'')+' in the database.':' — that material was already in the database, so nothing was duplicated.')):('Scrape failed — '+(r.error||'unknown error')+'.')}
 function planetScraperHTML(pid){
+ if(pid==='dropworld')return '<div class="sect" data-speak="Dropworld has no web scraper. No Direct, Robot, Relay, information diet, or scraper task touches it. SIFT and the Sifters only handle sealed drops from named contributors.">🚫 NO WEB SCRAPERS — DROPWORLD</div><div class="card" data-speak="auto"><div class="meta">No Direct · no Robot · no Relay · no information diet. Capsules arrive only from named contributors.</div></div>';
  var topics=SCRAPE_TOPICS[pid]||['trends'];
  var last=X.lastScrape[pid]?new Date(X.lastScrape[pid]).toLocaleTimeString():'never yet';
  var db=planetData(pid).length;
@@ -4294,6 +4299,7 @@ function saveIngestStatus(){SS('OC7_INGEST_STATUS',X.ingestStatus)}
 function saveRelayUrl(){SS('OC7_RELAY_URL',X.relayUrl)}
 function stationIngestKey(id){return 'st:'+id}
 function socketFor(key){
+ if(key==='dropworld')return null;
  if(X.ingestSockets[key])return X.ingestSockets[key];
  if(key.indexOf('st:')===0)return DEFAULT_STATION_SOCKETS[key.slice(3)]||'direct';
  return DEFAULT_SOCKETS[key]||'direct'}
@@ -4315,13 +4321,14 @@ function ingestLabel(key){
 function ingestStatus(key){return X.ingestStatus[key]||{}}
 function setIngestStatus(key,patch){var s=X.ingestStatus[key]=X.ingestStatus[key]||{};Object.keys(patch).forEach(function(k){s[k]=patch[k]});saveIngestStatus();return s}
 function setSocket(key,sock){
+ if(key==='dropworld')return false;
  if(SOCKETS.indexOf(sock)<0)return false;
  X.ingestSockets[key]=sock;saveIngestSockets();
  log('sys','🔌 '+ingestLabel(key)+' socket → '+SOCKET_LABEL[sock]+' (fallback: '+socketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+')');
  return true}
 function leastUsedSocket(){
  var counts={direct:0,robot:0,relay:0};
- SHIM_PLANETS.forEach(function(p){counts[socketFor(p.id)]++});
+  SHIM_PLANETS.forEach(function(p){var sk=socketFor(p.id);if(sk)counts[sk]++});
  sysStations().forEach(function(st){counts[socketFor(stationIngestKey(st.id))]++});
  var best='direct';
  SOCKETS.forEach(function(s){if(counts[s]<counts[best])best=s});
@@ -4566,21 +4573,20 @@ var PLANET_RES_PROFILE={
  proving:{ore:95,fuel:70,mineral:60,bio:45,exotic:50},
  almanac:{ore:45,fuel:50,mineral:60,bio:55,exotic:95},
  patternry:{ore:35,fuel:45,mineral:55,bio:95,exotic:45},
- printforge:{ore:95,fuel:55,mineral:65,bio:40,exotic:50}};
+ printforge:{ore:95,fuel:55,mineral:65,bio:40,exotic:50},
+ dropworld:{ore:0,fuel:0,mineral:0,bio:0,exotic:0}};
 X.planetRes=LS('OC7_PLANETRES',{});
 function savePlanetRes(){SS('OC7_PLANETRES',X.planetRes)}
 function seedPlanetRes(pid){
  if(X.planetRes[pid])return;
  var prof=PLANET_RES_PROFILE[pid]||{ore:50,fuel:50,mineral:50,bio:50,exotic:50};
- var o={};NATRES.forEach(function(r){o[r.id]=prof[r.id]||50});X.planetRes[pid]=o;savePlanetRes()}
+ var o={};NATRES.forEach(function(r){o[r.id]=prof[r.id]!=null?prof[r.id]:50});X.planetRes[pid]=o;savePlanetRes()}
 function planetRes(pid){seedPlanetRes(pid);return X.planetRes[pid]}
 function regenPlanetRes(pid,ent){
- var st=planetRes(pid);
- /* Delvers (The Hollow natives) know the rich veins — resources regenerate +2 extra per tick, scaled by their Influence */
- var delver=pid==='hollow'?Math.round(2*abilityStrength('hollow')):0;
- /* Communism (Phase 3.8) — collective pooling: +1 regen per slow tick */
- NATRES.forEach(function(r){st[r.id]=Math.max(0,Math.min(100,st[r.id]+3+delver+Math.round(ent*20)+((GOVERNMENTS[govOf(pid)]||{}).regen||0)))});
- savePlanetRes()}
+ /* Task Physics A: stock never regenerates. Bio deposits may renew slowly;
+    every other unit needs a named extraction task. */
+ if(typeof physRenewBio==='function'&&X.physics)physRenewBio(pid);
+ return planetRes(pid)}
 /* fuel — per agent, 0–100. Separate from energy (stamina for work). */
 function agentFuel(a){if(a.fuel==null)a.fuel=100;return a.fuel}
 function fuelCost(fromPid,toPid,agent){
@@ -4597,19 +4603,8 @@ function fuelCheck(a,toPid){
  if(agentFuel(a)<c){log('sys','⛽ '+a.name+' cannot travel — fuel '+Math.round(agentFuel(a))+' < '+c+' needed. Refuel first.');OC.feed('sys','⛽ '+a.name+' is out of fuel — refuel at a fuel planet or a station before travelling.');return false}
  return true}
 function refuelAgent(a){
- var st=stations(a.planet);
- var fuelHere=planetRes(a.planet).fuel;
- if(st.length<1&&fuelHere<50){log('sys','⛽ No refuel here — '+WORLD_NAME(a.planet)+' has no station and low Fuel Stock. Route to a fuel planet or a station.');return false}
- /* Fuel Rate treaty — a locked-in rate: refuel costs ◉ 5 instead of ◉ 10 on this planet */
- var ft=treatyOn(a.planet);
- var fuelCost=(ft&&ft.type==='fuel')?5:10;
- /* Fuel Discipline training (Phase 1) — refuel costs 10% less, scaled by proficiency */
- var _fd=fuelDisc(a);
- if(_fd>0)fuelCost=Math.max(1,Math.round(fuelCost*(1-0.10*_fd)));
- if(dockSuspended(a.planet)){log('sys','⛽ Cannot refuel on '+WORLD_NAME(a.planet)+' — docking is suspended (treaty breach).');return false}
- if(spendORB(fuelCost,'Refuel '+a.name)){a.fuel=100;log('sys','⛽ '+a.name+' refueled to 100 — ◉ '+fuelCost+(fuelCost<10?' (Fuel Rate treaty)':''));OC.feed('sys','⛽ '+a.name+' refueled at '+WORLD_NAME(a.planet)+' (◉ '+fuelCost+')');return true}
- if(planetRes(a.planet).fuel>=5){planetRes(a.planet).fuel-=5;savePlanetRes();a.fuel=100;log('sys','⛽ '+a.name+' refueled by barter — 5 Fuel Stock');OC.feed('sys','⛽ '+a.name+' refueled by bartering 5 Fuel Stock');return true}
- log('sys','⛽ '+a.name+' cannot refuel — not enough Orbitals or Fuel Stock.');return false}
+ if(typeof physRefuel==='function'&&X.physics){var r=physRefuel(a);if(!r.ok)log('sys','⛽ '+r.reason);return !!r.ok}
+ log('sys','⛽ Refuel refused: task physics ledger is not ready. Orbitals cannot create fuel.');return false}
 /* Raw Ore → orbital space stations. Building one costs 20 Raw Ore from that planet. */
 function buildStation(pid){
  return startConstruction(pid,'station')}
@@ -4627,7 +4622,7 @@ buildMaterial=function(type,agentName){
   if(missing.length){log('sys','⚠ Cannot refine '+MATERIAL_TYPES[type].name+' — '+WORLD_NAME(pid)+' is short on '+missing.map(function(r){return (NATRES.filter(function(x){return x.id===r})[0]||{}).name}).join(' + ')+'. Gather or wait for regen.');return null}
   need.forEach(function(r){st[r]-=5});savePlanetRes();
   addFlow(pid,1)}
- return _buildMaterial(type,agentName)};
+ var _mr=_buildMaterial(type,agentName);if(_mr&&X.physics&&X.physics.migrated){var _mt=physTask('material_refining',[agentName],pid||_mr.origin,{materialId:_mr.id,inputs:need.map(function(r){return r+' 5'})});itemEnsureMaterial(_mr,{kind:'task',taskId:_mt.id,by:agentName,summary:'Refined from recorded planet stock deduction: '+need.join(' + ')+' (5 each)'})}return _mr};
 /* natives — minor intelligence, capped by design. Goodwill 0–100 (starts 70). Fixed cross-planet craving matrix. */
 var NATIVE_CRAVING={
  command:{res:'exotic',from:'rnd',fromName:'R&D Laboratory'},
@@ -4645,7 +4640,8 @@ var NATIVE_CRAVING={
  proving:{res:'mineral',from:'hollow',fromName:'The Hollow'},
  almanac:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'},
  patternry:{res:'mineral',from:'assay',fromName:'The Assay'},
- printforge:{res:'fuel',from:'command',fromName:'Command HQ'}};
+ printforge:{res:'fuel',from:'command',fromName:'Command HQ'},
+ dropworld:{res:'bio',from:'command',fromName:'Command HQ'}};
 X.natives=LS('OC7_NATIVES',{});
 function saveNatives(){SS('OC7_NATIVES',X.natives)}
 function seedNatives(pid){
@@ -4677,15 +4673,15 @@ function nativeWarn(pid,agentName){
  log('sys',msg);OC.feed('sys',msg);
  if(X.chats&&X.chats.map){var m=X.chats.map;if(m.length)m.push({who:'agent',n:'Natives of '+WORLD_NAME(pid),text:msg})}}
 function offerTribute(a,pid){
- var nv=natives(pid);
- var src=planetRes(nv.craveFrom);
- if(src[nv.craving]<5){log('sys','🎁 Cannot offer tribute — '+nv.craveFromName+' is short on '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+'.');return false}
- /* Empire (Phase 3.8) — the Emperor expects more: tribute costs +◉5 on top of the 5 resources. Checked before anything is deducted, so a failed tribute costs nothing. */
- if(govTributeCost(pid)>0&&!spendORB(govTributeCost(pid),'Tribute to the Emperor on '+WORLD_NAME(pid))){log('sys','🎁 Cannot offer tribute — not enough Orbitals for the Emperor’s share (needs ◉ '+govTributeCost(pid)+').');return false}
- src[nv.craving]-=5;savePlanetRes();
- nv.goodwill=Math.min(100,nv.goodwill+30);nv.over=0;nv.warned=false;X.planetVisits[pid]=0;saveNatives();saveVisits();
- var msg='🎁 '+a.name+' offered '+(NATRES.filter(function(r){return r.id===nv.craving})[0]||{}).name+' from '+nv.craveFromName+' to the natives of '+WORLD_NAME(pid)+' — goodwill restored to '+nv.goodwill+'. The planet welcomes you again.';
- log('sys',msg);OC.feed('sys',msg);return true}
+ /* Tribute is now the ceremony word for a recorded service contract.
+    Posting one moves no stock and raises no goodwill; proof does that. */
+ if(typeof physPostContract!=='function'||!X.physics)return false;
+ var needs=physNeeds(pid),kind=needs.length?needs[0].kind:'visual';
+ var old=X.physics.contracts.filter(function(c){return c.planetId===pid&&c.kind===kind&&['posted','accepted'].indexOf(c.state)>-1})[0];
+ if(old){log('sys','🎁 Tribute service contract already open on '+WORLD_NAME(pid)+': '+old.id+' '+old.kind+'. No teleport, no goodwill yet.');return true}
+ var r=physPostContract(pid,kind,{requestedBy:a?a.name:'ATLAS'});
+ if(!r.ok)log('sys','🎁 '+r.reason);
+ return !!r.ok}
 /* unified economy — explicit conversion rates. Sell 10 of a natural resource → ◉ 5 + 1 supply token. */
 var SUPPLY_TOKENS={ore:'TR',fuel:'DA',mineral:'IP',bio:'PW',exotic:'DM'};
 function tradeResource(pid,resId,qty){
@@ -4730,7 +4726,7 @@ function rpTick(){
 /* UI — planet resources, natives, fuel */
 function planetResHTML(pid){
  var st=planetRes(pid);
- return '<div class="sect" data-speak="auto">⛏️ 5 NATURAL RESOURCES — this planet\'s stock (regenerates, depletes, trades)</div>'+
+ return '<div class="sect" data-speak="auto">⛏️ 5 NATURAL RESOURCES — this planet\'s lot stock (tasks only, no magic regen)</div>'+
   NATRES.map(function(r){return '<div class="card" data-speak="'+esc(WORLD_NAME(pid))+' '+esc(r.name)+' stock: '+st[r.id]+' of 100. '+esc(r.desc)+'" style="margin:4px 0"><div style="font-size:11px">'+r.icon+' <b>'+r.name+'</b> — '+st[r.id]+'/100</div><div class="meta">'+r.desc+'</div><div style="display:flex;gap:6px;margin-top:4px"><button style="padding:5px 8px;font-size:10px" data-tr="'+r.id+'" data-confirm="1" data-speak="auto">💱 SELL 10 → ◉ 5 + 1 '+SUPPLY_TOKENS[r.id]+'</button></div></div>'}).join('')}
 function nativesHTML(pid){
  var nv=natives(pid);
@@ -4744,7 +4740,7 @@ function nativesHTML(pid){
   '<div class="meta">'+ab.icon+' <b>'+ab.name+'</b> — '+ab.desc+' (strength '+Math.round(abilityStrength(pid)*100)+'% — scales with Influence)</div>'+
   '<div class="meta">They crave <b>'+rn+'</b> from <b>'+nv.craveFromName+'</b>. Over-resourcing: '+nv.over+' (5+ visits and they push back — slower extraction, double fuel burn, blocked below 20 goodwill).</div>'+
   '<div class="meta">They react locally only — they never plan, never trade across planets, never redesign anything. That is their intelligence cap.</div>'+
-  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute" data-confirm="1" data-speak="auto">🎁 OFFER TRIBUTE — 5 '+rn+' from '+nv.craveFromName+'</button></div></div>'}
+  '<div style="display:flex;gap:6px;margin-top:6px"><button style="padding:6px 9px;font-size:10px" id="pdTribute" data-confirm="1" data-speak="auto">🎁 POST TRIBUTE SERVICE CONTRACT — recorded need, proof before goodwill</button></div></div>'}
 function bindPlanetRes(pid){
  $('suiteBody').querySelectorAll('[data-tr]').forEach(function(b){b.onclick=function(){tradeResource(pid,b.dataset.tr,10);renderSuite()}});
  var tb=$('pdTribute');if(tb)tb.onclick=function(){var a=OC.state.agents.filter(function(x){return x.planet===pid})[0];if(a)offerTribute(a,pid);else log('sys','🎁 No agent on '+WORLD_NAME(pid)+' to offer tribute. Send one first.');renderSuite()}}
@@ -5478,7 +5474,7 @@ function breakerFrozen(){return !!(X.breakers&&X.breakers.frozen)}
 function breakerObserve(){
  if(!X.breakers)X.breakers={frozen:false,reason:null,sinceTick:0,zeroSince:{},zeroSnap:{},trips:0};
  if(!X.breakers.zeroSnap)X.breakers.zeroSnap={};
- SHIM_PLANETS.forEach(function(p){
+ SHIM_PLANETS.forEach(function(p){if(p.id==='dropworld'){X.breakers.zeroSnap[p.id]=false;return}
   var kr=keyRes(p.id);
   X.breakers.zeroSnap[p.id]=(planetRes(p.id)[kr]||0)<=0});
  saveBreakers()}
@@ -5825,7 +5821,7 @@ function generateLoreEntry(o){
 }
 function spineSlow(){
  /* Slow sub-schedule — every 30th spine tick. Everything that used to run on the old 30-second wall-clock interval, now aligned with state.tick. */
- SHIM_PLANETS.forEach(function(p){if(Math.random()<0.15)spawnArtifact(p.id)});
+ /* Task Physics: ambient ticks never spawn artifacts. */
  if(!X.greeted)X.greeted={};
  OC.state.agents.forEach(function(a){
   if(a.status==='idle'){
@@ -5853,6 +5849,7 @@ function spineSlow(){
  if(linked.length){if(X.harvestIx==null)X.harvestIx=0;var hp=linked[X.harvestIx%linked.length];X.harvestIx++;harvestPlanet(hp.id)}
  try{aceLinkTick()}catch(e){/* U9 Ace Link pouch read — never stall the slow schedule */}
  try{productionTick()}catch(e){/* Phase 3.10 manager — deterministic, never stall the spine */}
+ try{if(typeof physTick==='function')physTick()}catch(e){/* task physics ambient caps */}
 }
 function spineTick(){
  if(document.hidden)return;
@@ -6188,7 +6185,8 @@ var ADMIN_PERSONAS={
  proving:{government:'Hybrid',dignitary:'Guildmaster-Chair Marlowe the Director',style:'Hybrid — the directors’ guild and the elected council share the stage.',line:'Run it once before you do it for real — the stage forgives what the market will not.'},
  almanac:{government:'Monarchy',dignitary:'King Orin the Far-Seeing and Queen Mira the True Count',style:'Monarchy — the King reads the stars, the Queen reads the market.',line:'We seal what we say and score ourselves in public — wrong forecasts are printed, not hidden.'},
  patternry:{government:'Hybrid',dignitary:'Guildmistress Maren the Measured',style:'Hybrid — guild houses and a standards council.',line:'Measure flat, measure true. No packet leaves on a guess, and no costume is protective equipment.'},
- printforge:{government:'Communism',dignitary:'First Printer Koss the Patient',style:'Communism — the machines are shared; the queue is law.',line:'The machines are shared and the queue is law. Test the coupon before you trust the print.'}};
+ printforge:{government:'Communism',dignitary:'First Printer Koss the Patient',style:'Communism — the machines are shared; the queue is law.',line:'The machines are shared and the queue is law. Test the coupon before you trust the print.'},
+ dropworld:{government:'Tribal Council',dignitary:'SIFT',style:'Drop Warden and the Sifters — every capsule tagged, nothing unsealed opened.',line:'Things fall here from outside. I tag them, cage what is unrecorded, and nobody strips the field.'}};
 function adminPersona(pid){return ADMIN_PERSONAS[pid]||null}
 /* DESCRIBE additions — native worker + government admin, generated from live state. */
 DESCRIBE.native=function(id){
@@ -7440,7 +7438,7 @@ function factorySitrep(compact){
  base.brain={callsToday:(X.guardrails.calls||[]).filter(function(c){return new Date(c.at||Date.now()).toDateString()===new Date().toDateString()}).length,
   tokensToday:combinedBrainTokens(),cooldown:Object.keys(X.guardrails.rate||{}).some(function(k){return Number(X.guardrails.rate[k].until)>Date.now()})};
  try{var b=composeBriefing();base.oneNextAction={id:b.action.id,text:b.action.text}}catch(e){base.oneNextAction=null}
- base.visuals=visualCounts();
+ base.visuals=visualCounts();if(typeof physCounts==='function'&&X.physics){base.physics=physCounts();base.dropworld=dropCounts()}
  base.radar=deriveRadar().slice(0,4).map(function(s){return {id:s.id,category:s.category,state:s.state,evidence:s.evidenceStrength,limit:'trend is not demand'}});
  return scrubDeep(base)}
 var BRIDGE_ACTORS=['ace','cairo','apprentice','guest','unknown'];
@@ -8044,6 +8042,7 @@ function composeBriefing(opts){
  if(pendingTx.length)stuck.push(pendingTx.length+' recorded transaction'+(pendingTx.length===1?'':'s')+
   ' pending. Pending is not paid or confirmed.');
  if(rateLimited.length)stuck.push('The live brain is in a recorded rate-limit cooldown. Deterministic local work continues; no automatic retry is made.');
+ if(X.physics){var _pc=physCounts(),_dc=dropCounts();if(_pc.openContracts||_dc.active)stuck.push('Task physics: '+_pc.openContracts+' open service contracts, conservation '+(_pc.audit.pass?'pass':'FAIL')+'; Dropworld '+_dc.total+' capsules, '+_dc.active+' active. Real factory work still outranks ambient work.')}
  if(!stuck.length)stuck.push('Nothing recorded is blocked. That is not the same as a finished product.');
 
  /* Exactly one action. Order: safety evidence, blocked production, the
@@ -8472,7 +8471,7 @@ function mapJobsHTML(){
   (ms.length?productionActive().slice(0,3).map(jobSceneHTML).join(''):'<div class="meta" data-speak="No active recorded job marker.">No active recorded job.</div>')}
 function jobCardLine(name){
  var a=X.factory.assignments.filter(function(x){return x.actorId===name&&x.state!=='released'})[0];
- return a?' · 🏭 '+esc(a.ticketId)+' '+esc(a.role)+' '+esc(a.state.replace(/_/g,' '))+' at '+esc(a.workstation):''}
+ return (a?' · 🏭 '+esc(a.ticketId)+' '+esc(a.role)+' '+esc(a.state.replace(/_/g,' '))+' at '+esc(a.workstation):'')+((typeof visibleCargoLine==='function')?visibleCargoLine(name):'')}
 function rosterJobsHTML(){
  var jobs=productionActive();if(!jobs.length)return '';
  return '<div class="sect" data-speak="Recorded crew in the roster. Same assignment records as the map and planet.">🏭 RECORDED CREW</div>'+jobs.map(jobSceneHTML).join('')}
@@ -8485,6 +8484,7 @@ var INFRA_TYPES={
  maintenance:{name:'Maintenance job',cost:{orbitals:15,resources:{ore:2}},cap:3,ticks:1,operator:'FORGE-1',maintenance:'recorded use',capacity:'capacity restored after inspection'},
  cargo_route:{name:'Cargo route contract',cost:{orbitals:10,resources:{}},cap:24,ticks:1,operator:'SHIP-1',maintenance:'route waits',capacity:'remembered plan, manifest every shipment'},
  data_pipeline:{name:'Data pipeline / relay route',cost:{orbitals:10,resources:{}},cap:24,ticks:1,operator:'ROUTE-1',maintenance:'stale or failed relays',capacity:'recorded digital packets only'},
+ video_carrier:{name:'Video Carrier ship',cost:{orbitals:1500,resources:{ore:30,mineral:15,exotic:5}},cap:2,ticks:5,operator:'SHIP-1',maintenance:'video manifests, distance, and recorded inspections',capacity:'32 MB files, 6 slots, mass 160',major:true},
  ring:{name:'Space ring',cost:{orbitals:0,resources:{ore:50,mineral:30,exotic:20}},cap:1,ticks:5,operator:'FORGE-1',maintenance:'crew and flow',capacity:'major planet hub',major:true}};
 function infraCount(type,pid){
  var building=X.factory.constructionJobs.filter(function(c){return c.type===type&&c.state!=='complete'&&(['ship','pilot_training','cargo_route','data_pipeline'].indexOf(type)>=0||c.planetId===pid)}).length;
@@ -8492,6 +8492,7 @@ function infraCount(type,pid){
 function infraCountDone(type,pid){
  if(type==='fuel_depot')return X.factory.fuelDepots.filter(function(d){return d.planetId===pid}).length;
  if(type==='station')return stations(pid).length;if(type==='satellite')return sats(pid);
+ if(type==='video_carrier')return ((X.physics&&X.physics.ships)||[]).filter(function(x){return x.classId==='video_carrier'}).length;
  if(type==='ship')return OC.state.ships;if(type==='pilot_training')return pilotsTrained().length;
  if(type==='ring')return hasRing(pid)?1:0;
  if(type==='cargo_route')return X.factory.routes.filter(function(r){return r.kind==='cargo'&&r.contract}).length;
@@ -8515,7 +8516,7 @@ function recordBottleneck(kind,pid,refs){
  c.count++;if(refs.ticketId&&c.tickets.indexOf(refs.ticketId)<0)c.tickets.push(refs.ticketId);
  c.events.push({tick:tickNow(),refs:scrubDeep(refs)});c.events=c.events.slice(-12);
  var type={ship_queue:'ship',pilot_shortage:'pilot_training',fuel_refusal:'fuel_depot',station_full:'station',relay_failure:'satellite',
-  maintenance_due:'maintenance',route_repeat:'cargo_route',data_repeat:'data_pipeline',sustained_flow:'ring',material_shortage:'cargo_route'}[kind];
+  maintenance_due:'maintenance',route_repeat:'cargo_route',data_repeat:'data_pipeline',sustained_flow:'ring',material_shortage:'cargo_route',video_cargo_oversized:'video_carrier',cargo_oversized:'ship'}[kind];
  var due=refs.force||c.count>=3||c.tickets.length>=2||refs.waitSlowTicks>2||refs.threshold;
  var proposal=null;
  if(type&&due)proposal=proposeInfrastructure(type,pid,c.count+' recorded '+kind.replace(/_/g,' ')+' events affecting '+(c.tickets.join(', ')||WORLD_NAME(pid))+'.',refs).proposal;
@@ -8562,10 +8563,11 @@ function denyInfrastructure(id){var p=X.factory.infrastructureProposals.filter(f
  if(!p)return facRefuse('Proposal not found.');if(p.state==='pending')p.state='denied';d2Save();return {ok:true,proposal:p}}
 function completeConstruction(c){
  c.state='complete';c.completedTick=tickNow();var pid=c.planetId;
- if(c.type==='fuel_depot')X.factory.fuelDepots.push({id:facId('DEPOT'),planetId:pid,operator:'ROUTE-2',stock:10,maintenance:'good',dispensed:0});
+ if(c.type==='fuel_depot')X.factory.fuelDepots.push({id:facId('DEPOT'),planetId:pid,operator:'ROUTE-2',stock:0,maintenance:'good',dispensed:0});
  else if(c.type==='station')scaleStations(pid,1);
  else if(c.type==='satellite'){X.orbitSats[pid]=sats(pid)+1;saveOrbitSats()}
  else if(c.type==='ship')OC.state.ships=Math.min(8,OC.state.ships+1);
+ else if(c.type==='video_carrier'&&typeof shipRegisterBuilt==='function')shipRegisterBuilt(pid,'video_carrier',c.id);
  else if(c.type==='pilot_training'){var a=agentByName(c.pilotCandidate);if(a)a.pilot=true}
  else if(c.type==='ring'){X.rings[pid]=true;saveRings()}
  else if(c.type==='cargo_route'||c.type==='data_pipeline'){
@@ -8922,6 +8924,901 @@ function bindVisuals(){
   facDone(await visualDelete(b.getAttribute('data-visual-delete')))}})}
 
 
+/* ── [TASK PHYSICS A + DROPWORLD v1 — Dec 13, 2026.
+   One shared cause-and-effect ledger: deposits, lots, tasks, events,
+   accounts, service contracts, and sealed Dropworld capsules. Defaults:
+   Dropworld is the 17th small planet; SIFT is a resident Drop Warden, not a
+   fleet agent, preserving 35; fuel deposits Hollow/Far Reach/Market
+   industrial; first refinery Command HQ; six government names are
+   procedure-only charters; tribute is the ceremony for service contracts;
+   96 MB combined media, audio 10 MB. Dropworld has NO Direct/Robot/Relay,
+   diet, or scraper. Digital factory never gates on simulation fuel.
+   Honest legacy remainder: V5 ambient draft/inventory/agent-credit labels and
+   some treasury drift are reconciled and flagged, not claimed task-caused.] ── */
+var PHYS_RES=['ore','fuel','mineral','bio','exotic'];
+var PHYS_FUEL_PLANETS=['hollow','farreach','market'];
+var DROP_CAPS={combinedBytes:96*1024*1024,capsules:40,active:4,videoBytes:24*1024*1024,audioBytes:10*1024*1024,imageBytes:8*1024*1024,textBytes:256*1024,cooldownTicks:60,windowTicks:300,windowMax:3};
+var DROP_LICENSES={
+ video:{retrievers:['NOVA-7','VANTA'],analyst:'MUSE-9',escort:'SHIP-1',note:'NOVA-7 is licensed to retrieve and move video, with SHIP-1 escort when needed. Future Commander path recorded only; NOVA-7 is not promoted now.'},
+ audio:{retrievers:['CIPHER-X','BEAT-1'],analyst:'BEAT-1',escort:null,note:'CIPHER-X moves music and knows music files; BEAT-1 may analyze and synthesize.'},
+ image:{retrievers:['MUSE-9','WEAVE-1'],analyst:'MUSE-9',escort:null,note:'Only MUSE-9 or WEAVE-1 retrieve images.'},
+ text:{retrievers:['SCRIBE-1','QUILL'],analyst:'ORACLE-X',escort:null,note:'Only SCRIBE-1 or QUILL retrieve text.'},
+ design:{retrievers:['SEAM-1','LAYER-1'],analyst:'SEAM-1',escort:null,note:'Only SEAM-1 or LAYER-1 retrieve designs.'},
+ concept:{retrievers:['ORACLE-X','CATCH-1'],analyst:'ORACLE-X',escort:null,note:'Only ORACLE-X or CATCH-1 retrieve concepts.'}};
+X.physics=facRepair(LS('OC7_PHYSICS',null),{version:1,seq:0,migrated:false,deposits:[],lots:[],tasks:[],events:[],contracts:[],capsules:[],items:[],ships:[],manifests:[],handoffs:[],indexShifts:[],accounts:{},issuance:0,burned:0,legacyNet:0,losses:{},consumption:{},renewal:{},seedTotals:{},rulers:{},rotation:0,claimSeed:0,depots:[],aspirations:[{who:'NOVA-7',path:'future Commander consideration through recorded video retrieval, escort, and leadership proof',promoted:false}]});
+function physSave(){SS('OC7_PHYSICS',X.physics)}
+function physId(p){X.physics.seq++;return p+'-'+String(X.physics.seq).padStart(4,'0')}
+function physEvent(type,taskId,summary,refs){var e={id:physId('EV'),type:type,taskId:taskId||null,summary:facText(summary,400),refs:scrubDeep(refs||{}),tick:tickNow(),at:Date.now()};X.physics.events.push(e);if(X.physics.events.length>800)X.physics.events=X.physics.events.slice(-800);return e}
+function physTask(kind,crew,planetId,refs,state){var t={id:physId('TASK'),kind:kind,crew:Array.isArray(crew)?crew:[crew],planetId:planetId||null,refs:scrubDeep(refs||{}),state:state||'complete',tick:tickNow(),at:Date.now(),limit:'Simulation task record; never product, test, rights, or buyer proof.'};X.physics.tasks.push(t);if(X.physics.tasks.length>600)X.physics.tasks=X.physics.tasks.slice(-600);return t}
+function physLot(resource,form,qty,holder,origin,taskId){if(qty<=0)return null;var l={id:physId('LOT'),resource:resource,form:form,qty:qty,holder:holder,origin:origin||null,taskId:taskId||null,tick:tickNow()};X.physics.lots.push(l);return l}
+function physAccount(k){if(X.physics.accounts[k]==null)X.physics.accounts[k]=0;return X.physics.accounts[k]}
+function physTransfer(from,to,amt,why,taskId){if(X.physics.migrated)physSync();amt=Math.round(Number(amt)||0);if(amt<=0)return {ok:true,amt:0};
+ if(from==='treasury')X.physics.accounts.treasury=OC.state.credits;
+ if(physAccount(from)<amt)return facRefuse('Account '+from+' cannot pay ◉'+amt+'. Money is not created.');
+ X.physics.accounts[from]-=amt;X.physics.accounts[to]=physAccount(to)+amt;
+ if(from==='treasury'||to==='treasury')OC.state.credits=X.physics.accounts.treasury;
+ physEvent('money_transfer',taskId,why+': ◉'+amt+' '+from+' to '+to+'.',{from:from,to:to,amt:amt});physSave();return {ok:true,amt:amt}}
+function physMigrate(){
+ if(X.physics.migrated)return X.physics;
+ var task=physTask('migration',['BABY AI','CIPHER-X'],'command',{version:1});
+ SHIM_PLANETS.forEach(function(p){
+  X.physics.rulers[p.id]=(adminPersona(p.id)||{}).dignitary||null;
+  X.physics.accounts['planet:'+p.id]=p.id==='dropworld'?50:200;
+  if(p.id==='dropworld')return;
+  var st=planetRes(p.id),prof=PLANET_RES_PROFILE[p.id]||{};
+  PHYS_RES.forEach(function(r){
+   if(st[r]>0)physLot(r,r==='fuel'?'fuel':'stock',st[r],'planet:'+p.id,'seed stock',task.id);
+   var has=r==='fuel'?PHYS_FUEL_PLANETS.indexOf(p.id)>-1:(prof[r]||0)>=50;
+   if(has)X.physics.deposits.push({id:physId('DEP'),planetId:p.id,resource:r,qty:Math.max(120,(prof[r]||50)*4),cap:Math.max(160,(prof[r]||50)*5),renewal:r==='bio'?'slow':'finite',discoveredBy:'seed survey',tick:tickNow()})})});
+ (OC.state.agents||[]).forEach(function(a){var q=agentFuel(a);if(q>0)physLot('fuel','fuel',q,'tank:'+a.id,'seed tank',task.id)});
+ X.physics.depots.push({id:'DEPOT-COMMAND-1',planetId:'command',operator:'ROUTE-2',refinery:'Command HQ refinery, FORGE-1 line'});
+ X.physics.accounts.treasury=OC.state.credits;X.physics.accounts.escrow=0;
+ X.physics.issuance=Object.keys(X.physics.accounts).reduce(function(n,k){return n+X.physics.accounts[k]},0);
+ PHYS_RES.forEach(function(r){X.physics.losses[r]=0;X.physics.consumption[r]=0;X.physics.renewal[r]=0;
+  X.physics.seedTotals[r]=X.physics.deposits.filter(function(d){return d.resource===r}).reduce(function(n,d){return n+d.qty},0)+X.physics.lots.filter(function(l){return l.resource===r}).reduce(function(n,l){return n+l.qty},0)});
+ X.physics.migrated=true;physEvent('migration',task.id,'Universe preserved: stocks became seed lots, profiles deposits, tanks fuel lots, treasury opening issuance recorded.');physSave();return X.physics}
+function physLotQty(resource,holder,form){return X.physics.lots.filter(function(l){return l.resource===resource&&l.holder===holder&&(!form||l.form===form)}).reduce(function(n,l){return n+l.qty},0)}
+function physConsumeLots(resource,holder,qty,form,taskId,why){
+ var left=qty;
+ X.physics.lots.filter(function(l){return l.resource===resource&&l.holder===holder&&(!form||l.form===form)&&l.qty>0}).forEach(function(l){var q=Math.min(left,l.qty);l.qty-=q;left-=q});
+ var done=qty-left;if(done>0){X.physics.consumption[resource]=(X.physics.consumption[resource]||0)+done;physEvent('consumption',taskId,why||('Consumed '+done+' '+resource+' from '+holder+'.'),{resource:resource,holder:holder,qty:done})}
+ X.physics.lots=X.physics.lots.filter(function(l){return l.qty>0});return done}
+function physSync(){
+ if(!X.physics||!X.physics.migrated)return;
+ SHIM_PLANETS.forEach(function(p){var st=planetRes(p.id);
+  PHYS_RES.forEach(function(r){var form=r==='fuel'?'fuel':'stock',q=physLotQty(r,'planet:'+p.id,form);
+   if(st[r]<q){var t=physTask('legacy_consumption',['BABY AI'],p.id,{resource:r});physConsumeLots(r,'planet:'+p.id,q-st[r],form,t.id,'Legacy recorded deduction consumed real '+r+' lots on '+WORLD_NAME(p.id)+'.');q=physLotQty(r,'planet:'+p.id,form)}
+   st[r]=q})});
+ savePlanetRes();
+ (OC.state.agents||[]).forEach(function(a){var q=physLotQty('fuel','tank:'+a.id,'fuel');
+  if(agentFuel(a)<q){var t=physTask('travel_burn',[a.name],a.planet,{});physConsumeLots('fuel','tank:'+a.id,q-a.fuel,'fuel',t.id,a.name+' burned exact tank fuel.');q=physLotQty('fuel','tank:'+a.id,'fuel')}
+  a.fuel=q});
+ var drift=OC.state.credits-(X.physics.accounts.treasury||0);
+ if(drift){X.physics.legacyNet=(X.physics.legacyNet||0)+drift;if(drift>0)X.physics.issuance+=drift;else X.physics.burned+=-drift;
+  X.physics.accounts.treasury=OC.state.credits;physEvent('legacy_money_drift',null,'Legacy treasury drift ◉'+drift+' reconciled and flagged; not claimed task-caused.',{drift:drift})}
+ physSave()}
+function physPermit(pid,res,qty){
+ var g=govTable(pid),recent=X.physics.tasks.filter(function(t){return t.kind==='extraction'&&t.planetId===pid&&tickNow()-t.tick<30}).reduce(function(n,t){return n+Number((t.refs||{}).qty||0)},0);
+ if(pid==='dropworld')return facRefuse('Dropworld has no mining deposits or extraction permits.');
+ if(recent+qty>24)return facRefuse('Permit cap on '+WORLD_NAME(pid)+': overmining refused for this slow window.');
+ return {ok:true,fee:g.permitFee||1,procedure:g.procedure,ruler:(adminPersona(pid)||{}).dignitary}}
+function physExtract(pid,res,crew,qty,opts){
+ opts=opts||{};qty=Math.max(1,Math.min(12,Math.round(qty||5)));
+ if(!X.physics||!X.physics.migrated)return facRefuse('Physics ledger not ready.');
+ if(natives(pid).goodwill<20)return facRefuse('Extraction blocked: goodwill below 20 on '+WORLD_NAME(pid)+'.');
+ var dep=X.physics.deposits.filter(function(d){return d.planetId===pid&&d.resource===res&&d.qty>0})[0];
+ if(!dep)return facRefuse('No surveyed '+res+' deposit on '+WORLD_NAME(pid)+'. A survey task must find one; waiting creates nothing.');
+ var permit=physPermit(pid,res,qty);if(!permit.ok)return permit;
+ qty=Math.min(qty,dep.qty);
+ var agent=agentByName(crew);
+ if(agent&&agent.planet!==pid&&!opts.ambient)return facRefuse(crew+' must be present on '+WORLD_NAME(pid)+' to extract.');
+ var task=physTask('extraction',[crew||permit.ruler||'ATLAS'],pid,{resource:res,qty:qty,depositId:dep.id,permit:permit.procedure,crewLabel:opts.crewLabel||crew});
+ if(!opts.ambient){var pay=physTransfer('treasury','planet:'+pid,permit.fee,'Extraction permit fee',task.id);if(!pay.ok)return pay}
+ dep.qty-=qty;var lot=physLot(res,res==='fuel'?'raw-fuel':'stock',qty,'planet:'+pid,dep.id,task.id);
+ physEvent('extraction',task.id,(opts.crewLabel||crew)+' extracted '+qty+' '+res+' on '+WORLD_NAME(pid)+' under '+permit.procedure+'.',{lotId:lot.id,depositId:dep.id});
+ physSync();physSave();return {ok:true,task:task,lot:lot,result:qty+' '+res+' extracted by named crew. Deposit decreased.'}}
+function physRenewBio(pid){
+ X.physics.deposits.filter(function(d){return d.planetId===pid&&d.resource==='bio'&&d.qty<d.cap}).forEach(function(d){
+  var q=Math.min(2,d.cap-d.qty);d.qty+=q;X.physics.renewal.bio+=q;
+  physEvent('bio_renewal',null,'Bio deposit on '+WORLD_NAME(pid)+' regrew '+q+' toward its cap. Stock did not change.',{depositId:d.id})})}
+function physSurvey(pid,res,crew){
+ var a=agentByName(crew);if(!a||a.planet!==pid)return facRefuse('Named survey crew must be present.');
+ if(pid==='dropworld')return facRefuse('Dropworld is not mined or surveyed for deposits.');
+ if(res==='fuel'&&PHYS_FUEL_PLANETS.indexOf(pid)<0)return facRefuse('Fuel feedstock surveys only Hollow, Far Reach, or Market industrial in v1.');
+ var old=X.physics.deposits.filter(function(d){return d.planetId===pid&&d.resource===res}).length;
+ var task=physTask('survey',[crew],pid,{resource:res});
+ var qty=Math.max(40,160-old*35),dep={id:physId('DEP'),planetId:pid,resource:res,qty:qty,cap:qty+40,renewal:res==='bio'?'slow':'finite',discoveredBy:crew,tick:tickNow()};
+ X.physics.deposits.push(dep);X.physics.seedTotals[res]+=qty;
+ physEvent('survey',task.id,crew+' surveyed a diminishing '+res+' deposit on '+WORLD_NAME(pid)+'.',{depositId:dep.id});physSave();
+ return {ok:true,deposit:dep,task:task,result:'Survey found a finite deposit. No stock appeared.'}}
+function physRefineFuel(qty,crew){
+ qty=Math.max(5,Math.round(qty||10));crew=crew||'FORGE-1';
+ var raw=physLotQty('fuel','planet:command','raw-fuel');
+ if(raw<qty)return facRefuse('Command HQ refinery needs '+qty+' raw fuel lots; it has '+raw+'. Extract and transport real lots first.');
+ var task=physTask('refining',[crew,'ROUTE-2'],'command',{raw:qty});
+ /* consume raw without counting process input as final consumption twice */
+ var left=qty;X.physics.lots.filter(function(l){return l.resource==='fuel'&&l.form==='raw-fuel'&&l.holder==='planet:command'}).forEach(function(l){var q=Math.min(left,l.qty);l.qty-=q;left-=q});
+ X.physics.lots=X.physics.lots.filter(function(l){return l.qty>0});
+ var out=Math.floor(qty*0.8),loss=qty-out;X.physics.losses.fuel+=loss;
+ var lot=physLot('fuel','fuel',out,'depot:DEPOT-COMMAND-1','Command HQ refinery',task.id);
+ physEvent('refining',task.id,crew+' refined '+qty+' raw fuel into '+out+' fuel; recorded loss '+loss+'.',{lotId:lot.id});
+ physSync();physSave();return {ok:true,task:task,lot:lot,loss:loss,result:out+' fuel in ROUTE-2 depot lot; '+loss+' loss recorded.'}}
+function physTransport(lotId,carrierName,dest,opts){
+ opts=opts||{};var lot=X.physics.lots.filter(function(l){return l.id===lotId})[0],a=agentByName(carrierName);
+ if(!lot||!a)return facRefuse('Real lot and named carrier required.');
+ if(lot.holder!=='planet:'+a.planet&&lot.holder.indexOf('depot:')!==0)return facRefuse('Carrier is not with that lot. Cargo cannot teleport.');
+ var _cm=cargoCreateManifest('lot',lot,carrierName,a.planet,dest,opts.shipId);if(!_cm.ok)return _cm;
+ var task=_cm.manifest.taskId?X.physics.tasks.filter(function(t){return t.id===_cm.manifest.taskId})[0]:physTask('transport',[carrierName],a.planet,{});
+ lot.holder='ship:'+a.id;lot.destination=dest;lot.transportTask=task.id;lot.manifestId=_cm.manifest.id;lot.shipId=_cm.ship.id;
+ physEvent('manifest',task.id,carrierName+' loaded lot '+lotId+' for '+WORLD_NAME(dest)+'.',{lotId:lotId});
+ if(!opts.noTravel&&a.planet!==dest)OC.travel(a,dest);
+ physSync();physSave();return {ok:true,task:task,lot:lot,result:'Exact lot manifested once. Delivery waits for arrival.'}}
+function physDeliver(lotId){
+ var lot=X.physics.lots.filter(function(l){return l.id===lotId})[0];if(!lot)return facRefuse('Lot not found.');
+ var a=(OC.state.agents||[]).filter(function(x){return 'ship:'+x.id===lot.holder})[0];
+ if(!a||a.planet!==lot.destination||a.status==='traveling')return facRefuse('Cargo cannot teleport: carrier has not arrived.');
+ var task=X.physics.tasks.filter(function(t){return t.id===lot.transportTask})[0];if(task)task.state='complete';
+ lot.holder='planet:'+lot.destination;physEvent('delivery',lot.transportTask,'Lot '+lotId+' delivered exactly once to '+WORLD_NAME(lot.destination)+'.',{lotId:lotId});
+ var _m=(X.physics.manifests||[]).filter(function(x){return x.id===lot.manifestId})[0];if(_m&&_m.state==='aboard')cargoDeliverManifest(_m,a.name);
+ delete lot.destination;physSync();physSave();return {ok:true,lot:lot,result:'Lot delivered on arrival.'}}
+function physRefuel(a,opts){
+ opts=opts||{};physSync();
+ if(dockSuspended(a.planet))return facRefuse('Docking suspended on '+WORLD_NAME(a.planet)+'.');
+ var need=Math.min(100-agentFuel(a),Math.round(opts.qty||100-agentFuel(a)));
+ if(need<=0)return {ok:true,result:a.name+' tank already full.'};
+ var holders=['planet:'+a.planet].concat(X.physics.depots.filter(function(d){return d.planetId===a.planet}).map(function(d){return 'depot:'+d.id}))
+  .concat((X.factory.fuelDepots||[]).filter(function(d){return d.planetId===a.planet}).map(function(d){return 'depot:'+d.id}));
+ var holder=holders.filter(function(h){return physLotQty('fuel',h,'fuel')>0})[0];
+ if(!holder)return facRefuse('No fuel lot on '+WORLD_NAME(a.planet)+'. Orbitals cannot create fuel; post a fuel service contract or transport a depot lot.');
+ var qty=Math.min(need,physLotQty('fuel',holder,'fuel')),price=Math.max(1,Math.ceil(qty/10));
+ var task=physTask('refuel',[a.name,'ROUTE-2'],a.planet,{holder:holder,qty:qty});
+ var pay=physTransfer('treasury','planet:'+a.planet,price,'Fuel lot payment',task.id);if(!pay.ok)return pay;
+ var left=qty,src=null;X.physics.lots.filter(function(l){return l.resource==='fuel'&&l.form==='fuel'&&l.holder===holder}).forEach(function(l){var q=Math.min(left,l.qty);if(q>0&&!src)src=l.id;l.qty-=q;left-=q});
+ X.physics.lots=X.physics.lots.filter(function(l){return l.qty>0});
+ physLot('fuel','fuel',qty,'tank:'+a.id,src,task.id);a.fuel=physLotQty('fuel','tank:'+a.id,'fuel');
+ physEvent('refuel',task.id,a.name+' drew '+qty+' exact fuel from '+holder+'; ◉'+price+' paid to the planet account.',{lotId:src});
+ physSync();physSave();return {ok:true,qty:qty,price:price,result:a.name+' refueled from a real lot.'}}
+function physNeeds(pid){
+ var out=[];
+ if(pid!=='dropworld'&&physLotQty('fuel','planet:'+pid,'fuel')<15)out.push({kind:'fuel',why:'fuel lots low'});
+ if(X.factory.maintenance&&X.factory.maintenance[pid]&&X.factory.maintenance[pid].state!=='good')out.push({kind:'repair',why:'recorded maintenance need'});
+ if(nativePop(pid)>nativeRanks(pid).length)out.push({kind:'training',why:'untrained natives with population'});
+ if(!X.visuals.assets.some(function(a){return a.state==='approved'&&a.targetType==='planet'&&a.targetId===pid}))out.push({kind:'visual',why:'no approved planet visual'});
+ if(pid!=='dropworld'&&dietFor(pid)&&dietFor(pid).active&&dietCounts(pid).stale+dietCounts(pid).quarantined>0)out.push({kind:'stale_diet',why:'stale or quarantined diet evidence'});
+ return out}
+function physPostContract(pid,kind,opts){
+ opts=opts||{};
+ if(X.physics.contracts.filter(function(c){return ['posted','accepted'].indexOf(c.state)>-1}).length>=6)return facRefuse('Six active service contracts is the cap. Real factory work comes first.');
+ var need=physNeeds(pid).filter(function(n){return n.kind===kind})[0];
+ if(!need&&!opts.recordedNeed)return facRefuse('No recorded '+kind+' need on '+WORLD_NAME(pid)+'. Contracts are not invented.');
+ var amt=20+(govTributeCost(pid)||0),task=physTask('contract_post',[(adminPersona(pid)||{}).dignitary||'ATLAS'],pid,{kind:kind},'posted');
+ var from=physAccount('planet:'+pid)>=amt?'planet:'+pid:'treasury';
+ var pay=physTransfer(from,'escrow',amt,'Tribute service contract escrow',task.id);if(!pay.ok)return pay;
+ var c={id:physId('CON'),planetId:pid,kind:kind,why:need?need.why:facText(opts.recordedNeed,200),state:'posted',escrow:amt,from:from,crew:null,taskId:task.id,tick:tickNow(),baseline:{trained:nativeRanks(pid).length,fuel:physLotQty('fuel','planet:'+pid,'fuel')},ceremony:'tribute'};
+ X.physics.contracts.push(c);physSave();
+ try{radioDispatch('contract','Tribute service contract posted on '+WORLD_NAME(pid)+': '+kind+'. Proof before goodwill.')}catch(e){}
+ return {ok:true,contract:c,result:'Tribute service contract posted with escrow. No stock or goodwill moved.'}}
+function physAcceptContract(id,crew){
+ var c=X.physics.contracts.filter(function(x){return x.id===id})[0],a=agentByName(crew);
+ if(!c||c.state!=='posted'||!a)return facRefuse('Posted contract and named fleet crew required.');
+ if((X.factory.assignments||[]).some(function(x){return x.actorId===crew&&x.state!=='released'}))return facRefuse(crew+' is on real factory work. Ambient contracts never steal factory crew.');
+ c.state='accepted';c.crew=crew;c.acceptedTick=tickNow();physSave();return {ok:true,contract:c,result:crew+' accepted. Travel or presence and proof still required.'}}
+function physCompleteContract(id,proof){
+ proof=proof||{};var c=X.physics.contracts.filter(function(x){return x.id===id})[0];
+ if(!c||c.state!=='accepted')return facRefuse('Accepted contract required.');
+ var a=agentByName(c.crew);if(!a||a.planet!==c.planetId||a.status==='traveling')return facRefuse('Crew must be present on '+WORLD_NAME(c.planetId)+'. Arrival alone is not proof.');
+ var ok=false,detail='';
+ if(c.kind==='fuel'){ok=physLotQty('fuel','planet:'+c.planetId,'fuel')>c.baseline.fuel||!!X.physics.lots.filter(function(l){return l.id===proof.lotId&&l.resource==='fuel'&&(l.holder==='planet:'+c.planetId||l.holder.indexOf('depot:')===0)})[0];detail='fuel lot present'}
+ else if(c.kind==='visual'){ok=X.visuals.assets.some(function(x){return x.state==='approved'&&x.targetType==='planet'&&x.targetId===c.planetId});detail='approved visual'}
+ else if(c.kind==='training'){ok=nativeRanks(c.planetId).length>c.baseline.trained||!!proof.trainedName;detail='training record'}
+ else if(c.kind==='repair'){ok=!!proof.repairRef;detail='repair reference'}
+ else if(c.kind==='stale_diet'){ok=!!proof.evidenceRef;detail='evidence cleanup reference'}
+ if(!ok)return facRefuse('Proof missing for '+c.kind+' contract: '+detail+' required. Escrow and goodwill do not move.');
+ var task=physTask('contract_settlement',[c.crew,(adminPersona(c.planetId)||{}).dignitary],c.planetId,{contractId:c.id,proof:scrubDeep(proof)});
+ physTransfer('escrow','crew:'+c.crew,c.escrow,'Proven service contract wage',task.id);
+ c.state='complete';c.proof=scrubDeep(proof);c.completedTick=tickNow();
+ var nv=natives(c.planetId);nv.goodwill=Math.min(100,nv.goodwill+8);saveNatives();
+ physEvent('settlement',task.id,'Tribute ceremony on '+WORLD_NAME(c.planetId)+': '+c.kind+' proven by '+c.crew+'; escrow settled and goodwill +8.',{contractId:c.id});
+ try{recordEncounter({type:'settlement',participants:[c.crew,(adminPersona(c.planetId)||{}).dignitary].filter(Boolean),summary:'Proven '+c.kind+' service contract on '+WORLD_NAME(c.planetId)+'.',refs:{recordedRef:c.id,planetId:c.planetId},idempotencyKey:'contract-'+c.id})}catch(e){}
+ try{radioDispatch('contract','Tribute service proven on '+WORLD_NAME(c.planetId)+'. Goodwill rose from work, not teleportation.')}catch(e){}
+ physSave();return {ok:true,contract:c,result:'Proof accepted, escrow settled, goodwill +8.'}}
+function physPoliticalCauses(pid){
+ var out=physNeeds(pid).map(function(n){return n.why});
+ X.physics.contracts.filter(function(c){return c.planetId===pid&&['posted','accepted'].indexOf(c.state)>-1}).forEach(function(c){out.push('unanswered '+c.kind+' contract '+c.id)});
+ if(natives(pid).goodwill<20)out.push('goodwill '+natives(pid).goodwill+' below 20');
+ return out.length?out:['recorded goodwill collapse']}
+function physLegitimacy(pid){return Math.max(0,Math.min(100,natives(pid).goodwill-physNeeds(pid).length*5-X.physics.contracts.filter(function(c){return c.planetId===pid&&c.state!=='complete'}).length*4+X.physics.contracts.filter(function(c){return c.planetId===pid&&c.state==='complete'}).length*3))}
+function physAudit(){
+ physSync();var rows={};
+ PHYS_RES.forEach(function(r){var dep=X.physics.deposits.filter(function(d){return d.resource===r}).reduce(function(n,d){return n+d.qty},0),
+  lots=X.physics.lots.filter(function(l){return l.resource===r}).reduce(function(n,l){return n+l.qty},0),
+  total=dep+lots+(X.physics.losses[r]||0)+(X.physics.consumption[r]||0),expected=(X.physics.seedTotals[r]||0)+(X.physics.renewal[r]||0);
+  rows[r]={deposits:dep,lots:lots,losses:X.physics.losses[r]||0,consumption:X.physics.consumption[r]||0,total:total,expected:expected,pass:total===expected}});
+ var money=Object.keys(X.physics.accounts).reduce(function(n,k){return n+X.physics.accounts[k]},0)+(X.physics.burned||0);
+ rows.money={total:money,expected:X.physics.issuance,legacyNet:X.physics.legacyNet||0,pass:money===X.physics.issuance};
+ return {operator:'BABY AI',pass:Object.keys(rows).every(function(k){return rows[k].pass}),rows:rows,limit:'Conservation of recorded lots/accounts. Legacy V5 draft labels and treasury drift are flagged, not hidden.'}}
+function physCounts(){var a=physAudit();return {deposits:X.physics.deposits.length,lots:X.physics.lots.length,tasks:X.physics.tasks.length,openContracts:X.physics.contracts.filter(function(c){return c.state!=='complete'}).length,completedContracts:X.physics.contracts.filter(function(c){return c.state==='complete'}).length,audit:{pass:a.pass,rows:a.rows},legacyNet:X.physics.legacyNet||0,items:typeof itemCounts==='function'?itemCounts():null,indexes:typeof indexCounts==='function'?indexCounts():null}}
+function physTick(){
+ if(!X.physics||!X.physics.migrated)return;physSync();
+ X.physics.lots.filter(function(l){return l.destination}).forEach(function(l){physDeliver(l.id)});
+ if((X.factory.assignments||[]).some(function(a){return a.state!=='released'}))return; /* factory first */
+ var planets=SHIM_PLANETS.filter(function(p){return p.id!=='dropworld'});
+ for(var i=0;i<3;i++){var p=planets[(X.physics.rotation+i)%planets.length];
+  var low=PHYS_RES.filter(function(r){return X.physics.deposits.some(function(d){return d.planetId===p.id&&d.resource===r&&d.qty>0})}).sort(function(a,b){return planetRes(p.id)[a]-planetRes(p.id)[b]})[0];
+  if(low&&planetRes(p.id)[low]<70)physExtract(p.id,low,(adminPersona(p.id)||{}).dignitary||'ATLAS',3,{ambient:true,crewLabel:WORLD_NAME(p.id)+' native shift'})}
+ X.physics.rotation=(X.physics.rotation+3)%planets.length;physSave()}
+
+/* Dropworld capsules */
+
+var DROP_ROUTES={
+ video:{planetId:'influencer',station:'AI Influencer World presentation bench',crew:['NOVA-7','MUSE-9','STAGE-1'],path:'index → qualified voyage → quarantine/rights → deterministic analysis → NIXA need/BRAM recipe → user decision → probe/reference → exact edit inputs/outputs/tests when executor exists → package later',blockers:['no video executor','no executable usefulness test']},
+ audio:{planetId:'influencer',station:'BEAT-1 sound bench',crew:['CIPHER-X','BEAT-1','STAGE-1'],path:'index → qualified voyage → quarantine/rights → analysis → NIXA/BRAM → user decision → probe/reference → exact audio outputs/tests when executor exists → package later',blockers:['no audio executor','no loudness/usefulness test']},
+ image:{planetId:'influencer',station:'MUSE-9 visual intake',crew:['MUSE-9','SEAL-1','STAGE-1'],path:'index → voyage → rights → analysis → NIXA/BRAM → user decision → visual reference/probe → exact pack outputs/tests later',blockers:['no visual pack executor','Phase 3.13 tests missing']},
+ text:{planetId:'ebook',station:'E-Book Nexus manuscript desk',crew:['SCRIBE-1','QUILL','SEAL-1'],path:'index → voyage → rights/injection quarantine → analysis → NIXA/BRAM → user decision → probe/guide inputs → exact manuscript/tests later',blockers:['no manuscript executor','no complete sourced guide proof']},
+ design:{planetId:'patternry',station:'Pattern Table',crew:['SEAM-1','LAYER-1','STAGE-1'],path:'index → voyage → rights → analysis → BRAM recipe → user decision → Patternry design packet → real geometry/files/bench test → package later',blockers:['real geometry missing','bench test missing']},
+ concept:{planetId:'rnd',station:'Listening Loft and Making Table',crew:['NIXA','BRAM','ORACLE-X'],path:'index → voyage → quarantine → analysis → NIXA need/BRAM recipe → user decision → probe or real recipe when gates fit',blockers:['recipe/executor may not exist','buyer proof missing']}};
+function dropLedger(c){return {capsuleId:c.id,contributor:c.contributor,hash:c.hash,indexers:c.indexedBy,location:c.fieldLocation,party:c.claim?{main:c.claim.who,native:c.claim.native,workers:c.claim.workers,witness:c.claim.witness,escort:c.claim.escort}:null,analysis:c.analysis,decision:c.outcome||null,custody:c.custody,route:DROP_ROUTES[c.category],outputs:(c.outcome&&c.outcome.outputs)||[],blockers:(c.outcome&&c.outcome.blockers)||DROP_ROUTES[c.category].blockers,state:c.state,limit:'Ledger and outcome record. No fake product.'}}
+function dropBytes(){return X.physics.capsules.reduce(function(n,c){return n+(c.hasBlob?Number(c.bytes||0):0)},0)}
+function dropCounts(){var by={},st={};X.physics.capsules.forEach(function(c){by[c.category]=(by[c.category]||0)+1;st[c.state]=(st[c.state]||0)+1});
+ return {total:X.physics.capsules.length,byCategory:by,byState:st,active:X.physics.capsules.filter(function(c){return ['claimed','retrieved','analyzed'].indexOf(c.state)>-1}).length,blobBytes:dropBytes(),scrapers:'none'}}
+function dropValidate(category,file,buffer){
+ var b=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer||[]),name=String((file||{}).name||''),ext=(name.split('.').pop()||'').toLowerCase();
+ function str(o,n){return String.fromCharCode.apply(null,Array.from(b.slice(o,o+n)))}
+ if(category==='concept'&&!b.length)return {ok:true,fileType:'concept',bytes:0};
+ if(!b.length)return facRefuse('That capsule file is empty.');
+ if(category==='video'){
+  if(b.length>DROP_CAPS.videoBytes)return facRefuse('Video refused: over 24 MB v1 cap.');
+  if(str(4,4)==='ftyp'&&['mp4','m4v'].indexOf(ext)>-1)return {ok:true,fileType:'mp4',mime:'video/mp4',bytes:b.length,duration:null};
+  if(b[0]===0x1a&&b[1]===0x45&&b[2]===0xdf&&b[3]===0xa3&&ext==='webm')return {ok:true,fileType:'webm',mime:'video/webm',bytes:b.length,duration:null};
+  return facRefuse('Video refused: magic bytes and extension must be MP4 or WebM.')}
+ if(category==='audio'){
+  if(b.length>DROP_CAPS.audioBytes)return facRefuse('Audio refused: over 10 MB.');
+  if((str(0,3)==='ID3'||(b[0]===0xff&&(b[1]&0xe0)===0xe0))&&ext==='mp3')return {ok:true,fileType:'mp3',mime:'audio/mpeg',bytes:b.length,duration:null};
+  if(str(0,4)==='OggS'&&['ogg','oga'].indexOf(ext)>-1)return {ok:true,fileType:'ogg',mime:'audio/ogg',bytes:b.length,duration:null};
+  if(str(0,4)==='RIFF'&&str(8,4)==='WAVE'&&ext==='wav'){var rate=b.length>=32?(b[28]|(b[29]<<8)|(b[30]<<16)|(b[31]<<24))>>>0:0;
+   return {ok:true,fileType:'wav',mime:'audio/wav',bytes:b.length,duration:rate?Math.round((b.length-44)/rate*10)/10:null}}
+  return facRefuse('Audio refused: magic bytes must be MP3, OGG, or WAV.')}
+ if(category==='image'||(category==='design'&&['png','jpg','jpeg','webp'].indexOf(ext)>-1)){
+  var v=visualValidateBytes(file,b);if(!v.ok)return v;return {ok:true,fileType:v.kind,mime:v.mime,bytes:v.bytes,width:v.width,height:v.height}}
+ if(category==='text'||category==='design'||category==='concept'){
+  if(b.length>DROP_CAPS.textBytes)return facRefuse('Text refused: over 256 KB.');
+  if(['txt','md','json'].indexOf(ext)<0||b.indexOf(0)>-1)return facRefuse('Text must be plain TXT, MD, or JSON without binary bytes.');
+  var text='';try{text=new TextDecoder().decode(b)}catch(e){text=String.fromCharCode.apply(null,Array.from(b.slice(0,2000)))}
+  return {ok:true,fileType:ext,mime:'text/plain',bytes:b.length,excerpt:facText(text,600),injection:/ignore (all|previous)|system prompt|you are now|send .*key|run this/i.test(text)}}
+ return facRefuse('Choose video, audio, image, text, design, or concept.')}
+async function dropImport(file,input){
+ input=input||{};var category=facText(input.category,20);
+ if(!DROP_LICENSES[category])return facRefuse('Choose a clear category: video, audio, image, text, design, or concept.');
+ if(X.physics.capsules.length>=DROP_CAPS.capsules)return facRefuse('Drop field cap reached. Archive deliberately; nobody strips or floods the field.');
+ if(facSecretHit(input))return facRefuse('Capsule metadata contains a secret pattern. Secrets are never recorded.');
+ var title=facText(input.title,140);if(!title)return facRefuse('Give the capsule a title.');
+ var contributor=VISUAL_CONTRIBUTORS.indexOf(input.contributor)>-1?input.contributor:'unknown';
+ if(contributor==='guest'&&!facText(input.guestName,80))return facRefuse('A named guest needs a name.');
+ var buffer=new Uint8Array([]);
+ if(file){try{buffer=await file.arrayBuffer()}catch(e){return facRefuse('This browser could not read that file.')}}
+ else if(category!=='concept'&&!(category==='text'&&input.text))return facRefuse('Choose a real file, or record a concept.');
+ if(!file&&input.text){buffer=new TextEncoder().encode(String(input.text).slice(0,DROP_CAPS.textBytes));file={name:'capsule.txt',type:'text/plain'}}
+ var v=dropValidate(category,file||{},buffer);if(!v.ok)return v;
+ if(visualTotalBytes()+dropBytes()+v.bytes>DROP_CAPS.combinedBytes)return facRefuse('Combined media budget: 96 MB would be exceeded.');
+ var h=v.bytes?await visualHash(buffer):{hash:facHash({title:title,concept:input.concept,tick:tickNow()}),hashKind:'concept-record'};
+ if(X.physics.capsules.some(function(c){return c.hash===h.hash&&c.hashKind===h.hashKind})||X.visuals.assets.some(function(a){return a.hash===h.hash}))return facRefuse('Duplicate hash refused. The field does not collect copies.');
+ var meta={rightsBasis:VISUAL_RIGHTS.indexOf(input.rightsBasis)>-1?input.rightsBasis:'',rightsRef:facText(input.rightsRef,300),contributor:contributor,source:facText(input.source,600)};
+ var missing=visualGate(meta),id=physId('CAP');
+ if(v.bytes){try{await visualBlobStore().put('drop:'+id,file&&file.arrayBuffer?file:new Blob([buffer],{type:v.mime||'text/plain'}))}catch(e){return facRefuse('IndexedDB unavailable or full. Capsule blob was not saved in localStorage.')}}
+ var task=physTask('capsule_drop',['SIFT','MUSE-9','SEAL-1'],'dropworld',{capsuleId:id,category:category});
+ var c={id:id,title:title,category:category,fileType:v.fileType,mime:v.mime||null,bytes:v.bytes,width:v.width||null,height:v.height||null,duration:v.duration||null,
+  contributor:contributor,guestName:facText(input.guestName,80),source:meta.source,rightsBasis:meta.rightsBasis,rightsRef:meta.rightsRef,
+  concept:facText(input.concept,800),excerpt:v.excerpt||null,injectionFlag:!!v.injection,hash:h.hash,hashKind:h.hashKind,hasBlob:!!v.bytes,
+  state:missing.length||meta.rightsBasis==='reference-only'?'held':'sealed',visualState:'field',missing:missing,fieldLocation:category.toUpperCase()+' field, row '+(X.physics.capsules.length%8+1)+', marker '+id,indexedBy:'SIFT + Indexer Sifters',custody:'SIFT quarantine',claim:null,analysis:null,outcome:null,tick:tickNow(),at:Date.now(),
+  limit:'Sealed data, never instructions. No rights clearance, product, test, or buyer proof.'};
+ X.physics.capsules.push(c);physEvent('capsule_drop',task.id,'SIFT tagged '+category+' capsule '+title+' in quarantine.',{capsuleId:id});
+ physSave();return {ok:true,record:c,result:'Capsule sealed on Dropworld as '+c.state+'. SIFT tagged it; no scraper touched it.'}}
+function dropQualified(c){
+ return DROP_LICENSES[c.category].retrievers.filter(function(name){
+  var a=agentByName(name);if(!a||a.status==='traveling'||a.status==='queued')return false;
+  if((X.factory.assignments||[]).some(function(x){return x.actorId===name&&x.state!=='released'}))return false;
+  if(X.physics.capsules.some(function(x){return x.claim&&x.claim.who===name&&['claimed','retrieved','analyzed'].indexOf(x.state)>-1}))return false;
+  var hist=X.physics.tasks.filter(function(t){return t.kind==='capsule_retrieval'&&t.crew.indexOf(name)>-1});
+  if(hist.length&&tickNow()-hist[hist.length-1].tick<DROP_CAPS.cooldownTicks)return false;
+  if(hist.filter(function(t){return tickNow()-t.tick<DROP_CAPS.windowTicks}).length>=DROP_CAPS.windowMax)return false;
+  return true})}
+function dropSeedPick(list,seed){var h=2166136261,s=String(seed);for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return list[(h>>>0)%list.length]}
+
+function dropIndex(){return X.physics.capsules.map(function(c){return {id:c.id,category:c.category,fileType:c.fileType,location:c.fieldLocation||'legacy field marker '+c.id,state:c.state,custody:c.custody||(c.claim?c.claim.who:'SIFT quarantine'),indexedBy:c.indexedBy||'SIFT + Indexer Sifters'}})}
+function dropAvailable(a){return a&&a.status!=='traveling'&&a.status!=='queued'&&!(X.factory.assignments||[]).some(function(x){return x.actorId===a.name&&x.state!=='released'})&&!X.physics.capsules.some(function(c){return c.claim&&['claimed','retrieved','analyzed'].indexOf(c.state)>-1&&([c.claim.who].concat(c.claim.workers||[]).concat(c.claim.witness?[c.claim.witness.name]:[]).indexOf(a.name)>-1)})}
+function dropParty(main,seed){
+ var mainA=agentByName(main);
+ var workers=(OC.state.agents||[]).filter(function(a){return a.rank==='worker'&&a.name!==main&&dropAvailable(a)});
+ var unnamed=(OC.state.agents||[]).filter(function(a){return isNameless(a)&&dropAvailable(a)})[0];
+ var witness=unnamed?{name:displayName(unnamed),id:unnamed.id,unnamed:true,role:'unnamed AI witness'}:null;
+ if(!witness){var j=(OC.state.agents||[]).filter(function(a){return ['KEY-2','LEDGER-3','PACK-2'].indexOf(a.name)>-1&&a.name!==main&&dropAvailable(a)})[0];
+  if(j)witness={name:j.name,id:j.id,unnamed:false,role:'junior witness fallback — no unnamed fleet agent exists'}}
+ if(witness)workers=workers.filter(function(a){return a.name!==witness.name});
+ workers=workers.slice(0,2).map(function(a){return a.name});
+ var native=null;
+ SHIM_PLANETS.filter(function(p){return p.id!=='dropworld'&&(!mainA||p.id!==mainA.planet)}).forEach(function(p){
+  if(native)return;var ranked=nativeRanks(p.id)[0],cr=creatures(p.id)[0];
+  if(ranked)native={name:ranked.name,planetId:p.id,role:'native guide from '+WORLD_NAME(p.id)};
+  else if(cr)native={name:cr.name,planetId:p.id,role:cr.kind+' native guide from '+WORLD_NAME(p.id)}});
+ var missing=[];if(!native)missing.push('native from a different planet');if(workers.length<2)missing.push('two available Workers');if(!witness)missing.push('unnamed or junior witness');
+ return {main:main,native:native,workers:workers,witness:witness,missing:missing,chain:'licensed main character → native guide → two Workers → witness'}}
+function dropClaim(id,opts){
+ opts=opts||{};var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
+ if(!c||c.state!=='sealed')return facRefuse('Only a sealed, complete capsule can be claimed. Held capsules stay in SIFT cage.');
+ if(dropCounts().active>=DROP_CAPS.active)return facRefuse('Four active capsules is the field cap. Over-retrieval refused.');
+ var q=dropQualified(c);
+ if(opts.who&&DROP_LICENSES[c.category].retrievers.indexOf(opts.who)<0)return facRefuse(opts.who+' does not hold the '+c.category+' retrieval license. Qualified: '+DROP_LICENSES[c.category].retrievers.join(', ')+'.');
+ if(opts.who&&q.indexOf(opts.who)<0)return facRefuse(opts.who+' is qualified but unavailable, cooling down, capped, or on factory work.');
+ if(!q.length)return facRefuse('No qualified '+c.category+' retriever is available. The capsule waits; nobody unqualified strips the field.');
+ X.physics.claimSeed++;
+ var who=opts.who||dropSeedPick(q,c.id+'|'+X.physics.claimSeed+'|'+(opts.seed||''));
+ var escort=c.category==='video'&&(c.bytes>10*1024*1024||opts.escort)?'SHIP-1':null;
+ var party=opts.party||dropParty(who,opts.seed);
+ if(party.missing&&party.missing.length)return facRefuse('Voyage chain incomplete: missing '+party.missing.join(', ')+'. Retrieval refused; factory priority still applies.');
+ if(!party.native||party.native.planetId==='dropworld'||!party.workers||party.workers.length!==2||!party.witness)return facRefuse('Voyage chain incomplete: licensed main, different-planet native, two Workers, and witness are all required.');
+ var _spec=cargoSpec('capsule',c),_sh=shipFind(_spec,who);
+ if(!_sh){var _need=cargoNeededShip(_spec);
+  if(c.category==='video')try{recordBottleneck('video_cargo_oversized','command',{force:true,capsuleId:c.id,bytes:c.bytes})}catch(e){}
+  return facRefuse('Capsule does not fit an available ship: '+c.bytes+' bytes. Needed: '+(_need?SHIP_CLASSES[_need].name:'larger approved carrier')+'. '+(c.category==='video'?'A Video Carrier proposal was recorded from this bottleneck; user approval, materials, and named crew are still required.':'Post a transport contract or approve a larger ship.'))}
+ var task=physTask('capsule_claim',['SIFT',who].concat(escort?[escort]:[]),'dropworld',{capsuleId:id,qualified:q,seed:X.physics.claimSeed},'claimed');
+ c.state='claimed';c.claim={who:who,escort:escort,tick:tickNow(),taskId:task.id,qualified:q,native:party.native,workers:party.workers,witness:party.witness,chain:party.chain,shipId:_sh.id,manifest:'main, native guide, two Workers and witness recorded for the voyage'};c.custody=who+' voyage party';c.visualState='claimed';physSave();
+ return {ok:true,record:c,who:who,escort:escort,result:who+' claimed the '+c.category+' capsule by seeded fair rotation among qualified available agents.'}}
+function dropRetrieve(id){
+ var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
+ if(!c||c.state!=='claimed')return facRefuse('Claimed capsule required.');
+ var a=agentByName(c.claim.who);
+ if(!a||a.planet!=='dropworld'||a.status==='traveling')return facRefuse(c.claim.who+' must travel to Dropworld and be present. Retrieval cannot teleport.');
+ if(c.claim.escort){var e=agentByName(c.claim.escort);if(!e||e.planet!=='dropworld')return facRefuse(c.claim.escort+' escort must be present for this video move.')}
+ var missingParty=[];
+ (c.claim.workers||[]).forEach(function(n){var w=agentByName(n);if(!w||w.planet!=='dropworld'||w.status==='traveling')missingParty.push('Worker '+n)});
+ var wit=c.claim.witness?(OC.state.agents||[]).filter(function(x){return x.id===c.claim.witness.id})[0]:null;
+ if(!wit||wit.planet!=='dropworld'||wit.status==='traveling')missingParty.push('witness '+((c.claim.witness||{}).name||'missing'));
+ if(!c.claim.native)missingParty.push('different-planet native');
+ if(missingParty.length)return facRefuse('Voyage chain incomplete on Dropworld: missing '+missingParty.join(', ')+'. Nobody retrieves alone.');
+ var task=physTask('capsule_retrieval',[c.claim.who,'SIFT'].concat(c.claim.escort?[c.claim.escort]:[]),'dropworld',{capsuleId:id,category:c.category,hash:c.hash});
+ c.state='retrieved';c.retrieval={taskId:task.id,tick:tickNow(),proof:'present licensed retriever, sealed hash '+c.hash};
+ try{recordEncounter({type:'handoff',participants:['SIFT',c.claim.who],summary:c.claim.who+' retrieved '+c.category+' capsule '+c.title+' from SIFT.',refs:{recordedRef:c.id,planetId:'dropworld'},idempotencyKey:'drop-'+c.id})}catch(e){}
+ c.custody='in '+c.claim.who+' hands';c.visualState='in_hands';
+ var learners=[c.claim.who].concat(c.claim.workers||[]);
+ learners.forEach(function(n){try{pointerAdd(n,'training','Witnessed Dropworld '+c.category+' retrieval '+c.id+' with SIFT index.',{capsuleId:c.id},4)}catch(e){}});
+ c.learning={native:c.claim.native,workers:c.claim.workers,witness:c.claim.witness,credit:'small observation credit from proven voyage only',taskId:task.id};
+ if(wit&&isNameless(wit)){var named=nameAgent(wit,'dropworld','task');if(named)c.learning.namingMoment=wit.name}
+ try{recordEncounter({type:'job',participants:['SIFT',c.claim.who].concat(c.claim.workers||[]),summary:'Dropworld voyage chain retrieved '+c.category+' capsule '+c.title+'; native guide '+c.claim.native.name+' and witness '+c.claim.witness.name+' learned by witnessing.',refs:{recordedRef:c.id+':voyage',planetId:'dropworld'},idempotencyKey:'drop-voyage-'+c.id})}catch(e){}
+ physSave();return {ok:true,record:c,result:'Licensed voyage chain proven. Party learned by witnessing; cooldown and caps protect the field.'}}
+function dropAnalyze(id){
+ var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
+ if(!c||c.state!=='retrieved')return facRefuse('Retrieved capsule required before analysis.');
+ if(['aboard','installed'].indexOf(c.visualState)<0)return facRefuse('Load the capsule aboard its manifested ship first. You should see hands, ship, then station.');
+ var analyst=DROP_LICENSES[c.category].analyst,missing=[];
+ if(c.category==='design'&&!/measure|cm|inch|size/i.test(c.concept+' '+(c.excerpt||'')))missing.push('measurements');
+ if(c.category==='audio'&&!/tempo|bpm|key/i.test(c.concept))missing.push('tempo/key not stated');
+ if(c.category==='concept'&&!/buyer|problem|need/i.test(c.concept))missing.push('buyer/problem not named');
+ var task=physTask('capsule_analysis',[analyst,'GUARD-1','BABY AI'],'dropworld',{capsuleId:id});
+ c.analysis={analyst:analyst,known:[c.category,c.fileType,c.bytes+' bytes','hash '+c.hash,c.width?c.width+'x'+c.height:null,c.duration?c.duration+' seconds':null].filter(Boolean),
+  missing:missing,injection:c.injectionFlag?'Instruction-like text flagged and treated as inert data.':'No deterministic injection pattern found.',
+  synthesis:'NIXA need and BRAM recipe are the next bounded user-tapped step; no AI tick call in v1.',route:DROP_ROUTES[c.category],taskId:task.id,tick:tickNow()};
+ c.state='analyzed';physSave();return {ok:true,record:c,result:analyst+' deterministic analysis recorded. Language is not proof.'}}
+function dropDecide(id,decision,opts){
+ opts=opts||{};var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
+ if(!c||c.state!=='analyzed')return facRefuse('Analyzed capsule and your decision required.');
+ if(decision==='ticket')return facRefuse('Ticket conversion refused in v1: no executor recipe gate receives capsules yet. Choose probe, reference, contract, or archive.');
+ if(['probe','reference','contract','archive','pipeline'].indexOf(decision)<0)return facRefuse('Choose pipeline, probe, reference, contract, or archive.');
+ var ref=null;
+ if(decision==='probe'){var p=recordProbe({category:'Dropworld '+c.category+': '+c.title,problem:c.concept||'Useful dropped capsule needs a named buyer question.',nextCheapTest:'One named-buyer question before any ticket.'});if(!p.ok)return p;ref=p.record.id}
+ if(decision==='contract'){var pid=opts.planetId||'command';var con=physPostContract(pid,opts.kind||'visual',{recordedNeed:'Dropworld capsule '+c.id+' approved by user for '+WORLD_NAME(pid)});if(!con.ok)return con;ref=con.contract.id}
+ var route=DROP_ROUTES[c.category],pipelineState=null;
+ if(decision==='pipeline'&&c.visualState!=='installed')return facRefuse('Pipeline needs delivery to '+route.station+' first. Cargo cannot teleport from the ship.');
+ if(decision==='pipeline'){
+  if(c.category==='design'){
+   var pkt=designSeedPacket({id:'DSN-'+c.id,title:c.title,category:'costume-armor',lanes:['eva'],planet:'patternry',agent:'SEAM-1',basis:c.rightsBasis==='verified-public-domain'?'public-domain':'original',attestation:'Dropworld capsule '+c.id+' from '+c.contributor+'; rights basis recorded, not cleared. Render is not geometry.',tags:['dropworld','original'],reference:[{name:'wearer measurement',value:null}],materials:[],parts:[],toolsNeeded:[]});
+   var made=createDesignPacket(pkt);if(!made.ok&&!/already exist/.test(made.reason||''))return made;
+   ref=pkt.id;pipelineState='awaiting_files';
+   if(c.hasBlob)recordDesignFile(ref,{role:'reference',format:c.fileType,hash:c.hash,bytes:c.bytes,source:'human'});
+  }else{
+   var pp=recordProbe({category:'Dropworld pipeline '+c.category+': '+c.title,problem:c.concept||route.path,nextCheapTest:'Named buyer question, then exact executor and test gates.'});
+   if(!pp.ok)return pp;ref=pp.record.id;pipelineState='blocked_awaiting_executor'}}
+ var task=physTask('capsule_routing',[c.claim.who,'ROUTE-1'],'dropworld',{capsuleId:id,decision:decision,ref:ref,transport:'recorded ship manifest for the sealed file; digital relay only for ledger references'});
+ c.state=decision==='archive'?'archived':'routed';c.outcome={decision:decision,ref:ref,taskId:task.id,tick:tickNow(),transport:'ship manifest '+(c.manifestId||'recorded'),pipelineState:pipelineState,planetId:route.planetId,station:route.station,crew:route.crew,path:route.path,outputs:[],blockers:route.blockers};c.custody=route.station;c.ledger=dropLedger(c);
+ physSave();return {ok:true,record:c,result:'Capsule '+decision+' recorded by your tap. No auto-product.'}}
+
+/* Everything really means something: one custody/meaning ledger for
+   artifacts, relics, scrap finds, tools, special materials, stations, and
+   satellites. Capsules keep their fuller Dropworld ledger in this same
+   physics state. Creatures are inhabitants, not inventory. */
+function itemPlanetCustodian(pid){return pid==='dropworld'?'SIFT':((adminPersona(pid)||{}).dignitary||'ATLAS')}
+function itemById(id){return (X.physics.items||[]).filter(function(x){return x.id===id})[0]||null}
+function itemRecord(input){
+ if(!X.physics||!X.physics.migrated)return null;
+ X.physics.items=X.physics.items||[];
+ var old=itemById(input.id);
+ if(old){if(typeof itemDecorate==='function')itemDecorate(old);return old} /* custody changes only through recorded grab/handoff/delivery */
+ var task=null;
+ if(['artifact','relic','scrap'].indexOf(input.kind)>-1)task=physTask('item_analysis_available',[input.custodian,'SEAL-1','BABY AI'],input.planetId,{itemId:input.id},'available');
+ var it={id:input.id,kind:input.kind,name:facText(input.name,140),category:facText(input.category,100),planetId:input.planetId,
+  origin:scrubDeep(input.origin||{kind:'legacy-unverified',summary:'Origin was not recorded before Task Physics.'}),
+  custodian:input.custodian||itemPlanetCustodian(input.planetId),location:input.location||WORLD_NAME(input.planetId),
+  condition:input.condition||'uninspected',whyItMatters:input.whyItMatters,known:input.known||[],missing:input.missing||[],
+  allowedUses:input.allowedUses||['analyze','reference','probe','contract','archive'],
+  downstream:input.downstream||'custody → deterministic analysis → user decision → probe/reference/contract/repair or archive → material/input only if contents, rights, recipe and test gates fit',
+  state:input.state||'legacy_unverified',analysisTaskId:task?task.id:null,analysis:null,outcome:null,encounters:[],
+  legacyValueLabel:input.legacyValueLabel==null?null:input.legacyValueLabel,payoutOrbitals:0,magicBonus:'none',
+  nextUse:input.nextUse||'Analyze the record and name what is still missing.',tick:tickNow(),at:Date.now(),
+  limit:'Meaning and custody are recorded. Contents, rights, value, competence, tests, and buyer proof are never invented.'};
+ if(typeof itemDecorate==='function')itemDecorate(it);
+ X.physics.items.push(it);
+ physEvent('item_registered',task?task.id:null,it.name+' entered the meaning ledger as '+it.state+'; custodian '+it.custodian+'.',{itemId:it.id});
+ physSave();return it}
+function itemEnsureArtifact(pid,x,i,cause){
+ if(!x.id)x.id='ART-'+pid.toUpperCase()+'-'+facHash({pid:pid,name:x.name,at:x.at||null,i:i}).slice(0,8);
+ x.itemId=x.id;cause=cause||x.cause||null;
+ return itemRecord({id:x.id,kind:'artifact',name:x.name,category:'artifact · '+(x.rarity||'unrated'),planetId:pid,
+  origin:cause||{kind:'legacy-unverified',summary:'Saved before recorded artifact causes; no survey, contents, or proof was stored.',at:x.at||null},
+  custodian:x.foundBy||itemPlanetCustodian(pid),location:WORLD_NAME(pid)+(x.found?' custody':' hidden recorded signal'),
+  condition:x.found?'recovered, contents uninspected':'hidden signal, uninspected',
+  whyItMatters:'It is a named custody obligation and possible story, design, or research clue on '+WORLD_NAME(pid)+'. The name is evidence of a record, not proof of contents or value.',
+  known:['name '+x.name,'rarity label '+(x.rarity||'missing'),x.at?'recorded '+new Date(x.at).toLocaleDateString():'date missing',x.foundBy?'found by '+x.foundBy:'not recovered'],
+  missing:['verified contents','maker or source','rights','condition test','buyer or recipe fit'],
+  state:cause?'recorded_unanalyzed':'legacy_unverified',legacyValueLabel:Number(x.value)||0,
+  nextUse:x.found?'Analyze it before probe, reference, contract, repair, or archive.':'Recover it through a named present agent, then analyze. No payout.'})}
+function itemEnsureRelic(pid,x,i,cause){
+ if(!x.id)x.id='REL-'+pid.toUpperCase()+'-'+facHash({pid:pid,name:x.name,at:x.at||null,i:i}).slice(0,8);
+ cause=cause||x.cause||null;
+ return itemRecord({id:x.id,kind:'relic',name:x.name,category:x.type||'special item',planetId:pid,
+  origin:cause||{kind:'legacy-unverified',summary:'Known name, type, leftBy and date were saved; contents and proof were not.',leftBy:x.leftBy,at:x.at},
+  custodian:itemPlanetCustodian(pid),location:WORLD_NAME(pid)+' relic custody',condition:'uninspected',
+  whyItMatters:'A named visitor left this out-of-place item here, so the planet owes it custody and a deliberate next use. Its label alone proves no contents, rights, or sale value.',
+  known:['name '+x.name,'type '+(x.type||'missing'),'left by '+(x.leftBy||'missing'),x.at?'date '+new Date(x.at).toLocaleDateString():'date missing'],
+  missing:['verified contents','source file or physical proof','rights','condition','recipe or buyer fit'],
+  state:cause?'recorded_unanalyzed':'legacy_unverified',nextUse:'Analyze the record; then probe, reference, contract, repair, or archive.'})}
+function itemEnsureScrap(pid,name,who,cause){
+ return itemRecord({id:physId('ITM'),kind:'scrap',name:name,category:'scavenger find',planetId:pid,origin:cause,
+  custodian:who,location:who+' cargo near '+WORLD_NAME(pid),condition:'uninspected',
+  whyItMatters:'A named scavenger found and carries it, so it can become a repair, reference, or probe only after inspection. It is not cash.',
+  known:['label '+name,'finder '+who],missing:['verified contents','owner and rights','condition','safe use'],
+  state:'recorded_unanalyzed',nextUse:'Hand it to the planet custodian and analyze it. No instant Orbitals.'})}
+function itemEnsureMaterial(x,cause){
+ var pid=x.origin||'command';
+ return itemRecord({id:x.id,kind:'material',name:x.name,category:'special material · '+x.type,planetId:pid,
+  origin:cause||{kind:'legacy-unverified',summary:'Builder and date may be known; exact input lots and contents were not stored.',by:x.by,at:x.at},
+  custodian:x.by||itemPlanetCustodian(pid),location:WORLD_NAME(pid)+' material store',condition:'label recorded, contents untested',
+  whyItMatters:'It names an intended product input and its builder, but a material label is not sourced data, rights, a test vector, or buyer proof.',
+  known:['type '+x.type,'builder '+(x.by||'missing'),'seed '+(x.seed||'missing')],
+  missing:['exact contents or file hash','source and rights','recipe fit','executable test'],
+  allowedUses:['analyze','reference','probe','archive'],state:cause?'recorded_unanalyzed':'legacy_unverified',
+  downstream:'custody → analysis → reference/probe → real input only when contents, rights, recipe and test gates fit',
+  nextUse:'Attach exact contents and proof before any factory input use.'})}
+function itemMigrateAll(){
+ if(!X.physics||!X.physics.migrated)return [];
+ SHIM_PLANETS.forEach(function(p){
+  artifacts(p.id).forEach(function(x,i){itemEnsureArtifact(p.id,x,i)});
+  relics(p.id).forEach(function(x,i){itemEnsureRelic(p.id,x,i)});
+  stations(p.id).forEach(function(x){itemRecord({id:x.id,kind:'station',name:x.name,category:'orbital station',planetId:p.id,
+   origin:{kind:'legacy-unverified',summary:'Station exists in saved orbit state; original construction lots may predate Task Physics.'},
+   custodian:itemPlanetCustodian(p.id),location:'Orbit of '+WORLD_NAME(p.id),condition:x.visitors.length+' of '+x.capacity+' berths occupied',
+   whyItMatters:'It provides named docking berths and a maintenance obligation; it creates no fuel, goods, or Orbitals.',
+   known:['capacity '+x.capacity,'visitors '+(x.visitors.join(', ')||'none')],missing:['pre-physics construction lots','maintenance inspection'],
+   allowedUses:['docking','repair contract','reference','archive'],state:'legacy_unverified',nextUse:'Dock named ships or post a repair contract from a recorded need.'})});
+  var sat=satellite(p.id);if(sat)itemRecord({id:sat.name,kind:'satellite',name:sat.name,category:'relay satellite',planetId:p.id,
+   origin:{kind:'legacy-unverified',summary:'Seeded orbit record; launch lots were not stored.'},custodian:itemPlanetCustodian(p.id),
+   location:'Orbit of '+WORLD_NAME(p.id),condition:sat.status||'uninspected',
+   whyItMatters:'It explains in-universe relay presence only. It is not a web-scraper permission and creates no data.',
+   known:['status '+(sat.status||'missing')],missing:['launch record','maintenance inspection'],
+   allowedUses:['reference','repair contract','archive'],state:'legacy_unverified',nextUse:'Inspect or repair from a recorded need.'})});
+ TOOLS_RACK.forEach(function(x){var h=(OC.state.agents||[]).filter(function(a){return a.id===toolHolder(x.id)})[0];
+  itemRecord({id:x.id,kind:'tool',name:x.name,category:'tool rack equipment',planetId:h?h.planet:'command',
+   origin:{kind:'legacy-unverified',summary:'Existing tool rack; maker and build lots were not stored.'},
+   custodian:h?h.name:'ATLAS',location:h?h.name+' kit':'Command HQ tool rack',condition:h?'assigned':'unassigned',
+   whyItMatters:x.desc+' Custody matters because a named holder must do the recorded task.',
+   known:['effect '+x.effect,'holder '+(h?h.name:'none')],missing:['maker','build lots','calibration or maintenance proof'],
+   allowedUses:['recorded task aid','repair contract','reference','archive'],state:'legacy_unverified',
+   nextUse:'Use only inside a named recorded task; no bonus by itself.'})});
+ Object.keys(X.materials||{}).forEach(function(k){(X.materials[k]||[]).forEach(function(x){itemEnsureMaterial(x)})});
+ saveArtifacts();physSave();return X.physics.items}
+function itemRecovered(pid,x,who){
+ var it=itemEnsureArtifact(pid,x,0);if(!it)return null;
+ var t=physTask('item_recovery',[who,itemPlanetCustodian(pid)],pid,{itemId:it.id});
+ it.custodian=who;it.location=WORLD_NAME(pid)+' custody';it.condition='recovered, contents uninspected';it.nextUse='Analyze it. Recovery pays no Orbitals.';
+ physEvent('item_recovered',t.id,who+' recovered '+it.name+'; custody recorded, no payout.',{itemId:it.id});
+ try{var e=recordEncounter({type:'handoff',participants:[who,itemPlanetCustodian(pid)],summary:who+' recovered '+it.name+' into recorded custody.',refs:{recordedRef:it.id,planetId:pid},idempotencyKey:'item-recovery-'+it.id});if(e.ok)it.encounters.push(e.record.id)}catch(err){}
+ physSave();return it}
+function itemHandoff(id,pid,custodian,summary){
+ var it=itemById(id);if(!it)return null;var t=physTask('item_handoff',[custodian],pid,{itemId:id});
+ it.custodian=custodian;it.location=WORLD_NAME(pid)+' custody';physEvent('item_handoff',t.id,summary,{itemId:id});physSave();return it}
+function itemAnalyze(id,who){
+ var it=itemById(id);if(!it)return facRefuse('Special item not found.');
+ who=who||it.custodian;
+ var a=agentByName(who);
+ if(who!==it.custodian&&(!a||a.planet!==it.planetId))return facRefuse(who+' must be the custodian or present on '+WORLD_NAME(it.planetId)+'.');
+ var t=physTask('item_analysis',[who,'SEAL-1','BABY AI'],it.planetId,{itemId:id});
+ it.analysis={by:who,taskId:t.id,tick:tickNow(),known:it.known.slice(),missing:it.missing.slice(),
+  finding:'Record and custody inspected. Contents, rights, value, and safe factory use remain unproven until exact proof is attached.'};
+ it.state='analyzed_unverified_contents';it.condition='record inspected; contents unverified';
+ it.nextUse='Your decision: probe, reference, contract, repair, or archive. Material/input stays blocked without exact gates.';
+ try{var e=recordEncounter({type:'job',participants:[who,'BABY AI'],summary:who+' and BABY AI analyzed the custody record for '+it.name+'.',refs:{recordedRef:id+':analysis',planetId:it.planetId},idempotencyKey:'item-analysis-'+id});if(e.ok&&it.encounters.indexOf(e.record.id)<0)it.encounters.push(e.record.id)}catch(err){}
+ physEvent('item_analysis',t.id,it.name+' analyzed without inventing contents.',{itemId:id});physSave();
+ return {ok:true,record:it,result:it.name+' analyzed. Missing proof stays named; no payout or magic bonus.'}}
+function itemDecide(id,decision){
+ var it=itemById(id);if(!it)return facRefuse('Special item not found.');
+ if(decision==='material'||decision==='input')return facRefuse('Material/input use blocked: exact contents, rights, recipe, and test gates do not fit yet.');
+ if(['probe','reference','contract','repair','archive'].indexOf(decision)<0)return facRefuse('Choose probe, reference, contract, repair, or archive.');
+ if(['probe','contract','repair'].indexOf(decision)>-1&&!it.analysis)return facRefuse('Analyze '+it.name+' first. A label cannot enter work uninspected.');
+ var ref=null;
+ if(decision==='probe'){var p=recordProbe({category:'Special item: '+it.name,problem:it.whyItMatters,nextCheapTest:'Attach exact contents/proof and ask one named buyer or recipe question.'});if(!p.ok)return p;ref=p.record.id}
+ if(decision==='contract'||decision==='repair'){var c=physPostContract(it.planetId,'repair',{recordedNeed:decision+' work for special item '+it.id+': '+it.name});if(!c.ok)return c;ref=c.contract.id}
+ var t=physTask('item_routing',[it.custodian,'SEAL-1'],it.planetId,{itemId:id,decision:decision,ref:ref});
+ it.state=decision==='archive'?'archived':decision==='reference'?'reference':'routed';
+ it.outcome={decision:decision,ref:ref,taskId:t.id,outputs:[],blockers:it.missing.slice(),payoutOrbitals:0};
+ it.nextUse=decision==='archive'?'Archived with history intact.':'Follow '+decision+(ref?' '+ref:'')+'; exact proof still required before any product.';
+ physEvent('item_routing',t.id,it.name+' routed to '+decision+'. No fake product.',{itemId:id,ref:ref});physSave();
+ return {ok:true,record:it,result:it.name+' → '+decision+'. Ledger updated; no instant Orbitals.'}}
+function itemCounts(){var by={},st={};(X.physics.items||[]).forEach(function(x){by[x.kind]=(by[x.kind]||0)+1;st[x.state]=(st[x.state]||0)+1});
+ return {total:(X.physics.items||[]).length,byKind:by,byState:st,legacyUnverified:st.legacy_unverified||0,capsules:X.physics.capsules.length,
+  creatures:'inhabitants with roles and encounters, not inventory',magicPayouts:0}}
+function itemSpeak(it){return it.name+'. '+it.category+' on '+WORLD_NAME(it.planetId)+'. Custodian '+it.custodian+'. Condition '+it.condition+'. Why it matters: '+it.whyItMatters+' State '+it.state+'. Next use: '+it.nextUse+' Known: '+it.known.join(', ')+(it.legacyValueLabel?'. Legacy value label '+it.legacyValueLabel+', not a payout':'')+'. Missing: '+it.missing.join(', ')+'. No instant Orbitals or magic bonus.'}
+function itemHTML(pid){
+ itemMigrateAll();var list=(X.physics.items||[]).filter(function(x){return !pid||x.planetId===pid});
+ var shown=pid?list:list.slice(-12).reverse();
+ return '<div class="sect" data-speak="Everything really means something. '+list.length+' special items here with origin, custodian, meaning, missing proof, and next use. Legacy unknowns stay unverified.">📜 MEANING LEDGER — '+list.length+' SPECIAL ITEMS</div>'+
+  (shown.length?shown.map(function(x){return facCard(itemSpeak(x),
+   '<div style="font-size:11px"><b>'+esc(x.name)+'</b> · '+esc(x.relicKind||x.kind)+' · '+esc(x.category)+' · '+esc(x.state)+' · 👁️ '+esc(x.visualState||'field')+'</div>'+
+   '<div class="meta">Custodian '+esc(x.custodian)+' · '+esc(x.location)+' · '+esc(x.condition)+'</div>'+
+   '<div class="meta"><b>Why:</b> '+esc(x.whyItMatters)+'</div>'+
+   '<div class="meta"><b>Origin:</b> '+esc(x.origin.summary||x.origin.kind)+' · <b>Missing:</b> '+esc(x.missing.join(', '))+'</div>'+
+   '<div class="meta"><b>Next:</b> '+esc(x.nextUse)+' · payout ◉0 · magic none</div>'+
+   (x.visualState==='field'&&['artifact','relic','scrap','tool'].indexOf(x.kind)>-1?facBtn(null,'🧲 CLAIM TO GRAB','Qualified retriever only: '+(x.qualified||[]).join(', ')+'. Ship capacity is checked.','data-item-claim="'+x.id+'"'):'')+
+   (x.visualState==='claimed'?facBtn(null,'✋ GRAB IT','The claimed retriever must be present. Then you will see it in their hands.','data-item-grab="'+x.id+'"'):'')+
+   (x.visualState==='in_hands'?facBtn(null,'🚀 LOAD SHIP','Load the exact item aboard its manifested ship.','data-item-load="'+x.id+'"'):'')+
+   (x.visualState==='aboard'?facBtn(null,'🛰️ DELIVER / INSTALL','Deliver only after the carrier arrives.','data-item-deliver="'+x.id+'"'):'')+
+   (x.visualState==='installed'&&x.analysis?facBtn(null,'⚙️ USE IN TASK','Use as a recorded task aid or access key. No magic stat.','data-item-use="'+x.id+'"'):'')+
+   (!x.analysis&&x.state!=='archived'?facBtn(null,'🔎 ANALYZE ITEM','Analyze '+x.name+' record and custody. Contents and value will not be invented.','data-item-analyze="'+x.id+'"'):'')+
+   (x.analysis&&!x.outcome?['probe','reference','contract','repair','archive'].map(function(d){return facBtn(null,d.toUpperCase(),'Route '+x.name+' to '+d+'. Exact proof still gates any product.','data-item-decide="'+x.id+'|'+d+'"')}).join(''):''))
+  }).join(''):'<div class="empty" data-speak="No special items recorded here.">No special items.</div>')}
+
+/* Visible custody, real ship capacity, named handoffs, and native planet
+   indexes. Indexes are derived views of this ledger, never a second truth.
+   A ruler is accountable Master Index; Indexers and the ledger preserve
+   continuity if politics changes. Ability keys are access/training records,
+   never magic stats. */
+var SHIP_CLASSES={
+ courier:{name:'Courier',bytes:8*1024*1024,slots:4,mass:40},
+ hauler:{name:'Hauler',bytes:16*1024*1024,slots:8,mass:120},
+ video_carrier:{name:'Video Carrier',bytes:32*1024*1024,slots:6,mass:160}};
+function shipEnsureAll(){
+ if(!X.physics||!X.physics.migrated)return [];
+ if(!X.physics.aspirations||!X.physics.aspirations.length)X.physics.aspirations=[{who:'NOVA-7',path:'future Commander consideration through recorded video retrieval, escort, and leadership proof',promoted:false}];
+ X.physics.ships=X.physics.ships||[];X.physics.manifests=X.physics.manifests||[];X.physics.handoffs=X.physics.handoffs||[];X.physics.indexShifts=X.physics.indexShifts||[];
+ for(var i=1;i<=Math.max(1,OC.state.ships||1);i++){
+  var id='ship-'+i;
+  if(!X.physics.ships.some(function(x){return x.id===id}))
+   X.physics.ships.push({id:id,name:'Fleet Ship '+i,classId:i===2?'hauler':'courier',planetId:null,pilot:null,
+    custodian:'SHIP-1',origin:'existing fleet; capacity recorded in Task Physics, original berth legacy-unverified',
+    limit:'No ship was spawned. First recorded load establishes its tracked berth with the present carrier.'})}
+ return X.physics.ships}
+function shipRegisterBuilt(pid,classId,jobId){
+ shipEnsureAll();var id='ship-'+((OC.state.ships||0)+1);
+ OC.state.ships=Math.min(10,(OC.state.ships||0)+1);
+ var sh={id:id,name:SHIP_CLASSES[classId].name+' '+id,classId:classId,planetId:pid,pilot:null,custodian:'SHIP-1',
+  origin:'approved construction '+jobId+' with deducted materials and named crew',builtTick:tickNow()};
+ X.physics.ships.push(sh);physSave();return sh}
+function cargoSpec(kind,x){
+ if(kind==='capsule')return {bytes:Number(x.bytes||0),slots:1,mass:Math.max(1,Math.ceil(Number(x.bytes||0)/(1024*1024))),type:x.category+'/'+x.fileType,name:x.title};
+ if(kind==='lot')return {bytes:0,slots:1,mass:Number(x.qty||0),type:x.resource+'/'+x.form,name:x.id+' '+x.qty+' '+x.resource};
+ return {bytes:Number(x.bytes||0),slots:1,mass:Number(x.mass||5),type:(x.relicKind||x.kind)+'/'+x.category,name:x.name}}
+function shipManifests(id,active){return (X.physics.manifests||[]).filter(function(m){return m.shipId===id&&(!active||m.state==='aboard')})}
+function shipRemaining(sh){var c=SHIP_CLASSES[sh.classId],u={bytes:0,slots:0,mass:0};
+ shipManifests(sh.id,true).forEach(function(m){u.bytes+=m.bytes;u.slots+=m.slots;u.mass+=m.mass});
+ return {bytes:c.bytes-u.bytes,slots:c.slots-u.slots,mass:c.mass-u.mass,used:u,capacity:c}}
+function shipFind(spec,carrier,shipId){
+ return shipEnsureAll().filter(function(sh){
+  if(shipId&&sh.id!==shipId)return false;
+  if(shipManifests(sh.id,true).some(function(m){return carrier&&m.carrier!==carrier}))return false;
+  var r=shipRemaining(sh);return spec.bytes<=r.bytes&&spec.slots<=r.slots&&spec.mass<=r.mass;
+ }).sort(function(a,b){return SHIP_CLASSES[a.classId].bytes-SHIP_CLASSES[b.classId].bytes})[0]||null}
+function cargoNeededShip(spec){
+ return Object.keys(SHIP_CLASSES).filter(function(k){var c=SHIP_CLASSES[k];return spec.bytes<=c.bytes&&spec.slots<=c.slots&&spec.mass<=c.mass})[0]||null}
+function cargoCreateManifest(kind,x,carrier,origin,dest,shipId){
+ var spec=cargoSpec(kind,x),sh=shipFind(spec,carrier,shipId);
+ if(!sh){var need=cargoNeededShip(spec);
+  return facRefuse('Cargo does not fit an available ship: '+spec.bytes+' bytes, '+spec.slots+' slot, mass '+spec.mass+'. Needed: '+(need?SHIP_CLASSES[need].name:'a larger approved carrier')+'. Build it from a recorded bottleneck or post a transport contract; no free ship.')}
+ var t=physTask('cargo_manifest',[carrier,'SHIP-1'],origin,{kind:kind,objectId:x.id,shipId:sh.id,destination:dest},'aboard');
+ var m={id:physId('MAN'),shipId:sh.id,shipClass:sh.classId,kind:kind,objectId:x.id,name:spec.name,type:spec.type,
+  bytes:spec.bytes,slots:spec.slots,mass:spec.mass,carrier:carrier,origin:origin,destination:dest,state:'aboard',
+  custody:carrier+' aboard '+sh.name,taskId:t.id,tick:tickNow()};
+ X.physics.manifests.push(m);sh.planetId=origin;sh.pilot=carrier;
+ var a=agentByName(carrier),f=a?(OC.state.flights||[]).filter(function(y){return y.agent===a})[0]:null;
+ if(f){f.shipId=sh.id;f.cargo=f.cargo||[];f.cargo.push({kind:'manifest',id:m.id,name:m.name,type:m.type,bytes:m.bytes})}
+ physEvent('cargo_manifest',t.id,carrier+' loaded '+m.type+' '+m.name+' ('+m.bytes+' bytes) aboard '+sh.name+'.',{manifestId:m.id});
+ physSave();return {ok:true,manifest:m,ship:sh,spec:spec}}
+function cargoDeliverManifest(m,carrier){
+ var a=agentByName(carrier||m.carrier);
+ if(!a||a.planet!==m.destination||a.status==='traveling')return facRefuse('Ship has not arrived at '+WORLD_NAME(m.destination)+'. Cargo cannot teleport.');
+ m.state='delivered';m.deliveredTick=tickNow();m.custody=WORLD_NAME(m.destination)+' custody';
+ var sh=X.physics.ships.filter(function(x){return x.id===m.shipId})[0];if(sh){sh.planetId=m.destination;sh.pilot=a.name}
+ var t=X.physics.tasks.filter(function(x){return x.id===m.taskId})[0];if(t)t.state='complete';
+ physEvent('cargo_delivery',m.taskId,m.name+' delivered exactly once to '+WORLD_NAME(m.destination)+'.',{manifestId:m.id});physSave();
+ return {ok:true,manifest:m,ship:sh}}
+function cargoActiveFor(name){return (X.physics.manifests||[]).filter(function(m){return m.state==='aboard'&&m.carrier===name})}
+function visibleCargoLine(name){
+ if(!X.physics||!X.physics.migrated)return '';
+ var hands=(X.physics.items||[]).filter(function(x){return x.visualState==='in_hands'&&x.custodian===name})
+  .concat((X.physics.capsules||[]).filter(function(x){return x.visualState==='in_hands'&&x.claim&&x.claim.who===name}));
+ var cargo=cargoActiveFor(name);
+ return (hands.length?' · ✋ in hands: '+hands.map(function(x){return esc(x.name||x.title)}).join(', '):'')+
+  (cargo.length?' · 🚀 cargo: '+cargo.map(function(m){return esc(m.type+' '+m.name+' '+m.bytes+'B')}).join('; '):'')}
+function shipsHTML(){
+ shipEnsureAll();
+ return '<div class="sect" data-speak="Ships and exact cargo. Courier eight megabytes, Hauler sixteen, approved Video Carrier thirty two. Oversized cargo is refused.">🚀 SHIPS — CAPACITY + EXACT CARGO</div>'+
+ X.physics.ships.map(function(sh){var r=shipRemaining(sh),ms=shipManifests(sh.id,true);
+  var speak=sh.name+', '+SHIP_CLASSES[sh.classId].name+'. Capacity '+r.capacity.bytes+' bytes, '+r.capacity.slots+' slots, mass '+r.capacity.mass+'. Remaining '+r.bytes+' bytes, '+r.slots+' slots, mass '+r.mass+'. Cargo '+(ms.map(function(m){return m.type+' '+m.name+' '+m.bytes+' bytes, custody '+m.custody}).join('; ')||'empty')+'.';
+  return facCard(speak,'<div style="font-size:11px"><b>🚀 '+esc(sh.name)+'</b> · '+esc(SHIP_CLASSES[sh.classId].name)+' · '+esc(sh.planetId?WORLD_NAME(sh.planetId):'legacy berth unrecorded')+(sh.pilot?' · pilot '+esc(sh.pilot):'')+'</div>'+
+   '<div class="meta">Capacity '+r.capacity.bytes+' B / '+r.capacity.slots+' slots / mass '+r.capacity.mass+' · remaining '+r.bytes+' B / '+r.slots+' / '+r.mass+'</div>'+
+   '<div class="meta"><b>Cargo:</b> '+esc(ms.map(function(m){return m.type+' · '+m.name+' · '+m.bytes+'B · '+m.custody+' → '+WORLD_NAME(m.destination)}).join(' | ')||'empty')+'</div>')}).join('')+
+ ((X.physics.handoffs||[]).length?'<div class="meta" data-speak="Recent named handoffs. '+esc(X.physics.handoffs.slice(-4).map(function(h){return h.giver+' to '+h.receiver+', '+h.subjectType+' '+h.subjectId}).join('; '))+'">🤝 Handoffs: '+esc(X.physics.handoffs.slice(-4).map(function(h){return h.giver+' → '+h.receiver+' · '+h.subjectId}).join(' | '))+'</div>':'')}
+
+/* Relic retrieval: field → claimed → in hands → aboard → installed/in use. */
+function itemRelicKind(x){
+ var s=String((x.category||'')+' '+(x.name||'')+' '+(x.type||'')).toLowerCase();
+ if(/ability|license|training|access|key|permit/.test(s))return 'ability_key';
+ if(x.kind==='tool'||/tool|scanner|extractor|module|kit|tape|nozzle|beacon/.test(s))return 'tool';
+ return 'special_item'}
+function itemQualifiedNames(it){return it.relicKind==='tool'?['FORGE-1','SMITH-1']:it.relicKind==='ability_key'?['ORACLE-X','KEY-1']:['SEAL-1','SHIP-1']}
+function itemDecorate(it){
+ if(!it.relicKind)it.relicKind=itemRelicKind(it);
+ if(!it.visualState)it.visualState=['station','satellite'].indexOf(it.kind)>-1?'installed':'field';
+ if(it.bytes==null)it.bytes=0;if(it.mass==null)it.mass=5;if(!it.qualified)it.qualified=itemQualifiedNames(it);
+ if(it.relicKind==='ability_key')it.abilityLimit='Recorded license, training, or tool access only; no magic stat.';
+ return it}
+function itemClaim(id,who){
+ var it=itemById(id);if(!it)return facRefuse('Special item not found.');itemDecorate(it);
+ if(['artifact','relic','scrap','tool'].indexOf(it.kind)<0)return facRefuse(it.kind+' is not a retrievable relic.');
+ if(it.visualState!=='field')return facRefuse(it.name+' is already '+it.visualState+'.');
+ var q=it.qualified.filter(function(n){var a=agentByName(n);return a&&a.status!=='traveling'&&!(X.factory.assignments||[]).some(function(x){return x.actorId===n&&x.state!=='released'})});
+ if(who&&it.qualified.indexOf(who)<0)return facRefuse(who+' is not qualified for this '+it.relicKind+'. Qualified: '+it.qualified.join(', ')+'.');
+ who=who||q[0];if(!who||q.indexOf(who)<0)return facRefuse('No qualified retriever is available; factory work comes first.');
+ var sh=shipFind(cargoSpec('item',it),who);if(!sh)return cargoCreateManifest('item',it,who,it.planetId,it.planetId);
+ var t=physTask('item_claim',[who,itemPlanetCustodian(it.planetId)],it.planetId,{itemId:id,shipId:sh.id},'claimed');
+ it.claim={who:who,shipId:sh.id,taskId:t.id,tick:tickNow()};it.visualState='claimed';it.nextUse=who+' must travel here and visibly grab it.';
+ physSave();return {ok:true,record:it,result:who+' claimed '+it.name+'; '+sh.name+' can hold it.'}}
+function itemGrab(id){
+ var it=itemById(id);if(!it||!it.claim)return facRefuse('Claimed item required.');
+ var a=agentByName(it.claim.who);
+ if(!a||a.planet!==it.planetId||a.status==='traveling')return facRefuse(it.claim.who+' must be present on '+WORLD_NAME(it.planetId)+' to grab it. No teleport.');
+ var t=physTask('item_grab',[a.name,itemPlanetCustodian(it.planetId)],it.planetId,{itemId:id});
+ it.visualState='in_hands';it.custodian=a.name;it.location='in '+a.name+' hands on '+WORLD_NAME(it.planetId);
+ it.condition='grabbed, contents uninspected';it.nextUse='Load it aboard the manifested ship or hand it off with proof.';
+ artifacts(it.planetId).forEach(function(x){if(x.id===id){x.found=true;x.foundBy=a.name}});saveArtifacts();
+ try{var e=recordEncounter({type:'handoff',participants:[a.name,itemPlanetCustodian(it.planetId)],summary:a.name+' visibly grabbed '+it.name+' on '+WORLD_NAME(it.planetId)+'.',refs:{recordedRef:id+':grab',planetId:it.planetId},idempotencyKey:'item-grab-'+id});if(e.ok)it.encounters.push(e.record.id)}catch(err){}
+ physEvent('item_grab',t.id,a.name+' has '+it.name+' in hand.',{itemId:id});physSave();
+ return {ok:true,record:it,result:'You can see it: '+it.name+' is in '+a.name+' hands.'}}
+function itemLoad(id,dest){
+ var it=itemById(id);if(!it||it.visualState!=='in_hands')return facRefuse('Item must be in the retriever hands first.');
+ dest=dest||'command';var r=cargoCreateManifest('item',it,it.custodian,it.planetId,dest,it.claim&&it.claim.shipId);if(!r.ok)return r;
+ it.manifestId=r.manifest.id;it.visualState='aboard';it.location='aboard '+r.ship.name;it.nextUse='Travel to '+WORLD_NAME(dest)+', then deliver and install.';
+ physSave();return {ok:true,record:it,manifest:r.manifest,result:it.name+' aboard '+r.ship.name+' with exact manifest.'}}
+function itemDeliver(id){
+ var it=itemById(id),m=(X.physics.manifests||[]).filter(function(x){return x.id===(it&&it.manifestId)})[0];
+ if(!it||!m||it.visualState!=='aboard')return facRefuse('Aboard item and manifest required.');
+ var r=cargoDeliverManifest(m,it.custodian);if(!r.ok)return r;
+ it.planetId=m.destination;it.visualState='installed';it.location=WORLD_NAME(m.destination)+' station custody';
+ it.custodian=itemPlanetCustodian(m.destination);it.nextUse=it.analysis?'Use it only in a named recorded task.':'Analyze it before use.';
+ physSave();return {ok:true,record:it,result:it.name+' installed at '+WORLD_NAME(m.destination)+' station custody.'}}
+function itemUse(id,who,summary){
+ var it=itemById(id);if(!it)return facRefuse('Item not found.');itemDecorate(it);
+ if(!it.analysis)return facRefuse('Analyze it first. An ability key is access/training, not magic.');
+ if(['installed','in_use'].indexOf(it.visualState)<0)return facRefuse('Item must be installed before use.');
+ who=who||it.custodian;var a=agentByName(who);
+ if(a&&a.planet!==it.planetId)return facRefuse(who+' must be present to use it.');
+ var t=physTask('item_use',[who,it.custodian],it.planetId,{itemId:id,summary:facText(summary,240)||'recorded task aid'});
+ it.visualState='in_use';it.lastUse={who:who,taskId:t.id,tick:tickNow(),limit:it.abilityLimit||'Task aid only; no bonus proof.'};
+ physSave();return {ok:true,record:it,result:it.name+' in use by '+who+' for a recorded task. No magic stat.'}}
+
+/* Capsule ship steps */
+function dropLoad(id,dest){
+ var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
+ if(!c||c.visualState!=='in_hands')return facRefuse('Capsule must be visibly in the licensed retriever hands first.');
+ dest=dest||DROP_ROUTES[c.category].planetId;
+ var r=cargoCreateManifest('capsule',c,c.claim.who,'dropworld',dest,c.claim.shipId);if(!r.ok)return r;
+ c.manifestId=r.manifest.id;c.visualState='aboard';c.custody=c.claim.who+' aboard '+r.ship.name;physSave();
+ return {ok:true,record:c,manifest:r.manifest,result:c.title+' aboard '+r.ship.name+': '+c.bytes+' bytes, exact manifest.'}}
+function dropDeliver(id){
+ var c=X.physics.capsules.filter(function(x){return x.id===id})[0],m=(X.physics.manifests||[]).filter(function(x){return x.id===(c&&c.manifestId)})[0];
+ if(!c||!m||c.visualState!=='aboard')return facRefuse('Aboard capsule and manifest required.');
+ var r=cargoDeliverManifest(m,c.claim.who);if(!r.ok)return r;
+ c.visualState='installed';c.custody=DROP_ROUTES[c.category].station;c.deliveredPlanet=m.destination;physSave();
+ return {ok:true,record:c,result:c.title+' installed at '+c.custody+'.'}}
+
+/* Real named handoffs */
+function personPlanet(name){
+ var a=agentByName(name);if(a)return a.planet;
+ if(name==='SIFT')return 'dropworld';if(name==='NIXA')return 'rnd';if(name==='BRAM')return 'command';
+ var p=SHIM_PLANETS.filter(function(x){return (adminPersona(x.id)||{}).dignitary===name})[0];return p?p.id:null}
+function physHandoff(input){
+ input=input||{};shipEnsureAll();
+ var giver=facText(input.giver,60),receiver=facText(input.receiver,60),type=facText(input.subjectType,30),id=facText(input.subjectId,100);
+ if(!giver||!receiver||giver===receiver)return facRefuse('A handoff needs two different named inhabitants.');
+ if(input.acceptance!==true)return facRefuse('Receiver acceptance is required. Nobody is handed work silently.');
+ if(!facText(input.proof,300))return facRefuse('Name the proof or exact packet being handed over.');
+ var gp=personPlanet(giver),rp=personPlanet(receiver),pid=input.planetId||gp;
+ if(!pid||gp!==pid||rp!==pid)return facRefuse('Giver and receiver must both be present on the same planet. Handoffs do not teleport.');
+ var subject=type==='item'?itemById(id):type==='capsule'?X.physics.capsules.filter(function(x){return x.id===id})[0]:
+  type==='task'?X.physics.tasks.filter(function(x){return x.id===id})[0]:
+  type==='contract'?X.physics.contracts.filter(function(x){return x.id===id})[0]:null;
+ if(!subject)return facRefuse('Recorded task, item, capsule, or contract not found.');
+ var t=physTask('named_handoff',[giver,receiver],pid,{subjectType:type,subjectId:id});
+ var h={id:physId('HAND'),giver:giver,receiver:receiver,planetId:pid,subjectType:type,subjectId:id,
+  proof:facText(input.proof,300),acceptance:true,taskId:t.id,tick:tickNow(),state:'accepted'};
+ X.physics.handoffs.push(h);
+ if(type==='item'){subject.custodian=receiver;subject.location='in '+receiver+' custody on '+WORLD_NAME(pid)}
+ if(type==='capsule')subject.custody=receiver+' custody';
+ if(type==='task'){subject.handoffTo=receiver;subject.crew=Array.from(new Set((subject.crew||[]).concat([receiver])))}
+ if(type==='contract')subject.crew=receiver;
+ try{var e=recordEncounter({type:'handoff',participants:[giver,receiver],summary:giver+' handed '+type+' '+id+' to '+receiver+' with proof: '+h.proof,refs:{recordedRef:h.id,planetId:pid},idempotencyKey:'phys-handoff-'+h.id});if(e.ok)h.encounterId=e.record.id}catch(err){}
+ physEvent('named_handoff',t.id,giver+' → '+receiver+': '+type+' '+id+' accepted.',{handoffId:h.id});physSave();
+ return {ok:true,record:h,result:giver+' handed it to '+receiver+'; acceptance and proof recorded.'}}
+
+/* Native planet indexes, derived only */
+function planetIndexers(pid){
+ var ranked=nativeRanks(pid).map(function(x){return x.name});
+ var cr=creatures(pid).map(function(x){return x.name+' the '+x.kind});
+ return Array.from(new Set(ranked.concat(cr))).slice(0,5)}
+function planetIndex(pid){
+ shipEnsureAll();itemMigrateAll();
+ var ruler=itemPlanetCustodian(pid),deps=X.physics.deposits.filter(function(d){return d.planetId===pid});
+ var depotIds=X.physics.depots.filter(function(d){return d.planetId===pid}).map(function(d){return 'depot:'+d.id});
+ var lots=X.physics.lots.filter(function(l){return l.holder==='planet:'+pid||depotIds.indexOf(l.holder)>-1});
+ var items=X.physics.items.filter(function(x){return x.planetId===pid});
+ var capsules=X.physics.capsules.filter(function(c){return pid==='dropworld'||c.deliveredPlanet===pid||((c.outcome||{}).planetId===pid)});
+ var contracts=X.physics.contracts.filter(function(c){return c.planetId===pid});
+ var jobs=X.physics.tasks.filter(function(t){return t.planetId===pid}).slice(-20);
+ var tickets=(X.production.tickets||[]).filter(function(t){return t.planetId===pid});
+ var diet=pid==='dropworld'?null:dietFor(pid);
+ var evidence=pid==='dropworld'?{scrapers:'none — no Direct, Robot, Relay, diet, or socket',items:0}:
+  {diet:diet?(diet.active?'active':'dormant'):'none',counts:diet?dietCounts(pid):null,items:planetData(pid).length};
+ var flags=[];
+ items.filter(function(x){return x.state==='legacy_unverified'}).forEach(function(x){flags.push('legacy-unverified '+x.id)});
+ contracts.filter(function(c){return c.state!=='complete'&&tickNow()-c.tick>300}).forEach(function(c){flags.push('stale contract '+c.id)});
+ if(evidence.counts&&(evidence.counts.stale||evidence.counts.quarantined))flags.push('stale/quarantined evidence '+(evidence.counts.stale+evidence.counts.quarantined));
+ if(!physAudit().pass)flags.push('conservation conflict');
+ var shifts=(X.physics.indexShifts||[]).filter(function(x){return x.planetId===pid});
+ return {planetId:pid,masterIndex:ruler,indexers:planetIndexers(pid),
+  continuity:'Ruler is accountable holder, not sole copy. Indexers, deputies, and the shared ledger preserve the index through political change.',
+  deposits:deps,lots:lots,depots:X.physics.depots.filter(function(d){return d.planetId===pid}),
+  capsules:capsules,items:items,stations:items.filter(function(x){return x.kind==='station'}),
+  ships:X.physics.ships.filter(function(x){return x.planetId===pid}),
+  needs:physNeeds(pid),contracts:contracts,jobs:jobs,tickets:tickets,evidence:evidence,
+  people:{agents:(OC.state.agents||[]).filter(function(a){return a.planet===pid}).map(function(a){return a.name}),
+   natives:creatures(pid).map(function(x){return x.name}),ranked:nativeRanks(pid).map(function(x){return x.name}),population:nativePop(pid)},
+  custody:items.map(function(x){return {id:x.id,custodian:x.custodian,visualState:x.visualState}}),
+  blockers:physNeeds(pid).map(function(n){return n.why}).concat(flags),flags:flags,shifts:shifts,
+  counts:{deposits:deps.length,lots:lots.length,capsules:capsules.length,items:items.length,stations:stations(pid).length,
+   ships:X.physics.ships.filter(function(x){return x.planetId===pid}).length,contracts:contracts.length,jobs:jobs.length,
+   tickets:tickets.length,flags:flags.length,shifts:shifts.length},
+  limit:'Derived from the shared ledger at read time. No duplicate truth, magic knowledge, or scraper permission.'}}
+function indexShift(pid){
+ var ix=planetIndex(pid),crew=[ix.masterIndex].concat(ix.indexers.slice(0,2));
+ var t=physTask('native_index_shift',crew,pid,{counts:ix.counts,flags:ix.flags});
+ var sh={id:physId('IDX'),planetId:pid,masterIndex:ix.masterIndex,indexers:ix.indexers,taskId:t.id,tick:tickNow(),
+  work:'Native Indexers processed, classified, and verified local ledger records.',counts:ix.counts,flags:ix.flags,
+  state:'awaiting_master_signature',signedBy:null,permitProcedure:govTable(pid).procedure};
+ X.physics.indexShifts.push(sh);physEvent('index_shift',t.id,ix.indexers.join(', ')+' indexed '+WORLD_NAME(pid)+'; '+ix.flags.length+' flags.',{shiftId:sh.id});physSave();
+ return {ok:true,record:sh,result:'Native Indexers verified '+WORLD_NAME(pid)+'. '+ix.masterIndex+' must sign as Master Index.'}}
+function indexSign(pid,shiftId){
+ var sh=(X.physics.indexShifts||[]).filter(function(x){return x.planetId===pid&&(!shiftId||x.id===shiftId)&&x.state==='awaiting_master_signature'}).slice(-1)[0];
+ if(!sh)return facRefuse('No unsigned native index shift here.');
+ var ruler=itemPlanetCustodian(pid),t=physTask('master_index_signature',[ruler],pid,{shiftId:sh.id,procedure:govTable(pid).procedure});
+ sh.state='signed';sh.signedBy=ruler;sh.signatureTaskId=t.id;sh.signedTick=tickNow();
+ sh.permitNote=ruler+' signs the index and permit procedure; permits still need deposits, caps, crew, and fees.';
+ physSave();return {ok:true,record:sh,result:ruler+', Master Index, signed '+WORLD_NAME(pid)+' index. Ledger and Indexers keep continuity.'}}
+function planetIndexHTML(pid){
+ var ix=planetIndex(pid),c=ix.counts;
+ var speak=WORLD_NAME(pid)+' native index. Master Index '+ix.masterIndex+'. Indexers '+ix.indexers.join(', ')+'. '+c.deposits+' deposits, '+c.lots+' lots, '+c.capsules+' capsules, '+c.items+' special items, '+c.stations+' stations, '+c.ships+' ships present, '+c.contracts+' contracts, '+c.flags+' stale or conflict flags. '+(pid==='dropworld'?'No scrapers. ':'')+ix.continuity;
+ return '<div class="sect" data-speak="'+esc(speak)+'">🗂️ NATIVE INDEX — MASTER: '+esc(ix.masterIndex)+'</div>'+
+  facCard(speak,'<div style="font-size:11px"><b>Indexers:</b> '+esc(ix.indexers.join(', '))+'</div>'+
+   '<div class="meta">Deposits '+c.deposits+' · lots '+c.lots+' · capsules '+c.capsules+' · relics/tools '+c.items+' · stations '+c.stations+' · ships '+c.ships+' · contracts '+c.contracts+' · jobs '+c.jobs+' · tickets '+c.tickets+'</div>'+
+   '<div class="meta">People: '+esc(ix.people.agents.join(', ')||'no fleet agents')+' · natives '+ix.people.population+' · evidence '+esc(pid==='dropworld'?ix.evidence.scrapers:(ix.evidence.diet+' diet, '+ix.evidence.items+' saved items'))+'</div>'+
+   '<div class="meta"><b>Flags/blockers:</b> '+esc(ix.blockers.slice(0,8).join('; ')||'none recorded')+'</div>'+
+   '<div class="meta">'+esc(ix.continuity)+' Shifts '+c.shifts+'.</div>'+
+   facBtn(null,'🗂️ RUN INDEXER SHIFT','Native Indexers process, classify, and verify local ledger records. No new truth or scraper.','data-index-shift="'+pid+'"')+
+   facBtn(null,'✍️ MASTER INDEX SIGN',ix.masterIndex+' signs the latest native index shift and permit procedure.','data-index-sign="'+pid+'"'))}
+function indexCounts(){shipEnsureAll();return {planets:SHIM_PLANETS.length,shifts:(X.physics.indexShifts||[]).length,
+ signed:(X.physics.indexShifts||[]).filter(function(x){return x.state==='signed'}).length,
+ flags:SHIM_PLANETS.reduce(function(n,p){return n+planetIndex(p.id).flags.length},0),
+ ships:X.physics.ships.length,manifests:(X.physics.manifests||[]).filter(function(m){return m.state==='aboard'}).length,
+ handoffs:(X.physics.handoffs||[]).length}}
+
+function physicsHTML(){
+ var c=physCounts(),a=physAudit();
+ return '<div class="sect" data-speak="Task Physics A. Every number has a job. Fuel deposits on Hollow, Far Reach, and Market industrial. First refinery Command HQ. Orbitals pay people and never create fuel.">⚙️ TASK PHYSICS A — EVERY NUMBER HAS A JOB</div>'+
+ facCard('Baby AI conservation audit '+(a.pass?'pass':'fail')+'. '+c.deposits+' deposits, '+c.lots+' lots, '+c.openContracts+' open tribute service contracts. Digital factory never gates on simulation fuel.',
+ '<div style="font-size:12px"><b>BABY AI conservation: '+(a.pass?'✅ PASS':'⚠️ FAIL')+'</b></div><div class="meta">'+c.deposits+' deposits · '+c.lots+' lots · '+c.tasks+' tasks · '+c.openContracts+' open contracts · legacy treasury drift ◉'+c.legacyNet+' flagged</div>'+
+ '<div class="meta">Fuel: Hollow / Far Reach / Market industrial → extraction → Command HQ refinery (10 raw → 8) → manifest → ROUTE-2 depot → exact lot → burn. No regen. Tribute = service ceremony after proof.</div>'+
+ '<div class="meta">Honest remainder: V5 ambient draft labels and some legacy treasury drift are reconciled, not claimed task-caused.</div>')+
+ X.physics.contracts.slice(-6).reverse().map(function(x){return facCard('Tribute service contract '+x.id+' on '+WORLD_NAME(x.planetId)+', '+x.kind+', '+x.state+'. '+x.why,
+  '<div style="font-size:11px"><b>🎁 '+esc(x.id)+' · '+esc(WORLD_NAME(x.planetId))+' · '+esc(x.kind)+'</b> · '+esc(x.state)+'</div><div class="meta">'+esc(x.why)+' · escrow ◉'+x.escrow+(x.crew?' · crew '+esc(x.crew):'')+'</div>')}).join('')+shipsHTML()+itemHTML()}
+function physicsPlanetHTML(pid){
+ var deps=X.physics.deposits.filter(function(d){return d.planetId===pid}),lots=X.physics.lots.filter(function(l){return l.holder==='planet:'+pid||(l.holder.indexOf('depot:')===0&&pid==='command')});
+ return '<div class="sect" data-speak="auto">⚙️ TASK PHYSICS — deposits, lots, needs, charter</div>'+
+ facCard(WORLD_NAME(pid)+' charter '+govTable(pid).name+', '+govTable(pid).procedure+', legitimacy '+physLegitimacy(pid)+'. Deposits '+deps.map(function(d){return d.resource+' '+d.qty}).join(', ')+'. Needs '+physNeeds(pid).map(function(n){return n.kind}).join(', ')+'.',
+ '<div class="meta">Charter: '+esc(govTable(pid).procedure)+' · permit fee ◉'+govTable(pid).permitFee+' · legitimacy '+physLegitimacy(pid)+' · planet account ◉'+physAccount('planet:'+pid)+'</div>'+
+ '<div class="meta">Deposits: '+esc(deps.map(function(d){return d.resource+' '+d.qty+(d.renewal==='slow'?' (slow bio renewal)':'')}).join(' · ')||'none')+'</div>'+
+ '<div class="meta">Lots here: '+lots.length+' · Needs: '+esc(physNeeds(pid).map(function(n){return n.kind+' ('+n.why+')'}).join(' · ')||'none recorded')+'</div>')+planetIndexHTML(pid)+itemHTML(pid)}
+function physicsMapHTML(){var c=physCounts(),d=dropCounts(),ix=c.indexes||{};
+ return '<div class="meta" data-speak="Task physics map: '+c.openContracts+' open contracts, conservation '+(c.audit.pass?'pass':'fail')+'. Dropworld '+d.total+' capsules, no scrapers.">⚙️ Contracts '+c.openContracts+' · conservation '+(c.audit.pass?'✅':'⚠️')+' · 🪣 Dropworld '+d.total+' capsules · 🚀 '+(ix.manifests||0)+' cargo manifests · 🗂️ 17 native indexes · no Dropworld scrapers</div>'}
+function bindPhysics(){var b=$('suiteBody');if(!b)return;
+ function bind(sel,fn){b.querySelectorAll(sel).forEach(function(x){x.onclick=function(){fn(x)}})}
+ bind('[data-item-analyze]',function(x){facDone(itemAnalyze(x.dataset.itemAnalyze))});
+ bind('[data-item-decide]',function(x){var q=x.dataset.itemDecide.split('|');facDone(itemDecide(q[0],q[1]))});
+ bind('[data-item-claim]',function(x){facDone(itemClaim(x.dataset.itemClaim))});
+ bind('[data-item-grab]',function(x){facDone(itemGrab(x.dataset.itemGrab))});
+ bind('[data-item-load]',function(x){facDone(itemLoad(x.dataset.itemLoad))});
+ bind('[data-item-deliver]',function(x){facDone(itemDeliver(x.dataset.itemDeliver))});
+ bind('[data-item-use]',function(x){facDone(itemUse(x.dataset.itemUse))});
+ bind('[data-index-shift]',function(x){facDone(indexShift(x.dataset.indexShift))});
+ bind('[data-index-sign]',function(x){facDone(indexSign(x.dataset.indexSign))})}
+var DROP_FILTER='all',DROP_PENDING=null;
+function dropHTML(){
+ var c=dropCounts();
+ var cats=['video','audio','image','text','design','concept'];
+ var out='<div class="sect" data-speak="Dropworld. SIFT the Drop Warden and the Sifters. No web scrapers. Video audio image text design and concept capsules, scarce retrieval licenses, caps and cooldowns.">🪣 DROPWORLD — SIFT + SIFTERS · '+c.total+'/40 · NO SCRAPERS</div>';
+ out+=facCard('Retrieval licenses. '+cats.map(function(k){return k+': '+DROP_LICENSES[k].retrievers.join(' or ')+'. '+DROP_LICENSES[k].note}).join(' '),
+  '<div style="font-size:12px"><b>SIFT, the Drop Warden</b> · resident, not fleet · Sifters '+nativePop('dropworld')+'</div>'+
+  cats.map(function(k){return '<div class="meta"><b>'+k.toUpperCase()+' '+(c.byCategory[k]||0)+'</b> · license '+DROP_LICENSES[k].retrievers.join(' / ')+' · analyst '+DROP_LICENSES[k].analyst+(DROP_LICENSES[k].escort?' · escort '+DROP_LICENSES[k].escort:'')+'</div>'}).join('')+
+  '<div class="meta">One active claim each · 4 active field cap · 60-tick cooldown · max 3 retrievals per 300 ticks. NOVA-7 future Commander path recorded, not promoted. 96 MB combined media.</div>');
+ out+=facCard('SIFT and the Indexer Sifters are the index system. They know every capsule field location, category and custody. '+dropIndex().map(function(x){return x.id+' '+x.category+' at '+x.location+', custody '+x.custody}).join('; '),
+  '<div style="font-size:11px"><b>🗂️ INDEXER SIFTERS</b> · '+esc(creatures('dropworld').map(function(x){return x.name}).join(', '))+'</div><div class="meta">'+esc(dropIndex().map(function(x){return x.id+' '+x.category+' · '+x.location+' · '+x.custody}).join(' | ')||'Field index empty.')+'</div><div class="meta">Voyage chain: licensed main character + native from another planet + two Workers + unnamed witness, or recorded junior fallback.</div>');
+ out+='<div style="display:flex;gap:5px;flex-wrap:wrap">'+['all'].concat(cats).map(function(k){
+  return '<button style="padding:6px 8px;font-size:10px" data-nav="1" data-self-speak="1" data-drop-filter="'+k+'" data-speak="Show '+k+' capsules. '+(k==='all'?c.total:(c.byCategory[k]||0))+' recorded.">'+k.toUpperCase()+' '+(k==='all'?c.total:(c.byCategory[k]||0))+'</button>'}).join('')+'</div>';
+ out+=facSelect('dropCategory','Capsule category',cats.map(function(k){return [k,k.toUpperCase()]}))+
+  facInput('dropTitle','Capsule title')+facArea('dropConcept','Concept, need, measurements, tempo or key')+
+  facSelect('dropContributor','Identified contributor',[['johntrail','Johntrail'],['ace','Ace'],['discipulus','Discipulus'],['cairo','Cairo'],['guest','Named guest'],['unknown','Unknown — held']])+
+  facInput('dropGuest','Named guest, if any')+facInput('dropSource','Drive file, source, or prompt reference')+
+  facSelect('dropRights','Rights basis',[['','Missing — held'],['original','Original'],['user-owned','User-owned'],['licensed','Licensed'],['verified-public-domain','Verified public domain'],['reference-only','Reference only']])+
+  facInput('dropRightsRef','License or source reference')+
+  '<input id="dropFile" type="file" accept="video/mp4,video/webm,audio/*,image/png,image/jpeg,image/webp,.txt,.md,.json" style="display:none">'+
+  facBtn('dropChoose','🪣 CHOOSE FILE','Choose a video, audio, image, text, or design file. Nothing is saved until you drop the sealed capsule.')+
+  '<div id="dropPreview" class="meta" data-speak="No capsule file chosen yet.">No file chosen yet. Concept may have no file.</div>'+
+  facBtn('dropSave','📦 DROP SEALED CAPSULE','Drop this sealed capsule to SIFT. It enters quarantine with contributor, source, rights and hash. No scraper, no auto-product.');
+ out+=X.physics.capsules.filter(function(x){return DROP_FILTER==='all'||x.category===DROP_FILTER}).slice(-20).reverse().map(function(x){
+  var media=x.hasBlob&&x.category==='video'?'<video controls preload="metadata" data-drop-media="'+x.id+'" style="width:100%;max-height:240px"></video>':
+   x.hasBlob&&x.category==='audio'?'<audio controls preload="metadata" data-drop-media="'+x.id+'" style="width:100%"></audio>':
+   x.hasBlob&&(x.category==='image'||x.category==='design')&&['png','jpeg','webp'].indexOf(x.fileType)>-1?'<img data-drop-media="'+x.id+'" alt="'+esc(x.title)+'" style="width:100%;max-height:200px;object-fit:contain">':'';
+  return facCard(x.category+' capsule '+x.title+', '+x.fileType+', '+x.state+'. Contributor '+x.contributor+'. '+(x.claim?'Claimed by '+x.claim.who+'.':'')+' No autoplay. Tap play only if you choose.',
+   '<div style="font-size:11px"><b>'+esc(x.category.toUpperCase())+' · '+esc(x.title)+'</b> · '+esc(x.fileType)+' · '+esc(x.state)+' · 👁️ '+esc(x.visualState||'field')+(x.manifestId?' · manifest '+esc(x.manifestId):'')+'</div>'+media+
+   '<div class="meta">'+x.bytes+' bytes · '+esc(x.contributor)+' · hash '+esc(String(x.hash).slice(0,16))+(x.missing.length?' · missing '+esc(x.missing.join(', ')):'')+(x.claim?' · '+esc(x.claim.who):'')+'</div>'+
+   '<div class="meta"><b>Pipeline:</b> '+esc(DROP_ROUTES[x.category].path)+' · <b>Blockers:</b> '+esc(((x.outcome&&x.outcome.blockers)||DROP_ROUTES[x.category].blockers).join('; '))+(x.outcome?' · <b>Ledger outcome:</b> '+esc(x.outcome.decision)+' '+esc(x.outcome.ref||'')+' '+esc(x.outcome.pipelineState||''):'')+'</div>'+
+   (x.analysis?'<div class="meta">Analysis by '+esc(x.analysis.analyst)+': '+esc(x.analysis.known.join(' · '))+(x.analysis.missing.length?' · missing '+esc(x.analysis.missing.join(', ')):'')+'</div>':'')+
+   (x.state==='sealed'?facBtn(null,'🎲 CLAIM BY LICENSE','Seeded fair rotation among qualified available '+x.category+' retrievers only. Caps and cooldowns apply.','data-drop-claim="'+x.id+'"'):'')+
+   (x.state==='claimed'?facBtn(null,'🪣 RETRIEVE','Licensed retriever must be present on Dropworld, with escort when recorded.','data-drop-retrieve="'+x.id+'"'):'')+
+   (x.visualState==='in_hands'?facBtn(null,'🚀 LOAD SHIP','Load exact bytes aboard the ship that can hold this file.','data-drop-load="'+x.id+'"'):'')+
+   (x.visualState==='aboard'?facBtn(null,'🛰️ DELIVER','Deliver only after the carrier arrives at the route planet.','data-drop-deliver="'+x.id+'"'):'')+
+   (x.state==='retrieved'?facBtn(null,'🔎 ANALYZE','Deterministic analysis only. No AI tick call.','data-drop-analyze="'+x.id+'"'):'')+
+   (x.state==='analyzed'?['pipeline','probe','reference','contract','archive'].map(function(d){return facBtn(null,d.toUpperCase(),'Your decision: '+d+' this capsule. No auto-product or ticket.','data-drop-decide="'+x.id+'|'+d+'"')}).join(''):''))}).join('')||
+  '<div class="empty" data-speak="No capsules in this category yet.">No capsules yet.</div>';
+ return out}
+function bindDrop(){
+ var body=$('suiteBody');if(!body)return;
+ body.querySelectorAll('[data-drop-media]').forEach(function(el){
+  visualBlobStore().get('drop:'+el.dataset.dropMedia).then(function(blob){if(blob){var u=URL.createObjectURL(blob);VISUAL_URLS.push(u);el.src=u}}).catch(function(){})});
+ body.querySelectorAll('[data-drop-filter]').forEach(function(b){b.onclick=function(){DROP_FILTER=b.dataset.dropFilter;renderSuite()}});
+ function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+ on('dropChoose',function(){var f=$('dropFile');if(f)f.click()});
+ var fi=$('dropFile');if(fi)fi.onchange=function(){DROP_PENDING=fi.files&&fi.files[0];var b=$('dropPreview');if(b)b.textContent=DROP_PENDING?DROP_PENDING.name+' · '+DROP_PENDING.size+' bytes · chosen, not saved yet.':'No file chosen.'};
+ on('dropSave',async function(){var r=await dropImport(DROP_PENDING,{category:facVal('dropCategory'),title:facVal('dropTitle'),concept:facVal('dropConcept'),contributor:facVal('dropContributor'),guestName:facVal('dropGuest'),source:facVal('dropSource'),rightsBasis:facVal('dropRights'),rightsRef:facVal('dropRightsRef')});if(r.ok)DROP_PENDING=null;facDone(r)});
+ body.querySelectorAll('[data-drop-claim]').forEach(function(b){b.onclick=function(){facDone(dropClaim(b.dataset.dropClaim))}});
+ body.querySelectorAll('[data-drop-retrieve]').forEach(function(b){b.onclick=function(){facDone(dropRetrieve(b.dataset.dropRetrieve))}});
+ body.querySelectorAll('[data-drop-analyze]').forEach(function(b){b.onclick=function(){facDone(dropAnalyze(b.dataset.dropAnalyze))}});
+ body.querySelectorAll('[data-drop-load]').forEach(function(b){b.onclick=function(){facDone(dropLoad(b.dataset.dropLoad))}});
+ body.querySelectorAll('[data-drop-deliver]').forEach(function(b){b.onclick=function(){facDone(dropDeliver(b.dataset.dropDeliver))}});
+ body.querySelectorAll('[data-drop-decide]').forEach(function(b){b.onclick=function(){var p=b.dataset.dropDecide.split('|');facDone(dropDecide(p[0],p[1]))}})}
+FACTORY_POSITIONS.push(
+ facPosition('drop_warden','Drop Warden','SIFT','dropworld','Drop Field, Dropworld','New resident character: no existing inhabitant lives on Dropworld. Not fleet, preserving 35.'),
+ facPosition('fuel_refinery','Command HQ refinery line','FORGE-1','command','Command HQ refinery','Existing builder.'),
+ facPosition('fuel_depots_physics','Fuel depot dispensing','ROUTE-2','command','ROUTE-2 depot desk','Existing route Worker.'),
+ facPosition('video_retrieval','Video retrieval and movement','NOVA-7','dropworld','Drop Field video lane','Existing original; future Commander path only, not promoted.'),
+ facPosition('music_retrieval','Music and audio movement','CIPHER-X','dropworld','Drop Field audio lane','Existing systems original who knows music files.'));
+FACTORY_POSITIONS[FACTORY_POSITIONS.length-5].newCharacter=true;
+physMigrate();physSync();shipEnsureAll();itemMigrateAll();
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -8966,6 +9863,8 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  bridge:{sitrep:factorySitrep,fingerprint:facStateFingerprint,actions:function(){return BRIDGE_ACTIONS},validate:validateBridgePacket,import:importBridgePacket,decide:decideBridgeAction,pending:pendingBridgeCount,inspection:buildInspectionPacket},
  thinkers:{characters:function(){return THINKERS},status:thinkerStatus,context:thinkerContext,validate:validateThinkerProposal,ask:askThinker,decide:decideThinkerProposal},
  visuals:{caps:function(){return VISUAL_CAPS},targets:visualTargets,validate:visualValidateBytes,hash:visualHash,importFile:visualImportFile,concept:visualRecordConcept,decide:visualDecide,remove:visualDelete,counts:visualCounts,forTarget:visualFor,html:visualHTML,planetHTML:visualPlanetHTML,characterHTML:visualCharacterHTML,exportPacket:visualExportPacket,stagePacket:visualStagePacket,applyPacket:visualApplyPacket,hydrate:visualHydrate,setBlobStore:function(x){VISUAL_STORE_OVERRIDE=x},state:function(){return X.visuals}},
+ physics:{state:function(){return X.physics},migrate:physMigrate,sync:physSync,extract:physExtract,survey:physSurvey,refineFuel:physRefineFuel,transport:physTransport,deliver:physDeliver,refuel:physRefuel,needs:physNeeds,postContract:physPostContract,acceptContract:physAcceptContract,completeContract:physCompleteContract,audit:physAudit,counts:physCounts,tick:physTick,legitimacy:physLegitimacy,html:physicsHTML,planetHTML:physicsPlanetHTML,items:{list:function(){return X.physics.items},migrate:itemMigrateAll,analyze:itemAnalyze,decide:itemDecide,counts:itemCounts,html:itemHTML,spawnArtifact:spawnArtifact,surveyPlanet:surveyPlanet,expedition:startExpedition,recover:recoverRelic,explore:explorePlanet,leaveRelic:leaveRelic,scavengerAct:scavengerAct,claim:itemClaim,grab:itemGrab,load:itemLoad,deliver:itemDeliver,use:itemUse},ships:{classes:function(){return SHIP_CLASSES},list:shipEnsureAll,remaining:shipRemaining,find:shipFind,manifests:function(){return X.physics.manifests},html:shipsHTML},handoff:physHandoff,index:{planet:planetIndex,shift:indexShift,sign:indexSign,counts:indexCounts,html:planetIndexHTML}},
+ dropworld:{caps:function(){return DROP_CAPS},licenses:function(){return DROP_LICENSES},validate:dropValidate,importFile:dropImport,claim:dropClaim,retrieve:dropRetrieve,analyze:dropAnalyze,decide:dropDecide,qualified:dropQualified,party:dropParty,index:dropIndex,ledger:dropLedger,routes:function(){return DROP_ROUTES},counts:dropCounts,html:dropHTML,load:dropLoad,deliver:dropDeliver},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
