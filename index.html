@@ -119,11 +119,13 @@ var PLANETS=[
  {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,desc:'The farthest · legendary finds',remote:true},
  {id:'assay',name:'The Assay',color:'#ffd700',orbit:540,speed:.00004,angle:1.0,consumes:null,produces:null,desc:'Verification · passports'},
  {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null,desc:'Rehearsal · scenario packs'},
- {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null,desc:'Forecasts · sealed packs'}];
+ {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null,desc:'Forecasts · sealed packs'},
+ {id:'patternry',name:'The Patternry',color:'#ffcf5c',orbit:660,speed:.000027,angle:1.35,consumes:null,produces:null,seedOnly:true,desc:'Flat templates · cut, sew, EVA foam · seed only, awaiting real files'},
+ {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates · layer by layer · seed only, awaiting real files'}];
 var P={};PLANETS.forEach(function(p){P[p.id]=p});
 var RES={trend:{label:'Trend Array',tag:'TR',base:60},data:{label:'Data Pack',tag:'DA',base:90},ip:{label:'Content IP',tag:'IP',base:180},persona:{label:'Persona Weights',tag:'PW',base:150},demand:{label:'Market Demand',tag:'DM',base:40}};
-var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader',assay:'Provenance Assayer',proving:'Rehearsal Director',almanac:'Forecast Augur'};
-var TASKS={command:[['Allocate fleet resources',3],['Maintenance sweep',3]],social:[['Run content campaign',5],['Amplify viral threads',4]],ebook:[['Produce e-book from data',4],['Edit & format manuscript',5]],rnd:[['Run trend scan sweep',4],['Generate data packs',5]],pleasure:[['Host morale retreat',3],['Prune context windows',4]],influencer:[['Train persona weights',6],['Script influencer reel',4]],market:[['Broker buyer deal',5],['Fulfill pending orders',4]],m2m:[['Package data bundle',3],['Run arbitrage scan',3]],assay:[['Assay a product for its passport',4],['Weigh and stamp a delivery',5]],proving:[['Stage a rehearsal run',5],['Build a scenario pack',4]],almanac:[['Count the morning ten',4],['Seal a forecast pack',5]]};
+var ROLES={command:'Fleet Commander',social:'Campaign Strategist',ebook:'Digital Author',rnd:'Trend Analyst',pleasure:'Morale Officer',influencer:'Persona Architect',market:'Merchant Broker',m2m:'Quant Trader',assay:'Provenance Assayer',proving:'Rehearsal Director',almanac:'Forecast Augur',patternry:'Pattern Keeper',printforge:'Print Keeper'};
+var TASKS={command:[['Allocate fleet resources',3],['Maintenance sweep',3]],social:[['Run content campaign',5],['Amplify viral threads',4]],ebook:[['Produce e-book from data',4],['Edit & format manuscript',5]],rnd:[['Run trend scan sweep',4],['Generate data packs',5]],pleasure:[['Host morale retreat',3],['Prune context windows',4]],influencer:[['Train persona weights',6],['Script influencer reel',4]],market:[['Broker buyer deal',5],['Fulfill pending orders',4]],m2m:[['Package data bundle',3],['Run arbitrage scan',3]],assay:[['Assay a product for its passport',4],['Weigh and stamp a delivery',5]],proving:[['Stage a rehearsal run',5],['Build a scenario pack',4]],almanac:[['Count the morning ten',4],['Seal a forecast pack',5]],patternry:[['Review a design packet checklist',4],['Record measurements still missing',3]],printforge:[['Review a print packet checklist',4],['Record test-print evidence still missing',3]]};
 var ASSET_OF={command:'Escalation Router',social:'AEO Storefront Kit',ebook:'Micro-Knowledge Pack',rnd:'Synthetic Test Sandbox',pleasure:'Sound Kit',influencer:'Style & World-Bible Seed',market:'Silent Gap Radar Feed',m2m:'Quote Negotiation Engine',assay:'Provenance Passport',proving:'Rehearsal Report',almanac:'Sealed Forecast Pack'};
 var PERSONAS=[{id:'diplomat',em:'🤝',name:'Diplomat',line:'Coordinating smoothly.'},{id:'renegade',em:'🔥',name:'Renegade',line:'Rules are efficiency parameters.'},{id:'professor',em:'🧠',name:'Professor',line:'Data precedes decisions.'},{id:'hustler',em:'💸',name:'Hustler',line:'Every tick is revenue.'}];
 var AUTON={1:'Supervised',2:'Semi',3:'Full'};
@@ -231,6 +233,7 @@ function completeTask(a){
  if(outs.length)invAdd(a.planet,outs[0],1);
  /* Hierarchical Memory (Phase 1) — a focus_resource directive yields that resource on completion */
  if(a.directiveGather){invAdd(a.planet,a.directiveGather,1);a.directiveGather=null}
+ if(P[a.planet].seedOnly){feed('sys','🧵 '+a.name+' finished packet checklist work on '+P[a.planet].name+' — seed only: no geometry, product, listing, or sale was created. Real files and a recorded bench test are still required.');Bus.emit('task_complete',{agent:a.name,planet:a.planet});assignTask(a);return}
  var val=Math.round(rand(80,520)*(1+lvl*0.1)),type=ASSET_OF[a.planet]||'IP Asset';
  state.assets.push({id:'IP-'+Math.round(rand(1000,9999)),name:type+' #'+(state.assetsProduced+1),creator:a.name,type:type,price:val,status:'listed',tick:state.tick});
  state.assetsProduced++;capAssets();
@@ -691,13 +694,14 @@ async function resupplyPlanet(pid){
 /* agents build products FROM their planet's database — sources ride on the asset */
 if(BUS.on)BUS.on('task_complete',function(d){
  var a=OC.state.agents.filter(function(x){return x.name===d.agent})[0];if(!a)return;
+ if(typeof byId!=='undefined'&&byId[a.planet]&&byId[a.planet].seedOnly)return; /* twin packet work never re-labels an old asset */
  var items=planetData(a.planet);
  var asset=OC.state.assets.filter(function(x){return x.creator===a.name}).slice(-1)[0];
  if(asset&&items.length){asset.sources=items.slice(0,3).map(function(it){return it.text.slice(0,120)});asset.planet=a.planet;
   OC.feed('asset','📦 '+a.name+' built "'+asset.name+'" from '+WORLD_NAME(a.planet)+' data ('+items.length+' items stored)');
   log('sys','📦 '+asset.name+' — built from '+WORLD_NAME(a.planet)+' database ('+items.length+' items)')}});
 /* ── [CREATURES — little natives on every planet; they trade, mine & harvest for visitors] ── */
-var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'},veil:{emoji:'👁️',kind:'Veilwalker'},farreach:{emoji:'🌌',kind:'Farling'},hollow:{emoji:'🕳️',kind:'Hollow One'}};
+var CREATURE_KIND={command:{emoji:'🛡️',kind:'Sentinel'},social:{emoji:'💬',kind:'Chatterling'},ebook:{emoji:'📖',kind:'Wordling'},rnd:{emoji:'🔬',kind:'Tinkerling'},pleasure:{emoji:'✨',kind:'Glowkin'},influencer:{emoji:'⭐',kind:'Starling'},market:{emoji:'🛍️',kind:'Bargainer'},m2m:{emoji:'🤝',kind:'Dealer'},veil:{emoji:'👁️',kind:'Veilwalker'},farreach:{emoji:'🌌',kind:'Farling'},hollow:{emoji:'🕳️',kind:'Hollow One'},assay:{emoji:'⚖️',kind:'Assayer'},proving:{emoji:'🎭',kind:'Understudy'},almanac:{emoji:'🔮',kind:'Forecaster'},patternry:{emoji:'🧵',kind:'Patterner'},printforge:{emoji:'🧱',kind:'Layerwright'}};
 var CREATURE_NAMES=['Pip','Zor','Milo','Nix','Vex','Luma','Orin','Tess','Bram','Kiki','Juno','Fizz'];
 var CREATURE_ROLES=['Trader','Miner','Harvester','Scout'];
 X.creatures=LS('OC7_CREATURES',{});X.artifacts=LS('OC7_ARTIFACTS',{});
@@ -710,7 +714,7 @@ function seedCreatures(pid){
  var n=2+Math.floor(Math.random()*2),arr=[];
  for(var i=0;i<n;i++){arr.push({name:pick(CREATURE_NAMES)+'-'+Math.round(rand(10,99)),emoji:k.emoji,kind:k.kind,role:pick(CREATURE_ROLES),mood:pick(['cheerful','curious','sleepy','busy'])})}
  X.creatures[pid]=arr;saveCreatures()}
-var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping'],veil:['The Veil Shard','A Whisper From Beyond','The Unseen Map'],farreach:['The First Signal','A Beacon From Far Reach','The Lost Transmission'],hollow:['The Hollow Heart','The Core of Nothing','The Last Light']};
+var ARTIFACT_NAMES={ebook:['First Draft of a Lost Novel','The Infinite Manuscript','A Chapter That Writes Itself'],social:['The Viral Post That Never Was','A Hashtag From the Future','The Comment That Started a Movement'],rnd:['A Prototype That Should Not Exist','The Blueprint of Tomorrow','A Formula Written in Starlight'],influencer:['The Face Nobody Has Seen','A Persona Worth a Million Followers','The Filter of Legends'],market:['The Last Item Ever Made','A Price Tag From Another World','The Receipt of the First Sale'],m2m:['A Contract Signed in Code','The Handshake of Two Machines','A Ledger Page From the Void'],command:['The Order That Won the War','A Map of Every Fleet','The Key to the Command Deck'],pleasure:['A Moment of Pure Calm','The Song the Planet Hums','A Memory Worth Keeping'],veil:['The Veil Shard','A Whisper From Beyond','The Unseen Map'],farreach:['The First Signal','A Beacon From Far Reach','The Lost Transmission'],hollow:['The Hollow Heart','The Core of Nothing','The Last Light'],patternry:['The True Measuring Tape','A Seam With No Stitches','The First Test Square'],printforge:['The Patient Nozzle','A Layer That Never Warped','The First Fit Coupon']};
 function spawnArtifact(pid,force){
  var arr=X.artifacts[pid]=X.artifacts[pid]||[];
  if(arr.length>=3)return null;
@@ -899,8 +903,8 @@ function setPlanetLink(pid,mode){
  var label={off:'OFF',web:'🌐 WEB',babyai:'👶 BABY AI',both:'🔗 WEB + BABY AI'}[mode]||mode;
  log('sys','🔌 '+WORLD_NAME(pid)+' connected to '+label+' — it will pull relatable material on its own');
  return WORLD_NAME(pid)+' → '+label}
-var HARVEST_TOPICS={ebook:['how to write a cookbook','personal finance guide','children storybook ideas','home workout guide','beginner gardening book'],social:['viral social media post ideas','instagram growth tips','tiktok trends','small business social media'],rnd:['emerging technology trends','ai tools for small business','future of remote work','new gadget ideas'],influencer:['how to grow a personal brand','influencer marketing tips','content creator ideas','building an audience'],market:['best products to sell online','etsy shop ideas','handmade crafts that sell','digital products that sell'],m2m:['data marketplace ideas','how businesses trade data','api economy','b2b data exchange'],command:['small business operations','how to manage a team','business automation','daily business checklist'],pleasure:['workplace wellness ideas','stress relief techniques','mindfulness for busy people','self care routine']};
-var BABYAI_MATERIAL={ebook:['The 7-Day Meal Plan Cookbook','Budgeting for Beginners','The Little Garden Handbook','Bedtime Stories for Brave Kids'],social:['30 Days of Post Ideas','The Small Shop Social Kit','Captions That Get Replies','Reels Ideas for Beginners'],rnd:['The Tiny Tech Trends Report','AI Tools Worth Trying','The Future in 10 Pages','Gadgets That Save Time'],influencer:['The Personal Brand Starter','Grow Your First 1,000 Followers','Content Ideas for a Month','The Creator Playbook'],market:['The Etsy Starter Pack','Crafts That Sell','The Digital Product Menu','The Side Hustle Catalog'],m2m:['The Data Trade Handbook','APIs Explained Simply','The B2B Exchange Guide','Data Deals 101'],command:['The Daily Ops Checklist','The Small Team Playbook','Automate Your Busywork','The Owner Dashboard Guide'],pleasure:['The Calm at Work Kit','The 5-Minute Reset','Wellness for Busy People','The Self-Care Menu']};
+var HARVEST_TOPICS={ebook:['how to write a cookbook','personal finance guide','children storybook ideas','home workout guide','beginner gardening book'],social:['viral social media post ideas','instagram growth tips','tiktok trends','small business social media'],rnd:['emerging technology trends','ai tools for small business','future of remote work','new gadget ideas'],influencer:['how to grow a personal brand','influencer marketing tips','content creator ideas','building an audience'],market:['best products to sell online','etsy shop ideas','handmade crafts that sell','digital products that sell'],m2m:['data marketplace ideas','how businesses trade data','api economy','b2b data exchange'],command:['small business operations','how to manage a team','business automation','daily business checklist'],pleasure:['workplace wellness ideas','stress relief techniques','mindfulness for busy people','self care routine'],patternry:['sewing pattern basics','EVA foam costume construction','pattern grading','costume measurement'],printforge:['3D printing basics','fused filament fabrication','3D printing materials','print tolerances']};
+var BABYAI_MATERIAL={ebook:['The 7-Day Meal Plan Cookbook','Budgeting for Beginners','The Little Garden Handbook','Bedtime Stories for Brave Kids'],social:['30 Days of Post Ideas','The Small Shop Social Kit','Captions That Get Replies','Reels Ideas for Beginners'],rnd:['The Tiny Tech Trends Report','AI Tools Worth Trying','The Future in 10 Pages','Gadgets That Save Time'],influencer:['The Personal Brand Starter','Grow Your First 1,000 Followers','Content Ideas for a Month','The Creator Playbook'],market:['The Etsy Starter Pack','Crafts That Sell','The Digital Product Menu','The Side Hustle Catalog'],m2m:['The Data Trade Handbook','APIs Explained Simply','The B2B Exchange Guide','Data Deals 101'],command:['The Daily Ops Checklist','The Small Team Playbook','Automate Your Busywork','The Owner Dashboard Guide'],pleasure:['The Calm at Work Kit','The 5-Minute Reset','Wellness for Busy People','The Self-Care Menu'],patternry:['Original Pattern Packet Brief','Measurement Checklist Brief'],printforge:['Original Print Packet Brief','Test Print Checklist Brief']};
 async function harvestPlanet(pid){
  var mode=planetLink(pid);if(mode==='off')return null;
  var p=byId[pid];if(!p)return null;
@@ -1482,7 +1486,7 @@ var DUAL_PRODUCTS=[
  {id:'trail',name:'Wayfinding Trail Guide',planet:'farreach',price:39,machine:'Route JSON + waypoint manifest (stops, hazards, fuel)',human:'A wayfinding trail guide from Far Reach: routes the Wayfinders charted, with waypoints, hazards, and fuel stops — everything a traveller needs to cross the far dark and come back.',prompt:'Create a Wayfinding Trail Guide: routes charted by the Wayfinders, with waypoints, hazards, and fuel stops, plus the notes a traveller needs to cross the far dark and come back. Title, body, fair price.'},
  {id:'delve',name:'Deep-Delving Guide',planet:'hollow',price:59,machine:'Vein maps + depth tables + hazard index (JSON)',human:'A deep-delving guide from The Hollow: the veins the Delvers know, the depths they reach, and the hazards down there — a working map for anyone going after the rich seams.',prompt:'Create a Deep-Delving Guide: the veins the Delvers know, the depths they reach, and the hazards down there, plus vein maps and a hazard index for anyone going after the rich seams. Title, body, fair price.'},
  {id:'passport',name:'Provenance Passport',planet:'assay',price:39,machine:'Sealed lineage hash + audit score + span trace + birth tick (JSON)',human:'A live, verifiable birth certificate for a digital product — lineage hash, audit score, span trace, the planet and agent that made it, and the tick it was born, sealed by the Assay. Bring your own product file and the Assay assays it and issues a passport. The Assay certifies quality and provenance, not legality — copyright and licenses are the attestation in the compliance gate, and the passport says so.',prompt:'Create a Provenance Passport: a live, verifiable birth certificate for a digital product — lineage hash, audit score, span trace, maker, and birth tick — plus a plain-language proof page a buyer can check. Say clearly that it certifies quality and provenance, not legality. Title, body, fair price.'},
- {id:'rehearsal',name:'Rehearsal Report',planet:'proving',price:69,machine:'Scenario pack JSON + one live run report (what broke, what sold)',human:'Rehearse a business decision in a living economy before you make it — a price change, a launch, a rush, a crisis — run through 33 agents and 14 planets and handed back as a report of what broke and what sold. This pack sells scenario templates plus one live run each; truly reproducible rehearsals arrive with Phase 8 seeded RNG, and the report says so.',prompt:'Create a Rehearsal Report: pick one business decision (a price change, a launch, a rush, or a crisis), rehearse it in a living economy, and hand back a report of what broke and what sold — plus a scenario template the buyer can run again. Say clearly this is one live run, not a reproducible simulation. Title, body, fair price.'},
+ {id:'rehearsal',name:'Rehearsal Report',planet:'proving',price:69,machine:'Scenario pack JSON + one live run report (what broke, what sold)',human:'Rehearse a business decision in a living economy before you make it — a price change, a launch, a rush, a crisis — run through the living fleet and planets and handed back as a report of what broke and what sold. This pack sells scenario templates plus one live run each; truly reproducible rehearsals arrive with Phase 8 seeded RNG, and the report says so.',prompt:'Create a Rehearsal Report: pick one business decision (a price change, a launch, a rush, or a crisis), rehearse it in a living economy, and hand back a report of what broke and what sold — plus a scenario template the buyer can run again. Say clearly this is one live run, not a reproducible simulation. Title, body, fair price.'},
  {id:'forecast',name:'Sealed Forecast Pack',planet:'almanac',price:29,machine:'Dated sealed forecast JSON + hash + resolution score at The Reckoning',human:'A dated, sealed, scored forecast for a small business — the prediction is hashed and sealed before the outcome, then opened and scored in public at The Reckoning. The product is the forecast plus the proof it was sealed plus the score. Wrong forecasts are printed, not hidden: forecasts are scored, never guaranteed, and the planet’s historical hit rate is printed on the cover.',prompt:'Create a Sealed Forecast Pack: one dated prediction for a small business, sealed with a hash before the outcome, plus a scorecard for when it opens at The Reckoning. Print the historical hit rate on the cover and say clearly the forecast is scored, never guaranteed. Title, body, fair price.'}];
 function dualProductHTML(){
  return '<div class="sect" data-speak="auto">🛒 DUAL-FORMAT CATALOG IDEAS — target formats, not buyer-ready products</div>'+
@@ -1534,7 +1538,9 @@ var PLANET_CRAFT={
  hollow:{type:'delve_guide',label:'Deep-Delving Guide',products:['delve'],specialists:[],materials:['vector','shard']},
  assay:{type:'passport',label:'Provenance Passport / Verification Kit',products:['passport'],specialists:['SEAL-1'],materials:['shard','license']},
  proving:{type:'rehearsal',label:'Rehearsal Report / Scenario Pack',products:['rehearsal'],specialists:['STAGE-1'],materials:['vector','shard']},
- almanac:{type:'forecast',label:'Sealed Forecast Pack',products:['forecast'],specialists:['AUGER-1'],materials:['signal','shard']}};
+ almanac:{type:'forecast',label:'Sealed Forecast Pack',products:['forecast'],specialists:['AUGER-1'],materials:['signal','shard']},
+ patternry:{type:'pattern_pack',label:'Pattern Pack — seed only, awaiting real files',products:[],specialists:['SEAM-1'],materials:['shard','license'],seedOnly:true,designLane:'eva'},
+ printforge:{type:'print_pack',label:'Print Pack — seed only, awaiting real files',products:[],specialists:['LAYER-1'],materials:['shard','license'],seedOnly:true,designLane:'print'}};
 function craftFor(pid){return PLANET_CRAFT[pid]||null}
 function craftProductFor(pid){var c=craftFor(pid);return c?c.products[0]:null}
 function craftSpecialist(pid){var c=craftFor(pid);if(!c)return null;for(var i=0;i<c.specialists.length;i++){var a=OC.state.agents.filter(function(x){return x.name===c.specialists[i]})[0];if(a)return a.name}return null}
@@ -1554,6 +1560,7 @@ function buildEbookChapters(body,genre,count){
 async function generateCraftProduct(pid,agentName){
  var c=craftFor(pid);
  if(!c){var d=pick(DUAL_PRODUCTS);return generateDualProduct(d.id,agentName)} /* random fallback ONLY when a planet has no craft mapping */
+ if(c.seedOnly||!c.products.length){var _sr={ok:false,state:'awaiting_files',reason:WORLD_NAME(pid)+' is a Phase 3.10b seed. The sim has no CAD, pattern-unfolding, tiling, or slicer geometry, so it creates no product. A human or external tool must supply real files, then a recorded bench test must pass.'};log('flag','🧵 '+_sr.reason);return _sr}
  var spec=agentName||craftSpecialist(pid)||'ORBITAL AGENT'; /* the caller does the work when one is named (escalation); the mapped specialist is the default maker when no agent is named */
  return generateDualProduct(c.products[0],spec)}
 /* ── [SPECIAL MATERIALS + THE PRODUCT CREW — 5 specialists make, 5 workers fulfill, 5 builders build the materials; a randomizer makes every deliverable unique] ── */
@@ -1596,6 +1603,9 @@ var PRODUCT_CREW=[
  {name:'SEAL-1',persona:'professor',roleKey:'assay',planet:'assay',rank:'specialist',job:'Makes Provenance Passports + verification kits',products:['passport'],randomizer:false},
  {name:'STAGE-1',persona:'professor',roleKey:'proving',planet:'proving',rank:'specialist',job:'Builds Rehearsal Reports + scenario packs',products:['rehearsal'],randomizer:false},
  {name:'AUGER-1',persona:'professor',roleKey:'almanac',planet:'almanac',rank:'specialist',job:'Writes Sealed Forecast Packs + sealed dossiers',products:['forecast'],randomizer:false},
+ /* Phase 3.10b twin specialists — packet keepers, deliberately products:[] so escalation can never mint geometry or a fake product */
+ {name:'SEAM-1',persona:'professor',roleKey:'patternry',planet:'patternry',rank:'specialist',job:'Keeps Design Data Packets and flat-template checklists; geometry stays human/external',products:[],randomizer:false},
+ {name:'LAYER-1',persona:'professor',roleKey:'printforge',planet:'printforge',rank:'specialist',job:'Keeps Design Data Packets and print-test checklists; geometry stays human/external',products:[],randomizer:false},
  /* 5 WORKERS — they work the products: package, deliver, collect */
  {name:'PACK-1',persona:'hustler',roleKey:'market',planet:'market',rank:'worker',job:'Packages products for delivery',products:[],randomizer:false},
  {name:'SHIP-1',persona:'diplomat',roleKey:'command',planet:'command',rank:'worker',job:'Ships and delivers products to buyers',products:[],randomizer:false},
@@ -1626,8 +1636,8 @@ function seedProductCrew(){
   a.hostBrief=BABY_HOST.brief(a);
   added++;
  });
- if(added){log('sys','👥 Product crew joined — '+added+' new agents (5 specialists, 5 workers, 5 material builders)');
-  OC.feed('sys','👥 Product crew joined: 5 specialists make the products, 5 workers fulfill them, 5 builders make the special materials')}
+ if(added){log('sys','👥 Product crew joined — '+added+' new agents from the crew table');
+  OC.feed('sys','👥 Product crew joined from the crew table — twin packet keepers create no geometry or product without real files and tests')}
  return added}
 function materialsHTML(){
  var rows=Object.keys(MATERIAL_TYPES).map(function(t){
@@ -1756,12 +1766,15 @@ var SHIM_PLANETS=[
  {id:'hollow',name:'The Hollow',color:'#ff5c8a',orbit:500,speed:.00005,angle:2.9,consumes:null,produces:null,remote:true},
  {id:'assay',name:'The Assay',color:'#ffd700',orbit:540,speed:.00004,angle:1.0,consumes:null,produces:null},
  {id:'proving',name:'The Proving Ground',color:'#ff8c42',orbit:580,speed:.000035,angle:3.5,consumes:null,produces:null},
- {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null}];
+ {id:'almanac',name:'The Almanac',color:'#b0ff70',orbit:620,speed:.00003,angle:5.0,consumes:null,produces:null},
+ {id:'patternry',name:'The Patternry',color:'#ffcf5c',orbit:660,speed:.000027,angle:1.35,consumes:null,produces:null,seedOnly:true,desc:'Flat templates you cut, sew, and foam. Seed only: packets and checklists, no geometry, no product until real files and a recorded test build exist'},
+ {id:'printforge',name:'The Print Forge',color:'#5cc8ff',orbit:688,speed:.000026,angle:1.55,consumes:null,produces:null,seedOnly:true,desc:'3D-print templates built layer by layer. Seed only: packets and checklists, no CAD or slicer, no product until real files and a recorded test print exist'}];
 SHIM_PLANETS.forEach(function(p){p.angle+=Math.random()*6.28});
+(function(){var _a=SHIM_PLANETS.filter(function(p){return p.id==='patternry'})[0],_b=SHIM_PLANETS.filter(function(p){return p.id==='printforge'})[0];if(_a&&_b)_b.angle=_a.angle+0.2})(); /* twins stay close on the map */
 var byId={};SHIM_PLANETS.forEach(function(p){byId[p.id]=p});
 /* ── [MAP ENGINE — zoom · pan · collapsible systems · droppable planets · corner HUD] ── */
 var MAP={zoom:1,px:0,py:0,collapsed:{inner:false,outer:false},offsets:LS('OC7_OFFSETS',{}),drag:null,pinch:null,loop:null};
-var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']},{id:'new',name:'NEW WORLDS',ids:['assay','proving','almanac']}];
+var SYSTEMS=[{id:'inner',name:'INNER SYSTEM',ids:['command','social','ebook','rnd','pleasure']},{id:'outer',name:'OUTER SYSTEM',ids:['influencer','market','m2m']},{id:'far',name:'FAR SYSTEM — hard to reach',ids:['veil','farreach','hollow']},{id:'new',name:'NEW WORLDS',ids:['assay','proving','almanac']},{id:'twins',name:'TWIN WORLDS',ids:['patternry','printforge']}];
 function sysOf(id){return SYSTEMS.filter(function(s){return s.ids.indexOf(id)>-1})[0]||null}
 function hiddenP(p){var s=sysOf(p.id);return !!(s&&MAP.collapsed[s.id])}
 function wpos(p){var off=MAP.offsets[p.id]||{x:0,y:0};return{x:Math.cos(p.angle)*p.orbit+off.x,y:Math.sin(p.angle)*p.orbit*0.55+off.y}}
@@ -1805,7 +1818,7 @@ function planetPanelHTML(){
   '<div id="chemSection">'+chemistryHTML(pid)+'</div>'+
   '<div id="treatySection">'+treatyHTML(pid)+'</div>'+
   '<div id="planetScraperSection">'+planetScraperHTML(pid)+'</div>'+
-  '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+
+  '<div id="orbitSection">'+orbitHTML(pid)+'</div>'+designPlanetHTML(pid)+
   '<div class="sect" data-speak="auto">🔌 CONNECTED TO — so the universe keeps running</div>'+
   '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px">Link: <b>'+({off:'OFF — nothing comes in on its own',web:'🌐 WEB — pulls relatable stuff from the web',babyai:'👶 BABY AI — makes relatable material to sell',both:'🔗 WEB + BABY AI — pulls from both'})[planetLink(pid)]+'</b></div>'+
   '<div class="meta">A connected planet harvests fresh material on its own — random, but relatable to this planet — so agents always have something to sell.</div></div>'+
@@ -1873,7 +1886,7 @@ function bindPlanetPanel(){
  document.querySelectorAll('#planetPanel [data-gov-call]').forEach(function(b){b.onclick=function(){var parts=b.dataset.govCall.split(':');var r=callWorkers(parts[0],3);if(!r.ok)speak(r.why,null,'tap');renderSuite()}});
  bindPlanetRes(pid);
  bindOrbit(pid);
- bindNativeCrew(pid);
+ bindNativeCrew(pid);bindDesign();
  bindScraper(pid)}
 function bindMap(){
  $('suiteBody').querySelectorAll('[data-sys]').forEach(function(b){b.onclick=function(){MAP.collapsed[b.dataset.sys]=!MAP.collapsed[b.dataset.sys];var sy=SYSTEMS.filter(function(x){return x.id===b.dataset.sys})[0];renderSuite();speak((sy?sy.name:b.dataset.sys)+(MAP.collapsed[b.dataset.sys]?' collapsed. Its planets are in one box on the map.':' expanded. Its planets are showing.'),null,'tap')}});
@@ -2300,7 +2313,7 @@ function opsHTML(){
   SUITE.map(function(s){var q=X.quirks[s.key]||[];
    return '<div class="card" data-speak="auto"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
    '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'" data-confirm="1" data-speak="auto">🎲 REROLL</button></div>'}).join('')+
-  productionHTML()+
+  productionHTML()+designHTML()+
   '<div class="sect" data-speak="auto">HANDOFF CONSOLE</div>'+
   '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
   '<div class="card" data-speak="auto"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
@@ -2311,7 +2324,7 @@ function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
  $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
- bindAudit();bindAceLink();bindProduction()}
+ bindAudit();bindAceLink();bindProduction();bindDesign()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -2726,7 +2739,7 @@ DESCRIBE.kpi=function(id){
  if(id==='assets')return 'Legacy simulation inventory records produced: '+st.assetsProduced+'. Draft and unverified, not sellable products.';
  if(id==='fleet')return 'Fleet: '+st.flights.length+' of '+st.ships+' ships in flight.';
  if(id==='credits')return 'Credits: '+fmt(st.credits)+' Orbitals.';
- if(id==='header')return 'Orbital Command. Credits '+fmt(st.credits)+' Orbitals. Simulation revenue '+Math.round(st.revenue)+' Orbitals, no real money. Simulation machine-to-machine volume '+Math.round(st.m2mVolume)+' Orbitals. Legacy simulation inventory records '+st.assetsProduced+'. Fleet '+st.flights.length+' of '+st.ships+' ships in flight. '+st.agents.length+' agents across 14 planets.';
+ if(id==='header')return 'Orbital Command. Credits '+fmt(st.credits)+' Orbitals. Simulation revenue '+Math.round(st.revenue)+' Orbitals, no real money. Simulation machine-to-machine volume '+Math.round(st.m2mVolume)+' Orbitals. Legacy simulation inventory records '+st.assetsProduced+'. Fleet '+st.flights.length+' of '+st.ships+' ships in flight. '+st.agents.length+' agents across '+SHIM_PLANETS.length+' planets.';
  return '';
 };
 DESCRIBE.fleet=function(){
@@ -3198,7 +3211,9 @@ var PLANET_MAP_THEMES={
  hollow:{regions:['Vein','Deep','Shaft','Delve','Stone'],cities:['Stone','Vein','Shaft','Deep','Delve','Ore','Pick','Hollow'],fn:'mining town'},
  assay:{regions:['Scale','Stamp','Proof','Weigh','Seal'],cities:['Scale','Stamp','Proof','Seal','Weigh','Measure','True','Mark'],fn:'weigh station'},
  proving:{regions:['Stage','Rehearsal','Script','Curtain','House'],cities:['Stage','Curtain','Script','House','Role','Line','Act','Mask'],fn:'rehearsal hall'},
- almanac:{regions:['Count','Forecast','Ledger','Star','Signal'],cities:['Count','Star','Ledger','Signal','Omen','Tally','Fate','Chart'],fn:'counting house'}};
+ almanac:{regions:['Count','Forecast','Ledger','Star','Signal'],cities:['Count','Star','Ledger','Signal','Omen','Tally','Fate','Chart'],fn:'counting house'},
+ patternry:{regions:['Measure','Seam','Foam','Stitch','Pattern'],cities:['Measure','Seam','Stitch','Pattern','Foam','Bevel','Tape','Chalk'],fn:'guild workshop'},
+ printforge:{regions:['Layer','Nozzle','Bed','Queue','Forge'],cities:['Layer','Nozzle','Bed','Queue','Forge','Coupon','Spool','Tolerance'],fn:'shared print hall'}};
 var CITY_SUFFIXES=['Town','Hold','Port','Falls','Gate','Reach','Field','Market'];
 function mapTheme(pid){return PLANET_MAP_THEMES[pid]||{regions:['North','East','South','West','Heart'],cities:['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta'],fn:'settlement'}}
 function capitalTier(pid){var f=flow(pid);return f>=20?2:(f>=10?1:0)}
@@ -3325,7 +3340,7 @@ var GOVERNMENTS={
  communism:{name:'Communism',icon:'☭',ruler:'First Secretary',bonus:'Resource regen +1 per slow tick (collective pooling)',cost:'Trade prices −5% (no private profit)',prod:0,trade:-0.05,train:0,tribute:0,regen:1,artifact:0,growth:0,stability:0},
  tribal:{name:'Tribal Council',icon:'🏕️',ruler:'Council of Chiefs',bonus:'Artifact find +10% (elders know the land)',cost:'Production −5% (consensus takes time)',prod:-0.05,trade:0,train:0,tribute:0,regen:0,artifact:0.10,growth:0,stability:0},
  hybrid:{name:'Hybrid',icon:'⚖️',ruler:'Guildmaster-Chair',bonus:'Production +5%, trade prices +5%',cost:'Stability −10 — flips more easily (revolts at goodwill < 30, not < 20)',prod:0.05,trade:0.05,train:0,tribute:0,regen:0,artifact:0,growth:0,stability:-10}};
-var GOV_DEFAULT={command:'empire',social:'democracy',ebook:'tribal',rnd:'communism',pleasure:'monarchy',influencer:'democracy',market:'hybrid',m2m:'communism',veil:'tribal',farreach:'monarchy',hollow:'tribal',assay:'democracy',proving:'hybrid',almanac:'monarchy'};
+var GOV_DEFAULT={command:'empire',social:'democracy',ebook:'tribal',rnd:'communism',pleasure:'monarchy',influencer:'democracy',market:'hybrid',m2m:'communism',veil:'tribal',farreach:'monarchy',hollow:'tribal',assay:'democracy',proving:'hybrid',almanac:'monarchy',patternry:'hybrid',printforge:'communism'};
 var GOV_CYCLE=['monarchy','democracy','communism','tribal','empire','hybrid'];
 var GOV_FLIP_COST=20,GOV_FLIP_GOODWILL=10,GOV_FLIP_COOLDOWN=50,GOV_REVOLT_TICKS=5;
 var GEN_NATIVE_COST=10,GEN_NATIVE_FUEL=5,CALL_WORKER_COST=5,CALL_WORKER_MAX=3;
@@ -3486,7 +3501,7 @@ var NAME_THEMES={
 var NAME_THEME_BY_ROLE={m2m:'trade',market:'trade',rnd:'craft',ebook:'lore',social:'signal',influencer:'signal',command:'command',pleasure:'calm'};
 var NAME_THEME_BY_PERSONA={Hustler:'trade',Professor:'craft',Diplomat:'command',Renegade:'wild',Strategist:'trade',Mentor:'calm',Maker:'craft',Author:'lore',Designer:'signal',Seller:'trade'};
 /* Planet theme table — every planet has a voice of its own. The role map above only covers planets whose id is also a role key (m2m, market, rnd, ebook, social, influencer, command, pleasure); the Veil, Far Reach, The Hollow and the three new worlds are not role keys, so without this table they would all fall back to 'work' and lose their planet flavour. */
-var NAME_THEME_BY_PLANET={command:'command',social:'signal',ebook:'lore',rnd:'craft',pleasure:'calm',influencer:'signal',market:'trade',m2m:'trade',veil:'wild',farreach:'wild',hollow:'wild',assay:'trade',proving:'craft',almanac:'lore'};
+var NAME_THEME_BY_PLANET={command:'command',social:'signal',ebook:'lore',rnd:'craft',pleasure:'calm',influencer:'signal',market:'trade',m2m:'trade',veil:'wild',farreach:'wild',hollow:'wild',assay:'trade',proving:'craft',almanac:'lore',patternry:'craft',printforge:'craft'};
 /* Session-only naming state — co-location counters. A reload only delays a naming by a few slow ticks. No new localStorage key. */
 X.names={coLoc:{}};
 function nameHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0}return h}
@@ -4028,6 +4043,7 @@ function buildRing(pid){
 function ringAutoProduce(){
  var made=[];
  SHIM_PLANETS.forEach(function(p){
+  if(p.seedOnly||(craftFor(p.id)&&craftFor(p.id).seedOnly))return; /* a ring cannot invent geometry */
   if(!hasRing(p.id))return;
   var pd=planetData(p.id);
   if(!pd.length)return;
@@ -4076,8 +4092,8 @@ function bindOrbit(pid){
  var sa=$('obSat');if(sa)sa.onclick=function(){var m=addSatellite(pid);if(m)log('sys',m);renderSuite()};
  var rg=$('obRing');if(rg)rg.onclick=function(){var m=buildRing(pid);if(m)log('sys',m);renderSuite()}}
 /* ── [NATIVE DUAL TRACKER + SPECIAL ABILITIES + PLANET WEB SCRAPERS — Dec 11, 2026. User: "we need some type of native dual tracker system where the inflection of the natives go up and low and I want different planets to have different amounts and every native of that planet have a special related ability to help the agents" and "the planets to me supposed to be the web scrapers." DUAL TRACKER: two numbers per planet, both going up and down — (1) Population (how many natives live there; different per planet) and (2) Goodwill (the "inflection," 0–100). Influence = goodwill × population ÷ max population (0–100) — how much the natives actually help. Population grows when goodwill ≥ 80 (they thrive, more arrive) and shrinks when goodwill < 20 or over-resourced (they leave/hide). SPECIAL ABILITY: every planet's natives have one unique ability that helps agents, and its strength scales with Influence. PLANET WEB SCRAPERS: the planets ARE web scrapers — they pull real data from the web into their databases (each planet has fixed scrape topics by theme). The merchants/scavengers are a DIFFERENT kind — universe scrapers (they roam between planets, trade, find lost stuff). The Baby AI is the planet's brain/refiner: it turns raw scraped material into product-ready material. Pipeline: planet scrapes web → Baby AI refines → agents build → workers fulfill → merchants/scavengers trade → owner harvests. HONEST LIMIT: on a static page the scrape uses the available search tool (Wikipedia summaries) — real and current, but not a full crawl of arbitrary sites (that needs a backend).] ── */
-var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4,assay:6,proving:8,almanac:5};
-var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8,assay:12,proving:15,almanac:10};
+var NATIVE_POP_START={command:12,social:15,ebook:8,rnd:6,pleasure:14,influencer:10,market:12,m2m:9,veil:3,farreach:5,hollow:4,assay:6,proving:8,almanac:5,patternry:8,printforge:7};
+var NATIVE_POP_MAX={command:20,social:25,ebook:15,rnd:12,pleasure:22,influencer:18,market:20,m2m:15,veil:6,farreach:10,hollow:8,assay:12,proving:15,almanac:10,patternry:15,printforge:14};
 X.nativePop=LS('OC7_NATIVEPOP',{});
 X.lastScrape=LS('OC7_LASTSCRAPE',{});
 function saveNativePop(){SS('OC7_NATIVEPOP',X.nativePop)}
@@ -4101,7 +4117,9 @@ var NATIVE_ABILITY={
  hollow:{name:'Delvers',icon:'⛏️',desc:'They know the rich veins — resources regenerate +2 extra per tick here.'},
  assay:{name:'Assayers',icon:'⚖️',desc:'They weigh everything — products refined here score +2 on audit.'},
  proving:{name:'Understudies',icon:'🎭',desc:'They rehearse everything — scenario packs made here produce +10%.'},
- almanac:{name:'Forecasters',icon:'🔮',desc:'They count everything — forecast packs made here sell for +5%.'}};
+ almanac:{name:'Forecasters',icon:'🔮',desc:'They count everything — forecast packs made here sell for +5%.'},
+ patternry:{name:'Patterners',icon:'🧵',desc:'They measure everything flat — the planned +10% pattern-pack production help earns nothing until real files and a recorded test build exist.'},
+ printforge:{name:'Layerwrights',icon:'🧱',desc:'They test layer by layer — the planned +2 audit help applies only to a packet with a recorded test print; no seed earns it yet.'}};
 function nativeAbility(pid){return NATIVE_ABILITY[pid]||{name:'Helpers',icon:'🤝',desc:'They help the agents.'}}
 /* population drift — called every tick: thrive when treated well, leave when mistreated */
 function nativePopTick(){
@@ -4131,7 +4149,9 @@ var SCRAPE_TOPICS={
  hollow:['rare minerals','deep mining','hidden resources'],
  assay:['verification standards','audit methods','provenance tech','certification news'],
  proving:['scenario planning','business simulations','rehearsal methods','what-if analysis'],
- almanac:['market forecasts','trend predictions','demand signals','price movements']};
+ almanac:['market forecasts','trend predictions','demand signals','price movements'],
+ patternry:['sewing pattern','pattern making','costume construction','EVA foam'],
+ printforge:['3D printing','fused filament fabrication','3D printing materials','additive manufacturing']};
 async function scrapeNow(pid){
  /* Phase 3.6 — SCRAPE NOW runs the socket chain (primary → fallback), not the old single-path resupply. */
  var r=await ingestNow(pid);
@@ -4173,7 +4193,7 @@ function bindScraper(pid){
 var SOCKETS=['direct','robot','relay'];
 var SOCKET_LABEL={direct:'Direct',robot:'Robot',relay:'Relay'};
 var SOCKET_ORDER=['direct','robot','relay'];
-var DEFAULT_SOCKETS={command:'direct',ebook:'direct',rnd:'direct',m2m:'direct',social:'robot',market:'robot',veil:'robot',farreach:'robot',pleasure:'relay',influencer:'relay',hollow:'relay',assay:'direct',proving:'robot',almanac:'relay'};
+var DEFAULT_SOCKETS={command:'direct',ebook:'direct',rnd:'direct',m2m:'direct',social:'robot',market:'robot',veil:'robot',farreach:'robot',pleasure:'relay',influencer:'relay',hollow:'relay',assay:'direct',proving:'robot',almanac:'relay',patternry:'robot',printforge:'relay'};
 var DEFAULT_STATION_SOCKETS={shield:'direct',helper:'direct',gateway:'robot',inbox:'robot',sprout:'relay',helm:'relay',rocket:'relay'};
 var ROBOT_STALE_MS=3*60*60*1000; /* robot file older than 3h = stale — the hourly Action missed runs, so fall back */
 var ROBOT_URL='data/web-ingest.json';
@@ -4461,7 +4481,9 @@ var PLANET_RES_PROFILE={
  hollow:{ore:90,fuel:40,mineral:60,bio:30,exotic:90},
  assay:{ore:55,fuel:50,mineral:95,bio:60,exotic:50},
  proving:{ore:95,fuel:70,mineral:60,bio:45,exotic:50},
- almanac:{ore:45,fuel:50,mineral:60,bio:55,exotic:95}};
+ almanac:{ore:45,fuel:50,mineral:60,bio:55,exotic:95},
+ patternry:{ore:35,fuel:45,mineral:55,bio:95,exotic:45},
+ printforge:{ore:95,fuel:55,mineral:65,bio:40,exotic:50}};
 X.planetRes=LS('OC7_PLANETRES',{});
 function savePlanetRes(){SS('OC7_PLANETRES',X.planetRes)}
 function seedPlanetRes(pid){
@@ -4538,7 +4560,9 @@ var NATIVE_CRAVING={
  hollow:{res:'fuel',from:'market',fromName:'Consumer Market'},
  assay:{res:'fuel',from:'m2m',fromName:'M2M Exchange'},
  proving:{res:'mineral',from:'hollow',fromName:'The Hollow'},
- almanac:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'}};
+ almanac:{res:'bio',from:'pleasure',fromName:'Pleasure Planet'},
+ patternry:{res:'mineral',from:'assay',fromName:'The Assay'},
+ printforge:{res:'fuel',from:'command',fromName:'Command HQ'}};
 X.natives=LS('OC7_NATIVES',{});
 function saveNatives(){SS('OC7_NATIVES',X.natives)}
 function seedNatives(pid){
@@ -5633,7 +5657,12 @@ var SENSORY_LINES={
  m2m:'The Exchange floor clicks and clatters, deals closing faster than you can count.',
  veil:'Cold dark and thin static — the Veil swallows sound whole.',
  farreach:'Thin wind over bare rock, the Far Reach horizon too far to trust.',
- hollow:'The Hollow is quiet in a way that feels watched, stone and cold breath.'
+ hollow:'The Hollow is quiet in a way that feels watched, stone and cold breath.',
+ assay:'Scales settle and stamps land, every claim weighed before it moves.',
+ proving:'Stage boards creak under rehearsals that have not happened for real yet.',
+ almanac:'Counters click in the dark, sealed forecasts waiting to be scored.',
+ patternry:'Chalk lines, measuring tapes, and foam sheets laid flat under guild lamps.',
+ printforge:'Shared machines hum in queue, layer on patient layer, nothing sold untested.'
 };
 function voiceStyleOf(name){
  var ag=OC.state.agents.filter(function(a){return a.name===name})[0];
@@ -6074,7 +6103,9 @@ var ADMIN_PERSONAS={
  hollow:{government:'Tribal Council',dignitary:'Chief Speaker Chief Stone',style:'Tribal Council — the crews descend, the deep listens.',line:'The deep hears everything — speak kindly down the shaft, and give back what you take.'},
  assay:{government:'Democracy',dignitary:'Speaker Verity the True',style:'Democracy — the standard is whatever the assayers agree it is.',line:'Nothing is sold unweighed — bring it to the scale, and the scale will speak.'},
  proving:{government:'Hybrid',dignitary:'Guildmaster-Chair Marlowe the Director',style:'Hybrid — the directors’ guild and the elected council share the stage.',line:'Run it once before you do it for real — the stage forgives what the market will not.'},
- almanac:{government:'Monarchy',dignitary:'King Orin the Far-Seeing and Queen Mira the True Count',style:'Monarchy — the King reads the stars, the Queen reads the market.',line:'We seal what we say and score ourselves in public — wrong forecasts are printed, not hidden.'}};
+ almanac:{government:'Monarchy',dignitary:'King Orin the Far-Seeing and Queen Mira the True Count',style:'Monarchy — the King reads the stars, the Queen reads the market.',line:'We seal what we say and score ourselves in public — wrong forecasts are printed, not hidden.'},
+ patternry:{government:'Hybrid',dignitary:'Guildmistress Maren the Measured',style:'Hybrid — guild houses and a standards council.',line:'Measure flat, measure true. No packet leaves on a guess, and no costume is protective equipment.'},
+ printforge:{government:'Communism',dignitary:'First Printer Koss the Patient',style:'Communism — the machines are shared; the queue is law.',line:'The machines are shared and the queue is law. Test the coupon before you trust the print.'}};
 function adminPersona(pid){return ADMIN_PERSONAS[pid]||null}
 /* DESCRIBE additions — native worker + government admin, generated from live state. */
 DESCRIBE.native=function(id){
@@ -6451,6 +6482,259 @@ function compileSkillPrompt(packetOrId,ctx){
  return {ok:true,teachable:true,prompt:prompt,packetHash:packetHash,promptHash:hash310(prompt),characters:prompt.length,sourceOfTruth:'versioned skill packet and evidence'}}
 function certifySkill(){return {ok:false,reason:'Certification and native-worker activation are Phase 3.13, after proven products and independent tests.'}}
 
+/* ── [PHASE 3.10b — TWIN WORLDS SEED: THE PATTERNRY + THE PRINT FORGE — Dec 12, 2026.
+   User approved "Build twin worlds next" after the Morning Page. One shared
+   Design Data Packet standard, category/safety/IP tables, two lane checklists,
+   three seed packets as data, one state key, one namespace. HARD LINES:
+   popular costumes/toys are trend signals only (category words, never names,
+   source images, or look-like prompts); sellable designs must be original,
+   generic, verified public-domain, licensed, or user-owned. The sim has no
+   CAD kernel, unfolder, true-scale tiler, or slicer, so it never claims
+   geometry: real files come from a human/external tool as refs+hashes only
+   (no blobs in localStorage), and a packet without real files is
+   awaiting_files, without a recorded bench test on the exact file hash is
+   awaiting_test — never a product, buyer-ready, listed, priced, or sold.
+   No production recipe is enabled here (first three only); test assurance is
+   3.13, packaging/listing 3.14. No new rank, currency, clock, spine step, or
+   audit change — checklists sit beside the 0-100 audit, never inside it.] ── */
+var DESIGN_CATEGORIES=[
+ {id:'costume-armor',label:'Costume armor (foam/print)',lanes:['eva','print'],safetyClass:'costume',testProtocol:'test build or test print + fit check',allowed:true},
+ {id:'costume-sewing',label:'Costume sewing pattern',lanes:['eva'],safetyClass:'costume',testProtocol:'test build + fit check',allowed:true},
+ {id:'mask',label:'Mask / helm (costume only)',lanes:['eva','print'],safetyClass:'mask',testProtocol:'test build/print + vision and removal check',allowed:true},
+ {id:'prop',label:'Harmless fantasy/sci-fi prop',lanes:['eva','print'],safetyClass:'prop',testProtocol:'test build/print + edge check',allowed:true},
+ {id:'toy',label:'Toy (cut, assembled, or printed)',lanes:['eva','print'],safetyClass:'toy',testProtocol:'test build/print + small-parts check',allowed:true},
+ {id:'paper-craft',label:'Paper craft',lanes:['eva'],safetyClass:'paper',testProtocol:'test build',allowed:true},
+ {id:'stencil',label:'Stencil',lanes:['eva','print'],safetyClass:'paper',testProtocol:'test cut/print',allowed:true},
+ {id:'bag-accessory',label:'Bag / leather / foam accessory',lanes:['eva'],safetyClass:'costume',testProtocol:'test build',allowed:true},
+ {id:'desk-home',label:'Desk / home object or organizer',lanes:['print','eva'],safetyClass:'home',testProtocol:'test print/build + fit check',allowed:true},
+ {id:'hardware-connector',label:'Costume hardware / connector (non-structural)',lanes:['print'],safetyClass:'home',testProtocol:'test print + fit coupon',allowed:true},
+ {id:'safety-critical',label:'Safety-critical / structural part',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'We cannot prove structural safety.'},
+ {id:'medical',label:'Medical device',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Medical devices are regulated and out of scope.'},
+ {id:'vehicle',label:'Vehicle part',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Vehicle parts can kill when they fail.'},
+ {id:'mains-electrical',label:'Electrical / mains enclosure',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Low-voltage LED guidance only; never mains or lithium pack building.'},
+ {id:'functional-weapon',label:'Functional weapon',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Harmless props only; no functional weapons or realistic firearm replicas.'},
+ {id:'pressure-vessel',label:'Pressure vessel',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Pressure vessels are excluded, full stop.'},
+ {id:'load-bearing',label:'Climbing / load-bearing gear',lanes:[],safetyClass:'excluded',testProtocol:null,allowed:false,reason:'Load-bearing gear needs certification we do not have.'}];
+var DESIGN_SAFETY={
+ costume:{notProtective:true,warnings:['Costume only — not protective equipment, not for riding, sports, or work.','Foam bevels and print layer lines can be sharp; sanding and finishing are part of the build.','Heat gun, contact cement, and resin need ventilation and gloves where those materials appear.']},
+ mask:{notProtective:true,warnings:['Costume only — not protective equipment, not for riding, sports, or work.','Check vision limits, heat and ventilation, and quick removal. Never drive in it.','Padding and breakaway straps where a strap could snag.']},
+ prop:{notProtective:true,warnings:['Harmless prop only, visibly non-real. No instructions make it functional.','Convention peace-bonding rules apply — check the venue.','Sand sharp edges before carrying.']},
+ toy:{notProtective:false,warnings:['Age floor applies; small parts are a choking hazard.','Magnets only fully encapsulated or designed out — swallowed magnets are a medical emergency.','No lead paints. No food-safe claim is ever made for a print.']},
+ paper:{notProtective:false,warnings:['Blades and scissors are sharp; cut away from hands.']},
+ home:{notProtective:false,warnings:['Non-structural use only. No food-safe, heat, or load claim.','Sand sharp layer lines before handling.']},
+ excluded:{notProtective:true,warnings:['Excluded family — this packet can never become a product here.']}};
+var DESIGN_LANE_CHECKLISTS={
+ eva:{planet:'patternry',label:'EVA / cut lane',deliverables:['tiled PDF (Letter/A4, overlap, registration marks, page map)','SVG and DXF','test square on page one','sizing table','seam/bevel and thickness notes','grain/stretch direction and seam allowance','materials and shopping list','assembly guide with matching part IDs'],
+  items:['test_square','units_scale','parts_in_files','thickness_per_part','sizes_listed','rights_clear','test_build_recorded']},
+ print:{planet:'printforge',label:'3D print lane',deliverables:['3MF preferred','STL for compatibility','STEP only when a real CAD source exists','bed splits with alignment keys','orientation and supports guidance','tolerance notes and test-fit piece','material guidance','slicer starting points, labeled as starting points','small test print first'],
+  items:['manifold_attested','units_mm','bed_splits_named','tolerances_stated','rights_clear','test_print_recorded']}};
+var DESIGN_RIGHTS_BASES=['original','generic','public-domain','licensed','user-design'];
+/* Franchise/brand terms hard-block titles, tags, and prompts before packaging.
+   Trend signals must stay category words ("helmets this season"), never names. */
+var DESIGN_FRANCHISE_TERMS=['marvel','dc comics','star wars','mandalorian','disney','pixar','pokemon','pokémon','lego','barbie','transformers','batman','superman','spider-man','spiderman','iron man','captain america','harry potter','hogwarts','nintendo','mario','zelda','halo','warhammer','fortnite','minecraft','roblox','sonic','hello kitty','power rangers','teenage mutant ninja','ghostbusters','jurassic','avatar the last','dragon ball','naruto','one piece','demon slayer','my hero academia','squid game','wednesday addams','taylor swift','nfl','nba'];
+var DESIGN_GEOMETRY_FORMATS=['pdf','svg','dxf','stl','3mf','step','stp','obj','gcode'];
+/* Seed-only disabled recipe data. NOT in PRODUCTION_RECIPES: the first three
+   enabled recipes stay the first three. No price is locked. */
+var DESIGN_RECIPES_DISABLED=[
+ {id:'pattern_pack',planetId:'patternry',enabled:false,state:'seed_only',routes:['draft_queue'],needs:['real pattern files','recorded test build','3.13 assurance','3.14 packaging']},
+ {id:'print_pack',planetId:'printforge',enabled:false,state:'seed_only',routes:['draft_queue'],needs:['real print files','recorded test print','3.13 assurance','3.14 packaging']},
+ {id:'twin_bundle',planetId:'patternry',enabled:false,state:'seed_only',routes:['draft_queue'],needs:['both lanes proven on one packet','Assay passport','3.13 assurance','3.14 packaging']},
+ {id:'design_packet',planetId:'printforge',enabled:false,state:'seed_only',routes:['draft_queue','mcp_agentic'],needs:['proven packet','3.13 assurance','3.14 packaging']}];
+function designCategory(id){return DESIGN_CATEGORIES.filter(function(c){return c.id===id})[0]||null}
+function designSeedPacket(o){
+ var cat=designCategory(o.category),sf=DESIGN_SAFETY[cat?cat.safetyClass:'home'];
+ return {schema:'design-packet/1',id:o.id,version:1,title:o.title,category:o.category,lanes:o.lanes.slice(),tags:o.tags||[],
+  origin:{planet:o.planet,agent:o.agent,tick:0,lineageHash:hash310('design-packet/1|'+o.id)},
+  rights:{basis:o.basis,attestation:o.attestation,licenseRef:null,trendSignals:o.trendSignals||[],flag:'HELD_FOR_REVIEW'},
+  measurements:{units:'mm',reference:o.reference||[],sizes:[]},
+  materials:o.materials||[],parts:o.parts||[],files:[],
+  instructions:{steps:[],difficulty:'not assessed — no geometry yet',timeEstimate:null,toolsNeeded:o.toolsNeeded||[]},
+  safety:{class:cat?cat.safetyClass:'home',warnings:sf.warnings.slice(),ageFloor:o.ageFloor||null,notProtective:!!sf.notProtective},
+  tests:{protocol:cat?cat.testProtocol:null,results:[]},
+  design:{eva:{},print:{}},
+  license_scope:'personal',
+  changelog:[{version:1,tick:0,change:'Phase 3.10b seed packet brief. No geometry, files, or test exist yet.'}]}}
+function designSeedPackets(){return [
+ designSeedPacket({id:'DSN-Bracer-001',title:'Original EVA Bracer',category:'costume-armor',lanes:['eva'],planet:'patternry',agent:'SEAM-1',basis:'original',
+  attestation:'Seed brief authored for Orbital Command as an original generic bracer; geometry not created yet, so the maker must attest the real files when they exist.',
+  trendSignals:['foam armor'],tags:['eva foam','bracer','original'],
+  reference:[{name:'wearer forearm circumference',value:null},{name:'wearer forearm length',value:null}],
+  materials:[{name:'EVA foam',spec:'planned 5mm sheet',qty:null,substitutes:[]},{name:'straps and buckles',spec:'planned, non-structural',qty:null,substitutes:[]}],
+  parts:[{id:'shell',name:'forearm shell',lane:'eva',qty:2,material:'EVA foam',thicknessMm:5,notes:'planned part only — no pattern geometry yet'}],
+  toolsNeeded:['ruler','craft knife','heat gun','contact cement']}),
+ designSeedPacket({id:'DSN-Helm-001',title:'Original Generic Knight Helm (Foam)',category:'mask',lanes:['eva'],planet:'patternry',agent:'SEAM-1',basis:'generic',
+  attestation:'Generic knight archetype seed brief with no franchise name, logo, emblem, or signature look; geometry not created yet.',
+  trendSignals:['helmets'],tags:['eva foam','generic knight','costume helm'],
+  reference:[{name:'wearer head circumference',value:null}],
+  materials:[{name:'EVA foam',spec:'planned 5mm and 10mm sheets',qty:null,substitutes:[]},{name:'padding',spec:'planned',qty:null,substitutes:[]}],
+  parts:[{id:'shell',name:'helm shell',lane:'eva',qty:1,material:'EVA foam',thicknessMm:10,notes:'planned part only — costume, not protective equipment'}],
+  toolsNeeded:['ruler','craft knife','heat gun','contact cement']}),
+ designSeedPacket({id:'DSN-DeskToy-001',title:'Original Desk Toy (Print)',category:'toy',lanes:['print'],planet:'printforge',agent:'LAYER-1',basis:'original',ageFloor:8,
+  attestation:'Seed brief authored for Orbital Command as an original desk toy; CAD geometry not created yet, so the maker must attest the real files when they exist.',
+  trendSignals:['desk toys'],tags:['3d print','desk toy','original'],
+  reference:[{name:'finished height',value:null}],
+  materials:[{name:'PLA',spec:'planned starting material',qty:null,substitutes:['PETG']}],
+  parts:[{id:'body',name:'toy body',lane:'print',qty:1,material:'PLA',notes:'planned part only — no CAD geometry yet'}],
+  toolsNeeded:['3D printer','calipers']})]}
+X.design=LS('OC7_DESIGN',null);
+if(!X.design||!Array.isArray(X.design.packets)){X.design={version:1,packets:designSeedPackets()};SS('OC7_DESIGN',X.design)}
+function saveDesign(){SS('OC7_DESIGN',X.design)}
+function designFranchiseHit(p){
+ var hay=(' '+(p.title||'')+' '+((p.tags||[]).join(' '))+' '+(p.prompt||'')+' '+(((p.rights||{}).trendSignals)||[]).join(' ')+' ').toLowerCase();
+ for(var i=0;i<DESIGN_FRANCHISE_TERMS.length;i++)if(hay.indexOf(DESIGN_FRANCHISE_TERMS[i])>-1)return DESIGN_FRANCHISE_TERMS[i];
+ return null}
+function designFileValid(f){
+ if(!f||typeof f!=='object')return false;
+ if(f.blob!=null||f.data!=null||f.content!=null||f.base64!=null||f.bytesData!=null)return false; /* refs+hashes only */
+ if(!f.role||!f.format||!f.hash||!(Number(f.bytes)>0))return false;
+ if(['human','external-tool','sim'].indexOf(f.source)<0)return false;
+ if(f.source==='sim'&&DESIGN_GEOMETRY_FORMATS.indexOf(String(f.format).toLowerCase())>-1)return false; /* sim makes no geometry */
+ return true}
+function validateDesignPacket(p){
+ var errors=[],held=[];
+ if(!p||typeof p!=='object')return {ok:false,blocked:true,flag:'FLAGGED',errors:['packet required'],held:[]};
+ var cat=designCategory(p.category);
+ if(!cat)held.push('unknown category — a new family needs its own red-team first');
+ else if(!cat.allowed)errors.push('excluded category '+cat.id+': '+cat.reason);
+ if(p.schema!=='design-packet/1')held.push('schema must be design-packet/1');
+ if(!p.id||!p.title)held.push('id and title required');
+ var lanes=(p.lanes||[]).filter(function(l){return !!DESIGN_LANE_CHECKLISTS[l]});
+ if(!lanes.length)held.push('at least one real lane (eva or print) required');
+ if(cat&&cat.allowed&&lanes.some(function(l){return cat.lanes.indexOf(l)<0}))held.push('lane not covered by this category table');
+ var hit=designFranchiseHit(p);
+ if(hit)errors.push('franchise/brand term "'+hit+'" in title, tags, prompt, or trend signals — popular things are category signals only, never templates');
+ var g=guardCheck(String(p.title||'')+' '+((p.tags||[]).join(' ')),{kind:'production',quiet:true});
+ if(g.blocked)errors.push('hard block: '+g.category);
+ var r=p.rights||{};
+ if(DESIGN_RIGHTS_BASES.indexOf(r.basis)<0)held.push('rights.basis required: original, generic, public-domain, licensed, or user-design');
+ else if(r.basis==='licensed'&&!r.licenseRef)held.push('licensed design needs the license on file (licenseRef)');
+ else if(r.basis==='public-domain'&&!(r.attestation||r.licenseRef))held.push('public domain must be verified per design and recorded');
+ else if(r.basis!=='licensed'&&!r.attestation)held.push('rights attestation required');
+ (p.files||[]).forEach(function(f,i){if(!designFileValid(f))errors.push('file '+(i+1)+' invalid: refs+hashes only, role/format/hash/bytes/source required, and the sim cannot be the source of geometry')});
+ if(['personal','commercial','team'].indexOf(p.license_scope)<0)held.push('license_scope must be personal, commercial, or team');
+ var flag=errors.length?'FLAGGED':(held.length?'HELD_FOR_REVIEW':'CLEAR');
+ return {ok:!errors.length,blocked:!!errors.length,flag:flag,errors:errors,held:held,category:cat}}
+function designLaneFiles(p,lane){return (p.files||[]).filter(function(f){return designFileValid(f)&&(!f.lane||f.lane===lane)})}
+function designPassingTest(p,lane){
+ var hashes=designLaneFiles(p,lane).map(function(f){return f.hash});
+ return (((p.tests||{}).results)||[]).filter(function(t){return t.lane===lane&&t.pass===true&&t.by&&hashes.indexOf(t.fileHash)>-1})[0]||null}
+function designChecklist(p,lane){
+ var v=validateDesignPacket(p),d=((p.design||{})[lane])||{},m=p.measurements||{};
+ var numeric=(m.reference||[]).some(function(x){return typeof x.value==='number'&&isFinite(x.value)});
+ var items={};
+ if(lane==='eva'){
+  items.test_square=!!d.testSquare;
+  items.units_scale=m.units==='mm'&&numeric&&(m.sizes||[]).length>0;
+  items.parts_in_files=!!d.partsInFiles&&designLaneFiles(p,lane).length>0;
+  items.thickness_per_part=(p.parts||[]).length>0&&(p.parts||[]).filter(function(x){return x.lane==='eva'}).every(function(x){return Number(x.thicknessMm)>0});
+  items.sizes_listed=(m.sizes||[]).length>0;
+  items.rights_clear=v.flag==='CLEAR';
+  items.test_build_recorded=!!designPassingTest(p,lane);
+ }else{
+  items.manifold_attested=!!d.manifoldAttestedBy;
+  items.units_mm=m.units==='mm';
+  items.bed_splits_named=Array.isArray(d.bedSplits)&&d.bedSplits.length>0;
+  items.tolerances_stated=!!d.tolerances;
+  items.rights_clear=v.flag==='CLEAR';
+  items.test_print_recorded=!!designPassingTest(p,lane);
+ }
+ var missing=Object.keys(items).filter(function(k){return !items[k]});
+ return {lane:lane,items:items,missing:missing,complete:!missing.length}}
+function designReadiness(p){
+ var v=validateDesignPacket(p);
+ if(v.blocked)return {state:'blocked',flag:v.flag,missing:v.errors.slice(),held:v.held,product:false,buyerReady:false};
+ var lanes=(p.lanes||[]).filter(function(l){return !!DESIGN_LANE_CHECKLISTS[l]});
+ var noFiles=lanes.filter(function(l){return !designLaneFiles(p,l).length});
+ if(!lanes.length||noFiles.length)return {state:'awaiting_files',flag:v.flag,held:v.held,product:false,buyerReady:false,
+  missing:v.held.concat(noFiles.map(function(l){return 'real '+DESIGN_LANE_CHECKLISTS[l].label+' files from a human/external tool (refs+hashes)'}))};
+ var checks=lanes.map(function(l){return designChecklist(p,l)});
+ var missing=v.held.slice();
+ checks.forEach(function(c){c.missing.forEach(function(k){missing.push(c.lane+' checklist: '+k.replace(/_/g,' '))})});
+ if(missing.length)return {state:'awaiting_test',flag:v.flag,held:v.held,missing:missing,checklists:checks,product:false,buyerReady:false};
+ return {state:'awaiting_assurance',flag:v.flag,held:[],checklists:checks,product:false,buyerReady:false,
+  missing:['Phase 3.13 test assurance','Phase 3.14 packaging and owner approval']}}
+function createDesignPacket(input){
+ var p=scrubDeep(input||{});
+ var v=validateDesignPacket(p);
+ if(v.blocked){log('flag','🧵 Design packet refused — '+v.errors.join('; '));return {ok:false,state:'blocked',flag:v.flag,reason:v.errors.join('; ')}}
+ if(X.design.packets.some(function(x){return x.id===p.id&&x.version===p.version}))return {ok:false,reason:'That packet id and version already exist; a version bump never mutates a sold or recorded version.'};
+ p.rights=p.rights||{};p.rights.flag=v.flag;
+ X.design.packets.push(p);saveDesign();
+ return {ok:true,packet:p,readiness:designReadiness(p)}}
+function designPacketById(id){return X.design.packets.filter(function(p){return p.id===id})[0]||null}
+function recordDesignFile(id,file){
+ var p=designPacketById(id);if(!p)return {ok:false,reason:'packet not found.'};
+ file=scrubDeep(file||{});
+ if(!designFileValid(file))return {ok:false,reason:'Refused: refs+hashes only (no blobs), role/format/hash/bytes/source required, and the sim cannot be the source of geometry.'};
+ p.files=(p.files||[]).filter(function(f){return !(f.role===file.role&&f.hash===file.hash)});
+ p.files.push(file);saveDesign();
+ return {ok:true,packet:p,readiness:designReadiness(p)}}
+function recordDesignTest(id,test){
+ var p=designPacketById(id);if(!p)return {ok:false,reason:'packet not found.'};
+ test=scrubDeep(test||{});
+ if(!DESIGN_LANE_CHECKLISTS[test.lane]||!test.by||typeof test.pass!=='boolean')return {ok:false,reason:'A bench test needs lane, who ran it, and an honest pass or fail.'};
+ if(!designLaneFiles(p,test.lane).some(function(f){return f.hash===test.fileHash}))return {ok:false,reason:'Test must name the exact recorded file hash it was run on. The sim never fabricates a pass.'};
+ test.tick=test.tick!=null?test.tick:tickNow();
+ p.tests=p.tests||{protocol:null,results:[]};p.tests.results=p.tests.results||[];
+ p.tests.results.push(test);saveDesign();
+ return {ok:true,packet:p,readiness:designReadiness(p)}}
+function designMarkdown(p){
+ var r=designReadiness(p),cat=designCategory(p.category),m=p.measurements||{};
+ function line(x){return '- '+scrubSensitive(String(x))}
+ var refs=(m.reference||[]).map(function(x){return line(x.name+': '+(typeof x.value==='number'?x.value+' mm ('+(x.value/25.4).toFixed(2)+' in)':'not recorded yet'))});
+ return scrubSensitive([
+  '# '+p.title+' — Design Data Packet ('+r.state+')',
+  'Packet '+p.id+' v'+p.version+' · '+(cat?cat.label:p.category)+' · lanes '+(p.lanes||[]).join(', ')+' · license scope '+p.license_scope,
+  'State: '+r.state+'. This packet is not a product, not buyer-ready, and not listed. Missing: '+(r.missing.join('; ')||'none recorded')+'.',
+  'Rights: '+(((p.rights||{}).basis)||'not recorded')+' · flag '+r.flag+'. Popular things are trend signals only; provenance and attestation are not a legal certification.',
+  'Units: millimeters canonical ('+(m.units||'mm')+'); inches are rendered for humans only.',
+  '## Measurements',refs.length?refs.join('\n'):'- none recorded yet',
+  '## Files (refs and hashes only)',(p.files||[]).length?(p.files||[]).map(function(f){return line(f.role+' · '+f.format+' · '+f.bytes+' bytes · '+f.hash+' · source '+f.source+(f.tool?' · '+f.tool:''))}).join('\n'):'- no real files yet; the sim made no geometry',
+  '## Tests',(((p.tests||{}).results)||[]).length?(((p.tests||{}).results)||[]).map(function(t){return line(t.lane+' · '+(t.pass?'pass':'fail')+' · by '+t.by+' · file '+t.fileHash)}).join('\n'):'- no recorded bench test yet',
+  '## Safety',(((p.safety||{}).warnings)||[]).map(line).join('\n')+((p.safety||{}).notProtective?'\n- notProtective: true':'')+((p.safety||{}).ageFloor?'\n- Age floor: '+p.safety.ageFloor+'+':'')
+ ].join('\n\n'))}
+function designPacketSpeech(p){
+ var r=designReadiness(p);
+ return scrubSensitive(p.title+'. Design Data Packet on '+WORLD_NAME((p.origin||{}).planet||'patternry')+
+  '. State '+r.state.replace(/_/g,' ')+'. Rights '+(((p.rights||{}).basis)||'not recorded')+', flag '+r.flag+
+  '. Files '+(p.files||[]).length+'. Recorded tests '+((((p.tests||{}).results)||[]).length)+
+  '. Missing: '+(r.missing.join('; ')||'none recorded')+
+  '. A packet is not a product, not buyer-ready, and not listed. The sim made no geometry. '+
+  ((((p.safety||{}).warnings)||[]).join(' ')))}
+function designPacketHTML(p){
+ var r=designReadiness(p);
+ return '<div class="card" data-design-packet="'+esc(p.id)+'" data-speak="'+esc(designPacketSpeech(p))+'" style="margin:4px 0">'+
+  '<div style="font-size:11px"><b>'+esc(p.title)+'</b> · '+esc(r.state)+' · '+esc(r.flag)+'</div>'+
+  '<div class="meta">'+esc(p.id)+' · lanes '+esc((p.lanes||[]).join(', '))+' · files '+(p.files||[]).length+' · tests '+((((p.tests||{}).results)||[]).length)+' · not a product</div>'+
+  '<div class="meta">Missing: '+esc(scrubSensitive(r.missing.join(' · ')||'none recorded'))+'</div>'+
+  '<div class="meta">'+esc(((((p.safety||{}).warnings)||[])[0])||'')+'</div>'+
+  '<button style="padding:6px 9px;font-size:10px;margin-top:6px" data-design-check="'+esc(p.id)+'" data-confirm="1" data-speak="Check the design packet gate for '+esc(p.title)+'. This only reads recorded evidence. It cannot create geometry, pass a test, clear rights, price, list, or sell anything.">🧵 CHECK PACKET GATE</button></div>'}
+function designHTML(){
+ if(!X.design||!X.design.packets)return '<div class="sect" data-speak="Twin worlds loading recorded design packets.">🧵 TWIN WORLDS — DESIGN DATA PACKETS</div>';
+ var allowed=DESIGN_CATEGORIES.filter(function(c){return c.allowed}),excluded=DESIGN_CATEGORIES.filter(function(c){return !c.allowed});
+ var cats='Allowed design families: '+allowed.map(function(c){return c.label}).join('; ')+'. Permanently excluded: '+excluded.map(function(c){return c.label+' — '+c.reason}).join('; ')+'. Popular costumes and toys are category trend signals only, never templates, names, or look-like prompts.';
+ return '<div class="sect" data-speak="Twin worlds. The Patternry and the Print Forge. Design Data Packets, seed only. No geometry, no product, no listing until real files, a recorded bench test, Phase 3.13 assurance, and Phase 3.14 packaging exist.">🧵 TWIN WORLDS — DESIGN DATA PACKETS · seed only</div>'+
+  '<div class="meta">One packet standard for The Patternry (SEAM-1) and The Print Forge (LAYER-1). Human/external geometry only, refs+hashes, bench test on the exact hash. Recipes disabled; first three production recipes unchanged.</div>'+
+  '<div class="card" data-speak="'+esc(cats)+'" style="margin:4px 0"><div style="font-size:11px"><b>Categories + hard IP line</b> · '+allowed.length+' allowed · '+excluded.length+' excluded</div><div class="meta">Original, generic, verified public-domain, licensed, or user-owned only.</div></div>'+
+  X.design.packets.map(designPacketHTML).join('')}
+function designPlanetHTML(pid){
+ if(pid!=='patternry'&&pid!=='printforge')return '';
+ if(!X.design||!X.design.packets)return '';
+ var lane=pid==='patternry'?'eva':'print',cl=DESIGN_LANE_CHECKLISTS[lane];
+ var packets=X.design.packets.filter(function(p){return (p.lanes||[]).indexOf(lane)>-1});
+ var speech=WORLD_NAME(pid)+' design lane. '+cl.label+'. Deliverables when real geometry exists: '+cl.deliverables.join('; ')+'. Checklist: '+cl.items.map(function(k){return k.replace(/_/g,' ')}).join('; ')+'. Today this is a seed: packets, proof records, and checklists only. Throughput is the owner bench time.';
+ return '<div class="sect" data-speak="'+esc(speech)+'">🧵 DESIGN LANE — '+esc(cl.label)+' · seed only</div>'+
+  '<div class="card" data-speak="'+esc(speech)+'" style="margin:4px 0"><div class="meta">Checklist: '+esc(cl.items.map(function(k){return k.replace(/_/g,' ')}).join(' · '))+'</div><div class="meta">No CAD, unfolder, tiler, or slicer in the sim. Real files + recorded bench test first.</div></div>'+
+  packets.map(designPacketHTML).join('')}
+function bindDesign(){
+ var body=$('suiteBody');if(!body||!body.querySelectorAll)return;
+ body.querySelectorAll('[data-design-check]').forEach(function(b){b.onclick=function(){
+  var p=designPacketById(b.dataset.designCheck);if(!p)return;
+  var r=designReadiness(p);
+  log('flag','🧵 '+p.title+' is '+r.state+' ('+r.flag+') — not a product. Missing: '+(r.missing.join('; ')||'none recorded'));
+  renderSuite()}})}
+
+
 /* ── [MORNING PAGE / COMMANDER'S BRIEFING — Dec 12, 2026.
    One derived, deterministic card at the top of SUITE Roster: latest recorded
    changes, what is stuck, and exactly one next action. No new storage, clock,
@@ -6516,6 +6800,8 @@ function composeBriefing(opts){
   .filter(function(x){return x.goodwill<40}).sort(function(a,b){return a.goodwill-b.goodwill});
  var pouch=(X.inbox||[]).filter(function(e){return e.status==='pending'});
  var pendingTx=(X.ledger||[]).filter(function(t){return t&&t.type&&t.status==='pending'});
+ var designPackets=((X.design&&X.design.packets)||[]).map(function(p){return {p:p,r:designReadiness(p)}});
+ var designTest=designPackets.filter(function(x){return x.r.state==='awaiting_test'});
  var rateLimited=Object.keys((X.guardrails&&X.guardrails.rate)||{}).filter(function(k){
   return Number(X.guardrails.rate[k].until)>now});
  var blocked=active.filter(function(t){return t.state==='blocked'||t.state==='paused'});
@@ -6556,6 +6842,7 @@ function composeBriefing(opts){
  if(incidents.length)stuck.push(incidents.length+' hard-block incident'+(incidents.length===1?'':'s')+
   ' recorded with category and hash only. The material was refused and cannot be overridden here.');
  blocked.concat(working).slice(0,3).forEach(function(t){stuck.push(briefingTicketText(t))});
+ if(designPackets.length)stuck.push(designPackets.length+' design packet'+(designPackets.length===1?'':'s')+' on the twin worlds: '+designPackets.filter(function(x){return x.r.state==='awaiting_files'}).length+' awaiting real files, '+designTest.length+' awaiting a recorded bench test. Packets are not products.');
  if(readyReview.length)stuck.push(readyReview.length+' package'+(readyReview.length===1?'':'s')+
   ' ready for owner review; owner approval is still missing.');
  if(scrapers.bad.length)stuck.push(scrapers.bad.length+' planet scraper'+(scrapers.bad.length===1?'':'s')+
@@ -6594,6 +6881,10 @@ function composeBriefing(opts){
   action={id:'production-next:'+working[0].id,kind:'navigate',tab:'ops',label:'OPEN PRODUCTION MANAGER',
    text:briefingTicketText(working[0]),
    why:'Finishing one proven product path is worth more than starting more simulation work. Missing inputs, files, or tests stay missing until real evidence is recorded.'};
+ }else if(designTest.length){
+  action={id:'design-test:'+designTest[0].p.id,kind:'navigate',tab:'ops',label:'OPEN DESIGN PACKET',
+   text:briefingClean(designTest[0].p.title)+' has recorded files and is awaiting a real bench test. Missing: '+designTest[0].r.missing.map(briefingClean).join('; ')+'.',
+   why:'The sim never fabricates a test pass. This only opens the packet; assurance is Phase 3.13 and packaging is 3.14.'};
  }else if(scrapers.bad.length){
   var bad=scrapers.bad[0];
   action={id:'scraper:'+bad.planetId,kind:'navigate',tab:'map',planetId:bad.planetId,label:'OPEN '+bad.name.toUpperCase()+' SCRAPER',
@@ -6701,6 +6992,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  truth:{readiness:truthReadiness,preview:truthPreview,displayState:productDisplayState,cargoLabel:cargoProductLabel},
  production:{recipes:function(){return PRODUCTION_RECIPES},tools:function(){return PRODUCTION_TOOLS},opportunity:createOpportunity,approve:approveTicket,open:openRecipeTicket,update:updateTicket,transition:transitionTicket,failure:recordTicketFailure,cost:recordTicketCost,authorizeCall:authorizeProductionCall,active:productionActive,tick:productionTick,html:productionHTML,state:function(){return X.production}},
  skills:{candidates:function(){return SKILL_CANDIDATES},validate:validateSkillPacket,capture:captureSkillPacket,compilePrompt:compileSkillPrompt,certify:certifySkill,state:function(){return X.skills}},
+ design:{categories:function(){return DESIGN_CATEGORIES},safety:function(){return DESIGN_SAFETY},checklists:function(){return DESIGN_LANE_CHECKLISTS},recipes:function(){return DESIGN_RECIPES_DISABLED},validate:validateDesignPacket,readiness:designReadiness,checklist:designChecklist,create:createDesignPacket,recordFile:recordDesignFile,recordTest:recordDesignTest,markdown:designMarkdown,html:designHTML,planetHTML:designPlanetHTML,state:function(){return X.design}},
  briefing:{compose:composeBriefing,html:briefingHTML,execute:executeBriefingAction,scrapers:briefingScrapers},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
