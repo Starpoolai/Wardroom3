@@ -1785,6 +1785,7 @@ function mapHTML(){
   '<button style="padding:5px 9px;font-size:10px" id="mzIn" data-nav="1" data-self-speak="1" data-speak="Zoom in.">＋</button><button style="padding:5px 9px;font-size:10px" id="mzOut" data-nav="1" data-self-speak="1" data-speak="Zoom out.">－</button><button style="padding:5px 9px;font-size:10px" id="mzReset" data-nav="1" data-self-speak="1" data-speak="Reset the map view.">⌂ RESET</button><button style="padding:5px 9px;font-size:10px" id="mapSummary" data-speak-kind="mapsummary" data-speak-id="all">🔊 MAP SUMMARY</button></div>'+
   '<div style="position:relative;height:340px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><canvas id="map7" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>'+
   '<div class="meta">Ships = agents in transit · orbiting dots = stationed agents (red = blocked) · FULL ring = dock capacity '+(2+OC.state.ships)+' exceeded · corners = live resource grids</div>'+
+  ((typeof mapJobsHTML==='function'&&X.factory)?'<div id="jobMarkers" style="margin-top:8px">'+mapJobsHTML()+'</div>':'')+
   '<div id="planetPanel" style="margin-top:8px">'+planetPanelHTML()+'</div>'+
   '<div id="residentPointSection" style="margin-top:8px">'+residentPointHTML()+'</div>'+
   '<div id="fleetSection" style="margin-top:8px">'+fleetHTML()+'</div>'+
@@ -1805,7 +1806,7 @@ function planetPanelHTML(){
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
-  govHTML(pid)+
+  govHTML(pid)+((typeof planetJobsHTML==='function'&&X.factory)?planetJobsHTML(pid):'')+
   '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
   '<div class="sect" data-speak="auto">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" data-speak-kind="orbit" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -1992,6 +1993,7 @@ function drawMap7(c){
   g.save();g.translate(x,y);g.rotate(Math.atan2(by2-ay,bx-ax));g.fillStyle='#00e5ff';g.shadowColor='#00e5ff';g.shadowBlur=8;
   g.beginPath();g.moveTo(8,0);g.lineTo(-6,5);g.lineTo(-6,-5);g.closePath();g.fill();g.restore();g.shadowBlur=0;
   g.fillStyle='#9fd8ff';g.font='8px monospace';g.textAlign='center';g.fillText(f.agent.name,x,y-10)});
+ if(typeof drawJobMarkers==='function'&&X.factory)try{drawJobMarkers(g,cx,cy,s0,z)}catch(e){}
  g.textAlign='left';g.font='9px monospace';
  function hud(x,y,lines){var w=0;lines.forEach(function(l){w=Math.max(w,g.measureText(l).width)});
   g.fillStyle='rgba(5,10,20,.75)';g.fillRect(x-4,y-11,w+8,lines.length*12+6);
@@ -2088,7 +2090,7 @@ function bindPipeline(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];if(a)escalateAgent(a)}})}
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
- return briefingHTML()+
+ return briefingHTML()+((typeof rosterJobsHTML==='function'&&X.factory)?rosterJobsHTML():'')+
   '<div class="sect" data-speak="auto">ROSTER+ — live status · uptime · quick dispatch</div>'+
   '<div class="sect" data-speak="auto">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'" data-confirm="1" data-speak="auto">'+n+'%</button>'}).join('')+'</div>'+
@@ -2110,7 +2112,7 @@ function rosterHTML(){
    var st=a.blocked?'blocked':a.status,col=STATUS_COLOR[st]||'var(--dim)';
    return '<div class="card" data-speak-kind="agent" data-speak-id="'+esc(a.id)+'" data-speak="'+esc(a.name)+' — '+(a.rank?a.rank:'agent')+(a.job?' — '+esc(a.job):'')+' — on '+esc(WORLD_NAME(a.planet))+'"><div class="row1"><span class="name"><span style="color:'+col+'">●</span> '+a.persona.em+' '+esc(a.name)+(a.pilot?' 🚀 PILOT':'')+'</span>'+
     '<span style="font-size:10px;color:'+col+'">'+st.toUpperCase()+' ⏱ <span id="up-'+a.id+'"></span></span></div>'+
-    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+nameCardLine(a)+memCardLine(a)+loreCardLine(a.name)+'</div>'+
+    '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(WORLD_NAME(a.planet))+' · ⚡'+Math.round(a.energy)+'% · ⛽'+Math.round(agentFuel(a))+'% fuel · 🏅'+a.completed+' · 📈'+a.productivity+'% · 🎓LV'+skillLvl(a,a.planet)+(a.traits&&a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+' · ⭐rep '+(X.rep[a.id]||0)+(a.leader?' · 👑':'')+(a.rank?' · '+rankOf(a).icon+' '+rankOf(a).cls+' '+rankOf(a).label:'')+(a.host?' · 🏠 Host: '+esc(a.host):'')+(a.smart?' · 🧠 Smart':'')+personaTag(a)+nameCardLine(a)+memCardLine(a) +loreCardLine(a.name)+((typeof jobCardLine==='function'&&X.factory)?jobCardLine(a.name):'')+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
     '<button style="padding:6px 9px;font-size:10px" data-qa="work" data-id="'+a.id+'" data-confirm="1" data-speak="auto">⚙ WORK</button>'+
@@ -7403,7 +7405,7 @@ function actionLanes(t){
   {who:'NIXA and BRAM',can:['propose what to make','propose how to make it'],cannot:['command','spend','clear rights','pass tests','mark buyer-ready']},
   {who:'Inhabitants',can:t?['keep the recorded job at '+(cur?cur.workstation:'its station'),'name blockers: '+(blk.map(function(b){return b.missing}).join('; ')||'none')]:['keep desks and stations'],cannot:['create proof by being present']},
   {who:'BABY AI calculators and machinery',can:['validate inputs','check standards records','hash evidence','refuse illegal transitions'],cannot:['invent evidence']},
-  {who:'Not available yet',can:[],cannot:['make files until executors exist','test usefulness until Phase 3.13','package until Phase 3.14','travel and presence projections until 3.10d2']}]}
+  {who:'Not available yet',can:[],cannot:['make files until executors exist','test usefulness until Phase 3.13','package until Phase 3.14','executors after 3.10d2; presence is never proof']}]}
 /* Ace bridge core. Unsigned honestly: no pinned public key exists yet, and a
    signature would never replace the user tap. Never-list by schema absence. */
 function facStateFingerprint(){
@@ -7422,7 +7424,8 @@ function factorySitrep(compact){
  base.tickets=productionActive().map(function(t){var c=syncJob(t);return {id:t.id,recipe:t.recipeId,state:t.state,step:c.stepId,desk:c.desk,
   operator:deskOperator(c.desk),maker:t.makerAgentId,checker:t.checkerAgentId,missing:t.missing,
   blockers:facOpenBlockers(t.id).map(function(b){return {type:b.type,missing:b.missing,owner:b.owner,nextAction:b.nextAction}}),
-  attempts:t.attempts,costActual:t.costActual,costBudget:t.costBudget,standards:standardsGate(t).state}});
+  attempts:t.attempts,costActual:t.costActual,costBudget:t.costBudget,standards:standardsGate(t).state,projection:typeof jobProjection==='function'?jobProjection(t):null}});
+ base.infrastructure={proposals:X.factory.infrastructureProposals.filter(function(p){return p.state==='pending'}).map(function(p){return {id:p.id,type:p.type,planetId:p.planetId,reason:p.reason,cost:p.cost}}),construction:X.factory.constructionJobs.filter(function(c){return c.state!=='complete'}),routes:X.factory.routes,fuelDepots:X.factory.fuelDepots};
  base.opportunities={count:X.production.opportunities.length,top:X.production.opportunities.slice().sort(function(a,b){return b.score-a.score}).slice(0,3)
   .map(function(o){return {id:o.id,recipe:o.recipeId,buyerType:o.buyerType,score:o.score,missing:o.missing,decision:o.decision}})};
  base.diets=Object.keys(INFORMATION_DIETS).filter(function(p){return INFORMATION_DIETS[p].active}).map(function(p){
@@ -7456,7 +7459,7 @@ var BRIDGE_ACTIONS={
  quality_send_back:{level:2,fields:['ticketId','defects','severity','expectedFix'],undo:'Defects stay in history.'},
  record_incident:{level:2,fields:['summary','severity','evidenceIds'],undo:'Append-only.'},
  sim_directive:{level:2,fields:['directive'],undo:'Existing directive expiry applies.'},
- assign_crew:{level:2,fields:['ticketId'],reserved:'Phase 3.10d2 assignments'},
+ assign_crew:{level:2,fields:['ticketId','replace'],undo:'A replacement crew plan needs another user tap; history stays.'},
  request_make:{level:2,fields:['ticketId'],reserved:'deterministic executors after 3.10d2'},
  request_test:{level:2,fields:['ticketId'],reserved:'Phase 3.13 executable assurance'},
  request_package:{level:2,fields:['ticketId'],reserved:'Phase 3.14 packaging'}};
@@ -7529,6 +7532,7 @@ function applyBridgeAction(packet,a){
   var to=a.action==='pause_ticket'?'paused':a.action==='block_ticket'?'blocked':'approved_job';
   var tr=transitionTicket(a.ticketId,to,facText(a.reason,300)+' — '+actor);
   return tr.ok?{ok:true,result:a.ticketId+' is now '+to.replace(/_/g,' ')+'.'}:tr}
+ if(a.action==='assign_crew'){var cr=approveCrewPlan(a.ticketId,{replace:!!a.replace,approvedBy:'user'});return cr.ok?{ok:true,result:cr.result||cr.reason}:cr}
  if(a.action==='record_failure'){var f=recordTicketFailure(a.ticketId,a.failure);return f.ok?{ok:true,result:'Failure recorded on '+a.ticketId+'.'}:f}
  if(a.action==='quarantine_evidence'){var q=quarantineEvidence(a.planetId,a.ingestId,a.reason,actor);return q.ok?{ok:true,result:'Evidence quarantined by ORACLE-X. Not deleted.'}:q}
  if(a.action==='release_quarantine'){var rq=releaseQuarantine(a.planetId,a.ingestId);return rq.ok?{ok:true,result:'Quarantine released by the freshness rules.'}:rq}
@@ -7663,6 +7667,8 @@ function facKnownPeople(){
  var names=['NIXA','BRAM','BABY AI','Ace','Cairo','The Apprentice','You'];
  FACTORY_POSITIONS.forEach(function(p){names.push(p.holder)});
  (OC.state.agents||[]).forEach(function(a){names.push(a.name)});
+ SHIM_PLANETS.forEach(function(p){var ap=adminPersona(p.id);if(ap)names.push(ap.dignitary);nativeRanks(p.id).forEach(function(m){names.push(m.name)})});
+ (X.scrapers||[]).forEach(function(x){names.push(x.name)});
  return Array.from(new Set(names))}
 function recordEncounter(input){
  input=input||{};
@@ -7862,6 +7868,7 @@ function factoryHTML(){
   FACTORY_POSITIONS.map(function(p){var rep=encounterReputation(p.holder);
    return '<div class="meta"><b>'+esc(p.holder)+'</b> — '+esc(p.position)+' · '+esc(p.station)+' · '+rep.recordedEncounters+' recorded crossings</div>'}).join('')+
   '<div class="meta">Bonds and reputation are counts of recorded crossings only. D2 presence and flights project this same history.</div>');
+ out+=factoryD2HTML(t);
  return out}
 function facVal(id){var e=$(id);return e?e.value:''}
 function facDone(r,okText){
@@ -7869,6 +7876,7 @@ function facDone(r,okText){
  renderSuite();return r}
 function bindFactory(){
  var body=$('suiteBody');if(!body||!X.factory)return;
+ try{bindFactoryD2()}catch(e){}
  var sel=$('facTicket');if(sel){if(facSelectedTicket())sel.value=facSelectedTicket().id;
   sel.onchange=function(){X.factoryUiTicket=sel.value;renderSuite()}}
  function on(id,fn){var e=$(id);if(e)e.onclick=fn}
@@ -8025,6 +8033,8 @@ function composeBriefing(opts){
  if(crises.length)stuck.push(crises.length+' active simulation crisis'+(crises.length===1?'':'es')+
   '; first: '+briefingClean(crises[0].desc||crises[0].type)+'.');
  else if(low.length)stuck.push(low[0].name+' goodwill is '+low[0].goodwill+' of 100 in the simulation.');
+ if(X.factory&&X.factory.assignments&&X.factory.assignments.some(function(a){return a.state!=='released'}))stuck.push('Recorded crew: '+X.factory.assignments.filter(function(a){return a.state!=='released'}).map(function(a){return a.actorId+' '+a.state.replace(/_/g,' ')+' for '+a.ticketId}).join('; ')+'. Presence is not product progress.');
+ if(X.factory&&X.factory.infrastructureProposals&&X.factory.infrastructureProposals.some(function(p){return p.state==='pending'}))stuck.push(X.factory.infrastructureProposals.filter(function(p){return p.state==='pending'}).length+' infrastructure proposal awaiting your tap. Nothing auto-builds.');
  if(bridgePending)stuck.push(bridgePending+' unsigned Ace bridge action'+(bridgePending===1?'':'s')+' awaiting your tap in Ops plus. KEY-2 holds the pouch; nothing applies without you.');
  if(pouch.length)stuck.push(pouch.length+' dispatch pouch proposal'+(pouch.length===1?'':'s')+' awaiting your tap.');
  if(pendingTx.length)stuck.push(pendingTx.length+' recorded transaction'+(pendingTx.length===1?'':'s')+
@@ -8135,6 +8145,500 @@ function bindBriefing(){
  var b=$('briefingAction');
  if(b)b.onclick=function(){executeBriefingAction(b.dataset.briefingAction)}}
 renderSuite(); /* replace the pre-3.10 boot Roster with the real derived briefing */
+/* ── [PHASE 3.10d2 — CREW, TRAVEL, PRESENCE, PROJECTIONS, POINTER MEMORY,
+   DEMAND-DRIVEN INFRASTRUCTURE — Dec 12, 2026. One recorded state woven into
+   map, planet, roster, radio, lore, Morning Page, Production Manager, SITREP.
+   Presence, animation, and ticks NEVER create files, tests, or product
+   progress. No executors, usefulness passes, certification, packaging,
+   listing, payment, delivery, new ranks/currency/clocks/models, auto-approval,
+   or fake products/sales. Factory cargo is deducted atomically and carried
+   exactly once; ambient flight cargo is left alone except that a factory
+   flight carries only its manifest, never an invented ambient lot.] ── */
+(function(){var d={crewPlans:[],bottleneckCounters:{},infrastructureProposals:[],constructionJobs:[],
+ routes:[],fuelDepots:[],pointerMemory:{},maintenance:{},logistics:[],d2Version:0,logisticsBudget:25};
+ Object.keys(d).forEach(function(k){if(X.factory[k]==null)X.factory[k]=d[k]});
+ [['logistics','Logistics and crew conflicts','ATLAS','command','Command HQ','Commander resolves logistics; user approves plans and major spending.'],
+  ['transport','Transport manifests','SHIP-1','command','Dispatch Desk, Command HQ','Existing Worker; manifests, custody, and exact delivery.'],
+  ['routes','Cargo routes and data pipelines','ROUTE-1','m2m','M2M Exchange','Existing Worker; a route never teleports cargo.'],
+  ['fuel_depots','Fuel depots and gas stations','ROUTE-2','m2m','M2M Exchange','Existing Worker; depots store recorded Fuel Stock, never free fuel.'],
+  ['construction','Construction supervision','FORGE-1','rnd','R&D Laboratory','Existing Specialist; named local crew must be present.'],
+  ['maintenance','Maintenance inspection','FORGE-1','rnd','R&D Laboratory','Predictable use records, no random breakdowns.'],
+  ['pilot_training','Pilot training','ATLAS','command','Command HQ','Only a Commander trains pilots, with user approval.'],
+  ['pointer_memory','Pointer memory and storage','CIPHER-X','m2m','M2M Exchange','Shared ledgers hold truth; people hold pointers.']
+ ].forEach(function(p){if(!FACTORY_POSITIONS.some(function(x){return x.id===p[0]}))FACTORY_POSITIONS.push(facPosition(p[0],p[1],p[2],p[3],p[4],p[5]))})})();
+function d2Save(){X.factory.d2Version=(X.factory.d2Version||0)+1;saveFactory()}
+function agentByName(n){return (OC.state.agents||[]).filter(function(a){return a.name===n})[0]||null}
+function jobAssignments(id){return X.factory.assignments.filter(function(a){return a.ticketId===id&&a.state!=='released'})}
+function activeAssignment(name,except){return X.factory.assignments.filter(function(a){return a.actorId===name&&a.state!=='released'&&a.ticketId!==except})[0]||null}
+function d2Radio(kind,text){try{radioDispatch(kind,scrubSensitive(text))}catch(e){}}
+function d2Encounter(type,people,summary,refs,idem){
+ people=Array.from(new Set((people||[]).filter(Boolean)));
+ if(people.length<2)people.push('ATLAS');
+ return recordEncounter({type:type,participants:people.slice(0,6),summary:summary,refs:refs||{},idempotencyKey:idem})}
+function pointerBudget(who){
+ if(typeof who==='string'){var a=agentByName(who);
+  if(who==='NIXA'||who==='BRAM')return 12;
+  if(a)return MEM_SLOTS[a.rank]||8;
+  if(SHIM_PLANETS.some(function(p){var ap=adminPersona(p.id);return ap&&ap.dignitary===who}))return 5;
+  if((X.scrapers||[]).some(function(s){return s.name===who}))return 4;
+  var nat=null;SHIM_PLANETS.forEach(function(p){nativeRanks(p.id).forEach(function(m){if(m.name===who)nat=m})});
+  if(nat)return {crew:2,soldier:3,officer:5}[nat.rank]||2;
+  return 0}
+ who=who||{};
+ if(who.kind==='thinker')return 12;if(who.kind==='ruler')return 5;
+ if(who.kind==='merchant'||who.kind==='scavenger')return 4;
+ if(who.kind==='native')return who.rank?({crew:2,soldier:3,officer:5}[who.rank]||0):0;
+ if(who.kind==='untrained_native'||who.kind==='baby_ai'||who.kind==='external'||who.kind==='user')return 0;
+ return MEM_SLOTS[who.rank]||8}
+function pointerAdd(name,type,summary,refs,priority){
+ var cap=pointerBudget(name);if(!cap)return facRefuse(name+' has no individual pointer memory; aggregate or shared ledgers hold the record.');
+ summary=facText(summary,140);refs=scrubDeep(refs||{});
+ if(facSecretHit(summary)||/file body|full prompt|private client/i.test(summary))return facRefuse('Pointer slots never hold secrets, file bodies, full prompts, or private client facts.');
+ var m=X.factory.pointerMemory[name]||(X.factory.pointerMemory[name]={slots:[],vault:[]});
+ var slot={id:facId('PTR'),tick:tickNow(),type:facText(type,40),priority:priority==null?5:priority,summary:summary,refs:refs,archived:false};
+ slot.hash=facHash(slot);
+ if(JSON.stringify(slot).length>512)return facRefuse('Pointer slot over 512 characters. Detail belongs in the shared ledger.');
+ if(m.slots.some(function(s){return s.hash===slot.hash}))return {ok:true,idempotent:true,slot:m.slots.filter(function(s){return s.hash===slot.hash})[0]};
+ while(m.slots.length>=cap){
+  var ix=-1;m.slots.forEach(function(s,i){if(ix<0&&s.priority<=3&&!/ticket|blocker|assignment|safety|rights|approval|skill/.test(s.type))ix=i});
+  if(ix<0)m.slots.forEach(function(s,i){if(ix<0&&s.type==='closed_job')ix=i});
+  if(ix<0)return facRefuse(name+' pointer memory is full of protected active records. Nothing active was dropped.');
+  var old=m.slots.splice(ix,1)[0];old.archived=true;m.vault.push(old);m.vault=m.vault.slice(-50)}
+ m.slots.push(slot);d2Save();return {ok:true,slot:slot,cap:cap}}
+function pointerDecay(){
+ var changed=0;Object.keys(X.factory.pointerMemory).forEach(function(n){var m=X.factory.pointerMemory[n];
+  m.slots=m.slots.filter(function(s){var drop=s.priority<=3&&tickNow()-s.tick>20&&!/ticket|blocker|assignment|safety|rights|approval|skill|training/.test(s.type);
+   if(drop){s.archived=true;m.vault.push(s);changed++}return !drop});m.vault=(m.vault||[]).slice(-50)});
+ if(changed)d2Save();return changed}
+function memoryContext(name,ticketId){
+ var m=X.factory.pointerMemory[name]||{slots:[]};
+ var slots=m.slots.slice().sort(function(a,b){
+  var as=(a.refs.ticketId===ticketId?10:0)+a.priority,bs=(b.refs.ticketId===ticketId?10:0)+b.priority;return bs-as}).slice(0,8);
+ var text=slots.map(function(s){return s.type+': '+s.summary+' '+JSON.stringify(s.refs)}).join('\n').slice(0,2500);
+ return {actor:name,slots:slots,characters:text.length,text:text,limit:'At most 8 pointer slots or 2,500 characters. No secrets, file bodies, or unrelated ledger.'}}
+function memoryStatus(){
+ var bytes=facStorageBytes(),people=Object.keys(X.factory.pointerMemory);
+ return {operator:'CIPHER-X',budgets:{commander:20,sub_commander:12,agent:8,ruler:5,untrainedNative:0,nativeCrew:2,nativeSoldier:3,nativeOfficer:5,merchantScavenger:4,thinker:12},
+  people:people.length,slots:people.reduce(function(n,k){return n+X.factory.pointerMemory[k].slots.length},0),
+  storage:bytes,warning:bytes.approxKB>3500?'Storage is approaching the conservative phone budget. Export archives before pruning.':bytes.approxKB>2500?'Storage watch: compact closed tickets soon.':null,
+  limit:'Shared ledgers hold truth once. Active blockers, approvals, safety, rights, and proven skills do not decay.'}}
+function crewCandidateScore(a,t,role){
+ var chem=a.planet===t.planetId?3:(chemStanding(a.planet,t.planetId)==='SYNERGY'?5:chemStanding(a.planet,t.planetId)==='FRICTION'?0:2);
+ var parts={continuity:(role==='maker'||role==='checker')?25:10,presence:a.planet===t.planetId?25:Math.max(0,20-Math.abs((byId[a.planet]||{}).orbit-(byId[t.planetId]||{}).orbit)/40),
+  tool:15,energy:Math.round(Math.min(100,a.energy||0)/10),prior:X.factory.events.some(function(e){return e.ticketId===t.id&&e.actor===a.name})?10:0,
+  fairness:5,chemistryBonds:Math.min(5,chem),localSupport:a.planet===t.planetId?5:0};
+ return {total:Math.round(Object.keys(parts).reduce(function(n,k){return n+parts[k]},0)),parts:parts,
+  limit:'Chemistry and bonds are capped at 5 and scored only after every hard gate.'}}
+function crewProposal(ticketId,opts){
+ opts=opts||{};var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ var cur=syncJob(t),step=JOB_STEPS[t.recipeId].filter(function(s){return s.stepId===cur.stepId})[0],blockers=[];
+ if(productionActive().length>3)blockers.push('WIP over 3 active tickets');
+ if(productionActive().filter(function(x){return x.planetId===t.planetId}).length>1)blockers.push('WIP over 1 ticket on '+WORLD_NAME(t.planetId));
+ if(t.makerAgentId===t.checkerAgentId)blockers.push('maker equals checker');
+ if(natives(t.planetId).goodwill<20)blockers.push('native goodwill below 20; consent does not pass');
+ var g=standardsGate(t);if(g.state==='standard_stale'||g.state==='blocked_review')blockers.push('standards profile is stale or blocked');
+ if(facOpenBlockers(t.id).some(function(b){return b.type==='missing_tool'}))blockers.push('required tool does not exist yet: '+step.tool);
+ if((t.missing||[]).length&&cur.desk!=='intake')blockers.push('required inputs missing: '+t.missing.join('; '));
+ if(t.costBudget.tokens&&t.costActual.tokens>=t.costBudget.tokens)blockers.push('ticket token budget reached');
+ if(t.state==='paused'||t.state==='cancelled')blockers.push('ticket is '+t.state);
+ function gateAgent(a,role,travel){
+  var bad=[];if(!a)return ['named '+role+' does not live in the universe'];
+  if(activeAssignment(a.name,t.id))bad.push(a.name+' already has an active real assignment');
+  if((a.energy||0)<35)bad.push(a.name+' energy '+Math.round(a.energy||0)+' is below 35; rest first');
+  if(travel&&a.planet!==t.planetId&&agentFuel(a)<fuelCost(a.planet,t.planetId,a))bad.push(a.name+' lacks fuel for the recorded trip');
+  if(role==='courier'&&a.rank!=='worker')bad.push(a.name+' is not a Space Worker');
+  return bad}
+ var maker=agentByName(t.makerAgentId),checker=agentByName(t.checkerAgentId),deskName=deskOperator(cur.desk),desk=agentByName(deskName);
+ var workers=OC.state.agents.filter(function(a){return a.rank==='worker'&&[t.makerAgentId,t.checkerAgentId,deskName].indexOf(a.name)<0&&!gateAgent(a,'courier',true).length})
+  .sort(function(a,b){return crewCandidateScore(b,t,'courier').total-crewCandidateScore(a,t,'courier').total||String(a.id).localeCompare(String(b.id))});
+ var courier=workers[0]||null;
+ if(!courier)blockers.push('no eligible Space Worker courier');
+ blockers=blockers.concat(gateAgent(maker,'maker',true)).concat(gateAgent(checker,'checker',false));
+ if(desk)blockers=blockers.concat(gateAgent(desk,'desk',true));
+ var trained=nativeRanks(t.planetId)[0],ruler=(adminPersona(t.planetId)||{}).dignitary;
+ var thinker=cur.desk==='intake'?'NIXA':'BRAM';
+ var crew=[];
+ function add(name,role,extra){if(!name||crew.some(function(c){return c.actorId===name}))return;
+  var a=agentByName(name);crew.push(Object.assign({actorId:name,role:role,desk:cur.desk,workstation:cur.workstation,
+   origin:a?a.planet:(name==='NIXA'?'rnd':name==='BRAM'?'command':t.planetId),destination:t.planetId,
+   score:a?crewCandidateScore(a,t,role):null,skillBasis:role==='maker'||role==='checker'?'named recipe operator; title is not proof':'existing inhabitant assignment',
+   toolBasis:step.tool,explanation:name+' is the named '+role+' for '+step.name+' at '+cur.workstation+'.'},extra||{}))}
+ add(t.makerAgentId,'maker');add(t.checkerAgentId,'checker',{waiting:'Independent checker waits; no proof by presence or opinion.'});
+ if(courier)add(courier.name,'courier');add(deskName,'desk_keeper');add(thinker,thinker==='NIXA'?'need_thinker':'making_thinker');
+ add(trained?trained.name:ruler,trained?'native_host':'ruler_host',{consent:'Goodwill '+natives(t.planetId).goodwill+' of 100; local support never waives tests or rights.'});
+ if(crew.length>6)blockers.push('workstation capacity 6 exceeded');
+ var plan={id:'CREW-'+facHash(t.id+'|'+cur.stepId+'|'+crew.map(function(c){return c.actorId}).join(',')).slice(6),
+  ticketId:t.id,stepId:cur.stepId,desk:cur.desk,workstation:cur.workstation,planetId:t.planetId,crew:crew,
+  eligible:!blockers.length,blockers:Array.from(new Set(blockers)),stationCapacity:6,state:'proposed',
+  approval:'User approves once. Scope, cost, maker/checker, or authority changes need a new tap.',
+  physics:'Recorded travel, queues, presence, waits, and blockers only. No percentage and no product progress.',tick:tickNow()};
+ var old=X.factory.crewPlans.filter(function(p){return p.id===plan.id})[0];
+ if(old&&old.state!=='proposed')return {ok:true,plan:old,idempotent:true};
+ if(opts.readOnly)return {ok:true,plan:plan,readOnly:true};
+ if(old)Object.assign(old,plan);else X.factory.crewPlans.push(plan);
+ d2Save();return {ok:true,plan:old||plan}}
+function makeTransport(input){
+ var tr=Object.assign({id:facId('TRN'),ticketId:null,people:[],cargoLots:[],digitalPacketIds:[],origin:null,destination:null,
+  shipOrRelay:null,pilot:null,state:'reserved',departedTick:null,arrivedTick:null,acceptedTick:null,custodyEventIds:[],createdTick:tickNow()},input||{});
+ X.factory.transports.push(tr);return tr}
+function launchAssignment(a,t){
+ var agent=agentByName(a.actorId);if(!agent)return a;
+ if(agent.planet===t.planetId){a.state='present';agent.task='Recorded job '+t.id+' · '+a.workstation+' · '+a.role;return a}
+ var tr=X.factory.transports.filter(function(x){return x.assignmentId===a.id&&x.acceptedTick==null})[0]||
+  makeTransport({ticketId:t.id,people:[a.actorId],origin:agent.planet,destination:t.planetId,pilot:a.actorId,
+  shipOrRelay:'ship',state:'queued_for_ship',assignmentId:a.id});
+ tr.origin=agent.planet;tr.destination=t.planetId;
+ a.flightOrRelayId=tr.id;
+ var ok=false;try{ok=OC.travel(agent,t.planetId)}catch(e){}
+ if(ok){var f=OC.state.flights.filter(function(x){return x.agent===agent})[0];
+  if(f){f.factoryAssignmentId=a.id;f.factoryTicketId=t.id;f.factoryTransportId=tr.id;f.cargo=[];f.passengers=f.passengers||[]}
+  a.state='en_route';tr.state='en_route';tr.departedTick=tickNow();tr.needTicks=f?f.needTicks:null;
+  d2Radio('factory',a.actorId+' is en route to '+WORLD_NAME(t.planetId)+' for recorded job '+t.id+'. Travel is not product progress.')}
+ else if(OC.state.flights.length>=OC.state.ships){a.state='queued_for_ship';a.queuedSinceTick=tickNow();
+  recordBottleneck('ship_queue',t.planetId,{ticketId:t.id,actor:a.actorId})}
+ else{a.state='blocked';tr.state='blocked';a.blocker='Travel cost or fuel was refused by the existing flight system.';
+  recordBottleneck('fuel_refusal',agent.planet,{ticketId:t.id,actor:a.actorId})}
+ return a}
+function approveCrewPlan(ticketId,opts){
+ opts=opts||{};var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ var existing=X.factory.crewPlans.filter(function(p){return p.ticketId===t.id&&p.state==='approved'})[0],cur=syncJob(t);
+ if(existing&&existing.stepId===cur.stepId&&!opts.replace)return {ok:true,idempotent:true,plan:existing,assignments:jobAssignments(t.id),reason:'Crew plan already approved once for this step.'};
+ if(existing&&!opts.replace)return facRefuse('The step changed. A new crew plan needs your explicit replacement tap.');
+ var pr=crewProposal(t.id,opts);if(!pr.ok)return pr;
+ if(!pr.plan.eligible)return facRefuse('Crew hard gates failed: '+pr.plan.blockers.join('; ')+'. Nobody was assigned or teleported.');
+ if(existing){existing.state='replaced';jobAssignments(t.id).forEach(function(a){a.state='released';a.releaseReason='user approved a replacement crew plan'})}
+ var plan=pr.plan;plan.state='approved';plan.approvedBy=opts.approvedBy||'user';plan.approvedTick=tickNow();
+ var ev=facEvent('crew_approved',t.id,plan.stepId,'user','Crew plan approved once: '+plan.crew.map(function(c){return c.actorId+' '+c.role}).join(', ')+'.',{planId:plan.id},'crew-'+plan.id+'-'+tickNow());
+ plan.approvalEventId=ev.id;
+ plan.crew.forEach(function(c){
+  var a=Object.assign({},c,{id:facId('ASN'),ticketId:t.id,stepId:plan.stepId,state:'approved',flightOrRelayId:null,
+   energyAtApproval:agentByName(c.actorId)?Math.round(agentByName(c.actorId).energy):null,goodwillAtApproval:natives(t.planetId).goodwill,
+   approvedBy:plan.approvedBy,approvalEventId:ev.id,releaseReason:null,planId:plan.id});
+  X.factory.assignments.push(a);
+  if(c.role==='checker')a.state='waiting';
+  else if(c.actorId==='NIXA'||c.actorId==='BRAM'){
+   var tr=makeTransport({ticketId:t.id,people:[c.actorId],digitalPacketIds:[plan.id],origin:c.origin,destination:t.planetId,
+    shipOrRelay:'relay',pilot:'BABY AI',state:'delivered',departedTick:tickNow(),arrivedTick:tickNow(),acceptedTick:tickNow(),assignmentId:a.id});
+   a.flightOrRelayId=tr.id;a.state='present';a.presence='resident Thinker present by recorded relay; home station unchanged'}
+  else if(agentByName(c.actorId))launchAssignment(a,t);
+  else a.state='present';
+  pointerAdd(c.actorId,'assignment','Recorded '+c.role+' for '+t.id+' at '+plan.workstation,{ticketId:t.id,stepId:plan.stepId,planetId:t.planetId,station:plan.workstation},8)});
+ d2Encounter('job',plan.crew.map(function(c){return c.actorId}),'Approved crew crossed on recorded job '+t.id+' at '+plan.workstation+'.',
+  {ticketId:t.id,eventId:ev.id,stepId:plan.stepId,planetId:t.planetId,station:plan.workstation},'crew-enc-'+ev.id);
+ try{loreMajor('factory',t.planetId,'The approved crew for '+t.id+' gathered or queued for '+plan.workstation+': '+plan.crew.map(function(c){return c.actorId}).join(', ')+'. Presence was recorded; no product was claimed.')}catch(e){}
+ d2Radio('factory','Crew approved for '+t.id+' at '+plan.workstation+'. '+jobAssignments(t.id).map(function(a){return a.actorId+' '+a.state.replace(/_/g,' ')}).join('; ')+'.');
+ d2Save();return {ok:true,plan:plan,assignments:jobAssignments(t.id),
+  result:'Crew plan approved once. Recorded travel, queues, relay, and presence only; no files, tests, or product progress.'}}
+function factoryArrival(f){
+ if(!f||!f.factoryAssignmentId)return null;
+ var a=X.factory.assignments.filter(function(x){return x.id===f.factoryAssignmentId})[0];if(!a)return null;
+ var t=ticketById(a.ticketId),tr=X.factory.transports.filter(function(x){return x.id===f.factoryTransportId})[0];
+ if(a.state==='present'&&tr&&tr.acceptedTick!=null)return {ok:true,idempotent:true,assignment:a,transport:tr};
+ var agent=agentByName(a.actorId);
+ if((OC.state.flights||[]).indexOf(f)>=0||!agent||agent.planet!==f.to||agent.status==='traveling')return facRefuse('The recorded flight has not arrived. Nobody teleports on an early or stray arrival call.');
+ if(agent){agent.status='working';agent.task='Recorded job '+a.ticketId+' · '+a.workstation+' · '+a.role+' · present and waiting on recorded evidence'}
+ a.state='present';a.arrivedTick=tickNow();
+ if(tr){tr.state='delivered';tr.arrivedTick=tickNow();tr.acceptedTick=tickNow();recordRouteTrip(tr)}
+ X.factory.transports.filter(function(x){return x.ticketId===a.ticketId&&x.carrier===a.actorId&&x.state==='en_route'}).forEach(function(x){
+  x.state='delivered';x.arrivedTick=tickNow();x.acceptedTick=tickNow();recordRouteTrip(x)});
+ var ev=facEvent('crew_arrived',a.ticketId,a.stepId,a.actorId,a.actorId+' arrived and kept the recorded assignment at '+a.workstation+'.',
+  {assignmentId:a.id,transportId:tr&&tr.id},'arrive-'+a.id);
+ d2Encounter('flight',[a.actorId,'ATLAS'],a.actorId+' completed the recorded factory flight to '+WORLD_NAME(f.to)+'.',
+  {ticketId:a.ticketId,eventId:ev.id,planetId:f.to,station:a.workstation},'flight-enc-'+a.id);
+ d2Radio('factory',a.actorId+' docked at '+WORLD_NAME(f.to)+' and is present at '+a.workstation+'. The ticket did not advance by animation.');
+ d2Save();return {ok:true,assignment:a,transport:tr,ticket:t}}
+var _shipArrivedD2=shipArrived;
+shipArrived=function(f){var r=_shipArrivedD2(f);try{factoryArrival(f)}catch(e){}return r};
+function restAssignment(id){var a=X.factory.assignments.filter(function(x){return x.id===id})[0];
+ if(!a)return facRefuse('Assignment not found.');a.state='resting';var ag=agentByName(a.actorId);if(ag)ag.status='resting';d2Save();
+ return {ok:true,assignment:a,result:a.actorId+' is resting. The ticket did not advance.'}}
+function releaseAssignment(id,reason){var a=X.factory.assignments.filter(function(x){return x.id===id})[0];
+ if(!a)return facRefuse('Assignment not found.');a.state='released';a.releaseReason=facText(reason,200)||'released by recorded decision';d2Save();
+ return {ok:true,assignment:a}}
+function recordHandoff(ticketId,from,to,summary){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ if(!jobAssignments(t.id).some(function(a){return a.actorId===from})||!jobAssignments(t.id).some(function(a){return a.actorId===to}))
+  return facRefuse('A handoff needs two named people on the approved crew plan.');
+ var ev=facEvent('handoff_accepted',t.id,syncJob(t).stepId,from,facText(summary,300)||from+' handed the recorded packet to '+to+'.',
+  {from:from,to:to},'handoff-'+facHash(t.id+from+to+summary));
+ d2Encounter('handoff',[from,to],ev.summary,{ticketId:t.id,eventId:ev.id,planetId:t.planetId},'handoff-enc-'+ev.id);
+ d2Save();return {ok:true,event:ev,result:'Named handoff recorded. Custody changed; proof did not.'}}
+function recordDigitalOnly(ticketId,reason){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ var old=X.factory.approvals.filter(function(a){return a.ticketId===t.id&&a.kind==='digital_only'})[0];
+ if(old)return {ok:true,idempotent:true,record:old};
+ var rec={id:facId('APR'),ticketId:t.id,kind:'digital_only',approvedBy:'user',reason:facText(reason,300)||'Real deadline; no simulation material.',tick:tickNow(),at:Date.now(),
+  limit:'Simulation material only. Real inputs, rights, safety, tests, and owner approval are never waived.'};
+ X.factory.approvals.push(rec);facEvent('digital_only_waiver',t.id,syncJob(t).stepId,'user','Digital-only waiver recorded. Lore must not claim resources were gathered or used.',{approvalId:rec.id},'digital-'+t.id);
+ d2Save();return {ok:true,record:rec}}
+function createCargoManifest(ticketId,input){
+ input=input||{};var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ if(X.factory.approvals.some(function(a){return a.ticketId===t.id&&a.kind==='digital_only'}))return facRefuse('Digital-only waiver is recorded; no simulation cargo may be claimed.');
+ var res=NATRES.filter(function(r){return r.id===input.resource})[0],qty=Math.max(1,Math.min(10,Math.round(+input.qty||0)));
+ if(!res||!input.qty)return facRefuse('Name one simulation resource and quantity 1 to 10.');
+ var carrier=agentByName(input.carrier||(jobAssignments(t.id).filter(function(a){return a.role==='courier'})[0]||{}).actorId);
+ if(!carrier)return facRefuse('A named carrier on the crew plan is required.');
+ var origin=input.origin||carrier.planet,dest=input.destination||t.planetId;
+ if(carrier.planet!==origin&&carrier.status!=='traveling')return facRefuse(carrier.name+' is not at the cargo origin. Cargo cannot appear by paperwork.');
+ var idem=facText(input.idempotencyKey,140)||facHash([t.id,origin,dest,res.id,qty,carrier.name].join('|'));
+ var old=X.factory.transports.filter(function(x){return x.idempotencyKey===idem})[0];
+ if(old)return {ok:true,idempotent:true,transport:old,reason:'That exact lot is already deducted and manifested once.'};
+ var stock=planetRes(origin);if(stock[res.id]<qty){recordBottleneck('material_shortage',origin,{ticketId:t.id,resource:res.id});
+  return facRefuse(WORLD_NAME(origin)+' has '+stock[res.id]+' '+res.name+'; '+qty+' requested. Nothing was deducted.')}
+ stock[res.id]-=qty;savePlanetRes();
+ var lot={id:facId('LOT'),kind:'factory_lot',resource:res.id,name:res.name,qty:qty,origin:origin,destination:dest,ticketId:t.id,
+  limit:'Simulation material only; never a real input, file, test, or buyer proof.'};
+ var flight=OC.state.flights.filter(function(f){return f.agent===carrier})[0];
+ var tr=makeTransport({ticketId:t.id,cargoLots:[lot],origin:origin,destination:dest,shipOrRelay:origin===dest?'local':'ship',
+  pilot:carrier.name,carrier:carrier.name,state:origin===dest?'delivered':flight?'en_route':'reserved',idempotencyKey:idem,
+  departedTick:flight?tickNow():null,arrivedTick:origin===dest?tickNow():null,acceptedTick:origin===dest?tickNow():null});
+ if(flight){flight.cargo=flight.cargo||[];flight.cargo.push(lot)}
+ var ev=facEvent('cargo_manifested',t.id,syncJob(t).stepId,carrier.name,qty+' '+res.name+' deducted at '+WORLD_NAME(origin)+' and manifested once for '+t.id+'.',{transportId:tr.id,lotId:lot.id},'cargo-'+tr.id);
+ tr.custodyEventIds.push(ev.id);d2Save();
+ return {ok:true,transport:tr,lot:lot,result:'Cargo deducted atomically at origin. Exact lot, named carrier, no duplication.'}}
+function createDigitalTransport(ticketId,packetIds,origin,destination){
+ var t=ticketById(ticketId);if(!t)return facRefuse('Ticket not found.');
+ packetIds=(packetIds||[]).map(function(x){return facText(x,100)}).filter(Boolean);
+ if(!packetIds.length)return facRefuse('A digital relay needs recorded packet IDs.');
+ var tr=makeTransport({ticketId:t.id,digitalPacketIds:packetIds,origin:origin||'command',destination:destination||t.planetId,
+  shipOrRelay:'relay',pilot:'BABY AI',state:'delivered',departedTick:tickNow(),arrivedTick:tickNow(),acceptedTick:tickNow()});
+ recordRouteTrip(tr);d2Save();return {ok:true,transport:tr,result:'Digital packet relay recorded. No physical cargo was claimed.'}}
+function deliverTransport(id){
+ var tr=X.factory.transports.filter(function(x){return x.id===id})[0];if(!tr)return facRefuse('Transport not found.');
+ if(tr.acceptedTick!=null)return {ok:true,idempotent:true,transport:tr,reason:'Already delivered exactly once.'};
+ var carrier=agentByName(tr.carrier||tr.pilot);
+ if(tr.shipOrRelay==='ship'&&(!carrier||carrier.planet!==tr.destination||carrier.status==='traveling'))
+  return facRefuse('The named carrier has not arrived. Cargo cannot teleport.');
+ tr.state='delivered';tr.arrivedTick=tickNow();tr.acceptedTick=tickNow();recordRouteTrip(tr);d2Save();
+ return {ok:true,transport:tr,result:'Exact manifest delivered once to the recorded job, not copied into general stock.'}}
+function recordRouteTrip(tr){
+ if(!tr||tr.routeRecorded)return;tr.routeRecorded=true;
+ var kind=tr.digitalPacketIds&&tr.digitalPacketIds.length?'data':'cargo',key=tr.origin+'>'+tr.destination+':'+kind;
+ var r=X.factory.routes.filter(function(x){return x.key===key})[0];
+ if(!r){r={id:facId('ROUTE'),key:key,origin:tr.origin,destination:tr.destination,kind:kind,trips:0,lastTick:null,operator:kind==='data'?'ROUTE-1':'SHIP-1',
+  capacity:kind==='data'?'recorded relay packets':'one manifest per shipment',limit:'A route remembers the plan; every shipment still needs crew, fuel, manifest, and acceptance.'};
+  X.factory.routes.push(r)}
+ r.trips++;r.lastTick=tickNow();
+ if(r.trips>=3)recordBottleneck(kind==='data'?'data_repeat':'route_repeat',tr.destination,{ticketId:tr.ticketId,routeId:r.id,force:true});
+ return r}
+function jobProjection(t){
+ if(!t)return null;var cur=syncJob(t),as=jobAssignments(t.id),blk=facOpenBlockers(t.id);
+ return {ticketId:t.id,recipeId:t.recipeId,name:PRODUCTION_RECIPES[t.recipeId].name,planetId:t.planetId,stepId:cur.stepId,
+  desk:cur.desk,workstation:cur.workstation,state:cur.state,progress:null,maker:t.makerAgentId,checker:t.checkerAgentId,
+  crew:as.map(function(a){var ag=agentByName(a.actorId);return {actor:a.actorId,role:a.role,state:a.state,
+   location:a.state==='en_route'?'in flight to '+WORLD_NAME(t.planetId):a.state==='present'?cur.workstation+', '+WORLD_NAME(t.planetId):ag?WORLD_NAME(ag.planet):WORLD_NAME(a.origin),
+   workstation:a.workstation,transportId:a.flightOrRelayId}}),
+  transports:X.factory.transports.filter(function(x){return x.ticketId===t.id}).map(function(x){return {id:x.id,state:x.state,origin:x.origin,destination:x.destination,
+   people:x.people,cargoLots:x.cargoLots,digitalPacketIds:x.digitalPacketIds,pilot:x.pilot,shipOrRelay:x.shipOrRelay}}),
+  blockers:blk.map(function(b){return {type:b.type,missing:b.missing,owner:b.owner,nextAction:b.nextAction}}),
+  nextAction:(blk[0]||{}).nextAction||'Recorded crew is waiting on the next real evidence or tool.',
+  physics:'Travel, queue, presence, wait, blocker, and settlement match recorded state. No percentage.'}}
+function jobMarkers(){return productionActive().slice(0,3).map(function(t){var p=jobProjection(t);
+ return {ticketId:t.id,planetId:t.planetId,label:'🏭 '+t.id,state:p.state,workstation:p.workstation,
+  speech:'Recorded job '+t.id+', '+p.name+', at '+p.workstation+' on '+WORLD_NAME(t.planetId)+'. State '+p.state.replace(/_/g,' ')+'. Crew '+(p.crew.map(function(c){return c.actor+' '+c.state.replace(/_/g,' ')}).join('; ')||'not approved yet')+'. Blockers '+(p.blockers.map(function(b){return b.missing}).join('; ')||'none')+'. No percentage.'}})}
+function drawJobMarkers(g,cx,cy,s0,z){
+ jobMarkers().forEach(function(m){var p=byId[m.planetId];if(!p||hiddenP(p))return;var w=wpos(p);
+  var x=cx+w.x*s0*z+MAP.px+18,y=cy+w.y*s0*z+MAP.py-18;
+  g.fillStyle='rgba(255,176,32,.92)';g.beginPath();g.arc(x,y,7,0,7);g.fill();
+  g.fillStyle='#111827';g.font='bold 8px monospace';g.textAlign='center';g.fillText('J',x,y+3);
+  g.fillStyle='#ffd98a';g.font='8px monospace';g.fillText(m.ticketId,x,y-10)})}
+function jobSceneHTML(t){
+ var p=jobProjection(t);if(!p)return '';
+ var speech=jobMarkers().filter(function(m){return m.ticketId===t.id})[0].speech+' Cargo '+
+  (p.transports.map(function(x){return x.id+' '+x.state+' '+(x.cargoLots.map(function(l){return l.qty+' '+l.name}).join(', ')||x.digitalPacketIds.join(', ')||x.people.join(', '))}).join('; ')||'none manifested')+
+  '. Next: '+p.nextAction+' Presence and animation are never files, tests, or progress.';
+ return facCard(speech,'<div style="font-size:12px"><b>🏭 '+esc(t.id)+' — '+esc(p.workstation)+'</b> · '+esc(p.state.replace(/_/g,' '))+' · no percentage</div>'+
+  '<div class="meta">Station scene: '+(p.crew.length?p.crew.map(function(c){return esc(c.actor)+' ('+esc(c.role)+', '+esc(c.state.replace(/_/g,' '))+', '+esc(c.location)+')'}).join(' · '):'crew not approved yet')+'</div>'+
+  '<div class="meta">Transport: '+(p.transports.length?p.transports.map(function(x){return esc(x.id)+' '+esc(x.state)+' '+esc(x.shipOrRelay)+' · '+esc(x.cargoLots.map(function(l){return l.qty+'× '+l.name}).join(', ')||x.digitalPacketIds.join(', ')||x.people.join(', '))}).join(' · '):'none manifested')+'</div>'+
+  '<div class="meta"><b>Blocker:</b> '+esc(p.blockers.map(function(b){return b.missing+' (owner '+b.owner+')'}).join('; ')||'none')+'<br><b>Next:</b> '+esc(p.nextAction)+'</div>')}
+function planetJobsHTML(pid){
+ var jobs=productionActive().filter(function(t){return t.planetId===pid});
+ var depots=X.factory.fuelDepots.filter(function(d){return d.planetId===pid});
+ var builds=X.factory.constructionJobs.filter(function(c){return c.planetId===pid&&c.state!=='complete'});
+ if(!jobs.length&&!depots.length&&!builds.length)return '';
+ return '<div class="sect" data-speak="Recorded jobs and infrastructure on '+esc(WORLD_NAME(pid))+'. Same records as the map, roster, radio, Morning Page, and Production Manager.">🏭 RECORDED JOBS IN THE SIMULATION</div>'+
+  jobs.map(jobSceneHTML).join('')+
+  depots.map(function(d){return facCard('Fuel depot on '+WORLD_NAME(pid)+', operated by '+d.operator+'. Recorded Fuel Stock '+d.stock+'. It creates no free fuel, and dispensing is not wired yet; existing station refuel still handles ships.',
+   '<div class="meta">⛽ Fuel depot · '+esc(d.operator)+' · stock '+d.stock+' · maintenance '+esc(d.maintenance)+'</div>')}).join('')+
+  builds.map(function(c){return facCard('Construction '+c.type+' on '+WORLD_NAME(pid)+'. Crew '+c.crew.join(', ')+'. '+c.ticksLeft+' slow ticks left. It advances only while named crew and materials are present, and never advances a digital product.',
+   '<div class="meta">🏗 '+esc(c.type)+' · crew '+esc(c.crew.join(', '))+' · '+c.ticksLeft+' slow ticks left · '+esc(c.state)+'</div>')}).join('')}
+function mapJobsHTML(){
+ var ms=jobMarkers();
+ return '<div class="sect" data-speak="Recorded job markers, non canvas list. '+(ms.length?ms.map(function(m){return m.speech}).join(' '):'No active recorded job.')+'">🏭 JOB MARKERS — SPOKEN LIST</div>'+
+  (ms.length?productionActive().slice(0,3).map(jobSceneHTML).join(''):'<div class="meta" data-speak="No active recorded job marker.">No active recorded job.</div>')}
+function jobCardLine(name){
+ var a=X.factory.assignments.filter(function(x){return x.actorId===name&&x.state!=='released'})[0];
+ return a?' · 🏭 '+esc(a.ticketId)+' '+esc(a.role)+' '+esc(a.state.replace(/_/g,' '))+' at '+esc(a.workstation):''}
+function rosterJobsHTML(){
+ var jobs=productionActive();if(!jobs.length)return '';
+ return '<div class="sect" data-speak="Recorded crew in the roster. Same assignment records as the map and planet.">🏭 RECORDED CREW</div>'+jobs.map(jobSceneHTML).join('')}
+var INFRA_TYPES={
+ fuel_depot:{name:'Fuel depot / gas station',cost:{orbitals:0,resources:{ore:15,mineral:5,fuel:10}},cap:2,ticks:3,operator:'ROUTE-2',maintenance:'recorded stock; dispensing not wired yet',capacity:'recorded fuel stock at this planet; existing station refuel still handles ships'},
+ station:{name:'Space station',cost:{orbitals:0,resources:{ore:20}},cap:3,ticks:3,operator:'FORGE-1',maintenance:'dockings and crew load',capacity:'2 berths'},
+ satellite:{name:'Satellite / relay',cost:{orbitals:0,resources:{ore:10,mineral:5}},cap:3,ticks:2,operator:'CIPHER-X',maintenance:'relay deliveries',capacity:'local coordination and crew capacity'},
+ ship:{name:'Ship',cost:{orbitals:1200,resources:{}},cap:8,ticks:4,operator:'SHIP-1',maintenance:'flights and distance',capacity:'one more flight',major:true},
+ pilot_training:{name:'Pilot training',cost:{orbitals:10,resources:{}},cap:8,ticks:1,operator:'ATLAS',maintenance:'recorded flights',capacity:'one trained pilot'},
+ maintenance:{name:'Maintenance job',cost:{orbitals:15,resources:{ore:2}},cap:3,ticks:1,operator:'FORGE-1',maintenance:'recorded use',capacity:'capacity restored after inspection'},
+ cargo_route:{name:'Cargo route contract',cost:{orbitals:10,resources:{}},cap:24,ticks:1,operator:'SHIP-1',maintenance:'route waits',capacity:'remembered plan, manifest every shipment'},
+ data_pipeline:{name:'Data pipeline / relay route',cost:{orbitals:10,resources:{}},cap:24,ticks:1,operator:'ROUTE-1',maintenance:'stale or failed relays',capacity:'recorded digital packets only'},
+ ring:{name:'Space ring',cost:{orbitals:0,resources:{ore:50,mineral:30,exotic:20}},cap:1,ticks:5,operator:'FORGE-1',maintenance:'crew and flow',capacity:'major planet hub',major:true}};
+function infraCount(type,pid){
+ var building=X.factory.constructionJobs.filter(function(c){return c.type===type&&c.state!=='complete'&&(['ship','pilot_training','cargo_route','data_pipeline'].indexOf(type)>=0||c.planetId===pid)}).length;
+ return building+infraCountDone(type,pid)}
+function infraCountDone(type,pid){
+ if(type==='fuel_depot')return X.factory.fuelDepots.filter(function(d){return d.planetId===pid}).length;
+ if(type==='station')return stations(pid).length;if(type==='satellite')return sats(pid);
+ if(type==='ship')return OC.state.ships;if(type==='pilot_training')return pilotsTrained().length;
+ if(type==='ring')return hasRing(pid)?1:0;
+ if(type==='cargo_route')return X.factory.routes.filter(function(r){return r.kind==='cargo'&&r.contract}).length;
+ if(type==='data_pipeline')return X.factory.routes.filter(function(r){return r.kind==='data'&&r.contract}).length;
+ return 0 /* maintenance: completed jobs never cap future recorded maintenance */}
+function proposeInfrastructure(type,pid,reason,refs){
+ var spec=INFRA_TYPES[type];if(!spec||!byId[pid])return facRefuse('Unknown infrastructure type or planet.');
+ var key=type+':'+pid,old=X.factory.infrastructureProposals.filter(function(p){return p.key===key&&p.state==='pending'})[0];
+ if(old){old.evidence.push(scrubDeep(refs||{}));old.reason=facText(reason,300)||old.reason;d2Save();return {ok:true,idempotent:true,proposal:old}}
+ var p={id:facId('INF'),key:key,type:type,name:spec.name,planetId:pid,state:'pending',operator:spec.operator,
+  reason:facText(reason,300)||'Recorded bottleneck.',evidence:[scrubDeep(refs||{})],cost:spec.cost,cap:spec.cap,
+  capacityBefore:infraCount(type,pid),capacityAfter:infraCount(type,pid)+1,capacity:spec.capacity,maintenance:spec.maintenance,
+  crew:'named local crew plus '+(adminPersona(pid)||{}).dignitary,goodwill:natives(pid).goodwill,
+  approval:'User tap required. Permanent infrastructure, ships, training, routes, and major spending never auto-build.',
+  ifNo:'The recorded queue or blocker remains visible; nothing is spent.',fingerprint:facStateFingerprint(),tick:tickNow(),expiresTick:tickNow()+3000};
+ X.factory.infrastructureProposals.push(p);
+ d2Radio('infrastructure','Infrastructure proposal by '+spec.operator+': '+spec.name+' on '+WORLD_NAME(pid)+'. '+p.reason+' No build without your tap.');
+ d2Save();return {ok:true,proposal:p}}
+function recordBottleneck(kind,pid,refs){
+ refs=refs||{};var key=kind+':'+pid,c=X.factory.bottleneckCounters[key]||(X.factory.bottleneckCounters[key]={kind:kind,planetId:pid,count:0,tickets:[],events:[]});
+ c.count++;if(refs.ticketId&&c.tickets.indexOf(refs.ticketId)<0)c.tickets.push(refs.ticketId);
+ c.events.push({tick:tickNow(),refs:scrubDeep(refs)});c.events=c.events.slice(-12);
+ var type={ship_queue:'ship',pilot_shortage:'pilot_training',fuel_refusal:'fuel_depot',station_full:'station',relay_failure:'satellite',
+  maintenance_due:'maintenance',route_repeat:'cargo_route',data_repeat:'data_pipeline',sustained_flow:'ring',material_shortage:'cargo_route'}[kind];
+ var due=refs.force||c.count>=3||c.tickets.length>=2||refs.waitSlowTicks>2||refs.threshold;
+ var proposal=null;
+ if(type&&due)proposal=proposeInfrastructure(type,pid,c.count+' recorded '+kind.replace(/_/g,' ')+' events affecting '+(c.tickets.join(', ')||WORLD_NAME(pid))+'.',refs).proposal;
+ d2Save();return {ok:true,counter:c,proposal:proposal}}
+function approveInfrastructure(id,opts){
+ opts=opts||{};var p=X.factory.infrastructureProposals.filter(function(x){return x.id===id})[0];
+ if(!p)return facRefuse('Infrastructure proposal not found.');
+ if(p.state!=='pending')return {ok:true,idempotent:true,proposal:p,reason:'Already '+p.state+'.'};
+ var spec=INFRA_TYPES[p.type],pid=p.planetId;
+ if(infraCount(p.type,pid)>=spec.cap)return facRefuse(spec.name+' cap '+spec.cap+' already reached.');
+ if(natives(pid).goodwill<20)return facRefuse('Goodwill below 20. Non-essential construction stops.');
+ if(X.factory.constructionJobs.filter(function(c){return c.state!=='complete'}).length>=3)return facRefuse('Construction WIP: maximum 3 active projects.');
+ if(X.factory.constructionJobs.some(function(c){return c.planetId===pid&&c.state!=='complete'}))return facRefuse('One construction project per planet.');
+ if(spec.major&&X.factory.constructionJobs.some(function(c){return c.major&&c.state!=='complete'}))return facRefuse('One major project at a time.');
+ if(p.type==='ring'&&(stations(pid).length<3||crew(pid)<5||flow(pid)<10))return facRefuse('Ring needs 3 stations, 5 trained native crew, and flow 10. Recorded state does not pass.');
+ var local=OC.state.agents.filter(function(a){return a.planet===pid&&a.status!=='traveling'&&!activeAssignment(a.name,null)});
+ var worker=local.filter(function(a){return a.rank==='worker'})[0]||local[0];
+ if(!worker)return facRefuse('No named local crew is present on '+WORLD_NAME(pid)+'. Construction cannot advance by paperwork.');
+ var pilotCandidate=null;
+ if(p.type==='pilot_training'){
+  var atlas=agentByName('ATLAS');
+  if(atlas.planet!==pid)return facRefuse('ATLAS must be present on '+WORLD_NAME(pid)+' to train a pilot there. No remote training.');
+  pilotCandidate=OC.state.agents.filter(function(a){return a.planet===atlas.planet&&a.rank!=='commander'&&!a.pilot&&!activeAssignment(a.name,null)})[0];
+  if(!pilotCandidate||atlas.energy<10)return facRefuse('ATLAS needs 10 energy and an untrained named agent on the same planet.')}
+ if((p.type==='cargo_route'||p.type==='data_pipeline')&&!X.factory.routes.some(function(r){return r.destination===pid&&r.kind===(p.type==='data_pipeline'?'data':'cargo')}))return facRefuse('No recorded trips make that route yet. A contract cannot invent a route.');
+ var stock=planetRes(pid),missing=Object.keys(spec.cost.resources).filter(function(r){return stock[r]<spec.cost.resources[r]});
+ if(missing.length)return facRefuse('Missing recorded materials: '+missing.map(function(r){return spec.cost.resources[r]+' '+r}).join(', ')+'. Nothing was deducted.');
+ if(OC.state.credits<spec.cost.orbitals)return facRefuse('Not enough Orbitals: need '+spec.cost.orbitals+'. Nothing was deducted.');
+ Object.keys(spec.cost.resources).forEach(function(r){stock[r]-=spec.cost.resources[r]});savePlanetRes();
+ OC.state.credits-=spec.cost.orbitals;
+ if(p.type==='pilot_training')agentByName('ATLAS').energy-=10;
+ p.state='approved';p.approvedTick=tickNow();
+ var ruler=(adminPersona(pid)||{}).dignitary;
+ var job={id:facId('BUILD'),proposalId:p.id,type:p.type,planetId:pid,state:'building',ticksLeft:spec.ticks,totalTicks:spec.ticks,
+  crew:Array.from(new Set([worker.name,ruler].filter(Boolean))),supervisor:spec.operator,presentCrew:Array.from(new Set([worker.name,ruler].filter(Boolean))),
+  materialsPresent:true,cost:spec.cost,major:!!spec.major,pilotCandidate:pilotCandidate&&pilotCandidate.name,
+  limit:'Simulation construction only. Tick progress is never copied onto a digital product.'};
+ X.factory.constructionJobs.push(job);
+ d2Encounter('job',job.crew,'Approved '+spec.name+' construction on '+WORLD_NAME(pid)+' with named local crew.',
+  {recordedRef:job.id,planetId:pid,station:spec.name},'build-enc-'+job.id);
+ d2Radio('infrastructure',spec.name+' construction approved on '+WORLD_NAME(pid)+'. Crew '+job.crew.join(', ')+'.');
+ d2Save();return {ok:true,proposal:p,job:job,result:spec.name+' approved by your tap. Named crew and deducted materials are present.'}}
+function denyInfrastructure(id){var p=X.factory.infrastructureProposals.filter(function(x){return x.id===id})[0];
+ if(!p)return facRefuse('Proposal not found.');if(p.state==='pending')p.state='denied';d2Save();return {ok:true,proposal:p}}
+function completeConstruction(c){
+ c.state='complete';c.completedTick=tickNow();var pid=c.planetId;
+ if(c.type==='fuel_depot')X.factory.fuelDepots.push({id:facId('DEPOT'),planetId:pid,operator:'ROUTE-2',stock:10,maintenance:'good',dispensed:0});
+ else if(c.type==='station')scaleStations(pid,1);
+ else if(c.type==='satellite'){X.orbitSats[pid]=sats(pid)+1;saveOrbitSats()}
+ else if(c.type==='ship')OC.state.ships=Math.min(8,OC.state.ships+1);
+ else if(c.type==='pilot_training'){var a=agentByName(c.pilotCandidate);if(a)a.pilot=true}
+ else if(c.type==='ring'){X.rings[pid]=true;saveRings()}
+ else if(c.type==='cargo_route'||c.type==='data_pipeline'){
+  var r=X.factory.routes.filter(function(x){return x.destination===pid&&x.kind===(c.type==='data_pipeline'?'data':'cargo')})[0];
+  if(r)r.contract=true}
+ else if(c.type==='maintenance')X.factory.maintenance[pid]={state:'good',inspectedTick:tickNow(),operator:'FORGE-1'};
+ d2Radio('infrastructure',INFRA_TYPES[c.type].name+' complete on '+WORLD_NAME(pid)+'. Capacity changed in the simulation; no product was made.')}
+function smallLogistics(action,input){
+ input=input||{};
+ if(['inspect_maintenance','resequence_travel','choose_route','refuel'].indexOf(action)<0)return facRefuse('Only small reversible logistics inside the approved budget.');
+ var cost=action==='refuel'?10:0;
+ if(cost>25||cost>(X.factory.logisticsBudget||25))return facRefuse('Above the small logistics budget. User tap required.');
+ var actual=0,barterFuel=0;
+ if(action==='refuel'){var a=agentByName(input.actor);if(!a)return facRefuse('Named agent required.');
+  var creditsBefore=OC.state.credits,fuelBefore=planetRes(a.planet).fuel;
+  if(!refuelAgent(a))return facRefuse('Existing refuel rules refused.');
+  actual=Math.max(0,creditsBefore-OC.state.credits);barterFuel=Math.max(0,fuelBefore-planetRes(a.planet).fuel);
+  X.factory.logisticsBudget=Math.max(0,(X.factory.logisticsBudget||25)-actual)}
+ var rec={id:facId('LOG'),action:action,operator:'ATLAS',costOrbitals:actual,barterFuelStock:barterFuel,refs:scrubDeep(input),tick:tickNow(),limit:'Reversible logistics only; no permanent build, training, money, or product progress.'};
+ X.factory.logistics.push(rec);d2Save();return {ok:true,record:rec}}
+function factoryD2Tick(){
+ var changed=false;
+ X.factory.assignments.filter(function(a){return a.state==='queued_for_ship'}).forEach(function(a){
+  var t=ticketById(a.ticketId);if(!t)return;
+  if(tickNow()-(a.queuedSinceTick||tickNow())>60&&!a.waitProposal){a.waitProposal=true;recordBottleneck('ship_queue',t.planetId,{ticketId:t.id,waitSlowTicks:3})}
+  if(OC.state.flights.length<OC.state.ships){a.state='approved';launchAssignment(a,t);changed=true}});
+ X.factory.constructionJobs.filter(function(c){return c.state==='building'}).forEach(function(c){
+  var present=c.presentCrew.some(function(n){var a=agentByName(n);return a&&a.planet===c.planetId&&a.status!=='traveling'});
+  if(!present||!c.materialsPresent||natives(c.planetId).goodwill<20){c.state='paused';changed=true;return}
+  c.ticksLeft--;changed=true;if(c.ticksLeft<=0)completeConstruction(c)});
+ X.factory.constructionJobs.filter(function(c){return c.state==='paused'}).forEach(function(c){
+  if(c.presentCrew.some(function(n){var a=agentByName(n);return a&&a.planet===c.planetId})&&natives(c.planetId).goodwill>=20)c.state='building'});
+ pointerDecay();
+ if(changed)d2Save();
+ return {assignments:X.factory.assignments.filter(function(a){return a.state!=='released'}).length,
+  construction:X.factory.constructionJobs.filter(function(c){return c.state!=='complete'}).length,
+  brainCalls:0,note:'Slow tick only. Queues, construction with present crew, and memory decay. No ticket advancement.'}}
+var _productionTickD2=productionTick;
+productionTick=function(){var r=_productionTickD2();try{r.d2=factoryD2Tick()}catch(e){r.d2Error=e.message}return r};
+function factoryD2HTML(t){
+ var out='';
+ if(t){var pr=crewProposal(t.id,{readOnly:true}),p=pr.plan;
+  out+=jobSceneHTML(t);
+  out+=facCard('Crew plan for '+t.id+', kept by ATLAS. '+(p.eligible?'Hard gates pass. ':'Hard gates failed: '+p.blockers.join('; ')+'. ')+
+   p.crew.map(function(c){return c.actorId+', '+c.role+(c.score?', score '+c.score.total+', chemistry capped at 5':'')}).join('; ')+
+   '. You approve once. No teleport, no fake progress.',
+   '<div style="font-size:11px"><b>👥 CREW PLAN — ATLAS</b> · '+(p.eligible?'eligible':'blocked')+'</div>'+
+   '<div class="meta">'+esc(p.crew.map(function(c){return c.actorId+' '+c.role+(c.score?' ('+c.score.total+')':'')}).join(' · '))+'</div>'+
+   (p.blockers.length?'<div class="meta"><b>Hard gates:</b> '+esc(p.blockers.join('; '))+'</div>':'')+
+   facBtn('facApproveCrew','✅ APPROVE CREW PLAN','Approve this named crew plan once for '+t.id+'. Recorded travel, queues, relay, and presence only. It makes no files, passes no tests, and creates no product progress.')+
+   facBtn('facDigitalOnly','💾 DIGITAL-ONLY WAIVER','Record a digital-only waiver for '+t.id+'. Simulation material only is waived. Real inputs, rights, safety, tests, and owner approval are never waived.')+
+   facSelect('facCargoResource','Simulation cargo resource',NATRES.map(function(r){return [r.id,r.name]}))+
+   facInput('facCargoQty','Simulation cargo quantity','1 to 10 units, deducted at origin')+
+   facBtn('facCargo','📦 MANIFEST CARGO','Deduct and manifest one exact simulation lot for '+t.id+' with the named courier. Simulation material never becomes a real input or proof.'))}
+ var pend=X.factory.infrastructureProposals.filter(function(p){return p.state==='pending'});
+ var mem=memoryStatus();
+ out+=facCard('Demand-driven infrastructure, kept by ATLAS, SHIP-1, ROUTE-1, ROUTE-2, and FORGE-1. '+pend.length+' proposals awaiting your tap. '+
+  pend.map(function(p){return p.name+' on '+WORLD_NAME(p.planetId)+': '+p.reason+' Cost '+JSON.stringify(p.cost)+'. If no, '+p.ifNo}).join(' ')+
+  ' Permanent builds, ships, training, and routes never auto-build.',
+  '<div style="font-size:11px"><b>🏗 INFRASTRUCTURE — RECORDED BOTTLENECKS</b></div>'+
+  (pend.length?pend.map(function(p){return '<div class="meta"><b>'+esc(p.name)+' · '+esc(WORLD_NAME(p.planetId))+'</b> — '+esc(p.reason)+'<br>Cost '+esc(JSON.stringify(p.cost))+' · cap '+p.cap+' · crew '+esc(p.crew)+' · maintenance '+esc(p.maintenance)+'</div>'+
+   facBtn(null,'✅ APPROVE BUILD','Approve '+p.name+' on '+WORLD_NAME(p.planetId)+'. Costs are deducted, named local crew must be present, and construction never advances a digital product.','data-fac-infra-approve="'+p.id+'"')+
+   facBtn(null,'✖ DENY BUILD','Deny '+p.name+' on '+WORLD_NAME(p.planetId)+'. Nothing is spent.','data-fac-infra-deny="'+p.id+'"')}).join(''):'<div class="meta">No repeated recorded bottleneck has earned a proposal.</div>')+
+  '<div class="meta">Routes: '+esc(X.factory.routes.map(function(r){return r.key+' '+r.trips+' trips'}).join(' · ')||'none yet')+' · Fuel depots: '+X.factory.fuelDepots.length+'</div>');
+ out+=facCard('Pointer memory, kept by CIPHER-X. Commander 20, Sub-Commander 12, agents 8, rulers 5, trained natives 2, 3, or 5, merchants and scavengers 4, Thinkers 12. Untrained natives stay aggregate. '+mem.slots+' slots used. '+(mem.warning||'Storage inside the conservative budget.'),
+  '<div style="font-size:11px"><b>🧠 POINTER MEMORY — CIPHER-X</b></div><div class="meta">'+mem.slots+' slots · shared ledgers hold truth once · '+(mem.warning?esc(mem.warning):'storage watch clear')+'</div>');
+ return out}
+function bindFactoryD2(){
+ var body=$('suiteBody');if(!body)return;
+ function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+ function tid(){var t=facSelectedTicket();return t?t.id:null}
+ on('facApproveCrew',function(){facDone(approveCrewPlan(tid(),{}))});
+ on('facDigitalOnly',function(){facDone(recordDigitalOnly(tid(),'User digital-only tap'))});
+ on('facCargo',function(){facDone(createCargoManifest(tid(),{resource:facVal('facCargoResource'),qty:Number(facVal('facCargoQty'))}))});
+ body.querySelectorAll('[data-fac-infra-approve]').forEach(function(b){b.onclick=function(){facDone(approveInfrastructure(b.dataset.facInfraApprove))}});
+ body.querySelectorAll('[data-fac-infra-deny]').forEach(function(b){b.onclick=function(){facDone(denyInfrastructure(b.dataset.facInfraDeny))}})}
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -8174,7 +8678,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  design:{categories:function(){return DESIGN_CATEGORIES},safety:function(){return DESIGN_SAFETY},checklists:function(){return DESIGN_LANE_CHECKLISTS},recipes:function(){return DESIGN_RECIPES_DISABLED},validate:validateDesignPacket,readiness:designReadiness,checklist:designChecklist,create:createDesignPacket,recordFile:recordDesignFile,recordTest:recordDesignTest,markdown:designMarkdown,html:designHTML,planetHTML:designPlanetHTML,state:function(){return X.design}},
  diets:{registry:function(){return INFORMATION_DIETS},sources:function(){return DIET_SOURCES},for:dietFor,validate:dietValidate,store:dietStore,counts:dietCounts,promptEvidence:dietPromptEvidence,audit:function(){return X.dietAudit}},
  briefing:{compose:composeBriefing,html:briefingHTML,execute:executeBriefingAction,scrapers:briefingScrapers},
- factory:{steps:function(){return JOB_STEPS},stepStates:function(){return JOB_STEP_STATES},assignmentSchema:function(){return ASSIGNMENT_SCHEMA},transportSchema:function(){return TRANSPORT_SCHEMA},twinStations:function(){return TWIN_STATIONS},sync:syncJob,syncAll:syncAllJobs,currentStep:currentStep,desks:desksFor,blockers:facOpenBlockers,recordInput:recordApprovedInput,recordRights:recordRights,recordFileRef:recordFileRef,linkEvidence:linkEvidence,recordBlocker:recordManualBlocker,recordApproval:recordApproval,recordMarket:recordMarketEvidence,positions:function(){return FACTORY_POSITIONS},deskOperator:deskOperator,quarantine:quarantineEvidence,releaseQuarantine:releaseQuarantine,dietDryRun:dietPatchDryRun,dietPatch:applyDietPatch,dietRollback:rollbackDiet,radar:deriveRadar,probe:recordProbe,health:facHealth,wip:facWipBudget,duplicates:facDuplicates,crewConflicts:facCrewConflicts,audit:facAudit,sendBack:facSendBack,incident:facIncident,releaseChecklist:releaseChecklist,calculate:babyCalculate,actionLanes:actionLanes,externalTask:recordExternalTask,encounter:recordEncounter,encounterHistory:encounterHistory,encounterBonds:encounterBonds,encounterReputation:encounterReputation,encounterTypes:function(){return ENCOUNTER_TYPES},encounterCaps:function(){return ENCOUNTER_CAPS},html:factoryHTML,state:function(){return X.factory}},
+ factory:{steps:function(){return JOB_STEPS},stepStates:function(){return JOB_STEP_STATES},assignmentSchema:function(){return ASSIGNMENT_SCHEMA},transportSchema:function(){return TRANSPORT_SCHEMA},twinStations:function(){return TWIN_STATIONS},sync:syncJob,syncAll:syncAllJobs,currentStep:currentStep,desks:desksFor,blockers:facOpenBlockers,recordInput:recordApprovedInput,recordRights:recordRights,recordFileRef:recordFileRef,linkEvidence:linkEvidence,recordBlocker:recordManualBlocker,recordApproval:recordApproval,recordMarket:recordMarketEvidence,positions:function(){return FACTORY_POSITIONS},deskOperator:deskOperator,quarantine:quarantineEvidence,releaseQuarantine:releaseQuarantine,dietDryRun:dietPatchDryRun,dietPatch:applyDietPatch,dietRollback:rollbackDiet,radar:deriveRadar,probe:recordProbe,health:facHealth,wip:facWipBudget,duplicates:facDuplicates,crewConflicts:facCrewConflicts,audit:facAudit,sendBack:facSendBack,incident:facIncident,releaseChecklist:releaseChecklist,calculate:babyCalculate,actionLanes:actionLanes,externalTask:recordExternalTask,encounter:recordEncounter,encounterHistory:encounterHistory,encounterBonds:encounterBonds,encounterReputation:encounterReputation,encounterTypes:function(){return ENCOUNTER_TYPES},encounterCaps:function(){return ENCOUNTER_CAPS},html:factoryHTML,crewProposal:crewProposal,approveCrew:approveCrewPlan,assignments:jobAssignments,arrival:factoryArrival,rest:restAssignment,release:releaseAssignment,handoff:recordHandoff,digitalOnly:recordDigitalOnly,cargo:createCargoManifest,digitalTransport:createDigitalTransport,deliver:deliverTransport,projection:jobProjection,markers:jobMarkers,planetJobsHTML:planetJobsHTML,mapJobsHTML:mapJobsHTML,pointerBudget:pointerBudget,pointerAdd:pointerAdd,pointerDecay:pointerDecay,memoryContext:memoryContext,memoryStatus:memoryStatus,bottleneck:recordBottleneck,proposeInfrastructure:proposeInfrastructure,approveInfrastructure:approveInfrastructure,denyInfrastructure:denyInfrastructure,infraTypes:function(){return INFRA_TYPES},smallLogistics:smallLogistics,d2Tick:factoryD2Tick,d2HTML:factoryD2HTML,state:function(){return X.factory}},
  standards:{registry:function(){return STANDARDS_REGISTRY},profiles:function(){return STANDARDS_PROFILES},profileFor:standardsProfileFor,gate:standardsGate,recordResult:recordStandardsResult,state:function(){return X.standardsState}},
  bridge:{sitrep:factorySitrep,fingerprint:facStateFingerprint,actions:function(){return BRIDGE_ACTIONS},validate:validateBridgePacket,import:importBridgePacket,decide:decideBridgeAction,pending:pendingBridgeCount,inspection:buildInspectionPacket},
  thinkers:{characters:function(){return THINKERS},status:thinkerStatus,context:thinkerContext,validate:validateThinkerProposal,ask:askThinker,decide:decideThinkerProposal},
