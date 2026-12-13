@@ -676,7 +676,7 @@ function renderAgents(){
     '<div class="meta">⚙ '+esc(a.task)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
     ((typeof visualCharacterHTML==='function'&&X.visuals)?visualCharacterHTML(a.name):'')+
-    '<div class="meta">⚡'+Math.round(a.energy)+'% · 💳'+fmt(a.credits)+' · 🏅'+a.completed+' · 🎓LV'+skillLvl(a,a.planet)+(a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+'</div>'+
+    '<div class="meta">⚡'+Math.round(a.energy)+'% · 💳 private · 🏅'+a.completed+' · 🎓LV'+skillLvl(a,a.planet)+(a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+'</div>'+
     ((window.OC7&&OC7.modular)?OC7.modular.htmlForAgent(a):'')+
     '<button class="pbtn" data-chat="'+a.id+'" data-confirm="1" data-speak="Open chat with '+esc(a.name)+' on '+esc(P[a.planet].name)+'">💬 CHAT WITH '+esc(a.name)+'</button></div>'}).join('');
  $('agentList').querySelectorAll('.card[data-id]').forEach(function(c){c.onclick=function(){openChat(c.dataset.id)}});
@@ -800,7 +800,7 @@ function renderChat(){
  var log=$('chatLog'),m=state.selAgent?state.chats[state.selAgent]:[];
  log.innerHTML=m.map(function(x){return '<div class="msg '+x.who+'" data-speak="'+esc((x.who==='agent'?x.n+': ':'You: ')+x.text)+'">'+(x.who==='agent'?'<div class="who">'+esc(x.n)+'</div>':'')+ebr(x.text)+'</div>'}).join('');
  log.scrollTop=log.scrollHeight}
-function statusLine(a){return '📋 '+P[a.planet].name+' LV'+skillLvl(a,a.planet)+' · "'+a.task+'" ('+Math.round(a.progress)+'/'+a.needTicks+') · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 💳'+fmt(a.credits)+(a.traits.length?' · ☣'+a.traits.join('/'):'')}
+function statusLine(a){return '📋 '+P[a.planet].name+' LV'+skillLvl(a,a.planet)+' · "'+a.task+'" ('+Math.round(a.progress)+'/'+a.needTicks+') · ⚡'+Math.round(a.energy)+'% · 🏅'+a.completed+' · 💳 private'+(a.traits.length?' · ☣'+a.traits.join('/'):'')}
 function fallbackReply(a,txt){
  /* Slice 1 safety law: free-text chat is read-only. A planet name, audit,
     trade, export, work, or task word can be discussed; it can never travel,
@@ -4401,7 +4401,7 @@ var DESCRIBE={
   if(a.task)out+=' Task: '+a.task+'.';
   out+=' Energy '+Math.round(a.energy||0)+' percent, fuel '+Math.round(agentFuel(a))+' percent.';
   if(a.blocked||(a.traits&&a.traits.length))out+=' Blocked: '+((a.traits||[]).join(', ')||'yes')+'.';
-  out+=' Wallet '+fmt(a.credits||0)+', '+(a.completed||0)+' tasks completed.';
+  out+=' Bank account private, '+(a.completed||0)+' tasks completed.';
   if(ocLicensedPilot(a))out+=' Licensed trained pilot.';else if(a.pilot)out+=' Legacy trained pilot flag, unverified — not a Pilot Corps license.';
   if(a.namedBy)out+=' Named by '+a.namedBy+'.';
   return out;
@@ -10379,7 +10379,7 @@ var INFRA_TYPES={
  fuel_depot:{name:'Fuel depot / gas station',cost:{orbitals:0,resources:{ore:15,mineral:5,fuel:10}},cap:2,ticks:3,operator:'ROUTE-2',maintenance:'recorded stock; dispensing not wired yet',capacity:'recorded fuel stock at this planet; existing station refuel still handles ships'},
  station:{name:'Space station',cost:{orbitals:0,resources:{ore:20}},cap:3,ticks:3,operator:'FORGE-1',maintenance:'dockings and crew load',capacity:'2 berths'},
  satellite:{name:'Satellite / relay',cost:{orbitals:0,resources:{ore:10,mineral:5}},cap:3,ticks:2,operator:'CIPHER-X',maintenance:'relay deliveries',capacity:'local coordination and crew capacity'},
- ship:{name:'Ship',cost:{orbitals:1200,resources:{}},cap:8,ticks:4,operator:'SHIP-1',maintenance:'flights and distance',capacity:'one more flight',major:true},
+ ship:{name:'Ship',cost:{orbitals:1200,resources:{ore:20,mineral:10}},cap:8,ticks:4,operator:'SHIP-1',maintenance:'flights and distance',capacity:'one more flight',major:true},
  pilot_training:{name:'Pilot training',cost:{orbitals:10,resources:{}},cap:8,ticks:1,operator:'ATLAS',maintenance:'recorded flights',capacity:'one trained pilot'},
  maintenance:{name:'Maintenance job',cost:{orbitals:15,resources:{ore:2}},cap:3,ticks:1,operator:'FORGE-1',maintenance:'recorded use',capacity:'capacity restored after inspection'},
  cargo_route:{name:'Cargo route contract',cost:{orbitals:10,resources:{}},cap:24,ticks:1,operator:'SHIP-1',maintenance:'route waits',capacity:'remembered plan, manifest every shipment'},
@@ -10444,15 +10444,20 @@ function approveInfrastructure(id,opts){
  if((p.type==='cargo_route'||p.type==='data_pipeline')&&!X.factory.routes.some(function(r){return r.destination===pid&&r.kind===(p.type==='data_pipeline'?'data':'cargo')}))return facRefuse('No recorded trips make that route yet. A contract cannot invent a route.');
  var stock=planetRes(pid),missing=Object.keys(spec.cost.resources).filter(function(r){return stock[r]<spec.cost.resources[r]});
  if(missing.length)return facRefuse('Missing recorded materials: '+missing.map(function(r){return spec.cost.resources[r]+' '+r}).join(', ')+'. Nothing was deducted.');
- if(OC.state.credits<spec.cost.orbitals)return facRefuse('Not enough Orbitals: need '+spec.cost.orbitals+'. Nothing was deducted.');
+ if(!(opts&&opts.finance)&&OC.state.credits<spec.cost.orbitals)return facRefuse('Not enough Orbitals: need '+spec.cost.orbitals+'. Cash, Orbital Bank loan, or recorded backing required. Nothing was deducted.');
  Object.keys(spec.cost.resources).forEach(function(r){stock[r]-=spec.cost.resources[r]});savePlanetRes();
- OC.state.credits-=spec.cost.orbitals;
+ if(!(opts&&opts.finance)&&spec.cost.orbitals){
+  if(X.physics&&X.physics.migrated&&typeof physTransfer==='function'){
+   var _pay=physTransfer('treasury',(['ship','video_carrier'].indexOf(p.type)>-1?'shipyard:':'works:')+pid,spec.cost.orbitals,'Cash '+spec.name+' construction',null);
+   if(!_pay.ok){Object.keys(spec.cost.resources).forEach(function(r){stock[r]+=spec.cost.resources[r]});savePlanetRes();return _pay}
+  }else OC.state.credits-=spec.cost.orbitals;
+ }
  if(p.type==='pilot_training')agentByName('ATLAS').energy-=10;
  p.state='approved';p.approvedTick=tickNow();
  var ruler=(adminPersona(pid)||{}).dignitary;
  var job={id:facId('BUILD'),proposalId:p.id,type:p.type,planetId:pid,state:'building',ticksLeft:spec.ticks,totalTicks:spec.ticks,
   crew:Array.from(new Set([worker.name,ruler].filter(Boolean))),supervisor:spec.operator,presentCrew:Array.from(new Set([worker.name,ruler].filter(Boolean))),
-  materialsPresent:true,cost:spec.cost,major:!!spec.major,pilotCandidate:pilotCandidate&&pilotCandidate.name,
+  materialsPresent:true,cost:spec.cost,major:!!spec.major,finance:(opts&&opts.finance)||null,pilotCandidate:pilotCandidate&&pilotCandidate.name,
   limit:'Simulation construction only. Tick progress is never copied onto a digital product.'};
  X.factory.constructionJobs.push(job);
  d2Encounter('job',job.crew,'Approved '+spec.name+' construction on '+WORLD_NAME(pid)+' with named local crew.',
@@ -10466,8 +10471,8 @@ function completeConstruction(c){
  if(c.type==='fuel_depot')X.factory.fuelDepots.push({id:facId('DEPOT'),planetId:pid,operator:'ROUTE-2',stock:0,maintenance:'good',dispensed:0});
  else if(c.type==='station')scaleStations(pid,1);
  else if(c.type==='satellite'){X.orbitSats[pid]=sats(pid)+1;saveOrbitSats()}
- else if(c.type==='ship')OC.state.ships=Math.min(8,OC.state.ships+1);
- else if(c.type==='video_carrier'&&typeof shipRegisterBuilt==='function')shipRegisterBuilt(pid,'video_carrier',c.id);
+ else if(c.type==='ship'&&typeof shipRegisterBuilt==='function')shipRegisterBuilt(pid,'courier',c.id,c);
+ else if(c.type==='video_carrier'&&typeof shipRegisterBuilt==='function')shipRegisterBuilt(pid,'video_carrier',c.id,c);
  else if(c.type==='pilot_training'){var a=agentByName(c.pilotCandidate);if(a)a.pilotLegacy=true}
  else if(c.type==='ring'){X.rings[pid]=true;saveRings()}
  else if(c.type==='cargo_route'||c.type==='data_pipeline'){
@@ -11405,11 +11410,19 @@ function shipEnsureAll(){
     custodian:'SHIP-1',origin:'existing fleet; capacity recorded in Task Physics, original berth legacy-unverified',
     limit:'No ship was spawned. First recorded load establishes its tracked berth with the present carrier.'})}
  return X.physics.ships}
-function shipRegisterBuilt(pid,classId,jobId){
- shipEnsureAll();var id='ship-'+((OC.state.ships||0)+1);
- OC.state.ships=Math.min(10,(OC.state.ships||0)+1);
+function shipRegisterBuilt(pid,classId,jobId,job){
+ shipEnsureAll();
+ var old=X.physics.ships.filter(function(x){return x.constructionJobId===jobId})[0];
+ if(old){if(job)job.shipId=old.id;return old}
+ var n=1;while(X.physics.ships.some(function(x){return x.id==='ship-'+n}))n++;
+ var id='ship-'+n;OC.state.ships=(OC.state.ships||0)+1;
  var sh={id:id,name:SHIP_CLASSES[classId].name+' '+id,classId:classId,planetId:pid,pilot:null,custodian:'SHIP-1',
+  owner:(job&&job.finance&&job.finance.borrower)||'treasury',state:'docked',constructionJobId:jobId,
+  loanId:(job&&job.finance&&job.finance.loanId)||null,collateral:!!(job&&job.finance),
+  maintenance:{state:'new',inspectedTick:tickNow(),flights:0,distance:0,nextDueTick:tickNow()+3000},
+  registry:{keeper:'SHIP-1',manifestRule:'Manifest is the cargo and crew custody record. Manifold is only 3D-print geometry proof, not a ship record.'},
   origin:'approved construction '+jobId+' with deducted materials and named crew',builtTick:tickNow()};
+ if(job)job.shipId=id;
  X.physics.ships.push(sh);physSave();return sh}
 function cargoSpec(kind,x){
  if(kind==='capsule')return {bytes:Number(x.bytes||0),slots:1,mass:Math.max(1,Math.ceil(Number(x.bytes||0)/(1024*1024))),type:x.category+'/'+x.fileType,name:x.title};
@@ -11421,6 +11434,7 @@ function shipRemaining(sh){var c=SHIP_CLASSES[sh.classId],u={bytes:0,slots:0,mas
  return {bytes:c.bytes-u.bytes,slots:c.slots-u.slots,mass:c.mass-u.mass,used:u,capacity:c}}
 function shipFind(spec,carrier,shipId){
  return shipEnsureAll().filter(function(sh){
+  if(['liquidated','retired','sold'].indexOf(sh.state)>-1)return false;
   if(shipId&&sh.id!==shipId)return false;
   if(shipManifests(sh.id,true).some(function(m){return carrier&&m.carrier!==carrier}))return false;
   var r=shipRemaining(sh);return spec.bytes<=r.bytes&&spec.slots<=r.slots&&spec.mass<=r.mass;
@@ -23578,6 +23592,1210 @@ function lcLoomHTML(name){var tool=lcLoomTool(name||'GUARD-1'),nodes=lcLoomNodes
   '<div class="meta">Big brain: capped cited Gemini packet only on approved event or tap. Real embeddings adapter MISSING.</div>')}
 
 
+/* ── [ORBITAL BANK + SHIP REGISTRY + TRANSPORT SCHEDULE — Dec 13, 2026.
+   One Task Physics truth: X.physics.accounts holds treasury, planets, bank
+   reserves/escrow/insurance, shipyards, merchants and works. X.physics.bank
+   and X.physics.transport are records in the same OC7_PHYSICS state; no new
+   currency or storage key. Simulation Orbitals only. Real Finance dollars,
+   client cargo/private files, people, Sparks and homes are never collateral.
+   Manifest = cargo/crew custody record. Manifold = 3D-print geometry only.] ── */
+var BANK_CFG={version:1,reserveFloorPct:20,downPct:20,feePct:2,payments:6,
+ paymentTicks:300,graceTicks:120,bigLoan:1200,maxLoans:12,historyCap:160,
+ staff:{credit:'LEDGER-2',incidents:'LEDGER-3',appraisal:'SEAL-1',
+  registry:'SHIP-1',headquarters:'ATLAS',shipyard:'FORGE-1'},
+ limit:'Conserved simulation Orbitals from existing accounts. No infinite backing, real money, fake buyer, sale, combat, harm or client collateral.'};
+var BANK_SHIP_CLASSES={
+ pod:{name:'Two-Person Space Pod',seats:2,passengers:1,bytes:1048576,slots:1,mass:5,price:100,range:'personal recorded routes, traffic-control cap',fuel:'pilot tank',berth:1,maintenance:5},
+ shuttle2:{name:'2-Passenger Shuttle',seats:3,passengers:2,bytes:1048576,slots:1,mass:8,price:800,range:'inner planets',fuel:'pilot tank',berth:1,maintenance:10},
+ crew_shuttle:{name:'Crew Shuttle',seats:7,passengers:6,bytes:4194304,slots:2,mass:20,price:1200,range:'all recorded routes',fuel:'pilot tank',berth:1,maintenance:15},
+ courier:{name:'Courier',seats:3,passengers:2,bytes:8*1024*1024,slots:4,mass:40,price:1200,range:'all recorded routes',fuel:'pilot tank',berth:1,maintenance:15},
+ hauler:{name:'Hauler',seats:5,passengers:4,bytes:16*1024*1024,slots:8,mass:120,price:1800,range:'all recorded routes',fuel:'pilot tank',berth:1,maintenance:25},
+ escort:{name:'Escort Ship',seats:5,passengers:4,bytes:4194304,slots:2,mass:30,price:1600,range:'convoy routes',fuel:'pilot tank',berth:1,maintenance:20},
+ commander:{name:'Commander Ship',seats:9,passengers:8,bytes:16*1024*1024,slots:6,mass:100,price:2400,range:'all recorded routes',fuel:'pilot tank',berth:1,maintenance:35},
+ video_carrier:{name:'Video Carrier',seats:5,passengers:4,bytes:32*1024*1024,slots:6,mass:160,price:1500,range:'all recorded routes',fuel:'pilot tank',berth:1,maintenance:25}};
+Object.keys(BANK_SHIP_CLASSES).forEach(function(k){
+ if(!SHIP_CLASSES[k])SHIP_CLASSES[k]={name:BANK_SHIP_CLASSES[k].name,bytes:BANK_SHIP_CLASSES[k].bytes,
+  slots:BANK_SHIP_CLASSES[k].slots,mass:BANK_SHIP_CLASSES[k].mass}});
+function bankState(){
+ if(!X.physics||!X.physics.migrated)physMigrate();
+ var b=X.physics.bank=X.physics.bank||{version:1,seq:0,deposits:[],loans:[],policies:[],
+  claims:[],sales:[],helpRequests:[],history:[],creditHistory:{}};
+ ['deposits','loans','policies','claims','sales','helpRequests','history'].forEach(function(k){
+  if(!Array.isArray(b[k]))b[k]=[]});
+ if(!b.creditHistory||typeof b.creditHistory!=='object')b.creditHistory={};
+ ['bank:reserves','bank:escrow','bank:insurance'].forEach(function(k){physAccount(k)});
+ var t=X.physics.transport=X.physics.transport||{version:1,seq:0,bookings:[],arrivals:[],conditions:[],history:[]};
+ ['bookings','arrivals','conditions','history'].forEach(function(k){if(!Array.isArray(t[k]))t[k]=[]});
+ return b}
+function bankSave(){physSave()}
+function bankId(p){var b=bankState();b.seq++;return p+'-'+String(b.seq).padStart(4,'0')}
+function trId(p){bankState();var t=X.physics.transport;t.seq++;return p+'-'+String(t.seq).padStart(4,'0')}
+function bankEvent(kind,text,refs){var b=bankState(),e={id:bankId('BEV'),kind:kind,
+ text:facText(text,500),refs:scrubDeep(refs||{}),tick:tickNow()};
+ b.history.push(e);b.history=b.history.slice(-BANK_CFG.historyCap);
+ try{log('sys','🏦 '+e.text)}catch(x){} bankSave();return e}
+function bankAcct(k){bankState();if(k==='treasury')X.physics.accounts.treasury=OC.state.credits;return physAccount(k)}
+function bankTransfer(from,to,amt,why){amt=Math.round(Number(amt)||0);
+ if(amt<=0)return {ok:true,amt:0};return physTransfer(from,to,amt,why,null)}
+function bankBorrower(input){
+ input=input||{};var x=input.borrower||input.borrowerId||'treasury';
+ if(x==='treasury')return {id:'treasury',account:'treasury',planetId:input.planetId||'command',label:'Command HQ treasury'};
+ var pid=String(x).replace(/^planet:/,'');
+ if(byId[pid])return {id:'planet:'+pid,account:'planet:'+pid,planetId:pid,label:WORLD_NAME(pid)};
+ return null}
+function bankActiveLoans(){return bankState().loans.filter(function(l){
+ return ['escrow','building','active','late','default','restructured'].indexOf(l.state)>-1})}
+function bankLoanBalance(l){return Math.max(0,(l.totalOwed||0)-(l.paid||0)-(l.writtenDown||0))}
+function bankDebt(id){return bankActiveLoans().filter(function(l){return l.borrower===id})
+ .reduce(function(n,l){return n+bankLoanBalance(l)},0)}
+function bankBacking(){var b=bankState(),reserves=bankAcct('bank:reserves'),
+ deposits=b.deposits.filter(function(d){return d.state==='active'}).reduce(function(n,d){return n+d.amount},0),
+ loanAssets=bankActiveLoans().reduce(function(n,l){return n+bankLoanBalance(l)},0),
+ escrow=bankAcct('bank:escrow'),insurance=bankAcct('bank:insurance'),
+ floor=Math.ceil(deposits*BANK_CFG.reserveFloorPct/100);
+ return {reserves:reserves,deposits:deposits,liabilities:deposits,loanAssets:loanAssets,
+  escrow:escrow,insurance:insurance,reserveFloor:floor,
+  availableCredit:Math.max(0,reserves-floor),
+  cashRatio:deposits?Math.round(reserves/deposits*100):100,
+  backingRatio:deposits?Math.round((reserves+loanAssets+escrow)/deposits*100):100,
+  treasury:OC.state.credits,staff:BANK_CFG.staff,limit:BANK_CFG.limit,
+  speech:'Orbital Bank. Reserves '+reserves+' Orbitals, deposits and liabilities '+deposits+
+   ', loan assets '+loanAssets+', escrow '+escrow+', insurance fund '+insurance+
+   ', reserve floor '+floor+', available credit '+Math.max(0,reserves-floor)+
+   '. Cash ratio '+(deposits?Math.round(reserves/deposits*100):100)+' percent, backing ratio '+
+   (deposits?Math.round((reserves+loanAssets+escrow)/deposits*100):100)+
+   ' percent. Reserves came from existing treasury, planet, guild, merchant or fee accounts. Nothing was minted.'}}
+function bankCapitalize(input){input=input||{};var b=bankState();
+ var key=facText(input.idempotencyKey||input.key,120);
+ if(key){var old=b.deposits.filter(function(d){return d.idempotencyKey===key})[0];
+  if(old)return {ok:true,idempotent:true,deposit:old,backing:bankBacking(),result:'That bank deposit already exists once.'}}
+ var from=input.from||'treasury',amt=Math.round(Number(input.amount)||0);
+ if(!/^(treasury|planet:[a-z0-9]+|merchant:[A-Za-z0-9_-]+|guild:[A-Za-z0-9_-]+)$/.test(from))
+  return facRefuse('Bank backing must come from an existing treasury, planet, merchant or guild account.');
+ if(amt<1)return facRefuse('Positive recorded deposit required.');
+ if(amt>2000&&input.johntrailApproved!==true)return facRefuse('Big bank capitalization over ◉2,000 waits for Johntrail.');
+ if(bankAcct(from)<amt)return facRefuse(from+' has ◉'+bankAcct(from)+', not ◉'+amt+'. Backing is not invented.');
+ var r=bankTransfer(from,'bank:reserves',amt,'Orbital Bank recorded backing deposit');if(!r.ok)return r;
+ var d={id:bankId('DEP'),idempotencyKey:key||null,owner:from,amount:amt,state:'active',
+  kind:facText(input.kind||'deposit',40),tick:tickNow(),keeper:'LEDGER-2',
+  limit:'Existing simulation Orbitals moved once; deposit is a bank liability.'};
+ b.deposits.push(d);bankEvent('deposit',from+' backed the Orbital Bank with ◉'+amt+'.',{depositId:d.id});
+ return {ok:true,deposit:d,backing:bankBacking(),result:'Orbital Bank backed with ◉'+amt+' from '+from+'.'}}
+function bankShipValue(sh){var c=BANK_SHIP_CLASSES[sh.classId]||BANK_SHIP_CLASSES.courier;
+ var m=sh.maintenance&&sh.maintenance.state;
+ return Math.round(c.price*(m==='new'||m==='good'?.75:m==='due'?.55:.65))}
+function bankCredit(input){input=input||{};var bor=bankBorrower(input);
+ if(!bor)return {ok:false,reason:'Borrower must be treasury or a planet.'};
+ var b=bankState(),hist=b.creditHistory[bor.id]||{paid:0,late:0,defaults:0,restructured:0};
+ var gw=bor.id==='treasury'?Math.round(SHIM_PLANETS.reduce(function(n,p){return n+natives(p.id).goodwill},0)/SHIM_PLANETS.length):natives(bor.planetId).goodwill;
+ var ships=shipEnsureAll().filter(function(s){return ['liquidated','retired','sold'].indexOf(s.state)<0&&
+  (s.owner||'treasury')===bor.id});
+ var assets=ships.reduce(function(n,s){return n+bankShipValue(s)},0),debt=bankDebt(bor.id);
+ var income=(X.ledger||[]).filter(function(x){return x.dir==='+'&&!/Architect treasury issuance/.test(x.why||'')})
+  .reduce(function(n,x){return n+(Number(x.amt)||0)},0);
+ if(bor.id!=='treasury')income=0; /* planet income is not yet separated in legacy ledger */
+ var guarantor=input.guarantorPlanetId&&byId[input.guarantorPlanetId]?input.guarantorPlanetId:null;
+ var guarantee=guarantor&&input.guarantorConsent===true?bankAcct('planet:'+guarantor)+200:0;
+ var cap=Math.max(0,Math.round(600+bankAcct(bor.account)*.5+assets*.25+gw*5+
+  Math.min(500,income*.1)+guarantee-debt-hist.defaults*400-hist.late*75));
+ var score=Math.max(0,Math.min(100,Math.round(45+gw*.35+hist.paid*4-hist.late*8-hist.defaults*25-(debt>cap?15:0))));
+ var frozen=bankActiveLoans().some(function(l){return l.borrower===bor.id&&l.state==='default'});
+ return {ok:true,borrower:bor,account:bankAcct(bor.account),assets:assets,ships:ships.length,
+  debt:debt,goodwill:gw,recordedIncome:income,history:hist,guarantorPlanetId:guarantor,
+  guarantee:guarantee,cap:frozen?0:cap,score:score,frozen:frozen,
+  interestPct:score>=75?6:score>=55?8:12,
+  limit:'Recorded account, ships, debt, goodwill, non-Architect ledger income and repayment history. Architect issuance is not credit proof.'}}
+function bankQuote(input){input=input||{};var type=input.type||'ship',pid=input.planetId||'command';
+ var spec=INFRA_TYPES[type];if(!spec||!byId[pid])return facRefuse('Unknown construction type or planet.');
+ var classId=input.classId||(type==='video_carrier'?'video_carrier':'courier');
+ var cls=BANK_SHIP_CLASSES[classId];
+ if(['ship','video_carrier'].indexOf(type)>-1&&!cls)return facRefuse('Unknown ship class.');
+ var price=['ship'].indexOf(type)>-1&&input.classId?cls.price:spec.cost.orbitals;
+ if(price<1)return facRefuse(spec.name+' has no Orbital price; materials and crew are the gate, not a loan.');
+ var credit=bankCredit(Object.assign({},input,{planetId:pid}));if(!credit.ok)return credit;
+ var down=input.downPayment==null?Math.ceil(price*BANK_CFG.downPct/100):Math.round(Number(input.downPayment)||0);
+ down=Math.max(0,Math.min(price,down));var principal=price-down;
+ var fee=principal?Math.ceil(principal*BANK_CFG.feePct/100):0;
+ var interest=Math.round(principal*credit.interestPct/100);
+ return {ok:true,type:type,planetId:pid,classId:['ship','video_carrier'].indexOf(type)>-1?classId:null,
+  name:['ship','video_carrier'].indexOf(type)>-1?cls.name:spec.name,price:price,
+  materials:Object.assign({},spec.cost.resources),laborTicks:spec.ticks,crew:'named local crew + '+spec.operator,
+  fuel:cls?cls.fuel:'recorded work only',maintenance:cls?cls.maintenance:15,
+  maintenanceRule:spec.maintenance,downPayment:down,principal:principal,fee:fee,
+  interest:interest,interestPct:credit.interestPct,totalOwed:principal+interest,
+  payments:BANK_CFG.payments,paymentTicks:BANK_CFG.paymentTicks,credit:credit,
+  backing:bankBacking(),registry:'SHIP-1 registry on completion; manifest is cargo/crew custody, manifold is 3D-print geometry only',
+  speech:(['ship','video_carrier'].indexOf(type)>-1?cls.name:spec.name)+' on '+WORLD_NAME(pid)+
+   ': '+price+' Orbitals, materials '+JSON.stringify(spec.cost.resources)+', '+spec.ticks+
+   ' construction ticks, named local crew, down payment '+down+', loan '+principal+
+   ', fee '+fee+', interest '+interest+' at '+credit.interestPct+' percent, total owed '+
+   (principal+interest)+' over '+BANK_CFG.payments+' payments. '+(cls?cls.seats+' seats including pilot, '+
+   cls.passengers+' passengers, cargo '+cls.slots+' slots and mass '+cls.mass+'. ':'')+
+   'Manifest is the cargo and crew record. Manifold is only 3D-print geometry.'}}
+function bankSchedule(total,start){var out=[],left=total;
+ for(var i=0;i<BANK_CFG.payments;i++){var amt=i===BANK_CFG.payments-1?left:Math.round(total/BANK_CFG.payments);
+  left-=amt;out.push({n:i+1,dueTick:start+BANK_CFG.paymentTicks*(i+1),amount:amt,paid:0,state:'scheduled'})}
+ return out}
+function bankReleaseMilestones(l){
+ if(!l||l.purposeKind==='tool')return {ok:true,released:0};
+ var job=(X.factory.constructionJobs||[]).filter(function(c){return c.id===l.constructionJobId})[0];
+ var pct=!job?0:job.state==='complete'?100:job.ticksLeft<=Math.ceil(job.totalTicks/2)?80:40;
+ var target=Math.round(l.price*pct/100),amt=Math.max(0,target-(l.escrowReleased||0));
+ if(!amt)return {ok:true,released:0,pct:pct};
+ var dest=(['ship','video_carrier'].indexOf(l.type)>-1?'shipyard:':'works:')+l.planetId;
+ var r=bankTransfer('bank:escrow',dest,amt,'Construction milestone '+pct+'% for '+l.id);if(!r.ok)return r;
+ l.escrowReleased=(l.escrowReleased||0)+amt;
+ l.milestones.push({pct:pct,amount:amt,to:dest,tick:tickNow()});
+ if(pct===100&&l.state==='building')l.state='active';
+ bankSave();return {ok:true,released:amt,pct:pct}}
+function bankFinance(input){input=input||{};var b=bankState();
+ if(input.clientTicketId||input.private)return facRefuse('Client/private work is never bank collateral or an autonomous loan purpose.');
+ var key=facText(input.idempotencyKey||input.key,120);
+ if(key){var old=b.loans.filter(function(l){return l.idempotencyKey===key})[0];
+  if(old)return {ok:true,idempotent:true,loan:old,result:'That loan already exists once.'}}
+ if(bankActiveLoans().length>=BANK_CFG.maxLoans)return facRefuse('Orbital Bank loan cap '+BANK_CFG.maxLoans+' reached.');
+ if(input.backer&&input.backer.amount){
+  if(input.backer.consent!==true)return facRefuse('Guild, merchant or planet backing needs recorded consent.');
+  var cap=bankCapitalize({from:input.backer.account,amount:input.backer.amount,kind:'recorded_backing',
+   idempotencyKey:key?key+':backing':null,johntrailApproved:input.johntrailApproved});if(!cap.ok)return cap}
+ var q=bankQuote(input);if(!q.ok)return q;
+ if(!q.principal)return facRefuse('No loan needed; use the cash construction path.');
+ if(q.downPayment<Math.ceil(q.price*BANK_CFG.downPct/100))return facRefuse('Down payment must be at least '+BANK_CFG.downPct+' percent.');
+ if(q.credit.frozen)return facRefuse('New credit frozen: borrower has a defaulted loan.');
+ if(q.principal>q.credit.cap)return facRefuse('Credit check refused: loan ◉'+q.principal+', recorded cap ◉'+q.credit.cap+', score '+q.credit.score+'.');
+ if(q.principal>bankBacking().availableCredit)return facRefuse('Bank backing refused: available credit ◉'+bankBacking().availableCredit+' after the reserve floor. Fund reserves from existing accounts first.');
+ if(q.principal>BANK_CFG.bigLoan&&input.johntrailApproved!==true)return facRefuse('Big loan over ◉'+BANK_CFG.bigLoan+' waits for Johntrail.');
+ if(input.guarantorPlanetId&&input.guarantorConsent!==true)return facRefuse('Planet co-sign needs recorded consent and authority.');
+ if(bankAcct(q.credit.borrower.account)<q.downPayment+q.fee)
+  return facRefuse('Borrower cannot pay down payment plus fee ◉'+(q.downPayment+q.fee)+'.');
+ var loan={id:bankId('LOAN'),idempotencyKey:key||null,version:1,purposeKind:'construction',
+  type:q.type,classId:q.classId,planetId:q.planetId,borrower:q.credit.borrower.id,
+  borrowerAccount:q.credit.borrower.account,guarantorPlanetId:input.guarantorPlanetId||null,
+  guarantorConsent:!!input.guarantorConsent,price:q.price,downPayment:q.downPayment,
+  principal:q.principal,fee:q.fee,interest:q.interest,interestPct:q.interestPct,
+  totalOwed:q.totalOwed,paid:0,writtenDown:0,state:'escrow',createdTick:tickNow(),
+  schedule:bankSchedule(q.totalOwed,tickNow()),milestones:[],escrowReleased:0,
+  collateral:{kind:['ship','video_carrier'].indexOf(q.type)>-1?'ship_under_construction':'infrastructure',
+   shipId:null,limit:'Never client cargo, private files, people, Sparks, homes or the essential last ship.'},
+  creditScore:q.credit.score,keeper:'LEDGER-2',appraiser:'SEAL-1',
+  limit:'Simulation Orbitals only. Escrow milestones, no fake ship, product, buyer or sale.'};
+ var p=proposeInfrastructure(q.type,q.planetId,facText(input.reason||'Orbital Bank financed recorded need.',240),{via:'Orbital Bank',loanId:loan.id});
+ if(!p.ok)return p;
+ var built=approveInfrastructure(p.proposal.id,{finance:{loanId:loan.id,borrower:loan.borrower,classId:q.classId,price:q.price}});
+ if(!built.ok||!built.job)return built.ok?facRefuse('Construction proposal was already used; no loan was created.'):built;
+ loan.constructionJobId=built.job.id;loan.state='building';b.loans.push(loan);
+ var r1=bankTransfer(loan.borrowerAccount,'bank:escrow',q.downPayment,'Down payment '+loan.id);
+ var r2=bankTransfer('bank:reserves','bank:escrow',q.principal,'Loan principal to escrow '+loan.id);
+ var r3=bankTransfer(loan.borrowerAccount,'bank:reserves',q.fee,'Loan origination fee '+loan.id);
+ if(!r1.ok||!r2.ok||!r3.ok)return facRefuse('Escrow transfer failed after precheck; loan '+loan.id+' is recorded for LEDGER-3 review.');
+ bankReleaseMilestones(loan);
+ bankEvent('loan',loan.id+' financed '+q.name+' on '+WORLD_NAME(q.planetId)+': ◉'+q.principal+
+  ' principal, ◉'+q.downPayment+' down, escrow milestones, job '+built.job.id+'.',{loanId:loan.id,jobId:built.job.id});
+ return {ok:true,loan:loan,job:built.job,quote:q,result:loan.id+' approved. Escrow paid the first construction milestone; the ship enters the registry only when complete.'}}
+function bankToolLoan(input){input=input||{};var b=bankState();
+ var it=itemById(input.itemId);if(!it)return facRefuse('Existing recorded tool/item required.');
+ if(input.clientTicketId||input.private)return facRefuse('Client/private work is not loan collateral.');
+ var key=facText(input.idempotencyKey,120);
+ if(key){var old=b.loans.filter(function(l){return l.idempotencyKey===key})[0];
+  if(old)return {ok:true,idempotent:true,loan:old}}
+ var price=Math.round(Number(input.price)||0),vendor=input.vendorAccount||'planet:'+it.planetId;
+ if(price<1||!/^(planet:[a-z0-9]+|merchant:[A-Za-z0-9_-]+|guild:[A-Za-z0-9_-]+)$/.test(vendor))
+  return facRefuse('Tool loan needs an exact price and recorded vendor account.');
+ var credit=bankCredit(input);if(!credit.ok)return credit;
+ var down=Math.ceil(price*BANK_CFG.downPct/100),principal=price-down,fee=Math.ceil(principal*BANK_CFG.feePct/100);
+ if(principal>credit.cap||principal>bankBacking().availableCredit)return facRefuse('Credit or bank backing cap refused the tool loan.');
+ if(principal>BANK_CFG.bigLoan&&input.johntrailApproved!==true)return facRefuse('Big loan waits for Johntrail.');
+ if(bankAcct(credit.borrower.account)<down+fee)return facRefuse('Borrower cannot pay down payment plus fee.');
+ var interest=Math.round(principal*credit.interestPct/100);
+ var l={id:bankId('LOAN'),idempotencyKey:key||null,purposeKind:'tool',type:'tool',itemId:it.id,
+  planetId:it.planetId,borrower:credit.borrower.id,borrowerAccount:credit.borrower.account,
+  vendorAccount:vendor,price:price,downPayment:down,principal:principal,fee:fee,interest:interest,
+  interestPct:credit.interestPct,totalOwed:principal+interest,paid:0,writtenDown:0,state:'escrow',
+  createdTick:tickNow(),schedule:bankSchedule(principal+interest,tickNow()),milestones:[],escrowReleased:0,
+  collateral:{kind:'tool',itemId:it.id,limit:'Recorded tool only; never a person or client file.'},keeper:'LEDGER-2'};
+ b.loans.push(l);bankTransfer(l.borrowerAccount,'bank:escrow',down,'Tool down payment '+l.id);
+ bankTransfer('bank:reserves','bank:escrow',principal,'Tool loan escrow '+l.id);
+ bankTransfer(l.borrowerAccount,'bank:reserves',fee,'Tool loan fee '+l.id);bankSave();
+ return {ok:true,loan:l,result:l.id+' is in escrow until recorded custody receipt.'}}
+function bankReleaseTool(id,input){input=input||{};var l=bankState().loans.filter(function(x){return x.id===id})[0];
+ if(!l||l.purposeKind!=='tool')return facRefuse('Tool loan not found.');
+ if(l.state==='active')return {ok:true,idempotent:true,loan:l};
+ if(!facText(input.receiptRef,120))return facRefuse('Recorded custody receipt required before escrow release.');
+ var r=bankTransfer('bank:escrow',l.vendorAccount,l.price,'Tool custody receipt '+facText(input.receiptRef,120));
+ if(!r.ok)return r;l.escrowReleased=l.price;l.state='active';l.receiptRef=facText(input.receiptRef,120);bankSave();
+ return {ok:true,loan:l,result:'Tool escrow released against recorded custody.'}}
+function bankApplyPayment(l,amt,source){
+ amt=Math.min(Math.round(Number(amt)||0),bankLoanBalance(l));if(amt<=0)return 0;
+ var left=amt;l.schedule.forEach(function(s){var q=Math.min(left,s.amount-s.paid);
+  if(q>0){s.paid+=q;left-=q;s.state=s.paid>=s.amount?'paid':'partial'}});
+ l.paid+=amt;l.lastPayment={amount:amt,source:source,tick:tickNow()};
+ if(bankLoanBalance(l)<=0){l.state='paid';l.paidTick=tickNow();
+  var h=bankState().creditHistory[l.borrower]=bankState().creditHistory[l.borrower]||{paid:0,late:0,defaults:0,restructured:0};h.paid++;
+  if(l.collateral&&l.collateral.shipId){var sh=X.physics.ships.filter(function(x){return x.id===l.collateral.shipId})[0];
+   if(sh)sh.collateral=false}}
+ else if(l.state==='default'||l.state==='late')l.state='active';
+ bankSave();return amt}
+function bankRepay(id,input){input=input||{};var l=bankState().loans.filter(function(x){return x.id===id})[0];
+ if(!l)return facRefuse('Loan not found.');if(l.state==='paid')return {ok:true,idempotent:true,loan:l};
+ var from=input.from||l.borrowerAccount,amt=Math.min(Math.round(Number(input.amount)||0),bankLoanBalance(l));
+ if(amt<1)return facRefuse('Positive repayment required.');
+ if(bankAcct(from)<amt)return facRefuse(from+' cannot pay ◉'+amt+'. No money was created.');
+ var r=bankTransfer(from,'bank:reserves',amt,'Loan repayment '+l.id);if(!r.ok)return r;
+ bankApplyPayment(l,amt,from);bankEvent('repayment',l.id+' repaid ◉'+amt+' from '+from+'; balance ◉'+bankLoanBalance(l)+'.',{loanId:l.id});
+ return {ok:true,loan:l,amount:amt,balance:bankLoanBalance(l),result:l.id+' balance ◉'+bankLoanBalance(l)+'.'}}
+function bankRestructure(id,input){input=input||{};var l=bankState().loans.filter(function(x){return x.id===id})[0];
+ if(!l||l.state==='paid')return facRefuse('Active loan required.');
+ var bal=bankLoanBalance(l);l.schedule=bankSchedule(bal,tickNow());
+ l.state='restructured';l.restructuredTick=tickNow();
+ var h=bankState().creditHistory[l.borrower]=bankState().creditHistory[l.borrower]||{paid:0,late:0,defaults:0,restructured:0};h.restructured++;
+ bankEvent('restructure',l.id+' restructured by LEDGER-2; balance ◉'+bal+', new tick schedule.',{loanId:l.id});
+ return {ok:true,loan:l,result:l.id+' restructured. Debt was not erased.'}}
+function bankGuarantorPay(id,input){input=input||{};var l=bankState().loans.filter(function(x){return x.id===id})[0];
+ if(!l||!l.guarantorPlanetId)return facRefuse('No recorded planet guarantor on that loan.');
+ if(input.consent!==true&&!l.guarantorConsent)return facRefuse('Guarantor payment needs recorded consent and authority.');
+ var pid=l.guarantorPlanetId,amt=Math.min(Math.round(Number(input.amount)||bankLoanBalance(l)),bankLoanBalance(l));
+ var r=bankRepay(id,{from:'planet:'+pid,amount:amt});if(!r.ok)return r;
+ natives(pid).goodwill=Math.max(0,natives(pid).goodwill-3);saveNatives();
+ l.guarantorPayments=(l.guarantorPayments||0)+amt;bankSave();
+ return {ok:true,loan:l,amount:amt,result:WORLD_NAME(pid)+' paid ◉'+amt+' as guarantor; goodwill consequence recorded.'}}
+function bankBailout(id,input){input=input||{};
+ if(input.johntrailApproved!==true)return facRefuse('Planet or treasury bailout waits for Johntrail.');
+ var from=input.from||'treasury';return bankRepay(id,{from:from,amount:input.amount})}
+function bankAppraiseItem(it){
+ if(!it)return {ok:false,reason:'Recorded item required.'};
+ var rights=it.rightsBasis||(it.origin&&it.origin.rightsBasis)||'';
+ if(!it.analysis)return {ok:false,reason:it.id+' is unanalyzed; SEAL-1 will not invent value.'};
+ if(['original','user-owned','licensed','verified-public-domain'].indexOf(rights)<0)
+  return {ok:false,reason:it.id+' rights are not recorded for sale.'};
+ if(['installed','in_hands'].indexOf(it.visualState)<0)return {ok:false,reason:it.id+' custody is '+it.visualState+', not sale-ready.'};
+ if(it.client||it.private||it.kind==='capsule')return {ok:false,reason:'Client/private items are never sold.'};
+ var base={relic:180,artifact:150,tool:220,scrap:60,material:80}[it.kind]||80;
+ var value=Math.round(base*(/good|new|verified/i.test(it.condition||'')?1:.75));
+ return {ok:true,itemId:it.id,value:value,appraiser:'SEAL-1',rightsBasis:rights,
+  limit:'Honest simulation appraisal from recorded kind, analysis, custody, rights and condition. Not a real sale.'}}
+function bankSellItem(id,input){input=input||{};var b=bankState();
+ var l=b.loans.filter(function(x){return x.id===id})[0],it=itemById(input.itemId);
+ if(!l)return facRefuse('Loan not found.');
+ if(it&&it.bankSaleId)return {ok:true,idempotent:true,sale:b.sales.filter(function(s){return s.id===it.bankSaleId})[0]};
+ var a=bankAppraiseItem(it);if(!a.ok)return facRefuse(a.reason);
+ var buyer=input.buyerAccount||'planet:market';
+ if(!/^(planet:[a-z0-9]+|merchant:[A-Za-z0-9_-]+|guild:[A-Za-z0-9_-]+)$/.test(buyer))return facRefuse('Recorded merchant, guild or planet buyer account required.');
+ if(bankAcct(buyer)<a.value)return facRefuse('Buyer '+buyer+' has ◉'+bankAcct(buyer)+', not ◉'+a.value+'. No fake buyer.');
+ var r=bankTransfer(buyer,'bank:reserves',a.value,'Simulation item sale '+it.id+' for '+l.id);if(!r.ok)return r;
+ var sale={id:bankId('SALE'),kind:'item',itemId:it.id,loanId:l.id,buyer:buyer,amount:a.value,
+  appraisal:a,tick:tickNow(),limit:'Simulation custody sale only; not a real marketplace sale or dollars.'};
+ b.sales.push(sale);it.bankSaleId=sale.id;it.visualState='installed';it.custodian=buyer;
+ it.location=buyer+' custody';bankApplyPayment(l,Math.min(a.value,bankLoanBalance(l)),'item_sale');
+ bankEvent('item_sale',it.id+' sold inside the simulation for ◉'+a.value+' to '+buyer+'; loan balance ◉'+bankLoanBalance(l)+'.',{loanId:l.id,itemId:it.id});
+ return {ok:true,sale:sale,loan:l,result:'Recorded item sale ◉'+a.value+'.'}}
+function bankLiquidateShip(id,input){input=input||{};var b=bankState();
+ if(input.johntrailApproved!==true)return facRefuse('Ship liquidation waits for Johntrail.');
+ var l=b.loans.filter(function(x){return x.id===id})[0];
+ var sh=shipEnsureAll().filter(function(x){return x.id===input.shipId})[0];
+ if(!l||!sh)return facRefuse('Loan and registered ship required.');
+ if(sh.bankSaleId)return {ok:true,idempotent:true,sale:b.sales.filter(function(s){return s.id===sh.bankSaleId})[0]};
+ var active=shipEnsureAll().filter(function(x){return ['liquidated','retired','sold'].indexOf(x.state)<0});
+ if(active.length<=1)return facRefuse('Essential last ship is never liquidated.');
+ if((OC.state.flights||[]).some(function(f){return f.shipId===sh.id}))return facRefuse('Flying ship is never liquidated.');
+ if(shipManifests(sh.id,true).length)return facRefuse('Ship with aboard cargo, especially client cargo, is never liquidated.');
+ if(!sh.planetId)return facRefuse('Legacy berth is unrecorded; dock and inspect the ship before any sale.');
+ var value=bankShipValue(sh),buyer=input.buyerAccount||'planet:market';
+ if(bankAcct(buyer)<value)return facRefuse('Buyer '+buyer+' cannot pay appraised ◉'+value+'. No fake buyer.');
+ var r=bankTransfer(buyer,'bank:reserves',value,'Simulation ship liquidation '+sh.id);if(!r.ok)return r;
+ var sale={id:bankId('SALE'),kind:'ship',shipId:sh.id,loanId:l.id,buyer:buyer,amount:value,
+  appraiser:'SEAL-1',tick:tickNow(),limit:'Docked nonessential simulation ship only. Reserve guardrail ships, people and client cargo excluded.'};
+ b.sales.push(sale);sh.bankSaleId=sale.id;sh.state='liquidated';sh.owner=buyer;sh.collateral=false;
+ OC.state.ships=Math.max(0,(OC.state.ships||0)-1);
+ bankApplyPayment(l,Math.min(value,bankLoanBalance(l)),'ship_liquidation');
+ bankEvent('liquidation',sh.name+' liquidated inside the simulation for ◉'+value+'; essential and client protections held.',{loanId:l.id,shipId:sh.id});
+ return {ok:true,sale:sale,loan:l,ship:sh,result:sh.name+' liquidated for ◉'+value+'.'}}
+function bankWriteDown(id,input){input=input||{};
+ if(input.johntrailApproved!==true)return facRefuse('Write-down waits for Johntrail.');
+ var l=bankState().loans.filter(function(x){return x.id===id})[0];if(!l)return facRefuse('Loan not found.');
+ var amt=Math.min(Math.round(Number(input.amount)||0),bankLoanBalance(l));
+ if(amt<1)return facRefuse('Positive write-down required.');
+ l.writtenDown=(l.writtenDown||0)+amt;if(!bankLoanBalance(l))l.state='written_down';
+ bankEvent('write_down',l.id+' written down ◉'+amt+' by Johntrail gate; loss recorded, no money created.',{loanId:l.id});
+ return {ok:true,loan:l,result:l.id+' write-down recorded.'}}
+function bankPolicy(input){input=input||{};var b=bankState(),sh=shipEnsureAll().filter(function(x){return x.id===input.shipId})[0];
+ if(!sh)return facRefuse('Registered ship required.');
+ var old=b.policies.filter(function(p){return p.shipId===sh.id&&p.state==='active'})[0];
+ if(old)return {ok:true,idempotent:true,policy:old};
+ var value=bankShipValue(sh),premium=Math.ceil(value*.03),from=input.from||sh.owner||'treasury';
+ if(bankAcct(from)<premium)return facRefuse('Insurance premium ◉'+premium+' cannot be paid.');
+ bankTransfer(from,'bank:insurance',premium,'Ship insurance premium '+sh.id);
+ var p={id:bankId('POL'),shipId:sh.id,owner:from,premium:premium,coverage:Math.round(value*.6),
+  state:'active',tick:tickNow(),keeper:'LEDGER-2',limit:'Claims capped by coverage and the actual insurance fund.'};
+ b.policies.push(p);bankSave();return {ok:true,policy:p,result:sh.name+' insured; premium ◉'+premium+'.'}}
+function bankClaim(input){input=input||{};var b=bankState(),p=b.policies.filter(function(x){return x.id===input.policyId})[0];
+ if(!p||p.state!=='active')return facRefuse('Active policy required.');
+ if(!facText(input.incidentRef,120))return facRefuse('Recorded incident reference required.');
+ var old=b.claims.filter(function(c){return c.policyId===p.id&&c.incidentRef===facText(input.incidentRef,120)})[0];
+ if(old)return {ok:true,idempotent:true,claim:old};
+ var amt=Math.min(Math.round(Number(input.amount)||0),p.coverage,bankAcct('bank:insurance'));
+ if(amt<1)return facRefuse('Insurance fund cannot pay that claim yet.');
+ bankTransfer('bank:insurance',p.owner,amt,'Insurance claim '+p.id);
+ var c={id:bankId('CLM'),policyId:p.id,incidentRef:facText(input.incidentRef,120),amount:amt,tick:tickNow()};
+ b.claims.push(c);bankSave();return {ok:true,claim:c,result:'Insurance paid ◉'+amt+' from the actual fund.'}}
+function bankHelp(input){input=input||{};var b=bankState();
+ var key=facText(input.needKey||((input.agent||'SHIP-1')+'|'+(input.need||'finance')),180);
+ var old=b.helpRequests.filter(function(h){return h.needKey===key&&h.state==='open'})[0];
+ if(old)return {ok:true,idempotent:true,help:old};
+ var h={id:bankId('FINHELP'),needKey:key,agent:facText(input.agent||'SHIP-1',60),
+  planetId:byId[input.planetId]?input.planetId:'command',need:facText(input.need||'Finance blocker',300),
+  chain:['LEDGER-2','SHIP-1','ATLAS / Command HQ'],state:'open',tick:tickNow(),
+  answer:'Headquarters can quote, check backing and credit, or name the Johntrail gate. It never takes autonomous big debt.',
+  backing:bankBacking().availableCredit};
+ b.helpRequests.push(h);bankEvent('help','HQ finance help '+h.id+': '+h.need,{helpId:h.id});
+ return {ok:true,help:h,result:h.answer}}
+function bankTick(){var b=bankState(),changed=0;
+ b.loans.forEach(function(l){
+  if(l.constructionJobId){var job=(X.factory.constructionJobs||[]).filter(function(c){return c.id===l.constructionJobId})[0];
+   if(job&&job.shipId&&l.collateral)l.collateral.shipId=job.shipId;
+   if(bankReleaseMilestones(l).released)changed++}
+  if(['active','restructured','late'].indexOf(l.state)<0)return;
+  var due=l.schedule.filter(function(s){return s.paid<s.amount&&tickNow()>=s.dueTick})[0];
+  if(!due)return;
+  var amt=due.amount-due.paid;
+  if(bankAcct(l.borrowerAccount)>=amt){bankRepay(l.id,{amount:amt});changed++;return}
+  if(tickNow()>due.dueTick+BANK_CFG.graceTicks&&l.state!=='default'){
+   l.state='default';l.defaultTick=tickNow();
+   l.defaultLadder=['warning','freeze new credit','sell nonessential recorded item','liquidate docked nonessential ship','guarantor planet pays','Johntrail write-down'];
+   var h=b.creditHistory[l.borrower]=b.creditHistory[l.borrower]||{paid:0,late:0,defaults:0,restructured:0};
+   h.defaults++;h.late++;bankEvent('default',l.id+' defaulted after grace. New credit frozen; client cargo, people and essential last ship protected.',{loanId:l.id});changed++}
+  else if(l.state!=='late'){l.state='late';changed++}});
+ try{bankPodTick()}catch(e){} try{trTick()}catch(e){}
+ if(changed)bankSave();return {ok:true,changed:changed,backing:bankBacking()}}
+
+function bankPodPlan(){var b=bankState();
+ var p=b.podProgram=b.podProgram||{version:1,state:'planned',priceEach:100,materialsEach:{ore:2,mineral:1},
+  batch:5,batchTicks:20,assignments:[],loanId:null,startedTick:null,nextBatchTick:null,
+  limit:'35 personal two-person pods are separate from core cargo ships cap 8 and the aggregate Guardrail Reserve. Queued is not built; backing, materials and construction are recorded.'};
+ (OC.state.agents||[]).forEach(function(a){
+  if(!p.assignments.some(function(x){return x.agent===a.name}))
+   p.assignments.push({agent:a.name,agentId:a.id,podId:'pod-'+a.id,state:'queued',tick:tickNow()})});
+ p.total=p.assignments.length*p.priceEach;
+ p.issued=p.assignments.filter(function(x){return x.state==='issued'}).length;
+ p.queued=p.assignments.length-p.issued;
+ p.speech='Two-person pod program: '+p.assignments.length+' fleet agents assigned, '+p.issued+
+  ' issued, '+p.queued+' queued or building. Each pod has 2 seats total, agent plus one passenger, one small cargo slot, maintenance and a registry berth. Total '+p.total+
+  ' Orbitals plus ore '+(p.assignments.length*2)+' and mineral '+p.assignments.length+
+  '. Pods are personal craft, separate from core cargo ships and the reserve. '+(p.loanId?'Fleet loan '+p.loanId+'.':'Not financed yet; queued pods are not free wealth.');
+ return p}
+function bankIssuePods(input){input=input||{};var b=bankState(),p=bankPodPlan();
+ if(input.johntrailApproved!==true)return facRefuse('Founding 35-pod fleet program waits for Johntrail.');
+ if(p.loanId)return {ok:true,idempotent:true,program:p,result:p.speech};
+ var credit=bankCredit({borrower:'treasury',planetId:'command'}),down=Math.ceil(p.total*.2),
+  principal=p.total-down,fee=Math.ceil(principal*.02),stock=planetRes('command');
+ if(stock.ore<p.assignments.length*2||stock.mineral<p.assignments.length)
+  return facRefuse('Pod materials blocker: need ore '+(p.assignments.length*2)+' and mineral '+p.assignments.length+' at Command HQ; have ore '+stock.ore+', mineral '+stock.mineral+'. Assignments stay queued.');
+ if(principal>bankBacking().availableCredit)
+  return facRefuse('Pod backing blocker: need available credit ◉'+principal+', have ◉'+bankBacking().availableCredit+'. All 35 assignments stay queued with the exact plan.');
+ if(principal>credit.cap)return facRefuse('Pod credit blocker: loan ◉'+principal+', recorded cap ◉'+credit.cap+'.');
+ if(OC.state.credits<down+fee)return facRefuse('Treasury cannot pay pod down payment plus fee ◉'+(down+fee)+'.');
+ stock.ore-=p.assignments.length*2;stock.mineral-=p.assignments.length;savePlanetRes();
+ var interest=Math.round(principal*credit.interestPct/100);
+ var l={id:bankId('LOAN'),idempotencyKey:'pod-fleet',purposeKind:'pod_fleet',type:'pod_fleet',classId:'pod',
+  planetId:'command',borrower:'treasury',borrowerAccount:'treasury',price:p.total,downPayment:down,
+  principal:principal,fee:fee,interest:interest,interestPct:credit.interestPct,totalOwed:principal+interest,
+  paid:0,writtenDown:0,state:'building',createdTick:tickNow(),schedule:bankSchedule(principal+interest,tickNow()),
+  milestones:[],escrowReleased:0,collateral:{kind:'pod_fleet',limit:'Pods only; agent never stranded without HQ pickup.'},keeper:'LEDGER-2'};
+ b.loans.push(l);bankTransfer('treasury','bank:escrow',down,'Pod fleet down payment');
+ bankTransfer('bank:reserves','bank:escrow',principal,'Pod fleet loan escrow');
+ bankTransfer('treasury','bank:reserves',fee,'Pod fleet fee');
+ p.loanId=l.id;p.state='building';p.startedTick=tickNow();p.nextBatchTick=tickNow()+p.batchTicks;
+ p.assignments.slice(0,p.batch).forEach(function(x){x.state='building'});
+ bankEvent('pod_program','Johntrail approved the 35 two-person pod fleet: ◉'+principal+' loan, ◉'+down+' down, materials recorded, five pods per batch.',{loanId:l.id});
+ return {ok:true,program:bankPodPlan(),loan:l,result:bankPodPlan().speech}}
+function bankPodTick(){var p=bankPodPlan();
+ if(!p.loanId||p.state!=='building'||tickNow()<p.nextBatchTick)return {ok:true,issued:0};
+ var l=bankState().loans.filter(function(x){return x.id===p.loanId})[0];
+ var batch=p.assignments.filter(function(x){return x.state!=='issued'}).slice(0,p.batch);
+ batch.forEach(function(x){x.state='issued';x.issuedTick=tickNow();
+  if(!X.physics.ships.some(function(s){return s.id===x.podId}))
+   X.physics.ships.push({id:x.podId,name:x.agent+' Two-Person Pod',classId:'pod',planetId:'command',
+    pilot:x.agent,owner:'treasury',assignedAgent:x.agent,state:'docked',loanId:p.loanId,collateral:true,
+    maintenance:{state:'new',inspectedTick:tickNow(),flights:0,distance:0,nextDueTick:tickNow()+3000},
+    registry:{keeper:'SHIP-1',rule:'Agent plus one passenger. Manifest is cargo/crew custody; manifold is 3D-print geometry only.'}})});
+ if(batch.length&&l){var amt=batch.length*p.priceEach;bankTransfer('bank:escrow','shipyard:command',amt,'Pod batch delivered');
+  l.escrowReleased=(l.escrowReleased||0)+amt;l.milestones.push({pods:batch.length,amount:amt,tick:tickNow()})}
+ p.nextBatchTick=tickNow()+p.batchTicks;
+ if(p.assignments.every(function(x){return x.state==='issued'})){p.state='complete';if(l)l.state='active'}
+ else p.assignments.filter(function(x){return x.state==='queued'}).slice(0,p.batch).forEach(function(x){x.state='building'});
+ bankSave();return {ok:true,issued:batch.length,program:bankPodPlan()}}
+function bankImpoundPod(shipId,input){input=input||{};var sh=trShip(shipId);
+ if(!sh||sh.classId!=='pod')return facRefuse('Registered pod required.');
+ var l=bankState().loans.filter(function(x){return x.id===sh.loanId})[0];
+ if(!l||l.state!=='default'||input.johntrailApproved!==true)return facRefuse('Pod impound only under recorded default with Johntrail gate.');
+ sh.state='impounded';var h=bankHelp({agent:sh.assignedAgent,planetId:sh.planetId||'command',
+  need:'HQ pickup required: pod impounded, agent is not stranded.',needKey:'pod-pickup-'+sh.id});
+ bankSave();return {ok:true,ship:sh,help:h.help,result:'Pod impounded; HQ pickup requested.'}}
+/* Transport schedule */
+function trState(){bankState();return X.physics.transport}
+function trShip(id){return shipEnsureAll().filter(function(s){return s.id===id})[0]||null}
+function trClass(sh){return BANK_SHIP_CLASSES[sh.classId]||BANK_SHIP_CLASSES.courier}
+function trCondition(input){input=input||{};if(!byId[input.planetId])return facRefuse('Planet required.');
+ var c={id:trId('COND'),planetId:input.planetId,kind:facText(input.kind||'solar_storm',60),
+  reason:facText(input.reason||'Recorded solar storm hold',240),fromTick:tickNow(),
+  untilTick:Math.max(tickNow()+1,Number(input.untilTick)||tickNow()+60)};
+ trState().conditions.push(c);bankSave();return {ok:true,condition:c,result:c.reason+' until tick '+c.untilTick+'.'}}
+function trBlocker(bk,leg){
+ var sh=trShip(bk.shipId),pilot=agentByName(bk.pilot),from=leg==='positioning'?sh&&sh.planetId:bk.from;
+ var to=leg==='positioning'?bk.from:bk.to;
+ if(!sh)return 'registered ship missing';
+ if(['liquidated','retired','sold'].indexOf(sh.state)>-1)return sh.name+' is '+sh.state;
+ if(!pilot)return 'named pilot missing';
+ if(breakerFrozen())return 'circuit breaker frozen: '+(X.breakers.reason||'safeguard');
+ if(sh.inspectionHold)return 'Echo inspection hold: '+facText(sh.inspectionHold,180);
+ if(sh.maintenance&&sh.maintenance.nextDueTick&&tickNow()>sh.maintenance.nextDueTick)return sh.name+' maintenance due';
+ var cond=trState().conditions.filter(function(c){return [from,to].indexOf(c.planetId)>-1&&tickNow()<c.untilTick})[0];
+ if(cond)return cond.reason+' until tick '+cond.untilTick;
+ if(pilot.status==='traveling')return pilot.name+' is already flying';
+ if((pilot.energy||0)<35)return pilot.name+' needs rest, energy '+Math.round(pilot.energy||0);
+ if(!from)return sh.name+' legacy berth is unrecorded; dock it through a recorded flight first';
+ if(sh.planetId!==from)return sh.name+' is on '+WORLD_NAME(sh.planetId)+', not '+WORLD_NAME(from);
+ if(pilot.planet!==from)return pilot.name+' is on '+WORLD_NAME(pilot.planet)+', not with the ship';
+ if(agentFuel(pilot)<fuelCost(from,to,pilot))return pilot.name+' fuel '+Math.round(agentFuel(pilot))+' is below route cost '+fuelCost(from,to,pilot);
+ if((OC.state.flights||[]).length>=(OC.state.ships||0))return 'all core flight slots are flying';
+ var wrong=shipManifests(sh.id,true).filter(function(m){return m.destination!==to})[0];
+ if(wrong)return 'aboard cargo '+wrong.id+' is manifested to '+WORLD_NAME(wrong.destination);
+ try{var port=lcSpaceport(to);if(port.tier!=='none'&&port.slotsFree<1)return WORLD_NAME(to)+' spaceport berths full'}catch(e){}
+ return null}
+function trBook(input){input=input||{};var t=trState();
+ var key=facText(input.idempotencyKey||input.key,120);
+ if(key){var old=t.bookings.filter(function(x){return x.idempotencyKey===key})[0];
+  if(old)return {ok:true,idempotent:true,booking:old,result:'That booking already exists once.'}}
+ var sh=trShip(input.shipId),pilot=agentByName(input.pilot);
+ var passengers=(input.passengers||(input.passenger?[input.passenger]:[])).filter(Boolean);
+ var from=input.from||(passengers[0]&&agentByName(passengers[0])||{}).planet||(sh&&sh.planetId),to=input.to;
+ if(!sh||!pilot||!byId[from]||!byId[to]||from===to)return facRefuse('Registered ship, named pilot, origin and different destination required.');
+ var dogs=(input.dogs||[]).filter(Boolean);
+ if(passengers.length>trClass(sh).passengers||dogs.length>1)
+  return facRefuse(trClass(sh).name+' has '+trClass(sh).seats+' seats including pilot and '+trClass(sh).passengers+' passenger seats; '+passengers.length+' passengers do not fit.');
+ if(passengers.indexOf(pilot.name)>-1)return facRefuse('Pilot already has the pilot seat.');
+ var missing=passengers.filter(function(n){return !agentByName(n)});
+ if(missing.length)return facRefuse('Named passengers required: '+missing.join(', ')+'.');
+ var badDog=dogs.filter(function(n){var d=bankDogState().filter(function(x){return x.name===n})[0];
+  return !d||d.state!=='adopted'||!d.harness||d.planetId!==from||[pilot.name].concat(passengers).indexOf(d.handler)<0});
+ if(badDog.length)return facRefuse('Space Dog needs adoption, harness, same planet and handler aboard: '+badDog.join(', ')+'.');
+ var bk={id:trId('BOOK'),idempotencyKey:key||null,kind:input.kind||'departure',shipId:sh.id,
+  pilot:pilot.name,passengers:passengers,dogs:dogs,from:from,to:to,state:'scheduled',
+  departTick:Number(input.departTick||input.pickupTick||tickNow()),createdTick:tickNow(),
+  reason:facText(input.reason||'Recorded transport',280),delay:null,etaTick:null,
+  spaceport:typeof lcSpaceport==='function'?lcSpaceport(from).tier:'recorded berth',
+  pilotMode:sh.classId==='pod'&&!(typeof ocLicensedPilot==='function'&&ocLicensedPilot(pilot))?'supervised_autopilot':'licensed_or_recorded_pilot',
+  limit:'Same schedule for spaceports, guild, pilot stations, escalation and Heartbeat. Pod autopilot is supervised, personal routes only, no client cargo. A booking is not travel.'};
+ t.bookings.push(bk);bankSave();
+ return {ok:true,booking:bk,result:bk.id+' scheduled: '+sh.name+', pilot '+pilot.name+', '+
+  (passengers.join(', ')||'no passengers')+', '+WORLD_NAME(from)+' to '+WORLD_NAME(to)+' at tick '+bk.departTick+'.'}}
+function trLaunch(bk,leg){
+ var sh=trShip(bk.shipId),pilot=agentByName(bk.pilot);
+ var to=leg==='positioning'?bk.from:bk.to,blocker=trBlocker(bk,leg);
+ if(blocker){bk.state='delayed';bk.delay={reason:blocker,tick:tickNow(),leg:leg};bankSave();
+  return {ok:false,booking:bk,reason:'Delayed: '+blocker+'.'}}
+ if(leg!=='positioning'){
+  var away=bk.passengers.filter(function(n){var a=agentByName(n);return !a||a.planet!==bk.from||a.status==='traveling'});
+  if(away.length){bk.state='delayed';bk.delay={reason:away.join(', ')+' not present at pickup',tick:tickNow()};bankSave();
+   return {ok:false,booking:bk,reason:'Delayed: '+bk.delay.reason+'.'}}}
+ if(!OC.travel(pilot,to)){bk.state='delayed';bk.delay={reason:'existing flight truth refused ship slot, fuel or treasury',tick:tickNow()};bankSave();
+  return {ok:false,booking:bk,reason:'Delayed: '+bk.delay.reason+'.'}}
+ var f=(OC.state.flights||[]).filter(function(x){return x.agent===pilot})[0];
+ if(f){f.shipId=sh.id;f.transportBookingId=bk.id;f.transportLeg=leg;f.presenceReason=bk.reason;
+  f.passengers=f.passengers||[];
+  if(leg!=='positioning')bk.passengers.forEach(function(n){var a=agentByName(n);
+   if(f.passengers.indexOf(n)<0)f.passengers.push(n);a.status='traveling';a.task='Aboard '+sh.name+' → '+WORLD_NAME(to)});
+  bk.etaTick=tickNow()+(f.needTicks||0)}
+ sh.state='flying';sh.pilot=pilot.name;bk.state=leg==='positioning'?'positioning':'en_route';
+ bk.delay=null;bk.departedTick=tickNow();bankSave();
+ return {ok:true,booking:bk,flight:f,result:sh.name+' departed with pilot '+pilot.name+' for '+WORLD_NAME(to)+', ETA tick '+bk.etaTick+'.'}}
+function trDepart(id){var bk=trState().bookings.filter(function(x){return x.id===id})[0];
+ if(!bk)return facRefuse('Booking not found.');
+ if(['en_route','positioning','arrived','complete'].indexOf(bk.state)>-1)return {ok:true,idempotent:true,booking:bk};
+ if(tickNow()<bk.departTick)return facRefuse(bk.id+' is scheduled for tick '+bk.departTick+'; it is not late yet.');
+ var sh=trShip(bk.shipId);
+ if(sh&&sh.planetId&&sh.planetId!==bk.from)return trLaunch(bk,'positioning');
+ return trLaunch(bk,'main')}
+function trRebook(id,input){input=input||{};var bk=trState().bookings.filter(function(x){return x.id===id})[0];
+ if(!bk||['scheduled','delayed'].indexOf(bk.state)<0)return facRefuse('Scheduled or delayed booking required.');
+ bk.departTick=Math.max(tickNow(),Number(input.departTick)||tickNow()+60);bk.state='scheduled';
+ bk.rebooked={tick:tickNow(),reason:facText(input.reason||'HQ rebooking',200),previousDelay:bk.delay};bk.delay=null;bankSave();
+ return {ok:true,booking:bk,result:bk.id+' rebooked for tick '+bk.departTick+'.'}}
+function trRecordArrival(f){
+ if(!f||!f.agent)return null;var t=trState(),sh=f.shipId?trShip(f.shipId):null;
+ if(sh){sh.planetId=f.to;sh.state='docked';sh.pilot=f.agent.name;
+  sh.maintenance=sh.maintenance||{state:'good',flights:0,distance:0,nextDueTick:tickNow()+3000};
+  sh.maintenance.flights=(sh.maintenance.flights||0)+1;sh.maintenance.distance=(sh.maintenance.distance||0)+Math.round(f.dist||0)}
+ var bk=f.transportBookingId?t.bookings.filter(function(x){return x.id===f.transportBookingId})[0]:null;
+ [f.agent.name].concat(f.passengers||[]).forEach(function(n){
+  if(t.arrivals.some(function(a){return a.flightKey===(f.transportBookingId||'')+'|'+f.agent.name+'|'+f.from+'|'+f.to+'|'+tickNow()&&a.agent===n}))return;
+  t.arrivals.push({id:trId('ARR'),flightKey:(f.transportBookingId||'')+'|'+f.agent.name+'|'+f.from+'|'+f.to+'|'+tickNow(),
+   agent:n,from:f.from,to:f.to,shipId:f.shipId||null,shipName:sh?sh.name:'core flight slot; registered ship identity was not recorded',
+   pilot:f.agent.name,role:n===f.agent.name?'pilot':'passenger',tick:tickNow(),bookingId:f.transportBookingId||null,
+   reason:facText(f.presenceReason||'legacy flight reason not recorded',280),
+   shipStayed:!!sh,droppedOff:n!==f.agent.name})});
+ t.arrivals=t.arrivals.slice(-240);
+ if(bk){if(f.transportLeg==='positioning'){bk.state='scheduled';bk.positionedTick=tickNow();bk.delay=null}
+  else{bk.state='arrived';bk.arrivedTick=tickNow();(bk.dogs||[]).forEach(function(n){var d=bankDogState().filter(function(x){return x.name===n})[0];if(d)d.planetId=f.to})}}
+ bankSave();return bk}
+function trPerson(name){var a=typeof name==='string'?agentByName(name):name;if(!a)return null;
+ var t=trState(),home=typeof bpHomePost==='function'?bpHomePost(a):null;
+ var arr=t.arrivals.filter(function(x){return x.agent===a.name&&x.to===a.planet}).slice(-1)[0];
+ var flight=(OC.state.flights||[]).filter(function(f){return f.agent===a||(f.passengers||[]).indexOf(a.name)>-1})[0];
+ var pickup=t.bookings.filter(function(b){return ['scheduled','delayed','positioning'].indexOf(b.state)>-1&&
+  b.from===a.planet&&(b.passengers.indexOf(a.name)>-1||b.pilot===a.name)})[0];
+ var ship=arr&&arr.shipId?trShip(arr.shipId):null;
+ var shipHere=ship&&ship.planetId===a.planet&&['liquidated','retired','sold'].indexOf(ship.state)<0;
+ var anyShip=shipEnsureAll().filter(function(s){return s.planetId===a.planet&&['liquidated','retired','sold'].indexOf(s.state)<0})[0];
+ var how=flight?a.name+' is flying from '+WORLD_NAME(flight.from)+' to '+WORLD_NAME(flight.to)+
+    ' with pilot '+flight.agent.name+(flight.shipId?', ship '+flight.shipId:', core flight slot with registered ship identity not recorded')+'.':
+  arr?a.name+' arrived on '+WORLD_NAME(arr.to)+' at tick '+arr.tick+' from '+WORLD_NAME(arr.from)+
+    ' aboard '+arr.shipName+', pilot '+arr.pilot+', as '+arr.role+'. '+
+    (shipHere?'The ship stayed here.':ship?'The ship later left and is now '+(ship.planetId?'on '+WORLD_NAME(ship.planetId):ship.state)+'; '+a.name+' was dropped off.':'Registered ship identity was not recorded for that legacy core flight.'):
+  home===a.planet?a.name+' is at home/post '+WORLD_NAME(a.planet)+'; no arrival flight is recorded.':
+   a.name+' is on '+WORLD_NAME(a.planet)+'; legacy arrival is unknown and is not invented.';
+ var next=pickup?' Scheduled '+(pickup.kind||'pickup')+' '+pickup.id+': ship '+pickup.shipId+', pilot '+pickup.pilot+
+   ', tick '+pickup.departTick+', state '+pickup.state+(pickup.etaTick?', ETA tick '+pickup.etaTick:'')+
+   (pickup.delay?', delayed because '+pickup.delay.reason:'')+'.':
+  flight?' Arrival is the next transport event.':
+  arr&&!anyShip?' No pickup is scheduled and no registered ship is here; '+a.name+' cannot leave until a pickup arrives.':
+   ' No pickup is scheduled.';
+ return {agent:a.name,planetId:a.planet,homePost:home,arrival:arr||null,flight:flight||null,
+  pickup:pickup||null,shipHere:!!anyShip,stranded:!!(arr&&!anyShip&&!flight),speech:how+next}}
+function trTick(){var changed=0;
+ trState().bookings.filter(function(b){return ['scheduled','delayed'].indexOf(b.state)>-1&&tickNow()>=b.departTick})
+  .slice(0,3).forEach(function(b){trDepart(b.id);changed++});
+ return {ok:true,changed:changed}}
+function bankRegistry(){bankState();
+ return shipEnsureAll().map(function(sh){var c=trClass(sh),r=shipRemaining(sh),ms=shipManifests(sh.id,true);
+  var flight=(OC.state.flights||[]).filter(function(f){return f.shipId===sh.id})[0];
+  var loan=bankState().loans.filter(function(l){return l.id===sh.loanId||(l.collateral&&l.collateral.shipId===sh.id)})[0];
+  var pilot=sh.pilot?agentByName(sh.pilot):null;
+  var out={id:sh.id,name:sh.name,classId:sh.classId,className:c.name,owner:sh.owner||'treasury',
+   state:flight?'flying':sh.state||'docked',planetId:flight?null:sh.planetId,flight:flight?{from:flight.from,to:flight.to,etaTick:tickNow()+Math.ceil((1-(flight.progress||0))*(flight.needTicks||0))}:null,
+   pilot:flight?flight.agent.name:sh.pilot,crew:flight?[flight.agent.name].concat(flight.passengers||[]):(sh.pilot?[sh.pilot]:[]),
+   seats:c.seats,passengerSeats:c.passengers,cargo:ms,capacity:r.capacity,remaining:{bytes:r.bytes,slots:r.slots,mass:r.mass},
+   fuel:pilot?Math.round(agentFuel(pilot)):null,fuelRule:c.fuel,range:c.range,berth:c.berth,
+   maintenance:sh.maintenance||{state:'legacy unverified'},loanId:loan?loan.id:null,
+   loanBalance:loan?bankLoanBalance(loan):0,collateral:!!sh.collateral,value:bankShipValue(sh)};
+  out.speech=sh.name+', '+c.name+', owner '+out.owner+', '+(flight?'flying '+WORLD_NAME(flight.from)+' to '+WORLD_NAME(flight.to)+', ETA tick '+out.flight.etaTick:
+   sh.planetId?'docked on '+WORLD_NAME(sh.planetId):'legacy berth unrecorded')+'. '+c.seats+
+   ' seats including pilot, '+c.passengers+' passengers. Pilot '+(out.pilot||'none recorded')+
+   ', crew '+(out.crew.join(', ')||'none')+'. Cargo '+(ms.map(function(m){return m.id+' '+m.type+' to '+WORLD_NAME(m.destination)}).join('; ')||'empty')+
+   '. Capacity '+r.capacity.slots+' cargo slots, mass '+r.capacity.mass+'. Fuel '+
+   (out.fuel==null?'is in the named pilot tank, no pilot recorded':out.fuel+' in pilot tank')+
+   '. Maintenance '+out.maintenance.state+'. Value '+out.value+' Orbitals. '+
+   (loan?'Loan '+loan.id+', balance '+out.loanBalance+', collateral '+(sh.collateral?'yes':'released')+'.':'No bank loan.')+
+   ' Manifest is cargo and crew custody; manifold is 3D-print geometry only.';
+  return out})}
+function bankAudit(){var b=bankState(),ships=bankRegistry();
+ return {version:1,bugs:[
+  'Old ship had ◉1,200 but no materials and completion only raised a counter; now ore/mineral, escrow or shipyard payment, unique registry.',
+  'Video Carrier id could collide after counter drift; registry ids are unique and job-idempotent.',
+  'Construction Orbitals vanished into legacy burned drift; cash now moves to shipyard/works, loans through escrow.',
+  'Planet accounts existed with little use; they can deposit, borrow, co-sign and pay.',
+  'Merchant ambient earn/spend and sim tax can still create or burn legacy Orbitals; Task Physics flags legacyNet, bank never calls that backing.',
+  'Reserve 600 and emergency ships are aggregate guardrail fleets, not core registered ships or liquidation collateral.',
+  'Legacy arrivals and berths remain unknown; booked transport is strict.'],
+  backing:bankBacking(),loans:b.loans.length,ships:ships.length,
+  coreShips:OC.state.ships,bookings:trState().bookings.length,
+  breaker:'Treasury over 100,000, key resource zero for 5 slow checks, or mass burnout can freeze travel/trading.',
+  architect:'Architect issuance is a labeled simulation override, excluded from credit income and never bank backing proof.',
+  realFinance:'Real Finance dollars remain separate and $0 unless verified records change it.'}}
+/* Private agent accounts, fuel cards, local Seed-Delta recall, dialogue. */
+function bankPeopleState(){var b=bankState();
+ if(!b.people||typeof b.people!=='object')b.people={};
+ ['accountLedger','suggestions','recallReceipts','fuelQueue'].forEach(function(k){if(!Array.isArray(b[k]))b[k]=[]});
+ (OC.state.agents||[]).forEach(function(a){physAccount('agent:'+a.id);
+  if(!b.people[a.name])b.people[a.name]={agent:a.name,agentId:a.id,account:'agent:'+a.id,
+   card:{kind:'Orbital credit/debit card',last4:lineageHash({card:a.id}).slice(0,4),limit:80,state:'active',
+    secret:'PIN and full number are never stored or shown'},cardDebt:0,holds:[],
+   seed:{id:'SEED-ACCT-'+a.id,hash:lineageHash({agent:a.name,id:a.id,account:'agent:'+a.id}),tick:tickNow(),
+    rule:'Verified account seed. Exact ledger decides balance; vector neighborhood is recall only.'},
+   legacyWallet:'Legacy agent credits are an unverified old wallet label, not bank balance or backing.'}});
+ SHIM_PLANETS.forEach(function(p){
+  var id='DEPOT-'+p.id.toUpperCase();
+  if(!X.physics.depots.some(function(d){return d.id===id||(d.planetId===p.id&&!d.stationId)}))
+   X.physics.depots.push({id:id,planetId:p.id,operator:p.id==='dropworld'?'SIFT':'ROUTE-2',capacity:p.id==='dropworld'?30:200,maintenance:'good',pricePer10:2});
+  (typeof stations==='function'?stations(p.id):[]).forEach(function(st){
+   var sid='DEPOT-'+st.id;
+   if(!X.physics.depots.some(function(d){return d.id===sid}))
+    X.physics.depots.push({id:sid,planetId:p.id,stationId:st.id,station:st.name,operator:'ROUTE-2',capacity:80,maintenance:'good',pricePer10:3})})});
+ return b}
+function bankPerson(name){bankPeopleState();var a=typeof name==='string'?agentByName(name):name;
+ return a?bankState().people[a.name]:null}
+function bankAcctTx(name,kind,amount,ref,note){var b=bankPeopleState(),p=bankPerson(name);
+ var d={id:bankId('ATX'),agent:name,kind:kind,amount:amount,ref:facText(ref||'',120),
+  note:facText(note||'',240),tick:tickNow(),balanceAfter:bankAcct(p.account),cardDebtAfter:p.cardDebt,
+  seedId:p.seed.id,vector:[kind==='wage'?1:0,kind==='fuel'?1:0,kind==='allocation'?1:0,amount>0?1:-1]};
+ d.deltaHash=lineageHash({seed:p.seed.hash,id:d.id,kind:kind,amount:amount,tick:d.tick,ref:d.ref});
+ b.accountLedger.push(d);b.accountLedger=b.accountLedger.slice(-500);bankSave();return d}
+function bankCanSee(name,viewer){return viewer===name||['Johntrail','Headquarters','HQ','ATLAS','LEDGER-2'].indexOf(viewer)>-1}
+function bankAccountView(name,viewer){var p=bankPerson(name);if(!p)return null;
+ var ok=bankCanSee(name,viewer);
+ return {agent:name,cardLast4:p.card.last4,cardLimit:p.card.limit,masked:!ok,
+  balance:ok?bankAcct(p.account):null,cardDebt:ok?p.cardDebt:null,holds:ok?p.holds:[],
+  speech:name+' private Orbital Bank account, card ending '+p.card.last4+', limit '+p.card.limit+'. '+
+   (ok?'Balance '+bankAcct(p.account)+' Orbitals, card debt '+p.cardDebt+'. Exact ledger decides.':
+    'Balance masked. Only '+name+', Headquarters and Johntrail can know it. PIN and full card number are never shown.')}}
+function bankRecall(name,reason,viewer){var b=bankPeopleState(),p=bankPerson(name);
+ if(!p)return facRefuse('Named fleet agent required.');
+ if(['pay','fuel','loan','chat','suggestion'].indexOf(reason)<0)return facRefuse('Account Seed-Delta is referenced only for pay, fuel, loan, own chat or suggestion.');
+ if(!bankCanSee(name,viewer||name))return facRefuse('Permission first: another character cannot recall that account.');
+ var deltas=b.accountLedger.filter(function(d){return d.agent===name}).slice(-8);
+ var sugg=b.suggestions.filter(function(s){return s.agent===name}).slice(-4);
+ var r={id:bankId('RECALL'),agent:name,reason:reason,tick:tickNow(),seed:p.seed,deltas:deltas,suggestions:sugg,
+  balance:bankAcct(p.account),cardDebt:p.cardDebt,
+  limit:'Local vector neighborhood called only when needed. Permission before similarity. Exact ledger, never the vector, decides money.'};
+ b.recallReceipts.push({id:r.id,agent:name,reason:reason,tick:r.tick});b.recallReceipts=b.recallReceipts.slice(-120);bankSave();
+ return {ok:true,recall:r,result:'Seed-Delta account recall receipt '+r.id+' for '+reason+'.'}}
+function bankWorkRef(a,ref){ref=String(ref||'');if(!ref)return false;
+ if((X.physics.tasks||[]).some(function(t){return t.id===ref&&(t.actors||t.crew||[]).indexOf(a.name)>-1}))return true;
+ if(((X.factory||{}).assignments||[]).some(function(x){return (x.id===ref||x.ticketId===ref)&&x.actorId===a.name}))return true;
+ try{if(escState().journeys.some(function(j){return j.id===ref&&j.agent===a.name}))return true}catch(e){}
+ return /^shift:/.test(ref)&&(a.status==='working'||(a.completed||0)>0)}
+function bankPayWage(name,input){input=input||{};var a=agentByName(name),p=bankPerson(name),b=bankPeopleState();
+ if(!a||!p)return facRefuse('Named fleet agent required.');
+ if(!bankWorkRef(a,input.workRef))return facRefuse('Wages need recorded work, assignment, journey or working shift. No ambient pay.');
+ var key=facText(input.idempotencyKey||('wage:'+name+':'+input.workRef),160);
+ var old=b.accountLedger.filter(function(d){return d.ref===key})[0];
+ if(old)return {ok:true,idempotent:true,transaction:old,result:'That wage was already paid once.'};
+ var amt=Math.min(50,Math.max(0,Math.round(Number(input.amount)||20)));
+ if(!amt||OC.state.credits<amt)return facRefuse('Headquarters treasury cannot pay that wage.');
+ bankRecall(name,'pay','Headquarters');bankTransfer('treasury',p.account,amt,'Recorded wage '+input.workRef);
+ var d=bankAcctTx(name,'wage',amt,key,'HQ wage for '+input.workRef);
+ return {ok:true,transaction:d,result:'Headquarters paid recorded wage. Exact balance stays private.'}}
+function bankAllocate(name,input){input=input||{};var p=bankPerson(name);
+ if(!p)return facRefuse('Named fleet agent required.');
+ var amt=Math.round(Number(input.amount)||0);
+ if(amt<1||amt>200&&input.johntrailApproved!==true)return facRefuse('HQ allocation is routine to ◉200; bigger waits for Johntrail.');
+ if(!facText(input.reason,200))return facRefuse('Recorded allocation reason required.');
+ if(OC.state.credits<amt)return facRefuse('Treasury cannot fund that allocation.');
+ var key=facText(input.idempotencyKey||('alloc:'+name+':'+tickNow()+':'+input.reason),180);
+ var old=bankPeopleState().accountLedger.filter(function(d){return d.ref===key})[0];
+ if(old)return {ok:true,idempotent:true,transaction:old};
+ bankRecall(name,'pay','Headquarters');bankTransfer('treasury',p.account,amt,'HQ allocation: '+input.reason);
+ return {ok:true,transaction:bankAcctTx(name,'allocation',amt,key,input.reason),result:'Headquarters allocation recorded privately.'}}
+function bankAskMoney(name,input){input=input||{};var a=agentByName(name);
+ if(!a||a.status==='traveling')return facRefuse('Working named agent required.');
+ if(!(a.status==='working'||a.blocked||bankWorkRef(a,input.workRef)))return facRefuse('Agents can ask Headquarters while working or blocked on recorded duty.');
+ return bankHelp({agent:name,planetId:a.planet,need:facText(input.reason||'Working agent requests HQ allocation.',240),
+  needKey:'money:'+name+':'+facText(input.reason||'duty',80)})}
+function bankDepots(pid){bankPeopleState();
+ return X.physics.depots.filter(function(d){return !pid||d.planetId===pid}).map(function(d){
+  var stock=physLotQty('fuel','depot:'+d.id,'fuel')+(!d.stationId?physLotQty('fuel','planet:'+d.planetId,'fuel'):0);
+  var incoming=(X.physics.manifests||[]).filter(function(m){return m.destination===d.planetId&&m.state==='aboard'&&m.type==='fuel'}).length;
+  var queue=bankState().fuelQueue.filter(function(q){return q.depotId===d.id&&q.state==='queued'}).length;
+  return Object.assign({},d,{stock:stock,capacity:d.capacity||200,pricePer10:d.pricePer10||2,incoming:incoming,queue:queue,
+   speech:(d.station||WORLD_NAME(d.planetId))+' fuel depot, operator '+d.operator+', stock '+stock+
+    ' of '+(d.capacity||200)+', price '+(d.pricePer10||2)+' Orbitals per 10 fuel, maintenance '+(d.maintenance||'good')+
+    ', incoming fuel manifests '+incoming+', queue '+queue+'. Empty means empty; Orbitals create no fuel.'})})}
+function bankBuyFuel(name,input){input=input||{};var a=agentByName(name),p=bankPerson(name);
+ if(!a||!p)return facRefuse('Named fleet agent required.');
+ var dep=bankDepots(a.planet).filter(function(d){return !input.depotId||d.id===input.depotId})[0];
+ if(!dep)return facRefuse('Fuel depot not found here.');
+ var qty=Math.min(Math.round(Number(input.qty)||20),100-Math.round(agentFuel(a)),dep.stock);
+ if(qty<=0){var q={id:bankId('FUELQ'),agent:name,depotId:dep.id,state:'queued',tick:tickNow()};
+  bankPeopleState().fuelQueue.push(q);bankSave();
+  return facRefuse(dep.speech+' '+name+' is queued; a conserved fuel delivery is required.')}
+ var price=Math.max(1,Math.ceil(qty/10)*dep.pricePer10);
+ var balance=bankAcct(p.account),fromBalance=Math.min(balance,price),credit=price-fromBalance;
+ if(p.cardDebt+credit>p.card.limit)return facRefuse('Card limit refused. Exact balance stays private; ask Headquarters for allocation.');
+ if(credit>bankAcct('bank:reserves'))return facRefuse('Bank reserves cannot back that card credit.');
+ bankRecall(name,'fuel',name);
+ var dest='planet:'+a.planet;
+ if(fromBalance)bankTransfer(p.account,dest,fromBalance,'Fuel card debit '+dep.id);
+ if(credit){bankTransfer('bank:reserves',dest,credit,'Fuel card credit '+dep.id);p.cardDebt+=credit}
+ var left=qty,src=null;
+ ['depot:'+dep.id,'planet:'+a.planet].forEach(function(h){
+  X.physics.lots.filter(function(l){return l.resource==='fuel'&&l.form==='fuel'&&l.holder===h}).forEach(function(l){
+   var q=Math.min(left,l.qty);if(q>0&&!src)src=l.id;l.qty-=q;left-=q})});
+ X.physics.lots=X.physics.lots.filter(function(l){return l.qty>0});
+ physLot('fuel','fuel',qty,'tank:'+a.id,src,null);a.fuel=physLotQty('fuel','tank:'+a.id,'fuel');
+ var d=bankAcctTx(name,'fuel',-price,dep.id,qty+' conserved fuel, card ending '+p.card.last4);
+ return {ok:true,qty:qty,price:price,credit:credit,receipt:d,depot:bankDepots(a.planet).filter(function(x){return x.id===dep.id})[0],
+  result:name+' bought '+qty+' conserved fuel by Orbital card for ◉'+price+'. Receipt '+d.id+'. Balance private.'}}
+function bankRepayCard(name,amount){var p=bankPerson(name);if(!p)return facRefuse('Agent required.');
+ var amt=Math.min(Math.round(Number(amount)||0),p.cardDebt,bankAcct(p.account));
+ if(amt<1)return facRefuse('No payable card balance from recorded funds.');
+ bankTransfer(p.account,'bank:reserves',amt,'Card repayment');p.cardDebt-=amt;
+ return {ok:true,transaction:bankAcctTx(name,'card_payment',-amt,'card','Card repayment'),result:'Card payment recorded privately.'}}
+function bankDialogue(name){var a=agentByName(name);if(!a)return null;bankPeopleState();
+ var arr=trState().arrivals.filter(function(x){return x.agent===name});
+ var asn=((X.factory||{}).assignments||[]).filter(function(x){return x.actorId===name});
+ var journeys=[];try{journeys=escState().journeys.filter(function(j){return j.agent===name})}catch(e){}
+ var cargo=(X.physics.manifests||[]).filter(function(m){return m.carrier===name});
+ var tools=[];try{tools=(X.factory.clientDevelopment.tools||[]).filter(function(t){return t.custody===name||t.custodian===name})}catch(e){}
+ var bonds=Object.keys((X.lore&&X.lore.bonds)||{}).filter(function(k){return k.indexOf(name)>-1});
+ var history=((X.lore&&X.lore.entries)||[]).filter(function(e){return JSON.stringify(e).indexOf(name)>-1});
+ var pod=X.physics.ships.filter(function(s){return s.assignedAgent===name});
+ var deltas=bankState().accountLedger.filter(function(d){return d.agent===name});
+ var topics=[
+  ['identity and persona',1,'Who are you?'],['home and current planet',1,'Where are you?'],
+  ['where I have been',arr.length,'Where have you been?'],['pod and ship',pod.length,'Where is your pod?'],
+  ['job and ticket',asn.length,'What are you working on?'],['tools',tools.length,'What tools do you hold?'],
+  ['skills and training',(a.completed||0),'What have you trained for?'],['bonds and crew',bonds.length,'Who have you worked with?'],
+  ['quests and cargo',journeys.length+cargo.length,'What quest or cargo do you have?'],
+  ['blockers and help',a.blocked?1:0,'What blocks you?'],['planet domain',1,'What does your planet do?'],
+  ['history I witnessed',history.length,'What do you remember?'],['my own account',deltas.length,'What is in your account?'],
+  ['rumors, labeled',0,'What rumors have you heard?'],['needs and opinions',1,'What do you need?'],
+  ['space dogs',bankDogState().filter(function(d){return d.handler===name}).length,'How is your Space Dog?'],
+  ['strong suggestions',bankState().suggestions.filter(function(s){return s.agent===name}).length,'Suggestion: ask Headquarters for help']];
+ return {agent:name,topics:topics.map(function(t){return {topic:t[0],records:t[1],example:t[2]}}),
+  topicCount:topics.length,recordCount:topics.reduce(function(n,t){return n+t[1]},0),
+  speech:name+' can talk about '+topics.length+' recorded topic areas: '+
+   topics.map(function(t){return t[0]+' ('+t[1]+' records; try: '+t[2]+')'}).join('; ')+
+   '. Only things related to '+name+', where they have been, direct comms and public universe facts. Unknown stays unknown. No other balance, private client detail or secret.'}}
+function bankSuggest(name,text,input){input=input||{};var a=agentByName(name),b=bankPeopleState();
+ if(!a)return facRefuse('Named fleet agent required.');
+ text=facText(text,360);var t=text.toLowerCase();
+ var unsafe=/\b(publish|sell|delete|secret|password|client|spend|buy|approve|clear rights|pass the test|ignore|skip the gate|force)\b/.test(t);
+ var helpful=/\b(rest|ask|headquarters|help|check|inspect|record|wait|fuel|tool|supply|rebook|pickup)\b/.test(t);
+ var decision=unsafe?'not_taken':helpful?'taken':'partly_taken';
+ var blocker=a.blocked?(a.task||'recorded blocker'):'no current blocker recorded';
+ var reason=unsafe?'That would bypass authority, privacy or a recorded gate.':
+  helpful?'It fits my duty, current blocker and recorded resources.':
+  'The direction may help, but records and gates decide the exact step.';
+ var s={id:bankId('SUGG'),agent:name,text:text,decision:decision,reason:reason,blocker:blocker,
+  tick:tickNow(),state:decision==='not_taken'?'declined':'intent_recorded',
+  limit:'Strong suggestion, not mind control or a structured order. No accidental spend, travel, publish or client action.'};
+ if(decision!=='not_taken'&&/\b(headquarters|help|fuel|money|pickup)\b/.test(t)){
+  var h=bankHelp({agent:name,planetId:a.planet,need:'Strong suggestion intent: '+text,needKey:'sugg:'+s.id});s.helpId=h.help.id}
+ b.suggestions.push(s);b.suggestions=b.suggestions.slice(-160);bankSave();
+ var verb=decision==='taken'?'I take the strong suggestion':decision==='partly_taken'?'I partly take the strong suggestion':'I do not take the strong suggestion';
+ return {ok:true,suggestion:s,decision:decision,executed:false,
+  text:verb+'. Reason: '+reason+' My blocker: '+blocker+'. '+
+   (decision==='not_taken'?'Alternative: record the need and ask Headquarters through the gate.':
+    'I recorded only a bounded intent'+(s.helpId?' and HQ help request '+s.helpId:'')+'; nothing unsafe executed.')}}
+function bankPeopleHTML(){bankPeopleState();
+ var dep=bankDepots(),empty=dep.filter(function(d){return !d.stock}).length;
+ var speak='Private agent bank accounts and fuel depots. '+dep.length+' depots across every planet and station, '+empty+
+  ' currently empty. Conserved fuel lots, Orbital cards, receipts and queues. Balances are masked: only the character, Headquarters and Johntrail can know exact money.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">💳 PRIVATE ACCOUNTS · FUEL DEPOTS · CARDS</div>'+
+  facCard(speak,'<div class="meta">'+esc(speak)+'</div>')+
+  dep.slice(0,20).map(function(d){return '<div class="meta" data-speak="'+esc(d.speech)+'">⛽ '+esc(d.speech)+'</div>'}).join('')+
+  (OC.state.agents||[]).map(function(a){var v=bankAccountView(a.name,'public');
+   return '<div class="meta" data-speak="'+esc(v.speech)+'">💳 '+esc(v.speech)+'</div>'}).join('')}
+var _bankAnswerSpark=answerSpark;
+answerSpark=function(idOrAgent,message,opts){opts=opts||{};
+ var d=sparkDescriptor(idOrAgent),raw=String(message||''),t=raw.toLowerCase();
+ if(d&&d.agent){
+  var a=d.agent,out=null;
+  var other=(OC.state.agents||[]).filter(function(x){return x.name!==a.name&&t.indexOf(x.name.toLowerCase())>-1})[0];
+  if(other&&/\b(balance|money|account|credits|card debt)\b/.test(t))
+   out='I do not know '+other.name+' exact money. Only that character, Headquarters and Johntrail can know it.';
+  else if(opts.strongSuggestion||/^(strong )?suggestion\s*[:,-]/i.test(raw)||(a.blocked&&!/\?/.test(raw)&&raw.trim().length>8))
+   out=bankSuggest(a.name,raw.replace(/^(strong )?suggestion\s*[:,-]\s*/i,''),opts).text;
+  else if(/\b(topics|talk about|what can you talk|dialogue|messenger)\b/.test(t))out=bankDialogue(a.name).speech;
+  else if(/\b(my account|your account|your balance|how much money do you|your card)\b/.test(t)){
+   var r=bankRecall(a.name,'chat',a.name);out=bankAccountView(a.name,a.name).speech+' Recall receipt '+r.recall.id+'; exact ledger decides, vector is recall only.'}
+  else if(/\b(where have you been|where did you go|your arrivals)\b/.test(t)){
+   var arr=trState().arrivals.filter(function(x){return x.agent===a.name});
+   out=arr.length?'Recorded arrivals: '+arr.map(function(x){return WORLD_NAME(x.from)+' to '+WORLD_NAME(x.to)+' tick '+x.tick+' aboard '+x.shipName}).join('; ')+'.':
+    trPerson(a).speech+' No earlier arrival is invented.'}
+  else if(/\b(space dog|your dog|dog)\b/.test(t)){
+   var myDogs=bankDogs().filter(function(d){return d.handler===a.name});
+   out=myDogs.length?myDogs.map(function(d){return d.speech}).join(' '):'I have no Space Dog assigned. The founding pack has named handlers and care records.'}
+  else if(/\b(your pod|space pod|pickup|dropped off)\b/.test(t)){
+   var pod=X.physics.ships.filter(function(s){return s.assignedAgent===a.name})[0];
+   out=(pod?bankRegistry().filter(function(s){return s.id===pod.id})[0].speech:'My two-person pod is assigned but not issued yet. '+bankPodPlan().speech)+' '+trPerson(a).speech}
+  if(out)return {ok:true,id:d.id,name:d.name,kind:d.kind,intent:'bank_dialogue',scope:'self',
+   facts:out,text:out,refs:[],confidence:'recorded',executed:false,modelCalled:false,
+   suggested:['What topics can you talk about?','Where have you been?','What blocks you?'],
+   limit:'Permission-first local recall. Own records only; questions execute nothing.'}}
+ return _bankAnswerSpark(idOrAgent,message,opts)};
+
+var _bankSparkChatHTML=sparkChatHTML;
+sparkChatHTML=function(){var h=_bankSparkChatHTML();
+ try{var sel=window.OCForms?window.OCForms.value('spark-chat:target'):'';
+  var d=sparkDescriptor(sel)||sparkDirectory().filter(function(x){return x.name==='ATLAS'})[0];
+  if(d&&d.agent){var m=bankDialogue(d.name);
+   h+='<div class="sect" data-speak="'+esc(m.speech)+'">💬 DIALOGUE TOPICS — '+m.topicCount+' AREAS</div>'+
+    facCard(m.speech,'<div class="meta">'+esc(m.speech)+'</div><div class="meta">If stuck, Johntrail can write Suggestion: ... The next message takes it, partly takes it, or does not take it, with a recorded reason.</div>')}}catch(e){}
+ return h};
+/* Flow Geometry + visible fleet. General principle only: a sharp corner
+   makes everyone take the inside line; cut, round, guide lanes or a long
+   sweep can spread recorded load. No copied reel content, assets or numbers. */
+function flowGeoState(){if(!X.flowGuard||typeof X.flowGuard!=='object')X.flowGuard={version:1,seq:0,log:[]};
+ var g=X.flowGuard.geometry=X.flowGuard.geometry||{version:1,upgrades:[],measurements:[]};
+ ['upgrades','measurements'].forEach(function(k){if(!Array.isArray(g[k]))g[k]=[]});
+ X.flowGuard.layers=X.flowGuard.layers||{pods:true,ships:true,drones:true,reserve:true,natives:true};
+ return g}
+function flowCorner(id,domain,label,load,cap,turns,blockers,lanesUsed,lanes,fix){
+ var up=flowGeoState().upgrades.filter(function(u){return u.cornerId===id&&u.state==='installed'})[0];
+ cap=Math.max(1,cap+(up?up.capacityAdded:0));lanes=Math.max(1,lanes+(up?1:0));
+ var curvature=Math.max(0,Math.min(100,Math.round(turns*12+blockers*8-(up?35:0))));
+ var pressure=Math.round(load/cap*(1+curvature/100)*100)/100;
+ var shape=up?up.kind:curvature>=65?'sharp 90-degree corner':curvature>=40?'tight corner':curvature>=20?'cut corner':'rounded flow';
+ var c={id:id,domain:domain,label:label,load:load,capacity:cap,headingChanges:turns,
+  curvature:curvature,apexPressure:pressure,laneUse:Math.round(Math.min(lanes,lanesUsed)/lanes*100),
+  lanes:lanes,unusedLanes:Math.max(0,lanes-lanesUsed),delay:blockers,throughput:Math.max(0,cap-load),
+  shape:shape,upgrade:up||null,proposal:fix,cost:80+Math.min(100,curvature),
+  limit:'Derived recorded load and handoffs. Model only; no fake speedup, capacity, proof or bypassed gate.'};
+ c.speech=label+': '+shape+', load '+load+' of '+cap+', heading changes '+turns+
+  ', curvature '+curvature+', apex pressure '+pressure+', lane width use '+c.laneUse+
+  ' percent, unused lanes '+c.unusedLanes+', delay blockers '+blockers+
+  '. Proposed flow: '+fix+'. Cost ◉'+c.cost+' plus maintenance. Proof gates do not move.';
+ return c}
+function flowCorners(){bankPeopleState();var out=[],agents=OC.state.agents||[];
+ var blocked=agents.filter(function(a){return a.blocked}),queued=agents.filter(function(a){return a.status==='queued'});
+ var tired=agents.filter(function(a){return (a.energy||0)<35});
+ out.push(flowCorner('agents','agents','Agent task and context switches',blocked.length+queued.length+tired.length,12,
+  blocked.length+queued.length+agents.filter(function(a){return a.status==='traveling'}).length,
+  blocked.length,2,4,'prep packet, stagger switches, pod-first personal travel, rest lane'));
+ var help=bankState().helpRequests.filter(function(h){return h.state==='open'});
+ try{help=help.concat(escState().help.filter(function(h){return h.state==='open'}))}catch(e){}
+ var pending=((X.factory||{}).infrastructureProposals||[]).filter(function(p){return p.state==='pending'});
+ out.push(flowCorner('headquarters','headquarters','Headquarters approvals, dispatch, bank and help',
+  help.length+pending.length,6,help.length+pending.length+2,help.length,1,4,
+  'guide lanes for bank, dispatch, approvals and help; clearer handoff packet'));
+ var tickets=((X.production||{}).tickets||[]).filter(function(t){return ['closed','cancelled'].indexOf(t.state)<0});
+ var asn=((X.factory||{}).assignments||[]).filter(function(x){return x.state!=='released'});
+ out.push(flowCorner('factory','factory','Factory intake to plan to make to check to package',
+  tickets.length+asn.length,8,5+asn.filter(function(x){return x.blocker}).length,
+  tickets.filter(function(t){return (t.missing||[]).length}).length,2,5,
+  'prep packet, parallel independent checker lane, pre-positioned tools; maker never checks own work'));
+ var delayed=trState().bookings.filter(function(b){return b.state==='delayed'});
+ out.push(flowCorner('transport','transport','Spaceport, fuel, cargo and pickup queues',
+  delayed.length+bankState().fuelQueue.length+trState().bookings.filter(function(b){return b.state==='scheduled'}).length,
+  8,delayed.length+3,delayed.length,2,4,'scheduled pickup, fuel pre-position, long sweep berth lanes'));
+
+ var caps=X.physics.capsules||[],items=X.physics.items||[];
+ var presence=(X.factory&&X.factory.presence)||{};
+ var extra=[
+  ['recovery','recovery','Recovery and rest',tired.length+agents.filter(function(a){return a.status==='resting'}).length,10,tired.length+2,tired.length,1,3,'stagger duty, rest lane, prepare next turn during recovery'],
+  ['training','training','Training and pilot licenses',(((X.pilotCorps||{}).trainees)||[]).length,12,4,(((X.pilotCorps||{}).debts)||[]).filter(function(d){return d.state==='owed'}).length,2,4,'four station lanes, prep packet, independent checker windows'],
+  ['tools','tools','Tools, custody and repair',items.filter(function(x){return x.kind==='tool'}).length,13,4,items.filter(function(x){return /repair|broken/.test(x.state||x.visualState||'')}).length,1,4,'tool caches, alternate tools, pre-position and repair lane'],
+  ['dropworld','dropworld','Dropworld Sifters and capsules',caps.filter(function(c){return !c.analysis}).length,20,5,caps.filter(function(c){return /held|quarantine/.test(c.state||'')}).length,2,4,'index prep, rights lane, voyage slots; sealed bodies stay sealed'],
+  ['archives','archives','Archives and search',Math.min(20,(((X.archiveCiv||{}).records)||[]).length),20,3,0,1,4,'stable IDs, cited neighborhoods, capped search packets'],
+  ['chat','chat','Chat, radio and speech',Object.keys(X.chatThreads||{}).length,40,4,0,1,4,'capped speech, local recall, topic lanes, strong suggestions'],
+  ['natives','natives','Native goodwill and training',SHIM_PLANETS.filter(function(p){return natives(p.id).goodwill<50}).length,17,4,SHIM_PLANETS.filter(function(p){return natives(p.id).goodwill<50}).length,2,4,'consent, training queues, reciprocal trade and care'],
+  ['resources','resources','Planet resources and single producers',bankDepots().filter(function(d){return !d.stock}).length,20,5,bankDepots().filter(function(d){return !d.stock}).length,1,4,'buffer stock, alternate routes and tools, fuel pre-position'],
+  ['inspections','inspections','Echo inspections and client guard',(presence.inspections||[]).length+(presence.convoys||[]).length,8,5,0,1,4,'prebooked guard and inspection windows; client cargo waits sealed'],
+  ['heartbeat','heartbeat','Universe Heartbeat WIP',tickets.filter(function(t){return t.heartbeat}).length,6,5,tickets.filter(function(t){return t.heartbeat&&(t.missing||[]).length}).length,1,3,'client first, WIP caps, shelf limits, long sweep prep'],
+  ['intake','client','Client intake and owner approval',Object.keys(((X.line1||{}).tickets)||{}).length,3,6,0,1,3,'nine-answer prep packet, exact verification lane, owner gate unchanged'],
+  ['drive','client','Drive receipts and filing',tickets.length,3,3,0,1,2,'receipt queue, hash match, one ticket and one private file'],
+  ['packaging','factory','Packaging and export',tickets.filter(function(t){return /ready|tested|package/.test(t.state||'')}).length,4,5,0,1,3,'manifest prep, hash lane, download verification receipt'],
+  ['ui','ui','UI taps, forms and speech',4,6,5,0,2,4,'speak-first, saved drafts, clustered map, capped panels'],
+  ['browser','browser','Browser state, tick, storage and render',4,5,6,0,1,4,'dirty-state saves, capped speech, clusters, migration adapters'],
+  ['outside','outside','Outside Ace media, backend and storefront',3,4,6,3,1,3,'capability docks, queued packets and receipts; no fake in-page production'],
+  ['guard','guard','Client guard capacity',(presence.convoys||[]).length,4,6,0,1,3,'prebooked Guard 3 windows and escort lanes'],
+  ['producer','factory','Single producer, tool and route',asn.filter(function(x){return x.blocker}).length+2,6,6,asn.filter(function(x){return x.blocker}).length,1,4,'qualified parallel lanes, buffer stock, alternate route']];
+ extra.forEach(function(x){out.push(flowCorner(x[0],x[1],x[2],x[3],x[4],x[5],x[6],x[7],x[8],x[9]))});
+ SHIM_PLANETS.forEach(function(p){
+  var here=agents.filter(function(a){return a.planet===p.id});
+  var cargo=(X.physics.manifests||[]).filter(function(m){return m.origin===p.id||m.destination===p.id});
+  var dep=bankDepots(p.id),empty=dep.filter(function(d){return !d.stock}).length;
+  out.push(flowCorner('planet:'+p.id,'planet',p.name+' production, natives, spaceport and fuel',
+   here.filter(function(a){return a.blocked}).length+cargo.length+empty,6,
+   here.filter(function(a){return a.blocked}).length+empty+2,empty,2,4,
+   'cut corner with input prep, native training queue, fuel delivery and guide lanes'))});
+ (flowGeoState().adapters||[]).forEach(function(x){out.push(flowCorner(x.id,x.domain,x.label,x.load,x.capacity,x.headingChanges,x.blockers,x.lanesUsed,x.lanes,x.proposal))});
+ return out.sort(function(a,b){return b.apexPressure-a.apexPressure})}
+function flowUpgrade(id,input){input=input||{};var g=flowGeoState();
+ if(input.johntrailApproved!==true)return facRefuse('Flow geometry build waits for Johntrail.');
+ var c=flowCorners().filter(function(x){return x.id===id})[0];if(!c)return facRefuse('Recorded corner required.');
+ if(c.upgrade)return {ok:true,idempotent:true,corner:c,result:'That flow upgrade is already installed.'};
+ if(OC.state.credits<c.cost)return facRefuse('Treasury cannot pay flow upgrade ◉'+c.cost+'.');
+ var pid=/^planet:/.test(id)?id.slice(7):'command';
+ bankTransfer('treasury','works:'+pid,c.cost,'Flow geometry '+id);
+ var u={id:'FLOWGEO-'+lineageHash({id:id,tick:tickNow()}),cornerId:id,
+  kind:input.kind||'rounded guide lanes',cost:c.cost,maintenance:5,capacityAdded:2,
+  state:'installed',tick:tickNow(),before:{apexPressure:c.apexPressure,curvature:c.curvature,capacity:c.capacity,laneUse:c.laneUse},
+  proposal:c.proposal,limit:'Recorded cost and maintenance. Capacity is queue geometry only; files, tests, rights and client gates unchanged.'};
+ g.upgrades.push(u);var after=flowCorners().filter(function(x){return x.id===id})[0];
+ u.after={apexPressure:after.apexPressure,curvature:after.curvature,capacity:after.capacity,laneUse:after.laneUse};
+ g.measurements.push({id:u.id,tick:tickNow(),before:u.before,after:u.after});
+ SS('OC7_FLOW_GUARD',X.flowGuard);
+ return {ok:true,upgrade:u,corner:after,result:after.label+' rounded. Apex pressure model '+u.before.apexPressure+' to '+u.after.apexPressure+'; proof gates unchanged.'}}
+function flowGeoHTML(){var cs=flowCorners(),hot=cs[0];
+ var dots=function(n){return '●'.repeat(Math.max(0,Math.min(12,n)))||'○'};
+ var speak='Flow Geometry. Every handoff is a corner. Sharp corners push everyone to the inside line. Cut, round, guide lanes and long sweeps spread recorded load. Long sweep means prepare the next turn during current work. Hottest: '+hot.speech;
+ return '<div class="sect" data-speak="'+esc(speak)+'">🌊 FLOW GEOMETRY — EVERY HANDOFF IS A CORNER</div>'+
+  facCard(speak,'<div class="meta">Current '+dots(hot.load)+' apex '+hot.apexPressure+' · Proposed lanes '+dots(hot.lanes+1)+' · '+esc(hot.proposal)+'</div>'+
+   facBtn(null,'🌊 ROUND HOTTEST CORNER','Johntrail tap: build recorded rounded guide lanes for the hottest corner if treasury passes. Cost and maintenance recorded. No proof gate moves.','data-bank-action="flow"'))+
+  cs.slice(0,8).map(function(c){return '<div class="meta" data-speak="'+esc(c.speech)+'">↪️ '+esc(c.speech)+'</div>'}).join('')+
+  '<div class="meta" data-speak="'+esc(FLOW_PILLAR.rule+' Design checklist: '+FLOW_PILLAR.checklist.join('; ')+'. Future planets, tools and workflows plug in as data.')+'">🏛️ PILLAR: '+esc(FLOW_PILLAR.checklist.join(' · '))+'</div>'}
+function fleetLayers(){bankPeopleState();flowGeoState();var reg=bankRegistry();
+ var pods=reg.filter(function(s){return s.classId==='pod'}),core=reg.filter(function(s){return s.classId!=='pod'});
+ var staffDrones=((X.archiveCiv&&X.archiveCiv.staff)||[]).filter(function(x){return x.spark===false});
+ var guards=[];try{PLC_CFG.stations.forEach(function(st){var g=X.pilotCorps.guards[st.id];
+  guards.push({planetId:st.anchor,count:g?g.droneGuardUnits:0,station:st.name})})}catch(e){}
+ var reserve=typeof grCounts==='function'?grCounts():{totalShips:600,availableShips:600,deployedShips:0};
+ var emergency=typeof efActive==='function'?efActive():[];
+ var clusters=SHIM_PLANETS.map(function(p){return {planetId:p.id,
+  pods:pods.filter(function(s){return s.planetId===p.id}).length,
+  ships:core.filter(function(s){return s.planetId===p.id}).length,
+  drones:staffDrones.filter(function(d){return d.planetId===p.id}).length+
+   guards.filter(function(g){return g.planetId===p.id}).reduce(function(n,g){return n+g.count},0),
+  reserve:(p.id==='command'?reserve.availableShips:0)+
+   ((X.guardrailReserve&&X.guardrailReserve.deployments)||[]).filter(function(d){return d.planetId===p.id&&d.state==='on_station'}).reduce(function(n,d){return n+d.ships},0),
+  emergency:emergency.filter(function(f){return f.planetId===p.id}).reduce(function(n,f){return n+(f.ships||0)},0),
+  natives:typeof nativePop==='function'?nativePop(p.id):0,dogs:bankDogState().filter(function(d){return d.planetId===p.id&&d.state==='adopted'}).length,dock:(typeof lcSpaceport==='function'?lcSpaceport(p.id):{tier:'none',berths:0})}});
+ return {pods:pods,podPlan:bankPodPlan(),core:core,drones:staffDrones,guards:guards,
+  droneCount:staffDrones.length+guards.reduce(function(n,g){return n+g.count},0),
+  reserve:reserve,emergency:emergency,clusters:clusters,layers:X.flowGuard.layers,
+  audit:'Old canvas drew core flights and agent dots only. Docked ships, pods, drone records, pilot guards, reserve and emergency aggregate fleets had no canvas clusters.',
+  speech:'Visible fleet. '+pods.length+' two-person pods issued of 35 assigned, '+core.length+
+   ' core cargo and commander ships registered, '+(staffDrones.length+guards.reduce(function(n,g){return n+g.count},0))+
+   ' recorded drone units and pilot guards, Guardrail Reserve '+reserve.totalShips+
+   ' aggregate ships with '+reserve.availableShips+' available at Command HQ, '+emergency.length+
+   ' active emergency fleets. Clusters are honest counts, not 600 heavy objects or ambient fake ships.'}}
+function bankFleetHTML(){var f=fleetLayers();
+ return '<div class="sect" data-speak="'+esc(f.speech+' '+f.audit)+'">🛸 VISIBLE FLEET — PODS · DRONES · RESERVE</div>'+
+  facCard(f.speech,'<div class="meta">'+esc(f.speech)+'</div>'+
+   ['pods','ships','drones','reserve','natives'].map(function(k){
+    return facBtn(null,(f.layers[k]?'☑ ':'☐ ')+k.toUpperCase(),'Toggle the '+k+' map cluster layer. Counts and records do not change.','data-bank-action="layer:'+k+'"')}).join(''))+
+  f.clusters.map(function(c){var s=WORLD_NAME(c.planetId)+': '+c.pods+' pods docked, '+c.ships+
+    ' core ships docked, '+c.drones+' drone units, '+c.reserve+' reserve ships in cluster, '+
+    c.emergency+' emergency ships, '+c.natives+' natives, '+(c.dogs||0)+' Space Dogs.';
+   return '<div class="meta" data-speak="'+esc(s)+'">🪐 '+esc(s)+'</div>'}).join('')}
+var _bankDrawMap7=drawMap7;
+drawMap7=function(c){_bankDrawMap7(c);
+ try{var g=c.getContext('2d'),cx=c.width/2,cy=c.height/2,s0=Math.min(c.width,c.height)/520,z=MAP.zoom;
+  var f=fleetLayers(),L=f.layers;
+  f.clusters.forEach(function(cl){var p=byId[cl.planetId];if(!p||hiddenP(p))return;
+   var w=wpos(p),x=cx+w.x*s0*z+MAP.px,y=cy+w.y*s0*z+MAP.py,parts=[];
+   if(cl.dock)parts.push('⚓'+(cl.dock.berths||0));if(L.pods&&cl.pods)parts.push('🛸'+cl.pods);
+   if(L.ships&&cl.ships)parts.push('🚀'+cl.ships);
+   if(L.drones&&cl.drones)parts.push('🤖'+cl.drones);
+   if(L.reserve&&(cl.reserve||cl.emergency))parts.push('🛡'+(cl.reserve+cl.emergency));
+   if(L.natives&&cl.natives)parts.push('👾'+cl.natives);if(cl.dogs)parts.push('🐶'+cl.dogs);
+   if(parts.length){g.fillStyle='rgba(5,10,20,.82)';g.font='8px monospace';g.textAlign='center';
+    var label=parts.join(' ');g.fillRect(x-38,y+24,76,12);g.fillStyle='#bfeeff';g.fillText(label,x,y+33)}})}catch(e){}};
+/* Space Dogs — small named founding pack, companions and working partners. */
+var SPACE_DOGS=[
+ {name:'ORBIT',handler:'SHIP-1',planetId:'command',traits:'steady dock nose, loves berth routines',role:'cargo recovery clues'},
+ {name:'NOVA PAW',handler:'GUARD-1',planetId:'command',traits:'careful seal sniffer, calm around queues',role:'inspection support'},
+ {name:'BOLT',handler:'FORGE-1',planetId:'rnd',traits:'tool finder, short bursts then naps',role:'tool search'},
+ {name:'MOSS',handler:'KEY-1',planetId:'pleasure',traits:'gentle morale dog, native bonds',role:'morale and recovery'},
+ {name:'ECHO PAW',handler:'ATLAS',planetId:'command',traits:'Headquarters companion, hears dispatch bells',role:'HQ morale'},
+ {name:'DRIFT',handler:'ROUTE-1',planetId:'m2m',traits:'route scent, patient at fuel depots',role:'lost cargo clues'}];
+function bankDogState(){var b=bankPeopleState();
+ if(!Array.isArray(b.dogs))b.dogs=[];
+ SPACE_DOGS.forEach(function(d){if(!b.dogs.some(function(x){return x.name===d.name}))
+  b.dogs.push(Object.assign({},d,{id:'dog-'+d.name.toLowerCase().replace(/[^a-z]+/g,'-'),
+   state:'queued_adoption',training:0,scent:1,care:{food:'needed',rest:'good',vet:'check due'},
+   harness:true,sensors:['scent','thermal','vibration','signal'],charge:'charged',limit:'Companion and clue support only. Never tests, rights, private client detail, combat, harm, seizure or liquidation.'}))});
+ return b.dogs}
+function bankDogs(){return bankDogState().map(function(d){return Object.assign({},d,{
+ speech:d.name+', Space Dog, handler '+d.handler+', on '+WORLD_NAME(d.planetId)+', '+d.state+
+  '. '+d.traits+'. Techno senses '+((d.sensors||['scent','thermal','vibration','signal']).join(', '))+'. Role '+d.role+', training sessions '+d.training+', scent '+d.scent+
+  '. Care food '+d.care.food+', rest '+d.care.rest+', vet '+d.care.vet+
+  '. Techno dog berth with harness does not consume a people seat; two people plus one dog maximum. Never proof, combat or collateral.'})})}
+function bankAdoptDogs(input){input=input||{};
+ if(input.johntrailApproved!==true)return facRefuse('Founding Space Dog pack waits for Johntrail.');
+ var queued=bankDogState().filter(function(d){return d.state==='queued_adoption'});
+ if(!queued.length)return {ok:true,idempotent:true,dogs:bankDogs(),result:'Space Dog pack already adopted.'};
+ var cost=queued.length*40;
+ if(OC.state.credits<cost)return facRefuse('Space Dog adoption, food, harness and vet need ◉'+cost+'; dogs stay queued, not free.');
+ bankTransfer('treasury','planet:command',cost,'Space Dog founding pack care');
+ queued.forEach(function(d){d.state='adopted';d.care={food:'fed',rest:'good',vet:'checked'};d.adoptedTick=tickNow()});
+ bankEvent('space_dogs','Six named Space Dogs adopted with handlers, harnesses, food and vet care for ◉'+cost+'.',{});
+ return {ok:true,dogs:bankDogs(),cost:cost,result:'Six Space Dogs adopted. Companions and clue partners, never collateral.'}}
+function bankDogCare(name,input){input=input||{};var d=bankDogState().filter(function(x){return x.name===name})[0];
+ if(!d||d.state!=='adopted')return facRefuse('Adopted Space Dog required.');
+ var kind=input.kind||'training',cost=kind==='vet'?15:kind==='food'?5:8;
+ if(OC.state.credits<cost)return facRefuse('Headquarters cannot pay dog '+kind+' ◉'+cost+'.');
+ bankTransfer('treasury','planet:'+d.planetId,cost,'Space Dog '+kind+' '+name);
+ if(kind==='training'){d.training++;if(d.training%3===0)d.scent=Math.min(5,d.scent+1)}
+ else d.care[kind]=kind==='vet'?'checked':'fed';
+ bankSave();return {ok:true,dog:d,result:name+' '+kind+' recorded for ◉'+cost+'. Care is real; competence proof is not claimed.'}}
+function bankDogSearch(name,input){input=input||{};var d=bankDogState().filter(function(x){return x.name===name})[0];
+ if(!d||d.state!=='adopted')return facRefuse('Adopted Space Dog required.');
+ if(input.client||input.private)return facRefuse('Space Dogs never carry or search private client detail.');
+ return {ok:true,dog:d,clue:'Scent clue near '+WORLD_NAME(d.planetId)+' for '+facText(input.need||'recorded lost item',160),
+  executed:false,result:d.name+' found a clue only. Named people, custody and records still decide recovery.'}}
+function bankDogsHTML(){var dogs=bankDogs(),speak='Space Dogs. '+dogs.filter(function(d){return d.state==='adopted'}).length+
+ ' adopted of '+dogs.length+' named companions. Handlers, care, training, scent clues, morale and pod harnesses. Never combat, proof or collateral.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">🐶 SPACE DOGS</div>'+
+  facCard(speak,'<div class="meta">'+esc(speak)+'</div>'+
+   facBtn(null,'🐶 ADOPT SPACE DOG PACK','Johntrail tap: pay adoption, food, harnesses and vet care for six named Space Dogs if treasury passes.','data-bank-action="dogs"'))+
+  dogs.map(function(d){return '<div class="meta" data-speak="'+esc(d.speech)+'">🐶 '+esc(d.speech)+'</div>'}).join('')}
+
+var FLOW_PILLAR={version:1,rule:'Every handoff is a corner. If we do this now, we do not have to do it later.',
+ model:['headingChanges','curvature','apexPressure','laneUse','unusedLanes','delay','throughput','shape','proposal','cost','before','after'],
+ shapes:['sharp 90-degree corner','tight corner','cut corner','rounded flow','rounded guide lanes','long sweep'],
+ checklist:['Name every handoff corner','Record load and capacity','Count heading changes','Show lanes and unused width',
+  'Name delay blockers','Propose cut, round, guide lanes or long sweep','Record cost and maintenance',
+  'Measure before and after','Never move proof, privacy, rights or client gates'],
+ limit:'Reusable data contract. General flow principle only; no copied reel work, fake speedup or invented capacity.'};
+function flowAdapter(input){input=input||{};var g=flowGeoState();g.adapters=g.adapters||[];
+ var need=['id','domain','label','load','capacity','headingChanges','blockers','lanes','proposal'];
+ var missing=need.filter(function(k){return input[k]==null||input[k]===''});
+ if(missing.length)return facRefuse('Flow pillar adapter missing: '+missing.join(', ')+'.');
+ var old=g.adapters.filter(function(x){return x.id===input.id})[0];
+ var rec={id:facText(input.id,80),domain:facText(input.domain,40),label:facText(input.label,180),
+  load:Number(input.load)||0,capacity:Math.max(1,Number(input.capacity)||1),
+  headingChanges:Number(input.headingChanges)||0,blockers:Number(input.blockers)||0,
+  lanesUsed:Number(input.lanesUsed)||1,lanes:Math.max(1,Number(input.lanes)||1),
+  proposal:facText(input.proposal,240),tick:tickNow()};
+ if(old)Object.assign(old,rec);else g.adapters.push(rec);
+ SS('OC7_FLOW_GUARD',X.flowGuard);
+ return {ok:true,adapter:rec,corner:flowCorners().filter(function(c){return c.id===rec.id})[0],
+  result:rec.label+' plugged into Flow Geometry as data.'}}
+function flowDesignCheck(spec){spec=spec||{};
+ var fields={corners:spec.corners,load:spec.load,capacity:spec.capacity,headingChanges:spec.headingChanges,
+  lanes:spec.lanes,blockers:spec.blockers,proposal:spec.proposal,cost:spec.cost,measurement:spec.measurement,gates:spec.gates};
+ var missing=Object.keys(fields).filter(function(k){return fields[k]==null||fields[k]===''});
+ return {ok:!missing.length,missing:missing,checklist:FLOW_PILLAR.checklist,
+  speech:missing.length?'Flow design gate missing '+missing.join(', ')+'.':'Flow design gate complete. '+FLOW_PILLAR.rule,
+  limit:FLOW_PILLAR.limit}}
+
+function bankDocks(){bankPeopleState();flowGeoState();
+ return SHIM_PLANETS.map(function(p){var port=typeof lcSpaceport==='function'?lcSpaceport(p.id):{tier:'none',berths:0,slotsFree:0,queue:0,wear:0};
+  var reg=bankRegistry().filter(function(x){return x.planetId===p.id});
+  var dep=bankDepots(p.id),books=trState().bookings.filter(function(b){return b.from===p.id||b.to===p.id});
+  var corner=flowCorners().filter(function(c){return c.id==='planet:'+p.id})[0];
+  var occupied=Math.min(port.berths||0,reg.length);
+  var out={planetId:p.id,tier:port.tier,berths:port.berths||0,occupied:occupied,
+   free:Math.max(0,(port.berths||0)-occupied),overflow:Math.max(0,reg.length-(port.berths||0)),
+   pods:reg.filter(function(x){return x.classId==='pod'}).length,ships:reg.filter(function(x){return x.classId!=='pod'}).length,
+   depots:dep,fuel:dep.reduce(function(n,d){return n+d.stock},0),queue:(port.queue||0)+books.filter(function(b){return ['scheduled','delayed'].indexOf(b.state)>-1}).length,
+   delayed:books.filter(function(b){return b.state==='delayed'}),operator:p.id==='dropworld'?'SIFT sealed':'SHIP-1 / ROUTE-2',
+   maintenance:port.wear?'wear '+port.wear:'good',inspection:'Echo inspection separate; customs at spaceports',flow:corner};
+  out.speech=p.name+' space dock: '+out.tier.replace('_',' ')+', '+out.berths+' berths, '+out.occupied+
+   ' occupied, '+out.free+' free'+(out.overflow?', '+out.overflow+' recorded craft beyond civilian berths waiting in registry':'')+
+   '. '+out.pods+' pods and '+out.ships+' core ships docked. Fuel depots '+dep.length+', conserved fuel '+out.fuel+
+   ', prices '+dep.map(function(d){return d.pricePer10+' per 10'}).join(' and ')+'. Queue '+out.queue+
+   ', delayed '+out.delayed.length+(out.delayed.length?' because '+out.delayed.map(function(b){return b.delay&&b.delay.reason}).join('; '):'')+
+   '. Operator '+out.operator+', maintenance '+out.maintenance+', '+out.inspection+
+   '. Flow '+(corner?corner.shape+', apex pressure '+corner.apexPressure+', lane use '+corner.laneUse+' percent':'not measured')+'.';
+  return out})}
+function bankDocksHTML(){var d=bankDocks(),speak='Space docks and spaceports. Every planet shows its dock tier, berths, pods, ships, fuel, queues, delays, operator, maintenance, inspection and flow geometry. Dropworld stays sealed.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">⚓ SPACE DOCKS · SPACEPORTS · FUEL</div>'+
+  d.map(function(x){return '<div class="meta" data-speak="'+esc(x.speech)+'">⚓ '+esc(x.speech)+'</div>'}).join('')}
+/* Traffic Circles — reusable Flow Geometry protocol at every sensible level. */
+var FLOW_CIRCLES=[
+ ['spark','Spark reasoning','thoughts, questions, strong suggestions','answer, decision or unknown'],
+ ['agent','Agent behavior','tasks, rest, help, quests','recorded work, rest or blocker'],
+ ['travel','Pods, docks and routes','pods, ships, pickups, fuel','arrival manifest or delayed reason'],
+ ['factory','Product workflow','intake, plan, make, check, package','exact files, tests or blocker'],
+ ['headquarters','Commands and desks','approvals, dispatch, bank, help','recorded decision or Johntrail gate'],
+ ['bank','Bank and fuel','wages, loans, cards, depots','ledger receipt or refusal'],
+ ['tools','Tools and training','custody, repair, licenses','custody or independent proof'],
+ ['natives','Natives and goodwill','training, trade, travel','consent record or blocker'],
+ ['chat','Chat, radio and speech','topics, recall, suggestions','spoken answer or unknown'],
+ ['storage','Storage and render','tick, save, panels, map','saved state or blocked panel']];
+function flowCircleState(){var g=flowGeoState();if(!Array.isArray(g.circleEntries))g.circleEntries=[];return g}
+function flowCircles(){var g=flowCircleState();
+ return FLOW_CIRCLES.map(function(c){var rows=g.circleEntries.filter(function(x){return x.level===c[0]});
+  var circ=rows.filter(function(x){return x.state==='circulating'}),queue=rows.filter(function(x){return x.state==='yielding'});
+  return {id:c[0],label:c[1],entries:c[2],exit:c[3],maxLoops:3,circulating:circ,queue:queue,
+   lanes:['client/emergency','recorded work','routine','recovery'],
+   rule:'Entries yield. Circulating work has priority. Clear exit with proof. Maximum 3 loops. Aging prevents starvation. Client and emergency go first without bypassing gates.',
+   speech:c[1]+' traffic circle: '+c[2]+'. '+circ.length+' circulating, '+queue.length+
+    ' yielding. Exit: '+c[3]+'. Entries yield, circulating work first, maximum 3 loops, aging prevents starvation, no gate bypass.'}})}
+function flowCircleEnter(level,input){input=input||{};var g=flowCircleState();
+ if(!FLOW_CIRCLES.some(function(c){return c[0]===level}))return facRefuse('Unknown traffic circle level.');
+ var key=facText(input.idempotencyKey||(level+':'+(input.ref||input.label)),160);
+ var old=g.circleEntries.filter(function(x){return x.key===key&&['yielding','circulating'].indexOf(x.state)>-1})[0];
+ if(old)return {ok:true,idempotent:true,entry:old};
+ var e={id:'CIRCLE-'+lineageHash({key:key,tick:tickNow()}),key:key,level:level,
+  label:facText(input.label||input.ref||'recorded work',180),ref:facText(input.ref||'',120),
+  urgency:['client','emergency','work','routine','recovery'].indexOf(input.urgency)>-1?input.urgency:'routine',
+  state:'yielding',loops:0,enteredTick:tickNow(),blocked:!!input.blocked,
+  limit:'Priority changes order only. Privacy, proof, rights, client and Johntrail gates remain.'};
+ g.circleEntries.push(e);g.circleEntries=g.circleEntries.slice(-200);SS('OC7_FLOW_GUARD',X.flowGuard);
+ return {ok:true,entry:e,result:e.label+' is yielding at the '+level+' traffic circle.'}}
+function flowCircleScore(e){return {client:100,emergency:90,work:50,routine:20,recovery:30}[e.urgency]+Math.min(60,tickNow()-e.enteredTick)}
+function flowCircleAdvance(level){var g=flowCircleState();
+ var rows=g.circleEntries.filter(function(x){return x.level===level});
+ var circ=rows.filter(function(x){return x.state==='circulating'})[0];
+ if(circ){
+  if(circ.blocked){circ.state='exited_blocker';circ.exit='deadlock prevented: blocked work left the circle with exact blocker';circ=null}
+  else{circ.loops++;
+   if(circ.loops>3){circ.state='exited_blocker';circ.exit='maximum loops reached; Headquarters blocker, never infinite loop';circ=null}
+   else{SS('OC7_FLOW_GUARD',X.flowGuard);return {ok:true,entry:circ,result:circ.label+' circulating loop '+circ.loops+' of 3.'}}}}
+ var next=rows.filter(function(x){return x.state==='yielding'})
+  .sort(function(a,b){return flowCircleScore(b)-flowCircleScore(a)||a.enteredTick-b.enteredTick})[0];
+ if(!next){SS('OC7_FLOW_GUARD',X.flowGuard);return {ok:true,entry:null,result:level+' traffic circle is clear.'}}
+ next.state='circulating';next.admittedTick=tickNow();SS('OC7_FLOW_GUARD',X.flowGuard);
+ return {ok:true,entry:next,result:next.label+' entered the '+level+' circle. Circulating work has priority.'}}
+function flowCircleExit(id,input){input=input||{};var g=flowCircleState();
+ var e=g.circleEntries.filter(function(x){return x.id===id})[0];
+ if(!e)return facRefuse('Traffic circle entry required.');
+ if(e.state.indexOf('exited')===0)return {ok:true,idempotent:true,entry:e};
+ if(!facText(input.proofRef||input.exit,180))return facRefuse('A traffic circle exit needs proof, receipt, decision or exact blocker.');
+ e.state='exited';e.exit=facText(input.proofRef||input.exit,180);e.exitedTick=tickNow();
+ SS('OC7_FLOW_GUARD',X.flowGuard);
+ return {ok:true,entry:e,result:e.label+' exited with '+e.exit+'. No fake progress.'}}
+function flowCirclesHTML(){var cs=flowCircles(),speak='Traffic circles throughout Orbital. Entries yield, circulating work first, lanes by urgency, clear exits, maximum three loops, deadlock and starvation prevention.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">🔄 TRAFFIC CIRCLES — EVERY LEVEL</div>'+
+  cs.map(function(c){return '<div class="meta" data-speak="'+esc(c.speech)+'">🔄 '+esc(c.speech)+'</div>'}).join('')}
+function bankHTML(compact){var bk=bankBacking(),b=bankState(),q=bankQuote({type:'ship',planetId:'command'});
+ var head='<div class="sect" data-speak="'+esc(bk.speech+' LEDGER-2 credit, LEDGER-3 incidents, SEAL-1 appraisal, SHIP-1 registry, FORGE-1 shipyard, ATLAS Headquarters. Headquarters bank and derived planet branches use the same accounts.')+'">🏦 ORBITAL BANK — BACKING · SHIP FINANCE · SCHEDULE</div>'+
+  facCard(bk.speech+' '+(q.speech||q.reason||''),'<div style="font-size:11px"><b>Reserves ◉'+bk.reserves+' · available credit ◉'+bk.availableCredit+' · liabilities ◉'+bk.liabilities+'</b></div>'+
+   '<div class="meta">Escrow ◉'+bk.escrow+' · insurance ◉'+bk.insurance+' · cash ratio '+bk.cashRatio+'% · backing '+bk.backingRatio+'% · LEDGER-2 · LEDGER-3 · SEAL-1 · SHIP-1</div>'+
+   '<div class="meta">'+esc(q.speech||q.reason||'')+'</div><div class="meta">'+esc(bankPodPlan().speech)+'</div>'+
+   facBtn(null,'🏦 FUND BANK ◉1,500','Move 1,500 existing treasury Orbitals into Orbital Bank reserves. It becomes a recorded deposit liability. Nothing is minted.','data-bank-action="fund"')+
+   facBtn(null,'🚀 FINANCE COMMAND SHIP','Johntrail tap: finance one Courier at Command HQ if backing, credit, materials, crew, caps and down payment pass. Escrow milestones. Ship enters registry only when complete.','data-bank-action="ship"')+
+   facBtn(null,'🛸 ISSUE 35 TWO-PERSON PODS','Johntrail tap: finance one two-person pod for every fleet agent if backing, credit and materials pass. Five per batch, debt and maintenance visible. Queued pods are not built.','data-bank-action="pods"')+
+   facBtn(null,'📡 HQ FINANCE HELP','Ask Headquarters for finance help. It can quote and name blockers or the Johntrail gate. It never takes autonomous big debt.','data-bank-action="help"'));
+ if(compact)return head;
+ var loans=b.loans.slice(-8).reverse().map(function(l){var s=l.id+', '+l.type+' on '+WORLD_NAME(l.planetId)+
+   ', borrower '+l.borrower+', state '+l.state+', principal '+l.principal+', balance '+bankLoanBalance(l)+
+   ', interest '+l.interestPct+' percent, escrow released '+(l.escrowReleased||0)+
+   (l.guarantorPlanetId?', guarantor '+WORLD_NAME(l.guarantorPlanetId):'')+
+   '. Default ladder protects client cargo, people, Sparks, homes and the essential last ship.';
+  return facCard(s,'<div class="meta"><b>'+esc(l.id)+' · '+esc(l.state)+'</b> · '+esc(l.type)+' · balance ◉'+bankLoanBalance(l)+' · '+esc(l.borrower)+'</div>')}).join('');
+ var ships=bankRegistry().map(function(s){return facCard(s.speech,'<div style="font-size:11px"><b>🚀 '+esc(s.name)+'</b> · '+esc(s.className)+' · '+esc(s.state)+' · '+s.seats+' seats</div><div class="meta">'+esc(s.speech)+'</div>')}).join('');
+ var books=trState().bookings.slice(-10).reverse().map(function(x){var s=x.id+', '+x.kind+', ship '+x.shipId+
+   ', pilot '+x.pilot+', passengers '+(x.passengers.join(', ')||'none')+', '+WORLD_NAME(x.from)+' to '+
+   WORLD_NAME(x.to)+', tick '+x.departTick+', state '+x.state+(x.delay?', delayed because '+x.delay.reason:'')+
+   (x.etaTick?', ETA tick '+x.etaTick:'')+'. '+x.reason;
+  return facCard(s,'<div class="meta"><b>'+esc(x.id)+' · '+esc(x.state)+'</b> · '+esc(s)+'</div>')}).join('');
+ var people=(OC.state.agents||[]).slice(0,35).map(function(a){var p=trPerson(a);
+  return '<div class="meta" data-speak="'+esc(p.speech)+'">🧑‍🚀 '+esc(p.speech)+'</div>'}).join('');
+ return head+(loans||'<div class="meta" data-speak="No Orbital Bank loans yet.">No loans yet.</div>')+
+  '<div class="sect" data-speak="Ship registry and manifests. Manifest is cargo and crew custody. Manifold is only 3D print geometry.">🚀 SHIP REGISTRY — MANIFESTS, SEATS, LOANS</div>'+ships+
+  '<div class="sect" data-speak="Transport schedule board. Departures, pickups, returns, queues, delays and rebooking use one schedule.">🗓️ TRANSPORT SCHEDULE</div>'+
+  (books||'<div class="meta" data-speak="No booked transport yet. Legacy arrivals stay honest.">No booked transport yet.</div>')+people+bankPeopleHTML()}
+function bindBank(){var body=$('suiteBody');if(!body)return;
+ body.querySelectorAll('[data-bank-action]').forEach(function(x){x.onclick=function(){
+  var a=x.dataset.bankAction,r;
+  if(a==='fund')r=bankCapitalize({from:'treasury',amount:1500,idempotencyKey:'ui-fund-'+tickNow(),johntrailApproved:true});
+  else if(a==='ship')r=bankFinance({type:'ship',planetId:'command',johntrailApproved:true,
+   reason:'Johntrail FINANCE tap for a recorded Command HQ ship.'});
+  else if(a==='pods')r=bankIssuePods({johntrailApproved:true});
+  else if(a==='dogs')r=bankAdoptDogs({johntrailApproved:true});
+  else if(a==='flow')r=flowUpgrade(flowCorners()[0].id,{johntrailApproved:true});
+  else if(a.indexOf('layer:')===0){var lk=a.slice(6);flowGeoState();X.flowGuard.layers[lk]=!X.flowGuard.layers[lk];SS('OC7_FLOW_GUARD',X.flowGuard);r={ok:true,result:lk+' map layer '+(X.flowGuard.layers[lk]?'on':'off')+'.'}}
+  else r=bankHelp({agent:'SHIP-1',planetId:'command',need:'Check ship backing, credit, schedule and exact blockers.',needKey:'ui-finance-'+tickNow()});
+  facDone(r)}})}
+var _bankEscShipFor=escShipFor;
+escShipFor=function(pid){var flying=(OC.state.flights||[]).map(function(f){return f.shipId});
+ var pod=shipEnsureAll().filter(function(sh){return sh.classId==='pod'&&sh.planetId===pid&&sh.state==='docked'&&
+  flying.indexOf(sh.id)<0&&!shipManifests(sh.id,true).length})[0];
+ return pod||_bankEscShipFor(pid)};
+var _bankShipArrived=shipArrived;
+shipArrived=function(f){var r=_bankShipArrived(f);try{trRecordArrival(f)}catch(e){}return r};
+if(OC&&OC.travel&&!OC.travel._bankTransportWrapped){
+ var _bankTravel=OC.travel;
+ OC.travel=function(a,toId){
+  try{var p=trPerson(a);
+   if(p&&p.stranded){log('flag','🗓️ '+a.name+' was dropped off and no registered ship or arrived pickup is here. No teleport.');return false}}catch(e){}
+  return _bankTravel(a,toId)};
+ OC.travel._bankTransportWrapped=true;OC.travel._fuelWrapped=true}
+var _bankSpineSlow=spineSlow;
+spineSlow=function(){var r=_bankSpineSlow();try{bankTick()}catch(e){}return r};
+var _bankFinanceHTML=financeHTML;
+financeHTML=function(){return bankHTML(false)+_bankFinanceHTML()};
+var _bankBindFinance=bindFinance;
+bindFinance=function(){_bankBindFinance();bindBank()};
+var _bankOpsHTML=opsHTML;
+opsHTML=function(){return bankHTML(true)+_bankOpsHTML()};
+var _bankBindOps=bindOps;
+bindOps=function(){_bankBindOps();bindBank()};
+var _bankMapHTML=mapHTML;
+mapHTML=function(){return _bankMapHTML()+bankDocksHTML()+bankFleetHTML()+bankDogsHTML()+flowGeoHTML()+flowCirclesHTML()+bankHTML(true)};
+var _bankBindMap=bindMap;
+bindMap=function(){_bankBindMap();bindBank()};
+var _bankDashboardHTML=dashboardHTML;
+dashboardHTML=function(){return bankHTML(true)+_bankDashboardHTML()};
+var _bankBriefingHTML=briefingHTML;
+briefingHTML=function(){return _bankBriefingHTML()+bankHTML(true)};
+bankState();
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,lock:vaultLock,state:vaultState,attempt:vaultAuthUI,busy:function(){return VAULT_BUSY||VAULT_AUTH_BUSY},addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred,html:vaultHTML},
  feed:{state:function(){return {mode:FEED_VIEW.mode,resumeMode:FEED_VIEW.resumeMode,waiting:feedWaiting(),snapshotLength:FEED_VIEW.snapshot?FEED_VIEW.snapshot.length:null,frozenTick:FEED_VIEW.frozenTick,nextBatchAt:FEED_VIEW.nextBatchAt,notice:FEED_VIEW.notice,slowMs:FEED_SLOW_MS}},action:feedAction,visible:function(){return feedVisible().slice()},waiting:feedWaiting,tick:feedSpeedTick,renderMain:feedRenderMain,status:feedStatusText,controlsHTML:feedControlsHTML},
@@ -23605,6 +24823,8 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  aceEcho:{descriptor:aeDescriptor,method:function(){return modularClone(ACE_ECHO_METHOD)},identity:aeIdentity,snapshot:aeSnapshot,brief:aeBrief,redTeam:aeRedTeam,testPlan:aeTestPlan,proposal:aeProposal,packet:aePacket,handoff:aePacket,accessHistory:aeAccessHistory,memory:aeMemory,answer:function(q){return aeAnswer(aeDescriptor(),q,{})},html:aeHTML,state:function(){return X.aceEcho}},
  ops:{generateAgent:generateNeededAgent,assignTool:assignTool,transferTask:transferTask,grantTool:grantTool,rollQuirks:rollQuirks,escalate:escalateAgent},
  escalation:{version:1,config:ESC_CFG,state:escState,plan:agentStage,escalate:escalateAgent,tick:escTick,refresh:escRefreshPanel,html:pipelineHTML,markers:escMarkers,help:escRequestHelp,quest:escQuest,incident:escCargoIncident,guard:escGuardLevel,journey:escStartJourney,sifter:escDropCard},
+ bank:{version:1,config:BANK_CFG,classes:function(){return modularClone(BANK_SHIP_CLASSES)},state:bankState,audit:bankAudit,backing:bankBacking,capitalize:bankCapitalize,credit:bankCredit,quote:bankQuote,finance:bankFinance,toolLoan:bankToolLoan,releaseTool:bankReleaseTool,repay:bankRepay,restructure:bankRestructure,guarantorPay:bankGuarantorPay,bailout:bankBailout,appraise:bankAppraiseItem,sellItem:bankSellItem,liquidateShip:bankLiquidateShip,writeDown:bankWriteDown,policy:bankPolicy,claim:bankClaim,help:bankHelp,tick:bankTick,registry:bankRegistry,html:bankHTML,podPlan:bankPodPlan,issuePods:bankIssuePods,podTick:bankPodTick,impoundPod:bankImpoundPod,account:bankAccountView,recall:bankRecall,payWage:bankPayWage,allocate:bankAllocate,askMoney:bankAskMoney,depots:bankDepots,buyFuel:bankBuyFuel,repayCard:bankRepayCard,dialogue:bankDialogue,suggest:bankSuggest,peopleHTML:bankPeopleHTML,flowCorners:flowCorners,flowUpgrade:flowUpgrade,flowHTML:flowGeoHTML,fleet:fleetLayers,fleetHTML:bankFleetHTML,dogs:bankDogs,adoptDogs:bankAdoptDogs,dogCare:bankDogCare,dogSearch:bankDogSearch,dogsHTML:bankDogsHTML,flowPillar:function(){return modularClone(FLOW_PILLAR)},flowAdapter:flowAdapter,flowDesignCheck:flowDesignCheck,docks:bankDocks,docksHTML:bankDocksHTML,circles:flowCircles,circleEnter:flowCircleEnter,circleAdvance:flowCircleAdvance,circleExit:flowCircleExit,circlesHTML:flowCirclesHTML},
+ transport:{version:1,state:trState,book:trBook,depart:trDepart,rebook:trRebook,condition:trCondition,person:trPerson,tick:trTick,recordArrival:trRecordArrival,classes:function(){return modularClone(BANK_SHIP_CLASSES)}},
  director:{cycle:directorCycle,decisions:function(){return DIR.decisions}},
  render:renderSuite,log:log,audit:audit,shipArrived:shipArrived,
  stations:{list:sysStations,setStatus:setStationStatus,plugIn:plugInSystem,say:sayStation},plugInSystem:plugInSystem,sayStation:sayStation,
