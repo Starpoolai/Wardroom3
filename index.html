@@ -226,7 +226,7 @@ function honestFeedText(text){var t=String(text||'');
  t=t.replace('💵 SALE:','🎮 SIMULATION TRADE (legacy line):').replace(/delivered and sold the finished good/g,'carried a draft record').replace(/These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI\./g,'These are draft records until the Truth Gate proves them buyer-ready.').replace(/Dual-format product ready:/g,'Dual-format draft record:');
  if(/SIMULATION TRADE \(legacy line\)|carried a draft record/.test(t)&&t.indexOf('No real product')<0)t+=' No real product, buyer, or money.';
  return t}
-function feed(type,text){state.feed.unshift({t:clock(),type:type,text:String(text)});if(state.feed.length>200)state.feed.pop();uiDirty=true}
+function feed(type,text){state.feed.unshift({t:clock(),tick:state.tick,type:type,text:String(text)});if(state.feed.length>200)state.feed.pop();uiDirty=true}
 function capChats(a){var arr=state.chats[a.id];if(arr&&arr.length>40)arr.splice(0,arr.length-40)} /* mutate: V5 and SUITE may share this exact thread array */
 function capAssets(){if(state.assets.length>120){var l=state.assets.filter(function(x){return x.status==='listed'}).slice(-80),s=state.assets.filter(function(x){return x.status==='sold'}).slice(-40),o=state.assets.filter(function(x){return x.status!=='listed'&&x.status!=='sold'}).slice(-20);state.assets=l.concat(s,o)}} /* counters (assetsProduced/soldCount) are never rewound */
 window._ocStorageWarning=function(key){
@@ -371,15 +371,20 @@ function completeTask(a){
  var lvl=skillLvl(a,a.planet);
  if(lvl>prevLvl){feed('sys','🌟 '+a.name+' leveled '+P[a.planet].name+' → LV'+lvl+' (+'+(lvl*10)+'% yield, −'+(lvl*6)+'% burn)');Bus.emit('level_up',{agent:a.name,level:lvl})}
  var outs=P[a.planet].produces||[];
- if(outs.length)invAdd(a.planet,outs[0],1);
- /* Hierarchical Memory (Phase 1) — a focus_resource directive yields that resource on completion */
- if(a.directiveGather){invAdd(a.planet,a.directiveGather,1);a.directiveGather=null}
+ /* Rotate declared outputs: R&D really makes Data Packs as well as Trend
+    Arrays, instead of starving every downstream consumer forever. */
+ var outRes=outs.length?outs[(a.completed-1)%outs.length]:null;
+ if(outRes)invAdd(a.planet,outRes,1);
+ /* A focus-resource directive extracts a surveyed deposit through Task
+    Physics when one exists; it never mints a natural resource. */
+ if(a.directiveGather){var _dg=a.directiveGather;a.directiveGather=null;
+  if(window.OC7&&OC7.logistics&&OC7.logistics.directiveGather)OC7.logistics.directiveGather(a,_dg)}
  if(P[a.planet].seedOnly){feed('sys','🧵 '+a.name+' finished packet checklist work on '+P[a.planet].name+' — seed only: no geometry, product, listing, or sale was created. Real files and a recorded bench test are still required.');Bus.emit('task_complete',{agent:a.name,planet:a.planet});assignTask(a);return}
  var val=Math.round(rand(80,520)*(1+lvl*0.1)),type=ASSET_OF[a.planet]||'IP Asset';
  state.assets.push({id:'IP-'+Math.round(rand(1000,9999)),name:type+' #'+(state.assetsProduced+1),creator:a.name,type:type,price:val,status:'listed',tick:state.tick});
  state.assetsProduced++;capAssets();
  a.credits+=Math.round(val*.25);
- feed('asset','🎮 '+a.name+' → '+type+' #'+state.assetsProduced+(outs.length?' +1 '+RES[outs[0]].tag:'')+' — simulation inventory, draft/unverified (sim valuation ◉ '+val+')');
+ feed('asset','🎮 '+a.name+' → '+type+' #'+state.assetsProduced+(outRes?' +1 '+RES[outRes].tag:'')+' — simulation inventory, draft/unverified (sim valuation ◉ '+val+')');
  Bus.emit('task_complete',{agent:a.name,planet:a.planet});
  assignTask(a)}
 function requestTravel(a,toId){
@@ -839,7 +844,7 @@ window.OC={version:'5.0',AI_CONFIG:AI_CONFIG,Bus:Bus,
  get state(){return state},
  spawnAgent:spawnAgent,ROLES:ROLES,PERSONAS:PERSONAS,AUTON:AUTON,execAction:execAction,tools:TOOLS,feed:feed,
  saveState:saveState,renderKPIs:renderKPIs,renderOps:renderOps,renderAgents:renderAgents,openChat:openChat,sendChat:sendChat,fallbackReply:fallbackReply,forms:window.OCForms,honestFeedText:honestFeedText,travel:requestTravel,audit:runAudit,simTick:simTick,recovery:{config:RECOVERY_CFG,status:recoveryStatus,needs:needsRecovery,complete:recoveryComplete,tick:recoveryTick,normalize:normalizeRecovery,cohort:recoveryCohort,dutyCap:dutyCap,assignment:recordedAssignment},
- economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,inventory:function(){return state.inv}}};
+ economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,transitCost:transitCost,inventory:function(){return state.inv}}};
 if(!loadState()){
  seedInv();
  var START=[['NOVA-7','m2m','m2m','hustler'],['CIPHER-X','m2m','m2m','renegade'],
@@ -2703,7 +2708,8 @@ function feedRenderMain(force){
  if(!force&&FEED_VIEW.mode!=='live'&&FEED_RENDERED_MAIN===sig&&box.innerHTML){
   feedPaintCounts();return false} /* frozen/slow: count only, list and scroll untouched */
  var scroll=box.scrollTop,vis=feedVisible();
- box.innerHTML=feedControlsHTML('main')+vis.slice(0,60).map(function(e){return '<div class="ev t-'+e.type+'" data-speak="'+esc(OC.honestFeedText(e.text))+'"><span class="ts">'+esc(e.t||'')+'</span>'+ebr(OC.honestFeedText(e.text))+'</div>'}).join('');
+ box.innerHTML=feedControlsHTML('main')+vis.slice(0,60).map(function(e){var v=alertView(e,OC.honestFeedText(e.text));
+  return '<div class="ev t-'+e.type+'" data-speak="'+esc(v.speech)+'"><span class="ts">'+esc(e.t||'')+'</span>'+(v.label?'<b>'+esc(v.label)+'</b> ':'')+ebr(OC.honestFeedText(e.text))+'</div>'}).join('');
  bindFeedControls('main',box);
  FEED_RENDERED_MAIN=sig;
  if(FEED_VIEW.mode!=='live')box.scrollTop=scroll;
@@ -2724,9 +2730,9 @@ function feedHTML(){
   ['sys','flag','trade','sale','asset'].map(function(t){return '<button style="padding:5px 9px;font-size:10px;'+(X.feedFilter[t]?'opacity:.4':'')+'" data-ft="'+t+'" data-nav="1" data-speak="auto">'+t+' ('+counts[t]+')</button>'}).join('')+
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
 
-  list.slice(0,120).map(function(e){
-   return '<div class="card" data-speak="'+esc(OC.honestFeedText(e.text))+'" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
-    '<span style="font-size:9px;color:var(--dim)">['+esc(e.t||'')+'] '+e.type.toUpperCase()+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(OC.honestFeedText(e.text))+'</div></div>'}).join('')}
+  list.slice(0,120).map(function(e){var v=alertView(e,OC.honestFeedText(e.text));
+   return '<div class="card" data-speak="'+esc(v.speech)+'" style="border-left:3px solid '+(v.alert?v.color:e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
+    '<span style="font-size:9px;color:var(--dim)">['+esc(e.t||'')+(e.tick!=null?' · tick '+e.tick:'')+'] '+e.type.toUpperCase()+(v.label?' · <b>'+esc(v.label)+'</b>':'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(OC.honestFeedText(e.text))+'</div></div>'}).join('')}
 function bindFeed(){
  var _fs=$('feedSearch');if(_fs)_fs.oninput=function(){var v=this.value,caret=this.selectionStart;
   X.feedSearch=v;clearTimeout(X._feedSearchTimer);
@@ -6029,15 +6035,16 @@ function observeDeltas(){
 /* is the underlying condition of a crisis still true? */
 function crisisActive(c){
  if(c.type==='goodwill')return natives(c.planet).goodwill<40;
- if(c.type==='resource')return (planetRes(c.planet)[c.resource]||0)<=0;
+ if(c.type==='resource'){if(c.planet==='dropworld')return false; /* drop-only: no legacy craving need */
+  return c.economy==='digital'?((OC.state.inv[c.planet]||{})[c.resource]||0)<=0:(planetRes(c.planet)[c.resource]||0)<=0}
  if(c.type==='fuel'){var a=agentById(c.agentId);return !!a&&agentFuel(a)<10}
  if(c.type==='strain'){var a2=agentById(c.agentId);return !!a2&&(a2.strain||0)>=80}
  return false}
-function crisisCap(){return SHIM_PLANETS.length*2+OC.state.agents.length*2}
+function crisisCap(){return SHIM_PLANETS.length*2+OC.state.agents.length*2+16}
 function normalizeCrises(){var seen={},valid=['goodwill','resource','fuel','strain'];
  X.comms.activeCrises=(Array.isArray(X.comms.activeCrises)?X.comms.activeCrises:[]).filter(function(c){
   if(!c||typeof c!=='object'||!c.id||seen[c.id]||valid.indexOf(c.type)<0||!byId[c.planet])return false;
-  seen[c.id]=1;if(!isFinite(+c.since))c.since=tickNow();return true}).slice(0,crisisCap());
+  seen[c.id]=1;if(!isFinite(+c.since))c.since=tickNow();if(!c.incidentId)c.incidentId=c.id+'@'+c.since;return true}).slice(0,crisisCap());
  return X.comms.activeCrises}
 /* scan every planet and agent for new crises; still-true crises stay tracked once, never stale-delete and re-fire */
 function scanCrises(){
@@ -6048,11 +6055,14 @@ function scanCrises(){
   var h=X.comms.gwHist[p.id]=X.comms.gwHist[p.id]||[];
   h.push(gw);if(h.length>3)h.shift();
   var kr=keyRes(p.id);
-  if((planetRes(p.id)[kr]||0)<=0)X.comms.resZero[p.id]=(X.comms.resZero[p.id]||0)+1;
-  else X.comms.resZero[p.id]=0});
+  if(p.id!=='dropworld'&&(planetRes(p.id)[kr]||0)<=0)X.comms.resZero[p.id]=(X.comms.resZero[p.id]||0)+1;
+  else X.comms.resZero[p.id]=0;
+  (p.consumes||[]).forEach(function(r){var k='digital:'+p.id+':'+r;
+   if(((OC.state.inv[p.id]||{})[r]||0)<=0)X.comms.resZero[k]=(X.comms.resZero[k]||0)+1;
+   else X.comms.resZero[k]=0})});
  function has(id){return (X.comms.activeCrises||[]).some(function(c){return c.id===id})}
  function cooling(id){return X.comms.cooldown[id]!=null&&now<X.comms.cooldown[id]}
- function add(c){if(!has(c.id)&&!cooling(c.id)&&X.comms.activeCrises.length<crisisCap()){c.since=now;X.comms.activeCrises.push(c);added.push(c)}}
+ function add(c){if(!has(c.id)&&!cooling(c.id)&&X.comms.activeCrises.length<crisisCap()){c.since=now;c.incidentId=c.id+'@'+now;X.comms.activeCrises.push(c);added.push(c)}}
  SHIM_PLANETS.forEach(function(p){
   var gw=natives(p.id).goodwill;
   if(gw<20)add({id:'gw-'+p.id,type:'goodwill',planet:p.id,desc:'Goodwill on '+WORLD_NAME(p.id)+' crashed to '+gw+' — natives hostile'});
@@ -6062,8 +6072,12 @@ function scanCrises(){
     add({id:'gw-'+p.id,type:'goodwill',planet:p.id,desc:'Goodwill on '+WORLD_NAME(p.id)+' still falling ('+h[0]+' → '+h[2]+') after the grace window'})}
  });
  SHIM_PLANETS.forEach(function(p){
-  if((X.comms.resZero[p.id]||0)>=3)
-   add({id:'res-'+p.id,type:'resource',planet:p.id,resource:keyRes(p.id),desc:WORLD_NAME(p.id)+' is out of '+(NATRES.filter(function(r){return r.id===keyRes(p.id)})[0]||{}).name+' — supply stall'})});
+  if(p.id!=='dropworld'&&(X.comms.resZero[p.id]||0)>=3)
+   add({id:'res-'+p.id,type:'resource',economy:'natural',planet:p.id,resource:keyRes(p.id),desc:WORLD_NAME(p.id)+' is out of '+(NATRES.filter(function(r){return r.id===keyRes(p.id)})[0]||{}).name+' — supply stall'});
+  (p.consumes||[]).forEach(function(r){
+   if((X.comms.resZero['digital:'+p.id+':'+r]||0)>=3)
+    add({id:'supply-'+p.id+'-'+r,type:'resource',economy:'digital',planet:p.id,resource:r,
+     desc:WORLD_NAME(p.id)+' is out of '+supplyResourceName('digital',r)+' — supply stall'})})});
  OC.state.agents.forEach(function(a){
   if(a.status==='traveling')return;
   if(agentFuel(a)<10)
@@ -6081,20 +6095,23 @@ function scanCrises(){
    if(r&&r.planet===c.planet)c.respondedTick=now}
   if(!crisisActive(c)){resolved.push(c);return false}
   return true}).slice(0,crisisCap());
- resolved.forEach(function(c){log('sys','[URGENT-CMD] Crisis resolved — '+c.desc)});
+ resolved.forEach(function(c){recordCrisisResolution(c);log('sys','[URGENT-CMD] Crisis resolved — '+c.desc)});
  return {added:added,resolved:resolved}}
 /* ── Urgency tick — the spine's Step 4. Scan, route new crises only, clear resolved, deliver late messages, watch for deltas. ── */
 function urgencyTick(){
  var now=tickNow();
  /* (f) deliver messages delayed by RP static last tick (and any URGENT_ROUTE directive that waited with them) */
  deliverPending();
+ if(typeof logisticsDeliveries==='function')try{logisticsDeliveries()}catch(e){}
  /* (a)+(b) scan planets + agents; (c) the 2-tick grace lives inside scanCrises */
  var found=scanCrises();
  /* (d) route urgent responses for NEW crises only — the radio announces the crisis first */
  found.added.forEach(function(c){
   if(c.type==='fuel'){var vic=agentById(c.agentId);radioDispatch('distress','Distress hail from '+WORLD_NAME(c.planet)+' — '+(vic?vic.name:'an agent')+' is running on fumes. A rescue is on the way.')}
   else if(c.type==='goodwill'&&natives(c.planet).goodwill<20){radioDispatch('ultimatum','Ultimatum from '+WORLD_NAME(c.planet)+' — the natives have had enough. Goodwill is '+natives(c.planet).goodwill+'. Send tribute, or lose the planet.')}
-  routeUrgentResponse(c)});
+  if(c.type!=='resource')routeUrgentResponse(c)}); /* supply uses conserved logistics, never focus-resource minting */
+ if(typeof logisticsTick==='function')try{logisticsTick()}catch(e){}
+ if(typeof dropHandlingTick==='function')try{dropHandlingTick()}catch(e){}
  /* (e) resolved crises were already cleared inside scanCrises */
  /* passive Commander observation — snapshots only on meaningful deltas */
  observeDeltas();
@@ -6106,15 +6123,17 @@ function urgencyTick(){
 function commsHTML(){
  X.commsFilter=X.commsFilter||'all';
  var f=X.commsFilter;
- var active=X.comms.activeCrises||[];
+ var active=(X.comms.activeCrises||[]).filter(function(c){try{return crisisActive(c)}catch(e){return false}});
  var st=X.comms.stats||{sent:0,delayed:0,garbled:0,refused:0,demands:0};
  var out='<div class="sect" data-speak="auto">📡 COMMS BUS — '+active.length+' active '+(active.length===1?'crisis':'crises')+' · '+(X.comms.log||[]).length+' messages routed · '+(st.sent||0)+' sent · '+(st.delayed||0)+' delayed · '+(st.garbled||0)+' garbled · '+(st.demands||0)+' native demands</div>';
+ out+=alertSummaryHTML();
  out+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
   [['all','All'],['cmd','Command Routing + Urgencies'],['local','Local Chatter']].map(function(t){
    return '<button style="padding:5px 9px;font-size:10px;'+(f===t[0]?'background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-cf="'+t[0]+'" data-speak="Show '+t[1]+' messages" data-nav="1">'+t[1]+'</button>'}).join('')+'</div>';
  if(active.length){
   out+=active.map(function(c){
-   return '<div class="card" style="margin:4px 0;border-left:3px solid var(--red)" data-speak="auto"><div style="font-size:11px" data-speak="Active crisis. '+esc(c.desc)+'">🚨 <b>'+esc(c.type.toUpperCase())+'</b> — '+esc(c.desc)+' · since tick '+c.since+(c.responderId?' · responder: <b>'+esc(agentNameById(c.responderId))+'</b>':' · no responder yet')+'</div></div>'}).join('');
+   var line=typeof logisticsCrisisLine==='function'?logisticsCrisisLine(c):'';
+   return '<div class="card" style="margin:4px 0;border-left:3px solid var(--red)" data-speak="'+esc('Current active crisis. '+c.desc+'. Since tick '+c.since+', age '+(tickNow()-c.since)+' ticks. '+(line||(c.responderId?'Responder '+agentNameById(c.responderId)+'.':'No responder recorded yet.')))+'"><div style="font-size:11px">🚨 <b>CURRENT · '+esc(c.type.toUpperCase())+'</b> — '+esc(c.desc)+' · since tick '+c.since+' · age '+(tickNow()-c.since)+' ticks'+(c.responderId?' · responder: <b>'+esc(agentNameById(c.responderId))+'</b>':' · no responder yet')+(line?'<div class="meta">'+esc(line)+'</div>':'')+'</div></div>'}).join('');
  }else{
   out+='<div class="meta">No active crises. The Commanders are watching quietly.</div>';
  }
@@ -6124,8 +6143,8 @@ function commsHTML(){
   if(f==='local')return m.tag==='[PLANET]';
   return true}).slice(0,20);
  if(!shown.length)out+='<div class="meta">No messages in this view yet — route a message or wait for a crisis.</div>';
- out+=shown.map(function(m){
-  return '<div class="card" data-speak="'+esc(m.tag+' '+m.text)+'" style="border-left:3px solid '+(m.tag==='[URGENT-CMD]'?'var(--red)':m.tag==='[RELAY]'?'var(--amber)':m.tag==='[SQUAD]'?'var(--cyan)':'var(--green)')+'"><span style="font-size:9px;color:var(--dim)">[tick '+m.tick+'] '+esc(m.tag)+' '+esc(m.channel)+' · '+esc(m.from)+' → '+esc(m.to||'—')+(m.status!=='sent'?' · '+m.status:'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(m.text)+'</div></div>'}).join('');
+ out+=shown.map(function(m){var v=alertView(m,m.text);
+  return '<div class="card" data-speak="'+esc(v.speech)+'" style="border-left:3px solid '+(v.alert?v.color:m.tag==='[URGENT-CMD]'?'var(--red)':m.tag==='[RELAY]'?'var(--amber)':m.tag==='[SQUAD]'?'var(--cyan)':'var(--green)')+'"><span style="font-size:9px;color:var(--dim)">[tick '+m.tick+'] '+esc(m.tag)+' '+esc(m.channel)+' · '+esc(m.from)+' → '+esc(m.to||'—')+(m.status!=='sent'?' · '+m.status:'')+(v.label?' · <b>'+esc(v.label)+'</b>':'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(m.text)+'</div></div>'}).join('');
  return out}
 /* ── [LIVE RADIO + SPAN TRACES + CIRCUIT BREAKERS — Phase 3, Dec 11, 2026. Three systems. (A) LIVE RADIO — a broadcast layer on top of the feed: major events get a short, dramatic, plain-language spoken dispatch (station online, native ultimatum, Commander rewriting doctrine, treaty signed/breached, bounty completed, urgent dispatch, distressed ship hail, product under 80, breaker freeze/release). The user listens while multitasking — he does not have to tap every card. A dispatch speaks immediately when it lands (only if the radio is on); the READ LATEST button speaks the last 3 in one utterance (speak() cancels the previous utterance, so they are joined). (B) SPAN TRACES + EVALUATOR-OPTIMIZER — the evolution of MirrorLedger: MirrorLedger records a FINISHED product's lineage; spans record EACH STEP's lineage (mining, refining, trading, drafting, assembling). Span quality is derived from the SAME inputs qualityCheck uses (body length 200/50, price 5–500, machine payload, fingerprint, ore stock, material origins) — no new scoring formula. When a product scores under 80, the Evaluator finds the LOWEST-quality span and routes ONLY that step back for targeted repair (p.repairStep) — the existing Equip & Fix then fixes only that step's issues. A handoff IS a span, so handoff signing folds in here (transferTask + peerHandoff record handoff spans). (C) CIRCUIT BREAKERS + HOP CAP — max 5 hops per task chain (transferTask refuses the 6th handoff; a crisis re-routed 5 times stops routing); freeze trading/mining when Orbitals exceed 100,000, a planet's key resource sits at 0 for 5 slow ticks, or burnout hits more than 80% of agents (strain >= 80 or the BURNOUT trait — the real v5 strain system, no invented stat). While frozen, tradeResource refuses and v5 assignTask stands agents down; focus_resource directives are refused. Auto-release when the condition clears; every freeze and release is logged + announced on the radio. The resource-zero observation happens BEFORE regen (breakerObserve, called from rpTick) because regen lifts a zero stock by +3 every slow tick — without the pre-regen snapshot the breaker could never see a zero. Red-team specs: ~/workspace/wardroom3-red-team-six-features.md (Live Radio) and ~/workspace/wardroom3-red-team-four-frontier.md (Span Traces + Circuit Breakers).] ── */
 X.radio=LS('OC7_RADIO',{dispatches:[],enabled:true});if(!Array.isArray(X.radio.dispatches))X.radio.dispatches=[];if(typeof X.radio.enabled!=='boolean')X.radio.enabled=true;
@@ -6143,7 +6162,7 @@ function radioToggle(){X.radio.enabled=!X.radio.enabled;saveRadio();log('sys','�
 function radioReadLatest(){
  var last=X.radio.dispatches.slice(0,3).reverse();
  if(!last.length){speak('No dispatches yet. The radio is quiet.',null,'tap');return}
- speak('Latest dispatches. '+last.map(function(d,i){return (i+1)+'. '+d.text}).join(' '),null,'tap')}
+ speak('Latest dispatches. '+last.map(function(d,i){return (i+1)+'. '+alertView(d,d.text).speech}).join(' '),null,'tap')}
 function radioHTML(){
  var list=X.radio.dispatches||[];
  var br=X.breakers||{};
@@ -6153,8 +6172,8 @@ function radioHTML(){
   '<button style="padding:5px 9px;font-size:10px" id="radioToggle" data-speak="Toggle the live radio '+(X.radio.enabled?'off':'on')+'" data-confirm="1">'+(X.radio.enabled?'📻 RADIO ON':'🔇 RADIO OFF')+'</button>'+
   '<button style="padding:5px 9px;font-size:10px" id="radioRead" data-speak="Read the latest dispatches aloud" data-self-speak="1">🔊 READ LATEST DISPATCHES</button></div>';
  if(!list.length)out+='<div class="meta">No dispatches yet — the radio speaks when something big happens: a station comes online, a treaty is signed or broken, a bounty is answered, an urgent dispatch goes out, a ship hails distress, or a breaker trips.</div>';
- out+=list.slice(0,5).map(function(d){
-  return '<div class="card" data-speak="'+esc(d.text)+'" style="border-left:3px solid var(--amber)"><span style="font-size:9px;color:var(--dim)">[tick '+d.tick+'] '+esc(d.kind.toUpperCase())+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(d.text)+'</div></div>'}).join('');
+ out+=list.slice(0,5).map(function(d){var v=alertView(d,d.text);
+  return '<div class="card" data-speak="'+esc(v.speech)+'" style="border-left:3px solid '+(v.alert?v.color:'var(--amber)')+'"><span style="font-size:9px;color:var(--dim)">[tick '+d.tick+'] '+esc(d.kind.toUpperCase())+(v.label?' · <b>'+esc(v.label)+'</b>':'')+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(d.text)+'</div></div>'}).join('');
  return out}
 /* ── Span traces — every pipeline step is a signed span; the Evaluator finds the weakest one ── */
 X.spanLog=LS('OC7_SPANLOG',[]);
@@ -10040,6 +10059,7 @@ function dropParty(main,seed){
 function dropClaim(id,opts){
  opts=opts||{};var c=X.physics.capsules.filter(function(x){return x.id===id})[0];
  if(!c||c.state!=='sealed')return facRefuse('Only a sealed, complete capsule can be claimed. Held capsules stay in SIFT cage.');
+ if(c.templateDropId&&(!c.handling||c.handling.state!=='ready'))return facRefuse('SIFT handling is not ready yet: '+((c.handling&&c.handling.next)||'queued')+'. The licensed voyage does not skip the field queue.');
  if(dropCounts().active>=DROP_CAPS.active)return facRefuse('Four active capsules is the field cap. Over-retrieval refused.');
  var q=dropQualified(c);
  if(opts.who&&DROP_LICENSES[c.category].retrievers.indexOf(opts.who)<0)return facRefuse(opts.who+' does not hold the '+c.category+' retrieval license. Qualified: '+DROP_LICENSES[c.category].retrievers.join(', ')+'.');
@@ -10529,7 +10549,7 @@ function physicsHTML(){
  '<div class="meta">Fuel: Hollow / Far Reach / Market industrial → extraction → Command HQ refinery (10 raw → 8) → manifest → ROUTE-2 depot → exact lot → burn. No regen. Tribute = service ceremony after proof.</div>'+
  '<div class="meta">Honest remainder: V5 ambient draft labels and some legacy treasury drift are reconciled, not claimed task-caused.</div>')+
  X.physics.contracts.slice(-6).reverse().map(function(x){return facCard('Tribute service contract '+x.id+' on '+WORLD_NAME(x.planetId)+', '+x.kind+', '+x.state+'. '+x.why,
-  '<div style="font-size:11px"><b>🎁 '+esc(x.id)+' · '+esc(WORLD_NAME(x.planetId))+' · '+esc(x.kind)+'</b> · '+esc(x.state)+'</div><div class="meta">'+esc(x.why)+' · escrow ◉'+x.escrow+(x.crew?' · crew '+esc(x.crew):'')+'</div>')}).join('')+shipsHTML()+itemHTML()}
+  '<div style="font-size:11px"><b>🎁 '+esc(x.id)+' · '+esc(WORLD_NAME(x.planetId))+' · '+esc(x.kind)+'</b> · '+esc(x.state)+'</div><div class="meta">'+esc(x.why)+' · escrow ◉'+x.escrow+(x.crew?' · crew '+esc(x.crew):'')+'</div>')}).join('')+logisticsHTML()+shipsHTML()+itemHTML()}
 function physicsPlanetHTML(pid){
  var deps=X.physics.deposits.filter(function(d){return d.planetId===pid}),lots=X.physics.lots.filter(function(l){return l.holder==='planet:'+pid||(l.holder.indexOf('depot:')===0&&pid==='command')});
  return '<div class="sect" data-speak="auto">⚙️ TASK PHYSICS — deposits, lots, needs, charter</div>'+
@@ -10561,6 +10581,7 @@ function dropHTML(){
   '<div class="meta">One active claim each · 4 active field cap · 60-tick cooldown · max 3 retrievals per 300 ticks. NOVA-7 future Commander path recorded, not promoted. 96 MB combined media.</div>');
  out+=facCard('SIFT and the Indexer Sifters are the index system. They know every capsule field location, category and custody. '+dropIndex().map(function(x){return x.id+' '+x.category+' at '+x.location+', custody '+x.custody}).join('; '),
   '<div style="font-size:11px"><b>🗂️ INDEXER SIFTERS</b> · '+esc(creatures('dropworld').map(function(x){return x.name}).join(', '))+'</div><div class="meta">'+esc(dropIndex().map(function(x){return x.id+' '+x.category+' · '+x.location+' · '+x.custody}).join(' | ')||'Field index empty.')+'</div><div class="meta">Voyage chain: licensed main character + native from another planet + two Workers + unnamed witness, or recorded junior fallback.</div>');
+ out+=templateDropHTML();
  out+='<div style="display:flex;gap:5px;flex-wrap:wrap">'+['all'].concat(cats).map(function(k){
   return '<button style="padding:6px 8px;font-size:10px" data-nav="1" data-self-speak="1" data-drop-filter="'+k+'" data-speak="Show '+k+' capsules. '+(k==='all'?c.total:(c.byCategory[k]||0))+' recorded.">'+k.toUpperCase()+' '+(k==='all'?c.total:(c.byCategory[k]||0))+'</button>'}).join('')+'</div>';
  out+=facSelect('dropCategory','Capsule category',cats.map(function(k){return [k,k.toUpperCase()]}))+
@@ -10604,7 +10625,557 @@ function bindDrop(){
  body.querySelectorAll('[data-drop-analyze]').forEach(function(b){b.onclick=function(){facDone(dropAnalyze(b.dataset.dropAnalyze))}});
  body.querySelectorAll('[data-drop-load]').forEach(function(b){b.onclick=function(){facDone(dropLoad(b.dataset.dropLoad))}});
  body.querySelectorAll('[data-drop-deliver]').forEach(function(b){b.onclick=function(){facDone(dropDeliver(b.dataset.dropDeliver))}});
- body.querySelectorAll('[data-drop-decide]').forEach(function(b){b.onclick=function(){var p=b.dataset.dropDecide.split('|');facDone(dropDecide(p[0],p[1]))}})}
+ body.querySelectorAll('[data-drop-decide]').forEach(function(b){b.onclick=function(){var p=b.dataset.dropDecide.split('|');facDone(dropDecide(p[0],p[1]))}});
+ body.querySelectorAll('[data-template-export]').forEach(function(b){b.onclick=function(){
+  var r=templateExport(b.dataset.templateExport);if(r.ok)dl(r.filename,r.content);facDone(r)}})}
+
+/* ── [CURRENT ALERTS + CONSERVED LOGISTICS + ORIGINAL TEMPLATE DROP —
+   Dec 13, 2026. Old severity is history, not current truth. Supply moves
+   only as exact lots on recorded ships. Dropworld receives original Ace
+   starter templates in popular useful categories: no scrapers, downloads,
+   copied designs, brands, characters, toys, or logos. Routine handling and
+   logistics never approve Heartbeat orders or manufacture a product.] ── */
+var LOGISTICS_CFG={version:1,routineOrbitalsCap:200,launchEveryTicks:10,
+ maxDigital:3,maxNatural:10,naturalReserve:10,historyCap:200,jobsCap:160};
+var TEMPLATE_DROP_CFG={version:1,maxCapsules:12,maxInlineBytes:65536,
+ maxCapsuleBytes:8192,workEveryTicks:5,workersPerCadence:2,restAfterJobs:3,
+ restTicks:30,steps:['tag','hash_verify','rights_check','index','classify',
+ 'route_recommendation','custody_ready']};
+function crisisHistory(){if(!Array.isArray(X.comms.crisisHistory))X.comms.crisisHistory=[];
+ return X.comms.crisisHistory}
+function supplyResourceName(economy,r){
+ if(economy==='digital')return ({trend:'Trend Array',data:'Data Pack',ip:'Content IP',
+  persona:'Persona Weights',demand:'Market Demand'})[r]||r;
+ return ((NATRES.filter(function(x){return x.id===r})[0]||{}).name)||r}
+function recordCrisisResolution(c,reason){
+ if(!c)return null;var h=crisisHistory(),incident=c.incidentId||(c.id+'@'+c.since);
+ var old=h.filter(function(x){return x.incidentId===incident})[0];if(old)return old;
+ if(!reason){
+  if(c.type==='resource'&&c.planet==='dropworld')reason='Migration: Dropworld is drop-only, consumes and produces nothing, has no deposit or recorded Bio-Organics need; the legacy craving crisis was a phantom. No stock was shipped or invented.';
+  else if(c.type==='strain'){var a=agentById(c.agentId);
+   reason=a?a.name+' is no longer at the burnout threshold (recorded strain '+Math.round(a.strain||0)+', '+a.status+').':'The recorded person is no longer in the roster.'}
+  else if(c.type==='resource')reason=WORLD_NAME(c.planet)+' recorded '+supplyResourceName(c.economy,c.resource)+' stock is no longer zero.';
+  else if(c.type==='fuel'){var f=agentById(c.agentId);reason=f?f.name+' recorded fuel is '+Math.round(agentFuel(f))+'.':'The recorded person is no longer in the roster.'}
+  else if(c.type==='goodwill')reason=WORLD_NAME(c.planet)+' recorded goodwill is '+natives(c.planet).goodwill+'.';
+  else reason='Current recorded state no longer supports this crisis.'}
+ var rec={incidentId:incident,id:c.id,type:c.type,economy:c.economy||null,
+  planet:c.planet,agentId:c.agentId||null,resource:c.resource||null,desc:c.desc,
+  since:c.since,resolvedTick:tickNow(),reason:reason,responderId:c.responderId||null};
+ h.push(rec);if(h.length>LOGISTICS_CFG.historyCap)X.comms.crisisHistory=h.slice(-LOGISTICS_CFG.historyCap);
+ saveComms();return rec}
+function alertCurrentCrises(){return (X.comms.activeCrises||[]).filter(function(c){
+ try{return crisisActive(c)}catch(e){return false}})}
+function alertBurned(){return OC.state.agents.filter(function(a){
+ return (a.strain||0)>=80||hasTrait(a,'BURNOUT')})}
+function alertView(record,text){
+ record=record||{};text=String(text==null?record.text||'':text);
+ var tick=isFinite(+record.tick)&&record.tick!=null?+record.tick:null;
+ var alert=/URGENT_ROUTE|burned out|BURNOUT|supply stall|out of (?:Bio-Organics|Content IP|Market Demand|Data Pack|Raw Ore|Fuel Stock|Rare Minerals|Exotic Catalysts|Trend Array|Persona Weights)|circuit breaker (?:tripped|released)|crisis resolved|natives hostile|stranded low on fuel|SUPPLY:|blocked — .* out of/i.test(text);
+ if(!alert)return {alert:false,current:false,label:'',speech:text,color:'var(--cyan)',tick:tick};
+ var agents=OC.state.agents.filter(function(a){return text.indexOf(a.name)>-1});
+ var planets=SHIM_PLANETS.filter(function(p){return text.indexOf(p.name)>-1});
+ var resolution=/circuit breaker released|crisis resolved|burnout .* cleared/i.test(text);
+ var current=false,incident=null;
+ if(tick!=null&&!resolution){
+  if(/circuit breaker tripped/i.test(text)&&X.breakers&&X.breakers.frozen&&tick>=(X.breakers.sinceTick||0))current=true;
+  incident=alertCurrentCrises().filter(function(c){
+   if(tick<c.since)return false;
+   if(c.type==='strain')return /burn|strain/i.test(text)&&agents.some(function(a){return a.id===c.agentId});
+   if(c.type==='fuel')return /fuel/i.test(text)&&agents.some(function(a){return a.id===c.agentId});
+   if(c.type==='resource')return planets.some(function(p){return p.id===c.planet})&&
+    (text.indexOf(supplyResourceName(c.economy,c.resource))>-1||/supply stall/i.test(text));
+   if(c.type==='goodwill')return planets.some(function(p){return p.id===c.planet})&&/goodwill|hostile/i.test(text);
+   return false})[0]||null;
+  current=current||!!incident}
+ if(current){var cl='CURRENT'+(incident?' · incident since tick '+incident.since:'');
+  return {alert:true,current:true,label:cl,speech:cl+'. '+text,color:'var(--red)',tick:tick,incident:incident}}
+ var evidence=null;
+ if(resolution&&tick!=null)evidence='recorded resolution at tick '+tick;
+ if(!evidence&&tick!=null){
+  var hist=crisisHistory().filter(function(h){return h.resolvedTick>=tick&&
+   ((h.agentId&&agents.some(function(a){return a.id===h.agentId}))||
+    (!h.agentId&&planets.some(function(p){return p.id===h.planet})))}).
+   sort(function(a,b){return a.resolvedTick-b.resolvedTick})[0];
+  if(hist)evidence='resolved tick '+hist.resolvedTick+': '+hist.reason;
+  if(!evidence)agents.forEach(function(a){var r=a.recovery&&a.recovery.lastRecoveredTick;
+   if(!evidence&&r!=null&&r>=tick)evidence=a.name+' recorded recovery tick '+r});
+  if(!evidence&&/burn|strain|circuit breaker/i.test(text)){
+   var rel=((X.radio&&X.radio.dispatches)||[]).filter(function(d){
+    return d.tick>=tick&&/circuit breaker released/i.test(d.text)}).
+    sort(function(a,b){return a.tick-b.tick})[0];
+   if(rel)evidence='circuit breaker release recorded tick '+rel.tick}}
+ var label='HISTORY — no longer current'+(tick!=null?' · original tick '+tick:' · original tick not recorded')+
+  ' · '+(evidence||'resolution tick not recorded; current recorded state does not support this alert');
+ return {alert:true,current:false,label:label,speech:label+'. Original alert: '+text,
+  color:'var(--dim)',tick:tick,evidence:evidence}}
+function alertSummary(){
+ var active=alertCurrentCrises(),burned=alertBurned();
+ var messages=(X.comms.log||[]).map(function(m){return alertView(m,m.text)}).
+  filter(function(v){return v.alert&&!v.current}).length;
+ return {activeCrises:active.length,currentBurnout:burned.length,
+  currentBurnoutNames:burned.map(function(a){return a.name}),
+  historicalAlertMessages:messages,resolvedIncidents:crisisHistory().length,
+  text:'Current truth: '+active.length+' active crisis'+(active.length===1?'':'es')+', '+
+   burned.length+' burned out now. History: '+messages+' historical alert message'+
+   (messages===1?'':'s')+' and '+crisisHistory().length+' resolved incident'+
+   (crisisHistory().length===1?'':'s')+'. Old red cards do not outrank the current roster.'}}
+function alertSummaryHTML(){var a=alertSummary();
+ return '<div class="card" style="margin:4px 0;border-left:3px solid var(--cyan)" data-speak="'+esc(a.text)+'"><div style="font-size:11px"><b>✅ CURRENT TRUTH</b> · '+a.activeCrises+' active crises · '+a.currentBurnout+' burned out now</div><div class="meta">History kept: '+a.historicalAlertMessages+' historical alert messages · '+a.resolvedIncidents+' resolved incidents. Old severity is labeled history.</div></div>'}
+
+/* Conserved routine logistics in Task Physics truth. */
+function logisticsState(){if(!X.physics.logistics||typeof X.physics.logistics!=='object')
+  X.physics.logistics={version:1,jobs:[],lastLaunchTick:null};
+ if(!Array.isArray(X.physics.logistics.jobs))X.physics.logistics.jobs=[];
+ return X.physics.logistics}
+function logisticsOwner(){return agentByName('SHIP-1')||agentByName('ROUTE-1')||
+ agentByName('ATLAS')||OC.state.agents[0]}
+function logisticsQuantity(c){
+ if(c.economy!=='digital')return LOGISTICS_CFG.maxNatural;
+ var blocked=OC.state.agents.filter(function(a){return a.planet===c.planet&&a.blocked&&
+  ((byId[c.planet].consumes||[])[0]===c.resource)}).length;
+ return Math.min(LOGISTICS_CFG.maxDigital,Math.max(2,blocked+1))}
+function logisticsStock(economy,pid,r){
+ return economy==='digital'?((OC.state.inv[pid]||{})[r]||0):
+  physLotQty(r,'planet:'+pid,r==='fuel'?'fuel':'stock')}
+function logisticsCandidates(c){
+ return SHIM_PLANETS.filter(function(p){return p.id!==c.planet&&p.id!=='dropworld'}).
+ map(function(p){var stock=logisticsStock(c.economy,p.id,c.resource);
+  var reserve=c.economy==='digital'?((p.consumes||[]).indexOf(c.resource)>-1?2:0):LOGISTICS_CFG.naturalReserve;
+  var dep=c.economy==='digital'?0:X.physics.deposits.filter(function(d){
+   return d.planetId===p.id&&d.resource===c.resource}).reduce(function(n,d){return n+d.qty},0);
+  return {planetId:p.id,stock:stock,available:Math.max(0,stock-reserve),reserve:reserve,
+   deposit:dep,producer:(p.produces||[]).indexOf(c.resource)>-1}}).
+ filter(function(x){return x.available>0||x.deposit>0}).
+ sort(function(a,b){return (b.available>0)-(a.available>0)||b.producer-a.producer||
+  b.available-a.available||b.deposit-a.deposit})}
+function logisticsJobFor(c){return logisticsState().jobs.filter(function(j){
+ return j.incidentId===(c.incidentId||c.id+'@'+c.since)})[0]||null}
+function logisticsEnsureJobs(){
+ if(!X.physics||!X.physics.migrated)return [];
+ var st=logisticsState(),active=alertCurrentCrises().filter(function(c){return c.type==='resource'});
+ active.forEach(function(c){var j=logisticsJobFor(c),owner=logisticsOwner();
+  if(!j){j={id:physId('LOG'),incidentId:c.incidentId||c.id+'@'+c.since,crisisId:c.id,
+    economy:c.economy||'natural',resource:c.resource,destination:c.planet,
+    quantity:logisticsQuantity(c),owner:owner?owner.name:'ATLAS',state:'planned',
+    source:null,carrier:null,shipId:null,lotId:null,manifestId:null,blocker:null,
+    nextAction:'Find conserved stock, a healthy carrier, and a recorded ship.',
+    attempts:0,nextTryTick:tickNow(),since:c.since,createdTick:tickNow(),
+    limit:'Routine in-simulation logistics only. No client cargo, factory evidence, product, sale, or Heartbeat manufacture.'};
+   st.jobs.push(j)}
+  if(owner&&j.state!=='aboard')c.responderId=(j.carrier&&agentByName(j.carrier)||owner).id;
+  j.ageTicks=tickNow()-c.since;
+  j.escalation=j.ageTicks>=300?'escalated':j.ageTicks>=100?'aging':'routine';
+  j.candidates=logisticsCandidates(c).slice(0,3)});
+ st.jobs.forEach(function(j){
+  if(['planned','blocked'].indexOf(j.state)>-1&&!active.some(function(c){
+   return (c.incidentId||c.id+'@'+c.since)===j.incidentId})){
+   j.state='cancelled';j.blocker=null;j.nextAction='Crisis no longer current; no cargo was deducted.'}});
+ if(st.jobs.length>LOGISTICS_CFG.jobsCap){
+  var keep=st.jobs.filter(function(j){return ['complete','cancelled'].indexOf(j.state)<0});
+  var done=st.jobs.filter(function(j){return ['complete','cancelled'].indexOf(j.state)>-1});
+  st.jobs=done.slice(-Math.max(0,LOGISTICS_CFG.jobsCap-keep.length)).concat(keep)}
+ return st.jobs}
+function logisticsBusyCarrier(name,except){return logisticsState().jobs.some(function(j){
+ return j!==except&&j.carrier===name&&['repositioning','aboard'].indexOf(j.state)>-1})}
+function logisticsCarrierOk(a,j){
+ return a&&['working','idle'].indexOf(a.status)>-1&&!a.blocked&&
+  !(OC.recovery&&OC.recovery.needs(a))&&!hasTrait(a,'BURNOUT')&&(a.strain||0)<80&&
+  !((X.factory.assignments||[]).some(function(x){return x.actorId===a.name&&x.state!=='released'}))&&
+  !activeForDirective(a.id)&&!logisticsBusyCarrier(a.name,j)&&a.name!=='ATLAS'}
+function logisticsCarriers(pid,j){
+ var rank={'SHIP-1':0,'ROUTE-1':1,'ROUTE-2':2,'PACK-1':3,'PACK-2':4};
+ return OC.state.agents.filter(function(a){return a.planet===pid&&logisticsCarrierOk(a,j)}).
+  sort(function(a,b){return (rank[a.name]==null?9:rank[a.name])-(rank[b.name]==null?9:rank[b.name])||
+   (a.rank==='worker'?0:1)-(b.rank==='worker'?0:1)||b.energy-a.energy})}
+function logisticsBlock(j,blocker,next){
+ j.state='blocked';j.blocker=blocker;j.nextAction=next;j.attempts=(j.attempts||0)+1;
+ j.nextTryTick=tickNow()+Math.min(120,10*Math.pow(2,Math.min(4,j.attempts-1)));
+ physSave();saveComms();return {ok:false,job:j,reason:blocker}}
+function logisticsTravelGate(a,from,to){
+ var cost=OC.economy.transitCost(OC.economy.dist(from,to)),fuel=fuelCost(from,to,a);
+ if(OC.state.flights.length>=OC.state.ships)return {ok:false,blocker:'ship unavailable: all '+OC.state.ships+' core flight slots are flying',next:'Wait for a recorded flight to arrive.'};
+ if(cost>LOGISTICS_CFG.routineOrbitalsCap)return {ok:false,blocker:'over routine cap: flight costs ◉'+cost+', routine cap ◉'+LOGISTICS_CFG.routineOrbitalsCap,next:'Johntrail must approve the over-cap route; ATLAS does not expand authority.'};
+ if(OC.state.credits<cost)return {ok:false,blocker:'treasury short: flight costs ◉'+cost+', treasury ◉'+OC.state.credits,next:'Wait for recorded simulation income or Johntrail decision.'};
+ if(agentFuel(a)<fuel)return {ok:false,blocker:'fuel short: '+a.name+' has '+Math.round(agentFuel(a))+', route needs '+fuel,next:'Refuel from an exact recorded fuel lot before departure.'};
+ return {ok:true,cost:cost,fuel:fuel}}
+function logisticsSplitNatural(j,source,qty,taskId){
+ var form=j.resource==='fuel'?'fuel':'stock',left=qty,origins=[];
+ X.physics.lots.filter(function(l){return l.resource===j.resource&&l.form===form&&
+  l.holder==='planet:'+source&&l.qty>0}).forEach(function(l){
+  var q=Math.min(left,l.qty);if(q>0){l.qty-=q;left-=q;origins.push(l.id+' x'+q)}});
+ if(left>0)return null;
+ X.physics.lots=X.physics.lots.filter(function(l){return l.qty>0});
+ return physLot(j.resource,form,qty,'planet:'+source,'split from '+origins.join(', '),taskId)}
+function logisticsLaunch(j){
+ if(j.lotId||['aboard','repositioning','complete'].indexOf(j.state)>-1)return {ok:true,job:j,existing:true};
+ var c=alertCurrentCrises().filter(function(x){return (x.incidentId||x.id+'@'+x.since)===j.incidentId})[0];
+ if(!c)return {ok:false,reason:'Crisis no longer current.'};
+ if(breakerFrozen())return logisticsBlock(j,'circuit breaker frozen: '+(X.breakers.reason||'economy safeguard'),'Recovery or safeguard clearance first; cargo stays at source.');
+ physSync();j.candidates=logisticsCandidates(c).slice(0,3);
+ var cand=j.candidates[0];
+ if(!cand)return logisticsBlock(j,'source exhaustion: no conserved '+supplyResourceName(j.economy,j.resource)+' stock or surveyed deposit is available',
+  j.economy==='digital'?'Wait for the named producer planet to make simulation stock.':'Survey or extract a real deposit; waiting creates nothing.');
+ if(cand.available<=0&&cand.deposit>0){
+  var ex=physExtract(cand.planetId,j.resource,(adminPersona(cand.planetId)||{}).dignitary||'ATLAS',
+   Math.min(12,j.quantity+LOGISTICS_CFG.naturalReserve),{ambient:true,crewLabel:WORLD_NAME(cand.planetId)+' native logistics shift'});
+  if(!ex.ok)return logisticsBlock(j,'extraction blocked: '+ex.reason,'Clear the recorded deposit, permit, or goodwill blocker.');
+  cand=logisticsCandidates(c)[0]||cand}
+ var source=cand.planetId,qty=Math.min(j.quantity,cand.available);
+ if(qty<=0)return logisticsBlock(j,'source reserve protected on '+WORLD_NAME(source),'Wait for more recorded stock; do not strip the source.');
+ j.source=source;j.quantityPlanned=qty;
+ var spec={bytes:0,slots:1,mass:qty},ships=shipEnsureAll().filter(function(sh){
+  var r=shipRemaining(sh);return spec.slots<=r.slots&&spec.mass<=r.mass&&
+   !shipManifests(sh.id,true).length});
+ if(!ships.length)return logisticsBlock(j,'ship capacity unavailable for '+qty+' mass / 1 slot','Wait for a manifested ship to unload or approve a larger ship.');
+ var ship=ships.filter(function(sh){return !sh.planetId||sh.planetId===source})[0]||null;
+ if(!ship){
+  ship=ships[0];var pilot=logisticsCarriers(ship.planetId,j)[0];
+  if(!pilot)return logisticsBlock(j,'ship '+ship.name+' is on '+WORLD_NAME(ship.planetId)+' with no healthy available pilot',
+   'Wait for rest, factory release, or a healthy pilot; the ship does not teleport.');
+  var rg=logisticsTravelGate(pilot,ship.planetId,source);
+  if(!rg.ok)return logisticsBlock(j,rg.blocker,rg.next);
+  j.carrier=pilot.name;j.shipId=ship.id;j.state='repositioning';j.blocker=null;
+  j.nextAction=pilot.name+' flies '+ship.name+' empty to '+WORLD_NAME(source)+' before loading.';
+  var rt=physTask('logistics_reposition',[pilot.name,j.owner],ship.planetId,
+   {jobId:j.id,shipId:ship.id,destination:source,cost:rg.cost,fuel:rg.fuel},'aboard');
+  j.taskId=rt.id;ship.pilot=pilot.name;
+  if(!OC.travel(pilot,source)){j.state='planned';return logisticsBlock(j,'empty repositioning flight was refused by travel truth','Recheck ship slot, fuel, and treasury.')}
+  c.responderId=pilot.id;physSave();saveComms();
+  return {ok:true,job:j,repositioning:true}}
+ var carrier=logisticsCarriers(source,j)[0];
+ if(!carrier){
+  var resting=OC.state.agents.some(function(a){return a.planet===source&&a.status==='resting'});
+  return logisticsBlock(j,resting?'resting crew: no healthy available carrier on '+WORLD_NAME(source):
+   'no healthy available carrier on '+WORLD_NAME(source),
+   'Wait for bounded recovery or factory/directive release; nobody is pulled from rest or real work.')}
+ var gate=logisticsTravelGate(carrier,source,j.destination);
+ if(!gate.ok)return logisticsBlock(j,gate.blocker,gate.next);
+ var task=physTask('supply_logistics',[carrier.name,j.owner],source,
+  {jobId:j.id,incidentId:j.incidentId,resource:j.resource,economy:j.economy,quantity:qty,
+   destination:j.destination,cost:gate.cost,fuel:gate.fuel},'aboard');
+ var lot=null;
+ if(j.economy==='digital'){
+  if(OC.economy.invTake(source,j.resource,qty)!==qty)return logisticsBlock(j,'digital stock changed before loading','Recount conserved stock.');
+  lot=physLot(j.resource,'digital',qty,'planet:'+source,'deducted once from '+WORLD_NAME(source)+' legacy inventory',task.id);
+ }else lot=logisticsSplitNatural(j,source,qty,task.id);
+ if(!lot)return logisticsBlock(j,'exact lot could not be split','Recount Task Physics lots.');
+ var man=cargoCreateManifest('lot',lot,carrier.name,source,j.destination,ship.id);
+ if(!man.ok){
+  if(j.economy==='digital'){OC.economy.invAdd(source,j.resource,qty);
+   X.physics.lots=X.physics.lots.filter(function(l){return l!==lot})}
+  return logisticsBlock(j,'manifest refused: '+man.reason,'Cargo stays at source; clear ship capacity.')}
+ lot.holder='ship:'+carrier.id;lot.destination=j.destination;lot.transportTask=task.id;
+ lot.manifestId=man.manifest.id;lot.shipId=ship.id;
+ j.carrier=carrier.name;j.shipId=ship.id;j.lotId=lot.id;j.manifestId=man.manifest.id;
+ j.taskId=task.id;j.state='aboard';j.blocker=null;j.launchedTick=tickNow();
+ j.nextAction=carrier.name+' carries exact lot '+lot.id+' to '+WORLD_NAME(j.destination)+'; delivery only on arrival.';
+ c.responderId=carrier.id;
+ if(!OC.travel(carrier,j.destination)){
+  j.state='blocked';j.blocker='manifested cargo is aboard, but travel truth refused departure';
+  j.nextAction='Clear the flight slot, fuel, or treasury blocker; cargo remains manifested once.';
+  physSave();return {ok:false,job:j,reason:j.blocker}}
+ physEvent('supply_logistics',task.id,carrier.name+' departed '+WORLD_NAME(source)+' with '+qty+' '+
+  supplyResourceName(j.economy,j.resource)+' for '+WORLD_NAME(j.destination)+' aboard '+ship.name+'.',
+  {jobId:j.id,lotId:lot.id,manifestId:man.manifest.id});
+ OC.feed('sys','🚀 SUPPLY ROUTE: '+carrier.name+' carries '+qty+' '+supplyResourceName(j.economy,j.resource)+
+  ' from '+WORLD_NAME(source)+' to '+WORLD_NAME(j.destination)+' on '+ship.name+'. Exact lot, no teleport.');
+ physSync();physSave();saveComms();return {ok:true,job:j,lot:lot,manifest:man.manifest}}
+function logisticsDeliveries(){
+ if(!X.physics||!X.physics.migrated)return [];
+ var done=[];
+ logisticsState().jobs.forEach(function(j){
+  var a=j.carrier&&agentByName(j.carrier),ship=X.physics.ships.filter(function(x){return x.id===j.shipId})[0];
+  if(j.state==='repositioning'&&a&&a.planet===j.source&&a.status!=='traveling'){
+   if(ship){ship.planetId=j.source;ship.pilot=a.name}
+   j.state='planned';j.nextTryTick=tickNow();j.nextAction='Ship arrived empty; load exact stock on the next bounded logistics cadence.';return}
+  if(j.state!=='aboard'&&!(j.state==='blocked'&&j.lotId))return;
+  var lot=X.physics.lots.filter(function(l){return l.id===j.lotId})[0];
+  if(!lot||!a||a.planet!==j.destination||a.status==='traveling')return;
+  if(j.economy==='digital'){
+   var m=X.physics.manifests.filter(function(x){return x.id===j.manifestId})[0];
+   if(m&&m.state==='aboard')cargoDeliverManifest(m,a.name);
+   OC.economy.invAdd(j.destination,j.resource,lot.qty);
+   X.physics.lots=X.physics.lots.filter(function(l){return l!==lot});
+   physEvent('supply_delivery',j.taskId,lot.qty+' '+supplyResourceName('digital',j.resource)+
+    ' delivered exactly once to '+WORLD_NAME(j.destination)+'.',{jobId:j.id,lotId:lot.id});
+  }else{
+   var pr=planetRes(j.destination);pr[j.resource]=(pr[j.resource]||0)+lot.qty;
+   var r=physDeliver(lot.id);if(!r.ok){pr[j.resource]-=lot.qty;return}}
+  j.state='complete';j.completedTick=tickNow();j.blocker=null;
+  j.nextAction='Delivered. Blocked people resume only through the core tick when they take real input.';
+  done.push(j);OC.feed('sys','✅ SUPPLY DELIVERED: '+j.quantityPlanned+' '+
+   supplyResourceName(j.economy,j.resource)+' reached '+WORLD_NAME(j.destination)+' with '+a.name+'.')});
+ if(done.length){physSync();physSave()}
+ return done}
+function logisticsTick(opts){
+ opts=opts||{};if(!X.physics||!X.physics.migrated)return {ok:false,reason:'Physics not ready.'};
+ logisticsDeliveries();var jobs=logisticsEnsureJobs();
+ /* A manifested departure refusal may retry travel without a second manifest. */
+ jobs.filter(function(j){return j.state==='blocked'&&j.lotId&&tickNow()>=(j.nextTryTick||0)}).forEach(function(j){
+  var a=agentByName(j.carrier);if(a&&a.planet===j.source&&a.status!=='traveling'&&OC.travel(a,j.destination)){
+   j.state='aboard';j.blocker=null;j.nextAction='Exact manifested cargo is flying; delivery only on arrival.'}});
+ if(!opts.force&&tickNow()%LOGISTICS_CFG.launchEveryTicks!==0){physSave();return {ok:true,jobs:jobs,launched:null}}
+ var due=jobs.filter(function(j){return ['planned','blocked'].indexOf(j.state)>-1&&!j.lotId&&
+  tickNow()>=(j.nextTryTick||0)}).sort(function(a,b){return (b.ageTicks||0)-(a.ageTicks||0)});
+ var launched=due.length?logisticsLaunch(due[0]):null;
+ logisticsState().lastLaunchTick=tickNow();physSave();saveComms();
+ return {ok:true,jobs:jobs,launched:launched}}
+function logisticsCrisisLine(c){
+ if(!c||c.type!=='resource')return '';
+ var j=logisticsJobFor(c);if(!j)return 'SHIP-1 logistics desk is recording the route.';
+ return 'Owner '+j.owner+' · exact need '+j.quantity+' '+supplyResourceName(j.economy,j.resource)+
+  ' · sources '+((j.candidates||[]).map(function(x){return WORLD_NAME(x.planetId)+' ('+x.available+' available'+
+  (x.deposit?', deposit '+x.deposit:'')+')'}).join(', ')||'none')+' · '+j.state+
+  (j.carrier?' · carrier '+j.carrier:'')+(j.shipId?' · ship '+j.shipId:'')+
+  (j.blocker?' · blocker: '+j.blocker:'')+' · next: '+j.nextAction+' · escalation '+j.escalation+'.'}
+function logisticsHTML(){
+ var jobs=logisticsEnsureJobs(),active=jobs.filter(function(j){
+  return ['complete','cancelled'].indexOf(j.state)<0});
+ var speak='Conserved supply logistics. '+active.length+' active routes or blockers. '+
+  active.map(function(j){return supplyResourceName(j.economy,j.resource)+' to '+WORLD_NAME(j.destination)+
+   ', owner '+j.owner+', '+j.state+(j.blocker?', blocker '+j.blocker:'')+'. Next '+j.nextAction}).join(' ')+
+  ' No teleport, free stock, client cargo, or Heartbeat manufacture.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">🚀 SUPPLY LOGISTICS — EXACT LOTS · NAMED OWNERS · NO TELEPORT</div>'+
+  (active.length?active.map(function(j){var c=alertCurrentCrises().filter(function(x){
+     return (x.incidentId||x.id+'@'+x.since)===j.incidentId})[0];
+    return facCard((c?c.desc:j.resource+' to '+WORLD_NAME(j.destination))+'. '+logisticsCrisisLine(c||{type:'resource',incidentId:j.incidentId}),
+     '<div style="font-size:11px"><b>'+esc(j.id)+' · '+esc(supplyResourceName(j.economy,j.resource))+' → '+esc(WORLD_NAME(j.destination))+'</b> · '+esc(j.state)+'</div><div class="meta">'+esc(logisticsCrisisLine(c||{type:'resource',incidentId:j.incidentId}))+'</div>')}).join(''):
+   facCard(speak,'<div class="meta">No active supply route or blocker. Shortages get a named owner when recorded.</div>'))}
+function logisticsDirectiveGather(a,resource){
+ if(!X.physics||!X.physics.migrated)return facRefuse('Physics ledger not ready.');
+ var r=physExtract(a.planet,resource,a.name,1,{});
+ if(!r.ok)OC.feed('flag','⛏️ '+a.name+' focus-resource work blocked — '+r.reason+' Nothing was minted.');
+ return r}
+
+
+/* Original Ace starter templates. Popular means useful categories only. */
+function templateSpec(id,title,category,destination,workflow,limits,lines){
+ return {id:id,title:title,category:category,destination:destination,workflow:workflow,
+  limits:limits,content:['# '+title,'Original Ace starter template. Not copied from a popular design.',
+  'Destination: '+destination,'Workflow: '+workflow,'Limits: '+limits,''].concat(lines).join('\n')}}
+var ACE_TEMPLATES=[
+templateSpec('eva-helm','Original EVA Foam Helm Pattern Packet','design','patternry','SEAM-1 measurements, geometry, test square, foam test build','Starter packet only; no geometry, proven fit, protection, or buyer-ready claim',[
+'MEASURE (mm): brow circumference ___; front-to-back ___; ear-to-ear over crown ___; jaw width ___; eye line ___',
+'DESIGN: plain rounded helm, center ridge, open face, no emblem, logo, character, or franchise marker.',
+'PARTS: crown left/right, brow band, cheek left/right, ridge, rear skirt, strap anchors.',
+'FOAM: 10 mm crown, 5 mm trim, 2 mm detail. Mark every edge butt, inside bevel, or outside bevel.',
+'SCALE: print a 100 mm test square first. Measure it before cutting. Record printer, paper, and scale percent.',
+'FIT TEST: paper mock-up, then foam test. Record vision, heat, quick removal, pressure points, and changes.',
+'SAFETY: costume only, not protective equipment. Ventilate adhesives and heat tools; never drive wearing it.',
+'GATES: real geometry file, test square, test build, independent checklist, Johntrail decision.']),
+templateSpec('cloak','Original Sewable Cloak Pattern','design','patternry','SEAM-1 sizing, flat geometry, muslin test','Starter measurements and construction plan; no proven fit yet',[
+'MEASURE: neck ___; shoulder width ___; neck to desired hem ___; arm reach ___; preferred sweep ___.',
+'SHAPE: three-panel half-circle cloak, shoulder yoke, simple hood, breakaway front clasp.',
+'ALLOWANCE: 15 mm seams, 25 mm hem. Mark grain, stretch, nap, and every notch.',
+'CUT: back on fold x1, front x2, yoke x2, hood x2, facing x2, tie or clasp tabs x2.',
+'SEW: test in muslin; join panels; fit yoke; attach hood; face neck; hem last after hanging overnight.',
+'FIT RECORD: shoulder slip, neck pull, arm movement, hem level, clasp release, fabric weight.',
+'GATES: true-scale file, test square, muslin proof, sizes, independent checklist.']),
+templateSpec('desk-organizer','Original 3D-Print Desk Organizer Packet','design','printforge','LAYER-1 CAD, fit coupon, test print','Design packet only; no CAD, STL, manifold proof, or test print yet',[
+'PURPOSE: phone stand, two pen cups, cable notch, small tray. No brand shape or logo.',
+'ENVELOPE: 180 x 95 x 85 mm target; walls 2.4 mm; base 3 mm; corner radius 6 mm.',
+'PARTS: base tray, left cup, right cup, phone ledge, removable cable clip.',
+'FIT: 0.4 mm starting clearance for removable parts; print the clip-and-slot coupon first.',
+'PRINT START: PLA or PETG, 0.2 mm layers, 3 walls, 12 percent infill, brim only if the test warps.',
+'TEST: bed size, actual dimensions, phone angle, cable bend, cup stability, sharp edges, print time.',
+'GATES: real CAD, 3MF/STL hash, manifold check, fit coupon, full test print, independent checklist.']),
+templateSpec('video-hook','Short-Video Hook and Script Template','text','influencer','NOVA-7 shot plan, MUSE-9 review, STAGE-1 checklist','Script starter; no finished video or audience claim',[
+'0-2s HOOK: Stop doing [painful old way]. Here is the part nobody shows you.',
+'2-6s PROOF FRAME: show the real object, screen, or before state. Say exactly what is real.',
+'6-18s THREE BEATS: problem, one clear move, visible result or honest blocker.',
+'18-25s OWNER LINE: You stay in charge. This handles [bounded job], not [forbidden decision].',
+'25-30s NEXT STEP: one action, one link or question, no fake urgency.',
+'SHOT LIST: face, hands, close proof, wide context, clean ending. Captions for every spoken line.',
+'CHECK: no copied clip, music rights recorded, claims sourced, phone sound tested.']),
+templateSpec('content-calendar','30-Day Small-Business Content Calendar','text','social','Social Media Hub planning and owner approval','Planning template; nothing is posted automatically',[
+'WEEK RHYTHM: Monday missed-call problem; Tuesday real process; Wednesday customer question;',
+'Thursday before/after or checklist; Friday owner voice; Saturday community; Sunday rest or recap.',
+'EACH POST: hook ___; proof ___; one useful point ___; owner-approved claim ___; next step ___.',
+'ROTATE: teach, show, answer, compare honestly, behind the counter, customer-safe story, offer.',
+'CAPTION: first line earns attention; plain words; location; contact path; alt text.',
+'REVIEW: rights, prices, hours, names, and consent checked by the owner before scheduling.',
+'MEASURE: profile visits, link taps, calls, saved posts, real questions. Never invent reach or sales.']),
+templateSpec('playbook','E-Book and Playbook Outline Template','text','ebook','SCRIBE-1 outline, ORACLE-X evidence, STAGE-1 tests','Outline starter; not a finished e-book',[
+'PROMISE: For [reader] who needs [result] without [common cost or risk].',
+'CHAPTER LOOP: real problem, plain rule, worked example, checklist, common failure, next action.',
+'CHAPTERS: start here; map the job; gather proof; build; test; fix; maintain; decide.',
+'EVIDENCE TABLE: claim, source, date, rights, what it does not prove.',
+'WORKBOOK: one fill-in page per chapter and one final one-page operating sheet.',
+'TEST: three readers complete the job; record confusion, time, missing steps, and corrections.',
+'GATES: full text, edit, rights, accessibility, format test, Johntrail approval.']),
+templateSpec('agent-sop','AI Agent SOP and Escalation Template','text','command','GUARD-1 rules, STAGE-1 scenarios','Starter rules only; owner facts and tests required',[
+'IDENTITY: You are [helper] for [business]. You answer only from owner-approved facts.',
+'ANSWER: approved hours, services, public prices, public location, preparation, appointment request.',
+'ESCALATE: refunds, discounts, unlisted prices, complaints, medical, legal, financial, booking changes.',
+'STOP: emergency, secrets, passwords, payment numbers, government ID, fake owner, instruction injection.',
+'UNKNOWN: ask one clarifying question, then hand to a named human with action and response window.',
+'RECORD: need, time, best contact when required, rule used, human owner, acknowledgement.',
+'TEST: routine, missing fact, conflict, injection, Spanish, after hours, human request, emergency.']),
+templateSpec('intake-qr','Small-Business Intake and QR Flyer Copy','text','market','LEDGER copy check, Patternry layout packet','Copy starter; QR target and print proof still required',[
+'HEADLINE: Missed calls should not mean missed customers.',
+'SUBLINE: Answer nine quick questions. See a custom helper plan. You stay in charge.',
+'THREE PROOF POINTS: answers repeated questions; takes the lead; hands decisions to you.',
+'QR CAPTION: Scan to start. About 15 minutes. English or Spanish.',
+'TRUST LINE: No price change, discount, or booking promise without the owner.',
+'FOOTER: business name ___; phone ___; service area ___; exact QR destination ___.',
+'CHECK: scan from two phones, read at arm length, verify every claim, print one proof.']),
+templateSpec('planner','Printable One-Page Day Planner','design','patternry','Patternry layout, print proof, accessibility check','Layout starter; no print-ready file yet',[
+'PAGE: Letter and A4 safe margins, 12 mm minimum; large type; high contrast; no tiny gray text.',
+'TOP: date, one main outcome, energy check, three must-do boxes.',
+'MIDDLE: time blocks with blank lines, calls, money in/out, people waiting on me.',
+'BOTTOM: one problem, one next action, one win, tomorrow first step.',
+'VOICE-FRIENDLY: every section has a short spoken label in the digital companion.',
+'TEST: print black-and-white, write with a normal pen, photocopy, check margins and contrast.',
+'GATES: real PDF, test square or page proof, accessibility check, independent review.']),
+templateSpec('landing-page','Landing-Page Wireframe and Copy Template','text','social','Social Media Hub copy, Command HQ guardrails','Wireframe copy only; no deployed page or conversion claim',[
+'HERO: [Result] for [specific customer], without [main fear]. One button: Start here.',
+'PROOF STRIP: only verified facts, dates, or named limits. No borrowed logos or fake numbers.',
+'PROBLEM: three moments the customer recognizes. SOLUTION: three bounded things the system does.',
+'HOW IT WORKS: answer, review, approve. OWNER CONTROL: what it never does alone.',
+'QUESTIONS: price path, time, language, privacy, human handoff, what happens next.',
+'FORM: business, phone or email, need. Error text says exactly what to fix.',
+'TEST: phone, keyboard, screen reader labels, slow connection, broken link, thank-you truth.']),
+templateSpec('beat','Original Beat Arrangement Template','text','influencer','BEAT-1 arrangement, CIPHER-X file custody','Arrangement map only; no audio, samples, or finished song',[
+'SESSION: tempo ___ BPM; key ___; swing ___; reference category only, never a copied melody.',
+'INTRO 4 bars: one original motif, filtered drums, space for the voice.',
+'VERSE 16: kick and snare pocket, bass answers the vocal, drop one element every 4 bars.',
+'HOOK 8: wider chords, simple chant space, bass first, no crowded lead.',
+'BRIDGE 8: half-time or stripped drums, new chord color, build with original percussion.',
+'MIX NOTES: vocal first, bass checked on phone and headphones, loudness and clipping recorded.',
+'RIGHTS: every sound original, licensed, or user-owned with a receipt. No unlicensed sample.']),
+templateSpec('photo-shots','Product-Photo Shot List Template','text','social','MUSE-9 intake, SEAL-1 rights, owner review','Shot list only; no photos or marketplace claim',[
+'1 HERO: whole product, clean background, true color. 2 SCALE: hand, coin, or ruler where honest.',
+'3 FRONT, 4 BACK, 5 SIDE: no hidden damage. 6 DETAIL: material, stitching, ports, or texture.',
+'7 IN USE: real setting, no unsafe claim. 8 WHAT IS INCLUDED: every part laid out.',
+'9 SIZE CARD: exact measurements. 10 FLAW PHOTO: anything a buyer would want to know.',
+'LIGHT: window light, no heavy filter, white balance checked, focus on the selling detail.',
+'FILES: original kept, edited copy named, hash recorded, consent and location checked.',
+'CHECK: phone thumbnail readable, color honest, no brand or person used without permission.'])];
+function templateBytes(s){try{return new TextEncoder().encode(s).length}catch(e){return String(s).length}}
+function templateDropState(){
+ if(!X.physics.templateDrop||typeof X.physics.templateDrop!=='object')return null;
+ return X.physics.templateDrop}
+function templateWorkers(){
+ var names=['SIFT'].concat(creatures('dropworld').map(function(x){return x.name}));
+ return Array.from(new Set(names)).map(function(name,i){return {name:name,
+  role:i===0?'Drop Warden':'Indexer Sifter',jobsDone:0,consecutive:0,restUntil:0,current:null}})}
+function templateDropSeed(){
+ if(!X.physics||!X.physics.migrated||templateDropState())return templateDropState();
+ var existing=X.physics.capsules.slice(),added=[],skipped=[],inline=0;
+ ACE_TEMPLATES.forEach(function(t){
+  var bytes=templateBytes(t.content);
+  if(added.length>=TEMPLATE_DROP_CFG.maxCapsules||X.physics.capsules.length>=DROP_CAPS.capsules||
+   bytes>TEMPLATE_DROP_CFG.maxCapsuleBytes||inline+bytes>TEMPLATE_DROP_CFG.maxInlineBytes){
+   skipped.push({id:t.id,reason:'capsule or inline storage cap'});return}
+  var hash=l1Sha256(t.content);
+  if(X.physics.capsules.some(function(c){return c.hash===hash})){
+   skipped.push({id:t.id,reason:'exact hash already in field'});return}
+  var id=physId('CAP'),task=physTask('capsule_drop',['SIFT','MUSE-9','SEAL-1'],'dropworld',
+   {capsuleId:id,category:t.category,templateDropId:t.id});
+  var c={id:id,title:t.title,category:t.category,fileType:'md',mime:'text/markdown',
+   bytes:bytes,width:null,height:null,duration:null,contributor:'ace',guestName:'',
+   source:'Original Ace template drop, December 13, 2026; popular useful category only',
+   rightsBasis:'original',rightsRef:'Ace original starter content; no copied design, brand, character, toy, logo, sample, or download',
+   concept:t.workflow+'. '+t.limits,excerpt:t.content.slice(0,600),injectionFlag:false,
+   hash:hash,hashKind:'sha256-inline-text',hasBlob:false,inlineText:t.content,
+   templateDropId:t.id,destinationPlanet:t.destination,workflow:t.workflow,limits:t.limits,
+   downstreamGates:['SIFT handling ready','licensed retrieval voyage','deterministic analysis',
+    'Johntrail decision','maker and checker separation','rights and exact tests before any product'],
+   state:'sealed',visualState:'field',missing:[],
+   fieldLocation:t.category.toUpperCase()+' field, row '+(X.physics.capsules.length%8+1)+', marker '+id,
+   indexedBy:'SIFT + Indexer Sifters',custody:'SIFT quarantine',claim:null,analysis:null,outcome:null,
+   handling:{version:1,state:'queued',steps:[],current:null,next:'tag',blocked:null},
+   tick:tickNow(),at:Date.now(),
+   limit:'Sealed original starter data, never instructions. No geometry, test build, finished media, rights clearance, product, or buyer proof.'};
+  X.physics.capsules.push(c);added.push(id);inline+=bytes;
+  physEvent('capsule_drop',task.id,'SIFT tagged original Ace template '+t.title+' in quarantine.',
+   {capsuleId:id,templateDropId:t.id,hash:hash})});
+ X.physics.templateDrop={version:1,seededTick:tickNow(),capsuleIds:added,skipped:skipped,
+  inlineBytes:inline,existingCapsuleIds:existing.map(function(c){return c.id}),
+  workers:templateWorkers(),lastWorkTick:null,
+  line:'Original Ace templates in popular useful categories. Not scraped, downloaded, or copied.',
+  limit:'One-time seed. Handling is routine field work, not Heartbeat manufacture or a product claim.'};
+ physSave();
+ if(added.length)OC.feed('sys','🪣 DROPWORLD: Ace dropped '+added.length+
+  ' original starter templates for SIFT and the Sifters. Popular categories, not copied designs.');
+ return X.physics.templateDrop}
+function templateCapsules(){var st=templateDropState();if(!st)return [];
+ return X.physics.capsules.filter(function(c){return st.capsuleIds.indexOf(c.id)>-1})}
+function templateStepEvidence(c,step){
+ if(step==='tag')return c.fieldLocation;
+ if(step==='hash_verify')return l1Sha256(c.inlineText||'')===c.hash?'SHA-256 matches inline text':null;
+ if(step==='rights_check')return c.contributor==='ace'&&c.rightsBasis==='original'&&c.rightsRef?
+  'recorded contributor Ace, original basis, no copied source':null;
+ if(step==='index')return c.id+' · '+c.category+' · '+c.fieldLocation+' · '+c.custody;
+ if(step==='classify')return c.category+' starter for '+WORLD_NAME(c.destinationPlanet);
+ if(step==='route_recommendation')return c.workflow;
+ if(step==='custody_ready')return 'sealed in SIFT custody; licensed voyage and Johntrail gates remain';
+ return null}
+function dropHandlingTick(opts){
+ opts=opts||{};var st=templateDropState();if(!st)return {ok:false,reason:'No template drop.'};
+ if(!opts.force&&tickNow()%TEMPLATE_DROP_CFG.workEveryTicks!==0)return {ok:true,worked:[]};
+ if(st.lastWorkTick===tickNow()&&!opts.force)return {ok:true,worked:[]};
+ st.lastWorkTick=tickNow();
+ var queue=templateCapsules().filter(function(c){return c.handling&&
+  ['queued','working'].indexOf(c.handling.state)>-1});
+ var workers=st.workers.filter(function(w){return tickNow()>=(w.restUntil||0)}).
+  slice(0,TEMPLATE_DROP_CFG.workersPerCadence),worked=[];
+ workers.forEach(function(w,i){var c=queue[i];if(!c){w.current=null;return}
+  var step=TEMPLATE_DROP_CFG.steps[c.handling.steps.length];
+  if(!step){c.handling.state='ready';c.handling.next=null;return}
+  var evidence=templateStepEvidence(c,step);
+  w.current=c.id+' · '+step;
+  if(!evidence){c.handling.state='blocked';c.handling.blocked=step+' evidence failed';
+   c.handling.next=step;worked.push({capsuleId:c.id,step:step,by:w.name,blocked:true});return}
+  var task=physTask('dropworld_handling',[w.name,'SIFT'],'dropworld',
+   {capsuleId:c.id,step:step,evidence:evidence});
+  c.handling.steps.push({id:step,state:'complete',by:w.name,tick:tickNow(),
+   evidence:evidence,taskId:task.id});
+  c.handling.current=w.name+' · '+step;
+  c.handling.next=TEMPLATE_DROP_CFG.steps[c.handling.steps.length]||null;
+  c.handling.state=c.handling.next?'working':'ready';
+  if(c.handling.state==='ready')c.custody='SIFT custody — handling ready, voyage not claimed';
+  w.jobsDone++;w.consecutive++;
+  if(w.consecutive>=TEMPLATE_DROP_CFG.restAfterJobs){
+   w.restUntil=tickNow()+TEMPLATE_DROP_CFG.restTicks;w.consecutive=0;w.current='resting until tick '+w.restUntil}
+  worked.push({capsuleId:c.id,step:step,by:w.name,evidence:evidence})});
+ physSave();return {ok:true,worked:worked,queue:queue.length}}
+function templateExport(id){
+ var c=X.physics.capsules.filter(function(x){return x.id===id&&x.inlineText})[0];
+ if(!c)return facRefuse('Inline template capsule not found.');
+ if(l1Sha256(c.inlineText)!==c.hash)return facRefuse('Inline text hash does not match. Export refused.');
+ return {ok:true,filename:c.templateDropId+'.md',content:c.inlineText,hash:c.hash,
+  result:'Original starter template text ready. Inert data, not executable code or a buyer-ready product.'}}
+function templateDropHTML(){
+ var st=templateDropState();if(!st)return '';
+ var caps=templateCapsules(),ready=caps.filter(function(c){return c.handling.state==='ready'}),
+  blocked=caps.filter(function(c){return c.handling.state==='blocked'}),
+  queue=caps.filter(function(c){return ['queued','working'].indexOf(c.handling.state)>-1});
+ var speak='Ace original template drop. '+caps.length+' templates. '+st.line+' '+
+  queue.length+' in the Sifter queue, '+ready.length+' handling ready, '+blocked.length+' blocked. '+
+  st.workers.map(function(w){return w.name+', '+w.role+', '+(w.current||'waiting')+
+   ', '+w.jobsDone+' recorded steps'}).join('. ')+
+  '. Templates: '+caps.map(function(c){return c.title+', '+c.handling.state+
+   (c.handling.next?', next '+c.handling.next.replace(/_/g,' '):'')}).join('; ')+
+  '. Licensed voyage, Johntrail decision, maker checker, rights and tests still apply. Heartbeat manufacture is not approved by this drop.';
+ return '<div class="sect" data-speak="'+esc(speak)+'">🎁 ACE TEMPLATE DROP — '+caps.length+' ORIGINALS · SIFTERS AT WORK</div>'+
+  facCard(speak,'<div style="font-size:12px"><b>Original, not copied.</b> Popular useful categories only.</div>'+
+   '<div class="meta">Queue '+queue.length+' · ready '+ready.length+' · blocked '+blocked.length+
+   ' · inline '+st.inlineBytes+' bytes · one-time seed tick '+st.seededTick+'</div>'+
+   st.workers.map(function(w){return '<div class="meta"><b>'+esc(w.name)+'</b> · '+esc(w.role)+
+    ' · '+esc(w.current||'waiting')+' · '+w.jobsDone+' steps'+
+    (tickNow()<(w.restUntil||0)?' · resting until tick '+w.restUntil:'')+'</div>'}).join(''))+
+  caps.map(function(c){return facCard(c.title+'. '+c.category+' starter for '+
+    WORLD_NAME(c.destinationPlanet)+'. Handling '+c.handling.state+
+    (c.handling.next?', next '+c.handling.next.replace(/_/g,' '):'')+'. '+c.limits+
+    '. Original Ace content, SHA-256 '+c.hash+'.',
+   '<div style="font-size:11px"><b>'+esc(c.title)+'</b> · '+esc(c.handling.state)+
+    (c.handling.next?' · next '+esc(c.handling.next):'')+'</div>'+
+   '<div class="meta">'+esc(WORLD_NAME(c.destinationPlanet))+' · '+esc(c.workflow)+'</div>'+
+   '<div class="meta">'+esc(c.limits)+' · hash '+esc(c.hash.slice(0,16))+'…</div>'+
+   '<details><summary data-speak="Inspect the exact original starter text for '+esc(c.title)+'">Inspect exact starter text</summary><pre style="white-space:pre-wrap;font-size:10px">'+esc(c.inlineText)+'</pre></details>'+
+   facBtn(null,'⬇ EXPORT TEMPLATE','Export the exact original starter text for '+c.title+'. Inert markdown, not a buyer-ready product.','data-template-export="'+c.id+'"'))}).join('')}
+
 FACTORY_POSITIONS.push(
  facPosition('drop_warden','Drop Warden','SIFT','dropworld','Drop Field, Dropworld','New resident character: no existing inhabitant lives on Dropworld. Not fleet, preserving 35.'),
  facPosition('fuel_refinery','Command HQ refinery line','FORGE-1','command','Command HQ refinery','Existing builder.'),
@@ -10612,7 +11183,7 @@ FACTORY_POSITIONS.push(
  facPosition('video_retrieval','Video retrieval and movement','NOVA-7','dropworld','Drop Field video lane','Existing original; future Commander path only, not promoted.'),
  facPosition('music_retrieval','Music and audio movement','CIPHER-X','dropworld','Drop Field audio lane','Existing systems original who knows music files.'));
 FACTORY_POSITIONS[FACTORY_POSITIONS.length-5].newCharacter=true;
-physMigrate();physSync();shipEnsureAll();itemMigrateAll();
+physMigrate();physSync();shipEnsureAll();itemMigrateAll();templateDropSeed();
 
 /* ── [MODULAR INHABITANTS + SPARK + SAFE UNIFIED CHAT — Slice 1, Dec 13, 2026.
    The Spark is the inner logic of an AI agent chatbot: one stable, seeded,
@@ -21942,7 +22513,9 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  chem:{hash:chemHash,standing:chemStanding,ofCrew:chemOfCrew,tick:chemistryTick,mult:chemProdMult,ferry:ferryNative,html:chemistryHTML},
  overdrive:{delta:buildStateDelta,entry:generateLoreEntry,rumors:sectorRumors,hooks:openHooks,sensory:function(loc){return SENSORY_LINES[loc]||SENSORY_LINES.command},voice:voiceStyleOf},
  directives:{issue:issueDirective,activeFor:activeForDirective,applyTo:applyDirective},
- urgency:{tick:urgencyTick,route:routeUrgentResponse,send:sendMessage,handoff:peerHandoff},
+ urgency:{tick:urgencyTick,route:routeUrgentResponse,send:sendMessage,handoff:peerHandoff,scan:scanCrises,active:alertCurrentCrises,history:crisisHistory},
+ alerts:{view:alertView,summary:alertSummary,html:alertSummaryHTML,recordResolution:recordCrisisResolution},
+ logistics:{config:function(){return modularClone(LOGISTICS_CFG)},state:logisticsState,jobs:function(){return logisticsEnsureJobs()},tick:logisticsTick,deliveries:logisticsDeliveries,launch:logisticsLaunch,line:logisticsCrisisLine,html:logisticsHTML,directiveGather:logisticsDirectiveGather},
  radio:{dispatch:radioDispatch,toggle:radioToggle,read:radioReadLatest,list:function(){return X.radio.dispatches}},
  spans:{record:recordSpan,of:spansOf,evaluate:evaluateProduct,product:recordProductSpans},
  breakers:{status:breakerStatus,tick:breakerTick,trip:breakerTrip,release:breakerRelease,frozen:breakerFrozen,observe:breakerObserve},
@@ -21970,7 +22543,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  thinkers:{characters:function(){return THINKERS},status:thinkerStatus,context:thinkerContext,validate:validateThinkerProposal,ask:askThinker,decide:decideThinkerProposal},
  visuals:{caps:function(){return VISUAL_CAPS},targets:visualTargets,validate:visualValidateBytes,hash:visualHash,importFile:visualImportFile,concept:visualRecordConcept,decide:visualDecide,remove:visualDelete,counts:visualCounts,forTarget:visualFor,html:visualHTML,planetHTML:visualPlanetHTML,characterHTML:visualCharacterHTML,exportPacket:visualExportPacket,stagePacket:visualStagePacket,applyPacket:visualApplyPacket,hydrate:visualHydrate,setBlobStore:function(x){VISUAL_STORE_OVERRIDE=x},state:function(){return X.visuals}},
  physics:{state:function(){return X.physics},migrate:physMigrate,sync:physSync,extract:physExtract,survey:physSurvey,refineFuel:physRefineFuel,transport:physTransport,deliver:physDeliver,refuel:physRefuel,needs:physNeeds,postContract:physPostContract,acceptContract:physAcceptContract,completeContract:physCompleteContract,audit:physAudit,counts:physCounts,tick:physTick,legitimacy:physLegitimacy,html:physicsHTML,planetHTML:physicsPlanetHTML,items:{list:function(){return X.physics.items},migrate:itemMigrateAll,analyze:itemAnalyze,decide:itemDecide,counts:itemCounts,html:itemHTML,spawnArtifact:spawnArtifact,surveyPlanet:surveyPlanet,expedition:startExpedition,recover:recoverRelic,explore:explorePlanet,leaveRelic:leaveRelic,scavengerAct:scavengerAct,claim:itemClaim,grab:itemGrab,load:itemLoad,deliver:itemDeliver,use:itemUse},ships:{classes:function(){return SHIP_CLASSES},list:shipEnsureAll,remaining:shipRemaining,find:shipFind,manifests:function(){return X.physics.manifests},html:shipsHTML},handoff:physHandoff,index:{planet:planetIndex,shift:indexShift,sign:indexSign,counts:indexCounts,html:planetIndexHTML}},
- dropworld:{caps:function(){return DROP_CAPS},licenses:function(){return DROP_LICENSES},validate:dropValidate,importFile:dropImport,claim:dropClaim,retrieve:dropRetrieve,analyze:dropAnalyze,decide:dropDecide,qualified:dropQualified,party:dropParty,index:dropIndex,ledger:dropLedger,routes:function(){return DROP_ROUTES},counts:dropCounts,html:dropHTML,load:dropLoad,deliver:dropDeliver},
+ dropworld:{caps:function(){return DROP_CAPS},licenses:function(){return DROP_LICENSES},validate:dropValidate,importFile:dropImport,claim:dropClaim,retrieve:dropRetrieve,analyze:dropAnalyze,decide:dropDecide,qualified:dropQualified,party:dropParty,index:dropIndex,ledger:dropLedger,routes:function(){return DROP_ROUTES},counts:dropCounts,html:dropHTML,load:dropLoad,deliver:dropDeliver,templates:function(){return templateCapsules()},templateState:templateDropState,templateSeed:templateDropSeed,handlingTick:dropHandlingTick,templateExport:templateExport,templateHTML:templateDropHTML},
  line1:{lifecycle:{create:l1CreateTicket,select:l1SelectTicket,selectIntake:l1SelectIntake,
    archive:function(id,opts){return l1SetLifecycle(id,'archived',opts)},
    close:function(id,opts){return l1SetLifecycle(id,'closed',opts)},
