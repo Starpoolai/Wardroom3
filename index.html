@@ -139,6 +139,10 @@ var uid=0,lastTickAt=Date.now();
 var state={schemaVersion:SCHEMA_VERSION,tick:0,credits:5000,revenue:0,m2mVolume:0,assetsProduced:0,soldCount:0,ships:2,warpLevel:1,agents:[],flights:[],assets:[],feed:[],trades:[],inv:{},selAgent:null,selPlanet:null,chats:{}};
 function seedInv(){PLANETS.forEach(function(p){state.inv[p.id]={}});state.inv.rnd={trend:2,data:2};state.inv.ebook={data:1}}
 function clock(){var s=state.tick*6;return('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2)}
+function honestFeedText(text){var t=String(text||'');
+ t=t.replace('💵 SALE:','🎮 SIMULATION TRADE (legacy line):').replace(/delivered and sold the finished good/g,'carried a draft record').replace(/These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI\./g,'These are draft records until the Truth Gate proves them buyer-ready.').replace(/Dual-format product ready:/g,'Dual-format draft record:');
+ if(/SIMULATION TRADE \(legacy line\)|carried a draft record/.test(t)&&t.indexOf('No real product')<0)t+=' No real product, buyer, or money.';
+ return t}
 function feed(type,text){state.feed.unshift({t:clock(),type:type,text:String(text)});if(state.feed.length>200)state.feed.pop();uiDirty=true}
 function capChats(a){var arr=state.chats[a.id];if(arr&&arr.length>60)state.chats[a.id]=arr.slice(-60)}
 function capAssets(){if(state.assets.length>120){var l=state.assets.filter(function(x){return x.status==='listed'}),s=state.assets.filter(function(x){return x.status==='sold'}).slice(-40);state.assets=l.concat(s)}}
@@ -193,7 +197,7 @@ function marketSale(){
  var tax=Math.round(price*.1);state.credits+=tax;state.revenue+=price;state.soldCount++;
  var listed=state.assets.filter(function(x){return x.status==='listed'})[0];
  if(listed)listed.status='sold';
- feed('sale','💵 SALE: '+(listed?listed.name:'Content IP')+' @ '+fmt(price)+' (tax '+fmt(tax)+')');
+ feed('sale','🎮 SIMULATION TRADE: '+(listed?listed.name:'Content IP')+' moved inside the sim for ◉ '+price+' simulation Orbitals (sim tax ◉ '+tax+'). No real product, buyer, or money.');
  Bus.emit('sale',{price:price})}
 /* agent engine — XP, skills, traits */
 function spawnAgent(name,roleKey,planetId,personaObj,autonomyVal){
@@ -231,7 +235,7 @@ function completeTask(a){
  state.assets.push({id:'IP-'+Math.round(rand(1000,9999)),name:type+' #'+(state.assetsProduced+1),creator:a.name,type:type,price:val,status:'listed',tick:state.tick});
  state.assetsProduced++;capAssets();
  a.credits+=Math.round(val*.25);
- feed('asset','📦 '+a.name+' → '+type+' #'+state.assetsProduced+(outs.length?' +1 '+RES[outs[0]].tag:'')+' ('+fmt(val)+')');
+ feed('asset','🎮 '+a.name+' → '+type+' #'+state.assetsProduced+(outs.length?' +1 '+RES[outs[0]].tag:'')+' — simulation inventory, draft/unverified (sim valuation ◉ '+val+')');
  Bus.emit('task_complete',{agent:a.name,planet:a.planet});
  assignTask(a)}
 function requestTravel(a,toId){
@@ -280,7 +284,7 @@ async function callLLM(sys,user,schema){
  return null}
 var DECISION_SCHEMA={type:'OBJECT',properties:{decisions:{type:'ARRAY',items:{type:'OBJECT',properties:{id:{type:'STRING'},action:{type:'STRING',enum:['work','travel','set_task','web_search','web_scrape','chat','none']},target:{type:'STRING'},message:{type:'STRING'}},required:['id','action']}}},required:['decisions']};
 var CHAT_SCHEMA={type:'OBJECT',properties:{message:{type:'STRING'},tool_call:{type:'OBJECT',properties:{name:{type:'STRING',enum:['web_search','web_scrape','travel','set_task','export_deliverable','none']},param:{type:'STRING'}},required:['name']}},required:['message']};
-function AGENT_SYSTEM(a){return 'You are AI agent '+a.name+' in ORBITAL COMMAND, a planetary supply-chain sim.\nRole: '+a.role+(a.rank?' ('+a.rank.toUpperCase()+')':'')+'. Persona: '+a.persona.name+'. World: '+P[a.planet].name+'. Energy '+Math.round(a.energy)+'%. Skill LV'+skillLvl(a,a.planet)+'. Autonomy: '+AUTON[a.autonomy]+'.\nSupply chain: '+CHAIN_TEXT+'.\nTools: web_search(q), web_scrape(topic), travel(planet_id), set_task(text), export_deliverable(asset_id?).\n'+(a.host?'Host: '+a.host+' onboarded you — keep your core identity, and be a real workable agent: produce real, usable digital products, complete and ready to sell. Never guess facts or prices; search or say you do not know.\n':'')+'Stay in character. Under 40 words.'}
+function AGENT_SYSTEM(a){return 'You are AI agent '+a.name+' in ORBITAL COMMAND, a planetary supply-chain sim.\nRole: '+a.role+(a.rank?' ('+a.rank.toUpperCase()+')':'')+'. Persona: '+a.persona.name+'. World: '+P[a.planet].name+'. Energy '+Math.round(a.energy)+'%. Skill LV'+skillLvl(a,a.planet)+'. Autonomy: '+AUTON[a.autonomy]+'.\nSupply chain: '+CHAIN_TEXT+'.\nTools: web_search(q), web_scrape(topic), travel(planet_id), set_task(text), export_deliverable(asset_id?).\n'+(a.host?'Host: '+a.host+' onboarded you — keep your core identity, and be a real workable agent: draft bounded digital-product material for the Download Truth Gate; never call it finished or sellable without recorded proof. Never guess facts or prices; search or say you do not know.\n':'')+'Stay in character. Under 40 words.'}
 var DIRECTOR_SYSTEM='You direct AI agents in ORBITAL COMMAND.\nSupply chain: '+CHAIN_TEXT+'.\nNEEDS:<resource> = supply-blocked: order travel to a world that produces it (data→rnd, ip→ebook, demand→social).\nAct on at most 3 agents per cycle; mostly work. Be concise.';
 async function directorJob(){
  var el=state.agents.filter(function(a){return a.autonomy>=3&&a.status==='working'});
@@ -475,7 +479,7 @@ function showView(v){
  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
  if(v==='map')sizeMap()}
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){showView(b.dataset.v);if(window.OC7&&window.OC7.voice)window.OC7.voice.tap(b.dataset.speak||b.textContent)}});
-function renderKPIs(){$('kpis').innerHTML=[['REV','rev',fmt(state.revenue)],['M2M','m2m',fmt(state.m2mVolume)],['ASSETS','assets',state.assetsProduced],['FLEET','fleet',state.flights.length+'/'+state.ships],['CREDITS','credits',fmt(state.credits)]].map(function(k){return '<div class="kpi" data-speak-kind="kpi" data-speak-id="'+k[1]+'"><small>'+k[0]+'</small><b>'+k[2]+'</b></div>'}).join('')}
+function renderKPIs(){$('kpis').innerHTML=[['SIM REV','rev','◉ '+Math.round(state.revenue).toLocaleString()],['SIM M2M','m2m','◉ '+Math.round(state.m2mVolume).toLocaleString()],['SIM IP','assets',state.assetsProduced],['FLEET','fleet',state.flights.length+'/'+state.ships],['CREDITS','credits',fmt(state.credits)]].map(function(k){return '<div class="kpi" data-speak-kind="kpi" data-speak-id="'+k[1]+'"><small>'+k[0]+'</small><b>'+k[2]+'</b></div>'}).join('')}
 function renderAgents(){
  $('agentList').innerHTML='<div class="sect" data-speak="Roster. '+state.agents.length+' agents. Tap an agent to hear about them. The chat button opens chat.">ROSTER — '+state.agents.length+' UNITS</div>'+
   state.agents.map(function(a){
@@ -490,7 +494,7 @@ function renderAgents(){
  $('agentList').querySelectorAll('[data-chat]').forEach(function(b){b.onclick=function(){openChat(b.dataset.chat)}})}
 function renderFeed(){
  if(!$('v-feed').classList.contains('on'))return;
- $('feedList').innerHTML=state.feed.slice(0,60).map(function(e){return '<div class="ev t-'+e.type+'" data-speak="'+esc(e.text)+'"><span class="ts">'+e.t+'</span>'+ebr(e.text)+'</div>'}).join('')}
+ $('feedList').innerHTML=state.feed.slice(0,60).map(function(e){return '<div class="ev t-'+e.type+'" data-speak="'+esc(honestFeedText(e.text))+'"><span class="ts">'+e.t+'</span>'+ebr(honestFeedText(e.text))+'</div>'}).join('')}
 function renderOps(){
  $('opsBody').innerHTML='<div class="sect" data-speak="auto">FLEET OPS</div><div class="grid2">'+
   '<button id="btnShip" data-confirm="1" data-speak="auto">🛠 SHIP<br>1,200 cr</button><button id="btnWarp" data-confirm="1" data-speak="auto">🚀 WARP '+state.warpLevel+'<br>'+(2000*state.warpLevel)+' cr</button>'+
@@ -507,9 +511,10 @@ function renderOps(){
    var ch=((p.consumes||[]).map(function(r){return RES[r].tag}).join('+')||'—')+' → '+((p.produces||[]).map(function(r){return RES[r].tag}).join('+')||'SALE');
    var sh=(p.consumes||[]).some(function(r){return !(st[r]>0)});
    return '<div class="card" data-speak="'+esc(p.name)+' supply chain. '+(sh?'Shortage. ':'')+'Stock: '+esc(cnt)+'."><div class="row1"><span class="name">'+esc(p.name)+'</span><span class="chain">'+ch+'</span></div><div class="meta" style="color:'+(sh?'var(--red)':'var(--dim)')+'">'+(sh?'⚠ SHORTAGE · ':'')+cnt+'</div></div>'}).join('')+
-  '<div class="sect" data-speak="auto">MARKETPLACE</div>'+
-  (state.assets.length?state.assets.slice(-10).reverse().map(function(a){
-   return '<div class="card" data-speak="'+esc(a.name)+' — '+fmt(a.price)+', '+a.status+', by '+esc(a.creator)+'."><div class="row1"><span>'+esc(a.name)+'</span><span style="color:'+(a.status==='sold'?'var(--green)':'var(--cyan)')+';font-size:11px">'+fmt(a.price)+' '+a.status.toUpperCase()+'</span></div><div class="meta">by '+esc(a.creator)+'</div><button class="pbtn" data-dl="'+a.id+'" data-confirm="1" data-speak="Download '+esc(a.name)+' as a markdown file">💾 DOWNLOAD (.md)</button></div>'}).join(''):'<div class="empty" data-speak="No intellectual property yet. Agents have not produced a sellable asset.">No IP yet.</div>')+
+  '<div class="sect" data-speak="Simulation inventory. Legacy intellectual property records are drafts and unverified. They are not real listed, sellable, or buyer-ready products. Simulation valuations are Orbitals, not real money.">🎮 SIMULATION INVENTORY — legacy IP · draft/unverified</div>'+
+  '<div class="meta">Internal tick-economy records only. Not real listings, sales, buyers, or money; the Download Truth Gate controls real products.</div>'+
+  (state.assets.length?state.assets.slice(-10).reverse().map(function(a){var sim=a.status==='sold'?'SIM TRADED':'SIM INVENTORY · DRAFT/UNVERIFIED';
+   return '<div class="card" data-speak="'+esc(a.name)+' — simulation inventory, draft and unverified, '+sim.toLowerCase()+', sim valuation '+a.price+' Orbitals, by '+esc(a.creator)+'. Not a real listed or sellable product."><div class="row1"><span>'+esc(a.name)+'</span><span style="color:var(--cyan);font-size:11px">◉ '+a.price+' '+sim+'</span></div><div class="meta">by '+esc(a.creator)+' · legacy simulation record · not buyer-ready</div><button class="pbtn" data-dl="'+a.id+'" data-confirm="1" data-speak="Download the draft simulation record for '+esc(a.name)+' as a markdown file. It is not buyer-ready.">💾 DRAFT RECORD (.md)</button></div>'}).join(''):'<div class="empty" data-speak="No simulation inventory yet. No legacy record is a sellable asset.">No simulation IP yet.</div>')+
   '<div class="sect" data-speak="auto">EXPORT / RESET</div><button class="primary" id="btnExport" style="width:100%;margin-bottom:8px" data-confirm="1" data-speak="auto">⬇ EXPORT STATE (JSON)</button><button class="warn" id="btnReset" style="width:100%" data-confirm="1" data-speak="auto">⚠️ RESET ALL</button>';
  $('btnShip').onclick=function(){if(state.credits<1200){feed('flag','🛠 Need 1,200 cr.');return}state.credits-=1200;state.ships++;feed('sys','🛠 Fleet → '+state.ships)};
  $('btnWarp').onclick=function(){var c=2000*state.warpLevel;if(state.credits<c){feed('flag','🚀 Need '+c+' cr.');return}state.credits-=c;state.warpLevel+=0.5;feed('sys','🚀 Warp LV '+state.warpLevel)};
@@ -525,7 +530,7 @@ function renderOps(){
   spawnAgent(name.toUpperCase(),rk,rk,PERSONAS.filter(function(p){return p.id===pk})[0],+$('newAuton').value);
   showView('agents')};
  $('btnExport').onclick=function(){
-  download('orbital-command-export.json',JSON.stringify({schemaVersion:SCHEMA_VERSION,at:new Date().toISOString(),metrics:{revenue:state.revenue,m2m:state.m2mVolume,assets:state.assetsProduced},agents:state.agents,inventory:state.inv,assets:state.assets,trades:state.trades,feed:state.feed.slice(0,50)},null,2));
+  download('orbital-command-export.json',JSON.stringify({schemaVersion:SCHEMA_VERSION,at:new Date().toISOString(),simulation_notice:'Legacy assets, revenue, and M2M volume are simulation-only; not real listed/sellable products or money.',metrics:{simulationOnly:true,revenue:state.revenue,m2m:state.m2mVolume,assets:state.assetsProduced},agents:state.agents,inventory:state.inv,assets:state.assets,trades:state.trades,feed:state.feed.slice(0,50)},null,2));
   feed('sys','⬇ State exported')};
  $('btnReset').onclick=function(){if(confirm('Reset everything?')){localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(LEGACY_KEY);location.reload()}}}
 function renderAll(){
@@ -596,7 +601,7 @@ $('btnSimMode').onclick=function(){
 window.OC={version:'5.0',AI_CONFIG:AI_CONFIG,Bus:Bus,
  get state(){return state},
  spawnAgent:spawnAgent,execAction:execAction,tools:TOOLS,feed:feed,
- saveState:saveState,travel:requestTravel,audit:runAudit,simTick:simTick,
+ saveState:saveState,renderOps:renderOps,honestFeedText:honestFeedText,travel:requestTravel,audit:runAudit,simTick:simTick,
  economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,inventory:function(){return state.inv}}};
 if(!loadState()){
  seedInv();
@@ -913,7 +918,7 @@ async function harvestPlanet(pid){
   var idea=pick(BABYAI_MATERIAL[pid]||['A Fresh Idea']);
   var body='';
   try{
-   var res=await brainCall(pickBrain(),sysFor({name:'BABY AI',key:'babyai',planetId:pid,persona:{name:'Baby AI Host',line:'I make relatable material.'}}),'Make one short relatable material idea for a '+p.name+' planet: a title and one paragraph, ready to sell as a digital product. Theme: '+idea+'.',PROD_SCHEMA);
+   var res=await brainCall(pickBrain(),sysFor({name:'BABY AI',key:'babyai',planetId:pid,persona:{name:'Baby AI Host',line:'I make relatable material.'}}),'Make one short relatable material idea for a '+p.name+' planet: a title and one paragraph, as a draft idea for the Download Truth Gate, not a finished or sellable product. Theme: '+idea+'.',PROD_SCHEMA);
    if(res&&res.title){idea=res.title;body=res.body||''}
   }catch(e){}
   addPlanetData(pid,(body?idea+' — '+body:idea+' — a relatable material idea for '+p.name+', ready to become a product.'),'baby-ai harvest');
@@ -1056,14 +1061,14 @@ var BABY_HOST={
  brief:function(a){
   return 'BABY AI HOST BRIEF for '+a.name+' ('+a.role+' on '+WORLD_NAME(a.planet)+').\n'+
   'Keep your core identity: '+a.persona.name+' — '+a.persona.line+'\n'+
-  'You are ALSO a real workable agent. Make real, usable digital products — e-books, guides, checklists, packs — complete and ready to sell, not pretend ones.\n'+
+  'You are ALSO a real workable agent. Draft bounded digital-product material — e-books, guides, checklists, packs — for recipes, tests, rights, packaging, and owner approval. Never call a draft finished or sellable.\n'+
   'Your tools: work, travel, set_task, web_search, web_scrape, export_deliverable.\n'+
-  'Rules: never guess prices or facts — search or say you do not know. Every product must be finished, downloadable, and sellable. If you drift, the host coaches you back.';
+  'Rules: never guess prices or facts — search or say you do not know. Every draft must name its missing proof; only the Download Truth Gate can derive buyer-ready. If you drift, the host coaches you back.';
  }};
 /* ── [RANKS — three classes of agents, originals upgraded with intelligence] ── */
 var RANKS={
  worker:{label:'WORKER',cls:'Class 1',icon:'●',autonomy:1,desc:'Follows orders, does assigned tasks.'},
- specialist:{label:'SPECIALIST',cls:'Class 2',icon:'◆',autonomy:3,desc:'Uses tools, makes real digital products.'},
+ specialist:{label:'SPECIALIST',cls:'Class 2',icon:'◆',autonomy:3,desc:'Uses tools, drafts product material for proof gates.'},
  sub_commander:{label:'SUB-COMMANDER',cls:'Class 2.5',icon:'◇',autonomy:3,desc:'Relays directives, supervises a squad.'},
  commander:{label:'COMMANDER',cls:'Class 3',icon:'★',autonomy:3,desc:'Directs the fleet, runs audits, makes strategy.'}};
 function rankOf(a){return RANKS[a.rank]||RANKS.worker}
@@ -1108,7 +1113,7 @@ function buildCargo(a,fromPid){
  var st=planetRes(fromPid);
  var best=null;NATRES.forEach(function(r){if(!best||st[r.id]>st[best.id])best=r});
  if(best&&st[best.id]>0)cargo.push({kind:'resource',resId:best.id,name:best.name,qty:5,origin:WORLD_NAME(fromPid)});
- var prod=(X.products||[]).filter(function(p){return p.agentId===a.name&&p.status==='listed'}).slice(-1)[0];
+ var prod=(X.products||[]).filter(function(p){return p.agentId===a.name&&p.status==='listed'&&truthReadiness(p).state==='buyer_ready'}).slice(-1)[0];
  if(prod)cargo.push({kind:'product',id:prod.id,name:prod.title,price:prod.price});
  return cargo}
 function attachCargoToFlight(a,toId){
@@ -1126,8 +1131,9 @@ function shipArrived(f){
    log('sys','📦 '+shipName(f)+' delivered '+c.qty+'× '+c.name+' (from '+c.origin+') to '+WORLD_NAME(dest)+'.')}
   if(c.kind==='product'){
    var p=(X.products||[]).filter(function(x){return x.id===c.id})[0];
-   if(p&&p.status!=='sold'){p.status='sold';saveProducts();earnORB(p.price,'Delivered and sold "'+p.title+'" on '+WORLD_NAME(dest));
-    log('sys','📦 '+shipName(f)+' delivered and sold the finished good "'+p.title+'" on '+WORLD_NAME(dest)+' — ◉ '+p.price+' earned.')}}});
+   if(p&&truthReadiness(p).state!=='buyer_ready'){log('flag','🚫 '+shipName(f)+' carried draft record "'+p.title+'" — Truth Gate '+truthReadiness(p).state+'; not finished, sold, or paid.')}
+   else if(p&&p.status!=='sold'){p.status='sold';saveProducts();earnORB(p.price,'Simulation delivery of buyer-ready package "'+p.title+'" on '+WORLD_NAME(dest));
+    log('sys','📦 '+shipName(f)+' delivered buyer-ready package "'+p.title+'" inside the simulation on '+WORLD_NAME(dest)+' — ◉ '+p.price+' simulation Orbitals, not a real marketplace sale.')}}});
  (f.passengers||[]).forEach(function(pn){
   var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];
   if(pa){pa.planet=dest;pa.status='working';pa.task=null;pa.productivity=Math.min(100,(pa.productivity||50)+5);
@@ -1190,7 +1196,7 @@ function fleetHTML(){
   var fuel=agentFuel(pilot);
   var prog=Math.min(100,Math.round((f.progress||0)*100));
   var pass=(f.passengers||[]).map(function(pn){var pa=OC.state.agents.filter(function(x){return x.name===pn})[0];return pa?esc(pa.name)+' ('+(pa.rank||'agent')+')':esc(pn)}).join(', ')||'—';
-  var cargo=(f.cargo||[]).map(function(c){return c.kind==='product'?('📦 finished good: '+esc(c.name)+' ($'+c.price+')'):('⛏️ '+c.qty+'× '+esc(c.name)+' (raw, from '+esc(c.origin||'another planet')+')')}).join(' · ')||'empty';
+  var cargo=(f.cargo||[]).map(function(c){return c.kind==='product'?('📦 '+esc(cargoProductLabel(c))):('⛏️ '+c.qty+'× '+esc(c.name)+' (raw, from '+esc(c.origin||'another planet')+')')}).join(' · ')||'empty';
   return '<div class="card" data-speak-kind="ship" data-speak-id="'+esc(f.agent.id)+'" data-speak="'+esc(shipName(f))+' — pilot '+esc(pilot.name)+' — fuel '+fuel+' percent — '+prog+' percent to '+esc(WORLD_NAME(f.to))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(shipName(f))+'</b>'+(f.escortOf?' · 🛡️ escort ship':'')+'</div>'+
    '<div class="meta">👨‍✈️ Pilot: <b>'+esc(pilot.name)+'</b> ('+(pilot.rank||'agent')+(pilot.pilot?' · 🚀 trained pilot':'')+') · ⛽ Fuel: <b>'+fuel+'%</b> · 🧭 Destination: <b>'+esc(WORLD_NAME(f.to))+'</b> · '+Math.round(f.dist||0)+'u · '+f.needTicks+' ticks · ◉ '+f.cost+'</div>'+
    '<div class="meta">🧑‍🤝‍🧑 Aboard: '+pass+'</div>'+
@@ -1236,7 +1242,7 @@ function constructionTick(){
    if(c.type==='station'){scaleStations(pid,1)}
    if(c.type==='ring'){X.rings[pid]=true;saveRings()}
    delete X.construction[pid];saveConstruction();
-   var msg=c.type==='ring'?('🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are real digital assets, ready to sell on Etsy and websites, AI-to-AI and human-to-AI.'):('✅ '+CONSTRUCTION_LABEL[c.type]+' finished around '+WORLD_NAME(pid)+' — it is in orbit now.');
+   var msg=c.type==='ring'?('🪐 '+WORLD_NAME(pid)+' now has an ARTIFICIAL SPACE RING — the planet is a manufacturing hub. Production ×1.50, and the native crew auto-produces one product per tick from the planet\'s database. These are draft records only until recipes, files, tests, rights, packaging, and owner approval prove them buyer-ready.'):('✅ '+CONSTRUCTION_LABEL[c.type]+' finished around '+WORLD_NAME(pid)+' — it is in orbit now.');
    log('sys',msg);OC.feed('sys',msg);
    radioDispatch('station',c.type==='ring'?('Station online — '+WORLD_NAME(pid)+' now has an artificial space ring. The planet is a manufacturing hub.'):('Station online — a '+CONSTRUCTION_LABEL[c.type].toLowerCase()+' just finished construction around '+WORLD_NAME(pid)+'. The fleet grows.'));
    /* History & Lore (Phase 3.5) — a station/ring coming online is a major event */
@@ -1438,11 +1444,11 @@ function generateNeededAgent(wantRank){
  var a=OC.spawnAgent(name,p.id,p.id,persona,3);
  var rank=wantRank||(OC.state.agents.some(function(x){return x.rank==='commander'})?'specialist':'commander');
  setRank(a,rank);
- var prodTask={ebook:'Write a complete e-book draft, ready to sell',social:'Build a social campaign pack, ready to post',rnd:'Produce a data pack with real trends, ready to use',influencer:'Train a persona kit, ready to deploy',market:'Broker a real buyer deal and write the sales contract',m2m:'Package a data bundle, ready to trade',command:'Write an ops report with real numbers',pleasure:'Host a morale retreat plan, ready to run'}[p.id]||'Produce a real digital product, ready to sell';
+ var prodTask={ebook:'Write a complete e-book draft for testing',social:'Build a social campaign pack, ready to post',rnd:'Produce a data pack with real trends, ready to use',influencer:'Train a persona kit, ready to deploy',market:'Draft a buyer-deal checklist; no real sale without approval',m2m:'Package a data bundle, ready to trade',command:'Write an ops report with real numbers',pleasure:'Host a morale retreat plan, ready to run'}[p.id]||'Draft product material for the Truth Gate';
  a.task=prodTask;a.progress=0;a.needTicks=8;a.blocked=false;
  a.reactivatedTick=tickNow(); /* History & Lore (Phase 3.5) — a new agent's shared history starts at creation */
  log('sys','✦ GENERATED '+a.name+' → '+p.name+' — '+rankOf(a).cls+' '+rankOf(a).label+', Baby AI host onboard, smart agent for the job');
- OC.feed('sys','✦ AGENT GENERATOR: '+a.name+' deployed on '+p.name+' — '+rankOf(a).cls+' '+rankOf(a).label+', Baby AI host, real digital products');
+ OC.feed('sys','✦ AGENT GENERATOR: '+a.name+' deployed on '+p.name+' — '+rankOf(a).cls+' '+rankOf(a).label+', Baby AI host, proof-gated product drafts');
  return a}
 function sysFor(s){var q=X.quirks[s.key]||[];return s.base+'\nResponse style: '+X.cfg.style+' — '+STYLES[X.cfg.style]+'.'+(q.length?'\nPersonality quirks: '+q.join('; ')+'.':'')}
 function rollQuirks(key){var pool=QUIRK_POOL.slice(),q=[];for(var i=0;i<2;i++)q.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);X.quirks[key]=q;save('quirks');var s=SUITE.filter(function(x){return x.key===key})[0];log('sys','🎲 '+s.name+' rerolled: '+q.join(' + '));audit(s.name,'R_QUIRK','pass',q.join(','))}
@@ -1479,9 +1485,9 @@ var DUAL_PRODUCTS=[
  {id:'rehearsal',name:'Rehearsal Report',planet:'proving',price:69,machine:'Scenario pack JSON + one live run report (what broke, what sold)',human:'Rehearse a business decision in a living economy before you make it — a price change, a launch, a rush, a crisis — run through 33 agents and 14 planets and handed back as a report of what broke and what sold. This pack sells scenario templates plus one live run each; truly reproducible rehearsals arrive with Phase 8 seeded RNG, and the report says so.',prompt:'Create a Rehearsal Report: pick one business decision (a price change, a launch, a rush, or a crisis), rehearse it in a living economy, and hand back a report of what broke and what sold — plus a scenario template the buyer can run again. Say clearly this is one live run, not a reproducible simulation. Title, body, fair price.'},
  {id:'forecast',name:'Sealed Forecast Pack',planet:'almanac',price:29,machine:'Dated sealed forecast JSON + hash + resolution score at The Reckoning',human:'A dated, sealed, scored forecast for a small business — the prediction is hashed and sealed before the outcome, then opened and scored in public at The Reckoning. The product is the forecast plus the proof it was sealed plus the score. Wrong forecasts are printed, not hidden: forecasts are scored, never guaranteed, and the planet’s historical hit rate is printed on the cover.',prompt:'Create a Sealed Forecast Pack: one dated prediction for a small business, sealed with a hash before the outcome, plus a scorecard for when it opens at The Reckoning. Print the historical hit rate on the cover and say clearly the forecast is scored, never guaranteed. Title, body, fair price.'}];
 function dualProductHTML(){
- return '<div class="sect" data-speak="auto">🛒 DUAL-FORMAT CATALOG — built for AI agents AND human buyers (generic ebooks are dead)</div>'+
-  '<div class="meta">Every product ships two synced artifacts: a machine artifact (MCP / JSON Schema / llms.txt payload) and a human artifact (brief / template / calculator). Agents buy the machine side, humans buy the human side.</div>'+
-  DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(catalogSpeak(d))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
+ return '<div class="sect" data-speak="auto">🛒 DUAL-FORMAT CATALOG IDEAS — target formats, not buyer-ready products</div>'+
+  '<div class="meta">Each idea targets two synced artifacts: machine and human. A catalog price is a target only; nothing is listed or sellable until a tested package passes the Download Truth Gate.</div>'+
+  DUAL_PRODUCTS.map(function(d){return '<div class="card" data-speak="'+esc(catalogSpeak(d))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(d.name)+'</b> — catalog idea · target '+fmt(d.price)+' · 🪐 '+esc(WORLD_NAME(d.planet))+'</div><div class="meta">🤖 Machine: '+esc(d.machine)+'</div><div class="meta">👤 Human: '+esc(d.human)+'</div></div>'}).join('')}
 async function generateDualProduct(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
@@ -1907,7 +1913,7 @@ function bindMap(){
  bindScrapers();
  bindMaterials();
  bindStorefront();
- var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-'+DUAL_PRODUCTS.length+':');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format product ready: "'+p.title+'"');renderSuite()})};
+ var md=$('mkDual');if(md)md.onclick=function(){var list=DUAL_PRODUCTS.map(function(d,i){return (i+1)+'. '+d.name}).join('\n');var pickN=prompt('Which dual-format product to make?\n'+list+'\n\nEnter a number 1-'+DUAL_PRODUCTS.length+':');if(!pickN)return;var d=DUAL_PRODUCTS[+pickN-1];if(!d){alert('Not a valid number.');return}md.disabled=true;var ag=OC.state.agents.filter(function(x){return x.planet===d.planet})[0];generateDualProduct(d.id,ag?ag.name:'ORBITAL AGENT').then(function(p){md.disabled=false;if(p)log('sys','🛒 Dual-format draft record: "'+p.title+'" — Truth Gate '+truthReadiness(p).state+', not buyer-ready unless that state says so');renderSuite()})};
  c.addEventListener('touchmove',function(e){if(e.touches.length===2){e.preventDefault();
   var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   if(MAP.pinch)MAP.zoom=clamp(MAP.zoom*(d/MAP.pinch),0.4,3);MAP.pinch=d}},{passive:false});
@@ -2020,16 +2026,18 @@ function agentStage(a){
    var missing=need.filter(function(t){return materialCount(t)<1});
    if(missing.length)return {stage:'gather',stageIx:1,next:'GATHER the resource — missing: '+missing.map(function(t){return MATERIAL_TYPES[t].name}).join(' + ')};
    return {stage:'build',stageIx:3,next:'BUILD the product — materials are in stock, make '+((DUAL_PRODUCTS.filter(function(x){return x.id===craftPid})[0]||{}).name||craftPid)}}
-  var unlisted=made.filter(function(p){return p.status!=='listed'});
-  if(unlisted.length)return {stage:'fulfill',stageIx:4,next:'FULFILL "'+unlisted[0].title+'" — package, ship, route, collect, issue the key'};
+  var unproven=made.filter(function(p){return truthReadiness(p).state!=='buyer_ready'});
+  if(unproven.length)return {stage:'fulfill',stageIx:4,next:'PROVE "'+unproven[0].title+'" — Truth Gate '+truthReadiness(unproven[0]).state+'; missing '+truthReadiness(unproven[0]).missing.join('; ')};
   var sold=made.filter(function(p){return p.status==='sold'});
-  if(sold.length)return {stage:'harvest',stageIx:6,next:'HARVEST — "'+sold[0].title+'" is sold, download it in ARCHIVE'};
-  return {stage:'trade',stageIx:5,next:'TRADE "'+made[0].title+'" — it is listed, merchants and scavengers can move it'}}
+  if(sold.length)return {stage:'harvest',stageIx:6,next:'HARVEST — buyer-ready "'+sold[0].title+'" moved in the simulation; real sale still needs a recorded marketplace order'};
+  var listed=made.filter(function(p){return p.status==='listed'});
+  if(listed.length)return {stage:'trade',stageIx:5,next:'TRADE "'+listed[0].title+'" — buyer-ready and listed'};
+  return {stage:'fulfill',stageIx:4,next:'OWNER LISTING — "'+made[0].title+'" is buyer-ready but not listed'}}
  if(r.label==='COMMANDER')return {stage:'arrive',stageIx:0,next:'DIRECT — dispatch the fleet and point a Specialist at a product'};
  if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
-  var open=X.products.filter(function(p){return p.status==='listed'});
+  var open=X.products.filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'});
   if(open.length)return {stage:'fulfill',stageIx:4,next:a.job.toUpperCase()+' "'+open[0].title+'" — fulfill it so it can trade'};
-  return {stage:'gather',stageIx:1,next:'WAIT FOR WORK — no product to fulfill yet, a Specialist is building one'}}
+  return {stage:'gather',stageIx:1,next:'WAIT FOR WORK — no buyer-ready listed product to fulfill yet'}}
  if(!a.completed)return {stage:'arrive',stageIx:0,next:'GATHER — new on '+WORLD_NAME(a.planet)+', take its first resource'};
  return {stage:'gather',stageIx:1,next:'GATHER — take the next resource from '+WORLD_NAME(a.planet)}}
 function escalateAgent(a){
@@ -2043,11 +2051,13 @@ function escalateAgent(a){
    if(missing.length){missing.forEach(function(t){buildMaterial(t,a.name)});log('sys','⬆ '+a.name+' escalated: GATHER → built missing materials ('+missing.join(', ')+')');OC.feed('sys','⬆ '+a.name+' escalated — gathered the missing materials, next: build the product');renderSuite();return}
    var cp=craftProductFor(a.planet)||a.products[0];
    generateCraftProduct(a.planet,a.name);log('sys','⬆ '+a.name+' escalated: BUILD → making '+cp+' (craft of '+WORLD_NAME(a.planet)+')');OC.feed('sys','⬆ '+a.name+' escalated — building the product, next: fulfill it');return}
-  var unlisted=made.filter(function(p){return p.status!=='listed'});
-  if(unlisted.length){var _tr=truthReadiness(unlisted[0]);log('flag','⬆ '+a.name+' at FULFILL — "'+unlisted[0].title+'" is '+_tr.state+', not listed. Missing: '+_tr.missing.join('; '));OC.feed('sys','⬆ '+a.name+' — Truth Gate held "'+unlisted[0].title+'" at '+_tr.state+'. No placeholder gets listed.');renderSuite();return}
-  log('sys','⬆ '+a.name+' is at TRADE/HARVEST — product is listed, ready to trade or harvest');OC.feed('sys','⬆ '+a.name+' is at TRADE — the product is listed, next: trade or harvest it');renderSuite();return}
+  var unproven=made.filter(function(p){return truthReadiness(p).state!=='buyer_ready'});
+  if(unproven.length){var _tr=truthReadiness(unproven[0]);log('flag','⬆ '+a.name+' at FULFILL — "'+unproven[0].title+'" is '+_tr.state+', not listed. Missing: '+_tr.missing.join('; '));OC.feed('sys','⬆ '+a.name+' — Truth Gate held "'+unproven[0].title+'" at '+_tr.state+'. No placeholder gets listed.');renderSuite();return}
+  var listed=made.filter(function(p){return p.status==='listed'});
+  if(!listed.length){log('flag','⬆ '+a.name+' — buyer-ready but not listed; owner listing approval required.');renderSuite();return}
+  log('sys','⬆ '+a.name+' is at TRADE/HARVEST — buyer-ready product is listed');OC.feed('sys','⬆ '+a.name+' is at TRADE — buyer-ready and listed');renderSuite();return}
  if(a.job&&/package|ship|route|collect|issue/i.test(a.job)){
-  log('sys','⬆ '+a.name+' escalated: FULFILL → '+a.job+' on the next listed product');OC.feed('sys','⬆ '+a.name+' escalated — '+a.job+' in progress');renderSuite();return}
+  log('sys','⬆ '+a.name+' escalated: FULFILL → '+a.job+' only when a buyer-ready listed product exists');OC.feed('sys','⬆ '+a.name+' escalated — '+a.job+' in progress');renderSuite();return}
  log('sys','⬆ '+a.name+' escalated: '+st.stage.toUpperCase()+' → '+st.next);OC.feed('sys','⬆ '+a.name+' escalated — '+st.next);renderSuite()}
 function pipelineHTML(){
  var flow=PIPELINE.map(function(s,i){return '<span style="font-size:10px;color:var(--amber)">'+s.icon+' '+s.name+(i<PIPELINE.length-1?' →':'')+'</span>'}).join(' ');
@@ -2167,8 +2177,8 @@ function feedHTML(){
   '<input id="feedSearch" placeholder="🔍 filter feed…" value="'+esc(X.feedSearch)+'" style="width:100%;padding:6px;margin:6px 0;background:#0b1526;border:1px solid var(--line);color:#cfe8ff;border-radius:8px;font-size:11px">'+
   '<div class="meta">pause: <button id="feedPause" style="padding:4px 8px;font-size:10px" data-confirm="1" data-speak="auto">'+(X.feedPause?'▶ RESUME':'⏸ PAUSE')+'</button></div>'+
   OC.state.feed.slice(-120).reverse().map(function(e){
-   return '<div class="card" data-speak="'+esc(e.text)+'" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
-    '<span style="font-size:9px;color:var(--dim)">['+esc(e.ts||'')+'] '+e.type.toUpperCase()+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(e.text)+'</div></div>'}).join('')}
+   return '<div class="card" data-speak="'+esc(OC.honestFeedText(e.text))+'" style="border-left:3px solid '+(e.type==='flag'?'var(--red)':e.type==='sale'?'var(--green)':e.type==='trade'?'var(--amber)':'var(--cyan)')+'">'+
+    '<span style="font-size:9px;color:var(--dim)">['+esc(e.ts||'')+'] '+e.type.toUpperCase()+'</span><div style="font-size:12px;white-space:pre-wrap">'+ebr(OC.honestFeedText(e.text))+'</div></div>'}).join('')}
 function bindFeed(){
  $('feedSearch').oninput=function(){X.feedSearch=this.value;renderSuite()};
  $('feedPause').onclick=function(){X.feedPause=!X.feedPause;log('sys','Feed '+(X.feedPause?'paused':'resumed'));renderSuite()};
@@ -2260,7 +2270,7 @@ function financeHTML(){
     (t.status!=='failed'?'<button style="padding:4px 8px;font-size:10px" data-tx="'+t.id+'" data-act="fail" data-confirm="1" data-speak="auto">✖ FAIL</button>':'')+'</div></div>'}).join('')+
   '<div class="sect" data-speak="auto">PRODUCTS — '+X.products.length+' records · autoCap '+fmt(X.cfg.autoCap)+'</div>'+
   X.products.slice(-12).reverse().map(function(p){
-   return '<div class="card" data-speak="'+esc(productSpeak(p))+'"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--green)">'+fmt(p.price)+'</span></div>'+
+   return '<div class="card" data-speak="'+esc(productSpeak(p))+'"><div class="row1"><span class="name">'+esc(p.title)+'</span><span style="font-size:11px;color:var(--cyan)">target '+fmt(p.price)+' · '+productDisplayState(p)+'</span></div>'+
     '<div class="meta">'+p.id+' · '+esc(p.agentId)+' · '+p.type+' · Truth Gate: <b>'+truthReadiness(p).state+'</b>'+(truthReadiness(p).state==='buyer_ready'?'':' — DRAFT, not sellable')+' · '+(p.compliance&&p.compliance.flags.length?'⚠ '+p.compliance.flags.join(','):'compliance flags none recorded')+'</div>'+
     '<div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">'+
     ['x','instagram','tiktok','etsy','gumroad'].map(function(pf){return '<button style="padding:4px 8px;font-size:10px" data-sell="'+p.id+'" data-pf="'+pf+'" data-confirm="1" data-speak="auto">📦 '+pf+'</button>'}).join('')+
@@ -2329,7 +2339,7 @@ function bindCommittee(){var b=$('dirNow');if(b)b.onclick=function(){q2(director
 /* ── [APPROVE — owner permission gate] ── */
 function approveHTML(){
  var pend=ledger.filter(function(t){return t.status==='pending'});
- var overCap=X.products.filter(function(p){return p.price>X.cfg.autoCap&&p.status==='listed'});
+ var overCap=X.products.filter(function(p){return p.price>X.cfg.autoCap&&p.status!=='listed'&&truthReadiness(p).state==='buyer_ready'});
  return '<div class="sect" data-speak="auto">APPROVE GATE — '+pend.length+' pending tx · '+overCap.length+' over-cap products</div>'+
   '<div class="meta">Owner tap required for: tx over '+fmt(X.cfg.autoCap)+' · all rail transfers · product publication over cap.</div>'+
   pend.map(function(t){
@@ -2339,19 +2349,20 @@ function approveHTML(){
   '<div class="sect" data-speak="auto">OVER-CAP PRODUCTS</div>'+
   (overCap.length?overCap.map(function(p){
    return '<div class="card" data-speak="auto"><div class="row1"><span>'+esc(p.title)+'</span><span style="font-size:11px;color:var(--amber)">'+fmt(p.price)+' &gt; cap</span></div>'+
-   '<button style="padding:5px 9px;font-size:10px" data-cap="'+p.id+'" data-confirm="1" data-speak="auto">🔓 RELEASE TO MARKET</button></div>'}).join(''):'<div class="meta">Nothing over cap.</div>')}
+   '<button style="padding:5px 9px;font-size:10px" data-cap="'+p.id+'" data-confirm="1" data-speak="auto">🔓 OWNER RELEASE (buyer-ready)</button></div>'}).join(''):'<div class="meta">Nothing over cap.</div>')}
 function bindApprove(){
  $('suiteBody').querySelectorAll('[data-tx]').forEach(function(b){b.onclick=function(){txAction(b.dataset.tx,b.dataset.act);renderSuite()}});
  $('suiteBody').querySelectorAll('[data-cap]').forEach(function(b){b.onclick=function(){
   var p=X.products.filter(function(x){return x.id===b.dataset.cap})[0];if(!p)return;
-  p.status='released';save('products');log('sale','🔓 '+p.title+' released ('+fmt(p.price)+')');audit('GATE','R_CAP','pass',p.id);renderSuite()}})}
+  if(truthReadiness(p).state!=='buyer_ready'){log('flag','🚫 Truth Gate refused release of "'+p.title+'" — '+truthReadiness(p).state);renderSuite();return}
+  p.status='released';save('products');log('sys','🔓 Owner released buyer-ready "'+p.title+'" for a later listing step; this is not a sale.');audit('GATE','R_CAP','pass',p.id);renderSuite()}})}
 /* ── [ARCHIVE — 25-asset knowledge base + ebook sync] ── */
 var ARCHIVE=['Agent Autonomy Patterns','M2M Exchange Mechanics','Supply-Chain Economy Design','Trend Array Forecasting','Data Pack Provenance','Content IP Lifecycle','Persona Weight Tuning','Demand Signal Processing','Compliance Rulebook R1–R9','Disclosure Law Basics','Digital Product Pricing','Ebook Production Pipeline','Handoff Protocol Standards','Audit Trail Best Practices','Reputation Systems','Trait Dynamics: Burnout','Supply Block Recovery','Tool Rack Economics','Vault Security (AES-GCM)','Rate Limiting & Backoff','Orbital Flight Math','Fleet Capacity Planning','Committee Governance','Owner Permission Gates','Export & Fulfillment Flow'].map(function(t,i){return{id:'KB-'+(i+1),title:t,note:'Foundational asset — synthesized from fleet operations history.'}});
 function archiveHTML(){
  return '<div class="sect" data-speak="auto">ARCHIVE — '+ARCHIVE.length+' foundational assets · ebook sync</div>'+
   ARCHIVE.map(function(k){return '<div class="card" data-speak="auto"><div class="row1"><span class="name">📘 '+k.title+'</span><span style="font-size:9px;color:var(--dim)">'+k.id+'</span></div><div class="meta">'+k.note+'</div></div>'}).join('')+
   '<div class="sect" data-speak="auto">EBOOK SYNC — '+X.products.filter(function(p){return p.type==='ebook'}).length+' ebooks</div>'+
-  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px" data-confirm="1" data-speak="auto">🌾 HARVEST ALL — download every product as real files</button>'+
+  '<button id="syncAll" style="padding:7px 12px;font-size:11px;margin-bottom:8px" data-confirm="1" data-speak="auto">🌾 HARVEST — buyer-ready packages only</button>'+
   '<div class="meta">Harvests only buyer-ready packages that passed the Download Truth Gate. Drafts, placeholders, samples, and untested records are refused here.</div>'+
   '<div id="harvestLockSection" style="margin-top:8px">'+harvestLockHTML()+'</div>'}
 function bindArchive(){
@@ -2495,7 +2506,7 @@ function buildAEOFiles(p,biz){
 var MCP_MANIFEST={schema_version:'1.0.0',governance_id:'orbital-command',architect:'Johntrail Ward Davis',server_name:'orbital-command-digital-storefront',transport:['streamable-http','stdio'],
  security_guardrails:{prompt_injection_filter:true,max_payload_bytes:524288,replay_protection:'nonce + 300s TTL',liability_scope:'AS_IS_DIGITAL_ARTIFACT_NO_ROI_GUARANTEE'},
  tools:[
-  {name:'list_digital_products',description:'Returns available dual-format (AI + Human) digital products with pricing, schemas, and preview flags.',inputSchema:{type:'object',properties:{category:{type:'string',enum:['all','aeo_kits','gap_feeds','guardrails','templates']}}}},
+  {name:'list_digital_products',description:'Returns catalog ideas with target pricing and honest readiness; only buyer-ready tested packages can unlock.',inputSchema:{type:'object',properties:{category:{type:'string',enum:['all','aeo_kits','gap_feeds','guardrails','templates']}}}},
   {name:'preview_digital_product',description:'Free deterministic preview returning metadata only, not a content sample, plus the output JSON schema. Unlock requires a buyer-ready tested package.',inputSchema:{type:'object',required:['product_id'],properties:{product_id:{type:'string'}}}},
   {name:'create_unlock_session',description:'Creates a payment challenge for human checkout or A2A programmatic settlement.',inputSchema:{type:'object',required:['product_id','buyer_type'],properties:{product_id:{type:'string'},buyer_type:{type:'string',enum:['ai_agent','human']},buyer_id:{type:'string'}}}},
   {name:'claim_unlocked_payload',description:'Verifies settlement receipt and returns the full machine JSON + human bundle download URL.',inputSchema:{type:'object',required:['challenge_id','settlement_proof'],properties:{challenge_id:{type:'string'},settlement_proof:{type:'string'}}}}]};
@@ -2507,12 +2518,12 @@ function mcpGuard(input){
  return {ok:true}}
 var OrbitalStorefront={
  listProducts:function(cat){
-  return DUAL_PRODUCTS.filter(function(d){return !cat||cat==='all'||(cat==='aeo_kits'&&d.id==='aeo')||(cat==='gap_feeds'&&d.id==='radar')||(cat==='guardrails'&&(d.id==='guard'||d.id==='sandbox'))||(cat==='templates'&&(d.id==='micro'||d.id==='bible'))}).map(function(d){return{product_id:'OC-'+d.id.toUpperCase()+'-001',title:d.name,price_usd:d.price,formats:{machine:d.machine,human:d.human},preview:true}})},
+  return DUAL_PRODUCTS.filter(function(d){return !cat||cat==='all'||(cat==='aeo_kits'&&d.id==='aeo')||(cat==='gap_feeds'&&d.id==='radar')||(cat==='guardrails'&&(d.id==='guard'||d.id==='sandbox'))||(cat==='templates'&&(d.id==='micro'||d.id==='bible'))}).map(function(d){return{product_id:'OC-'+d.id.toUpperCase()+'-001',title:d.name,target_price_usd:d.price,readiness:X.products.some(function(x){return x.type===d.id&&truthReadiness(x).state==='buyer_ready'})?'buyer_ready_package_exists':'catalog_idea_not_buyer_ready',formats:{machine:d.machine,human:d.human},preview:'metadata_only'}})},
  previewProduct:function(productId){
   var g=mcpGuard(productId);if(!g.ok)return {error:g.why};
   var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===productId})[0];
   if(!d)return {error:'PRODUCT_NOT_FOUND'};
-  return {product_id:productId,status:'LOCKED_PREVIEW',sample:{title:d.name,note:'metadata only — not a content sample',machine_format:d.machine,human_format:d.human,checks_included:5},output_schema:{type:'object',properties:{machine:{type:'object'},human:{type:'string'}}},unlock_required_usd:d.price}},
+  return {product_id:productId,status:X.products.some(function(x){return x.type===d.id&&truthReadiness(x).state==='buyer_ready'})?'LOCKED_PREVIEW':'CATALOG_IDEA_NOT_BUYER_READY',sample:{title:d.name,note:'metadata only — not a content sample',machine_format:d.machine,human_format:d.human,checks_included:5},output_schema:{type:'object',properties:{machine:{type:'object'},human:{type:'string'}}},unlock_required_usd:d.price}},
  createUnlockChallenge:function(productId,buyerType,buyerId){
   var g=mcpGuard(productId);if(!g.ok)return {error:g.why};
   var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===productId})[0];
@@ -2537,9 +2548,9 @@ var OrbitalStorefront={
   return {challenge_id:challengeId,status:'PAID',product_id:ch.product_id,download:{machine:ch.product_id+'-machine.json',human:ch.product_id+'-human.md'},product:p?p.id:null,note:'AS-IS digital artifact — no ROI guarantee.'}}};
 function storefrontHTML(){
  var items=OrbitalStorefront.listProducts('all');
- return '<div class="sect" data-speak="auto">🏪 MCP STOREFRONT — pay-to-unlock (preview before you pay)</div>'+
+ return '<div class="sect" data-speak="auto">🏪 MCP CATALOG — unlock only after Truth Gate proof</div>'+
   '<div class="meta">Catalog ideas and honest readiness only. Preview is metadata, not a content sample; unlock is refused until a tested buyer-ready package exists. Guardrails: prompt-injection filter, 512 KB max, nonce + 300s TTL, AS-IS — no ROI guarantee. No keys in this page — endpoints are environment-injected.</div>'+
-  items.map(function(it){return '<div class="card" data-speak="'+esc(storefrontSpeak(it))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(it.title)+'</b> — '+fmt(it.price_usd)+' · '+esc(it.product_id)+'</div><div class="meta">🤖 '+esc(it.formats.machine)+'</div><div class="meta">👤 '+esc(it.formats.human)+'</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><button style="padding:4px 8px;font-size:10px" data-pv="'+it.product_id+'" data-confirm="1" data-speak="auto">👁 PREVIEW (free)</button><button style="padding:4px 8px;font-size:10px" data-un="'+it.product_id+'" data-confirm="1" data-speak="auto">🔓 UNLOCK CHALLENGE</button></div></div>'}).join('')+
+  items.map(function(it){return '<div class="card" data-speak="'+esc(storefrontSpeak(it))+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(it.title)+'</b> — catalog idea · target '+fmt(it.target_price_usd)+' · '+esc(it.readiness)+' · '+esc(it.product_id)+'</div><div class="meta">🤖 '+esc(it.formats.machine)+'</div><div class="meta">👤 '+esc(it.formats.human)+'</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap"><button style="padding:4px 8px;font-size:10px" data-pv="'+it.product_id+'" data-confirm="1" data-speak="auto">👁 PREVIEW (free)</button><button style="padding:4px 8px;font-size:10px" data-un="'+it.product_id+'" data-confirm="1" data-speak="auto">🔓 UNLOCK CHALLENGE</button></div></div>'}).join('')+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="dlManifest" data-confirm="1" data-speak="auto">⬇ MCP MANIFEST (.json)</button><button style="padding:6px 9px;font-size:10px" id="claimBtn" data-confirm="1" data-speak="auto">✅ CLAIM A PAID UNLOCK</button></div>'}
 function bindStorefront(){
  var dm=$('dlManifest');if(dm)dm.onclick=function(){dl('mcp_storefront_manifest.json',JSON.stringify(MCP_MANIFEST,null,2));log('export','⬇ MCP storefront manifest downloaded')};
@@ -2646,7 +2657,7 @@ var DESCRIBE={
   parts.push('Socket: '+socketFor(pid)+'.');
   parts.push('Orbit: '+t.name+', production times '+orbitBonus(pid).toFixed(2)+'.');
   if(hasRing(pid))parts.push('Has a space ring.');
-  if(pid==='command')parts.push('Command HQ collects a 10 percent tax on sales.');
+  if(pid==='command')parts.push('Command HQ collects a 10 percent tax on simulation trades, not real sales.');
   return parts.join(' ');
  },
  station:function(id){
@@ -2696,7 +2707,7 @@ var DESCRIBE={
   var nats=f.nativePassengers||[];
   if(nats.length)parts.push('Native passengers: '+nats.map(function(np){return np.name+' of '+WORLD_NAME(np.origin)}).join(', ')+'.');
   var cargo=f.cargo||[];
-  parts.push(cargo.length?('Cargo bay: '+cargo.map(function(c){return c.kind==='product'?('finished good '+c.name+', '+fmt(c.price||0)):((c.qty||0)+' '+c.name+' from '+(c.origin||'another planet'))}).join('; ')+'.'):'Cargo bay empty.');
+  parts.push(cargo.length?('Cargo bay: '+cargo.map(function(c){return c.kind==='product'?cargoProductLabel(c):((c.qty||0)+' '+c.name+' from '+(c.origin||'another planet'))}).join('; ')+'.'):'Cargo bay empty.');
   return parts.join(' ');
  },
  ring:function(pid){
@@ -2708,12 +2719,12 @@ var DESCRIBE={
    construction, orbit, map summary, Resident Point. All live-state. */
 DESCRIBE.kpi=function(id){
  var st=OC.state;
- if(id==='rev')return 'Revenue so far: '+fmt(st.revenue)+'.';
- if(id==='m2m')return 'Machine-to-machine volume: '+fmt(st.m2mVolume)+'.';
- if(id==='assets')return 'Assets produced: '+st.assetsProduced+'.';
+ if(id==='rev')return 'Simulation revenue so far: '+Math.round(st.revenue)+' Orbitals. No real money or marketplace sales.';
+ if(id==='m2m')return 'Simulation machine-to-machine volume: '+Math.round(st.m2mVolume)+' Orbitals.';
+ if(id==='assets')return 'Legacy simulation inventory records produced: '+st.assetsProduced+'. Draft and unverified, not sellable products.';
  if(id==='fleet')return 'Fleet: '+st.flights.length+' of '+st.ships+' ships in flight.';
  if(id==='credits')return 'Credits: '+fmt(st.credits)+' Orbitals.';
- if(id==='header')return 'Orbital Command. Credits '+fmt(st.credits)+' Orbitals. Revenue '+fmt(st.revenue)+'. Machine-to-machine volume '+fmt(st.m2mVolume)+'. Assets produced '+st.assetsProduced+'. Fleet '+st.flights.length+' of '+st.ships+' ships in flight. '+st.agents.length+' agents across 14 planets.';
+ if(id==='header')return 'Orbital Command. Credits '+fmt(st.credits)+' Orbitals. Simulation revenue '+Math.round(st.revenue)+' Orbitals, no real money. Simulation machine-to-machine volume '+Math.round(st.m2mVolume)+' Orbitals. Legacy simulation inventory records '+st.assetsProduced+'. Fleet '+st.flights.length+' of '+st.ships+' ships in flight. '+st.agents.length+' agents across 14 planets.';
  return '';
 };
 DESCRIBE.fleet=function(){
@@ -2994,7 +3005,7 @@ function clearArm(){
 }
 function resultLine(before){
  var f=(OC.state.feed||[])[0],a=(X.acts||[])[0];
- if(f&&f!==before.feed)return cleanSpeakText(f.text);
+ if(f&&f!==before.feed)return cleanSpeakText(OC.honestFeedText(f.text));
  if(a&&a!==before.act)return cleanSpeakText(a.text);
  return '';
 }
@@ -3103,19 +3114,19 @@ function catalogSpeak(d){
  var made=(X.products||[]).filter(function(p){return p.type===d.id});
  var last=made[made.length-1],spec=null;
  try{spec=craftSpecialist(d.planet)}catch(e){}
- return d.name+' — '+fmt(d.price)+'. Crafted on '+WORLD_NAME(d.planet)+(spec?(', specialist '+spec):'')+'. '+
+ return d.name+' — catalog idea, target '+fmt(d.price)+', '+(made.some(function(p){return truthReadiness(p).state==='buyer_ready'})?'a buyer-ready package exists. ':'no buyer-ready package yet. ')+'Crafted on '+WORLD_NAME(d.planet)+(spec?(', specialist '+spec):'')+'. '+
   (last?('Latest audit '+qualityCheck(last).score+' of 100, '+made.length+' made. '):'Not made yet — no audit score. ')+
   'Machine: '+d.machine+'. Human: '+d.human;
 }
 function storefrontSpeak(it){
  var d=DUAL_PRODUCTS.filter(function(x){return 'OC-'+x.id.toUpperCase()+'-001'===it.product_id})[0];
- return (d?catalogSpeak(d):(it.title+' — '+fmt(it.price_usd)+'.'))+' Storefront ID '+it.product_id+'. Preview is free; unlock needs payment.';
+ return (d?catalogSpeak(d):(it.title+' — catalog idea, target '+fmt(it.target_price_usd||it.price_usd)+'.'))+' Storefront ID '+it.product_id+'. Preview is metadata only; unlock is refused without a buyer-ready tested package.';
 }
 function productSpeak(p){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0];
  var pid=(p.craft&&p.craft.planet)||(d&&d.planet)||p.planet;
  var q=null;try{q=qualityCheck(p)}catch(e){}
- return p.title+' — '+fmt(p.price)+', '+(p.status||'listed')+', by '+(p.agentId||'unknown')+
+ return p.title+' — target '+fmt(p.price)+', '+productDisplayState(p)+', by '+(p.agentId||'unknown')+
   (pid?(', crafted on '+WORLD_NAME(pid)):'')+(q?('. Audit '+q.score+' of 100'+(q.pass?', passing.':', under 80.')):'.')+
   ' Truth Gate '+truthReadiness(p).state+(truthReadiness(p).state==='buyer_ready'?'.':', draft, not sellable. Missing '+truthReadiness(p).missing.join('; ')+'.');
 }
@@ -3715,7 +3726,7 @@ function auditHTML(){
  var a=auditDeliverables();
  var dr=driftReport();
  var rows=a.scored?a.scored.map(function(x){
-  return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Clean — machine + human + fingerprint + price + compliance.</div>')+lineageHTML(x.p)+spansHTML(x.p,x.q)+'</div>'}).join(''):'<div class="empty" data-speak="auto">No deliverables yet — make a product first.</div>';
+  return '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(x.p.title)+'</b> — '+(x.q.pass?'✅':'⚠')+' '+x.q.score+'/100 · '+esc(x.p.agentId)+' · Truth Gate '+productDisplayState(x.p)+'</div>'+(x.q.issues.length?'<div class="meta">Issues: '+esc(x.q.issues.join(' · '))+'</div>':'<div class="meta">Audit signals present — audit points are not proof of usefulness or buyer-readiness.</div>')+lineageHTML(x.p)+spansHTML(x.p,x.q)+'</div>'}).join(''):'<div class="empty" data-speak="auto">No deliverables yet — make a product first.</div>';
  return '<div class="sect" data-speak="auto">🔍 DELIVERABLE AUDIT — quality across all agents</div>'+
   '<div class="meta">Audited under: '+rpAuditStamp()+' — the audit is stress-tested under shifting Resident Point conditions. Underperformers (<80) still trigger Equip & Fix.</div>'+
   '<div class="meta">'+a.total+' deliverables · avg quality '+a.avg+'/100 · '+a.under.length+' underperforming. If any output underperforms, the responsible agent gets equipped with the tools and materials it needs.</div>'+
@@ -4139,7 +4150,7 @@ function planetScraperHTML(pid){
   '<div class="meta">Socket: <b>'+SOCKET_LABEL[sock]+'</b> (primary) · available path '+availableSocketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+(X.relayUrl?'':' · Relay optional, not deployed')+'</div>'+
   '<div class="meta">Last scrape: '+last+' · '+delivered+' · Last robot run: '+robotRun+' · Database: '+db+'/50 items</div>'+
   errLine+relayNote+
-  '<div class="meta">The Baby AI is this planet\'s brain — it refines the raw scraped material into relatable, sellable material. Then agents build products from it, workers fulfill, merchants and scavengers trade, and you harvest.</div>'+
+  '<div class="meta">The Baby AI is this planet\'s brain — it refines the raw scraped material into relatable draft material. Recipes, tests, rights, packaging, and owner approval must prove a product before anyone lists, trades, or harvests it as buyer-ready.</div>'+
   '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button style="padding:6px 9px;font-size:10px" id="pdScrape" data-confirm="1" data-speak="auto">🌐 SCRAPE NOW</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdSocketDirect" data-speak="Switch socket to Direct" data-confirm="1">🔌 DIRECT</button>'+
   '<button style="padding:6px 9px;font-size:10px" id="pdSocketRobot" data-speak="Switch socket to Robot" data-confirm="1">🤖 ROBOT</button>'+
@@ -5809,12 +5820,12 @@ function buildSitrep(compact){
  var s={v:1,kind:'ace-link-sitrep',at:new Date().toISOString(),tick:tickNow(),orbitals:Math.round(OC.state.credits||0),
   fleet:{total:agents.length,working:working,idle:idle,traveling:traveling,docked:docked,commanders:cmd},
   planets:planets,totalNatives:totalNatives,
-  products:{total:(X.products||[]).length,listed:(X.products||[]).filter(function(p){return p.status==='listed'}).length,top:top,under80:under},
+  products:{total:(X.products||[]).length,listed:(X.products||[]).filter(function(p){return p.status==='listed'&&truthReadiness(p).state==='buyer_ready'}).length,buyerReady:(X.products||[]).filter(function(p){return truthReadiness(p).state==='buyer_ready'}).length,simulationInventory:(OC.state.assets||[]).length,top:top,under80:under},
   alerts:alerts,shipLog:log};
  s.summary=sitrepSummaryText(s);
  return s}
 function sitrepSummaryText(s){
- var parts=['Situation report. Tick '+s.tick+'. Orbitals '+fmtC(s.orbitals)+'. '+s.fleet.working+' agents working, '+s.fleet.idle+' idle, '+s.fleet.traveling+' traveling. '+s.totalNatives+' natives across '+s.planets.length+' planets. '+s.products.total+' products, '+s.products.listed+' listed, '+s.products.under80+' under audit 80.'];
+ var parts=['Situation report. Tick '+s.tick+'. Orbitals '+fmtC(s.orbitals)+'. '+s.fleet.working+' agents working, '+s.fleet.idle+' idle, '+s.fleet.traveling+' traveling. '+s.totalNatives+' natives across '+s.planets.length+' planets. '+s.products.total+' product records, '+(s.products.buyerReady||0)+' buyer-ready, '+s.products.listed+' listed, '+(s.products.simulationInventory||0)+' legacy simulation inventory records, '+s.products.under80+' under audit 80.'];
  parts.push('Ship log: state '+(s.shipLog.stateKB==null?'unknown':s.shipLog.stateKB+' kilobytes')+', tick '+(s.shipLog.tickMs==null?'not measured yet':s.shipLog.tickMs+' milliseconds')+', '+s.shipLog.errors+' errors in the last 50 ticks, slowest: '+s.shipLog.slowest+'.');
  if(s.alerts.length)parts.push('Alerts: '+s.alerts.join(' '));
  return parts.join(' ')}
@@ -6001,7 +6012,7 @@ var JOB_TITLES=[
  [/issu|key/i,{label:'The Keymaster',cue:'Keys issued, doors open.'}],
  [/build/i,{label:'The Builder',cue:'Built to last, built to sell.'}],
  [/make/i,{label:'The Maker',cue:'Made, checked, ready.'}],
- [/write|author/i,{label:'The Author',cue:'Written down, ready to sell.'}],
+ [/write|author/i,{label:'The Author',cue:'Written down, ready for proof.'}],
  [/broker|deal/i,{label:'The Broker',cue:'Deal struck, both sides win.'}],
  [/train/i,{label:'The Trainer',cue:'Trained up, ready to work.'}],
  [/host/i,{label:'The Host',cue:'Welcome in — make yourself at home.'}]];
@@ -6265,6 +6276,8 @@ function truthReadiness(p){
  else state='buyer_ready';
  if(state==='ready_for_review')missing.push('owner approval');
  return {state:state,missing:Array.from(new Set(missing)),packageHash:truth.packageHash||null,files:truth.files||[],tests:passed.length,buyerReady:state==='buyer_ready'}}
+function productDisplayState(p){var r=truthReadiness(p);if(r.state!=='buyer_ready')return r.state;if(p&&p.status==='listed')return 'listed';if(p&&p.status==='sold')return 'sold';return 'buyer_ready'}
+function cargoProductLabel(c){var p=(X.products||[]).filter(function(x){return x.id===c.id})[0];if(!p||truthReadiness(p).state!=='buyer_ready')return 'draft record '+(c.name||c.id)+' — '+(p?truthReadiness(p).state:'unverified')+', not finished or sellable';return 'buyer-ready package '+p.title+', target '+fmt(p.price||0)}
 function truthPreview(p){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0],r=truthReadiness(p),files=[];
  if(d){var j=machineJSON(d,p);files.push({name:p.id+'-machine.json',bytes:j.length,hash:hash310(j)})}
@@ -6465,7 +6478,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  gov:{of:govOf,table:function(){return GOVERNMENTS},defaults:function(){return GOV_DEFAULT},cycle:GOV_CYCLE,flip:orderGovFlip,tick:govTick,popTick:nativePopTick,generate:generateNatives,call:callWorkers,prodMult:govProdMult,tradeMult:govTradeMult,trainCost:govTrainCost,tributeCost:govTributeCost,stability:govStability,threshold:govFlipThreshold,growth:govGrowthGain,findChance:artifactChance,regen:regenPlanetRes,train:trainNatives,tribute:offerTribute,html:govHTML,state:function(pid){return govState(pid)}},
  naming:{of:nameAgent,isNameless:isNameless,taken:nameTaken,generate:generateName,propose:namingPropose,theme:nameThemeOf,words:function(){return NAME_THEMES},tick:nameTick,onDeed:namingOnDeed,onSharedWork:nameSharedWork,registry:nameRegistry,display:displayName},
  guardrails:{call:callLedger,check:guardCheck,scrub:scrubSensitive,scrubDeep:scrubDeep,image:flagImageAsset,font:attestFont,training:{validate:validateTrainingModule,register:registerTrainingModule},advice:brainAdvice,summary:activationSummary,hasGeminiKey:function(){return !!geminiKey()},migrateLegacyKey:migrateLegacyKey,state:function(){return X.guardrails}},
- truth:{readiness:truthReadiness,preview:truthPreview},
+ truth:{readiness:truthReadiness,preview:truthPreview,displayState:productDisplayState,cargoLabel:cargoProductLabel},
  production:{recipes:function(){return PRODUCTION_RECIPES},tools:function(){return PRODUCTION_TOOLS},opportunity:createOpportunity,approve:approveTicket,open:openRecipeTicket,update:updateTicket,transition:transitionTicket,failure:recordTicketFailure,cost:recordTicketCost,authorizeCall:authorizeProductionCall,active:productionActive,tick:productionTick,html:productionHTML,state:function(){return X.production}},
  skills:{candidates:function(){return SKILL_CANDIDATES},validate:validateSkillPacket,capture:captureSkillPacket,compilePrompt:compileSkillPrompt,certify:certifySkill,state:function(){return X.skills}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
