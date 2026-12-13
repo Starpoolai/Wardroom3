@@ -668,7 +668,7 @@ function addPlanetData(pid,text,source,socket,meta){
     a database with copies. Manual entries have no ingestId and behave as before. */
  if(meta.ingestId&&arr.some(function(it){return it&&it.ingestId===meta.ingestId}))return null;
  var item={text:text.slice(0,2000),source:source||'manual',at:Date.now(),socket:socket||null};
- ['ingestId','url','topic','title','fetchedAt','batchAt'].forEach(function(k){if(meta[k]!=null&&meta[k]!=='')item[k]=meta[k]});
+ ['ingestId','url','canonicalUrl','topic','query','title','fetchedAt','batchAt','publishedAt','validUntil','evidenceClass','dietVersion','recipeIds','publisher','sourceId','contentHash','priorRevisionId','license','attribution','allowedUses','rightsState','personalDataState','geography','language','buyer','problem','status','confidenceBasis','pinned','approvalRef'].forEach(function(k){if(meta[k]!=null&&meta[k]!=='')item[k]=meta[k]});
  arr.unshift(item);while(arr.length>50)arr.pop();
  savePlanetData();
  if(!meta.quiet){
@@ -697,7 +697,7 @@ if(BUS.on)BUS.on('task_complete',function(d){
  if(typeof byId!=='undefined'&&byId[a.planet]&&byId[a.planet].seedOnly)return; /* twin packet work never re-labels an old asset */
  var items=planetData(a.planet);
  var asset=OC.state.assets.filter(function(x){return x.creator===a.name}).slice(-1)[0];
- if(asset&&items.length){asset.sources=items.slice(0,3).map(function(it){return it.text.slice(0,120)});asset.planet=a.planet;
+ if(asset&&items.length){asset.sources=items.filter(function(it){return it.evidenceClass&&it.status==='active'}).slice(0,3).map(function(it){return it.ingestId+' ['+it.evidenceClass+'; evidence only, not product truth]'});asset.planet=a.planet;
   OC.feed('asset','📦 '+a.name+' built "'+asset.name+'" from '+WORLD_NAME(a.planet)+' data ('+items.length+' items stored)');
   log('sys','📦 '+asset.name+' — built from '+WORLD_NAME(a.planet)+' database ('+items.length+' items)')}});
 /* ── [CREATURES — little natives on every planet; they trade, mine & harvest for visitors] ── */
@@ -1495,7 +1495,7 @@ function dualProductHTML(){
 async function generateDualProduct(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
- var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var src=(typeof dietPromptEvidence==='function'?dietPromptEvidence(d.planet):'');
  var res=await brainCall(pickBrain(agentName),sysFor({name:agentName||'ORBITAL AGENT',key:'dual',planetId:d.planet,persona:{name:'Product Maker',line:'I build dual-format products.'}}),d.prompt+src,PROD_SCHEMA);
  var title=res&&res.title?String(res.title).slice(0,80):d.name;
  var body=res&&res.body?String(res.body).slice(0,4000):d.human;
@@ -1658,7 +1658,7 @@ function complianceCheck(p,s){var fl=[],b=String(p.body||'').toLowerCase();var _
  return fl}
 async function toolGenerate(k){var s=SUITE.filter(function(x){return x.key===k})[0];
  var pd=planetData(s.planetId);
- var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(s.planetId)+' database — build the product FROM this, use its facts, prices and wording:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var src=(typeof dietPromptEvidence==='function'?dietPromptEvidence(s.planetId):'');
  var res=await brainCall(pickBrain(s.name),sysFor(s),PROD_PROMPTS[k]+src,PROD_SCHEMA);if(!res)throw new Error('E_MODEL_EMPTY');
  var p={id:'PRD-'+Date.now().toString(36),type:k==='fin'?'ebook':'wellness_plan',title:String(res.title).slice(0,80),body:String(res.body).slice(0,4000),agentId:s.name,price:Math.max(1,Math.min(997,+res.price||9)),createdAt:Date.now(),status:'draft',compliance:{checked:false,flags:[]}};
  complianceCheck(p,s);X.products.push(p);save('products');
@@ -4056,7 +4056,7 @@ function ringAutoProduce(){
 function generateDualProductSync(prodId,agentName){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===prodId})[0];if(!d)return null;
  var pd=planetData(d.planet);
- var src=pd.length?'\n\nSOURCE DATA from '+WORLD_NAME(d.planet)+' database — build FROM this:\n'+pd.slice(0,3).map(function(it){return '- '+it.text.slice(0,300)}).join('\n'):'';
+ var src=(typeof dietPromptEvidence==='function'?dietPromptEvidence(d.planet):'');
  var body='Ring-made '+d.name+' — built from '+WORLD_NAME(d.planet)+' source data. '+d.human;
  var p={id:'prod_'+Date.now().toString(36)+Math.floor(Math.random()*999),type:d.id,title:d.name+' — '+WORLD_NAME(d.planet)+' Ring Edition',body:body,price:Math.round(d.price*orbitBonus(d.planet)*govProdMult(d.planet)*govTradeMult(d.planet)),agentId:agentName||'RING CREW',planet:d.planet,machine:d.machine,human:d.human,created:Date.now(),createdAt:Date.now(),fingerprint:Math.random().toString(36).slice(2,10),randomized:true,orbitTier:orbitTier(d.planet).name,orbitBonus:orbitBonus(d.planet),status:'draft',listed:false,compliance:{checked:false,flags:[]}};
  /* Planet craft tools — the ring-made product carries its planet's craft, and (unlike before, when ring products had no lineage at all) its lineage records the craft. Assembler is ORBITAL AGENT because driftCheck requires a real agent or ORBITAL AGENT, and the ring crew is not a named agent. */
@@ -4135,26 +4135,108 @@ function popTrend(pid){
  if(nv.goodwill>=70)return '▲ growing';
  return '▬ stable'}
 /* planet web scraper — each planet pulls real data from the web into its database */
-var SCRAPE_TOPICS={
- command:['business operations','management strategy','small business systems'],
- social:['viral trends','social media marketing','influencer rates'],
- ebook:['ebook trends','self-publishing','knowledge products'],
- rnd:['new AI tools','research methods','product testing'],
- pleasure:['entertainment trends','events','hospitality'],
- influencer:['creator economy','viral formats','audience growth'],
- market:['market prices','what people are buying','local listings'],
- m2m:['AI market data','API pricing','agent tools'],
- veil:['rare artifacts','mystery','hidden knowledge'],
- farreach:['frontier exploration','remote outposts','long-haul travel'],
- hollow:['rare minerals','deep mining','hidden resources'],
- assay:['verification standards','audit methods','provenance tech','certification news'],
- proving:['scenario planning','business simulations','rehearsal methods','what-if analysis'],
- almanac:['market forecasts','trend predictions','demand signals','price movements'],
- patternry:['sewing pattern','pattern making','costume construction','EVA foam'],
- printforge:['3D printing','fused filament fabrication','3D printing materials','additive manufacturing']};
+/* ── [PHASE 3.10c — TAILORED INFORMATION DIETS, Dec 12, 2026. One registry,
+   generic adapters, planets differ by data. All 16 diets are recorded; active
+   public collection only Command HQ, Social/AEO, Assay, Patternry, Print Forge.
+   Other 11 dormant/reference-only: saved items are preserved, nothing new is
+   collected until their recipe wave. Public evidence may suggest a checklist,
+   category, or test case. It never fills client facts, clears rights, creates
+   files/geometry, passes tests, certifies skills, proves demand, or makes a
+   product buyer-ready. Search interest is not sales. No login/paywall/CAPTCHA
+   bypass, no bulk social/marketplace/review scraping.] ── */
+var DIET_CLASSES=['owned_approved','internal_proof','primary_standard','public_dataset','market_observation','community_problem','search_interest','reference_background','creative_reference','rejected'];
+var DIET_VALID_MS={primary_standard:90*864e5,public_dataset:365*864e5,market_observation:30*864e5,community_problem:90*864e5,search_interest:14*864e5,reference_background:90*864e5,creative_reference:90*864e5};
+var DIET_CAPS={owned_approved:20,internal_proof:20,primary_standard:12,public_dataset:8,market_observation:8,community_problem:10,search_interest:5,reference_background:10,creative_reference:8};
+function dietSource(id,publisher,type,url,cls,license){return {id:id,publisher:publisher,type:type,access:type,url:url||null,evidenceClass:cls,terms:license,termsChecked:'2026-12-12',attribution:cls==='reference_background'?'Wikipedia contributors; link and license retained':'Publisher and canonical link retained',rateLimit:'Robot hourly at most; page on tap/rotation only',sockets:type==='manual'?['manual']:type==='internal'?['internal']:['robot','direct','relay']}}
+var DIET_SOURCES={
+ wikipedia:dietSource('wikipedia','Wikipedia contributors','public_json_api','https://en.wikipedia.org/api/rest_v1/','reference_background','CC BY-SA; short extract, attribution and link; background only, do not copy into sellable body'),
+ nist:dietSource('nist','NIST','official_page_metadata','https://www.nist.gov/itl/ai-risk-management-framework','primary_standard','Public official page; metadata/link only, no wholesale copy'),
+ owasp:dietSource('owasp','OWASP Foundation','official_page_metadata','https://owasp.org/www-project-top-10-for-large-language-model-applications/','primary_standard','Public official guidance; metadata/link only'),
+ schemaorg:dietSource('schemaorg','Schema.org','official_page_metadata','https://schema.org/LocalBusiness','primary_standard','Public vocabulary documentation; metadata/link only'),
+ google_search:dietSource('google_search','Google Search Central','official_page_metadata','https://developers.google.com/search/docs/appearance/structured-data/local-business','primary_standard','Public official documentation; metadata/link only'),
+ llms_txt:dietSource('llms_txt','llms.txt proposal','official_page_metadata','https://llmstxt.org/','primary_standard','Public proposal documentation; metadata/link only; not a ranking guarantee'),
+ w3c_prov:dietSource('w3c_prov','W3C','official_page_metadata','https://www.w3.org/TR/prov-o/','primary_standard','W3C public specification; metadata/link only'),
+ spdx:dietSource('spdx','SPDX','official_page_metadata','https://spdx.org/licenses/','primary_standard','Public license list; metadata/link only'),
+ slsa:dietSource('slsa','SLSA','official_page_metadata','https://slsa.dev/spec/v1.0/provenance','primary_standard','Public specification; metadata/link only'),
+ cpsc:dietSource('cpsc','U.S. Consumer Product Safety Commission','official_page_metadata','https://www.cpsc.gov/Recalls','primary_standard','Public government safety page; metadata/link only; warnings do not silently expire'),
+ '3mf':dietSource('3mf','3MF Consortium','official_page_metadata','https://3mf.io/specification/','primary_standard','Public specification page; metadata/link only'),
+ manual:dietSource('manual','Owner or approved client','manual',null,'owned_approved','Only with named approval reference'),
+ internal:dietSource('internal','Orbital Command records','internal',null,'internal_proof','Internal evidence; provenance, not legality or outside truth'),
+ official_dormant:dietSource('official_dormant','Named official source to be terms-checked at recipe wave','official_page_metadata',null,'primary_standard','Dormant until actual source and terms are recorded')};
+function dietRec(pid,active,purpose,recipes,dormant,buyer,problem,queries,sources,reject,fallback,owner,checker){
+ return {planetId:pid,version:1,active:!!active,purpose:purpose,recipeIds:recipes,dormantRecipeIds:dormant,buyerTypes:[buyer],buyer:buyer,problems:[problem],problem:problem,
+  lanes:['buyer problems','standards and tools','market evidence','failures and complaints'],classes:Object.keys(DIET_CAPS),caps:DIET_CAPS,queries:queries,sourceIds:sources,
+  requiredFields:['sourceId','canonicalUrl','fetchedAt','evidenceClass','contentHash','rightsState'],freshness:'by evidence class; stale leaves active evidence, safety/internal proof retained',
+  dedupe:'source + canonical URL identity; separate content hash; changed hash creates revision',rejectRules:reject,fallback:fallback,owner:owner,checker:checker,
+  allowedUses:['background','checklist','opportunity signal','test case','listing research'],
+  cannotProve:'client facts, rights clearance, files, test passes, skills, demand, sales, or buyer-readiness'}}
+var INFORMATION_DIETS={
+ command:dietRec('command',1,'Escalation Router standards and failure patterns; approved rules are the real input',['escalation_router'],['guardrail_pack'],'Small-business AI operator','Bots need a safe bounded handoff to a human',['incident management','escalation','service-level agreement','decision table'],['wikipedia','nist','owasp','manual','internal'],['generic leadership','private customer messages','unapproved discount/refund authority'],'Approved rules and deterministic tests; missing rules block','GUARD-1','STAGE-1'),
+ social:dietRec('social',1,'AEO Kit standards for one named approved business',['aeo_kit'],['social_kit'],'Named real business','Accurate machine-readable storefront facts',['structured data','schema.org','local business','web accessibility'],['wikipedia','schemaorg','google_search','llms_txt','manual','internal'],['influencer rates','ranking guarantees','scraped reviews','unapproved facts'],'Last checked standard with stale warning; no approved business, no ticket','AEO-1','SEAL-1'),
+ assay:dietRec('assay',1,'Provenance Passport schema; internal ticket evidence is the proof',['provenance_passport'],['verification_kit'],'Human or agent operator','Verifiable product evidence',['provenance','audit trail','chain of custody','cryptographic hash function'],['wikipedia','w3c_prov','spdx','slsa','manual','internal'],['legally verified claims','blockchain hype','secrets','audit score as proof'],'Internal evidence alone; missing package/tests block','SEAL-1','GUARD-1'),
+ patternry:dietRec('patternry',1,'Original design packet checklists and safety; no fake geometry',[],['eva_pattern_packet'],'Maker or costume builder','Safe original flat template packet',['sewing pattern','pattern making','costume construction','EVA foam'],['wikipedia','cpsc','manual','internal'],['franchise or character designs','downloadable patterns','protective claims','copied measurements'],'Packet stays awaiting files or test','SEAM-1','STAGE-1'),
+ printforge:dietRec('printforge',1,'Original print packet checklists and safety; no fake CAD',[],['print_packet'],'3D-print operator','Safe original printable packet',['3D printing','fused filament fabrication','3D printing materials','additive manufacturing'],['wikipedia','3mf','cpsc','manual','internal'],['model downloads','branded parts','weapons','medical/vehicle/structural parts'],'Packet stays awaiting files or test print','LAYER-1','STAGE-1'),
+ ebook:dietRec('ebook',0,'Complete sourced guide when a manuscript exists',[],['guide'],'Operator reader','One named problem needs a complete guide',['small business missed call checklist','self-publishing'],['wikipedia','official_dormant','manual','internal'],['copied chapters','bestseller claims'],'No manuscript, no book ticket','QUILL','SEAL-1'),
+ rnd:dietRec('rnd',0,'Synthetic tests and reproduced-error runbooks',[],['sandbox','runbook'],'AI operator','Exact errors and test methods',['JSON schema validation edge cases','chatbot adversarial test cases','API rate limit retry'],['wikipedia','official_dormant','manual','internal'],['launch hype','unreproduced errors','copied datasets'],'Internal synthetic cases','ORACLE-X','STAGE-1'),
+ pleasure:dietRec('pleasure',0,'Ambience only with owned or licensed audio',[],['ambience'],'Venue or creator','Licensed seamless ambience',['seamless ambient loop','audio loudness streaming'],['wikipedia','official_dormant','manual','internal'],['scraped audio','copyrighted tracks'],'Dormant until audio and maker exist','MUSE-9','SEAL-1'),
+ influencer:dietRec('influencer',0,'Owned Style Bible and disclosure rules',[],['bible'],'Indie creator','Character consistency without copying',['AI generated content disclosure','character consistency style guide','caption accessibility'],['wikipedia','official_dormant','manual','internal'],['creator faces voices scripts','growth guarantees'],'Owned style record alone','MUSE-9','SEAL-1'),
+ market:dietRec('market',0,'Verified dated local-friction dossier',[],['radar'],'Local business operator','Lawful verified local evidence',['Las Vegas restaurant business licenses','Clark County small business data'],['wikipedia','official_dormant','manual','internal'],['scraped reviews','personal contacts','invented leads'],'No lawful verified rows, no product','LEDGER','SEAL-1'),
+ m2m:dietRec('m2m',0,'Bounded quote calculator from approved rules',[],['quote'],'Freelancer or agent operator','Approved floors margins and fees',['JSON Schema validation','OpenAPI schema'],['wikipedia','official_dormant','manual','internal'],['affiliate price roundups','autonomous discounts','secrets'],'Approved rules; stale external prices omitted','CIPHER-X','GUARD-1'),
+ veil:dietRec('veil',0,'Original fictional omen guide',[],['omen'],'Tabletop buyer','Original usable symbol system',['public domain folklore symbols','tabletop random table design'],['wikipedia','official_dormant','manual','internal'],['copied tarot text or art','supernatural certainty'],'Wholly original internal system','VANTA','SEAL-1'),
+ farreach:dietRec('farreach',0,'Fictional route atlas',[],['trail'],'Tabletop buyer','Coherent fictional routes',['NASA mission planning constraints','fictional map accessibility'],['wikipedia','official_dormant','manual','internal'],['real navigation','copied maps','safety advice'],'Internal fictional model','NOVA-7','STAGE-1'),
+ hollow:dietRec('hollow',0,'Fictional delve guide',[],['delve'],'Tabletop buyer','Coherent fictional depths',['USGS mineral resources education','dungeon map readability'],['wikipedia','official_dormant','manual','internal'],['extraction instructions','claim locations','copied maps'],'Fictional internal tables','VANTA','STAGE-1'),
+ proving:dietRec('proving',0,'Controlled rehearsal report',[],['rehearsal'],'Business operator','Defined decision and baseline',['scenario planning assumptions','simulation validation','sensitivity analysis'],['wikipedia','official_dormant','manual','internal'],['predictive claims','private client data'],'Internal controlled run with limits','STAGE-1','SEAL-1'),
+ almanac:dietRec('almanac',0,'Sealed scored forecasts after a track record',[],['forecast'],'Small-business operator','Dated measurable questions',['forecast scoring','Brier score'],['wikipedia','official_dormant','manual','internal'],['financial advice','guarantees','undated forecasts'],'No sealed history, no sellable forecast','AUGER-1','SEAL-1')};
+X.dietAudit=LS('OC7_DIET_AUDIT',[]);
+function saveDietAudit(){SS('OC7_DIET_AUDIT',X.dietAudit.slice(0,200))}
+function dietFor(pid){return INFORMATION_DIETS[pid]||null}
+function dietCanonical(u){try{var x=new URL(String(u));['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'].forEach(function(k){x.searchParams.delete(k)});x.hash='';return x.toString()}catch(e){return String(u||'').split('#')[0]}}
+function dietAuditRecord(pid,state,reason,raw,hash){var m=(raw&&raw.meta)||{};X.dietAudit.unshift({planetId:pid,state:state,reason:reason,sourceId:m.sourceId||null,url:m.url?dietCanonical(m.url):null,hash:hash||null,at:Date.now()});X.dietAudit=X.dietAudit.slice(0,200);saveDietAudit()}
+function dietValidate(pid,raw){
+ var d=dietFor(pid),m=Object.assign({},(raw&&raw.meta)||{}),text=String((raw&&raw.text)||'').trim();
+ if(!d)return {ok:false,state:'rejected',reason:'unknown planet diet'};
+ if(!d.active)return {ok:false,state:'rejected',reason:'diet dormant; saved items preserved, no new public collection'};
+ var sourceId=m.sourceId||(/wikipedia/i.test(String(raw.source||''))?'wikipedia':null),src=DIET_SOURCES[sourceId];
+ if(!src||d.sourceIds.indexOf(sourceId)<0)return {ok:false,state:'quarantined',reason:'source not named in this planet diet'};
+ var cls=m.evidenceClass||src.evidenceClass,url=m.canonicalUrl||m.url||src.url,fetched=Number(m.fetchedAt)||Date.now();
+ if(DIET_CLASSES.indexOf(cls)<0||!text||!url||!fetched)return {ok:false,state:'rejected',reason:'missing source, date, canonical link, class, or extract'};
+ var query=m.query||m.topic||null;
+ if(sourceId==='wikipedia'&&d.queries.indexOf(query)<0)return {ok:false,state:'quarantined',reason:'query matches no recipe or problem in this diet'};
+ var clean=scrubSensitive(text);
+ if(/\[secret removed\]/.test(clean))return {ok:false,state:'rejected',reason:'secret or credential pattern'};
+ if(/\[(email|phone|id|payment number) removed\]/.test(clean))return {ok:false,state:'quarantined',reason:'personal data needs review; text not stored'};
+ if((pid==='patternry'||pid==='printforge')&&/\b(marvel|disney|pokemon|pokémon|star wars|batman|nintendo|lego|harry potter|spider-man|iron man)\b/i.test(text+' '+(m.title||'')))return {ok:false,state:'rejected',reason:'protected franchise or character design signal'};
+ if(/\b(guaranteed (sales|revenue|ranking|income)|risk-free profit|cure disease)\b/i.test(text))return {ok:false,state:'quarantined',reason:'unsupported claim'};
+ var canonical=dietCanonical(url),hash='fnv1a-'+ingestHash(clean.toLowerCase().replace(/\s+/g,' '));
+ var safety=sourceId==='cpsc';
+ return {ok:true,text:clean.slice(0,500),source:raw.source||src.publisher,meta:Object.assign({},m,{ingestId:'ing-'+ingestHash(sourceId+'|'+canonical),url:canonical,canonicalUrl:canonical,topic:query||src.publisher,query:query,title:m.title||src.publisher,fetchedAt:fetched,publishedAt:m.publishedAt||null,
+  validUntil:(cls==='internal_proof'||cls==='owned_approved'||safety)?null:fetched+(DIET_VALID_MS[cls]||90*864e5),evidenceClass:cls,dietVersion:d.version,recipeIds:d.recipeIds.concat(d.dormantRecipeIds),publisher:src.publisher,sourceId:sourceId,contentHash:hash,
+  license:src.terms,attribution:src.attribution,allowedUses:d.allowedUses,rightsState:cls==='reference_background'?'REFERENCE_ONLY':'METADATA_OR_APPROVED_ONLY',personalDataState:'none',geography:m.geography||null,language:m.language||'en',buyer:d.buyer,problem:d.problem,status:'active',confidenceBasis:src.type+'; classified evidence, not product truth'})}}
+function dietStore(pid,raw,socket,quiet){
+ var v=dietValidate(pid,raw);
+ if(!v.ok){dietAuditRecord(pid,v.state,v.reason,raw,'fnv1a-'+ingestHash(String((raw&&raw.text)||'')));return null}
+ var arr=X.planetData[pid]=X.planetData[pid]||[],old=arr.filter(function(it){return it.ingestId===v.meta.ingestId&&it.status!=='superseded'})[0];
+ if(old&&old.contentHash===v.meta.contentHash)return null;
+ if(old){old.status='superseded';v.meta.priorRevisionId=old.ingestId+'@'+old.contentHash}
+ var cap=DIET_CAPS[v.meta.evidenceClass]||10, same=arr.filter(function(it){return it.evidenceClass===v.meta.evidenceClass&&it.status==='active'&&!it.pinned});
+ while(same.length>=cap){var drop=same.pop();arr.splice(arr.indexOf(drop),1)}
+ var item=addPlanetData(pid,v.text,v.source,socket,Object.assign({},v.meta,{quiet:!!quiet,ingestId:null}));
+ if(item){item.ingestId=v.meta.ingestId;
+  while(arr.length>50){var ix=-1;for(var i=arr.length-1;i>=0;i--){if(!arr[i].pinned&&arr[i].evidenceClass!=='owned_approved'){ix=i;break}}if(ix<0)break;arr.splice(ix,1)}
+  savePlanetData()}
+ return item}
+function dietItemState(it,now){if(!it||!it.evidenceClass)return 'legacy';if(it.status==='superseded')return 'superseded';if(it.validUntil&&Number(it.validUntil)<(now||Date.now()))return 'stale';return it.status||'active'}
+function dietCounts(pid,now){var c={fresh:0,stale:0,legacy:0,superseded:0,quarantined:0,rejected:0};planetData(pid).forEach(function(it){var st=dietItemState(it,now);if(st==='active')c.fresh++;else if(c[st]!=null)c[st]++});X.dietAudit.filter(function(a){return a.planetId===pid}).forEach(function(a){if(c[a.state]!=null)c[a.state]++});return c}
+function dietPromptEvidence(pid){
+ var d=dietFor(pid);if(!d)return '';
+ var items=planetData(pid).filter(function(it){return dietItemState(it)==='active'&&it.evidenceClass!=='owned_approved'}).slice(0,3);
+ if(!items.length)return '';
+ return '\n\nCLASSIFIED EVIDENCE ONLY for '+WORLD_NAME(pid)+' — selected by diet and class, never newest raw pile. This is not client truth, a price, demand, rights clearance, a test, or buyer-readiness. Do not copy reference wording:\n'+items.map(function(it){return '- '+it.ingestId+' ['+it.evidenceClass+'; '+(it.publisher||it.source)+'; allowed: '+(it.allowedUses||[]).join(', ')+'] '+String(it.title||it.topic||'').slice(0,120)}).join('\n')}
+var SCRAPE_TOPICS={};Object.keys(INFORMATION_DIETS).forEach(function(k){SCRAPE_TOPICS[k]=INFORMATION_DIETS[k].queries.slice()});
 async function scrapeNow(pid){
  /* Phase 3.6 — SCRAPE NOW runs the socket chain (primary → fallback), not the old single-path resupply. */
  var r=await ingestNow(pid);
+ if(r.dormant)return WORLD_NAME(pid)+' information diet is dormant. Saved items are preserved; no new public collection until its recipe wave.';
  return r.ok?('Scraped '+WORLD_NAME(pid)+' for "'+r.topic+'" via '+SOCKET_LABEL[r.via]+(r.count?' — '+r.count+' new item'+(r.count>1?'s':'')+' in the database.':' — that material was already in the database, so nothing was duplicated.')):('Scrape failed — '+(r.error||'unknown error')+'.')}
 function planetScraperHTML(pid){
  var topics=SCRAPE_TOPICS[pid]||['trends'];
@@ -4168,6 +4250,9 @@ function planetScraperHTML(pid){
  var errLine=st.lastError?'<div class="meta">⚠️ Last error: '+esc(st.lastError)+'</div>':'';
  return '<div class="sect" data-speak="auto">🌐 PLANET WEB SCRAPER — this planet pulls real data from the web</div>'+
   '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(WORLD_NAME(pid))+' is a web scraper.</b></div>'+
+  '<div class="meta"><b>Information Diet: '+(dietFor(pid).active?'ACTIVE':'DORMANT / REFERENCE ONLY')+'</b> — '+esc(dietFor(pid).purpose)+'</div>'+
+  '<div class="meta">Named sources: '+dietFor(pid).sourceIds.map(function(id){return esc(DIET_SOURCES[id].publisher)}).join(' · ')+'</div>'+
+  '<div class="meta">Evidence: '+dietCounts(pid).fresh+' fresh · '+dietCounts(pid).stale+' stale · '+dietCounts(pid).quarantined+' quarantined · '+dietCounts(pid).legacy+' legacy saved. Scrapes cannot prove '+esc(dietFor(pid).cannotProve)+'.</div>'+
   '<div class="meta">It scrapes: '+topics.map(esc).join(' · ')+'</div>'+
   '<div class="meta">Socket: <b>'+SOCKET_LABEL[sock]+'</b> (primary) · available path '+availableSocketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+(X.relayUrl?'':' · Relay optional, not deployed')+'</div>'+
   '<div class="meta">Last scrape: '+last+' · '+delivered+' · Last robot run: '+robotRun+' · Database: '+db+'/50 items</div>'+
@@ -4220,7 +4305,7 @@ function ingestIdentity(it,text){
 function robotItemToIngest(it,feed,demand){
  var text=(it.title?it.title+': ':'')+String(it.summary||it.title||'').slice(0,500);
  return {text:text,source:(demand?'robot-demand: ':'robot: ')+(it.source||(demand?'demand':'web-ingest')),
-  meta:{ingestId:ingestIdentity(it,text),url:it.url||null,topic:it.topic||(demand?'demand signals':null),title:it.title||null,fetchedAt:it.fetchedAt||feed.generatedAt,batchAt:feed.generatedAt}}}
+  meta:{ingestId:ingestIdentity(it,text),url:it.url||null,topic:it.topic||null,query:it.query||it.topic||null,title:it.title||null,fetchedAt:it.fetchedAt||feed.generatedAt,batchAt:feed.generatedAt,publishedAt:it.publishedAt||null,sourceId:it.sourceId||(it.source==='wikipedia'?'wikipedia':null),evidenceClass:it.evidenceClass||null}}}
 function ingestLabel(key){
  if(key.indexOf('st:')===0){var st=stationById(key.slice(3));return st?st.code+' station':key}
  return WORLD_NAME(key)}
@@ -4272,7 +4357,7 @@ async function ingestDirectFetch(topic){
  }
  var text='Wikipedia — '+d.title+': '+String(d.extract).slice(0,500);
  var url=(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||wikiSummaryUrl(d.title||topic);
- return [{text:text,source:'wikipedia direct',meta:{ingestId:ingestIdentity({url:url,title:d.title,source:'wikipedia'},text),url:url,topic:topic,title:d.title||topic,fetchedAt:Date.now()}}]}
+ return [{text:text,source:'wikipedia direct',meta:{ingestId:ingestIdentity({url:url,title:d.title,source:'wikipedia'},text),url:url,topic:topic,title:d.title||topic,fetchedAt:Date.now(),sourceId:'wikipedia',evidenceClass:'reference_background',query:topic}}]}
 /* ROBOT — the hourly GitHub Action writes data/web-ingest.json; the page reads that file. */
 function robotStale(feed){if(!feed||!feed.generatedAt)return true;return (Date.now()-Number(feed.generatedAt))>ROBOT_STALE_MS}
 async function loadRobotFeed(){
@@ -4301,11 +4386,6 @@ async function ingestRobotFetch(pid,topic){
  var match=items.filter(function(it){var hay=((it.title||'')+' '+(it.summary||'')).toLowerCase();return words.some(function(w){return hay.indexOf(w)>-1})});
  var pick=match.length?match:items;
  var out=pick.slice(0,2).map(function(it){return robotItemToIngest(it,feed,false)});
- /* Demand signals ride in with the feed, into Consumer Market + R&D only. They are
-    returned through the same dedupe path as every other item, never side-added. */
- if((pid==='market'||pid==='rnd')&&feed.demand&&feed.demand.length){
-  out=out.concat(feed.demand.slice(0,2).map(function(d){return robotItemToIngest(d,feed,true)}));
- }
  return out}
 /* Boot Robot sync (Dec 12, 2026 scraper repair). The hourly Robot was collecting,
    but the page only imported one system per slow tick while visible, so a short
@@ -4328,15 +4408,14 @@ async function syncRobotBatch(){
    return {ok:false,reason:'stale',error:'robot file stale',generatedAt:feed.generatedAt,added:0,planets:0};
   }
   var added=0,touched=0,now=Date.now();
-  SHIM_PLANETS.forEach(function(p){
+  SHIM_PLANETS.filter(function(p){return dietFor(p.id)&&dietFor(p.id).active}).forEach(function(p){
    var raw=((feed.topics||{})[p.id])||[];
    var items=raw.map(function(it){return robotItemToIngest(it,feed,false)});
-   if((p.id==='market'||p.id==='rnd')&&feed.demand&&feed.demand.length)items=items.concat(feed.demand.slice(0,2).map(function(d){return robotItemToIngest(d,feed,true)}));
    setIngestStatus(p.id,{lastRobotRun:feed.generatedAt});
    if(!items.length)return;
    touched++;
    var fresh=0;
-   items.forEach(function(it){var m=Object.assign({},it.meta,{quiet:true});if(addPlanetData(p.id,it.text,it.source,'robot',m))fresh++});
+   items.forEach(function(it){if(dietStore(p.id,it,'robot',true))fresh++});
    added+=fresh;
    X.lastScrape[p.id]=now;
    setIngestStatus(p.id,{lastFetch:now,lastDeliveredBy:'robot',lastError:null,lastRobotRun:feed.generatedAt,lastRobotBatchAt:feed.generatedAt,lastRobotItems:items.length,lastTopic:(items[0].meta&&items[0].meta.topic)||'robot batch'});
@@ -4365,7 +4444,7 @@ async function ingestRelayFetch(topic){
  if(!d||d.ok===false)throw new Error((d&&d.error)||'relay error');
  var text=d.extract?('Wikipedia — '+d.title+': '+String(d.extract).slice(0,500)):(d.text?String(d.text).slice(0,500):'');
  if(!text)throw new Error('empty relay response');
- return [{text:text,source:'relay: '+topic,meta:{ingestId:ingestIdentity({title:d.title||topic,source:'relay'},text),topic:topic,title:d.title||topic,fetchedAt:Date.now()}}]}
+ return [{text:text,source:'relay: '+topic,meta:{ingestId:ingestIdentity({title:d.title||topic,source:'relay'},text),url:wikiSummaryUrl(d.title||topic),topic:topic,title:d.title||topic,fetchedAt:Date.now(),sourceId:'wikipedia',evidenceClass:'reference_background',query:topic}}]}
 function ingestFetch(via,pid,topic){
  if(via==='direct')return ingestDirectFetch(topic);
  if(via==='robot')return ingestRobotFetch(pid,topic);
@@ -4373,6 +4452,7 @@ function ingestFetch(via,pid,topic){
 /* The driver — tries primary → next → last; delivery is logged with the socket that actually delivered it. */
 async function ingestNow(pid,opts){
  opts=opts||{};
+ if(!dietFor(pid)||!dietFor(pid).active)return {ok:false,dormant:true,via:null,count:0,topic:opts.topic||null,error:'information diet dormant; saved items preserved'};
  var topics=SCRAPE_TOPICS[pid]||['trends'];
  var topic=opts.topic||topics[Math.floor(Math.random()*topics.length)];
  var order=availableSocketOrder(socketFor(pid));
@@ -4384,7 +4464,7 @@ async function ingestNow(pid,opts){
    var items=await ingestFetch(via,pid,topic);
    if(items&&items.length){
     var added=0;
-    items.forEach(function(it){if(addPlanetData(pid,it.text,it.source,via,it.meta))added++});
+    items.forEach(function(it){if(dietStore(pid,it,via,false))added++});
     setIngestStatus(pid,{lastFetch:Date.now(),lastDeliveredBy:via,lastError:null,lastTopic:topic});
     log('sys','🌐 '+WORLD_NAME(pid)+' ingested "'+topic+'" via '+SOCKET_LABEL[via]+' ('+added+' new, '+(items.length-added)+' already stored)');
     if(added)OC.feed('sys','🌐 '+WORLD_NAME(pid)+' pulled "'+topic+'" via '+SOCKET_LABEL[via]+' — the Baby AI will refine it into product-ready material.');
@@ -4439,7 +4519,7 @@ async function ingestStation(id){
 /* Rotation — one system per slow tick (14 planets + stations), so the universe stays fresh without flooding. Boot Robot sync supplies the baseline; this is the live top-up. */
 var INGEST_ROTATION=null;
 function ingestRotation(){
- if(!INGEST_ROTATION){INGEST_ROTATION=[];SHIM_PLANETS.forEach(function(p){INGEST_ROTATION.push(p.id)});sysStations().forEach(function(st){INGEST_ROTATION.push(stationIngestKey(st.id))})}
+ if(!INGEST_ROTATION){INGEST_ROTATION=[];SHIM_PLANETS.forEach(function(p){if(dietFor(p.id)&&dietFor(p.id).active)INGEST_ROTATION.push(p.id)});sysStations().forEach(function(st){INGEST_ROTATION.push(stationIngestKey(st.id))})}
  return INGEST_ROTATION}
 function ingestTick(){
  var rot=ingestRotation();
@@ -6759,7 +6839,7 @@ function briefingScrapers(now){
   var s=ingestStatus(p.id),ts=Math.max(Number(s.lastFetch)||0,Number(s.lastRobotBatchAt)||0);
   return {planetId:p.id,name:WORLD_NAME(p.id),at:ts||null,error:s.lastError||null,items:planetData(p.id).length,
    state:!ts?'missing':(now-ts>ROBOT_STALE_MS?'stale':'fresh')}});
- var bad=rows.filter(function(r){return r.state!=='fresh'}).sort(function(a,b){
+ var bad=rows.filter(function(r){return dietFor(r.planetId)&&dietFor(r.planetId).active&&r.state!=='fresh'}).sort(function(a,b){
   if(a.state!==b.state)return a.state==='missing'?-1:1;
   return (a.at||0)-(b.at||0)});
  return {rows:rows,bad:bad,newest:rows.reduce(function(n,r){return Math.max(n,r.at||0)},0)||null,
@@ -6993,6 +7073,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  production:{recipes:function(){return PRODUCTION_RECIPES},tools:function(){return PRODUCTION_TOOLS},opportunity:createOpportunity,approve:approveTicket,open:openRecipeTicket,update:updateTicket,transition:transitionTicket,failure:recordTicketFailure,cost:recordTicketCost,authorizeCall:authorizeProductionCall,active:productionActive,tick:productionTick,html:productionHTML,state:function(){return X.production}},
  skills:{candidates:function(){return SKILL_CANDIDATES},validate:validateSkillPacket,capture:captureSkillPacket,compilePrompt:compileSkillPrompt,certify:certifySkill,state:function(){return X.skills}},
  design:{categories:function(){return DESIGN_CATEGORIES},safety:function(){return DESIGN_SAFETY},checklists:function(){return DESIGN_LANE_CHECKLISTS},recipes:function(){return DESIGN_RECIPES_DISABLED},validate:validateDesignPacket,readiness:designReadiness,checklist:designChecklist,create:createDesignPacket,recordFile:recordDesignFile,recordTest:recordDesignTest,markdown:designMarkdown,html:designHTML,planetHTML:designPlanetHTML,state:function(){return X.design}},
+ diets:{registry:function(){return INFORMATION_DIETS},sources:function(){return DIET_SOURCES},for:dietFor,validate:dietValidate,store:dietStore,counts:dietCounts,promptEvidence:dietPromptEvidence,audit:function(){return X.dietAudit}},
  briefing:{compose:composeBriefing,html:briefingHTML,execute:executeBriefingAction,scrapers:briefingScrapers},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
