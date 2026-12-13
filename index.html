@@ -675,15 +675,23 @@ function audit(agentId,rule,verdict,detail){X.audit.unshift({ts:Date.now(),agent
 X.planetData=LS('OC7_PLANETDATA',{});
 function savePlanetData(){SS('OC7_PLANETDATA',X.planetData)}
 function planetData(pid){return X.planetData[pid]||[]}
-function addPlanetData(pid,text,source,socket){
+function addPlanetData(pid,text,source,socket,meta){
  text=String(text==null?'':text).trim();if(!text)return null;
+ meta=meta||{};
  var arr=X.planetData[pid]=X.planetData[pid]||[];
+ /* Scraped material carries a stable ingestId (URL/title/text based, never batch
+    time), so reopening the page or rereading the same Robot batch cannot flood
+    a database with copies. Manual entries have no ingestId and behave as before. */
+ if(meta.ingestId&&arr.some(function(it){return it&&it.ingestId===meta.ingestId}))return null;
  var item={text:text.slice(0,2000),source:source||'manual',at:Date.now(),socket:socket||null};
- arr.unshift(item);if(arr.length>50)arr.pop();
+ ['ingestId','url','topic','title','fetchedAt','batchAt'].forEach(function(k){if(meta[k]!=null&&meta[k]!=='')item[k]=meta[k]});
+ arr.unshift(item);while(arr.length>50)arr.pop();
  savePlanetData();
- if(Math.random()<0.2)spawnArtifact(pid,true);
- log('sys','💾 DATA → '+WORLD_NAME(pid)+': "'+text.slice(0,60)+(text.length>60?'…':'')+'" ('+source+(socket?' · via '+socket:'')+')');
- OC.feed('sys','💾 '+WORLD_NAME(pid)+' database +1 item ('+source+') — '+arr.length+' stored');
+ if(!meta.quiet){
+  if(Math.random()<0.2)spawnArtifact(pid,true);
+  log('sys','💾 DATA → '+WORLD_NAME(pid)+': "'+text.slice(0,60)+(text.length>60?'…':'')+'" ('+source+(socket?' · via '+socket:'')+')');
+  OC.feed('sys','💾 '+WORLD_NAME(pid)+' database +1 item ('+source+') — '+arr.length+' stored');
+ }
  return item}
 function planetHookLink(pid,data){
  var base=location.origin+location.pathname;
@@ -4161,7 +4169,7 @@ var SCRAPE_TOPICS={
 async function scrapeNow(pid){
  /* Phase 3.6 — SCRAPE NOW runs the socket chain (primary → fallback), not the old single-path resupply. */
  var r=await ingestNow(pid);
- return r.ok?('Scraped '+WORLD_NAME(pid)+' for "'+r.topic+'" via '+SOCKET_LABEL[r.via]+' — '+r.count+' item'+(r.count>1?'s':'')+' in the database.'):('Scrape failed on all sockets — '+(r.error||'unknown error')+'.')}
+ return r.ok?('Scraped '+WORLD_NAME(pid)+' for "'+r.topic+'" via '+SOCKET_LABEL[r.via]+(r.count?' — '+r.count+' new item'+(r.count>1?'s':'')+' in the database.':' — that material was already in the database, so nothing was duplicated.')):('Scrape failed — '+(r.error||'unknown error')+'.')}
 function planetScraperHTML(pid){
  var topics=SCRAPE_TOPICS[pid]||['trends'];
  var last=X.lastScrape[pid]?new Date(X.lastScrape[pid]).toLocaleTimeString():'never yet';
@@ -4175,7 +4183,7 @@ function planetScraperHTML(pid){
  return '<div class="sect" data-speak="auto">🌐 PLANET WEB SCRAPER — this planet pulls real data from the web</div>'+
   '<div class="card" style="margin:4px 0" data-speak="auto"><div style="font-size:11px"><b>'+esc(WORLD_NAME(pid))+' is a web scraper.</b></div>'+
   '<div class="meta">It scrapes: '+topics.map(esc).join(' · ')+'</div>'+
-  '<div class="meta">Socket: <b>'+SOCKET_LABEL[sock]+'</b> (primary) · fallback '+socketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+'</div>'+
+  '<div class="meta">Socket: <b>'+SOCKET_LABEL[sock]+'</b> (primary) · available path '+availableSocketOrder(sock).map(function(s){return SOCKET_LABEL[s]}).join(' → ')+(X.relayUrl?'':' · Relay optional, not deployed')+'</div>'+
   '<div class="meta">Last scrape: '+last+' · '+delivered+' · Last robot run: '+robotRun+' · Database: '+db+'/50 items</div>'+
   errLine+relayNote+
   '<div class="meta">The Baby AI is this planet\'s brain — it refines the raw scraped material into relatable, sellable material. Then agents build products from it, workers fulfill, merchants and scavengers trade, and you harvest.</div>'+
@@ -4206,7 +4214,7 @@ var ROBOT_URL='data/web-ingest.json';
 X.ingestSockets=LS('OC7_INGEST_SOCKETS',{});
 X.ingestStatus=LS('OC7_INGEST_STATUS',{});
 X.relayUrl=LS('OC7_RELAY_URL','');
-X.robotFeed=null;X.robotFetchedAt=0;X.ingestIx=0;
+X.robotFeed=null;X.robotFetchedAt=0;X.ingestIx=LS('OC7_INGEST_IX',0);X.robotSyncPromise=null;
 function saveIngestSockets(){SS('OC7_INGEST_SOCKETS',X.ingestSockets)}
 function saveIngestStatus(){SS('OC7_INGEST_STATUS',X.ingestStatus)}
 function saveRelayUrl(){SS('OC7_RELAY_URL',X.relayUrl)}
@@ -4216,6 +4224,17 @@ function socketFor(key){
  if(key.indexOf('st:')===0)return DEFAULT_STATION_SOCKETS[key.slice(3)]||'direct';
  return DEFAULT_SOCKETS[key]||'direct'}
 function socketOrder(primary){var o=[primary];SOCKET_ORDER.forEach(function(s){if(s!==primary)o.push(s)});return o}
+/* An undeployed Relay is an absent optional portal, not a failed scrape. Skip it
+   entirely so it can never overwrite the honest Direct/Robot result. */
+function availableSocketOrder(primary){return socketOrder(primary).filter(function(s){return s!=='relay'||!!X.relayUrl})}
+function ingestHash(str){var h=2166136261;str=String(str||'');for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function ingestIdentity(it,text){
+ var base=(it&&it.url)?(String(it.url)+'|'+((it&&it.title)||'')):(((it&&it.source)||'')+'|'+((it&&it.title)||'')+'|'+String(text||'').toLowerCase().replace(/\s+/g,' ').slice(0,500));
+ return 'ing-'+ingestHash(base)}
+function robotItemToIngest(it,feed,demand){
+ var text=(it.title?it.title+': ':'')+String(it.summary||it.title||'').slice(0,500);
+ return {text:text,source:(demand?'robot-demand: ':'robot: ')+(it.source||(demand?'demand':'web-ingest')),
+  meta:{ingestId:ingestIdentity(it,text),url:it.url||null,topic:it.topic||(demand?'demand signals':null),title:it.title||null,fetchedAt:it.fetchedAt||feed.generatedAt,batchAt:feed.generatedAt}}}
 function ingestLabel(key){
  if(key.indexOf('st:')===0){var st=stationById(key.slice(3));return st?st.code+' station':key}
  return WORLD_NAME(key)}
@@ -4243,20 +4262,38 @@ function fetchWithTimeout(url,opts,ms){
   return fetch(url,o).then(function(r){if(typeof clearTimeout==='function')clearTimeout(t);return r},function(e){if(typeof clearTimeout==='function')clearTimeout(t);throw e});
  }
  return fetch(url,o)}
-/* DIRECT — the page fetches a CORS-open API straight from the browser (Wikipedia REST). */
-async function ingestDirectFetch(topic){
+/* DIRECT — the page fetches a CORS-open API straight from the browser (Wikipedia REST).
+   Planet topics are subjects, not always exact article titles ("viral trends" is not
+   a page), so an exact-title miss falls back to Wikipedia's public search API and
+   reads the best real article instead of failing. */
+async function wikiSummary(topic){
  var r=await fetchWithTimeout(wikiSummaryUrl(topic),null,10000);
  if(r.ok===false)throw new Error('HTTP '+r.status);
  var d=await r.json();
  if(!d||!d.extract)throw new Error('no Wikipedia summary for "'+topic+'"');
- return [{text:'Wikipedia — '+d.title+': '+String(d.extract).slice(0,500),source:'wikipedia direct'}]}
+ return d}
+async function ingestDirectFetch(topic){
+ var d=null;
+ try{d=await wikiSummary(topic)}
+ catch(exactErr){
+  var q='https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(topic)+'&srlimit=1&format=json&origin=*';
+  var r=await fetchWithTimeout(q,null,10000);
+  if(r.ok===false)throw exactErr;
+  var found=await r.json();
+  var hit=found&&found.query&&found.query.search&&found.query.search[0];
+  if(!hit||!hit.title)throw exactErr;
+  d=await wikiSummary(hit.title);
+ }
+ var text='Wikipedia — '+d.title+': '+String(d.extract).slice(0,500);
+ var url=(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||wikiSummaryUrl(d.title||topic);
+ return [{text:text,source:'wikipedia direct',meta:{ingestId:ingestIdentity({url:url,title:d.title,source:'wikipedia'},text),url:url,topic:topic,title:d.title||topic,fetchedAt:Date.now()}}]}
 /* ROBOT — the hourly GitHub Action writes data/web-ingest.json; the page reads that file. */
 function robotStale(feed){if(!feed||!feed.generatedAt)return true;return (Date.now()-Number(feed.generatedAt))>ROBOT_STALE_MS}
 async function loadRobotFeed(){
  var now=Date.now();
  if(X.robotFeed&&!robotStale(X.robotFeed)&&(now-X.robotFetchedAt)<10*60*1000)return X.robotFeed;
  try{
-  var r=await fetchWithTimeout(ROBOT_URL,null,10000);
+  var r=await fetchWithTimeout(ROBOT_URL,{cache:'no-store'},10000); /* never let a cached snapshot hide a fresh hourly batch */
   if(r.ok===false)throw new Error('HTTP '+r.status);
   var d=await r.json();
   if(!d||typeof d!=='object')throw new Error('bad robot file');
@@ -4277,12 +4314,54 @@ async function ingestRobotFetch(pid,topic){
  var words=String(topic).toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
  var match=items.filter(function(it){var hay=((it.title||'')+' '+(it.summary||'')).toLowerCase();return words.some(function(w){return hay.indexOf(w)>-1})});
  var pick=match.length?match:items;
- var out=pick.slice(0,2).map(function(it){return {text:(it.title?it.title+': ':'')+String(it.summary||it.title||'').slice(0,500),source:'robot: '+(it.source||'web-ingest')}});
- /* the Robot is also the demand tool — what is selling rides in with the feed, into Consumer Market + R&D only */
+ var out=pick.slice(0,2).map(function(it){return robotItemToIngest(it,feed,false)});
+ /* Demand signals ride in with the feed, into Consumer Market + R&D only. They are
+    returned through the same dedupe path as every other item, never side-added. */
  if((pid==='market'||pid==='rnd')&&feed.demand&&feed.demand.length){
-  feed.demand.slice(0,2).forEach(function(d){addPlanetData(pid,(d.title?d.title+': ':'')+String(d.summary||d.title||'').slice(0,500),'robot-demand: '+(d.source||'demand'),'robot')});
+  out=out.concat(feed.demand.slice(0,2).map(function(d){return robotItemToIngest(d,feed,true)}));
  }
  return out}
+/* Boot Robot sync (Dec 12, 2026 scraper repair). The hourly Robot was collecting,
+   but the page only imported one system per slow tick while visible, so a short
+   open could show a fresh Robot run beside an empty database. On open we now read
+   the current snapshot once and import every planet's real Robot items as the
+   baseline material. Primary sockets still govern SCRAPE NOW and the live rotation,
+   so Direct/Relay planets keep adding their own slice on top; the Robot baseline
+   simply guarantees no planet starts empty because rotation had not reached it.
+   Stable ingestIds make repeated opens/batches no-ops. Stale or missing snapshots
+   import nothing and never erase a prior honest delivery status. */
+async function syncRobotBatch(){
+ if(X.robotSyncPromise)return X.robotSyncPromise;
+ X.robotSyncPromise=(async function(){
+  var feed;
+  try{feed=await loadRobotFeed()}
+  catch(e){return {ok:false,reason:'missing',error:(e&&e.message)||String(e),added:0,planets:0}}
+  if(!feed||!feed.generatedAt)return {ok:false,reason:'missing',error:'robot file has no generatedAt',added:0,planets:0};
+  if(robotStale(feed)){
+   SHIM_PLANETS.forEach(function(p){setIngestStatus(p.id,{lastRobotRun:feed.generatedAt})});
+   return {ok:false,reason:'stale',error:'robot file stale',generatedAt:feed.generatedAt,added:0,planets:0};
+  }
+  var added=0,touched=0,now=Date.now();
+  SHIM_PLANETS.forEach(function(p){
+   var raw=((feed.topics||{})[p.id])||[];
+   var items=raw.map(function(it){return robotItemToIngest(it,feed,false)});
+   if((p.id==='market'||p.id==='rnd')&&feed.demand&&feed.demand.length)items=items.concat(feed.demand.slice(0,2).map(function(d){return robotItemToIngest(d,feed,true)}));
+   setIngestStatus(p.id,{lastRobotRun:feed.generatedAt});
+   if(!items.length)return;
+   touched++;
+   var fresh=0;
+   items.forEach(function(it){var m=Object.assign({},it.meta,{quiet:true});if(addPlanetData(p.id,it.text,it.source,'robot',m))fresh++});
+   added+=fresh;
+   X.lastScrape[p.id]=now;
+   setIngestStatus(p.id,{lastFetch:now,lastDeliveredBy:'robot',lastError:null,lastRobotRun:feed.generatedAt,lastRobotBatchAt:feed.generatedAt,lastRobotItems:items.length,lastTopic:(items[0].meta&&items[0].meta.topic)||'robot batch'});
+  });
+  saveLastScrape();
+  if(added)log('sys','🤖 Robot batch synced on open — '+added+' new item'+(added>1?'s':'')+' across '+touched+' planets. Repeated items were skipped.');
+  return {ok:true,generatedAt:feed.generatedAt,added:added,planets:touched};
+ })();
+ try{return await X.robotSyncPromise}
+ finally{X.robotSyncPromise=null}
+}
 async function ingestRobotStation(id){
  var feed=await loadRobotFeed();
  /* record the run time BEFORE the stale check — a stale time must be visible, not silent */
@@ -4300,7 +4379,7 @@ async function ingestRelayFetch(topic){
  if(!d||d.ok===false)throw new Error((d&&d.error)||'relay error');
  var text=d.extract?('Wikipedia — '+d.title+': '+String(d.extract).slice(0,500)):(d.text?String(d.text).slice(0,500):'');
  if(!text)throw new Error('empty relay response');
- return [{text:text,source:'relay: '+topic}]}
+ return [{text:text,source:'relay: '+topic,meta:{ingestId:ingestIdentity({title:d.title||topic,source:'relay'},text),topic:topic,title:d.title||topic,fetchedAt:Date.now()}}]}
 function ingestFetch(via,pid,topic){
  if(via==='direct')return ingestDirectFetch(topic);
  if(via==='robot')return ingestRobotFetch(pid,topic);
@@ -4310,25 +4389,27 @@ async function ingestNow(pid,opts){
  opts=opts||{};
  var topics=SCRAPE_TOPICS[pid]||['trends'];
  var topic=opts.topic||topics[Math.floor(Math.random()*topics.length)];
- var order=socketOrder(socketFor(pid));
- var lastErr=null;
+ var order=availableSocketOrder(socketFor(pid));
+ var errors=[];
  X.lastScrape[pid]=Date.now();saveLastScrape();
  for(var i=0;i<order.length;i++){
   var via=order[i];
   try{
    var items=await ingestFetch(via,pid,topic);
    if(items&&items.length){
-    items.forEach(function(it){addPlanetData(pid,it.text,it.source,via)});
+    var added=0;
+    items.forEach(function(it){if(addPlanetData(pid,it.text,it.source,via,it.meta))added++});
     setIngestStatus(pid,{lastFetch:Date.now(),lastDeliveredBy:via,lastError:null,lastTopic:topic});
-    log('sys','🌐 '+WORLD_NAME(pid)+' ingested "'+topic+'" via '+SOCKET_LABEL[via]+' ('+items.length+' item'+(items.length>1?'s':'')+' in the database)');
-    OC.feed('sys','🌐 '+WORLD_NAME(pid)+' pulled "'+topic+'" via '+SOCKET_LABEL[via]+' — the Baby AI will refine it into product-ready material.');
-    return {ok:true,via:via,count:items.length,topic:topic};
+    log('sys','🌐 '+WORLD_NAME(pid)+' ingested "'+topic+'" via '+SOCKET_LABEL[via]+' ('+added+' new, '+(items.length-added)+' already stored)');
+    if(added)OC.feed('sys','🌐 '+WORLD_NAME(pid)+' pulled "'+topic+'" via '+SOCKET_LABEL[via]+' — the Baby AI will refine it into product-ready material.');
+    return {ok:true,via:via,count:added,seen:items.length,topic:topic};
    }
-   lastErr='empty result from '+via;
-  }catch(e){lastErr=(e&&e.message)||String(e)}
+   errors.push(SOCKET_LABEL[via]+': empty result');
+  }catch(e){errors.push(SOCKET_LABEL[via]+': '+((e&&e.message)||String(e)))}
  }
- setIngestStatus(pid,{lastFetch:Date.now(),lastDeliveredBy:null,lastError:lastErr||'all sockets failed',lastTopic:topic});
- log('sys','⚠️ '+WORLD_NAME(pid)+' ingest failed on all sockets — '+lastErr);
+ var lastErr=errors.join('; ')||'no available sockets';
+ setIngestStatus(pid,{lastFetch:Date.now(),lastDeliveredBy:null,lastError:lastErr,lastTopic:topic});
+ log('sys','⚠️ '+WORLD_NAME(pid)+' ingest failed — '+lastErr);
  return {ok:false,via:null,count:0,topic:topic,error:lastErr}}
 /* Stations ingest their public link through the same socket chain (Robot reads the stations section of the robot file). */
 async function ingestStationFetch(via,url){
@@ -4351,8 +4432,8 @@ async function ingestStation(id){
  var st=stationById(id);if(!st)return {ok:false,error:'no station'};
  var key=stationIngestKey(id);
  if(!st.link){setIngestStatus(key,{lastFetch:Date.now(),lastDeliveredBy:null,lastError:'no public feed'});return {ok:false,error:'no public feed'}}
- var order=socketOrder(socketFor(key));
- var lastErr=null;
+ var order=availableSocketOrder(socketFor(key));
+ var errors=[];
  for(var i=0;i<order.length;i++){
   var via=order[i];
   try{
@@ -4363,12 +4444,13 @@ async function ingestStation(id){
    setIngestStatus(key,{lastFetch:Date.now(),lastDeliveredBy:via,lastError:null});
    log('sys','🛰️ '+st.code+' station feed fetched via '+SOCKET_LABEL[via]+' ('+text.length+' chars)');
    return {ok:true,via:via,chars:text.length};
-  }catch(e){lastErr=(e&&e.message)||String(e)}
+  }catch(e){errors.push(SOCKET_LABEL[via]+': '+((e&&e.message)||String(e)))}
  }
- setIngestStatus(key,{lastFetch:Date.now(),lastDeliveredBy:null,lastError:lastErr||'all sockets failed'});
- log('sys','⚠️ '+ingestLabel(key)+' feed failed on all sockets — '+lastErr);
+ var lastErr=errors.join('; ')||'no available sockets';
+ setIngestStatus(key,{lastFetch:Date.now(),lastDeliveredBy:null,lastError:lastErr});
+ log('sys','⚠️ '+ingestLabel(key)+' feed failed — '+lastErr);
  return {ok:false,error:lastErr}}
-/* Rotation — one system per slow tick (11 planets + 7 stations), so the universe stays fresh without flooding. */
+/* Rotation — one system per slow tick (14 planets + stations), so the universe stays fresh without flooding. Boot Robot sync supplies the baseline; this is the live top-up. */
 var INGEST_ROTATION=null;
 function ingestRotation(){
  if(!INGEST_ROTATION){INGEST_ROTATION=[];SHIM_PLANETS.forEach(function(p){INGEST_ROTATION.push(p.id)});sysStations().forEach(function(st){INGEST_ROTATION.push(stationIngestKey(st.id))})}
@@ -4376,7 +4458,7 @@ function ingestRotation(){
 function ingestTick(){
  var rot=ingestRotation();
  if(!rot.length)return null;
- var key=rot[X.ingestIx%rot.length];X.ingestIx++;
+ var key=rot[Math.abs(X.ingestIx)%rot.length];X.ingestIx++;SS('OC7_INGEST_IX',X.ingestIx);
  if(key.indexOf('st:')===0){ingestStation(key.slice(3)).catch(function(){});}
  else{ingestNow(key).catch(function(){});}
  return key}
@@ -5722,6 +5804,8 @@ function spineHTML(){
  var errs=Object.keys(last.steps).filter(function(k){return String(last.steps[k]).indexOf('ERR')===0});
  return '<div class="meta" data-speak="auto">⚙️ TICK SPINE — tick <b>'+last.tick+'</b> · entropy '+last.steps.entropy+' · telemetry '+last.steps.telemetry+' · memory '+last.steps.memory+' · urgency '+last.steps.urgency+' · agents '+last.steps.agents+' · slow '+last.steps.slow+' · audit '+last.steps.audit+(errs.length?' · ⚠️ '+errs.join(', '):' · ✅ all steps clean')+'</div>'}
 renderSuite();
+/* Prompt async Robot baseline on open; guarded, no second clock, never blocks boot/ticks. */
+try{setTimeout(function(){syncRobotBatch().then(function(r){if(r&&r.ok)renderSuite()}).catch(function(){})},0)}catch(e){}
 document.querySelectorAll('nav button[data-v="suite"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(renderSuite,50)})});
 OC.suiteRender=renderSuite;
 OC.renderSuite=renderSuite;
@@ -6072,7 +6156,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  deliverables:{check:qualityCheck,audit:auditDeliverables,equip:equipUnderperformers,equipOne:equipAgentFor},
  trade:tradeResource,products:{generateSync:generateDualProductSync,ring:ringAutoProduce,generate:generateDualProduct},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
- ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
+ ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,scrapeNow:scrapeNow,syncRobot:syncRobotBatch,availableOrder:availableSocketOrder,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
  voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,toggleUI:voiceToggleUI,on:function(){return X.voiceOn},buttonText:buttonDescribe,fieldLabel:fieldLabel,tabSpeech:SUITE_TAB_SPEECH,confirm:{state:function(){return CONFIRM_ARM},key:confirmKey,clear:clearArm,capture:tapCapture,bubble:tapBubble},shipHit:shipHit7,mapHit:mapHit},
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
