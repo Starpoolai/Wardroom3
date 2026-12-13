@@ -51,6 +51,9 @@ jobs:
               veil: ['rare artifacts', 'mystery', 'hidden knowledge'],
               farreach: ['frontier exploration', 'remote outposts', 'long-haul travel'],
               hollow: ['rare minerals', 'deep mining', 'hidden resources'],
+              assay: ['verification standards', 'audit methods', 'provenance tech', 'certification news'],
+              proving: ['scenario planning', 'business simulations', 'rehearsal methods', 'what-if analysis'],
+              almanac: ['market forecasts', 'trend predictions', 'demand signals', 'price movements'],
             };
 
             // Dashboard stations with a public link the Robot can fetch.
@@ -65,6 +68,9 @@ jobs:
             // Extra RSS source — a genuinely different slice of the web from
             // Wikipedia, for R&D + Consumer Market (brain diversity).
             const HN_RSS = 'https://hnrss.org/frontpage';
+            // Real public demand SIGNAL (search interest, not sales): Google's
+            // Trending Now RSS for the US. No key. If it fails, demand stays [].
+            const TRENDS_RSS = 'https://trends.google.com/trending/rss?geo=US';
 
             const UA = { 'User-Agent': 'Wardroom3-Robot/1.0 (hourly web ingest; contact: lasvegas.ai.trustdesk@gmail.com)' };
 
@@ -77,19 +83,40 @@ jobs:
               } finally { clearTimeout(t); }
             }
 
+            async function wikiPage(title) {
+              const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(String(title).replace(/\s+/g, '_'));
+              const r = await get(url);
+              if (!r.ok) return null;
+              const d = await r.json();
+              return (d && d.extract) ? { d, url } : null;
+            }
+
             async function wikiSummary(topic) {
-              const url = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(topic.replace(/\s+/g, '_'));
+              // Planet topics are subjects, not always exact article titles
+              // ("viral trends", "API pricing" ...). Exact-title-only lookups were
+              // why whole planets came back empty. On a miss, use Wikipedia's
+              // public search API and summarize the best real article.
               try {
-                const r = await get(url);
-                if (!r.ok) return null;
-                const d = await r.json();
-                if (!d || !d.extract) return null;
+                let hit = await wikiPage(topic);
+                if (!hit) {
+                  const q = 'https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' +
+                    encodeURIComponent(topic) + '&srlimit=1&format=json';
+                  const r = await get(q);
+                  if (!r.ok) return null;
+                  const found = await r.json();
+                  const top = found && found.query && found.query.search && found.query.search[0];
+                  if (!top || !top.title) return null;
+                  hit = await wikiPage(top.title);
+                  if (!hit) return null;
+                }
+                const { d, url } = hit;
                 return {
                   topic,
                   title: d.title || topic,
                   summary: String(d.extract).slice(0, 500),
                   url: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || url,
                   source: 'wikipedia',
+                  fetchedAt: Date.now(),
                 };
               } catch { return null; }
             }
@@ -101,7 +128,27 @@ jobs:
                 const title = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
                 const link = (b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
                 const clean = title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
-                if (clean) items.push({ topic: 'front page', title: clean, summary: clean, url: link.trim(), source: 'hnrss frontpage' });
+                if (clean) items.push({ topic: 'front page', title: clean, summary: clean, url: link.trim(), source: 'hnrss frontpage', fetchedAt: Date.now() });
+              }
+              return items;
+            }
+
+            function parseTrends(xml) {
+              const items = [];
+              const blocks = String(xml).match(/<item>[\s\S]*?<\/item>/g) || [];
+              for (const b of blocks.slice(0, 10)) {
+                const title = (b.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1] || '';
+                const link = (b.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
+                const traffic = (b.match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/) || [])[1] || '';
+                const clean = title.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+                if (clean) items.push({
+                  topic: 'demand signals',
+                  title: clean,
+                  summary: 'Trending US search: ' + clean + (traffic ? ' (approx. traffic ' + traffic.trim() + ')' : '') + '. Search interest signal, not a sales figure.',
+                  url: link.trim() || ('https://trends.google.com/trending?geo=US&q=' + encodeURIComponent(clean)),
+                  source: 'google trends us rss',
+                  fetchedAt: Date.now(),
+                });
               }
               return items;
             }
@@ -125,7 +172,12 @@ jobs:
                 const s = await wikiSummary(topic);
                 if (s) items.push(s);
               }
-              topics[pid] = items;
+              const seen = new Set();
+              topics[pid] = items.filter((it) => {
+                const k = it.url || it.title;
+                if (seen.has(k)) return false;
+                seen.add(k); return true;
+              });
             }
 
             // Hacker News front page → R&D + Consumer Market (extra source).
@@ -140,6 +192,12 @@ jobs:
               }
             } catch { /* RSS is a bonus source — a failure just means no HN items this run */ }
 
+            let demand = [];
+            try {
+              const r = await get(TRENDS_RSS);
+              if (r.ok) demand = parseTrends(await r.text());
+            } catch { demand = []; /* honest empty — never fake demand */ }
+
             const stations = {};
             for (const [id, url] of Object.entries(STATION_LINKS)) {
               stations[id] = await stationFetch(id, url);
@@ -148,10 +206,9 @@ jobs:
             const out = {
               generatedAt: Date.now(),
               generatedBy: 'web-ingest.yml',
-              // demand: reserved for the demand feed — what is selling, fetched
-              // into Consumer Market + R&D. Empty until a stable public source
-              // is configured; the page routes it when present, never fakes it.
-              demand: [],
+              // demand: Google Trends US search-interest signals, routed by the
+              // page into Consumer Market + R&D. Not sales data; [] on failure.
+              demand,
               topics,
               stations,
             };
@@ -159,7 +216,7 @@ jobs:
             mkdirSync('data', { recursive: true });
             writeFileSync('data/web-ingest.json', JSON.stringify(out, null, 2) + '\n');
             const total = Object.values(topics).reduce((n, a) => n + a.length, 0);
-            console.log(`web-ingest: ${total} topic items, ${Object.keys(stations).length} station feeds`);
+            console.log(`web-ingest: ${total} topic items across ${Object.keys(topics).length} planets, ${demand.length} demand signals, ${Object.keys(stations).length} station feeds`);
 
       - name: Commit the fresh snapshot
         run: |
