@@ -491,6 +491,7 @@ function renderAgents(){
     '<div class="meta">'+a.id+' · '+esc(a.role)+' · 🪐 '+esc(P[a.planet].name)+' · '+AUTON[a.autonomy]+'</div>'+
     '<div class="meta">⚙ '+esc(a.task)+'</div>'+
     '<div class="bar"><i style="width:'+a.energy+'%;background:var(--green)"></i><i style="width:'+clamp(a.progress/Math.max(a.needTicks,1)*100,0,100)+'%;background:var(--cyan)"></i></div>'+
+    ((typeof visualCharacterHTML==='function'&&X.visuals)?visualCharacterHTML(a.name):'')+
     '<div class="meta">⚡'+Math.round(a.energy)+'% · 💳'+fmt(a.credits)+' · 🏅'+a.completed+' · 🎓LV'+skillLvl(a,a.planet)+(a.traits.length?' · ☣'+esc(a.traits.join('/')):'')+'</div>'+
     '<button class="pbtn" data-chat="'+a.id+'" data-confirm="1" data-speak="Open chat with '+esc(a.name)+' on '+esc(P[a.planet].name)+'">💬 CHAT WITH '+esc(a.name)+'</button></div>'}).join('');
  $('agentList').querySelectorAll('.card[data-id]').forEach(function(c){c.onclick=function(){openChat(c.dataset.id)}});
@@ -1806,7 +1807,7 @@ function planetPanelHTML(){
  return '<div class="sect" data-speak-kind="planet" data-speak-id="'+esc(pid)+'" data-speak="'+esc(p.name)+' — planet database, '+items.length+' items stored.">🪐 '+esc(p.name)+' — PLANET DATABASE ('+items.length+' items)</div>'+
   '<div class="meta">'+esc(p.desc||'')+' · Hook: data dropped here powers every product this planet makes.</div>'+
   (function(){var ap=adminPersona(pid);return ap?'<div class="card" data-speak-kind="admin" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">👑 <b>Ruler: '+esc(ap.dignitary)+'</b> — '+esc(ap.government)+'</div><div class="meta">'+esc(ap.line)+'</div></div>':''})()+
-  govHTML(pid)+((typeof planetJobsHTML==='function'&&X.factory)?planetJobsHTML(pid):'')+
+  govHTML(pid)+((typeof planetJobsHTML==='function'&&X.factory)?planetJobsHTML(pid):'')+((typeof visualPlanetHTML==='function'&&X.visuals)?visualPlanetHTML(pid):'')+
   '<div id="mapSection">'+planetMapHTML(pid)+'</div>'+
   '<div class="sect" data-speak="auto">🛰 ORBIT — satellite & space stations</div>'+
   '<div class="card" data-speak-kind="orbit" data-speak-id="'+esc(pid)+'" style="margin:4px 0"><div style="font-size:11px">🛰 <b>'+esc(sat?sat.name:'No satellite')+'</b> — '+(sat?esc(sat.status):'')+' · relays planet data to visitors in orbit</div>'+
@@ -2315,7 +2316,7 @@ function opsHTML(){
   SUITE.map(function(s){var q=X.quirks[s.key]||[];
    return '<div class="card" data-speak="auto"><div class="row1"><span>'+s.persona.em+' '+s.name+'</span><span style="font-size:10px;color:var(--dim)">'+esc(q.join(' + ')||'—')+'</span></div>'+
    '<button style="padding:5px 9px;font-size:10px" data-qr="'+s.key+'" data-confirm="1" data-speak="auto">🎲 REROLL</button></div>'}).join('')+
-  productionHTML()+designHTML()+factoryHTML()+
+  productionHTML()+designHTML()+factoryHTML()+visualHTML()+
   '<div class="sect" data-speak="auto">HANDOFF CONSOLE</div>'+
   '<div id="auditSection" style="margin-top:8px">'+auditHTML()+'</div>'+
   '<div class="card" data-speak="auto"><div style="display:flex;gap:5px;flex-wrap:wrap">'+
@@ -2326,7 +2327,7 @@ function bindOps(){
  TOOLS_RACK.forEach(function(t){var s=$('toolSel-'+t.id);if(s)s.onchange=function(){assignTool(t.id,s.value||null)}});
  $('suiteBody').querySelectorAll('[data-qr]').forEach(function(b){b.onclick=function(){rollQuirks(b.dataset.qr);renderSuite()}});
  $('hfGo').onclick=function(){transferTask($('hfFrom').value,$('hfTo').value);renderSuite()};
- bindAudit();bindAceLink();bindProduction();bindDesign();bindFactory()}
+ bindAudit();bindAceLink();bindProduction();bindDesign();bindFactory();bindVisuals()}
 /* ── [COMMITTEE — batched Director, fires every 5 ticks] ── */
 var DIR={tick:0,decisions:[],busy:false};
 async function directorCycle(){
@@ -4769,7 +4770,7 @@ function renderSuite(){
  if(nav)nav.innerHTML=SUITE_TABS.map(function(t){return '<button style="padding:6px 8px;font-size:10px'+(X.tab===t[0]?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-tab="'+t[0]+'" data-nav="1" data-self-speak="1" data-speak="'+SUITE_TAB_SPEECH[t[0]]+'">'+t[1]+'</button>'}).join('')+'<button id="voiceBtn" style="padding:6px 8px;font-size:10px;background:rgba(201,162,39,.15);color:#C9A227" data-self-speak="1" data-speak="Voice on or off. Turning it on confirms by voice; turning it off speaks before muting.">'+(X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF')+'</button>';
  var map={roster:[rosterHTML,bindRoster],feed:[feedHTML,bindFeed],chat:[chatHTML,bindChat],vault:[vaultHTML,bindVault],finance:[financeHTML,bindFinance],ops:[opsHTML,bindOps],map:[mapHTML,bindMap],dashboard:[dashboardHTML,bindDashboard],committee:[committeeHTML,bindCommittee],approve:[approveHTML,bindApprove],archive:[archiveHTML,bindArchive]};
  var f=map[X.tab]||map.roster;
- body.innerHTML=f[0]();f[1]();
+ body.innerHTML=f[0]();f[1]();try{visualHydrate()}catch(e){}
  if(nav)nav.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){X.tab=b.dataset.tab;save('tab')?0:0;X.tab=b.dataset.tab;SS('OC7_TAB',X.tab);renderSuite();speak(SUITE_TAB_SPEECH[b.dataset.tab]||b.textContent,null,'tap')}});
  var vb=$('voiceBtn');if(vb)vb.onclick=function(){voiceToggleUI()};
  paintUptime()}
@@ -7228,7 +7229,9 @@ var FACTORY_POSITIONS=[
  facPosition('cairo_counterpart','Cairo business-question counterpart','LEDGER','market','Buyer Desk, Consumer Market','Cairo stays external and only when assigned.'),
  facPosition('apprentice_counterpart','Apprentice systems-question counterpart','ORACLE-X','rnd','R&D Laboratory','The Apprentice stays external and only when assigned.'),
  facPosition('patternry_station','Pattern Table keeper','SEAM-1','patternry','Pattern Table, The Patternry','Existing twin Specialist.'),
- facPosition('print_station','Print Bench keeper','LAYER-1','printforge','Print Bench, The Print Forge','Existing twin Specialist.')];
+ facPosition('print_station','Print Bench keeper','LAYER-1','printforge','Print Bench, The Print Forge','Existing twin Specialist.'),
+ facPosition('visual_intake','Visual Asset Intake keeper','MUSE-9','influencer','Visual Intake, AI Influencer World','Existing presentation and accessibility original; preview, alt text, and display.'),
+ facPosition('visual_provenance','Visual rights and provenance record keeper','SEAL-1','assay','Scale and Seal, The Assay','Existing provenance Specialist; records basis and hash, never clears legality.')];
 FACTORY_POSITIONS[0].newCharacter=true;FACTORY_POSITIONS[1].newCharacter=true;
 function deskOperator(desk){return {intake:'KEY-1',recipe:'BRAM',proof:'STAGE-1',buyer:'LEDGER',package:'PACK-1'}[desk]||'ATLAS'}
 /* Diet quarantine, versioning, and radar from existing lawful evidence only. */
@@ -7437,6 +7440,7 @@ function factorySitrep(compact){
  base.brain={callsToday:(X.guardrails.calls||[]).filter(function(c){return new Date(c.at||Date.now()).toDateString()===new Date().toDateString()}).length,
   tokensToday:combinedBrainTokens(),cooldown:Object.keys(X.guardrails.rate||{}).some(function(k){return Number(X.guardrails.rate[k].until)>Date.now()})};
  try{var b=composeBriefing();base.oneNextAction={id:b.action.id,text:b.action.text}}catch(e){base.oneNextAction=null}
+ base.visuals=visualCounts();
  base.radar=deriveRadar().slice(0,4).map(function(s){return {id:s.id,category:s.category,state:s.state,evidence:s.evidenceStrength,limit:'trend is not demand'}});
  return scrubDeep(base)}
 var BRIDGE_ACTORS=['ace','cairo','apprentice','guest','unknown'];
@@ -8639,6 +8643,285 @@ function bindFactoryD2(){
  body.querySelectorAll('[data-fac-infra-approve]').forEach(function(b){b.onclick=function(){facDone(approveInfrastructure(b.dataset.facInfraApprove))}});
  body.querySelectorAll('[data-fac-infra-deny]').forEach(function(b){b.onclick=function(){facDone(denyInfrastructure(b.dataset.facInfraDeny))}})}
 
+/* ── [VISUAL ASSET INTAKE v1 — Dec 12, 2026. MUSE-9 keeps intake/display,
+   SEAL-1 keeps rights/provenance records. Blobs live only in IndexedDB;
+   OC7_VISUALS is metadata. Browser-local: no GitHub/device sync, no rights
+   clearance, certification, price, publishing, buyer-ready, or sale.] ── */
+var VISUAL_CAPS={fileBytes:8*1024*1024,totalBytes:64*1024*1024,assets:60,side:8192,pixels:40000000,gallery:24};
+var VISUAL_TYPES={png:{mime:'image/png',ext:['png']},jpeg:{mime:'image/jpeg',ext:['jpg','jpeg']},webp:{mime:'image/webp',ext:['webp']}};
+var VISUAL_RIGHTS=['original','user-owned','licensed','verified-public-domain','reference-only',''];
+var VISUAL_CONTRIBUTORS=['johntrail','ace','discipulus','cairo','guest','unknown'];
+X.visuals=facRepair(LS('OC7_VISUALS',null),{version:1,seq:0,assets:[],stagedPacket:null});
+function visualSave(){SS('OC7_VISUALS',X.visuals)}
+function visualId(){X.visuals.seq++;return 'VIS-'+String(X.visuals.seq).padStart(4,'0')}
+function visualTargets(){
+ var out=[];
+ SHIM_PLANETS.forEach(function(p){out.push({type:'planet',id:p.id,name:p.name})});
+ (OC.state.agents||[]).forEach(function(a){out.push({type:'character',id:a.name,name:a.name})});
+ out.push({type:'character',id:'NIXA',name:'NIXA'},{type:'character',id:'BRAM',name:'BRAM'});
+ for(var i=1;i<=Math.max(1,OC.state.ships||1);i++)out.push({type:'ship',id:'ship-'+i,name:'Fleet Ship '+i});
+ SHIM_PLANETS.forEach(function(p){stations(p.id).forEach(function(s){out.push({type:'station',id:s.id,name:s.name})})});
+ Object.keys(PRODUCTION_RECIPES).forEach(function(k){out.push({type:'product',id:k,name:PRODUCTION_RECIPES[k].name})});
+ (X.products||[]).slice(0,30).forEach(function(p){if(p.id)out.push({type:'product',id:String(p.id),name:String(p.name||p.id)})});
+ out.push({type:'concept',id:'unassigned',name:'Unassigned concept'});
+ var seen={};return out.filter(function(t){var k=t.type+'|'+t.id;if(seen[k])return false;seen[k]=1;return true})}
+function visualTarget(type,id){return visualTargets().filter(function(t){return t.type===type&&t.id===id})[0]||null}
+function visualMeta(input){
+ input=input||{};
+ var m={title:facText(input.title,140),concept:facText(input.concept,800),
+  contributor:VISUAL_CONTRIBUTORS.indexOf(input.contributor)>-1?input.contributor:'unknown',
+  guestName:facText(input.guestName,80),source:facText(input.source,600),
+  rightsBasis:VISUAL_RIGHTS.indexOf(input.rightsBasis)>-1?input.rightsBasis:'',
+  rightsRef:facText(input.rightsRef,300),targetType:facText(input.targetType,30),
+  targetId:facText(input.targetId,120),intendedUse:facText(input.intendedUse,300)};
+ if(facSecretHit(input))return facRefuse('Visual metadata contains a secret pattern. Secrets are never recorded.');
+ if(!m.title)return facRefuse('Give the visual or concept a title.');
+ if(m.contributor==='guest'&&!m.guestName)return facRefuse('A named guest needs a name, or choose unknown with no credit or authority.');
+ var t=visualTarget(m.targetType,m.targetId);
+ if(!t)return facRefuse('Choose a real existing planet, character, ship, station, product, or unassigned concept target.');
+ m.targetName=t.name;return {ok:true,meta:m}}
+function visualGate(m){
+ var missing=[];
+ if(!m.rightsBasis)missing.push('rights basis');
+ if((m.rightsBasis==='licensed'||m.rightsBasis==='verified-public-domain')&&!m.rightsRef)missing.push('license/source reference');
+ if(m.contributor==='unknown')missing.push('known contributor');
+ if(!m.source)missing.push('source or prompt');
+ return missing}
+function visualInitialState(m){return m.rightsBasis==='reference-only'?'reference_only':(visualGate(m).length?'held':'imported')}
+function visualDimensions(kind,b){
+ function u16(o,le){return le?b[o]|(b[o+1]<<8):(b[o]<<8)|b[o+1]}
+ function u32(o){return ((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0}
+ try{
+  if(kind==='png'){if(b.length<24||String.fromCharCode(b[12],b[13],b[14],b[15])!=='IHDR')return null;
+   return {width:u32(16),height:u32(20)}}
+  if(kind==='jpeg'){var o=2;
+   while(o+9<b.length){if(b[o]!==0xff){o++;continue}
+    var marker=b[o+1];if(marker===0xd8||marker===0x01||(marker>=0xd0&&marker<=0xd7)){o+=2;continue}
+    var len=u16(o+2,false);if(len<2)return null;
+    if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].indexOf(marker)>-1)
+     return {height:u16(o+5,false),width:u16(o+7,false)};
+    o+=2+len}return null}
+  if(kind==='webp'){var tag=String.fromCharCode(b[12],b[13],b[14],b[15]);
+   if(tag==='VP8X'&&b.length>=30)return {width:1+(b[24]|(b[25]<<8)|(b[26]<<16)),height:1+(b[27]|(b[28]<<8)|(b[29]<<16))};
+   if(tag==='VP8L'&&b.length>=25){var v=(b[21]|(b[22]<<8)|(b[23]<<16)|(b[24]<<24))>>>0;
+    return {width:1+(v&0x3fff),height:1+((v>>14)&0x3fff)}}
+   if(tag==='VP8 '&&b.length>=30)return {width:u16(26,true)&0x3fff,height:u16(28,true)&0x3fff};
+   return null}
+ }catch(e){}return null}
+function visualValidateBytes(file,buffer){
+ file=file||{};var b=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer||[]);
+ var name=String(file.name||''),ext=(name.split('.').pop()||'').toLowerCase(),mime=String(file.type||'').toLowerCase();
+ if(ext==='svg'||mime==='image/svg+xml')return facRefuse('SVG is refused in v1: it can carry script and remote references, and regex sanitizing is not proof. Export PNG, JPG, or WebP.');
+ if(!b.length)return facRefuse('That image file is empty.');
+ if(b.length>VISUAL_CAPS.fileBytes)return facRefuse('Image refused: over 8 MB. Export a smaller PNG, JPG, or WebP.');
+ var kind=null;
+ if(b.length>=8&&b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47)kind='png';
+ else if(b.length>=3&&b[0]===0xff&&b[1]===0xd8&&b[2]===0xff)kind='jpeg';
+ else if(b.length>=12&&String.fromCharCode(b[0],b[1],b[2],b[3])==='RIFF'&&String.fromCharCode(b[8],b[9],b[10],b[11])==='WEBP')kind='webp';
+ if(!kind)return facRefuse('Image refused: magic bytes are not PNG, JPG, or WebP. A renamed file does not pass.');
+ if(VISUAL_TYPES[kind].ext.indexOf(ext)<0)return facRefuse('Image refused: extension does not match its real '+kind+' bytes.');
+ if(mime&&mime!==VISUAL_TYPES[kind].mime&&!(kind==='jpeg'&&mime==='image/jpg'))return facRefuse('Image refused: MIME type does not match its real '+kind+' bytes.');
+ var d=visualDimensions(kind,b);
+ if(!d||!d.width||!d.height)return facRefuse('Image refused: corrupt or truncated header; real dimensions could not be read.');
+ if(d.width>VISUAL_CAPS.side||d.height>VISUAL_CAPS.side||d.width*d.height>VISUAL_CAPS.pixels)
+  return facRefuse('Image refused: dimensions exceed the phone-safe cap of 8192 pixels per side and 40 megapixels.');
+ return {ok:true,kind:kind,mime:VISUAL_TYPES[kind].mime,width:d.width,height:d.height,bytes:b.length}}
+async function visualHash(buffer){
+ var b=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer||[]);
+ try{
+  if(typeof crypto!=='undefined'&&crypto.subtle&&crypto.subtle.digest){
+   var h=new Uint8Array(await crypto.subtle.digest('SHA-256',b));
+   return {hash:Array.from(h).map(function(x){return x.toString(16).padStart(2,'0')}).join(''),hashKind:'sha256'}}
+ }catch(e){}
+ var h1=0x811c9dc5;for(var i=0;i<b.length;i++){h1^=b[i];h1=Math.imul(h1,0x01000193)>>>0}
+ return {hash:('00000000'+h1.toString(16)).slice(-8),hashKind:'fnv1a-fallback-not-sha256'}}
+var VISUAL_STORE_OVERRIDE=null;
+function visualIdb(){
+ return new Promise(function(resolve,reject){
+  if(typeof indexedDB==='undefined'){reject(new Error('IndexedDB unavailable'));return}
+  var r=indexedDB.open('wardroom3-visuals',1);
+  r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('blobs'))r.result.createObjectStore('blobs')};
+  r.onsuccess=function(){resolve(r.result)};r.onerror=function(){reject(r.error||new Error('IndexedDB open failed'))}})}
+function visualBlobStore(){
+ if(VISUAL_STORE_OVERRIDE)return VISUAL_STORE_OVERRIDE;
+ function op(mode,fn){return visualIdb().then(function(db){return new Promise(function(resolve,reject){
+   var tx=db.transaction('blobs',mode),req=fn(tx.objectStore('blobs'));
+   req.onsuccess=function(){resolve(req.result)};req.onerror=function(){reject(req.error)};
+   tx.oncomplete=function(){db.close()};tx.onerror=function(){reject(tx.error)}})})}
+ return {put:function(id,blob){return op('readwrite',function(s){return s.put(blob,id)})},
+  get:function(id){return op('readonly',function(s){return s.get(id)})},
+  remove:function(id){return op('readwrite',function(s){return s.delete(id)})}}}
+function visualTotalBytes(){return X.visuals.assets.reduce(function(n,a){return n+(a.hasBlob?Number(a.bytes||0):0)},0)}
+function visualEncounter(a,kind){
+ var who={johntrail:'You',ace:'Ace',discipulus:'The Apprentice',cairo:'Cairo'}[a.contributor];
+ if(!who||!X.factory)return null;
+ try{return recordEncounter({type:kind==='approval'?'settlement':'handoff',
+  participants:['MUSE-9','SEAL-1',who],
+  summary:(kind==='approval'?'User approved visual for universe display: ':'Visual imported into intake: ')+a.title+' for '+a.targetType+' '+a.targetName+'.',
+  refs:{recordedRef:'visual:'+a.id+':'+kind},idempotencyKey:'visual-'+a.id+'-'+kind})}catch(e){return null}}
+async function visualImportFile(file,input){
+ var mv=visualMeta(input);if(!mv.ok)return mv;
+ if(X.visuals.assets.length>=VISUAL_CAPS.assets)return facRefuse('Visual intake is at its 60-asset cap. Archive or delete deliberately first.');
+ if(!file||typeof file.arrayBuffer!=='function')return facRefuse('Choose a real PNG, JPG, or WebP file first.');
+ var buffer;try{buffer=await file.arrayBuffer()}catch(e){return facRefuse('This browser could not read that file. Nothing was saved.')}
+ var v=visualValidateBytes(file,buffer);if(!v.ok)return v;
+ if(visualTotalBytes()+v.bytes>VISUAL_CAPS.totalBytes)return facRefuse('Visual storage watch: 64 MB browser-local cap would be exceeded.');
+ var h=await visualHash(buffer);
+ var dup=X.visuals.assets.filter(function(a){return a.hash===h.hash&&a.hashKind===h.hashKind})[0];
+ if(dup)return facRefuse('Duplicate image refused: exact hash already recorded as '+dup.id+' '+dup.title+'.');
+ var id=visualId(),blob;
+ try{blob=(typeof Blob!=='undefined'&&file instanceof Blob)?file:new Blob([buffer],{type:v.mime});
+  await visualBlobStore().put(id,blob)}
+ catch(e){return facRefuse('IndexedDB is unavailable or full, so the image was not saved. No base64 fallback is used. A concept-only card can still be recorded.')}
+ var a=Object.assign({id:id,version:1,hasBlob:true,conceptOnly:false,fileName:facText(file.name,180),
+  kind:v.kind,mime:v.mime,width:v.width,height:v.height,bytes:v.bytes,hash:h.hash,hashKind:h.hashKind,
+  state:visualInitialState(mv.meta),missing:visualGate(mv.meta),keeper:'MUSE-9',provenanceKeeper:'SEAL-1',
+  tick:tickNow(),at:Date.now(),limit:'Browser-local display record only. Import never clears rights, certifies, prices, publishes, or makes buyer-ready.'},mv.meta);
+ X.visuals.assets.push(a);visualSave();visualEncounter(a,'import');
+ return {ok:true,record:a,result:'Visual imported by MUSE-9 as '+a.state.replace(/_/g,' ')+'. SEAL-1 recorded hash and rights basis; rights are not cleared.'}}
+function visualRecordConcept(input){
+ var mv=visualMeta(input);if(!mv.ok)return mv;
+ if(!mv.meta.concept)return facRefuse('A concept card needs the idea itself.');
+ if(X.visuals.assets.length>=VISUAL_CAPS.assets)return facRefuse('Visual intake is at its 60-asset cap.');
+ var a=Object.assign({id:visualId(),version:1,hasBlob:false,conceptOnly:true,fileName:null,kind:null,mime:null,
+  width:null,height:null,bytes:0,hash:null,hashKind:null,state:visualInitialState(mv.meta),missing:visualGate(mv.meta),
+  keeper:'MUSE-9',provenanceKeeper:'SEAL-1',tick:tickNow(),at:Date.now(),
+  limit:'Concept only: no image file exists in Orbital Command.'},mv.meta);
+ X.visuals.assets.push(a);visualSave();visualEncounter(a,'import');
+ return {ok:true,record:a,result:'Concept card recorded by MUSE-9. No image file is claimed.'}}
+function visualDecide(id,state){
+ var a=X.visuals.assets.filter(function(x){return x.id===id})[0];if(!a)return facRefuse('Visual asset not found.');
+ if(['approved','reference_only','archived','held'].indexOf(state)<0)return facRefuse('Unknown visual state.');
+ a.missing=visualGate(a);
+ if(state==='approved'&&a.rightsBasis==='reference-only')return facRefuse('Reference-only work cannot be approved for product, sale, or universe display as an asset.');
+ if(state==='approved'&&a.missing.length)return facRefuse('Held by SEAL-1: missing '+a.missing.join(', ')+'. Approval cannot clear rights.');
+ if(state==='approved'&&!a.hasBlob&&!a.conceptOnly)return facRefuse('No local image blob exists for that metadata record.');
+ a.state=state;a.decidedAt=Date.now();visualSave();
+ if(state==='approved')visualEncounter(a,'approval');
+ return {ok:true,record:a,result:state==='approved'?'Approved for universe display only. Not rights-cleared, published, priced, or buyer-ready.':'Visual marked '+state.replace(/_/g,' ')+'.'}}
+async function visualDelete(id){
+ var a=X.visuals.assets.filter(function(x){return x.id===id})[0];if(!a)return facRefuse('Visual asset not found.');
+ try{if(a.hasBlob)await visualBlobStore().remove(id)}catch(e){return facRefuse('IndexedDB could not remove the blob, so metadata was kept rather than lying.')}
+ X.visuals.assets=X.visuals.assets.filter(function(x){return x.id!==id});visualSave();
+ return {ok:true,result:'Visual blob and metadata permanently removed from this browser.'}}
+function visualCounts(){
+ var byState={},byTarget={};
+ X.visuals.assets.forEach(function(a){byState[a.state]=(byState[a.state]||0)+1;byTarget[a.targetType]=(byTarget[a.targetType]||0)+1});
+ return {total:X.visuals.assets.length,byState:byState,byTarget:byTarget,blobBytes:visualTotalBytes(),
+  limit:'Counts only; browser-local, no blobs, prompts, rights clearance, products, or sales'}}
+function visualFor(type,id,approvedOnly){
+ return X.visuals.assets.filter(function(a){return a.targetType===type&&a.targetId===id&&(!approvedOnly||a.state==='approved')})}
+function visualAlt(a){return a.title+'. '+(a.concept||'No concept text')+'. Target '+a.targetType+' '+a.targetName+'. Rights basis '+(a.rightsBasis||'missing')+', state '+a.state.replace(/_/g,' ')+'.'}
+function visualImg(a){
+ if(!a.hasBlob)return '<div class="meta">Concept only — no image file.</div>';
+ return '<img data-visual-id="'+esc(a.id)+'" alt="'+esc(visualAlt(a))+'" loading="lazy" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#07101f" data-speak="'+esc(visualAlt(a))+'">'}
+function visualCard(a,controls){
+ var speak=visualAlt(a)+' Contributor '+a.contributor+(a.guestName?' '+a.guestName:'')+'. '+(a.hasBlob?a.width+' by '+a.height+', '+a.bytes+' bytes, '+a.hashKind+' hash recorded.':'No file.')+' Browser-local only.';
+ return facCard(speak,visualImg(a)+'<div style="font-size:11px;margin-top:4px"><b>'+esc(a.title)+'</b> · '+esc(a.state.replace(/_/g,' '))+' · '+esc(a.targetType)+' '+esc(a.targetName)+'</div>'+
+  '<div class="meta">'+esc(a.concept||'')+'<br>'+esc(a.contributor)+(a.guestName?' '+esc(a.guestName):'')+' · rights '+esc(a.rightsBasis||'missing')+(a.missing&&a.missing.length?' · held: '+esc(a.missing.join(', ')):'')+' · MUSE-9 + SEAL-1</div>'+
+  (controls?facBtn(null,'✅ APPROVE DISPLAY','Approve '+a.title+' for universe display only. This does not clear rights, publish to GitHub, price, certify, or make it buyer-ready.','data-visual-approve="'+a.id+'"')+
+   facBtn(null,'👁 REFERENCE ONLY','Mark '+a.title+' reference only. It cannot become a product or sale asset here.','data-visual-reference="'+a.id+'"')+
+   facBtn(null,'🗄 ARCHIVE','Archive '+a.title+' in this browser. The blob and history stay.','data-visual-archive="'+a.id+'"')+
+   facBtn(null,'🗑 DELETE','Permanently delete '+a.title+' blob and metadata from this browser. This cannot be undone.','data-visual-delete="'+a.id+'"'):''))}
+function visualHTML(){
+ var c=visualCounts(),targets=visualTargets();
+ var out='<div class="sect" data-speak="Visual Asset Intake, kept by MUSE-9, provenance by SEAL-1. Import PNG JPG or WebP, preview before saving, or record a concept. Browser-local only.">🖼 VISUAL ASSET INTAKE — MUSE-9 + SEAL-1 · '+c.total+'/60</div>';
+ out+=facCard('Visual intake honesty. Images stay in this browser IndexedDB and do not automatically publish to GitHub or appear on other devices. Ace can later inspect and publish approved repository assets only with your approval. SVG is refused in version one. Import never clears rights or makes a product.',
+  '<div class="meta"><b>Browser-local only.</b> No GitHub/device sync. PNG/JPG/WebP, 8 MB each, 64 MB total. SVG refused v1. Storage '+Math.round(c.blobBytes/1024)+' KB.</div>'+
+  facInput('visTitle','Visual title','Exact title')+facArea('visConcept','Concept or idea','What it shows and why')+
+  facSelect('visContributor','Contributor',[['johntrail','Johntrail'],['ace','Ace'],['discipulus','Discipulus'],['cairo','Cairo'],['guest','Named guest'],['unknown','Unknown — no credit or authority']])+
+  facInput('visGuest','Named guest name','Only for a named guest')+
+  facArea('visSource','Source or prompt','Where it came from, or the render prompt. Never a secret')+
+  facSelect('visRights','Rights basis',[['','Missing — held'],['original','Original'],['user-owned','User-owned'],['licensed','Licensed'],['verified-public-domain','Verified public-domain'],['reference-only','Reference only']])+
+  facInput('visRightsRef','License or source reference','Required for licensed or public-domain')+
+  facSelect('visTarget','Target',targets.map(function(t){return [t.type+'|'+t.id,t.type+' — '+t.name]}))+
+  facInput('visUse','Intended use','Planet art, portrait, cover, reference, or other exact use')+
+  facBtn('visChoose','🖼 CHOOSE IMAGE','Choose a PNG JPG or WebP from this phone or computer. You will preview it before anything is saved.')+
+  '<input type="file" id="visFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-label="Visual image file" style="display:none"><div id="visPreview" class="meta">No image chosen yet.</div>'+
+  facBtn('visSave','💾 SAVE PREVIEWED IMAGE','Save the previewed image into this browser only, with MUSE-9 intake and SEAL-1 provenance. Rights are recorded, not cleared.')+
+  facBtn('visConceptSave','💡 RECORD CONCEPT ONLY','Record this idea as a concept card with no image file claimed.')+
+  facBtn('visExport','📦 EXPORT METADATA PACKET','Export visual metadata and hashes only. No image blobs, base64, prompts, or secrets.')+
+  facArea('visPacket','Visual metadata packet JSON','Paste a metadata-only packet. Staging applies nothing')+
+  facBtn('visStage','✉ STAGE PACKET','Validate and stage a metadata-only visual packet. Importing applies nothing.')+
+  (X.visuals.stagedPacket?facBtn('visApplyPacket','✅ APPLY STAGED METADATA','Apply '+X.visuals.stagedPacket.assets.length+' staged metadata records as held records without blobs. Nothing becomes displayable or buyer-ready.'):''));
+ out+=X.visuals.assets.slice(-VISUAL_CAPS.gallery).reverse().map(function(a){return visualCard(a,true)}).join('')||
+  facCard('No visual assets or concepts yet.','<div class="meta">No visual assets or concepts yet.</div>');
+ return out}
+function visualPlanetHTML(pid){
+ var a=visualFor('planet',pid,true).slice(-6);
+ return a.length?'<div class="sect" data-speak="Approved visuals for '+esc(WORLD_NAME(pid))+'">🖼 APPROVED VISUALS — MUSE-9</div>'+a.map(function(x){return visualCard(x,false)}).join(''):''}
+function visualCharacterHTML(name){
+ var a=visualFor('character',name,true).slice(-2);
+ return a.length?a.map(function(x){return visualCard(x,false)}).join(''):''}
+function visualExportPacket(){
+ return {schema:'wardroom3-visual-metadata/1',exportedAt:new Date().toISOString(),
+  assets:X.visuals.assets.map(function(a){var x=Object.assign({},a);delete x.source;return x}),
+  limit:'Metadata, references and hashes only. No blobs, base64, prompts, secrets, rights clearance, or buyer-ready claim.'}}
+function visualStagePacket(raw){
+ var text=typeof raw==='string'?raw:JSON.stringify(raw||'');
+ if(text.length>65536)return facRefuse('Visual packet refused: over 64 KB.');
+ if(/data:image|;base64,|"blob"\s*:/i.test(text))return facRefuse('Visual packet refused: blobs and base64 never travel in metadata packets.');
+ var p;try{p=typeof raw==='string'?JSON.parse(raw):raw}catch(e){return facRefuse('Visual packet is not valid JSON.')}
+ if(!p||p.schema!=='wardroom3-visual-metadata/1'||!Array.isArray(p.assets)||p.assets.length>60)return facRefuse('Visual packet schema or asset cap failed.');
+ X.visuals.stagedPacket={assets:p.assets,stagedAt:Date.now()};visualSave();
+ return {ok:true,result:p.assets.length+' metadata records staged. Nothing applied.'}}
+function visualApplyPacket(){
+ var p=X.visuals.stagedPacket;if(!p)return facRefuse('No staged visual packet.');
+ var added=0;
+ p.assets.forEach(function(x){
+  if(X.visuals.assets.length>=VISUAL_CAPS.assets)return;
+  if(x.hash&&X.visuals.assets.some(function(a){return a.hash===x.hash}))return;
+  var mv=visualMeta(Object.assign({},x,{source:x.source||'metadata packet; original source not carried'}));if(!mv.ok)return;
+  X.visuals.assets.push(Object.assign({id:visualId(),version:1,hasBlob:false,conceptOnly:!!x.conceptOnly,
+   fileName:facText(x.fileName,180)||null,kind:x.kind||null,mime:x.mime||null,width:x.width||null,height:x.height||null,
+   bytes:Number(x.bytes||0),hash:facText(x.hash,80)||null,hashKind:facText(x.hashKind,40)||null,state:'held',
+   missing:['local image blob'],keeper:'MUSE-9',provenanceKeeper:'SEAL-1',tick:tickNow(),at:Date.now(),
+   limit:'Imported metadata only; no local blob, display, rights clearance, or buyer-ready claim.'},mv.meta));added++});
+ X.visuals.stagedPacket=null;visualSave();
+ return {ok:true,result:added+' held metadata records applied. No blobs or display claims.'}}
+var VISUAL_PENDING=null,VISUAL_URLS=[];
+function visualRevokeUrls(){VISUAL_URLS.forEach(function(u){try{URL.revokeObjectURL(u)}catch(e){}});VISUAL_URLS=[]}
+function visualHydrate(){
+ var body=$('suiteBody');if(!body||!body.querySelectorAll)return;
+ visualRevokeUrls();
+ body.querySelectorAll('[data-visual-id]').forEach(function(img){
+  visualBlobStore().get(img.dataset.visualId).then(function(blob){
+   if(!blob){img.alt+=' Local blob missing.';return}
+   var u=URL.createObjectURL(blob);VISUAL_URLS.push(u);img.src=u}).catch(function(){img.alt+=' IndexedDB unavailable.'})})}
+function visualForm(){
+ var t=String(facVal('visTarget')||'concept|unassigned').split('|');
+ return {title:facVal('visTitle'),concept:facVal('visConcept'),contributor:facVal('visContributor'),
+  guestName:facVal('visGuest'),source:facVal('visSource'),rightsBasis:facVal('visRights'),
+  rightsRef:facVal('visRightsRef'),targetType:t[0],targetId:t.slice(1).join('|'),intendedUse:facVal('visUse')}}
+function bindVisuals(){
+ visualHydrate();
+ var body=$('suiteBody');if(!body)return;
+ function on(id,fn){var e=$(id);if(e)e.onclick=fn}
+ on('visChoose',function(){var f=$('visFile');if(f)f.click()});
+ var fi=$('visFile');
+ if(fi)fi.onchange=async function(){
+  var f=fi.files&&fi.files[0],box=$('visPreview');VISUAL_PENDING=null;if(!f||!box)return;
+  try{var b=await f.arrayBuffer(),v=visualValidateBytes(f,b);
+   if(!v.ok){box.textContent=v.reason;log('flag','🖼 '+v.reason);return}
+   VISUAL_PENDING=f;var u=URL.createObjectURL(f);VISUAL_URLS.push(u);
+   box.innerHTML='<img src="'+u+'" alt="Preview before saving" style="width:100%;max-height:240px;object-fit:contain;border-radius:8px"><div>'+esc(f.name)+' · '+v.width+'×'+v.height+' · '+v.bytes+' bytes · preview only, nothing saved yet.</div>'}
+  catch(e){box.textContent='This browser could not preview that file. Nothing was saved.'}};
+ on('visSave',async function(){var r=await visualImportFile(VISUAL_PENDING,visualForm());if(r.ok)VISUAL_PENDING=null;facDone(r)});
+ on('visConceptSave',function(){facDone(visualRecordConcept(visualForm()))});
+ on('visExport',function(){
+  try{var blob=new Blob([JSON.stringify(visualExportPacket(),null,2)],{type:'application/json'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='wardroom3-visual-metadata.json';a.click();
+   facDone({ok:true,result:'Metadata packet exported. No blobs, prompts, or secrets.'})}
+  catch(e){facDone(facRefuse('This browser could not download the metadata packet.'))}});
+ on('visStage',function(){facDone(visualStagePacket(facVal('visPacket')))});
+ on('visApplyPacket',function(){facDone(visualApplyPacket())});
+ [['data-visual-approve','approved'],['data-visual-reference','reference_only'],['data-visual-archive','archived']].forEach(function(x){
+  body.querySelectorAll('['+x[0]+']').forEach(function(b){b.onclick=function(){
+   facDone(visualDecide(b.getAttribute(x[0]),x[1]))}})});
+ body.querySelectorAll('[data-visual-delete]').forEach(function(b){b.onclick=async function(){
+  facDone(await visualDelete(b.getAttribute('data-visual-delete')))}})}
+
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -8682,6 +8965,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  standards:{registry:function(){return STANDARDS_REGISTRY},profiles:function(){return STANDARDS_PROFILES},profileFor:standardsProfileFor,gate:standardsGate,recordResult:recordStandardsResult,state:function(){return X.standardsState}},
  bridge:{sitrep:factorySitrep,fingerprint:facStateFingerprint,actions:function(){return BRIDGE_ACTIONS},validate:validateBridgePacket,import:importBridgePacket,decide:decideBridgeAction,pending:pendingBridgeCount,inspection:buildInspectionPacket},
  thinkers:{characters:function(){return THINKERS},status:thinkerStatus,context:thinkerContext,validate:validateThinkerProposal,ask:askThinker,decide:decideThinkerProposal},
+ visuals:{caps:function(){return VISUAL_CAPS},targets:visualTargets,validate:visualValidateBytes,hash:visualHash,importFile:visualImportFile,concept:visualRecordConcept,decide:visualDecide,remove:visualDelete,counts:visualCounts,forTarget:visualFor,html:visualHTML,planetHTML:visualPlanetHTML,characterHTML:visualCharacterHTML,exportPacket:visualExportPacket,stagePacket:visualStagePacket,applyPacket:visualApplyPacket,hydrate:visualHydrate,setBlobStore:function(x){VISUAL_STORE_OVERRIDE=x},state:function(){return X.visuals}},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
