@@ -2075,7 +2075,8 @@ function bindPipeline(){
   var a=OC.state.agents.filter(function(x){return x.id===b.dataset.esc})[0];if(a)escalateAgent(a)}})}
 function rosterHTML(){
  var destSel='<select class="qa-dest" style="width:auto;padding:4px">'+SHIM_PLANETS.map(function(p){return '<option value="'+p.id+'">'+p.id+'</option>'}).join('')+'</select>';
- return '<div class="sect" data-speak="auto">ROSTER+ — live status · uptime · quick dispatch</div>'+
+ return briefingHTML()+
+  '<div class="sect" data-speak="auto">ROSTER+ — live status · uptime · quick dispatch</div>'+
   '<div class="sect" data-speak="auto">🚢 COMMANDER FLEET — Commanders bring part of the fleet with them ('+X.fleetPct+'% now)</div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[5,10,20,25,50].map(function(n){return '<button style="padding:6px 9px;font-size:10px'+(X.fleetPct===n?';background:rgba(0,229,255,.15);color:#00e5ff':'')+'" data-fp="'+n+'" data-confirm="1" data-speak="auto">'+n+'%</button>'}).join('')+'</div>'+
   '<div class="meta">A Commander travelling brings '+X.fleetPct+'% of the idle fleet as an escort (+5 productivity each). Scale it up or down.</div>'+
@@ -2107,6 +2108,7 @@ function rosterHTML(){
     '<button style="padding:6px 9px;font-size:10px" data-qa="refuel" data-id="'+a.id+'" data-confirm="1" data-speak="auto">⛽ REFUEL (◉ 10)</button></div></div>'}).join('')}
 function WORLD_NAME(id){return (SHIM_PLANETS.filter(function(p){return p.id===id})[0]||{name:id}).name}
 function bindRoster(){
+ bindBriefing();
  paintUptime();
  var gb=$('btnGenAgent');if(gb)gb.onclick=function(){var rs=$('genRank');generateNeededAgent(rs?rs.value:null);renderSuite()};
  var tp=$('btnTrainPilot');if(tp)tp.onclick=function(){
@@ -2843,7 +2845,7 @@ function isFieldEl(el){return !!(el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName
 function selPlanetName(){return X.selPlanet?WORLD_NAME(X.selPlanet):'the selected planet'}
 function fieldValue(id){var el=$(id);return el?String(el.value||'').trim():''}
 var SUITE_TAB_SPEECH={
- roster:'Suite. Roster plus. Every agent, the pipeline, pilots, and memory.',
+ roster:'Suite. Roster plus. Commander briefing first, then every agent, the pipeline, pilots, and memory.',
  feed:'Suite. Feed plus. The tick spine, comms bus, live radio, and events.',
  chat:'Suite. Chat. Talk to the suite agents.',
  vault:'Suite. Vault. The encrypted keyring and the dual-brain cockpit.',
@@ -6380,8 +6382,11 @@ function productionHTML(){
   return '<div class="card" data-speak="'+esc(r.name+'. Planet '+WORLD_NAME(r.planetId)+'. Buyer '+(r.buyer||'one named approved business, not recorded yet')+'. Problem '+r.problem+' Files '+r.requiredFiles.join(', ')+'. Maker '+r.maker+', checker '+r.checker+'. Tests are Phase 3.13 and packaging is 3.14, so this is not buyer-ready.')+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(r.name)+'</b> · '+esc(WORLD_NAME(r.planetId))+'</div><div class="meta">Files: '+esc(r.requiredFiles.join(' · '))+'</div><div class="meta">Maker '+esc(r.maker)+' · Checker '+esc(r.checker)+' · Tests 3.13 · Package 3.14</div><button style="padding:6px 9px;font-size:10px;margin-top:6px" data-production-recipe="'+r.id+'" data-confirm="1" data-speak="Open a bounded production ticket for '+esc(r.name)+'. Maximum three active tickets. This does not make, prove, list, or sell a product.">🏭 OPEN TICKET</button></div>'}).join('');
  var tickets=active.length?active.map(function(t){var r=PRODUCTION_RECIPES[t.recipeId];
   return '<div class="card" data-speak="'+esc('Ticket '+t.id+', '+r.name+', state '+t.state+'. Buyer '+t.buyer+'. Maker '+t.makerAgentId+', checker '+t.checkerAgentId+'. Blockers '+(t.blockers.join('; ')||'none recorded')+'. Tokens '+t.costActual.tokens+' of '+t.costBudget.tokens+'.')+'" style="margin:4px 0"><div style="font-size:11px"><b>'+t.id+' — '+esc(r.name)+'</b> · '+esc(t.state)+'</div><div class="meta">'+esc(t.blockers.join(' · ')||'No blocker recorded')+'</div></div>'}).join(''):'<div class="empty" data-speak="No active production tickets. Open one of the first three recipes when its inputs are ready.">No active tickets.</div>';
+ var safetyImages=(X.guardrails.images||[]).filter(function(x){return x.state!=='CLEAR'});
+ var safetyText='Safety state. '+safetyImages.length+' image record'+(safetyImages.length===1?'':'s')+' flagged or held. '+(X.guardrails.incidents||[]).length+' hard-block incident'+((X.guardrails.incidents||[]).length===1?'':'s')+' recorded by category and hash only. Keys and secret values are never shown. This card cannot clear evidence.';
+ var safety='<div class="card" data-speak="'+esc(scrubSensitive(safetyText))+'" style="margin:4px 0"><div style="font-size:11px"><b>🛡️ SAFETY STATE</b> · '+safetyImages.length+' image flag'+(safetyImages.length===1?'':'s')+' · '+(X.guardrails.incidents||[]).length+' hard-block incident'+((X.guardrails.incidents||[]).length===1?'':'s')+'</div>'+(safetyImages.length?safetyImages.slice(0,5).map(function(x){return '<div class="meta">'+esc(scrubSensitive(x.id+' · '+x.state+' · '+(x.flag_reason||'reason not recorded')))+'</div>'}).join(''):'<div class="meta">No flagged or held image record. Keys and secrets are never shown.</div>')+'</div>';
  return '<div class="sect" data-speak="auto">🏭 PRODUCTION MANAGER — one loop · '+active.length+'/3 active · Truth Gate on</div>'+
-  '<div class="meta">Signal → evidence → opportunity → approved ticket → gather → process → make → test → repair/block → package → owner approval. Phase 3.10 stops before proof claims: tests 3.13, packaging 3.14.</div>'+tickets+cards+
+  '<div class="meta">Signal → evidence → opportunity → approved ticket → gather → process → make → test → repair/block → package → owner approval. Phase 3.10 stops before proof claims: tests 3.13, packaging 3.14.</div>'+safety+tickets+cards+
   '<div class="card" data-speak="Skill inheritance. Schemas and prompt compiler are ready, but no skill is teachable and no native is certified until a proven job and Phase 3.13 tests exist." style="margin:4px 0"><div style="font-size:11px"><b>🎓 SKILL INHERITANCE</b> · awaiting proven job</div><div class="meta">Structured packet is truth; prompt is a generated pass-on view. Certification waits for 3.13.</div><button style="padding:6px 9px;font-size:10px;margin-top:6px" id="skillPreview310" data-confirm="1" data-speak="Preview a teachable skill prompt. It will refuse until a proven packet and certified trainer exist.">🎓 SKILL PROMPT PREVIEW</button></div>'}
 function bindProduction(){
  var body=$('suiteBody');if(!body)return;
@@ -6445,6 +6450,221 @@ function compileSkillPrompt(packetOrId,ctx){
  var cap=6000;if(prompt.length>cap)prompt=prompt.slice(0,cap-80)+'\n\n[Prompt capped at 6000 characters; structured packet remains complete.]';
  return {ok:true,teachable:true,prompt:prompt,packetHash:packetHash,promptHash:hash310(prompt),characters:prompt.length,sourceOfTruth:'versioned skill packet and evidence'}}
 function certifySkill(){return {ok:false,reason:'Certification and native-worker activation are Phase 3.13, after proven products and independent tests.'}}
+
+/* ── [MORNING PAGE / COMMANDER'S BRIEFING — Dec 12, 2026.
+   One derived, deterministic card at the top of SUITE Roster: latest recorded
+   changes, what is stuck, and exactly one next action. No new storage, clock,
+   currency, rank, planet, spine step, brain call, or authority. "Changed" is
+   deliberately limited to timestamped/ticked records already in this browser;
+   without a last-seen snapshot it never claims "since this morning." Real
+   production proof outranks simulation activity. The button either navigates
+   to the existing control or opens the existing bounded Router ticket; it
+   never spends, publishes, prices, clears rights, approves money, or invents
+   inputs, outputs, tests, products, sales, or revenue.] ── */
+function briefingClean(v){return scrubSensitive(String(v==null?'':v)).replace(/\s+/g,' ').trim()}
+function briefingAge(ts,now){
+ if(!ts)return 'no time recorded';
+ var ms=Math.max(0,now-Number(ts)),m=Math.floor(ms/60000);
+ if(m<1)return 'less than a minute ago';
+ if(m<60)return m+' minute'+(m===1?'':'s')+' ago';
+ var h=Math.floor(m/60);
+ if(h<48)return h+' hour'+(h===1?'':'s')+' ago';
+ var d=Math.floor(h/24);return d+' day'+(d===1?'':'s')+' ago'}
+function briefingScrapers(now){
+ var rows=SHIM_PLANETS.map(function(p){
+  var s=ingestStatus(p.id),ts=Math.max(Number(s.lastFetch)||0,Number(s.lastRobotBatchAt)||0);
+  return {planetId:p.id,name:WORLD_NAME(p.id),at:ts||null,error:s.lastError||null,items:planetData(p.id).length,
+   state:!ts?'missing':(now-ts>ROBOT_STALE_MS?'stale':'fresh')}});
+ var bad=rows.filter(function(r){return r.state!=='fresh'}).sort(function(a,b){
+  if(a.state!==b.state)return a.state==='missing'?-1:1;
+  return (a.at||0)-(b.at||0)});
+ return {rows:rows,bad:bad,newest:rows.reduce(function(n,r){return Math.max(n,r.at||0)},0)||null,
+  items:rows.reduce(function(n,r){return n+r.items},0),
+  planetsWithData:rows.filter(function(r){return r.items>0}).length}}
+function briefingTicketText(t){
+ var r=PRODUCTION_RECIPES[t.recipeId]||{name:t.recipeId},name=briefingClean(r.name);
+ var missing=(t.missing||[]).map(briefingClean).filter(Boolean);
+ var blockers=(t.blockers||[]).map(briefingClean).filter(Boolean);
+ if(t.state==='blocked'||t.state==='paused')
+  return name+' is '+t.state+(blockers.length?': '+blockers.join('; '):' with no blocker detail recorded')+'.';
+ if(t.state==='awaiting_content')
+  return name+' needs recorded inputs'+(missing.length?': '+missing.join(', '):'')+'. No output or proof is claimed.';
+ if(t.state==='awaiting_test')
+  return name+' has recorded outputs and is awaiting usefulness tests. Phase 3.13 test executors are not built yet, so it is not buyer-ready.';
+ if(t.state==='making')
+  return name+' is marked making, but '+(t.outputs&&t.outputs.length?t.outputs.length+' output record'+(t.outputs.length===1?'':'s')+' are':'no outputs are')+' recorded. The briefing does not invent work.';
+ if(t.state==='approved_job')
+  return name+' has an approved bounded ticket and its recorded inputs. A production executor still has to make the exact files.';
+ if(t.state==='repair')
+  return name+' is in repair'+(blockers.length?': '+blockers.join('; '):'')+'.';
+ return name+' is '+String(t.state||'unknown').replace(/_/g,' ')+(blockers.length?': '+blockers.join('; '):'')+'.'}
+function composeBriefing(opts){
+ opts=opts||{};var now=Number(opts.now)||Date.now();
+ var tickets=(X.production&&X.production.tickets)||[];
+ var active=typeof productionActive==='function'?productionActive():[];
+ var products=X.products||[];
+ var readiness=products.map(function(p){return {p:p,r:truthReadiness(p)}});
+ var buyerReady=readiness.filter(function(x){return x.r.state==='buyer_ready'});
+ var readyReview=readiness.filter(function(x){return x.r.state==='ready_for_review'});
+ var unlistedReady=buyerReady.filter(function(x){return x.p.status!=='listed'&&x.p.status!=='sold'});
+ var scrapers=briefingScrapers(now);
+ var images=((X.guardrails&&X.guardrails.images)||[]).filter(function(x){return x.state!=='CLEAR'});
+ var incidents=(X.guardrails&&X.guardrails.incidents)||[];
+ var crises=((X.comms&&X.comms.activeCrises)||[]).filter(function(c){
+  try{return crisisActive(c)}catch(e){return true}});
+ var low=SHIM_PLANETS.map(function(p){return {planetId:p.id,name:WORLD_NAME(p.id),goodwill:natives(p.id).goodwill}})
+  .filter(function(x){return x.goodwill<40}).sort(function(a,b){return a.goodwill-b.goodwill});
+ var pouch=(X.inbox||[]).filter(function(e){return e.status==='pending'});
+ var pendingTx=(X.ledger||[]).filter(function(t){return t&&t.type&&t.status==='pending'});
+ var rateLimited=Object.keys((X.guardrails&&X.guardrails.rate)||{}).filter(function(k){
+  return Number(X.guardrails.rate[k].until)>now});
+ var blocked=active.filter(function(t){return t.state==='blocked'||t.state==='paused'});
+ var rank={repair:1,awaiting_content:2,awaiting_files:3,awaiting_rights:4,awaiting_tool:5,approved_job:6,making:7,awaiting_test:8};
+ var working=active.filter(function(t){return blocked.indexOf(t)<0}).slice()
+  .sort(function(a,b){return (rank[a.state]||9)-(rank[b.state]||9)});
+
+ /* Latest recorded changes only — ticket history and ingest timestamps carry
+    their own evidence; simulation feed chatter is not dressed up as progress. */
+ var latest=null;
+ tickets.forEach(function(t){(t.history||[]).forEach(function(h){
+  if(!latest||Number(h.tick)>=Number(latest.h.tick))latest={t:t,h:h}})});
+ var changed=[];
+ if(latest){
+  var lr=PRODUCTION_RECIPES[latest.t.recipeId]||{name:latest.t.recipeId};
+  changed.push('Production, tick '+Number(latest.h.tick||0)+': '+briefingClean(lr.name)+' moved to '+
+   String(latest.h.state||latest.t.state).replace(/_/g,' ')+
+   (latest.h.evidence?' — '+briefingClean(latest.h.evidence):'')+'.');
+ }else changed.push('Production: no ticket change is recorded in this browser yet.');
+ changed.push(scrapers.newest?
+  'Scrapers: newest recorded planet delivery was '+briefingAge(scrapers.newest,now)+'; '+
+   scrapers.items+' stored items across '+scrapers.planetsWithData+' of '+SHIM_PLANETS.length+
+   ' planets. Search interest is a signal, not sales data.':
+  'Scrapers: no planet delivery time is recorded in this browser yet.');
+ changed.push('Truth Gate now: '+products.length+' product record'+(products.length===1?'':'s')+', '+
+  buyerReady.length+' buyer-ready, '+readyReview.length+' ready for owner review. '+
+  (((X.skills&&X.skills.packets)||[]).length?
+   X.skills.packets.length+' proven skill packet'+(X.skills.packets.length===1?'':'s')+' recorded.':
+   'No proven skill packet yet; skills wait for a proven job.'));
+ var calls=(X.guardrails&&X.guardrails.calls)||[];
+ if(calls.length)changed.push('Brain ledger: latest recorded call was '+briefingClean(calls[0].purpose||'brain')+
+  ' at tick '+Number(calls[0].tick||0)+', '+Number(calls[0].tokens||0)+' tokens ('+
+  briefingClean(calls[0].usage||'usage not named')+'). A brain draft is not proof.');
+
+ var stuck=[];
+ if(images.length)stuck.push(images.length+' image record'+(images.length===1?' is':'s are')+
+  ' flagged or held for review. The briefing cannot clear safety evidence.');
+ if(incidents.length)stuck.push(incidents.length+' hard-block incident'+(incidents.length===1?'':'s')+
+  ' recorded with category and hash only. The material was refused and cannot be overridden here.');
+ blocked.concat(working).slice(0,3).forEach(function(t){stuck.push(briefingTicketText(t))});
+ if(readyReview.length)stuck.push(readyReview.length+' package'+(readyReview.length===1?'':'s')+
+  ' ready for owner review; owner approval is still missing.');
+ if(scrapers.bad.length)stuck.push(scrapers.bad.length+' planet scraper'+(scrapers.bad.length===1?'':'s')+
+  ' missing or stale by the existing 3-hour rule; first is '+scrapers.bad[0].name+' ('+scrapers.bad[0].state+
+  (scrapers.bad[0].error?', '+briefingClean(scrapers.bad[0].error):'')+').');
+ if(crises.length)stuck.push(crises.length+' active simulation crisis'+(crises.length===1?'':'es')+
+  '; first: '+briefingClean(crises[0].desc||crises[0].type)+'.');
+ else if(low.length)stuck.push(low[0].name+' goodwill is '+low[0].goodwill+' of 100 in the simulation.');
+ if(pouch.length)stuck.push(pouch.length+' dispatch pouch proposal'+(pouch.length===1?'':'s')+' awaiting your tap.');
+ if(pendingTx.length)stuck.push(pendingTx.length+' recorded transaction'+(pendingTx.length===1?'':'s')+
+  ' pending. Pending is not paid or confirmed.');
+ if(rateLimited.length)stuck.push('The live brain is in a recorded rate-limit cooldown. Deterministic local work continues; no automatic retry is made.');
+ if(!stuck.length)stuck.push('Nothing recorded is blocked. That is not the same as a finished product.');
+
+ /* Exactly one action. Order: safety evidence, blocked production, the
+    proven-product path, scraper freshness, simulation crisis/goodwill,
+    approvals, then opening the first bounded Router ticket. */
+ var action;
+ if(images.length){
+  action={id:'safety-image',kind:'navigate',tab:'ops',label:'OPEN OPS+ SAFETY STATE',
+   text:'Review the flagged or held image evidence in Ops plus.',
+   why:'Safety comes first. This only navigates; it does not clear, delete, publish, or override anything.'};
+ }else if(blocked.length){
+  action={id:'production-blocked:'+blocked[0].id,kind:'navigate',tab:'ops',label:'OPEN BLOCKED TICKET',
+   text:briefingTicketText(blocked[0]),
+   why:'A blocked or paused real product ticket outranks new work and simulation activity. This only opens the Production Manager.'};
+ }else if(readyReview.length){
+  action={id:'product-review:'+readyReview[0].p.id,kind:'navigate',tab:'finance',label:'OPEN PACKAGE RECORD',
+   text:'Review '+briefingClean(readyReview[0].p.title||readyReview[0].p.id)+' before any owner approval.',
+   why:'Its recorded evidence reached ready for review, but the briefing cannot approve it for you.'};
+ }else if(unlistedReady.length){
+  action={id:'product-ready:'+unlistedReady[0].p.id,kind:'navigate',tab:'finance',label:'OPEN BUYER-READY RECORD',
+   text:'Inspect '+briefingClean(unlistedReady[0].p.title||unlistedReady[0].p.id)+' and decide the later listing step yourself.',
+   why:'Buyer-ready is not listed, sold, or paid. This does not publish or move money.'};
+ }else if(working.length){
+  action={id:'production-next:'+working[0].id,kind:'navigate',tab:'ops',label:'OPEN PRODUCTION MANAGER',
+   text:briefingTicketText(working[0]),
+   why:'Finishing one proven product path is worth more than starting more simulation work. Missing inputs, files, or tests stay missing until real evidence is recorded.'};
+ }else if(scrapers.bad.length){
+  var bad=scrapers.bad[0];
+  action={id:'scraper:'+bad.planetId,kind:'navigate',tab:'map',planetId:bad.planetId,label:'OPEN '+bad.name.toUpperCase()+' SCRAPER',
+   text:'Check '+bad.name+': its scraper is '+bad.state+(bad.at?', last recorded delivery '+briefingAge(bad.at,now):'')+
+    (bad.error?'. Recorded error: '+briefingClean(bad.error):'')+'.',
+   why:'Fresh sourced inputs come before new claims. This opens the planet; it does not silently scrape or invent data.'};
+ }else if(crises.length){
+  action={id:'crisis:'+briefingClean(crises[0].id||crises[0].type),kind:'navigate',tab:'feed',label:'OPEN ACTIVE CRISIS',
+   text:briefingClean(crises[0].desc||'An active simulation crisis needs a look.')+'.',
+   why:'Real production is not blocked, so the simulation crisis is next. This only opens the comms bus.'};
+ }else if(low.length){
+  action={id:'goodwill:'+low[0].planetId,kind:'navigate',tab:'map',planetId:low[0].planetId,label:'OPEN '+low[0].name.toUpperCase(),
+   text:'Look at '+low[0].name+': native goodwill is '+low[0].goodwill+' of 100.',
+   why:'This opens the planet only. It does not spend Orbitals or offer tribute for you.'};
+ }else if(pouch.length){
+  action={id:'approval-pouch',kind:'navigate',tab:'ops',label:'OPEN DISPATCH POUCH',
+   text:'Decide the '+pouch.length+' pending dispatch pouch proposal'+(pouch.length===1?'':'s')+'.',
+   why:'A proposal does nothing until you approve or deny it yourself.'};
+ }else if(pendingTx.length){
+  action={id:'approval-transaction',kind:'navigate',tab:'approve',label:'OPEN APPROVE GATE',
+   text:'Decide the '+pendingTx.length+' pending recorded transaction'+(pendingTx.length===1?'':'s')+'.',
+   why:'Pending is not paid. The briefing never approves or moves money.'};
+ }else{
+  action={id:'open-escalation-router',kind:'open_router',label:'OPEN ROUTER TICKET',
+   text:'Open the bounded Agent-to-Human Escalation Router ticket.',
+   why:'It is the first proven-product path. This records a ticket only; it does not make, prove, list, sell, or spend money, and missing approved rules will still be named.'};
+ }
+ var speech=briefingClean('Commander briefing. Morning Page. What changed, from recorded state only. '+
+  changed.join(' ')+' What is stuck. '+stuck.join(' ')+
+  ' One next action. '+action.text+' Why: '+action.why+
+  ' Keys and secret values are never shown or spoken. Simulation inventory is not a real product, sale, or revenue.');
+ return {changed:changed,stuck:stuck,action:action,speech:speech,
+  counts:{activeTickets:active.length,blockedTickets:blocked.length,products:products.length,
+   buyerReady:buyerReady.length,readyForReview:readyReview.length,staleScrapers:scrapers.bad.length,
+   crises:crises.length,pendingApprovals:pouch.length+pendingTx.length},
+  limits:'Derived from this browser only. No last-seen snapshot, brain call, background work, or new authority.'}}
+function briefingHTML(){
+ /* Roster renders once before the Phase 3.10 state block below; the module
+    rerenders once after it loads, and Suite navigation also rerenders. */
+ if(!X.production||!X.guardrails||!PRODUCTION_RECIPES)return '<div class="sect" data-speak="Commander briefing loading recorded state.">🌅 COMMANDER\'S BRIEFING — MORNING PAGE</div><div class="card" data-speak="Commander briefing loading recorded state. No action is claimed yet.">Loading recorded state…</div>';
+ var b=composeBriefing();
+ function lines(xs){return xs.map(function(x){return '<div class="meta" style="font-size:11px;line-height:1.45">• '+esc(x)+'</div>'}).join('')}
+ return '<div class="sect" data-speak="Commander briefing. Morning Page. Latest recorded changes, what is stuck, and one next action.">🌅 COMMANDER\'S BRIEFING — MORNING PAGE</div>'+
+  '<div class="card" data-speak="'+esc(b.speech)+'" style="margin:4px 0 10px;border-left:3px solid var(--cyan)">'+
+  '<div style="font-size:11px"><b>What changed — recorded state only</b></div>'+lines(b.changed)+
+  '<div style="font-size:11px;margin-top:7px"><b>What is stuck</b></div>'+lines(b.stuck)+
+  '<div style="font-size:12px;margin-top:8px"><b>One next action:</b> '+esc(b.action.text)+'</div>'+
+  '<div class="meta">'+esc(b.action.why)+'</div>'+
+  '<button style="padding:7px 10px;font-size:11px;margin-top:7px" id="briefingAction" data-briefing-action="'+esc(b.action.id)+
+  '" data-confirm="1" data-speak="'+esc(briefingClean(b.action.text+' '+b.action.why))+'">▶ '+esc(b.action.label)+'</button></div>'}
+function executeBriefingAction(expectedId){
+ var b=composeBriefing(),a=b.action;
+ if(expectedId&&expectedId!==a.id){
+  renderSuite();
+  speakTap('The recorded state changed, so that old briefing button was not used. The new one next action is: '+a.text);
+  return {ok:false,changed:true,action:a};
+ }
+ if(a.kind==='open_router'){
+  var r=openRecipeTicket('escalation_router',{});
+  if(!r.ok)log('flag','🌅 Briefing action refused — '+briefingClean(r.reason));
+  renderSuite();
+  return {ok:!!r.ok,action:a,result:r};
+ }
+ if(a.planetId)X.selPlanet=a.planetId;
+ X.tab=a.tab||'roster';SS('OC7_TAB',X.tab);renderSuite();
+ speakTap('Opened '+(SUITE_TAB_SPEECH[X.tab]||X.tab)+' Briefing action: '+a.text);
+ return {ok:true,action:a}}
+function bindBriefing(){
+ var b=$('briefingAction');
+ if(b)b.onclick=function(){executeBriefingAction(b.dataset.briefingAction)}}
+renderSuite(); /* replace the pre-3.10 boot Roster with the real derived briefing */
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred},
  finance:{balance:balance,newTx:newTx,txAction:txAction,sellProduct:sellProduct},
@@ -6481,6 +6701,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  truth:{readiness:truthReadiness,preview:truthPreview,displayState:productDisplayState,cargoLabel:cargoProductLabel},
  production:{recipes:function(){return PRODUCTION_RECIPES},tools:function(){return PRODUCTION_TOOLS},opportunity:createOpportunity,approve:approveTicket,open:openRecipeTicket,update:updateTicket,transition:transitionTicket,failure:recordTicketFailure,cost:recordTicketCost,authorizeCall:authorizeProductionCall,active:productionActive,tick:productionTick,html:productionHTML,state:function(){return X.production}},
  skills:{candidates:function(){return SKILL_CANDIDATES},validate:validateSkillPacket,capture:captureSkillPacket,compilePrompt:compileSkillPrompt,certify:certifySkill,state:function(){return X.skills}},
+ briefing:{compose:composeBriefing,html:briefingHTML,execute:executeBriefingAction,scrapers:briefingScrapers},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · map engine','color:#00e5ff');
