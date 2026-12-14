@@ -53,6 +53,13 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
 .empty{color:var(--dim);font-size:11px;text-align:center;padding:20px}
 .pbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:8px}
 .chain{font-family:monospace;font-size:10px;color:var(--cyan)}
+#ocDeck{padding:7px 10px 9px;border-bottom:1px solid var(--line);background:var(--panel2)}
+#ocDeckStatus{font-size:13px;line-height:1.35;color:#e6f3ff;font-weight:650;margin-bottom:7px}
+#ocDeckButtons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#ocDeckButtons button{min-height:58px;padding:7px 4px;font-size:13px;line-height:1.2;font-weight:800;letter-spacing:.2px;border-color:var(--cyan);color:#e6f3ff;background:rgba(0,229,255,.09)}
+#ocDeckStart{border-color:var(--green) !important;background:rgba(34,229,140,.13) !important}
+#ocDeckPause{border-color:var(--amber) !important}
+@media(max-width:380px){#ocDeck{padding:6px 7px 8px}#ocDeckButtons{gap:5px}#ocDeckButtons button{font-size:12px;min-height:56px}}
 </style>
 </head>
 <body>
@@ -62,6 +69,15 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
   <div class="api-badge off" id="btnSimMode" data-confirm="1" data-speak="auto">⏸ LOCAL</div>
   <div class="api-badge" id="btnConfigAPI" data-confirm="1" data-speak="API key settings. Keys go in the encrypted Suite vault only. The old plaintext key box is retired.">🔑 KEY</div>
 </header>
+<section id="ocDeck" aria-label="Orbital Command simple control deck. All full features stay underneath.">
+  <div id="ocDeckStatus" data-speak="Orbital Command control deck loading recorded state. All full features stay underneath.">Orbital Command loading recorded state…</div>
+  <div id="ocDeckButtons">
+    <button id="ocDeckNext" data-confirm="1" data-speak="auto" aria-label="What's next. Hear the Morning Page, then tap again to open it.">WHAT'S<br>NEXT</button>
+    <button id="ocDeckStart" data-confirm="1" data-speak="auto" aria-label="Start work. Hear the exact bounds first, then tap again to confirm.">▶ START<br>WORK</button>
+    <button id="ocDeckBeat" data-confirm="1" data-speak="auto" aria-label="Heartbeat now. One bounded job inside approved orders only.">💓 HEARTBEAT<br>NOW</button>
+    <button id="ocDeckPause" data-confirm="1" data-speak="auto" aria-label="Pause autonomous work. Shelf and history stay.">⏸<br>PAUSE</button>
+  </div>
+</section>
 <main>
   <section class="view on" id="v-map"><div id="mapWrap"><canvas id="starmap"></canvas><div id="pSheet"></div></div></section>
   <section class="view" id="v-agents"><div class="scroll" id="agentList"></div></section>
@@ -843,7 +859,7 @@ $('btnSimMode').onclick=function(){
 window.OC={version:'5.0',AI_CONFIG:AI_CONFIG,Bus:Bus,
  get state(){return state},
  spawnAgent:spawnAgent,ROLES:ROLES,PERSONAS:PERSONAS,AUTON:AUTON,execAction:execAction,tools:TOOLS,feed:feed,
- saveState:saveState,renderKPIs:renderKPIs,renderOps:renderOps,renderAgents:renderAgents,openChat:openChat,sendChat:sendChat,fallbackReply:fallbackReply,forms:window.OCForms,honestFeedText:honestFeedText,travel:requestTravel,audit:runAudit,simTick:simTick,recovery:{config:RECOVERY_CFG,status:recoveryStatus,needs:needsRecovery,complete:recoveryComplete,tick:recoveryTick,normalize:normalizeRecovery,cohort:recoveryCohort,dutyCap:dutyCap,assignment:recordedAssignment},
+ saveState:saveState,showView:showView,renderKPIs:renderKPIs,renderOps:renderOps,renderAgents:renderAgents,openChat:openChat,sendChat:sendChat,fallbackReply:fallbackReply,forms:window.OCForms,honestFeedText:honestFeedText,travel:requestTravel,audit:runAudit,simTick:simTick,recovery:{config:RECOVERY_CFG,status:recoveryStatus,needs:needsRecovery,complete:recoveryComplete,tick:recoveryTick,normalize:normalizeRecovery,cohort:recoveryCohort,dutyCap:dutyCap,assignment:recordedAssignment},
  economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,transitCost:transitCost,inventory:function(){return state.inv}}};
 if(!loadState()){
  seedInv();
@@ -4588,6 +4604,10 @@ var SUITE_TAB_SPEECH={
  create:'Suite. Creation Deck. All creations at one spot, same interface, with the Creation Ledger: how many agents, natives, Workers, Soldiers, Officers, fleets, ships, stations, Shells and pilots, who was just created, and recent creations.',
  archive:'Suite. Archive plus. Command HQ Master Archive, planet beacons, chains, backup manifest, reference shelf, harvest, and the harvest lock.'};
 var ACTION_SPEECH={
+ ocDeckNext:function(){return deckSpeech('next')},
+ ocDeckStart:function(){return deckSpeech('start')},
+ ocDeckBeat:function(){return deckSpeech('beat')},
+ ocDeckPause:function(){return deckSpeech('pause')},
  btnSend:function(){var a=agentById(OC.state.selAgent);var v=fieldValue('chatText');return 'Ask a read-only question'+(a?' of '+a.name:' — no agent is selected')+(v?(': "'+v+'"'):' — the question box is empty')+'. Chat never travels, trades, exports, assigns, or executes.'},
  btnSimMode:function(el){return 'Simulation mode badge. Currently '+elSpeakText(el)+'. Switching changes between local templates and live AI calls.'},
  btnShip:'Start recorded ship construction at Command HQ for 1,200 Orbitals, 4 ticks, cap 8 factory ships, named local crew required. Same logic as the Creation Deck; no instant ship.',
@@ -4749,7 +4769,7 @@ function confirmKey(el){
  if(ds.tab)return 'suite-tab|'+ds.tab;
  if(ds.feedAction)return 'feed|'+(ds.feedWhere||'')+'|'+ds.feedAction;
  if(el.id==='voiceBtn')return 'voiceBtn|'+(X.voiceOn?'on':'off');
- if(['vUnlock','vSetup','vLock','vcAdd','setPinBtn','unlockPinBtn','lockHarvestBtn','changePinBtn','cancelPinBtn','btnOffload','btnOffloadCancel','syncAll','bCoord'].indexOf(el.id||'')>-1)return 'stable|'+el.id;
+ if(['vUnlock','vSetup','vLock','vcAdd','setPinBtn','unlockPinBtn','lockHarvestBtn','changePinBtn','cancelPinBtn','btnOffload','btnOffloadCancel','syncAll','bCoord','ocDeckNext','ocDeckStart','ocDeckBeat','ocDeckPause'].indexOf(el.id||'')>-1)return 'stable|'+el.id;
  if(ds.login)return 'vault-login|'+ds.login;
  if(ds.delcred)return 'vault-revoke|'+ds.delcred;
  if(ds.brainsave)return 'brain-save|'+ds.brainsave;
@@ -4768,7 +4788,7 @@ function clearArm(){
 }
 function reapplyArm(){
  if(!CONFIRM_ARM.key||Date.now()>=CONFIRM_ARM.until)return;
- [$('suiteNav'),$('suiteBody'),$('feedList')].forEach(function(root){
+ [$('ocDeck'),$('suiteNav'),$('suiteBody'),$('feedList')].forEach(function(root){
   if(!root||!root.querySelectorAll)return;
   try{root.querySelectorAll('button').forEach(function(b){
    try{if(tapAttr(b,'data-confirm')!=null&&confirmKey(b)===CONFIRM_ARM.key){
@@ -6643,7 +6663,7 @@ if(OC&&OC.travel&&!OC.travel._fuelWrapped){
   return ok};
  OC.travel._fuelWrapped=true}
 if(!X.chats.fin||!X.chats.fin.length)SUITE.forEach(function(s){X.chats[s.key]=[{who:'agent',n:s.name,text:s.persona.em+' '+s.persona.line+' Ask me for status, a product, or a price check.'}]});
-setInterval(function(){paintUptime();try{feedSpeedTick()}catch(e){}try{escRefreshPanel(false)}catch(e){}},1000);
+setInterval(function(){paintUptime();try{feedSpeedTick()}catch(e){}try{escRefreshPanel(false)}catch(e){}try{deckRefresh()}catch(e){}},1000);
 /* ── [HIERARCHICAL MEMORY SYSTEM — Phase 1, Dec 11, 2026. The agent-side memory system — the complement to the native memory (Crew → Soldier → Officer ranks, teachTask, native memory log). Tiered memory by rank: Commander 20 slots, Sub-Commander 12, Standard Agent 8. Sub-Commander is a real promotable rank (a Commander promotes a Specialist for ◉ 10). Directives flow down the chain (Commander → Sub-Commander → Agent) and modify task selection. Pleasure Planet is the offload vault (low-priority entries only, capped). Training modules store a TrainingReceipt in receiver memory and MODIFY FUTURE BEHAVIOR — not a text note. Training entries never decay. The spine calls memoryTick() as its Step 3. Red-team spec: ~/workspace/wardroom3-red-team-hierarchical-memory.md. set_cap directives are NOT implemented (a policy, not a task — future work).] ── */
 var MEM_SLOTS={commander:20,sub_commander:12,specialist:8,worker:8};
 var VAULT_CAP_PER_ENTITY=50,VAULT_CAP_TOTAL=200;
@@ -9919,6 +9939,7 @@ function composeBriefing(opts){
  if(X.line1&&typeof l1BriefingLine==='function')changed.push(l1BriefingLine());
  if(typeof uhLine==='function'&&X.factory)changed.push(uhLine());
  if(typeof lcLine==='function'&&X.factory)changed.push(lcLine());
+ try{var _rt=rtLine();if(_rt)changed.push(_rt)}catch(e){}
  var stuck=[];
  if(images.length)stuck.push(images.length+' image record'+(images.length===1?' is':'s are')+
   ' flagged or held for review. The briefing cannot clear safety evidence.');
@@ -10326,7 +10347,9 @@ function recordRouteTrip(tr){
  return r}
 function jobProjection(t){
  if(!t)return null;var cur=syncJob(t),as=jobAssignments(t.id),blk=facOpenBlockers(t.id);
- return {ticketId:t.id,recipeId:t.recipeId,name:PRODUCTION_RECIPES[t.recipeId].name,planetId:t.planetId,stepId:cur.stepId,
+ if(!cur)cur={stepId:t.heartbeat?'heartbeat':'recorded',desk:t.heartbeat?'heartbeat':'recorded',
+  workstation:WORLD_NAME(t.planetId),state:t.state}; /* Heartbeat tickets have no legacy recipe steps */
+ return {ticketId:t.id,recipeId:t.recipeId,name:(PRODUCTION_RECIPES[t.recipeId]||{name:(t.heartbeat&&t.heartbeat.title)||t.recipeId}).name,planetId:t.planetId,stepId:cur.stepId,
   desk:cur.desk,workstation:cur.workstation,state:cur.state,progress:null,maker:t.makerAgentId,checker:t.checkerAgentId,
   crew:as.map(function(a){var ag=agentByName(a.actorId);return {actor:a.actorId,role:a.role,state:a.state,
    location:a.state==='en_route'?'in flight to '+WORLD_NAME(t.planetId):a.state==='present'?cur.workstation+', '+WORLD_NAME(t.planetId):ag?WORLD_NAME(ag.planet):WORLD_NAME(a.origin),
@@ -10347,7 +10370,8 @@ function drawJobMarkers(g,cx,cy,s0,z){
   g.fillStyle='#ffd98a';g.font='8px monospace';g.fillText(m.ticketId,x,y-10)})}
 function jobSceneHTML(t){
  var p=jobProjection(t);if(!p)return '';
- var speech=jobMarkers().filter(function(m){return m.ticketId===t.id})[0].speech+' Cargo '+
+ var _jm=jobMarkers().filter(function(m){return m.ticketId===t.id})[0];
+ var speech=(_jm?_jm.speech:'Recorded job '+t.id+', '+p.name+', at '+p.workstation+' on '+WORLD_NAME(t.planetId)+'. State '+String(p.state).replace(/_/g,' ')+'. Crew '+(p.crew.map(function(c){return c.actor+' '+c.state.replace(/_/g,' ')}).join('; ')||'not approved yet')+'. No percentage.')+' Cargo '+
   (p.transports.map(function(x){return x.id+' '+x.state+' '+(x.cargoLots.map(function(l){return l.qty+' '+l.name}).join(', ')||x.digitalPacketIds.join(', ')||x.people.join(', '))}).join('; ')||'none manifested')+
   '. Next: '+p.nextAction+' Presence and animation are never files, tests, or progress.';
  return facCard(speech,'<div style="font-size:12px"><b>🏭 '+esc(t.id)+' — '+esc(p.workstation)+'</b> · '+esc(p.state.replace(/_/g,' '))+' · no percentage</div>'+
@@ -18168,7 +18192,7 @@ function l1HTML(){
   (guards?'<div class="meta" data-speak="'+esc('Product guard evaluation. '+guards)+'"><b>Product guards:</b> '+esc(guards)+'</div>':'')+
   (!t?facBtn('l1Open','🏭 OPEN LINE #1 TICKET','Open the bounded Line number one Escalation Router ticket at Command HQ. No rules, files, product or sale are claimed.'):''));
  out+=l1LifecycleHTML();
- if(!t)return out+nbHTML();
+ if(!t)return out+nbHTML()+(typeof uhHTML==='function'?uhHTML():''); /* full Heartbeat stays reachable with no Line #1 ticket */
  out+=facCard('Structured Line number one rules form. Draft starter rules are only a draft. Private contacts, secrets and placeholders are refused. Editing exact rules invalidates approval, files and tests.',
   '<div style="font-size:11px"><b>🎙 STRUCTURED RULES — KEY-1</b></div>'+
   l1Field('l1Scope','Business scope',v.l1Scope,true)+l1Field('l1Trade','Trade',v.l1Trade)+
@@ -24796,6 +24820,379 @@ var _bankBriefingHTML=briefingHTML;
 briefingHTML=function(){return _bankBriefingHTML()+bankHTML(true)};
 bankState();
 
+/* ── [SIMPLE CONTROL DECK + RATE AND TOTAL ENGINE — Dec 13, 2026.
+   User: build the simple control deck, add the math, keep both things.
+   This is a front door only. Every view, tab, panel, button, system and
+   saved record underneath stays exactly where it was. The deck reuses
+   composeBriefing and the Universe Heartbeat functions; it owns no state.
+   Calculus is advisory measurement of recorded aggregates: where a thing
+   is, where it is heading, how fast, what piled up, and what limit is
+   near. It never approves, spends, clears rights or tests, invents
+   demand, competence or progress, changes a price, publishes, sells,
+   starts the Heartbeat, or overrides a gate. Recorded truth and
+   Johntrail decide. Existing Living Consequences math (Little's Law,
+   decay, logistic saturation, PID feedback, flow pressure) stays the
+   formula library; this layer only adds time-series rate and total.] ── */
+var DECK_LIMIT='Simple front door only. All full Orbital features stay underneath. '+
+ 'Speak-first: first tap explains, second tap confirms. Tested drafts only; '+
+ 'nothing here publishes, sells, prices, spends real money, or uses client data.';
+var DECK_SEEN={}; /* heartbeat mode heard on the explaining tap, per button */
+function deckMode(){var s=uhState();
+ if(!s.orders)return s.killed?'killed':'off';
+ return s.killed?'killed':s.paused?'paused':'running'}
+function deckSignature(){var s=uhState();
+ return deckMode()+'|'+(s.orders?s.orders.hash:'no-orders')}
+function deckSales(){return (uhState().feedback||[]).filter(function(x){return x.kind==='sale'}).length}
+function deckText(){
+ var m=deckMode(),shelf=uhShelf().length,active=productionActive(),
+  blocked=active.filter(function(t){return t.state==='blocked'||t.state==='paused'});
+ var word={off:'Work is off. Start Work begins it.',
+  killed:'Work is off. The kill switch was pulled; Start Work asks for fresh approval.',
+  paused:'Work is paused. Start Work resumes it.',
+  running:'Work is running, client first.'}[m];
+ var text=word+' '+active.length+' active job'+(active.length===1?'':'s')+
+  (blocked.length?', '+blocked.length+' blocked':'')+', '+shelf+' tested draft'+
+  (shelf===1?'':'s')+' on the shelf, '+deckSales()+' real sale'+(deckSales()===1?'':'s')+
+  ' recorded.';
+ return {mode:m,text:text}}
+function deckStatus(){var s=deckText();
+ return {mode:s.mode,text:s.text,speech:'Orbital Command control deck. '+s.text+' '+
+  uhLine()+' '+DECK_LIMIT}}
+function deckBoundsSpeech(){
+ var p=uhProposed();
+ return 'client work first with one slot reserved, '+p.families.length+
+  ' approved product families, shelf cap '+p.shelfCapPerFamily+' tested drafts each, '+
+  'one job per '+p.cadenceMinutes+' minutes while Orbital is open and visible, '+
+  'catch-up cap '+p.catchupCap+' on return and nothing claimed while closed, '+
+  p.budgets.orbitalsTotal+' Orbitals total, zero tokens, zero dollars, zero brain calls. '+
+  'Tested drafts only. No client data or branding, no competitor copy, no finished '+
+  'song, video or image in the page, no rights clearance or buyer-ready claim, and '+
+  'no publishing, listing, pricing, selling, posting or deploying by itself'}
+function deckSpeech(which){
+ var m=deckMode();
+ if(which==='next'){
+  var b=composeBriefing();
+  return "What's next. "+b.speech+' The confirming tap only opens the Morning Page '+
+   'in Suite Roster plus. It does not run that action, approve anything, or spend anything.'}
+ DECK_SEEN[which]=deckSignature();
+ if(which==='start'){
+  if(m==='running')return 'Start Work. Work is already running inside the approved '+
+   'standing orders. '+uhLine()+' The confirming tap changes nothing.';
+  if(m==='paused')return 'Start Work. Work is paused. The confirming tap resumes the '+
+   'same approved standing orders, nothing wider: '+deckBoundsSpeech()+'.';
+  return 'Start Work. '+(m==='killed'?'The kill switch was pulled and the old standing '+
+   'orders were cleared, so this is a fresh approval. ':'No standing orders are approved yet. ')+
+   'The confirming tap approves exactly these bounds and no more: '+deckBoundsSpeech()+'. '+
+   'The full Heartbeat panel and kill switch stay in Ops plus.'}
+ if(which==='beat'){
+  if(m!=='running')return 'Heartbeat Now. Work is '+m+', so this will be refused. '+
+   'Use Start Work first. Heartbeat Now never approves orders as a side effect.';
+  return 'Heartbeat Now. Run one bounded Heartbeat now inside the approved standing '+
+   'orders. The client slot stays reserved. One tested draft, one recorded blocker, '+
+   'or one research, training or maintenance rotation. Zero tokens and zero dollars.'}
+ if(which==='pause'){
+  if(m==='running')return 'Pause. The confirming tap pauses the Universe Heartbeat. '+
+   'Nothing autonomous will start. The shelf, tickets and history stay, and Start Work resumes.';
+  return 'Pause. Work is already '+m+', so there is nothing to pause. '+
+   'The confirming tap changes nothing. The kill switch stays in the full Ops plus panel.'}
+ return DECK_LIMIT}
+function deckDone(r){
+ var text=(r&&(r.text||r.result||r.reason))||'Nothing changed.';
+ try{log(r&&r.ok?'sys':'flag','🎛️ '+scrubSensitive(text))}catch(e){}
+ try{deckRefresh(true)}catch(e){}
+ try{renderSuite()}catch(e){} /* non-force: an edited form is never eaten */
+ speak(text,null,'tap');return r}
+function deckStale(which){
+ if(DECK_SEEN[which]&&DECK_SEEN[which]!==deckSignature()){
+  delete DECK_SEEN[which];
+  return {ok:false,changed:true,reason:'The recorded state changed since that button '+
+   'spoke, so the old description was not used. Work is now '+deckMode()+
+   '. Tap the button again to hear the fresh words.'}}
+ delete DECK_SEEN[which];return null}
+function deckAct(which){
+ if(which==='next'){
+  X.tab='roster';SS('OC7_TAB',X.tab);
+  if(OC.showView)OC.showView('suite');
+  renderSuite(true);
+  var b=$('suiteBody');if(b)b.scrollTop=0;
+  var a=composeBriefing().action;
+  return deckDone({ok:true,text:'Morning Page open at the top of Suite Roster plus. '+
+   'One next action: '+a.text+' Nothing was run or approved.'})}
+ var stale=deckStale(which);if(stale)return deckDone(stale);
+ var m=deckMode();
+ if(which==='start'){
+  if(m==='running')return deckDone({ok:true,noOp:true,
+   text:'Work is already running. Nothing changed.'});
+  if(m==='paused')return deckDone(uhPause(false,{explicit:true}));
+  return deckDone(uhApprove({by:'Johntrail',explicit:true}))}
+ if(which==='beat'){
+  if(m!=='running')return deckDone({ok:false,refused:true,
+   reason:'Heartbeat Now refused: work is '+m+'. Use Start Work first. '+
+    'No orders were approved and no job was started.'});
+  var r=uhHeartbeat({force:true});
+  return deckDone(r.ok?r:{ok:false,reason:r.reason||'Heartbeat skipped. Nothing is claimed.'})}
+ if(which==='pause'){
+  if(m!=='running')return deckDone({ok:true,noOp:true,
+   text:'Work is already '+m+'. Nothing changed.'});
+  return deckDone(uhPause(true,{explicit:true}))}
+ return deckDone({ok:false,reason:'Unknown control deck button. Nothing changed.'})}
+var DECK_LAST='';
+function deckRefresh(force){
+ var el=$('ocDeckStatus');if(!el)return false;
+ var s;try{s=deckText()}catch(e){return false}
+ var sig=s.text+'|'+deckSignature();
+ /* Status text only, and only when it changed. Buttons are never rebuilt,
+    so an armed speak-first tap, focus, scroll, forms and speech survive. */
+ if(!force&&sig===DECK_LAST)return false;
+ DECK_LAST=sig;try{s=deckStatus()}catch(e){return false} /* full speech only on change */
+ if(el.textContent!==s.text)el.textContent=s.text;
+ if(el.dataset)el.dataset.speak=s.speech;
+ if(el.setAttribute)el.setAttribute('aria-label',s.speech);
+ var deck=$('ocDeck');
+ if(deck&&deck.dataset)deck.dataset.mode=s.mode;
+ return true}
+function bindDeck(){
+ [['ocDeckNext','next'],['ocDeckStart','start'],['ocDeckBeat','beat'],
+  ['ocDeckPause','pause']].forEach(function(x){
+  var e=$(x[0]);if(e&&!e._ocDeckBound){e._ocDeckBound=true;
+   e.onclick=function(){return deckAct(x[1])}}});
+ deckRefresh(true)}
+
+/* RATE AND TOTAL — pure, clamped, versioned, deterministic.
+   Derivative: interval rate, units per tick. Second derivative: change of
+   rate, only with three comparable samples. Integral: trapezoid of the
+   recorded value, unit-ticks, plus the accumulated interval rates.
+   Fundamental Theorem check: accumulated rates must reconcile to
+   end minus start; because the rates come from the same samples this is
+   an arithmetic and clamping check, never independent proof. Limit:
+   distance and direction to a recorded cap or floor; time to limit only
+   when the last two rates agree in sign and size. Taylor: bounded
+   short-horizon advisory with an uncertainty band, never a fact. */
+var RT_CFG={version:1,cap:240,everyTicks:30,maxGapTicks:120,horizonTicks:30,
+ maxHorizonTicks:90,tolerance:1e-9,
+ limit:'Advisory interpretation of recorded samples only. It never approves, '+
+  'spends, clears rights or tests, invents demand, competence or progress, '+
+  'changes a price, publishes, sells, starts work, or overrides a gate. '+
+  'Recorded truth and Johntrail decide.'};
+function rtSeries(){return [
+ {id:'energy',label:'Fleet energy, average',unit:'energy points',min:0,max:100,
+  limit:{value:35,kind:'floor',label:'the rest line at 35'}},
+ {id:'strain',label:'Highest strain',unit:'strain points',min:0,max:100,
+  limit:{value:80,kind:'cap',label:'the burnout line at 80'}},
+ {id:'fuel',label:'Fleet fuel, average',unit:'fuel points',min:0,max:100,
+  limit:{value:10,kind:'floor',label:'the low-fuel line at 10'}},
+ {id:'wip',label:'Active factory jobs',unit:'jobs',min:0,max:10,
+  limit:{value:3,kind:'cap',label:'the three-job work cap'}},
+ {id:'shelf',label:'Tested drafts on the shelf',unit:'drafts',min:0,
+  max:Math.max(1,UH_FAMILIES.length*2),
+  limit:{value:Math.max(1,UH_FAMILIES.length*2),kind:'cap',
+   label:'the full shelf at '+Math.max(1,UH_FAMILIES.length*2)}},
+ {id:'flow',label:'Hottest flow pressure',unit:'pressure ratio',min:0,max:2,
+  limit:{value:1,kind:'cap',label:'a full lane at pressure 1'}},
+ {id:'wear',label:'Highest recorded wear',unit:'wear points',min:0,max:100,
+  limit:{value:70,kind:'cap',label:'the maintenance line at 70'}},
+ {id:'credit',label:'Bank available credit, aggregate',unit:'Orbitals',
+  min:0,max:10000000,limit:{value:0,kind:'floor',label:'no available credit'}}]}
+function rtDef(id){return rtSeries().filter(function(x){return x.id===id})[0]||null}
+function rtClamp(n,a,b){n=Number(n);if(!isFinite(n))return null;
+ return Math.max(a,Math.min(b,n))}
+function rtRound(n){return n==null||!isFinite(n)?null:Math.round(n*1e6)/1e6}
+function rtClean(samples,def){
+ var by={};
+ (Array.isArray(samples)?samples:[]).forEach(function(s){
+  if(!s||!isFinite(Number(s.t)))return;
+  var v=rtClamp(s.v,def.min,def.max);if(v==null)return;
+  by[Math.round(Number(s.t))]=v}); /* one value per tick, last record wins */
+ var rows=Object.keys(by).map(function(t){return {t:Number(t),v:by[t]}})
+  .sort(function(a,b){return a.t-b.t});
+ var cut=0;
+ for(var i=1;i<rows.length;i++)if(rows[i].t-rows[i-1].t>RT_CFG.maxGapTicks)cut=i;
+ return rows.slice(cut)} /* a long gap starts a fresh honest segment */
+function rtAnalyze(samples,def,opts){
+ opts=opts||{};
+ if(!def)return {ok:false,reason:'Unknown series. No number invented.'};
+ var rows=rtClean(samples,def);
+ var base={version:RT_CFG.version,id:def.id,label:def.label,unit:def.unit,
+  samples:rows.length,limit:RT_CFG.limit};
+ if(!rows.length)return Object.assign(base,{ok:false,state:'unknown',
+  reason:'No recorded sample yet. Unknown stays unknown.'});
+ var last=rows[rows.length-1];
+ base.now=rtRound(last.v);base.tick=last.t;
+ if(rows.length<2)return Object.assign(base,{ok:true,state:'one_sample',
+  rate:null,acceleration:null,integral:null,reconciles:null,taylor:null,
+  approach:rtApproach(def,last.v,null,null),
+  reason:'One recorded sample. A rate needs two, so heading and speed are unknown.'});
+ var rates=[],trap=0,rateSum=0;
+ for(var i=1;i<rows.length;i++){
+  var dt=rows[i].t-rows[i-1].t; /* clean() guarantees dt > 0 */
+  var r=(rows[i].v-rows[i-1].v)/dt;
+  rates.push({from:rows[i-1].t,to:rows[i].t,rate:r});
+  trap+=(rows[i-1].v+rows[i].v)/2*dt;
+  rateSum+=r*dt}
+ var span=last.t-rows[0].t,current=rates[rates.length-1].rate;
+ var accel=null;
+ if(rates.length>=2){
+  var a=rates[rates.length-2],b=rates[rates.length-1];
+  var mid=((b.from+b.to)-(a.from+a.to))/2;
+  if(mid>0)accel=(b.rate-a.rate)/mid}
+ var change=last.v-rows[0].v;
+ var tol=Math.max(RT_CFG.tolerance,Math.abs(change)*1e-9);
+ var stable=false;
+ if(rates.length>=2){
+  var r1=rates[rates.length-2].rate,r2=current;
+  stable=r1!==0&&r2!==0&&((r1>0)===(r2>0))&&
+   Math.abs(r2)>=Math.abs(r1)/2&&Math.abs(r2)<=Math.abs(r1)*2}
+ var horizon=Math.max(1,Math.min(RT_CFG.maxHorizonTicks,
+  Number(opts.horizon)||RT_CFG.horizonTicks));
+ var taylor=null;
+ if(accel!=null){
+  var raw=last.v+current*horizon+0.5*accel*horizon*horizon;
+  var spread=Math.max.apply(null,rates.map(function(x){return x.rate}))-
+   Math.min.apply(null,rates.map(function(x){return x.rate}));
+  var band=Math.abs(0.5*accel*horizon*horizon)+spread*horizon/2;
+  taylor={horizonTicks:horizon,value:rtRound(rtClamp(raw,def.min,def.max)),
+   low:rtRound(rtClamp(raw-band,def.min,def.max)),
+   high:rtRound(rtClamp(raw+band,def.min,def.max)),
+   inputs:{value:rtRound(last.v),rate:rtRound(current),acceleration:rtRound(accel)},
+   limit:'Bounded local prediction from the last bend only. Advisory, never a fact.'}}
+ return Object.assign(base,{ok:true,state:'measured',
+  fromTick:rows[0].t,spanTicks:span,
+  rate:rtRound(current),rateUnit:def.unit+' per tick',
+  windowRate:rtRound(span?change/span:null),
+  acceleration:rtRound(accel),
+  accelerationUnit:accel==null?null:def.unit+' per tick per tick',
+  integral:rtRound(trap),integralUnit:def.unit+'-ticks (trapezoid)',
+  accumulatedRate:rtRound(rateSum),change:rtRound(change),
+  reconciles:Math.abs(rateSum-change)<=tol,tolerance:tol,
+  reconciliation:'Accumulated interval rates '+
+   (Math.abs(rateSum-change)<=tol?'reconcile to':'do NOT reconcile to')+
+   ' end minus start within tolerance. The rates come from the same samples, '+
+   'so this checks arithmetic and clamping, not the world.',
+  stableRate:stable,approach:rtApproach(def,last.v,current,stable),
+  taylor:taylor,
+  reason:accel==null?'Two samples give a rate; a bend needs three.':null})}
+function rtApproach(def,value,rate,stable){
+ var L=def.limit;if(!L)return null;
+ var distance=L.kind==='cap'?L.value-value:value-L.value;
+ var toward=rate==null?null:rate===0?false:
+  L.kind==='cap'?rate>0:rate<0;
+ var eta=null;
+ if(distance>0&&toward&&stable&&rate)eta=Math.min(100000,distance/Math.abs(rate));
+ return {kind:L.kind,value:L.value,label:L.label,distance:rtRound(distance),
+  crossed:distance<0,atLimit:distance===0,
+  direction:rate==null?'unknown':rate===0?'flat':toward?'toward':'away',
+  ticksToLimit:rtRound(eta),
+  etaLimit:eta==null?'Time to limit unknown: it needs a stable rate heading at the line.':
+   'Only if the last stable rate holds, which recorded work rarely does.'}}
+function rtState(){
+ if(!X.factory.rateTotal||typeof X.factory.rateTotal!=='object'||
+    !Array.isArray(X.factory.rateTotal.samples))
+  X.factory.rateTotal={version:RT_CFG.version,cap:RT_CFG.cap,samples:[]};
+ var s=X.factory.rateTotal;
+ s.samples=s.samples.filter(function(x){return x&&isFinite(Number(x.tick))&&
+  x.v&&typeof x.v==='object'}).slice(-RT_CFG.cap);
+ return s}
+function rtAvg(rows){return rows.length?
+ rows.reduce(function(n,x){return n+x},0)/rows.length:null}
+function rtCollect(){
+ var out={},agents=(OC.state&&OC.state.agents)||[];
+ function put(id,fn){try{var v=fn(),d=rtDef(id);
+  if(v!=null&&isFinite(Number(v)))out[id]=rtRound(rtClamp(v,d.min,d.max))}catch(e){}}
+ put('energy',function(){return rtAvg(agents.map(function(a){return Number(a.energy)||0}))});
+ put('strain',function(){return agents.length?Math.max.apply(null,
+  agents.map(function(a){return Number(a.strain)||0})):null});
+ put('fuel',function(){return rtAvg(agents.map(function(a){
+  return a.fuel==null?100:Number(a.fuel)||0}))});
+ put('wip',function(){return productionActive().length});
+ put('shelf',function(){return uhShelf().length});
+ put('flow',function(){var a=fgAssess();
+  var hot=a.lanes.filter(function(x){return x.id===a.hotLane})[0];
+  return hot?hot.pressure:null});
+ put('wear',function(){var a=lcAssets();return a.length?Math.max.apply(null,
+  a.map(function(x){return Number(x.wear)||0})):null});
+ /* Aggregate bank backing only. No private account, client body or secret. */
+ put('credit',function(){return bankBacking().availableCredit});
+ return out}
+function rtSample(opts){
+ opts=opts||{};var s=rtState(),tick=Math.round(Number(opts.tick==null?tickNow():opts.tick));
+ if(!isFinite(tick))return {ok:false,reason:'No finite tick. Nothing sampled.'};
+ var last=s.samples[s.samples.length-1];
+ if(last&&tick<last.tick)s.samples=[]; /* a reset universe starts a fresh ring */
+ else if(last&&tick===last.tick)return {ok:true,noOp:true,
+  text:'Tick '+tick+' already sampled once.'};
+ var row={tick:tick,v:opts.values||rtCollect()};
+ s.samples.push(row);s.samples=s.samples.slice(-RT_CFG.cap);
+ saveFactory();
+ return {ok:true,sample:row,samples:s.samples.length,
+  limit:'One bounded aggregate sample. No backfill, no private data.'}}
+function rtAll(){
+ var s=rtState();
+ return rtSeries().map(function(d){
+  return rtAnalyze(s.samples.map(function(x){
+   return {t:x.tick,v:x.v[d.id]}}).filter(function(x){return x.v!=null}),d)})}
+function rtFmt(n){return n==null?'unknown':
+ String(Math.round(n*1000)/1000)}
+function rtSpeech(r){
+ if(!r.ok)return r.label+': '+r.reason;
+ var out=r.label+' is at '+rtFmt(r.now)+' '+r.unit+' at tick '+r.tick+'. ';
+ if(r.rate==null)return out+r.reason+' Nearest line: '+r.approach.label+', '+
+  rtFmt(Math.abs(r.approach.distance))+' '+r.unit+' '+
+  (r.approach.crossed?'past it':'away')+'.';
+ out+='Heading '+(r.rate>0?'up':r.rate<0?'down':'flat')+' at '+rtFmt(Math.abs(r.rate))+
+  ' '+r.rateUnit+' over the last interval, window rate '+rtFmt(r.windowRate)+
+  ' across '+r.spanTicks+' ticks. What piled up: '+rtFmt(r.integral)+' '+
+  r.integralUnit+'; total change '+rtFmt(r.change)+' '+r.unit+'. ';
+ out+=r.acceleration==null?'The bend is unknown until a third sample. ':
+  'The bend is '+rtFmt(r.acceleration)+' '+r.accelerationUnit+'. ';
+ var a=r.approach;
+ out+='Nearest line: '+a.label+', '+rtFmt(Math.abs(a.distance))+' '+r.unit+' '+
+  (a.crossed?'past it':a.atLimit?'exactly there':'away')+', moving '+a.direction+
+  (a.ticksToLimit!=null?(', about '+rtFmt(a.ticksToLimit)+' ticks at the last stable rate'):'')+
+  '. '+a.etaLimit+' ';
+ out+=r.taylor?('Short look ahead, advisory only: about '+rtFmt(r.taylor.value)+
+  ' in '+r.taylor.horizonTicks+' ticks, honestly somewhere from '+rtFmt(r.taylor.low)+
+  ' to '+rtFmt(r.taylor.high)+'. '):'No look-ahead until a bend is recorded. ';
+ return out+'Technical names: derivative is the rate, integral is what piled up, '+
+  'limit is the line being approached, Taylor is the bounded look-ahead. '+
+  r.reconciliation+' '+RT_CFG.limit}
+function rtLine(){
+ var rows=rtAll().filter(function(r){return r.ok&&r.rate!=null&&r.approach});
+ if(!rows.length)return '';
+ var near=rows.slice().sort(function(a,b){
+  return Math.abs(a.approach.distance)/(a.approach.value||1)-
+   Math.abs(b.approach.distance)/(b.approach.value||1)})[0];
+ return 'Rate and Total: '+near.label+' at '+rtFmt(near.now)+' '+near.unit+
+  ', heading '+(near.rate>0?'up':near.rate<0?'down':'flat')+' at '+
+  rtFmt(Math.abs(near.rate))+' '+near.rateUnit+'; nearest line is '+
+  near.approach.label+'. Advisory math only; recorded truth decides.'}
+function rtHTML(){
+ var rows=rtAll(),s=rtState();
+ var speak='Rate and Total. Where each recorded thing is, where it is heading, '+
+  'how fast, what piled up, and what limit is near. '+s.samples.length+
+  ' bounded aggregate sample'+(s.samples.length===1?'':'s')+', one every '+
+  RT_CFG.everyTicks+' ticks while Orbital is open, cap '+RT_CFG.cap+
+  ', no backfill and no private balances. It connects the existing Living '+
+  'Consequences math: Little law for queues, decay, logistic saturation, '+
+  'bounded feedback and flow pressure. '+rows.map(rtSpeech).join(' ');
+ return '<div class="sect" data-speak="'+esc(speak)+'">📈 RATE AND TOTAL — WHERE IT IS · HEADING · PILED UP · NEAREST LINE</div>'+
+  facCard(speak,'<div class="meta">'+esc(s.samples.length+' aggregate samples · cap '+
+   RT_CFG.cap+' · advisory only · recorded truth decides')+'</div>'+
+   rows.map(function(r){return '<div class="meta" style="font-size:11px;line-height:1.5" data-speak="'+
+    esc(rtSpeech(r))+'"><b>'+esc(r.label)+'</b> · '+
+    esc(r.ok?(rtFmt(r.now)+' '+r.unit+(r.rate==null?' · rate unknown yet':
+     ' · '+(r.rate>0?'up':r.rate<0?'down':'flat')+' '+rtFmt(Math.abs(r.rate))+
+     '/tick · piled up '+rtFmt(r.integral)+' · '+r.approach.label)):
+     r.reason)+'</div>'}).join('')+
+   '<div class="meta">'+esc(RT_CFG.limit)+'</div>')}
+var _rtSpineSlow=spineSlow;
+spineSlow=function(){var r=_rtSpineSlow();try{rtSample()}catch(e){}
+ try{deckRefresh()}catch(e){}return r};
+var _rtDashboardHTML=dashboardHTML;
+dashboardHTML=function(){return rtHTML()+_rtDashboardHTML()};
+try{rtSample()}catch(e){} /* one honest opening sample, never backfilled */
+try{bindDeck()}catch(e){}
+
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,lock:vaultLock,state:vaultState,attempt:vaultAuthUI,busy:function(){return VAULT_BUSY||VAULT_AUTH_BUSY},addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred,html:vaultHTML},
  feed:{state:function(){return {mode:FEED_VIEW.mode,resumeMode:FEED_VIEW.resumeMode,waiting:feedWaiting(),snapshotLength:FEED_VIEW.snapshot?FEED_VIEW.snapshot.length:null,frozenTick:FEED_VIEW.frozenTick,nextBatchAt:FEED_VIEW.nextBatchAt,notice:FEED_VIEW.notice,slowMs:FEED_SLOW_MS}},action:feedAction,visible:function(){return feedVisible().slice()},waiting:feedWaiting,tick:feedSpeedTick,renderMain:feedRenderMain,status:feedStatusText,controlsHTML:feedControlsHTML},
@@ -24966,6 +25363,10 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
     loomRecall:lcLoomRecall,loomHold:lcLoomHold,loomTrain:lcLoomTrain,
     loomMaintain:lcLoomMaintain,loomNodes:lcLoomNodes,loomSyncPacket:lcLoomSyncPacket,
     loomBrainPacket:lcLoomBrainPacket,loomAskBrain:lcLoomAskBrain,loomHTML:lcLoomHTML}},
+ deck:{mode:deckMode,status:deckStatus,speech:deckSpeech,act:deckAct,refresh:deckRefresh,
+  bind:bindDeck,limit:DECK_LIMIT},
+ rateTotal:{config:RT_CFG,series:rtSeries,analyze:rtAnalyze,all:rtAll,sample:rtSample,
+  collect:rtCollect,state:rtState,line:rtLine,speech:rtSpeech,html:rtHTML},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
 window.OC8=window.OC7;
 try{renderSuite()}catch(e){}
