@@ -59,7 +59,25 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
 #ocDeckButtons button{min-height:58px;padding:7px 4px;font-size:13px;line-height:1.2;font-weight:800;letter-spacing:.2px;border-color:var(--cyan);color:#e6f3ff;background:rgba(0,229,255,.09)}
 #ocDeckStart{border-color:var(--green) !important;background:rgba(34,229,140,.13) !important}
 #ocDeckPause{border-color:var(--amber) !important}
-@media(max-width:380px){#ocDeck{padding:6px 7px 8px}#ocDeckButtons{gap:5px}#ocDeckButtons button{font-size:12px;min-height:56px}}
+#ocVoiceBar{display:flex;align-items:center;gap:8px;margin-top:7px;min-height:36px}
+#ocDeckVoice{min-height:36px;padding:5px 10px;font-size:12px;font-weight:800;border-color:var(--amber);color:#ffe2b0;white-space:nowrap}
+#ocVoiceStatus{font-size:13px;font-weight:750;line-height:1.25;color:#9fd8ff;min-width:0}
+#ocVoiceStatus.blocked{color:#ffb3bc}#ocVoiceStatus.off{color:#ffb020}
+#ocRun{margin-top:7px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#081120;cursor:pointer}
+#ocRunHead{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:850;letter-spacing:.3px;color:#22e58c}
+#ocRun.oc-still #ocRunHead{color:#ffb020}#ocRun.oc-blocked #ocRunHead{color:#ff8090}
+#ocRunDots{font-size:12px;letter-spacing:3px;opacity:.35}
+#ocRun.oc-running #ocRunDots{opacity:1;animation:ocDots 1.1s steps(3,end) infinite}
+@keyframes ocDots{0%{opacity:.25}50%{opacity:1}100%{opacity:.25}}
+#ocRunStage{font-size:13px;font-weight:700;line-height:1.35;color:#e6f3ff;margin-top:2px}
+#ocRunBar{height:10px;border-radius:6px;background:#101a30;overflow:hidden;margin-top:6px;position:relative}
+#ocRunFill{display:block;height:100%;background:#22e58c;border-radius:6px;transition:width .4s}
+#ocRunFill.oc-indeterminate{animation:ocSlide 1.3s ease-in-out infinite alternate}
+@keyframes ocSlide{from{margin-left:0}to{margin-left:66%}}
+#ocRunBarLabel,#ocRunMeta{font-size:11px;line-height:1.4;color:#9fd8ff;margin-top:3px}
+@media(prefers-reduced-motion:reduce){#ocRun.oc-running #ocRunDots,#ocRunFill.oc-indeterminate{animation:none}}
+#ocVoiceText{display:none;margin-top:7px;max-height:132px;overflow-y:auto;padding:9px 10px;border:1px solid var(--amber);border-radius:9px;background:#081120;color:#e6f3ff;font-size:14px;line-height:1.45}
+@media(max-width:380px){#ocDeck{padding:6px 7px 8px}#ocDeckButtons{gap:5px}#ocDeckButtons button{font-size:12px;min-height:56px}#ocVoiceStatus{font-size:12px}}
 </style>
 </head>
 <body>
@@ -77,6 +95,9 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
     <button id="ocDeckBeat" data-confirm="1" data-speak="auto" aria-label="Heartbeat now. One bounded job inside approved orders only.">💓 HEARTBEAT<br>NOW</button>
     <button id="ocDeckPause" data-confirm="1" data-speak="auto" aria-label="Pause autonomous work. Shelf and history stay.">⏸<br>PAUSE</button>
   </div>
+  <div id="ocVoiceBar"><button id="ocDeckVoice" data-self-speak="1" aria-label="Voice on or off. One tap changes it.">🔊 VOICE</button><div id="ocVoiceStatus" role="status" aria-live="polite">Voice ready. Tap a button to hear it.</div></div>
+  <div id="ocRun" data-speak="Orbital run indication loading recorded state." role="status" aria-live="polite"><div id="ocRunHead"><span id="ocRunDots">●●●</span><span id="ocRunState">CHECKING</span></div><div id="ocRunStage">Reading recorded state…</div><div id="ocRunBar"><i id="ocRunFill"></i></div><div id="ocRunBarLabel"></div><div id="ocRunMeta"></div></div>
+  <div id="ocVoiceText" aria-label="Exact words Orbital tried to speak"></div>
 </section>
 <main>
   <section class="view on" id="v-map"><div id="mapWrap"><canvas id="starmap"></canvas><div id="pSheet"></div></div></section>
@@ -622,16 +643,26 @@ function drawMap(){
   if(p.consumes&&p.consumes.some(function(r2){return !(state.inv[p.id][r2]>0)})){
    ctx.fillStyle='rgba(255,85,102,'+(0.5+0.5*Math.abs(Math.sin(tw*4)))+')';ctx.font='bold 9px monospace';
    ctx.fillText('⚠ SHORT '+p.consumes.filter(function(r3){return !(state.inv[p.id][r3]>0)}).map(function(r4){return RES[r4].tag}).join('/'),pos.x,pos.y-r-16)}});
- state.flights.forEach(function(f){
+ /* Recorded flights only. OC7 owns the one shared ship renderer (classes,
+    docked registry, reduced motion); the core fallback below is the old
+    honest dot if the expansion ever fails to load. */
+ if(window.OC7&&window.OC7.shipMotion){
+  var _sm=window.OC7.shipMotion,_ui=Math.min(2,window.devicePixelRatio||1);
+  PLANETS.forEach(function(pl){_sm.docked(ctx,pl.id,planetPos(pl),{ui:_ui,now:Date.now()})});
+  state.flights.slice(0,24).forEach(function(f,i){
+   var a=planetPos(P[f.from]),b=planetPos(P[f.to]);
+   var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+   var cx2=mx-dy/len*30,cy2=my+dx/len*30;
+   _sm.flight(ctx,f,function(t){return{x:(1-t)*(1-t)*a.x+2*(1-t)*t*cx2+t*t*b.x,
+    y:(1-t)*(1-t)*a.y+2*(1-t)*t*cy2+t*t*b.y}},
+    {ui:_ui,now:Date.now(),index:i,labelCap:5,selected:state.selPlanet,
+     destName:P[f.to].name})});
+  _sm.banner(ctx,cv.width,cv.height,{ui:_ui});
+ }else state.flights.forEach(function(f){
   var a=planetPos(P[f.from]),b=planetPos(P[f.to]);
-  var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
-  var cx2=mx-dy/len*30,cy2=my+dx/len*30;
-  ctx.strokeStyle='rgba(0,229,255,.35)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(cx2,cy2,b.x,b.y);ctx.stroke();
-  var t=f.progress,x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx2+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy2+t*t*b.y;
-  ctx.fillStyle='#00e5ff';ctx.shadowColor='#00e5ff';ctx.shadowBlur=8;
-  ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-  ctx.fillStyle='#9fd8ff';ctx.font='8px monospace';ctx.textAlign='center';
-  ctx.fillText('🚀 '+f.agent.name+' → '+P[f.to].name+' · '+Math.round(f.progress*100)+'%',mx,my-6)})}
+  ctx.strokeStyle='rgba(0,229,255,.35)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  ctx.fillStyle='#00e5ff';ctx.beginPath();
+  ctx.arc(a.x+(b.x-a.x)*(f.progress||0),a.y+(b.y-a.y)*(f.progress||0),4,0,Math.PI*2);ctx.fill()})}
 function renderLoop(){
  try{
   if(uiDirty){uiDirty=false;renderAll()}
@@ -646,7 +677,7 @@ cv.addEventListener('click',function(e){
  state.flights.forEach(function(f){
   var a=planetPos(P[f.from]),b=planetPos(P[f.to]);
   var mx2=(a.x+b.x)/2,my2=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
-  var cx2=mx2-dy/len*30,cy2=my2+dx/len*30,t=f.progress;
+  var cx2=mx2-dy/len*30,cy2=my2+dx/len*30,t=(window.OC7&&window.OC7.shipMotion)?window.OC7.shipMotion.visualProgress(f):f.progress;
   var x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx2+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy2+t*t*b.y;
   if(Math.hypot(mx-x,my-y)<22*Math.max(S(),.6))shipHit=f});
  if(shipHit){
@@ -857,7 +888,7 @@ $('btnSimMode').onclick=function(){
  feed('sys',AI_CONFIG.simMode?'⏸ SIM MODE — local heuristics only (zero API spend).':'🤖 LIVE — Director batches + agent tool-calls enabled.');
  refreshBadges()};
 window.OC={version:'5.0',AI_CONFIG:AI_CONFIG,Bus:Bus,
- get state(){return state},
+ get state(){return state},get lastTickAt(){return lastTickAt},drawMap:drawMap,
  spawnAgent:spawnAgent,ROLES:ROLES,PERSONAS:PERSONAS,AUTON:AUTON,execAction:execAction,tools:TOOLS,feed:feed,
  saveState:saveState,showView:showView,renderKPIs:renderKPIs,renderOps:renderOps,renderAgents:renderAgents,openChat:openChat,sendChat:sendChat,fallbackReply:fallbackReply,forms:window.OCForms,honestFeedText:honestFeedText,travel:requestTravel,audit:runAudit,simTick:simTick,recovery:{config:RECOVERY_CFG,status:recoveryStatus,needs:needsRecovery,complete:recoveryComplete,tick:recoveryTick,normalize:normalizeRecovery,cohort:recoveryCohort,dutyCap:dutyCap,assignment:recordedAssignment},
  economy:{invAdd:invAdd,invTake:invTake,price:m2mPrice,dist:orbDist,transitCost:transitCost,inventory:function(){return state.inv}}};
@@ -2369,7 +2400,7 @@ function shipHit7(c,e){
  (OC.state.flights||[]).forEach(function(f){var p1=byId[f.from],p2=byId[f.to];if(!p1||!p2||hiddenP(p1)||hiddenP(p2))return;
   var w1=wpos(p1),w2=wpos(p2);
   var ax=cx+w1.x*s0*MAP.zoom+MAP.px,ay=cy+w1.y*s0*MAP.zoom+MAP.py,bx=cx+w2.x*s0*MAP.zoom+MAP.px,by2=cy+w2.y*s0*MAP.zoom+MAP.py;
-  var t=f.progress||0,x=ax+(bx-ax)*t,y=ay+(by2-ay)*t;
+  var t=smVisualProgress(f),x=ax+(bx-ax)*t,y=ay+(by2-ay)*t;
   var d=Math.hypot(mx-x,my-y);if(d<26*s0+10&&d<bd){bd=d;best=f}});
  return best}
 function sizeMap7(c){var d=window.devicePixelRatio||1;c.width=Math.max(c.clientWidth,1)*d;c.height=Math.max(c.clientHeight,1)*d}
@@ -2406,14 +2437,16 @@ function drawMap7(c){
  OC.state.agents.forEach(function(a,i){if(a.status==='traveling')return;var p=byId[a.planet];if(!p||hiddenP(p))return;
   var w=wpos(p),px=cx+w.x*s0*z+MAP.px,py=cy+w.y*s0*z+MAP.py,ang=(typeof bpReducedMotion==='function'&&bpReducedMotion()?i:tw*1.5+i);
   g.fillStyle=a.blocked?'#ff5566':'#00e5ff';g.beginPath();g.arc(px+Math.cos(ang)*16*s0,py+Math.sin(ang)*9*s0,2.5,0,7);g.fill()});
- OC.state.flights.forEach(function(f){var p1=byId[f.from],p2=byId[f.to];if(!p1||!p2||hiddenP(p1)||hiddenP(p2))return;
+ SHIM_PLANETS.forEach(function(pl){if(hiddenP(pl))return;var w=wpos(pl);
+  smDrawDocked(g,pl.id,{x:cx+w.x*s0*z+MAP.px,y:cy+w.y*s0*z+MAP.py},
+   {ui:Math.min(2,window.devicePixelRatio||1),now:Date.now()})});
+ OC.state.flights.slice(0,24).forEach(function(f,fi){var p1=byId[f.from],p2=byId[f.to];if(!p1||!p2||hiddenP(p1)||hiddenP(p2))return;
   var w1=wpos(p1),w2=wpos(p2);
   var ax=cx+w1.x*s0*z+MAP.px,ay=cy+w1.y*s0*z+MAP.py,bx=cx+w2.x*s0*z+MAP.px,by2=cy+w2.y*s0*z+MAP.py;
-  var t=f.progress,x=ax+(bx-ax)*t,y=ay+(by2-ay)*t;
-  g.strokeStyle='rgba(0,229,255,.3)';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by2);g.stroke();
-  g.save();g.translate(x,y);g.rotate(Math.atan2(by2-ay,bx-ax));g.fillStyle='#00e5ff';g.shadowColor='#00e5ff';g.shadowBlur=8;
-  g.beginPath();g.moveTo(8,0);g.lineTo(-6,5);g.lineTo(-6,-5);g.closePath();g.fill();g.restore();g.shadowBlur=0;
-  g.fillStyle='#9fd8ff';g.font='8px monospace';g.textAlign='center';g.fillText(f.agent.name,x,y-10)});
+  smDrawFlight(g,f,function(t){return{x:ax+(bx-ax)*t,y:ay+(by2-ay)*t}},
+   {ui:Math.min(2,window.devicePixelRatio||1),now:Date.now(),index:fi,labelCap:6,
+    selected:X.selPlanet,destName:p2.name})});
+ smDrawBanner(g,c.width,c.height,{ui:Math.min(2,window.devicePixelRatio||1),top:40});
  if(typeof drawJobMarkers==='function'&&X.factory)try{drawJobMarkers(g,cx,cy,s0,z)}catch(e){}
  if(typeof drawAgentMovement==='function'&&X.factory)try{drawAgentMovement(g,cx,cy,s0,z)}catch(e){}
  g.textAlign='left';g.font='9px monospace';
@@ -4312,31 +4345,127 @@ var VOICE_TAP_SEQ=0; /* increments only on tap-priority speech — the confirm g
 var VOICE_ALERT_SEQ=0;
 var VOICE_OFF_PENDING=false; /* voice-off speaks its confirmation first, then mutes when that utterance ends */
 var VOICE_OVERRIDES={}; /* kind -> fn(id,el) — Personas registers 'agent' here; return text, or '' to fall through to DESCRIBE */
-var VOICE_FALLBACK={startMs:1200,perCharMs:95,extraMs:4000,maxMs:60000};
+var VOICE_FALLBACK={startMs:1200,perCharMs:95,extraMs:4000,maxMs:60000,chunkChars:170,retryDelayMs:90};
 function voiceTimeoutMs(text,started){return started?Math.min(VOICE_FALLBACK.maxMs,String(text||'').length*VOICE_FALLBACK.perCharMs+VOICE_FALLBACK.extraMs):VOICE_FALLBACK.startMs}
 function voiceClearTimers(item){if(item&&item._timers)item._timers.forEach(function(t){try{clearTimeout(t)}catch(e){}});if(item)item._timers=[]}
-function voiceScheduleFallback(item){
+/* ANDROID VOICE FIX — Dec 13, 2026. Johntrail tapped WHAT'S NEXT on his
+   phone and heard nothing. The old tap path called speechSynthesis.cancel()
+   on EVERY tap (Android Chrome/WebView can swallow an utterance spoken
+   immediately after a cancel, even an idle one), sent the whole Morning
+   Page as ONE very long utterance (long utterances are the other classic
+   Android silent-drop), never resumed a paused engine, never picked a
+   voice, and failed silently — the no-start timer just drained the queue.
+   A stored voice-off was also invisible from the deck. Same one queue now:
+   cancel only when something is really speaking/pending, resume if paused,
+   sentence-sized chunks in order, an English voice when the list has one
+   (never blocking when it is empty), one bounded no-start retry, and a
+   visible deck status with the exact words shown if speech is blocked,
+   unavailable, or off. Audible proof still belongs to his phone. */
+function voiceChunks(text){
+ var clean=String(text||'').replace(/\s+/g,' ').trim();if(!clean)return [];
+ var cap=VOICE_FALLBACK.chunkChars,sents=clean.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g)||[clean];
+ var out=[],cur='';
+ function push(x){x=String(x).trim();if(x)out.push(x)}
+ function splitLong(x){
+  while(x.length>cap){
+   var cut=x.lastIndexOf(', ',cap);if(cut<60)cut=x.lastIndexOf(' ',cap);
+   if(cut<40)cut=cap;
+   push(x.slice(0,cut+(x[cut]===','?1:0)));x=x.slice(cut+(x[cut]===','?1:0)).trim()}
+  return x}
+ sents.forEach(function(raw){var x=raw.trim();if(!x)return;
+  if(x.length>cap){if(cur){push(cur);cur=''}cur=splitLong(x);return}
+  if(cur&&(cur+' '+x).length>cap){push(cur);cur=x}else cur=cur?cur+' '+x:x});
+ if(cur)push(cur);
+ return out.length?out:[clean]}
+var VOICE_PICK=null;
+function voicePick(){
+ try{var vs=window.speechSynthesis.getVoices()||[];
+  if(!vs.length)return VOICE_PICK;
+  VOICE_PICK=vs.filter(function(v){return /^en[-_]US/i.test(v.lang||'')&&v.default})[0]||
+   vs.filter(function(v){return /^en[-_]US/i.test(v.lang||'')})[0]||
+   vs.filter(function(v){return /^en/i.test(v.lang||'')})[0]||null;
+  return VOICE_PICK}catch(e){return null}}
+try{if('speechSynthesis' in window){
+ voicePick();
+ if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',voicePick);
+ else window.speechSynthesis.onvoiceschanged=voicePick}}catch(e){}
+function voiceStatus(state,text,exact){
+ try{var el=$('ocVoiceStatus'),box=$('ocVoiceText'),btn=$('ocDeckVoice');
+  if(btn)btn.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
+  if(el){el.textContent=text;el.className=state==='blocked'?'blocked':state==='off'?'off':''}
+  if(box){
+   if(exact){box.textContent=exact;if(box.style)box.style.display='block'}
+   else if(state==='speaking'||state==='ready'){if(box.style)box.style.display='none'}}
+ }catch(e){}
+ try{if(typeof deckRunRefresh==='function')deckRunRefresh()}catch(e){}
+ return {state:state,text:text,exact:exact||null}}
+function voiceReadyStatus(){return X.voiceOn?
+ voiceStatus('ready','Voice ready. Tap a button to hear it.'):
+ voiceStatus('off','VOICE IS OFF. Tap VOICE OFF to turn it on.')}
+function voiceBlocked(item,why){
+ if(item&&item.kind==='tap')voiceStatus('blocked',
+  '⚠ I could not make sound ('+why+'). The exact words are below. Tap again, or check phone volume.',item.text)}
+function voiceScheduleFallback(item,chunk){
  voiceClearTimers(item);item._timers=[];
  if(typeof setTimeout!=='function')return;
- /* If synthesis never starts (cloud/no-audio browsers), do not let the queue
-    or voice-off wait forever. If it starts, allow the full estimated speech
-    plus a generous margin before declaring a stall. */
- item._timers.push(setTimeout(function(){if(VOICE_Q.playing===item&&!item._started)voiceDone(item)},voiceTimeoutMs(item.text,false)));
- item._timers.push(setTimeout(function(){if(VOICE_Q.playing===item)voiceDone(item)},voiceTimeoutMs(item.text,true)))}
-function voicePlay(item){
- item.seq=++VOICE_SEQ;item._started=false;
+ item._timers.push(setTimeout(function(){
+  if(VOICE_Q.playing!==item||item._started)return;
+  if((item._retries||0)<1){item._retries=(item._retries||0)+1;
+   /* One bounded retry for a swallowed utterance. Resume first; cancel
+      only a stuck speaking/pending engine, then give Android a beat —
+      the tap gesture already unlocked speech, so this loses nothing. */
+   try{var sy=window.speechSynthesis;
+    if(sy.paused&&sy.resume)sy.resume();
+    if(sy.speaking||sy.pending)sy.cancel()}catch(e){}
+   item._timers.push(setTimeout(function(){
+    if(VOICE_Q.playing===item&&item.seq===VOICE_SEQ)voiceSpeakChunk(item)},
+    VOICE_FALLBACK.retryDelayMs));
+   return}
+  voiceBlocked(item,'speech never started');voiceDone(item)},
+  voiceTimeoutMs(chunk,false)));
+ item._timers.push(setTimeout(function(){if(VOICE_Q.playing===item){
+   if(!item._started)voiceBlocked(item,'speech never started');voiceDone(item)}},
+  voiceTimeoutMs(chunk,true)))}
+function voiceSpeakChunk(item){
+ var chunk=item.chunks[item.chunkIndex];
+ if(chunk==null){voiceDone(item);return}
+ item._started=false;
  try{
-  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){voiceDone(item);return}
-  var u=new SpeechSynthesisUtterance(item.text);
-  u.rate=1;u.pitch=1;
+  var sy=window.speechSynthesis;
+  if(sy.paused&&sy.resume)try{sy.resume()}catch(e){}
+  var u=new SpeechSynthesisUtterance(chunk);
+  u.rate=1;u.pitch=1;u.lang='en-US';
+  var v=voicePick();if(v)u.voice=v;
   var el=item.el;
   if(el&&el.classList)el.classList.add('speaking');
-  u.onstart=function(){item._started=true};
-  u.onend=function(){if(el&&el.classList)el.classList.remove('speaking');voiceDone(item)};
-  u.onerror=function(){if(el&&el.classList)el.classList.remove('speaking');voiceDone(item)};
-  VOICE_Q.playing=item;voiceScheduleFallback(item);
-  window.speechSynthesis.speak(u);
- }catch(e){voiceDone(item)}
+  u.onstart=function(){if(item.seq!==VOICE_SEQ)return;item._started=true;
+   if(item.kind==='tap')voiceStatus('speaking','🔊 SPEAKING'+
+    (item.chunks.length>1?' — part '+(item.chunkIndex+1)+' of '+item.chunks.length:'')+'…')};
+  u.onend=function(){if(item.seq!==VOICE_SEQ)return;
+   item.chunkIndex++;item._retries=0;
+   if(item.chunkIndex<item.chunks.length)voiceSpeakChunk(item);
+   else{if(el&&el.classList)el.classList.remove('speaking');voiceDone(item)}};
+  u.onerror=function(e){if(item.seq!==VOICE_SEQ)return;
+   var err=(e&&e.error)||'error';
+   if(!item._started&&(item._retries||0)<1&&err!=='not-allowed'){
+    item._retries=(item._retries||0)+1;voiceClearTimers(item);item._timers=[];
+    item._timers.push(setTimeout(function(){
+     if(VOICE_Q.playing===item&&item.seq===VOICE_SEQ)voiceSpeakChunk(item)},
+     VOICE_FALLBACK.retryDelayMs));return}
+   if(el&&el.classList)el.classList.remove('speaking');
+   voiceBlocked(item,err);voiceDone(item)};
+  voiceScheduleFallback(item,chunk);
+  sy.speak(u); /* synchronous inside the tap when this is a tap */
+ }catch(e){voiceBlocked(item,'speech engine error');voiceDone(item)}
+}
+function voicePlay(item){
+ item.seq=++VOICE_SEQ;item._started=false;item._retries=0;
+ item.chunks=voiceChunks(item.text);item.chunkIndex=0;
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  VOICE_Q.playing=item;voiceBlocked(item,'no speech voice in this browser');voiceDone(item);return}
+ VOICE_Q.playing=item;
+ if(item.kind==='tap')voiceStatus('speaking','🔊 Starting voice…');
+ voiceSpeakChunk(item);
 }
 function voiceDone(item){
  if(!item||item.seq!==VOICE_SEQ)return; /* stale callback from an utterance a tap already cancelled */
@@ -4344,6 +4473,9 @@ function voiceDone(item){
  if(VOICE_Q.playing===item)VOICE_Q.playing=null;
  if(item.kind==='tap')VOICE_Q.tapSpeaking=false;
  if(VOICE_OFF_PENDING&&item.kind==='tap'){VOICE_OFF_PENDING=false;if(X.voiceOn)voiceToggle();return}
+ if(!VOICE_Q.items.length&&item.kind==='tap'&&X.voiceOn){
+  var el=$('ocVoiceStatus');
+  if(!el||el.className!=='blocked')voiceReadyStatus()}
  voiceDrain();
 }
 function voiceDrain(){
@@ -4355,14 +4487,25 @@ function voiceDrain(){
  voicePlay(next);
 }
 function speak(text,el,kind){
- if(!X.voiceOn||!text)return;
- if(!('speechSynthesis' in window)){if(VOICE_OFF_PENDING){VOICE_OFF_PENDING=false;voiceToggle()}return}
+ if(!text)return;
  var clean=String(text).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  if(!clean)return;
+ if(!X.voiceOn){
+  if(kind==='tap')voiceStatus('off','VOICE IS OFF — nothing was spoken. Tap VOICE OFF above to turn it on. Exact words below.',clean);
+  return}
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
+  if(VOICE_OFF_PENDING){VOICE_OFF_PENDING=false;voiceToggle();return}
+  if(kind==='tap')voiceStatus('blocked','⚠ This browser has no speech voice. The exact words are below.',clean);
+  return}
  if(kind==='tap'){
   VOICE_TAP_SEQ++;
-  VOICE_SEQ++; /* invalidate any in-flight utterance callback before cancelling */
-  try{window.speechSynthesis.cancel()}catch(e){}
+  var sy=window.speechSynthesis;
+  /* Cancel ONLY real speech. Cancelling an idle Android engine and
+     speaking in the same breath is how the first tap went silent. */
+  if(VOICE_Q.playing||sy.speaking||sy.pending){
+   VOICE_SEQ++; /* invalidate any in-flight utterance callback before cancelling */
+   if(VOICE_Q.playing)voiceClearTimers(VOICE_Q.playing);
+   try{sy.cancel()}catch(e){}}
   VOICE_Q.playing=null;VOICE_Q.tapSpeaking=true;
   voicePlay({text:clean,el:el||null,kind:'tap'});
  }else{
@@ -4545,6 +4688,7 @@ function voiceToggle(){
   VOICE_Q.items=[];VOICE_Q.playing=null;VOICE_Q.tapSpeaking=false;
   if('speechSynthesis' in window)try{window.speechSynthesis.cancel()}catch(e){}}
  var vb=$('voiceBtn');if(vb)vb.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
+ voiceReadyStatus();
  return X.voiceOn}
 /* UI toggle speaks its own confirmation; programmatic voiceToggle() stays
    silent so harnesses and internal callers never get a surprise utterance. */
@@ -4558,6 +4702,11 @@ function voiceToggleUI(){
  voiceToggle();
  speak('Voice on. Everything speaks when you tap it.',null,'tap');
  return true}
+/* Deck voice switch: visible without hunting SUITE, one reversible tap.
+   data-self-speak keeps the bubble listener from talking over it. */
+(function(){var b=$('ocDeckVoice');
+ if(b&&!b._ocVoiceBound){b._ocVoiceBound=true;b.onclick=function(){return voiceToggleUI()}}
+ voiceReadyStatus()})();
 /* ── [TAP & TALK EXTENSION — SPEAK-FIRST + EVERYTHING SPEAKS — Dec 12, 2026.
    User taps: "Both — everything speaks" and "Fix speak-first before 3.10."
    Audit: ~/workspace/wardroom3-tappable-audit.md. The old delegated listener
@@ -20424,13 +20573,7 @@ function bpMovementMarkers(){return {ships:bpFlightMarkers(),convoys:bpConvoyMar
  planets:SHIM_PLANETS.reduce(function(x,p){return x.concat(bpPlanetAgentMarkers(p.id))},[]).slice(0,24),
  natives:(typeof lcNativeMarkers==='function'?SHIM_PLANETS.reduce(function(x,p){return x.concat(lcNativeMarkers(p.id))},[]).slice(0,32):[]),reducedMotion:bpReducedMotion(),limit:'Recorded flights and assignments only. Idle dots are ambient, never job progress.'}}
 function drawAgentMovement(g,cx,cy,s0,z){var m=bpMovementMarkers();
- m.ships.forEach(function(f){var x=cx+f.x*s0*z+MAP.px,y=cy+f.y*s0*z+MAP.py;
-  var ax=cx+f.route.from.x*s0*z+MAP.px,ay=cy+f.route.from.y*s0*z+MAP.py;
-  g.strokeStyle='rgba(255,217,138,.75)';g.beginPath();g.moveTo(ax,ay);g.lineTo(x,y);g.stroke();
-  f.agents.slice(0,4).forEach(function(name,i){g.fillStyle=i?'#ffd98a':'#ffffff';
-   g.beginPath();g.arc(x+(i-1.5)*6,y+7,3,0,7);g.fill()});
-  g.fillStyle='#ffffff';g.font='8px monospace';g.textAlign='center';
-  g.fillText(f.label+' · '+Math.round(f.progress*100)+'%',x,y+20)});
+ /* ships are drawn once by smDrawFlight; this overlay keeps people, escalation, convoys and Echo. */
  m.planets.forEach(function(a){if(!a.present)return;var x=cx+a.x*s0*z+MAP.px,y=cy+a.y*s0*z+MAP.py;
   g.fillStyle='#ffd98a';g.beginPath();g.arc(x,y,3.5,0,7);g.fill();
   g.fillStyle='#ffe9b8';g.font='7px monospace';g.textAlign='center';g.fillText(a.agent,x,y-6)});(m.escalation||[]).forEach(function(j){var x=cx+j.x*s0*z+MAP.px,y=cy+j.y*s0*z+MAP.py;
@@ -24871,7 +25014,9 @@ function deckBoundsSpeech(){
 function deckSpeech(which){
  var m=deckMode();
  if(which==='next'){
+  deckRunSet('checking',"Stage 1 — Checking what's next",10000);
   var b=composeBriefing();
+  DECK_RUN.phase=null;
   return "What's next. "+b.speech+' The confirming tap only opens the Morning Page '+
    'in Suite Roster plus. It does not run that action, approve anything, or spend anything.'}
  DECK_SEEN[which]=deckSignature();
@@ -24896,6 +25041,107 @@ function deckSpeech(which){
   return 'Pause. Work is already '+m+', so there is nothing to pause. '+
    'The confirming tap changes nothing. The kill switch stays in the full Ops plus panel.'}
  return DECK_LIMIT}
+/* LIVE RUN INDICATION — Dec 13, 2026. User: "give me some three dots
+   letting me know it's still running... running stage one now a little
+   indicator bar, running stage two now." Truth rules: animation only for
+   real checking/speaking/running (the simulation tick dot is separate and
+   only while visible); OFF, PAUSED and HIDDEN never animate fake progress.
+   A determinate bar needs a real numerator and denominator — speech
+   chunks, Heartbeat cadence time, recorded job steps, or a crew flight.
+   Everything else is a labeled indeterminate bar or no bar, never a
+   percent. Stages map only to inspected recorded states: Heartbeat
+   orders/cadence/ledger, production ticket states, JOB_STEPS, flights. */
+var DECK_RUN={phase:null,label:'',at:0,until:0};
+function deckRunSet(phase,label,ms){
+ DECK_RUN={phase:phase,label:label||'',at:Date.now(),until:Date.now()+(ms||12000)};
+ try{deckRunRefresh()}catch(e){}return DECK_RUN}
+function deckRunStage(t){
+ var map={approved_job:[1,'Job approved'],awaiting_content:[2,'Waiting for recorded inputs'],
+  awaiting_files:[2,'Waiting for recorded files'],awaiting_rights:[2,'Waiting for rights'],
+  awaiting_tool:[2,'Crew en route or waiting for the tool'],making:[3,'Making'],
+  awaiting_test:[4,'Testing'],repair:[4,'Repair, then test again'],
+  ready_for_review:[5,'Ready for your review'],tested_draft:[5,'On the tested-draft shelf'],
+  blocked:[0,'Blocked'],blocked_relic:[0,'Blocked'],paused:[0,'Paused']};
+ return map[t.state]||[0,String(t.state||'unknown').replace(/_/g,' ')]}
+function deckRunModel(now){
+ now=now||Date.now();var s=uhState(),m=deckMode();
+ var ledger=(s.ledger||[]).slice(-1)[0]||null;
+ var meta='Simulation tick '+tickNow()+(document.hidden?' (hidden, paused)':' (alive)')+
+  ' · Last work: '+(ledger?('tick '+ledger.tick+' — '+String(ledger.summary).slice(0,90)):'none recorded');
+ var nextDue=(m==='running'&&s.lastAt!=null&&s.orders)?
+  s.lastAt+s.orders.cadenceMinutes*60000:null;
+ if(nextDue)meta+=' · Next Heartbeat '+(nextDue<=now?'due now':
+  'in '+Math.floor((nextDue-now)/60000)+'m '+String(Math.floor((nextDue-now)%60000/1000)).padStart(2,'0')+'s');
+ function out(state,stage,bar,animate){
+  return {state:state,stage:stage,bar:bar||null,animate:!!animate&&!document.hidden,
+   simAlive:!document.hidden,meta:meta,mode:m,nextDue:nextDue,
+   speech:state+'. '+stage+'. '+meta+'. '+
+    (bar&&bar.kind==='determinate'?bar.label+'.':bar?'Working, no honest percent exists for this step.':'')}}
+ if(document.hidden)return out('HIDDEN — PAUSED','Orbital is hidden. Nothing runs or is claimed while hidden.',null,false);
+ var playing=VOICE_Q.playing;
+ if(playing&&playing.kind==='tap'&&playing.chunks){
+  var cur=Math.min(playing.chunks.length,playing.chunkIndex+1);
+  return out('SPEAKING','Stage: speaking the exact words',
+   {kind:'determinate',value:cur,total:playing.chunks.length,
+    label:'Speech part '+cur+' of '+playing.chunks.length},true)}
+ if(DECK_RUN.phase==='checking'&&now<DECK_RUN.until)
+  return out('CHECKING',DECK_RUN.label,{kind:'indeterminate',label:'Checking recorded state'},true);
+ var armed=CONFIRM_ARM.key&&now<CONFIRM_ARM.until?
+  ({'stable|ocDeckNext':"WHAT'S NEXT",'stable|ocDeckStart':'START WORK',
+    'stable|ocDeckBeat':'HEARTBEAT NOW','stable|ocDeckPause':'PAUSE'})[CONFIRM_ARM.key]:null;
+ if(armed)return out('WAITING FOR YOU','Explained. Waiting for your confirming tap on '+armed+'. Nothing has run yet.',null,false);
+ if(DECK_RUN.phase&&now<DECK_RUN.until){
+  if(DECK_RUN.phase==='blocked')return out('BLOCKED',DECK_RUN.label,null,false);
+  if(DECK_RUN.phase==='done')return out('DONE',DECK_RUN.label,null,false)}
+ if(m==='off')return out('OFF','Autonomous work is off. Start Work begins it. The simulation tick below is separate.',null,false);
+ if(m==='killed')return out('OFF — KILL SWITCH','Standing orders were cleared. Start Work asks for fresh approval.',null,false);
+ if(m==='paused')return out('PAUSED','Autonomous work is paused. Nothing new will start. Start Work resumes.',null,false);
+ var active=productionActive();
+ var blocked=active.filter(function(t){return t.state==='blocked'||t.state==='paused'})[0];
+ var t=active.filter(function(x){return x.state!=='blocked'&&x.state!=='paused'})[0]||blocked;
+ if(t){
+  var st=deckRunStage(t),name=t.id+((t.heartbeat&&t.heartbeat.title)?' '+t.heartbeat.title:'');
+  if(!st[0])return out('BLOCKED',name+' — '+st[1]+((t.blockers||[]).length?': '+t.blockers.join('; ').slice(0,140):''),null,false);
+  var bar=null,steps=JOB_STEPS[t.recipeId],inst=X.factory.steps&&X.factory.steps[t.id];
+  var flight=(OC.state.flights||[]).filter(function(f){return f.factoryTicketId===t.id})[0];
+  if(flight)bar={kind:'determinate',value:Math.round((flight.progress||0)*100),total:100,
+   label:'Crew flight '+Math.round((flight.progress||0)*100)+' percent recorded'};
+  else if(steps&&inst){
+   var idx=steps.map(function(x){return x.stepId}).indexOf(inst.stepId);
+   if(idx>=0)bar={kind:'determinate',value:idx,total:steps.length,
+    label:'Recorded step '+(idx+1)+' of '+steps.length+', '+idx+' finished'}}
+  if(!bar)bar={kind:'indeterminate',label:'Recorded job state, no honest percent'};
+  return out('RUNNING','Stage '+st[0]+' — '+st[1]+' · '+name,bar,true)}
+ if(nextDue&&s.lastAt!=null){
+  var span=s.orders.cadenceMinutes*60000;
+  return out('RUNNING — WAITING','Stage 1 — Watching. No job is active; waiting for the next Heartbeat, client first.',
+   {kind:'determinate',value:Math.max(0,Math.min(span,now-s.lastAt)),total:span,
+    label:'Time to next Heartbeat, not job progress'},true)}
+ return out('RUNNING','Stage 1 — Watching recorded state, client first.',
+  {kind:'indeterminate',label:'Watching'},true)}
+var DECK_RUN_LAST='';
+function deckRunRefresh(now){
+ if(!DECK_RUN)return false;
+ var r;try{r=deckRunModel(now)}catch(e){return false}
+ var sig=JSON.stringify([r.state,r.stage,r.bar,r.meta,r.animate]);
+ if(sig===DECK_RUN_LAST)return false;DECK_RUN_LAST=sig;
+ /* Text, class and fill width only — buttons are never rebuilt, so an
+    armed tap, focus, scroll and speech survive every update. */
+ try{var box=$('ocRun'),st=$('ocRunState'),sg=$('ocRunStage'),
+   fill=$('ocRunFill'),track=$('ocRunBar'),meta=$('ocRunMeta'),lab=$('ocRunBarLabel');
+  if(box){box.className=(r.animate?'oc-running ':'')+
+    (/BLOCKED/.test(r.state)?'oc-blocked':/OFF|PAUSED|HIDDEN/.test(r.state)?'oc-still':'');
+   if(box.dataset)box.dataset.speak=r.speech;
+   if(box.setAttribute)box.setAttribute('aria-label',r.speech)}
+  if(st)st.textContent=r.state;
+  if(sg)sg.textContent=r.stage;
+  if(meta)meta.textContent=(r.simAlive?'● ':'○ ')+r.meta;
+  if(track&&track.style)track.style.display=r.bar?'block':'none';
+  if(fill){fill.className=r.bar&&r.bar.kind==='indeterminate'?'oc-indeterminate':'';
+   if(fill.style)fill.style.width=r.bar?(r.bar.kind==='determinate'?
+    Math.max(0,Math.min(100,r.bar.total?r.bar.value/r.bar.total*100:0))+'%':'34%'):'0%'}
+  if(lab)lab.textContent=r.bar?r.bar.label:''}catch(e){}
+ return true}
 function deckDone(r){
  var text=(r&&(r.text||r.result||r.reason))||'Nothing changed.';
  try{log(r&&r.ok?'sys':'flag','🎛️ '+scrubSensitive(text))}catch(e){}
@@ -24929,7 +25175,10 @@ function deckAct(which){
   if(m!=='running')return deckDone({ok:false,refused:true,
    reason:'Heartbeat Now refused: work is '+m+'. Use Start Work first. '+
     'No orders were approved and no job was started.'});
+  deckRunSet('checking','Stage 1 — Checking the Heartbeat: client slot, crew, tool, shelf',10000);
   var r=uhHeartbeat({force:true});
+  deckRunSet(r.ok?'done':'blocked',(r.ok?'Heartbeat recorded: ':'Heartbeat blocked or skipped: ')+
+   String(r.text||r.reason||'nothing is claimed').slice(0,160),20000);
   return deckDone(r.ok?r:{ok:false,reason:r.reason||'Heartbeat skipped. Nothing is claimed.'})}
  if(which==='pause'){
   if(m!=='running')return deckDone({ok:true,noOp:true,
@@ -24943,6 +25192,7 @@ function deckRefresh(force){
  var sig=s.text+'|'+deckSignature();
  /* Status text only, and only when it changed. Buttons are never rebuilt,
     so an armed speak-first tap, focus, scroll, forms and speech survive. */
+ try{deckRunRefresh()}catch(e){}
  if(!force&&sig===DECK_LAST)return false;
  DECK_LAST=sig;try{s=deckStatus()}catch(e){return false} /* full speech only on change */
  if(el.textContent!==s.text)el.textContent=s.text;
@@ -25193,6 +25443,164 @@ try{rtSample()}catch(e){} /* one honest opening sample, never backfilled */
 try{bindDeck()}catch(e){}
 
 
+/* ── [DYNAMIC SHIPS AND SHUTTLES — Dec 13, 2026. User: "I want more kind
+   of dynamic of the shuttles and ships moving. More indication." One
+   renderer for the main map and MAP+, recorded flights and registry only.
+   Red team: interpolation is DISPLAY between the last recorded tick and
+   the next one — clamped so it can never pass the next tick, arrive
+   early, or write progress; labels print recorded percent, ETA and fuel.
+   No flight means docked/idle indication, never an invented ship, cargo,
+   job or ambient motion claimed as work. Traffic-circle flow is not
+   spatial truth, so no fake lanes are painted on space; direction lives
+   on the real recorded route as chevrons. Caps keep a phone frame cheap;
+   reduced motion keeps shapes and words, drops pulses and interpolation.] ── */
+var SM_CFG={flights:24,labels:6,trail:7,chevrons:4,dockedIcons:3,cacheMs:1000,
+ limit:'Recorded flights and ship registry only. Display interpolation never writes progress, arrives early, or invents a flight, cargo, job or sale.'};
+var SM_CACHE={at:0,data:null};
+function smSnapshot(now){
+ now=now||Date.now();
+ if(SM_CACHE.data&&now-SM_CACHE.at<SM_CFG.cacheMs)return SM_CACHE.data;
+ var ships=[],clusters={};
+ try{ships=(typeof shipEnsureAll==='function'?shipEnsureAll():[]).slice()}catch(e){}
+ try{fleetLayers().clusters.forEach(function(c){clusters[c.planetId]=c})}catch(e){}
+ var flying={};(OC.state.flights||[]).forEach(function(f){if(f.shipId)flying[f.shipId]=1});
+ var docked=ships.filter(function(sh){return !flying[sh.id]&&
+  ['liquidated','retired','sold'].indexOf(sh.state)<0});
+ SM_CACHE={at:now,data:{ships:ships,clusters:clusters,
+  docked:docked.filter(function(x){return !!x.planetId}).length,
+  unknown:docked.filter(function(x){return !x.planetId}).length,
+  pods:docked.filter(function(x){return x.classId==='pod'&&x.planetId}).length}};
+ return SM_CACHE.data}
+function smVisualProgress(f,now){
+ var p=Math.max(0,Math.min(1,Number(f&&f.progress)||0));
+ if(typeof bpReducedMotion==='function'&&bpReducedMotion())return p;
+ var need=Math.max(1,Number(f&&f.needTicks)||1);
+ var frac=Math.max(0,Math.min(1,((now||Date.now())-(OC.lastTickAt||Date.now()))/1000));
+ return Math.min(1,Math.min(p+1/need,p+frac/need))}
+function smKind(f,snap){
+ var sh=f.shipId?((snap||smSnapshot()).ships.filter(function(x){return x.id===f.shipId})[0]):null;
+ var c=sh?sh.classId:null;
+ if(c==='pod')return {kind:'pod',label:'pod',size:.78,color:'#c9a7ff'};
+ if(c==='shuttle2'||c==='crew_shuttle')return {kind:'shuttle',label:'shuttle',size:.9,color:'#7df3ff'};
+ if(c==='escort'||f.escortOf)return {kind:'escort',label:'escort',size:1,color:'#22e58c'};
+ if(c==='hauler'||c==='video_carrier'||(f.cargo&&f.cargo.length)||f.factoryTransportId)
+  return {kind:'cargo',label:'cargo ship',size:1.22,color:'#ffb020'};
+ if(c==='commander')return {kind:'commander',label:'commander ship',size:1.3,color:'#ffd700'};
+ if(c)return {kind:'ship',label:'ship',size:1,color:'#00e5ff'};
+ return {kind:'ship',label:'ship, class not recorded',size:1,color:'#00e5ff'}}
+function smLabel(f,destName){
+ var p=Math.max(0,Math.min(1,Number(f.progress)||0));
+ var eta=Math.max(0,Math.ceil((1-p)*Math.max(1,Number(f.needTicks)||1)));
+ var fuel=f.agent&&f.agent.fuel!=null?' · ⛽'+Math.round(f.agent.fuel)+'%':'';
+ return (f.agent?f.agent.name:'SHIP')+' → '+(destName||WORLD_NAME(f.to))+
+  ' · '+Math.round(p*100)+'% · ETA '+eta+'t'+fuel}
+function smShipShape(g,kind,ui,color,now,reduced){
+ var u=ui*(kind.size||1);
+ if(!reduced){ /* engine flame, display only */
+  var fl=(10+4*Math.abs(Math.sin((now||0)/90)))*u;
+  g.fillStyle='rgba(255,150,40,.9)';g.beginPath();
+  g.moveTo(-8*u,0);g.lineTo(-8*u-fl,3.2*u);g.lineTo(-8*u-fl*.72,0);
+  g.lineTo(-8*u-fl,-3.2*u);g.closePath();g.fill();
+  g.fillStyle='rgba(255,230,160,.95)';g.beginPath();g.arc(-8*u,0,3*u,0,7);g.fill()}
+ g.fillStyle=color;g.strokeStyle='#e6f3ff';g.lineWidth=1.1*ui;
+ g.shadowColor=color;g.shadowBlur=9*ui;g.beginPath();
+ if(kind.kind==='pod'||kind.kind==='shuttle'){
+  g.moveTo(11*u,0);g.quadraticCurveTo(4*u,-6*u,-6*u,-5*u);
+  g.lineTo(-9*u,-8*u);g.lineTo(-7*u,0);g.lineTo(-9*u,8*u);g.lineTo(-6*u,5*u);
+  g.quadraticCurveTo(4*u,6*u,11*u,0)}
+ else if(kind.kind==='cargo'){
+  g.moveTo(13*u,0);g.lineTo(7*u,-5*u);g.lineTo(-4*u,-5*u);g.lineTo(-4*u,-8*u);
+  g.lineTo(-10*u,-8*u);g.lineTo(-10*u,8*u);g.lineTo(-4*u,8*u);g.lineTo(-4*u,5*u);
+  g.lineTo(7*u,5*u);g.closePath()}
+ else{
+  g.moveTo(14*u,0);g.lineTo(2*u,-4*u);g.lineTo(-5*u,-10*u);g.lineTo(-8*u,-4*u);
+  g.lineTo(-10*u,0);g.lineTo(-8*u,4*u);g.lineTo(-5*u,10*u);g.lineTo(2*u,4*u);g.closePath()}
+ g.fill();g.stroke();g.shadowBlur=0;
+ g.fillStyle='#06101f';g.beginPath();g.arc(4*u,0,2.6*u,0,7);g.fill();
+ if(kind.kind==='cargo'){g.strokeStyle='rgba(6,16,31,.8)';
+  [-1,3].forEach(function(x){g.beginPath();g.moveTo(x*u,-5*u);g.lineTo(x*u,5*u);g.stroke()})}}
+function smDrawFlight(g,f,point,opts){
+ opts=opts||{};var ui=opts.ui||1,now=opts.now||Date.now();
+ var reduced=typeof bpReducedMotion==='function'&&bpReducedMotion();
+ var snap=smSnapshot(now),kind=smKind(f,snap),t=smVisualProgress(f,now);
+ var hot=opts.selected&&(f.to===opts.selected||f.from===opts.selected);
+ var a=point(0),b=point(1),pos=point(t);
+ function path(from,to,steps){g.beginPath();
+  for(var i=0;i<=steps;i++){var q=point(from+(to-from)*i/steps);
+   if(i)g.lineTo(q.x,q.y);else g.moveTo(q.x,q.y)}}
+ /* remaining route dashed, traveled route solid */
+ g.lineWidth=(hot?2.4:1.6)*ui;g.strokeStyle=hot?'rgba(255,215,0,.75)':'rgba(0,229,255,.38)';
+ if(g.setLineDash)g.setLineDash([6*ui,6*ui]);path(t,1,18);g.stroke();
+ if(g.setLineDash)g.setLineDash([]);
+ g.strokeStyle=hot?'rgba(255,215,0,.95)':'rgba(0,229,255,.85)';path(0,t,18);g.stroke();
+ /* direction chevrons on the recorded route */
+ g.strokeStyle='#bfeeff';g.lineWidth=1.6*ui;
+ for(var ci=1;ci<=SM_CFG.chevrons;ci++){var ct=ci/(SM_CFG.chevrons+1);
+  if(Math.abs(ct-t)<.045)continue;
+  var c=point(ct),n=point(Math.min(1,ct+.012)),ang=Math.atan2(n.y-c.y,n.x-c.x);
+  g.save();g.translate(c.x,c.y);g.rotate(ang);g.beginPath();
+  g.moveTo(-3*ui,-5*ui);g.lineTo(4*ui,0);g.lineTo(-3*ui,5*ui);g.stroke();g.restore()}
+ if(!reduced&&t<1){ /* one direction pulse, indication only */
+  var pt=t+((now/1400)%1)*(1-t),pp=point(pt);
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(pp.x,pp.y,2.4*ui,0,7);g.fill()}
+ /* departure ring and arrival target */
+ g.strokeStyle='rgba(159,216,255,.9)';g.lineWidth=1.5*ui;
+ g.beginPath();g.arc(a.x,a.y,10*ui,0,7);g.stroke();
+ var pulse=reduced?0:4*ui*Math.abs(Math.sin(now/350));
+ g.strokeStyle=hot?'#ffd700':'#22e58c';
+ g.beginPath();g.arc(b.x,b.y,11*ui+pulse,0,7);g.stroke();
+ g.beginPath();g.arc(b.x,b.y,5*ui,0,7);g.stroke();
+ g.beginPath();g.moveTo(b.x-16*ui,b.y);g.lineTo(b.x-8*ui,b.y);
+ g.moveTo(b.x+8*ui,b.y);g.lineTo(b.x+16*ui,b.y);
+ g.moveTo(b.x,b.y-16*ui);g.lineTo(b.x,b.y-8*ui);
+ g.moveTo(b.x,b.y+8*ui);g.lineTo(b.x,b.y+16*ui);g.stroke();
+ /* fading trail behind the ship */
+ for(var i=SM_CFG.trail;i>=1;i--){var tt=Math.max(0,t-i*.018);if(tt>=t)continue;
+  var q=point(tt);g.fillStyle='rgba(0,229,255,'+(.10+.09*(SM_CFG.trail-i+1))+')';
+  g.beginPath();g.arc(q.x,q.y,(1.4+ (SM_CFG.trail-i)*.35)*ui,0,7);g.fill()}
+ var ahead=point(Math.min(1,t+.012)),behind=point(Math.max(0,t-.012));
+ var angle=Math.atan2(ahead.y-behind.y,ahead.x-behind.x);
+ if(hot){g.strokeStyle='#ffd700';g.lineWidth=2*ui;
+  g.beginPath();g.arc(pos.x,pos.y,19*ui,0,7);g.stroke()}
+ g.save();g.translate(pos.x,pos.y);g.rotate(angle);
+ smShipShape(g,kind,ui,hot?'#ffd700':kind.color,now,reduced);g.restore();
+ var label=null;
+ if((opts.index||0)<(opts.labelCap||SM_CFG.labels)||hot){
+  label=smLabel(f,opts.destName);
+  g.font='bold '+(10*ui)+'px monospace';g.textAlign='center';
+  var w=0;try{w=g.measureText(label).width||0}catch(e){}
+  if(w){g.fillStyle='rgba(5,10,20,.86)';
+   g.fillRect(pos.x-w/2-5*ui,pos.y-34*ui,w+10*ui,16*ui)}
+  g.fillStyle='#e6f3ff';g.fillText(label,pos.x,pos.y-22*ui)}
+ return {x:pos.x,y:pos.y,t:t,kind:kind.kind,label:label,recorded:f.progress||0}}
+function smDrawDocked(g,pid,pos,opts){
+ opts=opts||{};var ui=opts.ui||1,snap=smSnapshot(opts.now),c=snap.clusters[pid];
+ if(!c)return 0;
+ var n=(c.ships||0)+(c.pods||0);if(!n)return 0;
+ for(var i=0;i<Math.min(SM_CFG.dockedIcons,n);i++){
+  var ang=-2.4+i*.55,x=pos.x+Math.cos(ang)*24*ui,y=pos.y+Math.sin(ang)*18*ui;
+  g.save();g.translate(x,y);g.rotate(ang+Math.PI/2);
+  smShipShape(g,{kind:i<(c.pods||0)?'pod':'ship',size:.55},ui,'#9fd8ff',0,true);
+  g.restore()}
+ g.font='bold '+(9*ui)+'px monospace';g.textAlign='center';
+ g.fillStyle='rgba(5,10,20,.88)';g.fillRect(pos.x+12*ui,pos.y-30*ui,52*ui,14*ui);
+ g.fillStyle='#9fd8ff';g.fillText('⚓ '+n+' DOCKED',pos.x+38*ui,pos.y-19*ui);
+ return n}
+function smBannerText(now){
+ var snap=smSnapshot(now),fl=(OC.state.flights||[]).length;
+ return fl?('🚀 '+fl+' SHIP'+(fl===1?'':'S')+' FLYING · ⚓ '+snap.docked+' DOCKED'):
+  ('⚓ NO SHIPS FLYING · '+snap.docked+' DOCKED RECORDED'+
+   (snap.unknown?' · '+snap.unknown+' BERTH UNKNOWN':'')+' · NOTHING INVENTED')}
+function smDrawBanner(g,w,h,opts){
+ opts=opts||{};var ui=opts.ui||1,text=smBannerText(opts.now);
+ g.font='bold '+(11*ui)+'px monospace';g.textAlign='left';
+ var tw=0;try{tw=g.measureText(text).width||0}catch(e){}
+ g.fillStyle='rgba(5,10,20,.88)';
+ g.fillRect(8*ui,(opts.top||8)*ui,Math.min(w-16*ui,(tw||260*ui)+16*ui),24*ui);
+ g.strokeStyle='#00e5ff';g.lineWidth=1*ui;
+ g.strokeRect(8*ui,(opts.top||8)*ui,Math.min(w-16*ui,(tw||260*ui)+16*ui),24*ui);
+ g.fillStyle='#bfeeff';g.fillText(text,16*ui,((opts.top||8)+16)*ui);return text}
+
 window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:ARCHIVE,
  vault:{setup:vaultSetup,unlock:vaultUnlock,lock:vaultLock,state:vaultState,attempt:vaultAuthUI,busy:function(){return VAULT_BUSY||VAULT_AUTH_BUSY},addCred:addCred,addLogin:addLogin,delCred:delCred,hasCred:hasCred,html:vaultHTML},
  feed:{state:function(){return {mode:FEED_VIEW.mode,resumeMode:FEED_VIEW.resumeMode,waiting:feedWaiting(),snapshotLength:FEED_VIEW.snapshot?FEED_VIEW.snapshot.length:null,frozenTick:FEED_VIEW.frozenTick,nextBatchAt:FEED_VIEW.nextBatchAt,notice:FEED_VIEW.notice,slowMs:FEED_SLOW_MS}},action:feedAction,visible:function(){return feedVisible().slice()},waiting:feedWaiting,tick:feedSpeedTick,renderMain:feedRenderMain,status:feedStatusText,controlsHTML:feedControlsHTML},
@@ -25244,10 +25652,11 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
  trade:tradeResource,products:{generateSync:generateDualProductSync,ring:ringAutoProduce,generate:generateDualProduct},
  rp:RP,/* Resident Point state — exposed so the comms bus (and later Radio/Storms) can read the spike window */
  ingest:{socketFor:socketFor,setSocket:setSocket,now:ingestNow,scrapeNow:scrapeNow,syncRobot:syncRobotBatch,availableOrder:availableSocketOrder,station:ingestStation,tick:ingestTick,order:socketOrder,status:ingestStatus,fetch:ingestFetch,robotStale:robotStale,leastUsed:leastUsedSocket,relayUrl:function(){return X.relayUrl},setRelayUrl:function(u){X.relayUrl=String(u==null?'':u).trim();saveRelayUrl();return X.relayUrl}},
- voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,toggleUI:voiceToggleUI,fallback:VOICE_FALLBACK,timeoutMs:voiceTimeoutMs,done:voiceDone,on:function(){return X.voiceOn},buttonText:buttonDescribe,fieldLabel:fieldLabel,tabSpeech:SUITE_TAB_SPEECH,confirm:{state:function(){return CONFIRM_ARM},key:confirmKey,clear:clearArm,capture:tapCapture,bubble:tapBubble},shipHit:shipHit7,mapHit:mapHit},
+ voice:{speak:speak,tap:speakTap,radio:speakRadio,queue:function(){return VOICE_Q},textFor:speakTextFor,describe:DESCRIBE,overrides:VOICE_OVERRIDES,toggle:voiceToggle,toggleUI:voiceToggleUI,fallback:VOICE_FALLBACK,timeoutMs:voiceTimeoutMs,done:voiceDone,chunks:voiceChunks,status:voiceStatus,pick:voicePick,on:function(){return X.voiceOn},buttonText:buttonDescribe,fieldLabel:fieldLabel,tabSpeech:SUITE_TAB_SPEECH,confirm:{state:function(){return CONFIRM_ARM},key:confirmKey,clear:clearArm,capture:tapCapture,bubble:tapBubble},shipHit:shipHit7,mapHit:mapHit},
  acelink:{sitrep:buildSitrep,json:sitrepJSON,text:sitrepText,share:shareSitrep,hear:hearSitrep,inbox:function(){return X.inbox},import:importPouchDirective,approve:approvePouch,deny:denyPouch,validate:validatePouchDirective,tick:aceLinkTick,log:function(){return X.shipLog}},
  personas:{of:personaFor,base:personaBaseOf,admin:adminPersona,worker:workerPersona,native:nativeWorkerPersona,flavor:PERSONA_FLAVOR,dual:DUAL_SECONDARY,tag:personaTag},
  craft:{for:craftFor,product:craftProductFor,specialist:craftSpecialist,natives:craftNatives,materials:craftMaterialsFor,generate:generateCraftProduct,table:function(){return PLANET_CRAFT},catalog:function(){return DUAL_PRODUCTS},chapters:buildEbookChapters,materialsFor:function(id){return PRODUCT_MATERIALS[id]||[]}},
+ shipMotion:{config:function(){return Object.assign({},SM_CFG)},visualProgress:smVisualProgress,kind:smKind,label:smLabel,flight:smDrawFlight,docked:smDrawDocked,banner:smDrawBanner,bannerText:smBannerText,snapshot:smSnapshot},
  map:{layout:mapLayout,detail:mapZoomDetail,tick:mapDevTick,tier:capitalTier,zoom:function(){return MAP.zoom},setZoom:function(z){MAP.zoom=z},html:planetMapHTML,draw:function(){var c=$('map7');if(c)drawMap7(c)}},
  gov:{of:govOf,table:function(){return GOVERNMENTS},defaults:function(){return GOV_DEFAULT},cycle:GOV_CYCLE,flip:orderGovFlip,tick:govTick,popTick:nativePopTick,generate:generateNatives,call:callWorkers,prodMult:govProdMult,tradeMult:govTradeMult,trainCost:govTrainCost,tributeCost:govTributeCost,stability:govStability,threshold:govFlipThreshold,growth:govGrowthGain,findChance:artifactChance,regen:regenPlanetRes,train:trainNatives,tribute:offerTribute,html:govHTML,state:function(pid){return govState(pid)}},
  naming:{of:nameAgent,isNameless:isNameless,taken:nameTaken,generate:generateName,propose:namingPropose,theme:nameThemeOf,words:function(){return NAME_THEMES},tick:nameTick,onDeed:namingOnDeed,onSharedWork:nameSharedWork,registry:nameRegistry,display:displayName},
@@ -25364,7 +25773,7 @@ window.OC7={X:X,TOOLS_RACK:TOOLS_RACK,PLATFORMS:PLATFORMS,SUITE:SUITE,ARCHIVE:AR
     loomMaintain:lcLoomMaintain,loomNodes:lcLoomNodes,loomSyncPacket:lcLoomSyncPacket,
     loomBrainPacket:lcLoomBrainPacket,loomAskBrain:lcLoomAskBrain,loomHTML:lcLoomHTML}},
  deck:{mode:deckMode,status:deckStatus,speech:deckSpeech,act:deckAct,refresh:deckRefresh,
-  bind:bindDeck,limit:DECK_LIMIT},
+  bind:bindDeck,limit:DECK_LIMIT,runModel:deckRunModel,runRefresh:deckRunRefresh,runSet:deckRunSet},
  rateTotal:{config:RT_CFG,series:rtSeries,analyze:rtAnalyze,all:rtAll,sample:rtSample,
   collect:rtCollect,state:rtState,line:rtLine,speech:rtSpeech,html:rtHTML},
  spine:{tick:spineTick,html:spineHTML,delta:function(){return X.spine.delta}}};
