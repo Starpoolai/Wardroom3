@@ -1,13 +1,13 @@
-# Ace follow-up packet — run 7
+# Ace follow-up packet — run 8
 
 GitHub woke it. Ace goes right after.
 
-Made: OCF-5818B0CA, OCF-AE918940, OCF-C7C7ADFF · Failures: 0 · Peer lessons: 3 · Ace-role trainee: LEDGER · LLM used: False
+Made: OCF-51673846, OCF-9D92EF67, OCF-494970FD · Failures: 0 · Peer lessons: 3 · Ace-role trainee: MUSE-9 · LLM used: False
 
 ## Lessons
-- journey_log passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
-- depth_map_sheet passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
-- expedition_checklist passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
+- provenance_passport passed hashes/sections at 79 capped; 7 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- hash_ledger passed hashes/sections at 79 capped; 7 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- scenario_pack passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
 
 ## Ace brings next
 - real recorded data for planets with none

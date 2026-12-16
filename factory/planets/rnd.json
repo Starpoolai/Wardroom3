@@ -6,46 +6,40 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 7,
+  "run": 8,
   "status": "working",
   "blocked": null,
-  "recordedTopics": 0,
+  "recordedTopics": 2,
   "warehouseDrafts": 2,
   "output": {
     "experiment": {
-      "id": "EXP-0007",
-      "hypothesis": "at least half the planets have recorded data to build from",
+      "id": "EXP-0008",
+      "hypothesis": "every warehouse draft clears depth and limits sections",
       "measurement": {
-        "planetsWithData": 5,
-        "of": 17,
-        "which": [
-          "assay",
-          "command",
-          "patternry",
-          "printforge",
-          "social"
-        ]
+        "checked": 24,
+        "passed": 24,
+        "minChars": 1218
       },
-      "result": "failed: most planets are spec-only",
-      "verdict": "kill the assumption; Ace brings real data"
+      "result": "held",
+      "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-73AF21F3",
-      "planet": "assay",
-      "planetName": "The Assay",
-      "name": "Provenance Log Kit",
-      "fromDesign": "hash_ledger",
-      "angle": "provenance",
+      "id": "NPD-E3CF93D6",
+      "planet": "almanac",
+      "planetName": "The Almanac",
+      "name": "Noaa Monthly Forecast Verification Log Kit",
+      "fromDesign": "forecast_seal_log",
+      "angle": "NOAA monthly forecast verification",
       "refs": [
         {
-          "topic": "provenance",
-          "title": "Provenance",
-          "url": "https://en.wikipedia.org/wiki/Provenance"
+          "topic": "NOAA monthly forecast verification",
+          "title": "Monthly Alaska Verification",
+          "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
         },
         {
-          "topic": "audit trail",
-          "title": "Audit trail",
-          "url": "https://en.wikipedia.org/wiki/Audit_trail"
+          "topic": "NOAA seasonal forecast verification Heidke skill score",
+          "title": "Seasonal Verification Part 2: Electric Boogaloo",
+          "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
         }
       ],
       "group": {
@@ -68,12 +62,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 7,
-      "specHash": "04c538726a9191df93d686bab06c2e122e8cae22b31daaee5428b4946461600b"
+      "run": 8,
+      "specHash": "ae0b5cc4d5ea2f285139918286d1b56af89609c68f99c2c2fea31db5dc635e26"
     },
-    "advancedToPrototype": "NPD-590CC028",
+    "advancedToPrototype": "NPD-73AF21F3",
     "pipeline": {
-      "prototype_draft": 2,
+      "prototype_draft": 3,
       "spec_ready": 1
     },
     "graniteSeat": {

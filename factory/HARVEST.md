@@ -23,3 +23,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-5818B0CA · farreach · Journey Log — A Solo Owner Edition · ROUTE-1 → STAGE-1 79/100 capped
 - OCF-AE918940 · hollow · Fictional Depth Map Sheet — A Solo Owner Edition · VANTA → STAGE-1 79/100 capped
 - OCF-C7C7ADFF · hollow · Fictional Expedition Checklist — A Solo Owner Edition · SCRIBE-1 → STAGE-1 79/100 capped
+- OCF-51673846 · assay · Provenance Passport — A Solo Owner Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-9D92EF67 · assay · Hash Ledger — A Solo Owner Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-494970FD · proving · Agent Scenario Test Pack — A Solo Owner Edition · STAGE-1 → SEAL-1 79/100 capped
