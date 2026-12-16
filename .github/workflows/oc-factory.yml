@@ -1,0 +1,80 @@
+# OC scheduled factory — wake, make a few checked drafts, debrief, train, save, sleep.
+# Bounded real work only: max 3 drafts/run, warehouse cap in the runner,
+# no idle looping, no secrets/private data. Drafts capped 79/100, never buyer-ready here.
+# Tiny LLM: MANUAL OPT-IN ONLY (use_llm). The open Granite model is downloaded
+# to the runner cache, hash-verified, advisory only, and NEVER committed.
+# Scheduled runs stay deterministic. Echo audits each run; Iceman freezes
+# only the job/planet/agent/lane at fault, whole factory only if systemic.
+# Scheduled runs can never unfreeze. Public repo: no private data in prompts.
+name: OC scheduled factory
+
+on:
+  schedule:
+    - cron: '17 * * * *' # hourly, off the top of the hour (UTC)
+  workflow_dispatch:
+    inputs:
+      use_llm:
+        description: "Runner-local tiny Granite advisory (never committed)"
+        type: boolean
+        default: false
+      unfreeze:
+        description: "Manual only, owner: scope:target to unfreeze after a clean Echo audit"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oc-factory
+  cancel-in-progress: false
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache runner-local tiny LLM (manual opt-in)
+        if: ${{ inputs.use_llm }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/oc-llm
+          key: oc-llm-granite-4.0-350m-q4km-llama-b12994
+      - name: Download and hash-verify tiny LLM (manual opt-in, never committed)
+        if: ${{ inputs.use_llm }}
+        run: |
+          set -euo pipefail
+          D="$HOME/.cache/oc-llm"; mkdir -p "$D"
+          [ -f "$D/granite.gguf" ] || curl -fsSL --max-time 300 -o "$D/granite.gguf" \
+            https://huggingface.co/ibm-granite/granite-4.0-350m-GGUF/resolve/main/granite-4.0-350m-Q4_K_M.gguf
+          [ -f "$D/llama.tar.gz" ] || curl -fsSL --max-time 120 -o "$D/llama.tar.gz" \
+            https://github.com/ggml-org/llama.cpp/releases/download/b12994/llama-b12994-bin-ubuntu-x64.tar.gz
+          echo "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52  $D/granite.gguf" | sha256sum -c -
+          echo "ea00e343f1c68645d38dd42198cecb8139bc48c4c37f4156205cb87ab468b9fb  $D/llama.tar.gz" | sha256sum -c -
+          [ -x "$D/llama-b12994/llama-cli" ] || tar xzf "$D/llama.tar.gz" -C "$D"
+          echo "OC_LLM_CLI=$D/llama-b12994/llama-cli" >> "$GITHUB_ENV"
+          echo "OC_LLM_MODEL=$D/granite.gguf" >> "$GITHUB_ENV"
+      - name: Wake, make checked drafts, debrief and train
+        env:
+          OC_UNFREEZE: ${{ inputs.unfreeze }}
+        run: |
+          if [ -n "$OC_UNFREEZE" ]; then
+            python3 factory/run_factory.py --unfreeze "$OC_UNFREEZE" --by owner --reason "manual workflow dispatch"
+          else
+            python3 factory/run_factory.py --max 3
+          fi
+      - name: Save state, warehouse and Ace packet back to the repo
+        run: |
+          git config user.name "oc-factory[bot]"
+          git config user.email "oc-factory@users.noreply.github.com"
+          git add factory/
+          if git diff --cached --quiet; then
+            echo "No changes this run."
+            exit 0
+          fi
+          git commit -m "OC factory: checked drafts, debrief, training [skip ci]"
+          git push
