@@ -1,0 +1,173 @@
+{
+  "sku": "OCF-1DED9D11",
+  "combo": "scenario_pack|a busy dispatcher",
+  "title": "Agent Scenario Test Pack \u2014 A Busy Dispatcher Edition",
+  "planet": "proving",
+  "design": "scenario_pack",
+  "maker": "STAGE-1",
+  "checker": "SEAL-1",
+  "locals": "locals:proving",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "2a47e5bba2e121cf1301c441cb5ed2c6de8dcf167248bd6600cd2a2bd175ec37",
+    "goods.html": "78eea5456b5e8036007ef25801738eaf1d756a0b65668b8bcb2ebcd6dbe13284",
+    "blank.csv": "08f9b43293e227c66bf8b48573059fae8b8f9840958a820c8da4f51e1ec0e9bb",
+    "goods.ai.json": "7caf2405e851f2731d2f6aed2d2b6f4476341c7b6acfffa1455642fffc226ba9"
+  },
+  "run": 17,
+  "location": {
+    "recordHash": "c17beae5e05f332bd4012f21afc669497bfaba41371c17f07b58b4c86f8fda1a",
+    "file": "location.json",
+    "events": 4,
+    "transitions": 3
+  },
+  "tradeNext": {
+    "sku": "OCF-1DED9D11",
+    "from": "proving",
+    "to": "command",
+    "team": "Trust Desk Core",
+    "cargo": "checked draft + manifest + hashes",
+    "nextJob": "cue owners, handoffs, decisions; stop work with no owner/next step",
+    "orbitals": "internal receipt only, no dollars, no sale"
+  },
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "17:OCF-1DED9D11",
+    "seedHash": "230aa6d4",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Porter",
+      "level": "Beginner"
+    },
+    "skin": "Pilot",
+    "tone": "Critical",
+    "voice": "Deep",
+    "temperature": 37,
+    "task": "produce checked drafts",
+    "tools": [
+      "route chart",
+      "manifest",
+      "radio"
+    ],
+    "planet": "proving",
+    "lane": "scenario_pack",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "proving specialty factory",
+        "lane": "scenario_pack",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "NIST combinatorial testing for software",
+          "introduction to combinatorial testing"
+        ],
+        "publicFound": [
+          {
+            "title": "Combinatorial testing for software: An adaptation of design of experiments",
+            "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=910783"
+          },
+          {
+            "title": "Introduction to Combinatorial Testing",
+            "url": "https://doczz.net/doc/7895104/introduction-to-combinatorial-testing"
+          }
+        ],
+        "receipt": {
+          "recorded": 2,
+          "public": 2,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "nist": [
+            0
+          ],
+          "combinatorial": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "testing": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "software": [
+            0,
+            2
+          ],
+          "introduction": [
+            1,
+            3
+          ],
+          "adaptation": [
+            2
+          ],
+          "design": [
+            2
+          ],
+          "experiments": [
+            2
+          ]
+        },
+        "cues": {
+          "persona": "Porter Beginner, Pilot, Critical",
+          "timing": "check first, move exact",
+          "trails": "2 recorded topics on proving trails",
+          "tools": [
+            "route chart",
+            "manifest",
+            "radio"
+          ]
+        },
+        "receipt": {
+          "indexed": 4,
+          "terms": 8
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "linear_algebra",
+        "name": "Linear Algebra",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "geometry",
+        "name": "Geometry and Topology",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}

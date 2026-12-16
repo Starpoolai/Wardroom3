@@ -70,3 +70,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-1C9F553D · social · Voice-First Shop Intake Kit · AEO-1 → SEAL-1 79/100 capped
 - OCF-59401286 · m2m · Local AI Memory Index Kit · CIPHER-X → STAGE-1 79/100 capped
 - OCF-025F077B · farreach · Color-Shape Routing Board · NOVA-7 → STAGE-1 79/100 capped
+- OCF-D75DC5F9 · m2m · Intake Form and JSON Kit — A Busy Dispatcher Edition · CIPHER-X → STAGE-1 79/100 capped
+- OCF-C4CBA93C · m2m · Helper Rules Template — A Busy Dispatcher Edition · CIPHER-X → GUARD-1 79/100 capped
+- OCF-1DED9D11 · proving · Agent Scenario Test Pack — A Busy Dispatcher Edition · STAGE-1 → SEAL-1 79/100 capped
