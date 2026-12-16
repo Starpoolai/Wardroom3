@@ -1,0 +1,46 @@
+name: OC bootstrap 7 (one time)
+on:
+  push:
+    branches: [main]
+    paths: ["oc-push-a3423c0.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oc-bootstrap7
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Verify base and unpack
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,subprocess,sys,zipfile
+          ZIP="oc-push-a3423c0.zip"; EXPECTED="7e2d1f5045a070358b2c2139a2f2401b45f1614a18ef57c3cf7d93d2ecd95877"; N=266
+          BASE="3b6b75e6cf75acf5a49e059f3bbae40f9a1c5613"
+          changed=subprocess.check_output(["git","diff","--name-only",BASE,"HEAD"],text=True).splitlines()
+          allowed={ZIP,".github/workflows/oc-bootstrap7.yml"}
+          extra=[p for p in changed if p not in allowed]
+          if extra: sys.exit("main moved past run-14 base; reconcile first: "+", ".join(extra[:20]))
+          if hashlib.sha256(open(ZIP,"rb").read()).hexdigest()!=EXPECTED: sys.exit("hash mismatch")
+          z=zipfile.ZipFile(ZIP); paths=[i.filename for i in z.infolist()]
+          if len(paths)!=N or len(set(paths))!=N: sys.exit("count")
+          for i in z.infolist():
+           p=i.filename
+           if i.is_dir() or p.startswith("/") or ".." in p.split("/") or p.startswith(".github/"): sys.exit("unsafe "+p)
+           os.makedirs(os.path.dirname(p) or ".",exist_ok=True); open(p,"wb").write(z.read(p))
+          os.remove(ZIP); print(f"verified {N} files on run-14 base")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --cached --ignore-unmatch factory/__pycache__ || true
+          rm -rf factory/__pycache__
+          git add -A
+          git commit -m "OC Pulse Sense Organizers a3423c0 via verified bootstrap"
+          git push origin HEAD:main
