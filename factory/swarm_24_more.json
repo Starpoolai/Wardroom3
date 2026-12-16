@@ -36091,6 +36091,19 @@
     "who": "Echo"
    },
    {
+    "gate": "master audit",
+    "id": "MA-2026-12-16-017",
+    "kind": "upgrade-audit",
+    "planet": "command",
+    "speak": "Master Audit MA-2026-12-16-017. 1 changed, 2 fixed, 2 new, 3 blocked or partial.",
+    "status": "PARTIAL",
+    "system": "master-audit",
+    "text": "MA-2026-12-16-017 upgrade-audit PARTIAL: exact-words window flex 0 0 auto, min 112px, max 188px, 152px short screens; 30-36px cap and deck flex shrink removed; full 52px X row plus readable words; window scrolled into view inside the scrolling deck when exact words show; harness refuses shrunk or 30-36px exact-words window; 11px words, longer text scrolls inside the window",
+    "visibility": "shared",
+    "when": "2026-12-16",
+    "who": "Echo"
+   },
+   {
     "gate": "quality gate",
     "id": "VERA Threshold",
     "kind": "agency",
@@ -40496,9 +40509,9 @@
     "human rehearsal not_done",
     "0 sales"
    ],
-   "hash": "b4af10b88d8e8a025390ff779fbdcc0d7fb31350fbbf231ee15e3f96232871ec",
-   "previous": "9c2f4c4cc62b936fb486ecf3eb3a368edcce91bdcac0d84f16a80b666f6cf9a8",
-   "sbomHash": "ad0d6f4c788314787c90a1b0684c6cbf439d1bf935c390c116fddbb8b7688254",
+   "hash": "45299cf9341cea226f7b2745d37f495ffe0fea190a24ce5d492732a17be5dc99",
+   "previous": "b4af10b88d8e8a025390ff779fbdcc0d7fb31350fbbf231ee15e3f96232871ec",
+   "sbomHash": "106e5e1a6f94a11e9aae412c8e9de5f54a9300be0a4f6af1fc45471f76860704",
    "signature": "UNKNOWN/no identity key; hash chain only",
    "sku": "OCF-8B292DA3"
   },
@@ -41628,11 +41641,11 @@
    "cpuCount": 4,
    "energy": "UNKNOWN",
    "load": [
-    0.78173828125,
-    0.5439453125,
-    0.296875
+    0.99853515625,
+    0.609375,
+    0.3740234375
    ],
-   "measuredCpuSeconds": 0.00114,
+   "measuredCpuSeconds": 0.001103,
    "placement": "deterministic local first; small LLM advisory; big brain only gated",
    "workCheck": 2666466670000
   },
@@ -41836,10 +41849,10 @@
      "owner": "Iceman fixed orders"
     },
     "freeze": {
-     "at": "2026-12-16T18:07:31.417960+00:00",
+     "at": "2026-12-16T18:45:37.135407+00:00",
      "by": "Iceman",
      "code": "owner-directed",
-     "id": "FRZ-0068",
+     "id": "FRZ-0069",
      "preserved": {
       "cursor": 34,
       "stateKeptExactlyAsRecorded": true,
@@ -41882,7 +41895,7 @@
     "target": "cinematic-drill",
     "unfreezeRule": "owner or Ace only, after clean audit",
     "unfrozen": [
-     "FRZ-0068"
+     "FRZ-0069"
     ]
    }
   },
@@ -41911,7 +41924,7 @@
      "issued": 1797433200.0,
      "reason": "drill complete",
      "status": "active",
-     "version": 69
+     "version": 70
     },
     "ok": true,
     "secret": "none; identity record only"
@@ -41924,7 +41937,7 @@
      "issued": 1797433200.0,
      "reason": "drill complete",
      "status": "active",
-     "version": 70
+     "version": 71
     },
     "ok": true,
     "secret": "none; identity record only"
@@ -41937,7 +41950,7 @@
      "issued": 1797433200.0,
      "reason": "labelled drill",
      "status": "revoked",
-     "version": 69
+     "version": 70
     },
     "ok": false,
     "secret": "none; identity record only"
@@ -43113,7 +43126,7 @@
      "bytes": 40734,
      "file": "factory/creation_board.json",
      "kind": "json",
-     "sha256": "293f3231571ac83ec66da303b571d534f089930c4807f04fda14186de3f5dd25"
+     "sha256": "fbd44ba5fc8e6046688413dff403e3ed10ea324168e41902957c1ac5757e9f96"
     },
     {
      "bytes": 15290,
@@ -43404,16 +43417,16 @@
      "sha256": "33c5d58638610ff5bf2a82adbc43236e775352dd0ecabaac4d81e72a6d6769e5"
     },
     {
-     "bytes": 122341,
+     "bytes": 129234,
      "file": "factory/master_audit.json",
      "kind": "json",
-     "sha256": "796561e8d490c71d491a30747ffd6b7b139724da8650a07dca6bf1aa39c455b6"
+     "sha256": "397c267c83d7d0e953faa62ff7228c84f973a7256eae75b9747f0da5b55472ff"
     },
     {
-     "bytes": 52527,
+     "bytes": 54824,
      "file": "factory/master_audit.py",
      "kind": "py",
-     "sha256": "7bf3b722625b6d300747bbf8bf112b4492afe55d3fd84018f89ee88ebd277bd1"
+     "sha256": "f80653624908c3363552f1eb083fc34f6aa66ccf02d15c3e3d74959276f996af"
     },
     {
      "bytes": 405322,
@@ -43842,10 +43855,10 @@
      "sha256": "70fc6b14f7f9078d4f891b0d152385a2ff2ffdc8ff00e2bf11c14c5aad7f79d4"
     },
     {
-     "bytes": 3095,
+     "bytes": 3097,
      "file": "factory/test_master_audit.py",
      "kind": "py",
-     "sha256": "c90ddccfbb7d25a1630cd5fa3c5246dfa67223fe6774a8c40206b41bcfe57d10"
+     "sha256": "efe1a9a03a3f0235993a769f32afb5b538fa98e0ebcd5f0520a621038a27bac9"
     },
     {
      "bytes": 3234,

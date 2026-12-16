@@ -117,9 +117,12 @@
    "why": "append-only: audit_id exists with a different body; append a new entry"
   },
   {
-   "audit_id": "MA-2026-12-16-016",
-   "entryHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
-   "idempotent": true,
+   "ok": false,
+   "why": "append-only: audit_id exists with a different body; append a new entry"
+  },
+  {
+   "audit_id": "MA-2026-12-16-017",
+   "entryHash": "67d7d49e554911053a379e277b1dc90fc60146b5bf089664c7ded989e2c39db0",
    "notification": {
     "hq": [
      "ATLAS",
@@ -132,13 +135,16 @@
     "ok": true,
     "topic": "topic:master_audit"
    },
-   "ok": true
+   "ok": true,
+   "prevHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
+   "seq": 17,
+   "staleCommit": false
   }
  ],
  "at": "2026-12-16 08:57 PST",
  "chain": {
   "bad": [],
-  "entries": 16,
+  "entries": 17,
   "ok": true
  },
  "cinematicActions": [
@@ -368,6 +374,19 @@
    "visibility": "shared",
    "when": "2026-12-16",
    "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-017",
+   "kind": "upgrade-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-017. 1 changed, 2 fixed, 2 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-017 upgrade-audit PARTIAL: exact-words window flex 0 0 auto, min 112px, max 188px, 152px short screens; 30-36px cap and deck flex shrink removed; full 52px X row plus readable words; window scrolled into view inside the scrolling deck when exact words show; harness refuses shrunk or 30-36px exact-words window; 11px words, longer text scrolls inside the window",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
   }
  ],
  "future": "bi-weekly Master Audit calls append_entry(entry) with the same schema; HQ notified each time",
@@ -498,6 +517,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-017 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone shows exact words and taps the X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Echo",
     "kind": "master_audit",
     "state": "filed",
@@ -610,6 +636,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-017 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone shows exact words and taps the X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "ROUTE-1",
     "kind": "master_audit",
     "state": "filed",
@@ -722,6 +755,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-017 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone shows exact words and taps the X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Tova Meridian",
     "kind": "master_audit",
     "state": "filed",
@@ -831,11 +871,18 @@
     "kind": "master_audit",
     "state": "filed",
     "text": "Master Audit MA-2026-12-16-016 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone taps every X",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-017 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone shows exact words and taps the X",
     "topic": "master audit trail index lessons"
    }
   ],
   "learning": "distilled rules/notes/playbook in hq-master-archive; no neural weight training",
-  "lessonsFiled": 48,
+  "lessonsFiled": 51,
   "roles": [
    "ATLAS",
    "Tova Meridian",
@@ -862,7 +909,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "GUARD-1": [
     "MA-2026-12-16-002"
@@ -971,6 +1019,9 @@
    "echo": [
     "MA-2026-12-16-014"
    ],
+   "exact-words": [
+    "MA-2026-12-16-017"
+   ],
    "factory": [
     "MA-2026-12-16-001",
     "MA-2026-12-16-002",
@@ -987,7 +1038,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "flow": [
     "MA-2026-12-16-012"
@@ -1032,7 +1084,8 @@
     "MA-2026-12-16-002"
    ],
    "interface": [
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "introspection": [
     "MA-2026-12-16-014"
@@ -1090,16 +1143,26 @@
     "MA-2026-12-16-011"
    ],
    "phone": [
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "proof": [
     "MA-2026-12-16-011"
+   ],
+   "push": [
+    "MA-2026-12-16-017"
+   ],
+   "readability": [
+    "MA-2026-12-16-017"
    ],
    "registry": [
     "MA-2026-12-16-004",
     "MA-2026-12-16-007",
     "MA-2026-12-16-008",
     "MA-2026-12-16-011"
+   ],
+   "regression": [
+    "MA-2026-12-16-017"
    ],
    "resilience": [
     "MA-2026-12-16-005",
@@ -1154,6 +1217,9 @@
    "unknowns": [
     "MA-2026-12-16-004"
    ],
+   "visibility": [
+    "MA-2026-12-16-017"
+   ],
    "windows": [
     "MA-2026-12-16-016"
    ]
@@ -1206,6 +1272,9 @@
    ],
    "MA-2026-12-16-016": [
     "MA-2026-12-16-016"
+   ],
+   "MA-2026-12-16-017": [
+    "MA-2026-12-16-017"
    ]
   },
   "changeType": {
@@ -1225,7 +1294,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "changed": [
     "MA-2026-12-16-001",
@@ -1243,7 +1313,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "fixed": [
     "MA-2026-12-16-001",
@@ -1261,7 +1332,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "new": [
     "MA-2026-12-16-001",
@@ -1279,10 +1351,14 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ]
   },
   "commit": {
+   "0c4c9df": [
+    "MA-2026-12-16-017"
+   ],
    "19f4a94": [
     "MA-2026-12-16-012"
    ],
@@ -1335,7 +1411,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ]
   },
   "kind": {
@@ -1357,7 +1434,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ]
   },
   "planet": {
@@ -1375,7 +1453,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "market": [
     "MA-2026-12-16-003"
@@ -1407,7 +1486,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "blocked": [
     "MA-2026-12-16-001",
@@ -1425,7 +1505,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "partial": [
     "MA-2026-12-16-001",
@@ -1443,7 +1524,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ],
    "recorded": [
     "MA-2026-12-16-001",
@@ -1461,7 +1543,8 @@
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
-    "MA-2026-12-16-016"
+    "MA-2026-12-16-016",
+    "MA-2026-12-16-017"
    ]
   }
  },
@@ -3691,12 +3774,138 @@
     "window-close": "36/36"
    },
    "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "Live X buttons verified, but exact-words strip rendered a thin clipped yellow line."
+   ],
+   "at": "2026-12-16T10:44:00-08:00",
+   "audit_id": "MA-2026-12-16-017",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "phone",
+     "status": "partial",
+     "text": "DOM and CSS harness only; his phone test owed"
+    },
+    {
+     "area": "push",
+     "status": "partial",
+     "text": "local only, not pushed yet"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "interface",
+     "planet": "command",
+     "status": "recorded",
+     "text": "exact-words window flex 0 0 auto, min 112px, max 188px, 152px short screens"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "0c4c9df",
+   "entryHash": "67d7d49e554911053a379e277b1dc90fc60146b5bf089664c7ded989e2c39db0",
+   "evidence": [
+    {
+     "file": "factory/../index.html",
+     "label": "exact-words height, no flex shrink, scrolled into view",
+     "sha256": "698035b40a6a8e77d41986054dc8a90e2ee2dd313d634eee74c6bbd9f36dcd72"
+    },
+    {
+     "file": "factory/../harness-window-close.js",
+     "label": "exact-words regression plus every window X",
+     "sha256": "78fb0e71b8208f653f69cce8dd681e4ffd9e979cadcf74621e25e4ad7493d709"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "exact-words",
+     "status": "recorded",
+     "text": "30-36px cap and deck flex shrink removed; full 52px X row plus readable words"
+    },
+    {
+     "area": "visibility",
+     "status": "recorded",
+     "text": "window scrolled into view inside the scrolling deck when exact words show"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "A big X needs a window tall enough to hold it",
+     "source": "index.html"
+    }
+   ],
+   "kind": "upgrade-audit",
+   "lessons": [
+    "IF a window holds a 52px X THEN its minimum height holds X plus content.",
+    "IF a scrolling flex deck can shrink a window THEN flex none.",
+    "IF exact words show THEN bring the whole window into view."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "regression",
+     "status": "recorded",
+     "text": "harness refuses shrunk or 30-36px exact-words window"
+    },
+    {
+     "area": "readability",
+     "status": "recorded",
+     "text": "11px words, longer text scrolls inside the window"
+    }
+   ],
+   "nextProof": "push with approval, then his phone shows exact words and taps the X",
+   "prevHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
+   "scope": "Exact-words window clipped on live fc0b421: thin yellow line, X squashed and covered",
+   "seq": 17,
+   "state": "local fix after 0c4c9df; interface preserved; not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "exact-words never flex-shrunk by the deck; phone test owed",
+     "source": "index.html"
+    }
+   ],
+   "tests": {
+    "window-close": "39/39"
+   },
+   "timezone": "America/Los_Angeles"
   }
  ],
  "verification": {
   "MA-2026-12-16-001": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/state.json",
@@ -3714,7 +3923,7 @@
   },
   "MA-2026-12-16-002": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3723,7 +3932,7 @@
   },
   "MA-2026-12-16-003": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/quality_gate.json",
@@ -3737,7 +3946,7 @@
   },
   "MA-2026-12-16-004": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3746,7 +3955,7 @@
   },
   "MA-2026-12-16-005": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3755,7 +3964,7 @@
   },
   "MA-2026-12-16-006": {
    "auditedCommit": "df226ea",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3764,7 +3973,7 @@
   },
   "MA-2026-12-16-007": {
    "auditedCommit": "ec4b2d0",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3782,7 +3991,7 @@
   },
   "MA-2026-12-16-008": {
    "auditedCommit": "c90cef6",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3796,7 +4005,7 @@
   },
   "MA-2026-12-16-009": {
    "auditedCommit": "c90cef6",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3814,7 +4023,7 @@
   },
   "MA-2026-12-16-010": {
    "auditedCommit": "c967393",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3832,7 +4041,7 @@
   },
   "MA-2026-12-16-011": {
    "auditedCommit": "c967393",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3850,7 +4059,7 @@
   },
   "MA-2026-12-16-012": {
    "auditedCommit": "19f4a94",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3864,7 +4073,7 @@
   },
   "MA-2026-12-16-013": {
    "auditedCommit": "96b8282",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3882,7 +4091,7 @@
   },
   "MA-2026-12-16-014": {
    "auditedCommit": "b255511",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/diagnostic_pulses.json",
@@ -3900,7 +4109,7 @@
   },
   "MA-2026-12-16-015": {
    "auditedCommit": "2ca3761",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [
     {
      "file": "factory/information_organizers.json",
@@ -3914,7 +4123,21 @@
   },
   "MA-2026-12-16-016": {
    "auditedCommit": "a3423c0",
-   "currentHead": "a3423c0",
+   "currentHead": "0c4c9df",
+   "evidenceFlags": [
+    {
+     "file": "factory/../harness-window-close.js",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    }
+   ],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": false,
+   "staleCommit": true,
+   "why": "broken evidence flagged"
+  },
+  "MA-2026-12-16-017": {
+   "auditedCommit": "0c4c9df",
+   "currentHead": "0c4c9df",
    "evidenceFlags": [],
    "freshness": "current at check",
    "ok": true,

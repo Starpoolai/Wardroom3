@@ -73,6 +73,14 @@ t('all ids in code',W.WINDOWS.every(w=>src.includes(w.id)));
 t('subwindows marked',W.SUBWINDOWS.every(id=>src.includes(id)));
 t('script loaded',src.includes('<script src="window-close.js"></script>'));
 t('fixed panels audited',(src.match(/position:fixed/g)||[]).length===3);
+// exact-words regression (live fc0b421): 30-36px cap + flex shrink in the
+// scrolling deck clipped it to a thin yellow line and squashed the 52px X
+const vt=(src.match(/#ocVoiceText\{[^}]+\}/g)||[]);
+const px=(s,k)=>{const m=s.match(new RegExp(k+':(\\d+)px'));return m?+m[1]:0};
+t('exact words not shrunk',/flex:0 0 auto/.test(vt[0])&&/z-index:5/.test(vt[0]));
+t('exact words full X + text',vt.length===2&&vt.every(s=>px(s,'min-height')>=112&&
+ px(s,'max-height')>=152)&&!/max-height:(30|36)px/.test(src));
+t('exact words scrolled into view',/box\.scrollIntoView\(\{block:'nearest'\}\)/.test(src));
 c.forEach(([n,ok])=>console.log((ok?'PASS ':'FAIL ')+n));
 console.log(c.filter(x=>x[1]).length+'/'+c.length);
 process.exit(c.every(x=>x[1])?0:1);

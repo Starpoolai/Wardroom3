@@ -80,9 +80,11 @@ input:focus,select:focus{outline:none;border-color:var(--cyan)}
 @keyframes ocSlide{from{margin-left:0}to{margin-left:66%}}
 #ocRunBarLabel,#ocRunMeta{font-size:11px;line-height:1.4;color:#9fd8ff;margin-top:3px}
 @media(prefers-reduced-motion:reduce){#ocRun.oc-running #ocRunDots,#ocRunFill.oc-indeterminate{animation:none}}
-#ocVoiceText{display:none;margin-top:2px;max-height:36px;overflow-y:auto;padding:3px 7px;border:1px solid var(--amber);border-radius:5px;background:#081120;color:#e6f3ff;font-size:9px;line-height:1.25;cursor:pointer}
+/* Exact-words window: never flex-shrunk by the scrolling deck. Room for
+   the full 52px X row plus readable words; longer words scroll inside. */
+#ocVoiceText{display:none;flex:0 0 auto;position:relative;z-index:5;margin-top:4px;min-height:112px;max-height:188px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 8px 8px;border:1px solid var(--amber);border-radius:8px;background:#081120;color:#e6f3ff;font-size:11px;line-height:1.35;cursor:pointer;overflow-wrap:anywhere}
 @media(max-width:380px){#ocDeck{padding:0 6px 4px}#ocDeckButtons{gap:4px}}
-@media(max-height:700px){#ocDeck{max-height:20dvh}#ocVoiceText{max-height:30px}}
+@media(max-height:700px){#ocDeck{max-height:20dvh}#ocVoiceText{min-height:112px;max-height:152px}}
 </style>
 </head>
 <body>
@@ -4406,7 +4408,9 @@ function voiceStatus(state,text,exact){
   if(btn)btn.textContent=X.voiceOn?'🔊 VOICE ON':'🔇 VOICE OFF';
   if(el){el.textContent=text;el.className=state==='blocked'?'blocked':state==='off'?'off':''}
   if(box){
-   if(exact){box.textContent=exact;if(box.style)box.style.display='block'}
+   if(exact){box.textContent=exact;if(box.style)box.style.display='block';
+    /* Deck scrolls: bring the whole exact-words window and X into view. */
+    try{if(box.scrollIntoView)box.scrollIntoView({block:'nearest'})}catch(e){}}
    else if(state==='speaking'||state==='ready'){if(box.style)box.style.display='none'}}
  }catch(e){}
  try{if(typeof deckRunRefresh==='function')deckRunRefresh()}catch(e){}
