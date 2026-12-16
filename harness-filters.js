@@ -34,7 +34,7 @@ t(idx.items.drones.reduce((a,x)=>a+(x.count||0),0)===c.drones,'drone pools sum e
 t(K.trade.count===cst.trades.length+cst.treaties.length,'trade count = council records');
 t(K.shell.count===2&&K.all.count>250,'shell+treasury, all tracked '+K.all.count);
 // everything tracked, current spot + basis + speech on every thing
-const expect={planets:17,ships:c.ships,brains:4,natives:17,pipelines:51,warehouses:19,hearts:17,stations:51,
+const expect={planets:17,ships:c.ships,brains:4,natives:17,pipelines:51,warehouses:19+factory.warehouse.length,hearts:17,stations:51,
  blocked:c.pipelinesBlocked,traveling:c.traveling,trade:K.trade.count,shell:2};
 for(const [k,v] of Object.entries(expect))t(idx.items[k].length===v,k+' items '+idx.items[k].length+'='+v);
 for(const [k,list] of Object.entries(idx.items)){

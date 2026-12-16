@@ -13,6 +13,10 @@ import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
 from planet_work import run_planets
 import audit_freeze as af
 from physical import receipts as physical_receipts
+from climate import generate as climate_generate
+from explorers import explore as natural_explore
+from corporate import corporate as corporate_model
+from design_content import C as DESIGN_CONTENT, AUDIENCE
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC = ROOT / "factory"; WARE = FAC / "warehouse"; STATE = FAC / "state.json"
@@ -53,19 +57,15 @@ def make(sku, d, aud, refs):
     title = f"{base} — {aud.title()} Edition"
     schemas = json.loads((FAC/"design_schemas.json").read_text())["designSchemas"]
     fields = schemas[d["designId"]]  # KeyError = no schema, no template product
-    steps = [f"Open one {base} row for {aud}; never reuse another design's columns.",
-             f"Fill {fields[0]} and {fields[1]} first, in plain words.",
-             "Then complete, in order: " + ", ".join(fields[2:-1]) + ".",
-             f"Close the row only when {fields[-1]} is honest and checkable.",
-             f"If a {base} field is unknown, write UNKNOWN; do not guess it.",
-             f"Have a second person read the {fields[0]} row back before filing it."]
+    job, steps, example, traps = DESIGN_CONTENT[d["designId"]]  # KeyError = no real content, no product
+    steps = list(steps) + [f"Fields, in order: {', '.join(fields)}. Unknown stays UNKNOWN."]
     ref_lines = "\n".join(f"- {r['title']} — {r['url']}" for r in refs) or "- No recorded planet data this run; design spec only."
-    md = (f"# {title}\n\nFor {aud} on {d['planetName']}. Problem: {prob}.\n\n## How to use it\n"
+    md = (f"# {title}\n\nFor {aud} on {d['planetName']}. Job: {job}.\n\n{AUDIENCE.get(aud,'')}\n\n## How to use it\n"
           + "\n".join(f"{i+1}. {s}" for i, s in enumerate(steps))
           + "\n\n## The page\n| " + " | ".join(fields) + " |\n|" + "---|"*len(fields)
           + "\n| " + " | ".join([""]*len(fields)) + " |\n"
-          + "\n## Worked example\n" + "; ".join(f"{f}=example-{f}" for f in fields)
-            + f". That is a {base} row, not a generic page.\n"
+          + f"\n## Worked example (fictional, labelled)\n{example}.\n"
+          + "\n## Traps this page prevents\n" + "\n".join(f"- {t}" for t in traps) + "\n"
           + "\n## Limits\nDraft. Human rehearsal not done. Rights UNKNOWN. Not buyer-ready, "
             "not priced, not published. It records work; it does not decide money, safety, medical or legal questions.\n"
           + f"\n## Recorded ingredients (links only, no wording copied)\n{ref_lines}\n"
@@ -81,7 +81,7 @@ def make(sku, d, aud, refs):
     for _ in range(10): w.writerow([""]*len(fields))
     put("blank.csv", buf.getvalue())
     put("goods.ai.json", json.dumps({"schema":"oc-factory-goods/1","sku":sku,"title":title,
-        "planet":d["planet"],"design":d["designId"],"fields":fields,"steps":steps,"refs":refs,
+        "planet":d["planet"],"design":d["designId"],"fields":fields,"job":job,"steps":steps,"example":example,"traps":traps,"refs":refs,
         "state":"draft_needs_review","humanRehearsal":"not_done","rights":"UNKNOWN","buyerReady":False}, indent=2))
     return title, out, files
 
@@ -94,6 +94,7 @@ def check(out, files, maker, checker):
     for need in ["## How to use it","## Limits","Provenance:","Not buyer-ready"]:
         if need not in md: fails.append("missing:"+need)
     if len(md) < 700: fails.append("too_shallow")
+    if "example-" in md or "## Traps this page prevents" not in md: fails.append("template_content")
     if re.search(r"\b\d{3}[- ]\d{3}[- ]\d{4}\b|password\s*[:=]", md, re.I): fails.append("private")
     try: ai=json.loads((out/"goods.ai.json").read_text())
     except Exception: fails.append("bad_ai_json"); ai={}
@@ -168,7 +169,8 @@ def debrief_and_train(state, designs, combos, made, failures, topics):
         # maker peer-trains a different worker; teach-back is exam-checked
         student = roster[(roster.index(m["maker"]) + run) % len(roster)]
         if student == m["maker"]: student = roster[(roster.index(student)+1) % len(roster)]
-        taught = {"design": m["design"], "requiredSections": REQUIRED,
+        taught = {"design": m["design"], "job": DESIGN_CONTENT[m["design"]][0],
+                  "traps": DESIGN_CONTENT[m["design"]][3], "requiredSections": REQUIRED,
                   "gates": ["maker != checker","hashes match","79 capped","rehearsal+rights+owner owed"]}
         passed = taught["requiredSections"] == REQUIRED and "79 capped" in taught["gates"]
         rec = {"run": run, "teacher": m["maker"], "checker": m["checker"], "student": student,
@@ -250,8 +252,14 @@ def main():
     state["runs"] += 1
     deferred = state.setdefault("deferredCombos", [])
     by_combo = {d["designId"] + "|" + x: (d, x) for d, x in combos}
-    pending = [c for c in list(deferred) if c in by_combo]
-    while len(made) < limit and len(state["warehouse"]) < WAREHOUSE_CAP and (pending or state["cursor"] < len(combos)):
+    pending = list(dict.fromkeys(c for c in list(state.setdefault("retryCombos",[])) + list(deferred) if c in by_combo and c not in done))
+    # Climate Chip: fresh seeded combo every run, produces a lane first.
+    clim = climate_generate(state["runs"], designs, topics, state)
+    state.setdefault("climateRuns", []).append(clim); state["climateRuns"]=state["climateRuns"][-30:]
+    lane_combos=[c for c in by_combo if c.startswith(str(clim["lane"])+"|") and c not in done]
+    if lane_combos: pending = [lane_combos[0]] + [c for c in pending if c != lane_combos[0]]
+    attempts=0
+    while attempts < 12 and len(made) < limit and len(state["warehouse"]) < WAREHOUSE_CAP and (pending or state["cursor"] < len(combos)):
         if pending:
             combo = pending.pop(0); d, aud = by_combo[combo]
         else:
@@ -267,17 +275,22 @@ def main():
             if combo not in deferred: deferred.append(combo)  # held, never lost
             continue
         if combo in deferred: deferred.remove(combo)
-        refs = topics.get(d["planet"], [])[:3]
+        if combo in state["retryCombos"]: state["retryCombos"].remove(combo)
+        attempts += 1; refs = topics.get(d["planet"], [])[:3]
         title, out, files = make(sku, d, aud, refs)
         fails, score = check(out, files, maker, checker)
         if fails:
-            f={"sku":sku,"fails":fails,"run":state["runs"]}; state["lessons"].append(f); failures.append(f); shutil.rmtree(out, ignore_errors=True); continue
+            f={"sku":sku,"combo":combo,"design":d["designId"],"fails":fails,"run":state["runs"]}; state["lessons"].append(f); failures.append(f)
+            if combo not in state["retryCombos"]: state["retryCombos"].append(combo)  # failed, never lost
+            state.setdefault("climateLessons",[]).append({"run":state["runs"],"lane":d["designId"],"failed":fails,"seed":clim["seed"]})
+            shutil.rmtree(out, ignore_errors=True); continue
         manifest = {"sku":sku,"combo":combo,"title":title,"planet":d["planet"],"design":d["designId"],
                     "maker":maker,"checker":checker,"locals":"locals:"+d["planet"],"score_capped":score,
                     "state":"draft_needs_review","buyerReady":False,"humanRehearsal":"not_done",
-                    "rights":"UNKNOWN","files":files,"run":state["runs"]}
+                    "rights":"UNKNOWN","files":files,"run":state["runs"],
+                    "climate":climate_generate(state["runs"],[d],topics,state,sku)}
         (out/"manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-        state["warehouse"].append(manifest); made.append(sku); made_manifests.append(manifest)
+        done.add(combo); state["warehouse"].append(manifest); made.append(sku); made_manifests.append(manifest)
     planets = (state.get("planetWork") or {}) if af.is_frozen(state, "lane", "planets") \
         else run_planets(state, all_designs, topics, FAC, WARE, sha, combos)
     # Granite Seat: baby brain advises R&D only when a runner-local model exists
@@ -303,6 +316,8 @@ def main():
                         "cap":WAREHOUSE_CAP,"peerLessons":len(debrief["peerLessons"]),
                         "aceRoleTrainee":debrief["aceRole"]["trainee"],"planetsWorking":sum(1 for r in planets.values() if r["status"].startswith("working")),"planetsBlocked":[p for p,r in planets.items() if r["blocked"]],"rndExperiment":(planets.get("rnd",{}).get("output",{}).get("experiment") or {}).get("id"),
                         "echoCritical":post["critical"],"activeFreezes":[[f["scope"],f["target"]] for f in state.get("freezes",[])],"llmUsed":debrief["llm"]["used"],"note":"checked drafts only, 79 capped, not buyer-ready"}
+    state["naturalExplorers"]=natural_explore(state, all_designs, topics, made_manifests)
+    state["corporate"]=corporate_model(state, all_designs, topics, made_manifests, planets)
     phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
     state["physicalStations"]=phys
     (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,

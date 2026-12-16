@@ -9,7 +9,7 @@ console.log(w.speech);console.log(w.math.speech);console.log(w.energy.speech);
 console.log('STONE',w.stone.filter(s=>s.built).map(s=>s.pipeline+' '+s.structure+' '+s.integral).join(' · '));
 // scent
 t(w.trails.length===51&&w.counts.withScent>=38&&w.counts.bright>=12&&w.counts.storm===3,'51 trails, 38 scent, 12 bright, 3 storm');
-t(w.deposits.length===66&&w.trails.every(x=>x.speech&&x.sensors.length),'66 run8 deposits (audit warnings 12->1), speech+sensors');
+t(w.deposits.length===73&&w.trails.every(x=>x.speech&&x.sensors.length),'73 run9 deposits, speech+sensors');
 t(W.trailStrength({amount:3,run:7},7)===3&&Math.abs(W.trailStrength({amount:3,run:5},7)-3*.82*.82)<1e-9,'exponential decay numeric');
 t(W.trailStrength({amount:2,run:null},7)===1,'unknown age half');
 t(w.routeAdvice.every(x=>x.eligible&&!x.blocked&&!x.frozen),'blocked/frozen never recommended');

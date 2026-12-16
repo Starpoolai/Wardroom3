@@ -7,6 +7,9 @@
    rights check, approval, or sale. No ambient/fake ships. */
 (function(root){
 'use strict';
+var CORP=(typeof module!=='undefined'&&module.exports)?require('./corporate.js'):((root.OC7||{}).corporate);
+var NATEXP=(typeof module!=='undefined'&&module.exports)?require('./natural-explorers.js'):((root.OC7||{}).naturalExplorers);
+var CHIP=(typeof module!=='undefined'&&module.exports)?require('./climate-chip.js'):((root.OC7||{}).climateChip);
 var CAP={activeShips:16,drawShips:24,legMsMin:45000,legMsMax:180000};
 var LANE_COLORS={data:'rgba(80,200,255,.20)',jobs:'rgba(255,210,90,.18)',
  cargo:'rgba(60,255,170,.22)',teaching:'rgba(200,140,255,.16)',audit:'rgba(255,90,120,.16)',
@@ -1385,6 +1388,7 @@ function purposeLedger(planets,f,ctx,tw){
   ['trails','Stone Trails','slow niche construction','inherited shortcuts, stations and tools'],
   ['trails','Word of Mouth','related news','slow hash-checked information'],
   ['trails','Minority Explorers','anti lock-in','ignore trails, epsilon 0.15'],
+  ['explorers','Natural Explorers','curiosity','1% of each species sometimes explores if idle; fractions carry, approved data, hashes, energy, never steal active jobs'],
   ['trails','Trail Translators','understanding','cross-planet detail at threshold'],
   ['edge','Edge and offline','keep running','PWA, RAG, skill chips, scenarios'],
   ['factory','Scheduled factory','real products','checked drafts, debrief, peer teaching'],
@@ -1401,7 +1405,8 @@ function purposeLedger(planets,f,ctx,tw){
   ['energy','Orbital Energy','fuel and battery','low slows, same species may give or loan'],
   ['energy','Healthy Competition','quality speed helping','no destruction or sabotage'],
   ['economy','Economy Keepers','keep it alive','paid jobs, tolls, rescue, rest, no silent minting'],
-  ['sync','One-truth sync','one universe','conflicts stop, snapshots and undo']]
+  ['sync','One-truth sync','one universe','conflicts stop, snapshots and undo'],
+  ['climate','OC Climate Chip','climate without picking','every tap and run a fresh seeded shrunk UTCC combination that produces a factory lane; Right Hand retrieves, Left Hand indexes and cues; gates never melt']]
  .forEach(function(x){add(x[0],x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-'),x[1],x[2],x[3],
    'the whole civilization','recorded proof','missing or invented records',G,'command')});
  BRAINS.forEach(function(b){add('big-brains','brain:'+b.id,b.name,'tour and teach',
@@ -1706,7 +1711,13 @@ function filterIndex(planets,f,ctx){
   if(a.kind==='route')return Math.round(a.progress*100)+'% of the way from '+place(a.from)+' to '+place(a.to);
   return 'at '+pname(a.planet)}
  function push(cat,x){x.category=cat;x.spot=spotText(x.at);x.recorded=true;
-  x.speech=x.name+'. Current spot: '+x.spot+' ('+((x.at||{}).basis||'recorded')+'). '+x.speech;
+  var loc=(f.locals||{})[x.planet]||{};
+  x.climate=CHIP.generate({category:x.climateCategory||cat,planet:x.planet||'command',id:x.id,run:f.runs||0,
+   blocked:cat==='blocked'||/blocked|frozen/i.test(x.speech||''),trailNet:x.net,
+   recorded:(loc.topics||[]).concat([x.name+' '+(x.speech||'').slice(0,120)]),
+   publicSources:((f.dataFeeder||{}).planets||{})[x.planet]||ctx.publicSources||[]},
+   (f.runs||0)+':'+x.id+':0');
+  x.speech=x.name+'. Current spot: '+x.spot+' ('+((x.at||{}).basis||'recorded')+'). '+x.speech+' '+x.climate.speech;
   items[cat].push(x);return x}
  function shipAt(s,basis){return s.state==='flying'?route(s.job.from,s.job.to,s.progress,basis):
   s.state==='queued'?at(nodePlanet(s.job.from),basis+'; queued at '+place(s.job.from)):
@@ -1809,6 +1820,12 @@ function filterIndex(planets,f,ctx){
    speech:w.id==='warehouse'?w.drafts+' checked drafts, 0 buyer-ready, 0 sales. Human rehearsal, rights and owner approval still stand.':
     w.id==='dock:proving'?w.waiting+' checked drafts waiting on a human rehearsal. Arrival here is never the rehearsal.':
     'Native filed '+w.nativeFiled+' topics, '+w.draftsFromPlanet+' drafts from this planet in the Orbital Warehouse.'})});
+ /* products: every checked draft is its own tap */
+ (f.warehouse||[]).forEach(function(w,i){
+  push('warehouses',{id:'product:'+w.sku,name:w.title+' ('+w.sku+')',planet:w.planet,climateCategory:'products',
+   at:at('command','Orbital Warehouse, made on '+w.planet+' run '+w.run,[78+(i%5)*7,66+Math.floor(i/5)%4*7]),
+   speech:'Checked draft, '+w.score_capped+' capped, maker '+w.maker+', checker '+w.checker+
+    '. Human rehearsal not done, rights UNKNOWN, not buyer-ready, 0 sales.'})});
  /* trade + treaties, council records only */
  var offers=(cst.treaties||[]).concat(cst.trades||[]),tslots={};
  offers.forEach(function(o){var n=tslots[o.planet]=(tslots[o.planet]||0)+1;
@@ -1868,6 +1885,19 @@ function filterIndex(planets,f,ctx){
  push('trails',{id:'trail-explorers',name:'Minority Explorers',planet:'command',weather:'explorers',
   net:0,eligible:true,at:at('command','rotating minority, epsilon 0.15',[-58,84]),
   speech:tw.explorers.speech+' '+tw.explorers.explorers.map(function(x){return x.speech}).join(' ')});
+ var _pops={};tw.signatures.forEach(function(s){(_pops[s.species]=_pops[s.species]||[]).push({id:s.id,planet:s.planet,active:false})});
+ var _src=[];Object.keys(f.locals||{}).forEach(function(pid){((f.locals[pid]||{}).topics||[]).forEach(function(t){_src.push({recorded:t,planet:pid})})});
+ var _ne=NATEXP.explore(Object.keys(_pops).map(function(k){return {species:k,members:_pops[k]}}),_src,f.runs||0);
+ push('trails',{id:'natural-explorers',name:'Natural Explorers 1%',planet:'command',weather:'explorers',net:0,eligible:true,
+  at:at('command','rotating 1% of each species, idle only',[-28,96]),
+  speech:_ne.speech+' '+_ne.species.map(function(x){return x.species+' '+x.picked+' of '+x.population}).join(', ')+'. '+_ne.lore});
+ var _corp=CORP.corporate(planets,f,{signatures:tw.signatures});
+ push('trails',{id:'corporate-model',name:'Corporate Model',planet:'command',weather:'corporate',net:0,eligible:true,
+  at:at('command','17 planet companies, councils and departments',[0,-96]),
+  speech:_corp.speech+' '+_corp.lore});
+ _corp.companies.forEach(function(c){push('trails',{id:'company:'+c.planet,name:c.name,planet:c.planet,weather:'company',net:0,eligible:true,
+  at:at(c.planet,'planet company HQ',[96,64]),
+  speech:c.departments.length+' departments, budget ◉'+c.finance.budgetOrbitals+', net ◉'+c.finance.netOrbitals+' internal Orbitals, 0 sales. Quarterly: '+c.quarterly.plan+'.'})});
  push('trails',{id:'orbital-energy',name:'Orbital Energy and Healthy Competition',planet:'command',
   weather:'energy',net:0,eligible:true,at:at('command','batteries, receipts and leaderboard',[0,96]),
   speech:tw.energy.speech+' '+tw.competition.speech+' '+tw.energy.lore});
@@ -1912,7 +1942,7 @@ function filterIndex(planets,f,ctx){
  var presets=FILTER_PRESETS.map(function(p){return {id:p.id,label:p.label,icon:p.icon,layers:p.layers.slice(),
    count:counts[p.id].count,unit:counts[p.id].unit,
    speech:p.label+': '+counts[p.id].count.toLocaleString()+' '+counts[p.id].unit+'.'}});
- return {run:f.runs||0,at:now,civ:civ,trailWeather:tw,purposeLedger:pl2,presets:presets,counts:counts,items:items,
+ return {run:f.runs||0,at:now,civ:civ,trailWeather:tw,purposeLedger:pl2,corporate:_corp,presets:presets,counts:counts,items:items,
   people:people,limit:'Recorded state only. Base planets always stay on the map; a filter isolates the overlay. '+
    'Current spot is page-open movement, a live core planet, an assignment, or a home seat — said plainly, never GPS. '+
    'Aggregates are pools, not people. Orbitals never dollars, 0 sales.'}}
@@ -2189,7 +2219,7 @@ function moveTinyBrain(planets,st,id,pid,opts,now){
  st.feed.push(line);
  return {ok:true,brain:b,coverage:tinyBrainCoverage(planets,st),speech:line}}
 
-var api={TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
+var api={corporate:CORP,naturalExplorers:NATEXP,climateChip:CHIP,TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
  createState:createState,advance:advance,ships:ships,status:status,planetPipelines:planetPipelines,feedback:feedback};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 
@@ -2486,7 +2516,12 @@ function boot(){
   if(speakIt){var p=liveFilter().presets.filter(function(x){return x.id===FILTER.id})[0];
    speak(FILTER.speech+' '+(p?p.speech:''))}}
  function pickItem(x){HL=x;filterPanel.style.display='none';
-  speak(x.speech+(x.at&&x.at.kind==='unknown'?' No map pin, because no record names the place.':' Gold pin on the map.'))}
+  root.__OC_TAP=(root.__OC_TAP||0)+1;
+  var fresh=CHIP.generate({category:x.climateCategory||x.category,planet:x.planet||'command',id:x.id,run:factory.runs||0,
+   blocked:x.category==='blocked',trailNet:x.net,recorded:[x.name+' '+x.spot]},
+   (factory.runs||0)+':'+x.id+':tap'+root.__OC_TAP+':'+Date.now());
+  x.climate=fresh;
+  speak(x.speech.replace(/ Climate auto,[\s\S]*$/,'')+' '+fresh.speech+' '+fresh.hands.speech+(x.at&&x.at.kind==='unknown'?' No map pin, because no record names the place.':' Gold pin on the map.'))}
  function itemButton(x){var b=document.createElement('button');
   b.textContent='📍 '+x.name+' — '+x.spot;
   b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0;padding:8px;border-radius:8px;background:#0a1a33;color:#d8f2ff;border:1px solid #24507a;font:12px monospace';

@@ -41,4 +41,19 @@ def receipts(state, designs, topics, made, planets):
     add("edge","edge","edge box/PWA","offline run","cached OC","offline state",False,"headless GitHub run; edge standby")
     add("factory","factory","factory coordinator (not a template)","wake planet/specialty factories, check receipts","schemas+data",",".join(m["sku"] for m in made),bool(made),"nothing made")
     add("shell","Architect Shell","command","owner direction","orders","direction",False,"owner not in this headless run; unaffected")
+    clim=(state.get("climateRuns") or [{}])[-1]
+    add("climate","OC Climate Chip","climate chip","fresh seeded UTCC combination, nobody picks",
+        "recorded context/trails/energy",str(clim.get("lane"))+" lane, seed "+str(clim.get("seed")),bool(clim),"no climate record")
+    h=clim.get("hands") or {}
+    add("hands","Right Hand","retrieval desk","recorded OC/private first, then approved public",
+        "library+topics",str((h.get("right") or {}).get("receipt")),bool(h),"no hands record")
+    add("hands","Left Hand","index desk","index and cue persona/timing/trails/tools",
+        "Right Hand receipts",str((h.get("left") or {}).get("receipt")),bool(h),"no hands record")
+    ne=state.get("naturalExplorers") or {}
+    add("explorers","Natural Explorers","explorer dock","1% of each species, idle only, random approved data",
+        "approved topics",str(len(ne.get("explorers",[])))+" explorers, energy paid, hashes",bool(ne),"no explorer record")
+    corp=state.get("corporate") or {}
+    for r in corp.get("receipts",[]):
+        add("corporate",r["company"]+" "+r["department"],r["station"],"corporate department work",
+            r["input"],r["output"],r["status"]=="active",r["reason"])
     return R
