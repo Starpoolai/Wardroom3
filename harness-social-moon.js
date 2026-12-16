@@ -1,0 +1,41 @@
+const fs=require('fs'),S=require('./social-moon.js'),W=require('./pipelines.js');
+let n=0,f=0;const t=(a,b)=>{n++;if(!b){f++;console.log('FAIL',a)}};
+let d=S.moon({runs:10});
+t('profile',d.profile==='@lasvegas.ai.trustdesk'&&d.planet==='social');
+t('connections honest',d.connections.profile===true&&d.connections.messages===false);
+t('unknown not zero',d.checkedAt===null&&Object.values(d.counts).every(x=>x===null)&&/unknown/.test(d.speech));
+t('blocked message task',d.tasks.some(x=>x.id==='social:messages-connection'&&x.status==='blocked'));
+t('named agents',JSON.stringify(d.agents.map(a=>a.name))===JSON.stringify(['AEO-1','VANTA','MUSE-9','SEAL-1']));
+t('no send',d.sendGate.ocCanSend===false&&!d.sendGate.allowedForAceConnector);
+t('polling policy',/at most once an hour/.test(d.policy.check)&&/no bulk export/.test(d.policy.scope));
+t('history purpose',/Dec 15, 2026/.test(d.history)&&/without exposing/.test(d.purpose));
+t('standby receipts',d.receipts.length===6&&d.receipts[0].status==='standby'&&/nothing invented/.test(d.receipts[0].reason));
+const secret='PRIVATE_DM_TEXT_DO_NOT_CROSS',person='@private_person_xyz',tok='TOKEN_XYZ';
+let s=S.sanitize({connections:{profile:true,messages:true,token:tok},checkedAt:'2026-12-15T19:31:00-08:00',
+ counts:{notificationsUnread:4,messagesUnread:2,messageRequests:1,commentsNew:3,likesNew:9,leads:1,drafts:2,awaitingApproval:1,bad:-1,float:1.5},
+ messages:[{text:secret,from:person,id:'thread123'}],draftText:secret,cookie:tok,profile:person});
+let out=JSON.stringify(s);
+t('private dropped',!out.includes(secret)&&!out.includes(person)&&!out.includes(tok)&&!out.includes('thread123'));
+t('allowlist keys',JSON.stringify(Object.keys(s))===JSON.stringify(['schema','profile','planet','connections','checkedAt','counts']));
+t('counts kept',s.counts.likesNew===9&&s.counts.followersNew===null);
+let m=S.moon({runs:11,socialMoonSnapshot:s});
+t('tasks all lanes',m.tasks.length===5&&m.tasks.every(x=>x.privateContentInOC===false));
+t('task agents',m.tasks.some(x=>x.agent==='VANTA')&&m.tasks.some(x=>x.agent==='MUSE-9')&&m.tasks.some(x=>x.agent==='SEAL-1'));
+t('active receipts',m.receipts[0].status==='active'&&m.receipts.filter(x=>x.status==='active').length===6);
+t('exact gate blocks partial',!S.sendGate(s,{exactTextApprovedByOwner:true}).allowedForAceConnector);
+let g=S.sendGate(s,{exactTextApprovedByOwner:true,recipientConfirmedByAce:true,checkerPassed:true});
+t('exact gate Ace only',g.allowedForAceConnector&&g.ocCanSend===false);
+t('bad date unknown',S.sanitize({checkedAt:'yesterday'}).checkedAt===null);
+t('bad counts unknown',S.sanitize({counts:{likesNew:-2,leads:1.5,drafts:'2'}}).counts.likesNew===null);
+// Map/filter/purpose integration from recorded factory shape
+const html=fs.readFileSync('index.html','utf8'),factory=JSON.parse(fs.readFileSync('factory/state.json','utf8'));
+const planets=[...html.matchAll(/\{id:'(\w+)',name:'([^']+)',color:/g)].slice(0,17).map(x=>({id:x[1],name:x[2]}));
+const idx=W.filterIndex(planets,{...factory,socialMoonSnapshot:s},{now:1000000});
+t('moon preset',idx.presets.some(p=>p.id==='socialmoon'&&p.count===11));
+t('moon tappable speech',idx.items.socialmoon.length===11&&idx.items.socialmoon.every(x=>x.planet==='social'&&x.spot&&x.at.basis&&/Current spot:/.test(x.speech)&&x.climate));
+t('moon search',W.searchFilters(idx,'Social Media Moon').results.some(x=>x.id==='social-media-moon'));
+t('purpose moon',idx.purposeLedger.entries.filter(x=>x.category==='social-moon').length===2);
+t('filter no private',!JSON.stringify(idx.items.socialmoon).includes(secret));
+t('script wired',html.includes('<script src="social-moon.js"></script>')&&fs.readFileSync('pipelines.js','utf8').includes('LAY.socialmoon'));
+t('factory wired',fs.readFileSync('factory/run_factory.py','utf8').includes('state["socialMoon"]=social_moon')&&fs.readFileSync('factory/physical.py','utf8').includes('"social-moon"'));
+console.log(`social-moon ${n-f}/${n}`);process.exit(f?1:0);

@@ -67,4 +67,8 @@ def receipts(state, designs, topics, made, planets):
     add("creation-council","Creation Council","council chamber","big brains vote/propose only; Echo/Iceman independent audit",
         "verified sales/backlog/bottleneck/speed/idle/energy/budget/diversity/failures",
         cc.get("speech"),bool(cc),"no council record")
+    sm=state.get("socialMoon") or {}
+    for r in sm.get("receipts",[]):
+        add("social-moon",r["name"],r["station"],r["action"],r["input"],r["output"],
+            r["status"]=="active",r["reason"])
     return R

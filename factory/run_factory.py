@@ -18,6 +18,7 @@ from explorers import explore as natural_explore
 from corporate import corporate as corporate_model
 from creative_math import run_creative
 from creation_council import council as creation_council
+from social_moon import moon as social_moon
 from design_content import C as DESIGN_CONTENT, AUDIENCE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -322,6 +323,7 @@ def main():
     state["corporate"]=corporate_model(state, all_designs, topics, made_manifests, planets)
     state["creativeMath"]=run_creative(state, topics, made_manifests, FAC)
     state["creationCouncil"]=creation_council(state, made_manifests)
+    state["socialMoon"]=social_moon(state, ROOT)
     phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
     state["physicalStations"]=phys
     (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,

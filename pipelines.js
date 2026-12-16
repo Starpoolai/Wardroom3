@@ -10,6 +10,7 @@
 var CORP=(typeof module!=='undefined'&&module.exports)?require('./corporate.js'):((root.OC7||{}).corporate);
 var NATEXP=(typeof module!=='undefined'&&module.exports)?require('./natural-explorers.js'):((root.OC7||{}).naturalExplorers);
 var CHIP=(typeof module!=='undefined'&&module.exports)?require('./climate-chip.js'):((root.OC7||{}).climateChip);
+var SOCIAL=(typeof module!=='undefined'&&module.exports)?require('./social-moon.js'):((root.OC7||{}).socialMoon);
 var CAP={activeShips:16,drawShips:24,legMsMin:45000,legMsMax:180000};
 var LANE_COLORS={data:'rgba(80,200,255,.20)',jobs:'rgba(255,210,90,.18)',
  cargo:'rgba(60,255,170,.22)',teaching:'rgba(200,140,255,.16)',audit:'rgba(255,90,120,.16)',
@@ -1409,6 +1410,14 @@ function purposeLedger(planets,f,ctx,tw){
   ['climate','OC Climate Chip','climate without picking','every tap and run a fresh seeded shrunk UTCC combination that produces a factory lane; Right Hand retrieves, Left Hand indexes and cues; gates never melt']]
  .forEach(function(x){add(x[0],x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-'),x[1],x[2],x[3],
    'the whole civilization','recorded proof','missing or invented records',G,'command')});
+ add('social-moon','social-media-moon','Social Media Moon','reach without exposing the inbox',
+  'safe Instagram status, counts and generic tasks for @lasvegas.ai.trustdesk','Social Media Hub and owner',
+  'dated allowlisted counts and task receipts','unknown counts or messages not connected',
+  'Ace private bridge only; no DMs, people, tokens or draft text in public OC; exact owner approval before any send; '+G,'social');
+ add('social-moon','ace-private-social-bridge','Ace Private Social Bridge','privacy',
+  'small recent Instagram check on Ace visit or owner request, at most hourly','the owner',
+  'allowlisted snapshot','not checked or messages separate connection false',
+  'no frequent polling, bulk export, post or send from OC; '+G,'social');
  BRAINS.forEach(function(b){add('big-brains','brain:'+b.id,b.name,'tour and teach',
   'separate fleet, recommendations and audit','every planet','recorded visits',
   'deadlock or loop',G,b.home)});
@@ -1644,7 +1653,7 @@ function economyKeepers(planets,f,ctx,parts){
    and there are 0 sales. Search finds planet, agent, or any tracked
    thing by recorded name; no match says so and invents nothing. */
 var FILTER_LAYERS=['planets','drones','ships','brains','people','natives','pipelines',
- 'warehouses','blocked','trade','hearts','stations','traveling','specialties','tinybrains','trails','purpose','markers'];
+ 'warehouses','blocked','trade','hearts','stations','traveling','specialties','tinybrains','trails','purpose','socialmoon','markers'];
 var FILTER_PRESETS=[
  {id:'all',label:'All',icon:'🌐',layers:FILTER_LAYERS.slice()},
  {id:'planets',label:'Planets',icon:'🪐',layers:['planets']},
@@ -1664,6 +1673,7 @@ var FILTER_PRESETS=[
  {id:'tinybrains',label:'Tiny Brains',icon:'🧩',layers:['tinybrains']},
  {id:'trails',label:'Trail Weather',icon:'🌦',layers:['trails']},
  {id:'purpose',label:'Purpose Ledger',icon:'🎯',layers:['purpose']},
+ {id:'socialmoon',label:'Social Media Moon',icon:'🌙',layers:['socialmoon']},
  {id:'shell',label:'Shell & Treasury',icon:'👑',layers:['markers']}];
 function applyFilter(id){
  var p=FILTER_PRESETS.filter(function(x){return x.id===id})[0],layers={};
@@ -1909,6 +1919,33 @@ function filterIndex(planets,f,ctx){
   push('purpose',{id:e.id,name:e.name,planet:e.planet||'command',category2:e.category,
    at:at(e.planet||'command','Purpose Ledger: '+e.category,[-90+(i%7)*8,90+Math.floor(i/7)%5*7]),
    speech:e.speech})});
+ /* Social Media Moon: public safe status/counts/tasks only */
+ var _social=SOCIAL.moon(f),_sc=_social.counts;
+ function _shown(x){return x===null||x===undefined?'unknown':x}
+ push('socialmoon',{id:'social-media-moon',name:'Social Media Moon',planet:'social',
+  at:at('social','moon of the Social Media Hub',[82,-72]),speech:_social.speech+' '+_social.history+' '+_social.limit});
+ push('socialmoon',{id:'ace-private-social-bridge',name:'Ace Private Social Bridge',planet:'social',
+  at:at('social','outside public OC, represented at the Moon dock',[112,-48]),
+  speech:_social.policy.bridge+'. '+_social.policy.check+'. '+_social.policy.scope+'. '+_social.policy.private+'.'});
+ push('socialmoon',{id:'social-profile',name:'Instagram Profile '+_social.profile,planet:'social',
+  at:at('social','profile desk on the Moon',[58,-96]),
+  speech:'Profile '+(_social.connections.profile?'connected to Ace':'not connected')+'. Posts '+_shown(_sc.profilePosts)+', new followers '+_shown(_sc.followersNew)+'. Profile by itself; no post or bio change without owner tap.'});
+ push('socialmoon',{id:'social-messages-gate',name:'Instagram Messages Gate',planet:'social',
+  at:at('social','sealed message gate on the Moon',[104,-92]),
+  speech:'Messages '+(_social.connections.messages?'connected':'not connected; separate connection, no DM access claimed')+'. Unread '+_shown(_sc.messagesUnread)+', requests '+_shown(_sc.messageRequests)+'. '+_social.policy.send+'.'});
+ push('socialmoon',{id:'social-notifications',name:'Social Notifications',planet:'social',
+  at:at('social','notification desk, counts only',[48,-58]),
+  speech:_shown(_sc.notificationsUnread)+' unread notifications by safe count. AEO-1 organizes through Ace; no notification text in public OC.'});
+ push('socialmoon',{id:'social-comments-likes',name:'Comments and Likes',planet:'social',
+  at:at('social','MUSE-9 comments and likes desk',[122,-70]),
+  speech:_shown(_sc.commentsNew)+' new comments, '+_shown(_sc.likesNew)+' new likes. Counts only; people and words stay private.'});
+ push('socialmoon',{id:'social-leads-drafts',name:'Social Leads and Drafts',planet:'social',
+  at:at('social','lead and approval desk',[72,-38]),
+  speech:_shown(_sc.leads)+' leads, '+_shown(_sc.drafts)+' drafts, '+_shown(_sc.awaitingApproval)+' awaiting exact owner approval. Draft text never enters OC.'});
+ _social.agents.forEach(function(a,i){var mine=_social.tasks.filter(function(x){return x.agent===a.name});
+  push('socialmoon',{id:'social-agent:'+a.name,name:a.name+' — '+a.seat,planet:'social',
+   at:at('social','named Social Moon seat',[42+i*24,-122]),
+   speech:a.job+'. Tasks: '+(mine.map(function(x){return x.kind+' ('+x.status+')'}).join('; ')||'none recorded this run')+'.'})});
  /* Shell + Treasury */
  var shell=architectShell();
  push('shell',{id:'super-seed',name:shell.name,planet:shell.planet,
@@ -1938,11 +1975,12 @@ function filterIndex(planets,f,ctx){
   tinybrains:{count:items.tinybrains.length,unit:'Tiny Brains deployed, one per covered planet, no overlap unless forcibly moved; tap TB + to deploy another where needed'},
   trails:{count:tw.counts.trails,unit:'pipeline trails, '+tw.counts.withScent+' with recorded scent, '+tw.counts.bright+' bright, '+tw.counts.storm+' storm or frozen, '+tw.counts.namedBehaviors+' named behaviors at threshold, experimental and advisory, gates supreme, 0 sales'},
   purpose:{count:pl2.entries.length,unit:'systems and things with drive, purpose, who it serves, success evidence, failure signal and gates; no decoration without a job'},
+  socialmoon:{count:items.socialmoon.length,unit:'Social Media Moon places and named seats; profile '+(_social.connections.profile?'connected to Ace':'not connected')+', messages '+(_social.connections.messages?'connected':'not connected')+', safe counts and generic tasks only, OC never sends'},
   shell:{count:items.shell.length,unit:cst.treasury?'the Architect Shell and the Orbital Treasury':'the Architect Shell; treasury loads with recorded state'}};
  var presets=FILTER_PRESETS.map(function(p){return {id:p.id,label:p.label,icon:p.icon,layers:p.layers.slice(),
    count:counts[p.id].count,unit:counts[p.id].unit,
    speech:p.label+': '+counts[p.id].count.toLocaleString()+' '+counts[p.id].unit+'.'}});
- return {run:f.runs||0,at:now,civ:civ,trailWeather:tw,purposeLedger:pl2,corporate:_corp,presets:presets,counts:counts,items:items,
+ return {run:f.runs||0,at:now,civ:civ,trailWeather:tw,purposeLedger:pl2,corporate:_corp,socialMoon:_social,presets:presets,counts:counts,items:items,
   people:people,limit:'Recorded state only. Base planets always stay on the map; a filter isolates the overlay. '+
    'Current spot is page-open movement, a live core planet, an assignment, or a home seat — said plainly, never GPS. '+
    'Aggregates are pools, not people. Orbitals never dollars, 0 sales.'}}
@@ -2219,7 +2257,7 @@ function moveTinyBrain(planets,st,id,pid,opts,now){
  st.feed.push(line);
  return {ok:true,brain:b,coverage:tinyBrainCoverage(planets,st),speech:line}}
 
-var api={corporate:CORP,naturalExplorers:NATEXP,climateChip:CHIP,TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
+var api={socialMoon:SOCIAL,corporate:CORP,naturalExplorers:NATEXP,climateChip:CHIP,TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
  createState:createState,advance:advance,ships:ships,status:status,planetPipelines:planetPipelines,feedback:feedback};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 
@@ -2500,6 +2538,13 @@ function boot(){
     g.font='bold '+(8*scale)+'px monospace';
     g.fillText(named?'NAMED':x.weather.toUpperCase()+' '+x.net,p.x,p.y+24*scale)}
    hit(p,20,x)});
+  if(LAY.socialmoon)it.socialmoon.forEach(function(x){var p=itemXY(x,scale);if(!p)return;
+   var moon=x.id==='social-media-moon';g.strokeStyle='#ff4fd8';g.lineWidth=moon?2:1;
+   g.beginPath();g.arc(p.x,p.y,(moon?15:8)*scale,0,7);g.stroke();g.lineWidth=1;
+   g.fillStyle='#ffd7f4';g.font='bold '+((moon?15:10)*scale)+'px monospace';g.textAlign='center';
+   g.fillText(moon?'🌙':'✦',p.x,p.y+4*scale);
+   if(moon){g.font='bold '+(8*scale)+'px monospace';g.fillText('SOCIAL MOON',p.x,p.y+28*scale)}
+   hit(p,moon?24:16,x)});
   if(LAY.purpose&&FILTER.id==='purpose')it.purpose.slice(0,220).forEach(function(x){
    var p=itemXY(x,scale);if(!p)return;dot(p.x,p.y,2.6,'#ffd700');hit(p,12,x)});
   if(HL){var fresh=null;Object.keys(it).forEach(function(k){it[k].forEach(function(x){
@@ -2660,6 +2705,7 @@ function boot(){
   senseTrail:function(who,pid){return senseTrail(planets,factory,{tinyBrains:tst},who,pid)},
   readTrail:function(who,pid){return readTrail(planets,factory,{tinyBrains:tst,core:fullCore()},who,pid)},
   purposeLedger:function(){return purposeLedger(planets,factory,{tinyBrains:tst,core:fullCore()})},
+  socialMoon:function(){return SOCIAL.moon(factory)},
   transferEnergy:function(o){return transferEnergy(planets,factory,trailSignatures(planets,factory,{tinyBrains:tst,core:fullCore()}),root.__OC_ENERGY_STATE=root.__OC_ENERGY_STATE||{adjust:{},receipts:[]},o)},
   factory:function(){return factory},planets:function(){return planets},councilStateRaw:function(){return cst},
   tinyBrains:function(){return tst},
