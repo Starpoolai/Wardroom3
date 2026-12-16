@@ -32,3 +32,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-E637BCDF · almanac · Weekly Count Calendar — A Solo Owner Edition · AUGER-1 → STAGE-1 79/100 capped
 - OCF-6C460814 · dropworld · Sealed Capsule Custody Log — A Solo Owner Edition · SIFT → SEAL-1 79/100 capped
 - OCF-5A38610B · dropworld · Sealed Index Template — A Solo Owner Edition · SIFT → STAGE-1 79/100 capped
+- OCF-3F3166FC · influencer · Short-Video Shot List — A Two-Person Shop Edition · MUSE-9 → STAGE-1 79/100 capped
+- OCF-FB5E0AA8 · command · Standup and Decision Log — A Two-Person Shop Edition · ATLAS → SEAL-1 79/100 capped
+- OCF-7B188577 · social · AEO Storefront Skeleton (Blank) — A Two-Person Shop Edition · AEO-1 → SEAL-1 79/100 capped

@@ -1,13 +1,13 @@
-# Ace follow-up packet — run 10
+# Ace follow-up packet — run 11
 
 GitHub woke it. Ace goes right after.
 
-Made: OCF-E637BCDF, OCF-6C460814, OCF-5A38610B · Failures: 0 · Peer lessons: 3 · Ace-role trainee: ORACLE-X · LLM used: False
+Made: OCF-3F3166FC, OCF-FB5E0AA8, OCF-7B188577 · Failures: 0 · Peer lessons: 3 · Ace-role trainee: PACK-1 · LLM used: False
 
 ## Lessons
-- weekly_count passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- capsule_custody_log passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
-- sealed_index passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
+- shot_list passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- standup_decision_log passed hashes/sections at 79 capped; 6 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- aeo_skeleton passed hashes/sections at 79 capped; 7 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
 
 ## Ace brings next
 - real recorded data for planets with none

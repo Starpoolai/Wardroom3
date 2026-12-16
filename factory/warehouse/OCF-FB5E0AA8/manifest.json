@@ -1,0 +1,186 @@
+{
+  "sku": "OCF-FB5E0AA8",
+  "combo": "standup_decision_log|a two-person shop",
+  "title": "Standup and Decision Log \u2014 A Two-Person Shop Edition",
+  "planet": "command",
+  "design": "standup_decision_log",
+  "maker": "ATLAS",
+  "checker": "SEAL-1",
+  "locals": "locals:command",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "77983f514106cbf9578e48591f8d201c5dfc0a689a2eb4ff91f09ac7dffd2504",
+    "goods.html": "94e324f666e28ca0d83d073415bb438e6ee9faa72a9b55e10a763244412638f2",
+    "blank.csv": "064bd3db7dd2fcfc0cfc4e773f7f42e5a14bd68ad3903b546f6e83060baea4e8",
+    "goods.ai.json": "16eb6152b04ea346dd325137ab458ffdc3653311c9e56873bd6613f132de0026"
+  },
+  "run": 11,
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "11:OCF-FB5E0AA8",
+    "seedHash": "15a79a70",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Klik",
+      "level": "Experienced"
+    },
+    "skin": "Construction",
+    "tone": "Playful",
+    "voice": "Warm",
+    "temperature": 53,
+    "task": "produce checked drafts",
+    "tools": [
+      "schema",
+      "bench",
+      "checker"
+    ],
+    "planet": "command",
+    "lane": "standup_decision_log",
+    "physical": {
+      "routing": "strongest eligible trail",
+      "speed": 1.0,
+      "checkingPasses": 2,
+      "job": {
+        "station": "command specialty factory",
+        "lane": "standup_decision_log",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "incident management",
+          "escalation",
+          "service-level agreement",
+          "decision table",
+          "NIST AI Risk Management Framework",
+          "OWASP Top 10 for LLM Applications"
+        ],
+        "publicFound": [
+          {
+            "title": "Incident management",
+            "url": "https://en.wikipedia.org/wiki/Incident_management"
+          },
+          {
+            "title": "Escalation",
+            "url": "https://en.wikipedia.org/wiki/Escalation"
+          },
+          {
+            "title": "Service-level agreement",
+            "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+          },
+          {
+            "title": "Decision table",
+            "url": "https://en.wikipedia.org/wiki/Decision_table"
+          }
+        ],
+        "receipt": {
+          "recorded": 6,
+          "public": 4,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "incident": [
+            0,
+            6
+          ],
+          "management": [
+            0,
+            4,
+            6
+          ],
+          "escalation": [
+            1,
+            7
+          ],
+          "service": [
+            2,
+            8
+          ],
+          "level": [
+            2,
+            8
+          ],
+          "agreement": [
+            2,
+            8
+          ],
+          "decision": [
+            3,
+            9
+          ],
+          "table": [
+            3,
+            9
+          ],
+          "nist": [
+            4
+          ],
+          "risk": [
+            4
+          ],
+          "framework": [
+            4
+          ],
+          "owasp": [
+            5
+          ],
+          "applications": [
+            5
+          ]
+        },
+        "cues": {
+          "persona": "Klik Experienced, Construction, Playful",
+          "timing": "make, check, teach",
+          "trails": "6 recorded topics on command trails",
+          "tools": [
+            "schema",
+            "bench",
+            "checker"
+          ]
+        },
+        "receipt": {
+          "indexed": 10,
+          "terms": 13
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "graph",
+        "name": "Graph Theory",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "linear_algebra",
+        "name": "Linear Algebra",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}
