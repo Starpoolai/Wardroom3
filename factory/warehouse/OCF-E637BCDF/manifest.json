@@ -1,0 +1,153 @@
+{
+  "sku": "OCF-E637BCDF",
+  "combo": "weekly_count|a solo owner",
+  "title": "Weekly Count Calendar \u2014 A Solo Owner Edition",
+  "planet": "almanac",
+  "design": "weekly_count",
+  "maker": "AUGER-1",
+  "checker": "STAGE-1",
+  "locals": "locals:almanac",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "c0337235697dd27bbb49715be0f035ae519feecc11f4fcf1b531d6339e75aae3",
+    "goods.html": "5c501183af5862c361cb28ff083ff138b77e2e484f7e5e37169ed4d65381adf4",
+    "blank.csv": "20e6eef103e4ce83298d866be7ef9af46280f7e70292f49ef67fbd7b9d8a3147",
+    "goods.ai.json": "02c24b6620ec947b64454e0607272ea27ddba25987bba9ad0b9a78d9d7a5dbd1"
+  },
+  "run": 10,
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "10:OCF-E637BCDF",
+    "seedHash": "f29de0fc",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Tailor",
+      "level": "Seasoned Expert"
+    },
+    "skin": "Boss",
+    "tone": "Professional",
+    "voice": "Bright",
+    "temperature": 35,
+    "task": "produce checked drafts",
+    "tools": [
+      "ledger",
+      "council table",
+      "seal"
+    ],
+    "planet": "almanac",
+    "lane": "weekly_count",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "almanac specialty factory",
+        "lane": "weekly_count",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "NOAA monthly forecast verification",
+          "NOAA seasonal forecast verification Heidke skill score"
+        ],
+        "publicFound": [
+          {
+            "title": "Monthly Alaska Verification",
+            "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
+          },
+          {
+            "title": "Seasonal Verification Part 2: Electric Boogaloo",
+            "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
+          }
+        ],
+        "receipt": {
+          "recorded": 2,
+          "public": 2,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "noaa": [
+            0,
+            1
+          ],
+          "monthly": [
+            0,
+            2
+          ],
+          "forecast": [
+            0,
+            1
+          ],
+          "verification": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "seasonal": [
+            1,
+            3
+          ],
+          "heidke": [
+            1
+          ],
+          "skill": [
+            1
+          ],
+          "score": [
+            1
+          ],
+          "alaska": [
+            2
+          ],
+          "part": [
+            3
+          ],
+          "electric": [
+            3
+          ],
+          "boogaloo": [
+            3
+          ]
+        },
+        "cues": {
+          "persona": "Tailor Seasoned Expert, Boss, Professional",
+          "timing": "check first, move exact",
+          "trails": "2 recorded topics on almanac trails",
+          "tools": [
+            "ledger",
+            "council table",
+            "seal"
+          ]
+        },
+        "receipt": {
+          "indexed": 4,
+          "terms": 12
+        }
+      }
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-6C460814",
+  "title": "Sealed Capsule Custody Log \u2014 A Solo Owner Edition",
+  "planet": "dropworld",
+  "design": "capsule_custody_log",
+  "fields": [
+    "capsule_id",
+    "sealed_at",
+    "sealed_by",
+    "hash",
+    "held_by",
+    "transferred_to",
+    "opened_at",
+    "condition"
+  ],
+  "job": "Track a sealed capsule hand to hand",
+  "steps": [
+    "Capsule id and hash at sealing",
+    "Sealed_by and held_by always named",
+    "Every transfer has a receiver",
+    "Opened_at only under the open rule",
+    "Condition recorded at each handoff",
+    "Fields, in order: capsule_id, sealed_at, sealed_by, hash, held_by, transferred_to, opened_at, condition. Unknown stays UNKNOWN."
+  ],
+  "example": "Capsule C-3 sealed Monday, hash recorded, held by archivist, transferred to vault, unopened, condition intact",
+  "traps": [
+    "Custody gaps",
+    "Hash taken after opening",
+    "Condition assumed"
+  ],
+  "refs": [],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}

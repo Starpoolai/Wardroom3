@@ -1,16 +1,13 @@
-# Ace follow-up packet — run 9
+# Ace follow-up packet — run 10
 
 GitHub woke it. Ace goes right after.
 
-Made: OCF-6D962DFD, OCF-BDE2E97A, OCF-6A68B9AA · Failures: 3 · Peer lessons: 3 · Ace-role trainee: NOVA-7 · LLM used: False
+Made: OCF-E637BCDF, OCF-6C460814, OCF-5A38610B · Failures: 0 · Peer lessons: 3 · Ace-role trainee: ORACLE-X · LLM used: False
 
 ## Lessons
-- rehearsal_report passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- forecast_seal_log passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- handoff_cards passed hashes/sections at 79 capped; 6 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
-- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
-- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
+- weekly_count passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- capsule_custody_log passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
+- sealed_index passed hashes/sections at 79 capped; no recorded planet data, so spec only - Ace should bring real data next visit. Rehearsal and rights still block buyer-ready.
 
 ## Ace brings next
 - real recorded data for planets with none

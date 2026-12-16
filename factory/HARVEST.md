@@ -29,3 +29,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-6D962DFD · proving · Human Rehearsal Report Form — A Solo Owner Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-BDE2E97A · almanac · Sealed Forecast Log (Blank) — A Solo Owner Edition · AUGER-1 → STAGE-1 79/100 capped
 - OCF-6A68B9AA · command · Handoff Cards — A Two-Person Shop Edition · QUILL → SEAL-1 79/100 capped
+- OCF-E637BCDF · almanac · Weekly Count Calendar — A Solo Owner Edition · AUGER-1 → STAGE-1 79/100 capped
+- OCF-6C460814 · dropworld · Sealed Capsule Custody Log — A Solo Owner Edition · SIFT → SEAL-1 79/100 capped
+- OCF-5A38610B · dropworld · Sealed Index Template — A Solo Owner Edition · SIFT → STAGE-1 79/100 capped
