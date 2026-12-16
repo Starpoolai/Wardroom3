@@ -1,0 +1,879 @@
+{
+ "at": "2026-12-16 PST",
+ "checkerFix": "02 review scripts: sentiment-conditional asks rewritten neutral by the independent checker (no review gating)",
+ "counts": {
+  "buyerReady": 0,
+  "dollars": 0,
+  "drills": 10,
+  "internalPass": 10,
+  "listed": 0,
+  "sold": 0
+ },
+ "drills": [
+  {
+   "canonSlice": [
+    "planet:command",
+    "agent:SCRIBE-1",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "A log with names and numbers but no owner or due time: a list nobody works.",
+    "fix": "Refuse a row without owner+due; sort Now first, then earliest due.",
+    "good": "Now call due in 20 minutes has a named lead and a next step.",
+    "risk": "customer numbers are private; consent rules for calls/texts are the buyer's",
+    "rule": "IF making Missed-Call Callback Tracker THEN Refuse a row without owner+due; sort Now first, then earliest due."
+   },
+   "drill_id": "PD10-01",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "allOwned": true,
+     "queue": [
+      "F3",
+      "F1",
+      "F2"
+     ]
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "15-column CSV (60 rows), 3 fictional example rows, callback guide, printable counter sheet",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "owned callback queue, overdue flagged, every row closable",
+     "inputs": "fictional missed calls with urgency and due times",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "Name the job: no missed call without an owner, a due time and a close.",
+     "Design columns in call order: received, who, need, urgency, owner, due, attempts, reached, outcome, next step, closed.",
+     "Write urgency rules (Now/Today/Next business day) and escalation in plain words.",
+     "Make 3 fictional examples (555 numbers only) covering booked, fixed, still open.",
+     "Render the same fields as a printable counter sheet; parse CSV and HTML."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "CSV widths exact",
+     "owner and due on every open row",
+     "555 fictional numbers only",
+     "no recovered-revenue claim"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:SCRIBE-1",
+   "planet": "planet:command",
+   "product": "Missed-Call Callback Tracker"
+  },
+  {
+   "canonSlice": [
+    "planet:social",
+    "agent:QUILL",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "'If you are happy, review us; if not, reply privately' \u2014 review gating.",
+    "fix": "Remove the condition; same link, same words, help offered to everyone.",
+    "good": "'An honest review, whatever your experience was' with the same link for all.",
+    "risk": "highest compliance risk in the set; verify destination platform policy before any listing",
+    "rule": "IF making Review Request Script Kit THEN Remove the condition; same link, same words, help offered to everyone."
+   },
+   "drill_id": "PD10-02",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "gatingCaught": 1,
+     "neutralKept": 1,
+     "screened": 2
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "44 neutral scripts/replies, honest-review rules, follow-up tracker CSV",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "neutral scripts only; gating phrases caught",
+     "inputs": "script set plus gating phrases to hunt",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "Write the rules first: same neutral ask to everyone, no gating, no incentives, one reminder max.",
+     "Draft scripts by moment: text, email, in person, follow-up, bad-review reply, mixed reply.",
+     "Screen every script for sentiment conditions ('if you are happy') and rewrite neutral.",
+     "Add a tracker so nobody is asked twice; do-not-ask-again column.",
+     "Independent checker re-screens for gating before the packet moves."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "zero gating phrases",
+     "one reminder max",
+     "no incentive or rating demand",
+     "no platform logos/brands"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:QUILL",
+   "planet": "planet:social",
+   "product": "Review Request Script Kit"
+  },
+  {
+   "canonSlice": [
+    "planet:command",
+    "agent:Tova Meridian",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "'All good' with an unowned delivery problem hidden in notes.",
+    "fix": "Unfinished work gets its own field with owner+next action or the card fails.",
+    "good": "Unfinished job names owner, next action and time; both shifts sign.",
+    "risk": "operations aid only, not HR, legal, medical or food-safety advice",
+    "rule": "IF making Shift Handoff Cards THEN Unfinished work gets its own field with owner+next action or the card fails."
+   },
+   "drill_id": "PD10-03",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "card": {
+      "happened": "delivery short one case",
+      "next": "before 10:00",
+      "owner": "Morning lead",
+      "signedIn": true,
+      "signedOut": true,
+      "unfinished": "call supplier"
+     }
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "12 cards in markdown and printable HTML (opening to manager/lead)",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "complete card the next shift can read back",
+     "inputs": "fictional closing handoff with one unfinished job",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "List the moments a shift starts blind: opening, mid, closing, kitchen, floor, counter, cash, stock, issue, delivery, maintenance, lead.",
+     "Give every card the same spine: what happened, what is unfinished, who owns it, next action, sign-off.",
+     "Keep fields blank-and-writeable; no invented safety numbers.",
+     "Mirror markdown and HTML exactly, one card per printed block.",
+     "Count cards in both formats; they must match."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "12 cards both formats",
+     "sign-off on every card",
+     "no medical/HR/legal claims",
+     "incidents kept private"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:Tova Meridian",
+   "planet": "planet:command",
+   "product": "Shift Handoff Cards"
+  },
+  {
+   "canonSlice": [
+    "planet:command",
+    "agent:DEAL-1",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "'Make it good, use your judgment' with no checks.",
+    "fix": "Refuse and name the missing fields; patch the example, not the system.",
+    "good": "Packet names unknowns and stops before inventing a discount.",
+    "risk": "no AI-company affiliation; check marketplace AI-disclosure rules first",
+    "rule": "IF making AI Task Contract Pack THEN Refuse and name the missing fields; patch the example, not the system."
+   },
+   "drill_id": "PD10-04",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "completeAccepted": true,
+     "refusedMissing": [
+      "inputs",
+      "constraints",
+      "output",
+      "checks",
+      "unknowns",
+      "escalation"
+     ]
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "master contract, 6 task templates, 4 worked examples, quality checks and fixes",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "complete accepted; incomplete refused with exact field",
+     "inputs": "task packet, one complete and one missing unknowns",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "State the contract spine: goal, inputs, constraints, exact output, pass/fail, unknowns, escalation.",
+     "Specialize 6 templates (reply, research, data, marketing, plan, build) without copying prompt packs.",
+     "Work 4 examples end to end, including a missing-input stop.",
+     "Write quality checks as good/bad+fix cards a checker can grade.",
+     "Label it a work specification, never a legal contract."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "all contract fields present",
+     "unknowns never guessed",
+     "checker is not maker",
+     "not-legal label"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:DEAL-1",
+   "planet": "planet:command",
+   "product": "AI Task Contract Pack"
+  },
+  {
+   "canonSlice": [
+    "planet:market",
+    "agent:LEDGER-2",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "Hand-typed status that goes stale the first time stock moves.",
+    "fix": "Every derived column is a guarded formula; checker recomputes examples.",
+    "good": "1 on hand, point 2, target 6 -> LOW, order 5, value exact.",
+    "risk": "CSV keeps formulas as text until opened in a spreadsheet; say so",
+    "rule": "IF making Small Shop Inventory Tracker THEN Every derived column is a guarded formula; checker recomputes examples."
+   },
+   "drill_id": "PD10-05",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "rows": [
+      {
+       "order": 3,
+       "status": "OK",
+       "value": 55.5
+      },
+      {
+       "order": 5,
+       "status": "LOW",
+       "value": 11.25
+      },
+      {
+       "order": 6,
+       "status": "OUT",
+       "value": 0.0
+      }
+     ]
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "16-column CSV with live formulas (80 rows), 10 fictional items, guide, count sheet",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "computed value, status and reorder units",
+     "inputs": "fictional stock rows",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "Columns in shelf order: code, item, location, on hand, reorder point, target, cost, value, status, to order.",
+     "Formulas, not typed answers: value=on hand x cost; OUT/LOW/OK; units to order=max(target-on hand,0).",
+     "Blank rows stay blank (IF guards), so the sheet never shouts false alarms.",
+     "10 fictional items spanning OK, LOW and OUT.",
+     "Count sheet for the shelf; guide says save as workbook to keep formulas."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "formulas parse and recompute",
+     "blank rows blank",
+     "no POS/integration claim",
+     "not accounting advice"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:LEDGER-2",
+   "planet": "planet:market",
+   "product": "Small Shop Inventory Tracker"
+  },
+  {
+   "canonSlice": [
+    "planet:command",
+    "agent:SCRIBE-1",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "'Cut no-shows in half' promised on the cover.",
+    "fix": "Measure, test one change, compare; claims stay out.",
+    "good": "3 no-shows of 20 booked = 15.0%, most common reason named.",
+    "risk": "appointment data is private; fees/messages need the buyer's lawful policy and consent",
+    "rule": "IF making Appointment No-Show Tracker THEN Measure, test one change, compare; claims stay out."
+   },
+   "drill_id": "PD10-06",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "booked": 20,
+     "noShows": 3,
+     "oneFix": "day-before confirm",
+     "ratePct": 15.0
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "15-column tracker, weekly summary, 10 reminder scripts, 2-week guide",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "exact no-show rate and one fix to test",
+     "inputs": "fictional week of bookings",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "Log every booking: reminders sent, confirmed, showed, late, reason, rebooked.",
+     "Scripts at booking, 48h, day-before, morning-of, plus kind no-show follow-ups.",
+     "Weekly summary with the rate written as a formula in words: no-shows/total x100.",
+     "Guide tests ONE change for 7 days, then compares; no guaranteed result.",
+     "Fictional example rows marked delete-before-use."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "rate math exact",
+     "first names only",
+     "deposit policy is buyer's own",
+     "no fewer-no-shows guarantee"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:SCRIBE-1",
+   "planet": "planet:command",
+   "product": "Appointment No-Show Tracker"
+  },
+  {
+   "canonSlice": [
+    "planet:social",
+    "agent:CATCH-1",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "30 rows of 'post something engaging'.",
+    "fix": "A row is finished or it does not ship; checker counts and samples.",
+    "good": "Day names the shot, the first line and one honest call to action.",
+    "risk": "no automated posting, music or image rights bundled",
+    "rule": "IF making 30-Day Social Content Calendar THEN A row is finished or it does not ship; checker counts and samples."
+   },
+   "drill_id": "PD10-07",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "days": 30,
+     "unique": 30
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "30 finished CSV days (theme, format, hook, caption starter, call to action), captions guide",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "30 unique finished days, no empty hook",
+     "inputs": "30-day plan",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "30 days, each finished: theme, format, first-line hook, what to show, caption starter, call to action.",
+     "Rotate proof, people, process, offer and community so it never reads as 30 ads.",
+     "Brackets only where the shop's true detail belongs.",
+     "Guide: real photos, captions on video, permission before posting a customer.",
+     "Count days 1-30 exact; no platform logos, no growth claims."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "days 1-30 exact",
+     "no copied captions/hashtag banks",
+     "no engagement guarantee",
+     "permission rule stated"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:CATCH-1",
+   "planet": "planet:social",
+   "product": "30-Day Social Content Calendar"
+  },
+  {
+   "canonSlice": [
+    "planet:printforge",
+    "agent:SCRIBE-1",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "Invented food temperatures printed as if certified.",
+    "fix": "Blank field plus 'your local rules'; never certification language.",
+    "good": "'Temps logged ___' filled from the owner's own local rule.",
+    "risk": "cash, security and food rules vary by jurisdiction",
+    "rule": "IF making Opening and Closing Checklist Bundle THEN Blank field plus 'your local rules'; never certification language."
+   },
+   "drill_id": "PD10-08",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "checks": 60,
+     "safetyFields": "blank for local rules",
+     "shopTypes": 5
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "5 shop types, 60 checks, printable HTML and markdown, make-it-stick note",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "60 checks, blank safety fields, signed close",
+     "inputs": "fictional closing run",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "Five real shop types; opening and closing sequences in walking order.",
+     "Six checks a side: short enough to actually do, initial and time each line.",
+     "Temperatures and sanitation stay blank fields for the owner's local rules.",
+     "Mirror HTML and markdown; count checks in both.",
+     "One page on making it stick: laminate, same place, lead initials."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "60 checks both formats",
+     "no invented temperatures",
+     "initials/time lines",
+     "not legal/food-safety advice"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:SCRIBE-1",
+   "planet": "planet:printforge",
+   "product": "Opening and Closing Checklist Bundle"
+  },
+  {
+   "canonSlice": [
+    "planet:ebook",
+    "agent:QUILL",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "A polished refund promise the owner never made.",
+    "fix": "Unknown stays blank and flagged; same true answer everywhere.",
+    "good": "Hours and parking answered from facts; refund policy marked owner-review.",
+    "risk": "legal, refund, privacy and warranty wording needs professional review",
+    "rule": "IF making Customer FAQ Builder THEN Unknown stays blank and flagged; same true answer everywhere."
+   },
+   "drill_id": "PD10-09",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "answered": [
+      "hours",
+      "parking"
+     ],
+     "refundPolicy": "OPEN owner-review"
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "40-question worksheet, answer templates, 40-row tracker CSV",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "true answers only; unknown policy left open",
+     "inputs": "fictional shop facts",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "40 questions customers actually ask, grouped from hours to 'what if I am not happy'.",
+     "Worksheet prompts the true answer out loud before polishing.",
+     "Templates say fill the brackets, delete what is not true.",
+     "Tracker: final answer, checked date, checked by, published where.",
+     "Policy answers flagged for owner/professional review."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "40 questions exact",
+     "no invented policies",
+     "checked-date column",
+     "delete-what-is-not-true rule"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:QUILL",
+   "planet": "planet:ebook",
+   "product": "Customer FAQ Builder"
+  },
+  {
+   "canonSlice": [
+    "planet:ebook",
+    "agent:Echo",
+    "canon:ingredients",
+    "canon:gates",
+    "canon:sale",
+    "canon:checker",
+    "canon:truth"
+   ],
+   "checker": "agent:VERA Threshold",
+   "distill": {
+    "bad": "A worker quietly rewrites canon to fit the scene.",
+    "fix": "Bounce with the exact locked ID; delta proposed and owner-gated.",
+    "good": "Draft cites locked IDs; new detail proposed, not overwritten.",
+    "risk": "generic writer positioning; check the product name before listing",
+    "rule": "IF making Worldbuilding Canon Cards THEN Bounce with the exact locked ID; delta proposed and owner-gated."
+   },
+   "drill_id": "PD10-10",
+   "duplicationRecipe": [
+    "Take the locked canon slice and this contract, never a seller product.",
+    "Re-derive the fields/scripts from the job in your own words; market pages are ingredients for category and format only.",
+    "Build finished files (no empty rows sold as content), fictional examples, README, LICENSE-DRAFT, RIGHTS-PROVENANCE.",
+    "Parse every CSV/HTML, count every claimed card/day/question, screen private data, brands and claims.",
+    "A checker who did not make it grades against the acceptance checks; 3 strikes escalates.",
+    "Stop at the gates: human rights check, human rehearsal, owner tap. No price, listing or sale from a drill."
+   ],
+   "execute": {
+    "evidence": {
+     "bounced": [
+      "canon:gates"
+     ],
+     "error": "canon:gates is locked: capped 79",
+     "slot": "[OPEN_SLOT]"
+    },
+    "fictionalInputsOnly": true
+   },
+   "files": "24 printable cards (12 types x2), Canon Slice / OPEN_SLOT system guide",
+   "gates": {
+    "buyerReady": false,
+    "humanRehearsal": "not done",
+    "listed": false,
+    "ownerTap": "not given",
+    "price": "not locked",
+    "rights": "UNKNOWN pending human check",
+    "scoreCapped": 79,
+    "sold": false
+   },
+   "generate": {
+    "contract": {
+     "constraints": [
+      "original words only, ingredients never copying",
+      "fictional examples, no private data",
+      "no brand names, logos or seller layout",
+      "no income/results claims",
+      "rights UNKNOWN, not buyer-ready"
+     ],
+     "escalation": "3 strikes to agent:MARLO Outway, then human",
+     "expectedOutput": "conflict bounced once with exact error; slot stays open",
+     "inputs": "locked slice plus a conflicting draft card",
+     "unknowns": "UNKNOWN or [OPEN_SLOT], never guessed"
+    },
+    "steps": [
+     "12 card types: place, person, rule, object, event, faction, creature/machine, saying, OPEN_SLOT, contradiction, timeline, sensory.",
+     "Card states and the bounce rule: draft against locked slices, bounce conflicts once.",
+     "Slice test before locking; missing detail is OPEN_SLOT, never a guess.",
+     "One original worked example, no franchise names, rules or art.",
+     "24 printable cards counted in the HTML."
+    ]
+   },
+   "grade": {
+    "acceptanceChecks": [
+     "24 cards counted",
+     "OPEN_SLOT never guessed",
+     "no franchise material",
+     "delta owner-gated"
+    ],
+    "internal": "PASS",
+    "note": "internal workflow proof only; cap 79, outer gates decide release"
+   },
+   "independentCheck": "agent:Echo",
+   "maker": "agent:Echo",
+   "planet": "planet:ebook",
+   "product": "Worldbuilding Canon Cards"
+  }
+ ],
+ "honest": "10 finished-file products drilled locally on fictional inputs; NOT buyer-ready, listed, priced or sold; rights UNKNOWN, human rehearsal not done, owner tap not given; run 14, 42 OC drafts capped 79, 0 sales",
+ "nextProof": "human rights check and human rehearsal on one product, then owner tap",
+ "schema": "oc-product-drills-10-v1"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Digital Product Provenance Passport",
+  "planet": "assay",
+  "design": "production_manifest_pm-02",
+  "manifest": "PM-02",
+  "manifestHash": "13f5a7c6fc02b3f1941eb18e4dbb23b64040d40bb73c4e82eb1ab73bd462cfdc",
+  "orchestrator": "Ace",
+  "fields": [
+    "product",
+    "version",
+    "maker",
+    "checker",
+    "source_ids",
+    "file_hashes",
+    "rights",
+    "rehearsal",
+    "owner_tap",
+    "gates_clear",
+    "state"
+  ],
+  "csvFile": "provenance-passports.csv",
+  "job": "a passport that travels with a digital product: lineage, hashes, rights label, rehearsal and gates",
+  "steps": [
+    "Open the passport when the product is born, not when it is sold.",
+    "Record ingredient pointers, never copied wording, with taint.",
+    "Hash every delivered file; a changed hash is a new version.",
+    "Rights, rehearsal and owner tap stay UNKNOWN or not done until true.",
+    "The buyer copy shows the same labels the maker saw."
+  ],
+  "traps": [
+    "provenance written after the sale",
+    "a hash nobody rechecks",
+    "rights clear by confidence",
+    "a passport sold as a certification"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:assay"
+  ],
+  "materialIds": [
+    "MAT-9bf3e7a001",
+    "MAT-9039f66e8f",
+    "MAT-4f32401f80",
+    "MAT-e022163599",
+    "MAT-62ce88c9c7",
+    "MAT-e37c2e9c74",
+    "MAT-c2f94eb9c5"
+  ],
+  "internalSources": [
+    "factory/master_audit.py",
+    "factory/location.py"
+  ],
+  "makerRole": "SEAL-1",
+  "checkerRole": "GUARD-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

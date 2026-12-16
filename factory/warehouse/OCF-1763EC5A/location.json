@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-1763EC5A",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.946565 AM PST",
+        "utc": "2026-12-16T19:35:29.946565+00:00",
+        "epochNs": 1797449729946564738,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "AURA",
+      "role": "maker role",
+      "where": {
+        "sector": "inner",
+        "planet": "pleasure",
+        "planetName": "Pleasure Planet",
+        "station": "pleasure works",
+        "coordinates": {
+          "x": -232.65,
+          "y": 18.24,
+          "orbit": 235,
+          "baseAngle": 3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.948058 AM PST",
+        "utc": "2026-12-16T19:35:29.948058+00:00",
+        "epochNs": 1797449729948057887,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.948909 AM PST",
+        "utc": "2026-12-16T19:35:29.948909+00:00",
+        "epochNs": 1797449729948908452,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "inner",
+        "planet": "pleasure",
+        "planetName": "Pleasure Planet",
+        "station": "pleasure warehouse",
+        "coordinates": {
+          "x": -232.65,
+          "y": 18.24,
+          "orbit": 235,
+          "baseAngle": 3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.948935 AM PST",
+        "utc": "2026-12-16T19:35:29.948935+00:00",
+        "epochNs": 1797449729948935152,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "pleasure",
+        "planetName": "Pleasure Planet",
+        "station": "pleasure works",
+        "coordinates": {
+          "x": -232.65,
+          "y": 18.24,
+          "orbit": 235,
+          "baseAngle": 3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->pleasure",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 233.36,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.946565 AM PST",
+        "utc": "2026-12-16T19:35:29.946565+00:00",
+        "epochNs": 1797449729946564738,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.948058 AM PST",
+        "utc": "2026-12-16T19:35:29.948058+00:00",
+        "epochNs": 1797449729948057887,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001493,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 156287.15,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "inner",
+        "planet": "pleasure",
+        "planetName": "Pleasure Planet",
+        "station": "pleasure works",
+        "coordinates": {
+          "x": -232.65,
+          "y": 18.24,
+          "orbit": 235,
+          "baseAngle": 3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "pleasure->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 573.31,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.948058 AM PST",
+        "utc": "2026-12-16T19:35:29.948058+00:00",
+        "epochNs": 1797449729948057887,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.948909 AM PST",
+        "utc": "2026-12-16T19:35:29.948909+00:00",
+        "epochNs": 1797449729948908452,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000851,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 674034.32,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "pleasure",
+        "planetName": "Pleasure Planet",
+        "station": "pleasure warehouse",
+        "coordinates": {
+          "x": -232.65,
+          "y": 18.24,
+          "orbit": 235,
+          "baseAngle": 3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->pleasure",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 573.31,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.948909 AM PST",
+        "utc": "2026-12-16T19:35:29.948909+00:00",
+        "epochNs": 1797449729948908452,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.948935 AM PST",
+        "utc": "2026-12-16T19:35:29.948935+00:00",
+        "epochNs": 1797449729948935152,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.7e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 21472284.64,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "d5aaaa074bbcea28edbf2307f40ef2667500852196c35e78e2b3a22a0fee574c",
+    "no-show-tracker.csv": "632e1d5d596b2bf1ebe00dea43c90e637628037957d2b0c713fad80b4616332e",
+    "cheat-sheet-recipe.md": "b418c0f81c1db55e96f76a55a822f07fc86b2ac27c4ba5d91e4de3b9c4776386",
+    "goods.html": "8c8d18f912ebfe4b3595c67c417ce34937d53afc1cb7a351c39c7b4b3f60d809",
+    "goods.ai.json": "a5a3a5255ae7d63403fa4da2a02fd2cd5287f2abe52f292b2ed8b3c49146edc8",
+    "RIGHTS-PROVENANCE.md": "50afc5f5ce8dfa91623fd6e2d2189297ef11e72ad46d6cd30ee3364ad577e88f"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "4ad2c328d9affb7573871370d996bbdaaee8abc6fd418838f5fe675ca39dd2fd"
+}

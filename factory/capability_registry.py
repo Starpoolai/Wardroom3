@@ -215,6 +215,29 @@ def inventory():
  out.append(entry("oc.universe_bible_model_workers","Live smaller model workers from Bible packets","system","PARTIAL",
   "model dock seam only; no live smaller models spun up, no server proof",
   "factory/universe_bible.py",tags=("canon","model","seam")))
+ out.append(entry("oc.universe_bible_book","Full OC Universe Bible book generated from recorded truth","system","GOT_LOCAL",
+  "14 chapters, canon IDs, planets, agents, species, systems, history, drafts, worker contract, open slots, index; generated so it stays synced, private strings refused",
+  "factory/universe_bible_book.py",inputs=io(state="object"),outputs=io(book="string",canonIds="integer"),
+  tags=("canon","book","bible","index")))
+ out.append(entry("oc.product_remix_drill","Product-Remix Drill factory lane","system","GOT_LOCAL",
+  "standing drill method: Ace seed product, cheat sheet and recipe; each active planet remixes the process in its domain from a locked canon slice; factory code generates, checks, VERA-gates, drills, hashes and packages; no desk copies, no live smaller models",
+  "factory/product_remix.py",inputs=io(seedType="string",planet="string"),outputs=io(manifest="object",files="array"),
+  tags=("drills","remix","factory","teacher")))
+ out.append(entry("oc.product_drills_10","Ten seed product drills, cheat sheets and recipes","system","GOT_LOCAL",
+  "Generate Execute Grade Distill on fictional inputs, acceptance checks, duplication recipes; internal workflow proof only, capped 79, rights UNKNOWN",
+  "factory/product_drills_10.py",inputs=io(drill="string"),outputs=io(evidence="object"),
+  tags=("drills","cheat-sheet","recipe")))
+ out.append(entry("oc.production_manifest","Ace Master Swarm Orchestrator production manifests","system","GOT_LOCAL",
+  "Ace himself breaks a request into strict JSON manifests with style guide, canon slice, gates and CONTENT/FORMULA/VISUAL/CODE_PACKAGER/QA_INSPECTOR tasks; deterministic factory code executes, VERA QA, bounce once then quarantine; no live smaller models",
+  "factory/production_manifest.py",inputs=io(order="object",material="object"),outputs=io(manifest="object",files="array"),
+  tags=("orchestrator","manifest","ace","factory")))
+ out.append(entry("oc.material_supply_line","Material supply line for the swarm","system","GOT_LOCAL",
+  "Robot web-ingest and Ace feeder titles/URLs, canon, shelves, R&D scrap sandbox, drills and lessons, owner orders through 32 Organizers, Echo, VERA and librarian pointers into Ace manifests; summaries not copied, untrusted taint",
+  "factory/production_manifest.py",inputs=io(state="object"),outputs=io(packets="object",counts="object"),
+  tags=("material","scraper","organizers","libraries")))
+ out.append(entry("oc.pdf_xlsx_packaging","PDF and XLSX factory packaging","system","PARTIAL",
+  "partial seam only; stdlib factory delivers MD/CSV/HTML/JSON/ZIP, CSV formulas saved as a workbook after opening",
+  "factory/production_manifest.py",tags=("pdf","xlsx","seam")))
  out.append(entry("oc.capability_registry","Capability registry and broadcasts","system","GOT_LOCAL",
   "structured schemas, intent search, targeted and global broadcasts, ACKs, sandbox ping, rollback",
   "factory/capability_registry.py",inputs=io(query="string"),outputs=io(results="array")))

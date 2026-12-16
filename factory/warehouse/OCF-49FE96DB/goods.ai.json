@@ -1,0 +1,64 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Swarm Drill Pack",
+  "planet": "rnd",
+  "design": "production_manifest_pm-06",
+  "manifest": "PM-06",
+  "manifestHash": "561565ba3c00d3d8104827269ec55ae2ac120790b1529332e9fb4fd30a4b5cf9",
+  "orchestrator": "Ace",
+  "fields": [
+    "drill",
+    "skill",
+    "fictional_input",
+    "expected",
+    "attempts",
+    "passes",
+    "pass_rate",
+    "exact_fails",
+    "lesson"
+  ],
+  "csvFile": "swarm-drills.csv",
+  "job": "bounded drills with fictional inputs: generate, execute, grade, distill, quarantine bad runs",
+  "steps": [
+    "Fictional inputs only, labelled, no private data in a drill.",
+    "Expected output and pass/fail checks written before the run.",
+    "Grade by a checker who did not make it.",
+    "Bad runs quarantine and the example gets patched.",
+    "A drill pass is internal practice, never a product or a sale."
+  ],
+  "traps": [
+    "drills on real customer data",
+    "a pass rate with no denominator",
+    "synthetic proof sold as live proof",
+    "bad runs deleted instead of studied"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:rnd"
+  ],
+  "materialIds": [
+    "MAT-cf31eb6bc3",
+    "MAT-d8615bbd9c"
+  ],
+  "internalSources": [
+    "factory/training_drills_100.json",
+    "factory/product_drills_10.py"
+  ],
+  "makerRole": "ORACLE-X",
+  "checkerRole": "STAGE-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

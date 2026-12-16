@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-C616A6DD",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.062243 AM PST",
+        "utc": "2026-12-16T19:35:30.062243+00:00",
+        "epochNs": 1797449730062242522,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "AUGER-1",
+      "role": "maker role",
+      "where": {
+        "sector": "outer",
+        "planet": "almanac",
+        "planetName": "The Almanac",
+        "station": "almanac works",
+        "coordinates": {
+          "x": 175.87,
+          "y": -326.99,
+          "orbit": 620,
+          "baseAngle": 5.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.063502 AM PST",
+        "utc": "2026-12-16T19:35:30.063502+00:00",
+        "epochNs": 1797449730063502281,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.064785 AM PST",
+        "utc": "2026-12-16T19:35:30.064785+00:00",
+        "epochNs": 1797449730064785184,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "outer",
+        "planet": "almanac",
+        "planetName": "The Almanac",
+        "station": "almanac warehouse",
+        "coordinates": {
+          "x": 175.87,
+          "y": -326.99,
+          "orbit": 620,
+          "baseAngle": 5.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.064815 AM PST",
+        "utc": "2026-12-16T19:35:30.064815+00:00",
+        "epochNs": 1797449730064814508,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "almanac",
+        "planetName": "The Almanac",
+        "station": "almanac works",
+        "coordinates": {
+          "x": 175.87,
+          "y": -326.99,
+          "orbit": 620,
+          "baseAngle": 5.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->almanac",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 371.29,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.062243 AM PST",
+        "utc": "2026-12-16T19:35:30.062243+00:00",
+        "epochNs": 1797449730062242522,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.063502 AM PST",
+        "utc": "2026-12-16T19:35:30.063502+00:00",
+        "epochNs": 1797449730063502281,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.00126,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 294730.98,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "almanac",
+        "planetName": "The Almanac",
+        "station": "almanac works",
+        "coordinates": {
+          "x": 175.87,
+          "y": -326.99,
+          "orbit": 620,
+          "baseAngle": 5.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "almanac->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 588.43,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.063502 AM PST",
+        "utc": "2026-12-16T19:35:30.063502+00:00",
+        "epochNs": 1797449730063502281,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.064785 AM PST",
+        "utc": "2026-12-16T19:35:30.064785+00:00",
+        "epochNs": 1797449730064785184,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001283,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 458670.69,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "almanac",
+        "planetName": "The Almanac",
+        "station": "almanac warehouse",
+        "coordinates": {
+          "x": 175.87,
+          "y": -326.99,
+          "orbit": 620,
+          "baseAngle": 5.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->almanac",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 588.43,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.064785 AM PST",
+        "utc": "2026-12-16T19:35:30.064785+00:00",
+        "epochNs": 1797449730064785184,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.064815 AM PST",
+        "utc": "2026-12-16T19:35:30.064815+00:00",
+        "epochNs": 1797449730064814508,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 20066498.43,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "bb2b7f2dbbf809dffe73125a44f2e791e7416389e2436fd71d97622d9ef8c9d7",
+    "thirty-day-calendar.csv": "e70e322616784bb81e31d05c735791c9e919e9d82ac266f3625f09b451b850a4",
+    "cheat-sheet-recipe.md": "ffb3d7444c6707e48e19b9f1a0507bf7d0e75ba6fda618718b21c3b6b5fd038f",
+    "goods.html": "f020d631a588dc7dc21207973c609efe76ba2c171aa93df3f759d20ea1bad79a",
+    "goods.ai.json": "521d66ab315e520b1fa7206cfe5228b0b063c11b700d463b4f6242f14c979239",
+    "RIGHTS-PROVENANCE.md": "addff8231d059427691e1e1aaad4156a0af1129b668216e142d54df919f683be"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "2c7ae21f5bd9c154916a9d3cc9a6cfc107aef7513e33a093b835d611cb7c66d5"
+}

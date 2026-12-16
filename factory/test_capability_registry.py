@@ -4,8 +4,8 @@ sys.path.insert(0,str(Path(__file__).parent))
 import capability_registry as R, swarm_24_more as S24
 d=R.build(); c=[]; p=d["proof"]; u=p["upgrades"]
 def t(n,x): c.append((n,bool(x)))
-t("counts",d["counts"]["entries"]==1231 and d["counts"]["GOT_LOCAL"]==583
-  and d["counts"]["PARTIAL"]==601 and d["counts"]["BLOCKED"]==47)
+t("counts",d["counts"]["entries"]==1237 and d["counts"]["GOT_LOCAL"]==588
+  and d["counts"]["PARTIAL"]==602 and d["counts"]["BLOCKED"]==47)
 t("schemas",all(e["id"] and e["version"] and len(e["hash"])==64 and e["inputs"]
   and e["outputs"] and e["checker"] for e in d["entries"]))
 t("unknown cost",all(e["cost"]=="UNKNOWN" and e["latency"]=="UNKNOWN" for e in d["entries"]))
@@ -21,8 +21,8 @@ t("broadcasts",len(p["broadcasts"]["topic:capability_global"])==2
 t("acks",len(p["acks"])==5 and all(a["heartbeat"]=="ACK" for a in p["acks"]))
 t("drone slice","fixed lookup" in p["contexts"]["assay regular drone"]["rule"])
 t("need 11",len(d["need"])==11 and len(d["alreadyGot"])==4 and len(d["discard"])==6)
-t("memory labels",d["counts"]["memoryRecords"]==697
-  and d["counts"]["memoryLabels"]=={"episodic":170,"procedural":420,"semantic":107})
+t("memory labels",d["counts"]["memoryRecords"]==709
+  and d["counts"]["memoryLabels"]=={"episodic":170,"procedural":432,"semantic":107})
 t("promotion",u["memory"]["promotion"]["ok"] and not u["memory"]["tooFew"]["ok"]
   and not u["memory"]["unverified"]["ok"])
 t("alliance",u["alliance"]["smallestCrew"]==2 and u["alliance"]["orbBudget"]==24)
@@ -35,7 +35,7 @@ t("governor",u["governor"]["hqGrant"]["grant"]==64 and u["governor"]["noGap"]["g
 t("overhead",u["overhead"]["beforePercent"]==72.7 and u["overhead"]["afterPercent"]<72.7
   and u["overhead"]["tokens"]=="UNKNOWN")
 t("creation","capabilityRegistry" in json.loads((R.FAC/"creation_board.json").read_text())["current"]["sources"])
-t("audit",json.loads((R.FAC/"master_audit.json").read_text())["trail"][-1]["audit_id"]=="MA-2026-12-16-019")
+t("audit",json.loads((R.FAC/"master_audit.json").read_text())["trail"][-1]["audit_id"]=="MA-2026-12-16-023")
 x=S24.More(); f=S24.UniversalFilter(x,json.loads((R.FAC/"swarm_24_more.json").read_text()))
 t("filter",f.query("system=capability-registry")["count"]==13)
 hist=json.loads((R.FAC/"swarm_24_more.json").read_text())["history"]["entries"]

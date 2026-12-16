@@ -1,0 +1,68 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Far Reach Missed Cargo Callback Log",
+  "planet": "farreach",
+  "design": "product_remix_01",
+  "seedType": "01",
+  "seedName": "missed-call callback tracker",
+  "drill": "PD10-01",
+  "method": "canon:product-remix",
+  "firstRun": true,
+  "fields": [
+    "id",
+    "received_at",
+    "signal_kind",
+    "who",
+    "need",
+    "urgency",
+    "owner",
+    "due_at",
+    "attempts",
+    "reached",
+    "outcome",
+    "next_step",
+    "closed_at"
+  ],
+  "job": "no missed cargo signal without a route, an owner and a due time",
+  "steps": [
+    "Log every unanswered signal the moment it is found; an unlogged signal has no owner.",
+    "Mark urgency Now, Today or Next business day using the rules on this page.",
+    "Name one owner and one due time before the row counts as queued.",
+    "Work the queue Now first, then earliest due; record every attempt.",
+    "Close only with an outcome and a next step, or the row stays open."
+  ],
+  "traps": [
+    "a list of names with no owner or due time",
+    "urgency by who shouted loudest",
+    "closed rows with no outcome",
+    "private contact details in a shared file"
+  ],
+  "contentCount": 10,
+  "csvFile": "callback-tracker.csv",
+  "csvRows": 33,
+  "canonSlice": [
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:farreach"
+  ],
+  "organizers": [
+    "CATO Routes",
+    "ISLA Cargo"
+  ],
+  "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+  "readiness": "draft",
+  "makerRole": "NOVA-7",
+  "checkerRole": "STAGE-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite, 3 strikes to MARLO Outway or human",
+  "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+  "factoryRun": 15,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

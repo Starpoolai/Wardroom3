@@ -1,0 +1,233 @@
+{
+  "sku": "OCF-043834B7",
+  "combo": "production-manifest|PM-05|proving",
+  "title": "Agent QA Bouncer Kit",
+  "planet": "proving",
+  "design": "production_manifest_pm-05",
+  "maker": "STAGE-1",
+  "checker": "SEAL-1",
+  "locals": "locals:proving",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "284129386152c71032c967f8b9dfe617fb6923fbf74a884d4ec24317e1b2c843",
+    "qa-bouncer.csv": "bf511bbaf2a57f689feac0ed540357bf8b71fc9de7f98dff3bf580970a6d6e8b",
+    "goods.html": "c8a579704e466aeb6fdf75cb426a9bd19eef0a3524dab690d5d6d348640a8690",
+    "production-manifest.json": "22456526106297815c9ca6fe614270f6e260fbffd5ff60a17428f9c75e803f26",
+    "cheat-sheet-recipe.md": "9c53ef7e38d0e2b063c5ba8f579dbdc2f749a2c9e520abe3feaf3b4cc2072610",
+    "goods.ai.json": "031b9f169f8e36ecb10d17c6ce710a4177197fb9a5a86fdcf3ab564b0a33e946",
+    "RIGHTS-PROVENANCE.md": "6c226da5da52401c079415530ec224b44e599ab5dd35155fd7f9f8c67dee4b93",
+    "package.zip": "2dab60d557173319ac3e372ba124373c41de5035568feb10eb5891896b60550d"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "eabb51226e4a7a5ffbf45c335de6dfc20167a53af3de9b729baa00398e7533dd",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-05",
+    "orchestrator": "Ace",
+    "manifestHash": "56a21b08aed47f423692a6ab2604dfb57ef5964c1002726f4311d29790a9ba04",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:proving"
+    ],
+    "materialIds": [
+      "MAT-8aa2831055",
+      "MAT-70f29a130c"
+    ],
+    "internalSources": [
+      "factory/quality_gate.py",
+      "factory/draft_exit.json"
+    ],
+    "organizers": [
+      "BRAMME Drills",
+      "LOTTA Fails"
+    ],
+    "workers": [
+      {
+        "task": "PM-05-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "STAGE-1"
+      },
+      {
+        "task": "PM-05-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-05-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-05-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-05-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-05-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "STAGE-1",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-05-T1",
+            "file": "goods.md",
+            "sha256": "284129386152c71032c967f8b9dfe617fb6923fbf74a884d4ec24317e1b2c843",
+            "characters": 3191,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-05-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-05-T1"
+          ],
+          "output": {
+            "task_id": "PM-05-T2",
+            "file": "qa-bouncer.csv",
+            "sha256": "bf511bbaf2a57f689feac0ed540357bf8b71fc9de7f98dff3bf580970a6d6e8b",
+            "header": [
+              "job",
+              "maker",
+              "bouncer",
+              "checklist",
+              "verdict",
+              "exact_fails",
+              "strikes",
+              "route",
+              "locked_version"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 20
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-05-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-05-T1"
+          ],
+          "output": {
+            "task_id": "PM-05-T3",
+            "file": "goods.html",
+            "sha256": "c8a579704e466aeb6fdf75cb426a9bd19eef0a3524dab690d5d6d348640a8690",
+            "hex": "#ff8c42",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-05-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-05-T1",
+            "PM-05-T2",
+            "PM-05-T3"
+          ],
+          "output": {
+            "task_id": "PM-05-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json",
+              "qa-bouncer.csv"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "2dab60d557173319ac3e372ba124373c41de5035568feb10eb5891896b60550d",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-05-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-05-T4"
+          ],
+          "output": {
+            "task_id": "PM-05-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

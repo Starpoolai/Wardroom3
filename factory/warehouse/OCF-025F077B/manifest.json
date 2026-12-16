@@ -1,0 +1,232 @@
+{
+  "sku": "OCF-025F077B",
+  "combo": "production-manifest|PM-10|farreach",
+  "title": "Color-Shape Routing Board",
+  "planet": "farreach",
+  "design": "production_manifest_pm-10",
+  "maker": "NOVA-7",
+  "checker": "STAGE-1",
+  "locals": "locals:farreach",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "2737a752328ffcb6ef6563c46667d0f9680a638deb0fedbfb8aa6fbb479e9738",
+    "routing-board.csv": "9b07066ece5d12bd366759aa870790a3e4cdcd8d0ea6a3c59eaced187f11d80b",
+    "goods.html": "c02c7114e6fc5087980351588c47a014c8532826ac73ce5e7d578dca7c583a83",
+    "production-manifest.json": "4ae938f36463411294471ac88420d2d6cc429dcd13428da726671709891a7c1d",
+    "cheat-sheet-recipe.md": "50e2aeb6bb2188c60b1b450aed6cc02737049f7ac2a19666240ff5cd05774a1a",
+    "goods.ai.json": "c5a607021cd3c0a2e2d518b7dc467d24841e9738ecc503a59b2a2327672115ef",
+    "RIGHTS-PROVENANCE.md": "8411415c031a43927c407a893ba06e3cc56619047dc367c71cec36f4a5d5cf4f",
+    "package.zip": "0eeaac3f074c8fa76a9d4567686f6f48f34a70eea5ed0b7f6bb8cd12c906b2f1"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "7b2922794a621f0525f619c8d49d41e7c12e17d77191f7dc2cf8ffd95045261e",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-10",
+    "orchestrator": "Ace",
+    "manifestHash": "cde4b326d3c8cdd93ee9210eb9220e7920b3189d2ffb0beb1a5ab86692c434fb",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:farreach"
+    ],
+    "materialIds": [
+      "MAT-fd551342a3",
+      "MAT-6db24d7950"
+    ],
+    "internalSources": [
+      "factory/color_index.py",
+      "factory/diagnostic_pulses.py"
+    ],
+    "organizers": [
+      "CATO Routes",
+      "ISLA Cargo"
+    ],
+    "workers": [
+      {
+        "task": "PM-10-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "NOVA-7"
+      },
+      {
+        "task": "PM-10-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-10-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-10-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-10-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-10-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "NOVA-7",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-10-T1",
+            "file": "goods.md",
+            "sha256": "2737a752328ffcb6ef6563c46667d0f9680a638deb0fedbfb8aa6fbb479e9738",
+            "characters": 3274,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-10-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-10-T1"
+          ],
+          "output": {
+            "task_id": "PM-10-T2",
+            "file": "routing-board.csv",
+            "sha256": "9b07066ece5d12bd366759aa870790a3e4cdcd8d0ea6a3c59eaced187f11d80b",
+            "header": [
+              "lane",
+              "color_hex",
+              "shape",
+              "means",
+              "gate",
+              "ledger_check",
+              "fallback",
+              "owner"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-10-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-10-T1"
+          ],
+          "output": {
+            "task_id": "PM-10-T3",
+            "file": "goods.html",
+            "sha256": "c02c7114e6fc5087980351588c47a014c8532826ac73ce5e7d578dca7c583a83",
+            "hex": "#00c8b0",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-10-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-10-T1",
+            "PM-10-T2",
+            "PM-10-T3"
+          ],
+          "output": {
+            "task_id": "PM-10-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json",
+              "routing-board.csv"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "0eeaac3f074c8fa76a9d4567686f6f48f34a70eea5ed0b7f6bb8cd12c906b2f1",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-10-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-10-T4"
+          ],
+          "output": {
+            "task_id": "PM-10-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

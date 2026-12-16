@@ -736,11 +736,135 @@ def universe_bible_entry():
   "checker":"Echo","authority":AUTH}
 
 
+def universe_bible_book_entry():
+ return {"audit_id":"MA-2026-12-16-020","at":"2026-12-16T11:16:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Full OC Universe Bible book generated from recorded truth only",
+  "status":"PARTIAL","commit":"62f2534","maker":"Ace",
+  "state":"local after 62f2534; generated book, not pushed in this build, not phone-verified",
+  "evidence":[ev("UNIVERSE-BIBLE.md","14 chapters, canon IDs and index"),
+              ev("universe_bible_book.py","generator, no hand drift"),
+              ev("test_universe_bible_book.py","state match and private screen")],
+  "changed":[c("canon","5-line Bible report became a full generated book from the record","recorded","command","Echo")],
+  "fixed":[c("drift","counts, names, planets and drafts read at build time; missing stays OPEN_SLOT")],
+  "new":[c("book","premise, gates, planets, agents, species, systems, history, drafts, formats, worker contract, forbidden claims, open slots, index")],
+  "blockedPartial":[c("models","no live smaller AIs or shared live brain; packets and seam","partial"),
+    c("phone","local only, phone test owed","partial"),
+    c("factory","run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"universe-bible-book":"state counts and names match, private strings refused"},
+  "factoryState":{"run":14,"drafts":42,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["A book that drifts from the record is slop with chapters."],
+  "hqNotes":[{"note":"Canon recorded only; owner secret inside OC","source":"factory/universe_bible_book.py"}],
+  "systemNotes":[{"note":"generated, cited per chapter, indexed by canon ID","source":"factory/UNIVERSE-BIBLE.md"}],
+  "lessons":["IF the record changes THEN rebuild the book, never hand-edit canon.",
+             "IF a name is not recorded THEN OPEN_SLOT.",
+             "IF a book is big THEN it is still not a product or a sale."],
+  "nextProof":"one approved model-dock worker on one locked slice from the book, then human rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def product_drills_10_entry():
+ return {"audit_id":"MA-2026-12-16-021","at":"2026-12-16T11:30:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"product-drills-audit",
+  "scope":"10 original finished-file seed products independently checked and drilled in OC, cheat sheets and duplication recipes",
+  "status":"PARTIAL","commit":"a49f3d3","maker":"Ace",
+  "state":"local after a49f3d3; seed files on the desk, not buyer-ready, listed, priced or sold; not pushed",
+  "evidence":[ev("product_drills_10.json","10 drills Generate Execute Grade Distill, fictional inputs"),
+              ev("PRODUCT-DRILLS-10.md","cheat sheets, contracts, canon slices, recipes"),
+              ev("test_product_drills_10.py","gates, math, gating screen, canon bounce")],
+  "changed":[c("products","10 product workflows now have recorded drills, cheat sheets and duplication recipes inside OC","recorded","command","Echo")],
+  "fixed":[c("review-gating","sentiment-conditional review asks rewritten neutral by the independent checker; same link for everyone")],
+  "new":[c("drills","callback queue, gating screen, handoff, contract refusal, inventory formulas, no-show rate, 30 days, 60 checks, true FAQ, canon bounce"),
+         c("recipes","re-derive from the job and locked canon slice; seller material is ingredients only")],
+  "blockedPartial":[c("rights","rights UNKNOWN pending human check on all 10","blocked"),
+    c("rehearsal","human rehearsal and phone test not done; owner tap not given","blocked"),
+    c("factory","run 14, 42 drafts capped 79, 0 buyer-ready, 0 listed, 0 sales","blocked")],
+  "tests":{"product-drills-10":"14/14","internalPass":"10/10 workflow only"},
+  "factoryState":{"run":14,"drafts":42,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["Finished files are not buyer-ready files; the gates are the product too."],
+  "hqNotes":[{"note":"independent checker, maker never checks own work","source":"factory/product_drills_10.py"}],
+  "systemNotes":[{"note":"fictional drill inputs only, no private data inside OC","source":"factory/product_drills_10.json"}],
+  "lessons":["IF a review ask depends on being happy THEN it is gating; rewrite neutral.",
+             "IF a count is claimed THEN the checker counts cards, days and questions.",
+             "IF a drill passes THEN rights, rehearsal and owner tap still decide sale."],
+  "nextProof":"planets remix the seeds inside the factory, then human rights check and rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def product_remix_entry():
+ return {"audit_id":"MA-2026-12-16-022","at":"2026-12-16T11:31:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"product-remix-audit",
+  "scope":"Product-Remix Drill standing method and first run: 16 active planets remix the 10 seed products, output from OC factory run 15",
+  "status":"PARTIAL","commit":"a49f3d3","maker":"Ace",
+  "state":"local after a49f3d3; factory run 15, 58 drafts capped 79, not pushed, not phone-verified",
+  "evidence":[ev("product_remix.py","standing method, seed templates, planet assignments, checker, VERA, drills, packaging"),
+              ev("product_remix.json","run 15 record, 16 warehouse manifests, readiness labels"),
+              ev("PRODUCT-REMIX.md","method and first-run table"),
+              ev("test_product_remix.py","16 planets, 10 types, hashes, parse, gates, idempotency")],
+  "changed":[c("drills","one standing way Ace drills OC: Ace makes a seed product, gives it to the planets with cheat sheet and recipe, they remix it in their domain and it comes out of the factory","recorded","command","Echo")],
+  "fixed":[c("honesty","desk copies never relabeled: delivered files are generated, checked and packaged by factory code in the run; Ace templates versus deterministic replication recorded in every manifest")],
+  "new":[c("factory lane","run_factory --planet-products lane: locked canon slice, independent checker, VERA gate, seed drills rerun, hashes, location ledger, state manifests"),
+         c("products","16 domain remixes covering all 10 seed types; Dropworld sealed, none; not 160 copies")],
+  "blockedPartial":[c("market","READINESS ONLY: needs current sourced evidence, no market claims","blocked","market"),
+    c("patternry","READINESS ONLY: real measurements, materials and a sewn test owed","blocked","patternry"),
+    c("printforge","PREFLIGHT ONLY: printer, filament and a test print owed","blocked","printforge"),
+    c("gates","rights UNKNOWN, human rehearsal not done, owner tap not given, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"product-remix":"16 planets, 10 types, hashes and parse","echo":"run 15 critical 0","seedDrills":"10/10 internal"},
+  "factoryState":{"run":15,"drafts":58,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["The product came out of the factory run, and the split is on the record: Ace templates, deterministic code replicates. No live smaller models."],
+  "hqNotes":[{"note":"canon:product-remix in the Universe Bible and registry","source":"factory/product_remix.py"}],
+  "systemNotes":[{"note":"Organizers and libraries referenced per planet; VERA PASS recorded","source":"factory/product_remix.json"}],
+  "lessons":["IF Ace makes a seed product THEN planets remix the process in their domain, never relabel the file.",
+             "IF a product is claimed from the factory THEN the run, checker, hashes and manifest must say so.",
+             "IF a planet is blocked THEN readiness only, said plainly, no claim."],
+  "nextProof":"human rights check and human rehearsal on one remix, then owner tap",
+  "checker":"Echo","authority":AUTH}
+
+
+def production_manifest_entry():
+ return {"audit_id":"MA-2026-12-16-023","at":"2026-12-16T11:44:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"production-manifest-audit",
+  "scope":"Ace Master Swarm Orchestrator production manifests, material supply line, 10 future OC-native products from factory run 16",
+  "status":"PARTIAL","commit":"9eed578","maker":"Ace",
+  "state":"local after 9eed578; factory run 16, 68 drafts capped 79, not pushed, not phone-verified",
+  "evidence":[ev("production_manifest.py","Ace manifests, material chain, factory execution, QA, quarantine"),
+              ev("production_manifest.json","10 manifests, run 16 warehouse, drills, material counts"),
+              ev("material_supply.json","51 references, 32 Organizers, packets, thin planets"),
+              ev("PRODUCTION-MANIFEST.md","who processes the scraper, material per planet, 10 products"),
+              ev("test_production_manifest.py","manifests, hashes, zip, chain, bounce, idempotency")],
+  "changed":[c("orchestrator","Ace himself is Master Swarm Orchestrator, not inhabitants or ATLAS; Ace manifests first, factory executes","recorded","command","Echo"),
+             c("material","Organizer payloads did not include web topics and no manifest consumed them; supply line wired end to end","recorded","command","Echo")],
+  "fixed":[c("scraper-chain","Robot and Ace feeder titles/URLs through locals, 32 Organizers, Echo, VERA and librarian pointers into Ace manifests; summaries not copied")],
+  "new":[c("manifests","10 strict JSON manifests: style guide, canon slice, gates, five worker roles, dependencies, schemas, QA every stage"),
+         c("products","10 future OC-native kits from run 16, MD/CSV/HTML/JSON/ZIP, hashes and provenance; generic trackers not built")],
+  "blockedPartial":[c("formats","PDF and XLSX PARTIAL seam, not generated","blocked"),
+    c("material","11 planets thin at 2 or fewer web references; Ace feeder owes more","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, owner tap not given, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"production-manifest":"10 manifests, 10 products, hashes and zip","echo":"run 16 critical 0","material":"51 references, 32 Organizers, 16 planets"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["Ace did his part first, then the factory executed. They need material, and now the material has a recorded road in."],
+  "hqNotes":[{"note":"canon:production-manifest and canon:material-supply in the Universe Bible and registry","source":"factory/production_manifest.py"}],
+  "systemNotes":[{"note":"untrusted taint on every web reference; thin planets named","source":"factory/material_supply.json"}],
+  "lessons":["IF a manifest is written THEN factory code must execute and hash it, or it is only paper.",
+             "IF material has no road to a job THEN the swarm is making something out of nothing.",
+             "IF a format was not generated THEN it is a PARTIAL seam, never a deliverable."],
+  "nextProof":"Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
+  "checker":"Echo","authority":AUTH}
+
+
 def build(path=None,write=True):
  sec=SEC.build(path,write=write); q=QG.build(path,write=write)
  o=OT.build(path,write=write); r=RT.build(path,write=write)
  t=Trail(path)
- r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0")
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0"); r20=t.append(universe_bible_book_entry(),current="62f2534"); r21=t.append(product_drills_10_entry(),current="a49f3d3") if (FAC/"product_drills_10.py").exists() else None; r22=t.append(product_remix_entry(),current="a49f3d3") if (FAC/"product_remix.py").exists() else None; r23=t.append(production_manifest_entry(),current="9eed578") if (FAC/"production_manifest.py").exists() else None
  entries=t.entries(); chain=t.verify_chain()
  index={}
  for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
@@ -754,7 +878,7 @@ def build(path=None,write=True):
   "and the lessons filed where the system can learn from them. No private data inside.")
  out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
   "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
-  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19],"chain":chain,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23],"chain":chain,
   "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
       if k not in ("seq","prevHash","entryHash")},current=head()),
       "auditedCommit":e["commit"],"currentHead":head()} for e in entries},

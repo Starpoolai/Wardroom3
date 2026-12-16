@@ -44,3 +44,29 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-D5E17FEA · market · Listing Readiness Checklist — A Two-Person Shop Edition · PACK-1 → SEAL-1 79/100 capped
 - OCF-A10986BE · proving · Human Rehearsal Report Form — A Two-Person Shop Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-A9F781DB · market · Local Evidence Dossier (Blank Rows) — A Two-Person Shop Edition · LEDGER → SEAL-1 79/100 capped
+- OCF-B1E1BE00 · command · Command HQ Unanswered Signal Callback Queue · QUILL → SEAL-1 79/100 capped
+- OCF-5BDEAE74 · social · Social Hub Honest Review Ask Scripts · AEO-1 → SEAL-1 79/100 capped
+- OCF-79ADB333 · ebook · E-Book Nexus Reader Question Builder · QUILL → SEAL-1 79/100 capped
+- OCF-09104D4F · rnd · R&D Laboratory Experiment Task Contracts · ORACLE-X → STAGE-1 79/100 capped
+- OCF-1763EC5A · pleasure · Pleasure Planet Rest Session Attendance Tracker · AURA → STAGE-1 79/100 capped
+- OCF-66102AFA · influencer · Influencer World Thirty-Day Shot Calendar · MUSE-9 → STAGE-1 79/100 capped
+- OCF-D90154CD · market · Consumer Market Evidence Shelf Inventory · LEDGER → SEAL-1 79/100 capped
+- OCF-DE6B1495 · m2m · M2M Exchange Machine Task Contracts · CIPHER-X → STAGE-1 79/100 capped
+- OCF-5C193485 · veil · Veil Symbol Canon Card Deck · VANTA → SEAL-1 79/100 capped
+- OCF-291BB409 · farreach · Far Reach Missed Cargo Callback Log · NOVA-7 → STAGE-1 79/100 capped
+- OCF-ED14EBD7 · hollow · Hollow Depth Sweep Start Finish Checklist · VANTA → STAGE-1 79/100 capped
+- OCF-58E66FBB · assay · Assay Provenance Handoff Cards · SEAL-1 → GUARD-1 79/100 capped
+- OCF-9EA79250 · proving · Proving Ground Rehearsal No-Show Tracker · STAGE-1 → SEAL-1 79/100 capped
+- OCF-C616A6DD · almanac · Almanac Thirty-Day Count Seal Calendar · AUGER-1 → STAGE-1 79/100 capped
+- OCF-17FADDB3 · patternry · Patternry Sewing Readiness Checklist · SEAM-1 → STAGE-1 79/100 capped
+- OCF-DB57F7BE · printforge · Print Forge Preflight Readiness Checklist · LAYER-1 → STAGE-1 79/100 capped
+- OCF-EF306A12 · command · Agent Handoff Passport · QUILL → SEAL-1 79/100 capped
+- OCF-B5C83E36 · assay · Digital Product Provenance Passport · SEAL-1 → GUARD-1 79/100 capped
+- OCF-D2FF589F · veil · Canon Slice Builder Kit · VANTA → SEAL-1 79/100 capped
+- OCF-F7AC02F8 · hollow · Human Gate Window Kit · VANTA → STAGE-1 79/100 capped
+- OCF-043834B7 · proving · Agent QA Bouncer Kit · STAGE-1 → SEAL-1 79/100 capped
+- OCF-49FE96DB · rnd · Swarm Drill Pack · ORACLE-X → STAGE-1 79/100 capped
+- OCF-F4BADD40 · almanac · AI Climate Dial Cards · AUGER-1 → STAGE-1 79/100 capped
+- OCF-1C9F553D · social · Voice-First Shop Intake Kit · AEO-1 → SEAL-1 79/100 capped
+- OCF-59401286 · m2m · Local AI Memory Index Kit · CIPHER-X → STAGE-1 79/100 capped
+- OCF-025F077B · farreach · Color-Shape Routing Board · NOVA-7 → STAGE-1 79/100 capped

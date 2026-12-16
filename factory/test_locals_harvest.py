@@ -20,7 +20,7 @@ t("robot shelves intact", all(s["locals"][k]["filed"] == len(v) for k, v in web.
 t("urls deduped", all(len({i["url"] for i in v}) == len(v) for v in topics.values()))
 t("dropworld sealed empty", "dropworld" not in s["locals"])
 state = json.loads(R.STATE.read_text())
-t("state restored", state["locals"] == s["locals"] and state["runs"] == 14 and len(state["warehouse"]) == 42)
+t("state restored", state["locals"] == s["locals"] and state["runs"] == 16 and len(state["warehouse"]) == 68)
 s2 = {"locals": {}}; R.harvest(s2)
 t("idempotent", s2["locals"] == s["locals"])
 

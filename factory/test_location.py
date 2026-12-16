@@ -22,7 +22,7 @@ t("distance base map assay->proving > 0, same planet 0",
   L.distance(L.place("assay"), L.place("proving")) > 0
   and L.distance(L.place("assay"), L.place("assay")) == 0)
 
-led = L.load_ledger(); r = led["entries"][-1]["record"]
+led = L.load_ledger(); r = [e["record"] for e in led["entries"] if e["record"].get("run") == 12][-1]  # proof package; later runs append
 t("ledger hash chain verifies", L.verify_ledger(led) == [])
 t("proof package: 7 events, 6 transitions, who/sector/station/time/run",
   len(r["events"]) == 7 and len(r["transitions"]) == 6 and all(
@@ -55,7 +55,7 @@ state = json.loads((FAC / "state.json").read_text())
 t("old 36 sidecar: time/station UNKNOWN, hashes untouched",
   len(old["drafts"]) == 36 and all(x["packageTime"] == "UNKNOWN" and x["station"] == "UNKNOWN"
     for x in old["drafts"])
-  and [x["files"] for x in old["drafts"]] == [w["files"] for w in state["warehouse"]])
+  and [x["files"] for x in old["drafts"]] == [w["files"] for w in state["warehouse"][:36]])
 p, _ = practice.make_packet(state, "assay", state["locals"]["assay"]["topics"][0])
 t("practice packet carries sector/place/time",
   p["location"]["sector"] == "outer" and p["when"]["utc"])
@@ -66,7 +66,8 @@ with tempfile.TemporaryDirectory() as td:  # factory wiring, test copy only
     out = subprocess.run([sys.executable, "factory/run_factory.py", "--max", "1"],
                          cwd=root, capture_output=True, text=True, timeout=300)
     st = json.loads((root / "factory/state.json").read_text())
-    new = [w for w in st["warehouse"] if w.get("location")]
+    made = json.loads(out.stdout)["made"] if out.returncode == 0 else []
+    new = [w for w in st["warehouse"] if w["sku"] in made and w.get("location")]
     loc = json.loads((root / "factory/warehouse" / new[-1]["sku"] / "location.json").read_text()) if new else {}
     t("factory test copy: new draft has location.json + tradeNext + movement",
       out.returncode == 0 and len(new) == 1 and L.verify_record(loc) == []

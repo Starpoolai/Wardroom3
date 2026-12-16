@@ -1,0 +1,66 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Consumer Market Evidence Shelf Inventory",
+  "planet": "market",
+  "design": "product_remix_05",
+  "seedType": "05",
+  "seedName": "inventory tracker formulas",
+  "drill": "PD10-05",
+  "method": "canon:product-remix",
+  "firstRun": true,
+  "fields": [
+    "code",
+    "item",
+    "shelf",
+    "on_hand",
+    "minimum",
+    "target",
+    "status",
+    "gap_to_target",
+    "source_date",
+    "checked_by",
+    "next_action"
+  ],
+  "job": "what evidence is actually on the shelf, dated and counted, before any claim",
+  "steps": [
+    "One row per item, in shelf order, counted by hand before it is typed.",
+    "Status and gap are formulas, never hand-typed answers that go stale.",
+    "Blank rows stay blank; the sheet never shouts false alarms.",
+    "Record the source date of every count; an undated count is a guess.",
+    "Save as a workbook after opening so the formulas stay live."
+  ],
+  "traps": [
+    "hand-typed status",
+    "undated counts",
+    "invented demand or price columns",
+    "a tracker claimed as accounting or a point-of-sale system"
+  ],
+  "contentCount": 10,
+  "csvFile": "inventory-tracker.csv",
+  "csvRows": 30,
+  "canonSlice": [
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:market"
+  ],
+  "organizers": [
+    "ROWAN Routes",
+    "MABEL Evidence"
+  ],
+  "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+  "readiness": "READINESS ONLY: needs current sourced evidence; no market claims, prices or demand numbers",
+  "makerRole": "LEDGER",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite, 3 strikes to MARLO Outway or human",
+  "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+  "factoryRun": 15,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

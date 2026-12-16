@@ -1,0 +1,236 @@
+{
+  "sku": "OCF-1C9F553D",
+  "combo": "production-manifest|PM-08|social",
+  "title": "Voice-First Shop Intake Kit",
+  "planet": "social",
+  "design": "production_manifest_pm-08",
+  "maker": "AEO-1",
+  "checker": "SEAL-1",
+  "locals": "locals:social",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "4db8fe352429829d7e4cba2f0e01e5b0de803bdf1132c9771795fd70489b80b3",
+    "voice-intake.csv": "283b1d7959513d10c6a6bfffc08fd31b3923d002c37a1875a716711019c3ad32",
+    "goods.html": "b3db996b5df77866933b0b3d33435a9975687758dc5a62a7f1a19697ba4bf955",
+    "production-manifest.json": "9e01b9790c6cc40a421be250f104fa2749a968754e85d4702e145a66274855c9",
+    "cheat-sheet-recipe.md": "c9c9ba9355530135bdd2fc6660b6d36167693db3626af17ea608e925583165db",
+    "goods.ai.json": "7a6ccd7a57de8abdc39270edbde439ec0ca1c1ee05b4df047ea0efd8a14464bc",
+    "RIGHTS-PROVENANCE.md": "39dd6a30fa0080d1a1c98ae850802b0b827fc73999592f1bfe718bbe254ce122",
+    "package.zip": "f608a6e5785b4880f98095ba71052b9101ba449d7edf8d4197e473f0b7a36187"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "e6e95730ad4ff29b536d378490534d9d876680fb7bdc5fd2b4fc6bac4391cab9",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-08",
+    "orchestrator": "Ace",
+    "manifestHash": "56c56143fa2e82c9fcca20c933fc4873520d435be4d8b448b3a55459019a6ca8",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:social"
+    ],
+    "materialIds": [
+      "MAT-e49b800e85",
+      "MAT-dd2bf0f673",
+      "MAT-e33f30d1db",
+      "MAT-e7699b7b28",
+      "MAT-b6166aca9b",
+      "MAT-801437cebf",
+      "MAT-b9ab21b3cd"
+    ],
+    "internalSources": [
+      "factory/state.json",
+      "factory/designs.json"
+    ],
+    "organizers": [
+      "LUMA Queue",
+      "PIA Bundle"
+    ],
+    "workers": [
+      {
+        "task": "PM-08-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "AEO-1"
+      },
+      {
+        "task": "PM-08-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-08-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-08-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-08-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-08-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "AEO-1",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-08-T1",
+            "file": "goods.md",
+            "sha256": "4db8fe352429829d7e4cba2f0e01e5b0de803bdf1132c9771795fd70489b80b3",
+            "characters": 3811,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-08-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-08-T1"
+          ],
+          "output": {
+            "task_id": "PM-08-T2",
+            "file": "voice-intake.csv",
+            "sha256": "283b1d7959513d10c6a6bfffc08fd31b3923d002c37a1875a716711019c3ad32",
+            "header": [
+              "screen",
+              "speaks",
+              "choices",
+              "required",
+              "skip_means",
+              "send_rule",
+              "checked_by"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-08-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-08-T1"
+          ],
+          "output": {
+            "task_id": "PM-08-T3",
+            "file": "goods.html",
+            "sha256": "b3db996b5df77866933b0b3d33435a9975687758dc5a62a7f1a19697ba4bf955",
+            "hex": "#ff4fd8",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-08-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-08-T1",
+            "PM-08-T2",
+            "PM-08-T3"
+          ],
+          "output": {
+            "task_id": "PM-08-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json",
+              "voice-intake.csv"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "f608a6e5785b4880f98095ba71052b9101ba449d7edf8d4197e473f0b7a36187",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-08-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-08-T4"
+          ],
+          "output": {
+            "task_id": "PM-08-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

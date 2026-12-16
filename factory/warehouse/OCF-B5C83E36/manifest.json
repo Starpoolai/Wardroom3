@@ -1,0 +1,240 @@
+{
+  "sku": "OCF-B5C83E36",
+  "combo": "production-manifest|PM-02|assay",
+  "title": "Digital Product Provenance Passport",
+  "planet": "assay",
+  "design": "production_manifest_pm-02",
+  "maker": "SEAL-1",
+  "checker": "GUARD-1",
+  "locals": "locals:assay",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "32831b04d6ed3ab068a7994c352af5090b043e02df8396ee11a045a9d26b6b58",
+    "provenance-passports.csv": "4ab6b62f4cb3368ebf07bfb74a1982efafae0c8716d508c9531255a45777288e",
+    "goods.html": "1b908a3e663e04a9a2f704d31dd760f5e81771392a3adeaa86333842c4434616",
+    "production-manifest.json": "e9ea2e062f47e52f7acff1ae0b1e8760e6159095e2fab9282537acb3c1631afa",
+    "cheat-sheet-recipe.md": "bebcf5d47177390aca3f8009182f73f5c035ed2ca83b3cd4dd4588170e1f2e81",
+    "goods.ai.json": "90452fb2d9063d52ba33c810db7a425e65f9d87c18294467b30fcaf54ffe83e2",
+    "RIGHTS-PROVENANCE.md": "68a4b0c0dbcad3f3d61f949bb5731b29f27efe4f9013421b864748b89a56900b",
+    "package.zip": "a24ee01aaae2c3513d83abdd5d7af6cdb6a5fa5313912ba7b8978043c621f373"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "059b4c46f1518571fc6670d1610667f828334c1f87423bce7d659ccb161bc9fd",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-02",
+    "orchestrator": "Ace",
+    "manifestHash": "13f5a7c6fc02b3f1941eb18e4dbb23b64040d40bb73c4e82eb1ab73bd462cfdc",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:assay"
+    ],
+    "materialIds": [
+      "MAT-9bf3e7a001",
+      "MAT-9039f66e8f",
+      "MAT-4f32401f80",
+      "MAT-e022163599",
+      "MAT-62ce88c9c7",
+      "MAT-e37c2e9c74",
+      "MAT-c2f94eb9c5"
+    ],
+    "internalSources": [
+      "factory/master_audit.py",
+      "factory/location.py"
+    ],
+    "organizers": [
+      "PETRA Hash",
+      "GIDEON Proof"
+    ],
+    "workers": [
+      {
+        "task": "PM-02-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "SEAL-1"
+      },
+      {
+        "task": "PM-02-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-02-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-02-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-02-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-02-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "SEAL-1",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-02-T1",
+            "file": "goods.md",
+            "sha256": "32831b04d6ed3ab068a7994c352af5090b043e02df8396ee11a045a9d26b6b58",
+            "characters": 3795,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-02-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-02-T1"
+          ],
+          "output": {
+            "task_id": "PM-02-T2",
+            "file": "provenance-passports.csv",
+            "sha256": "4ab6b62f4cb3368ebf07bfb74a1982efafae0c8716d508c9531255a45777288e",
+            "header": [
+              "product",
+              "version",
+              "maker",
+              "checker",
+              "source_ids",
+              "file_hashes",
+              "rights",
+              "rehearsal",
+              "owner_tap",
+              "gates_clear",
+              "state"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 20
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-02-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-02-T1"
+          ],
+          "output": {
+            "task_id": "PM-02-T3",
+            "file": "goods.html",
+            "sha256": "1b908a3e663e04a9a2f704d31dd760f5e81771392a3adeaa86333842c4434616",
+            "hex": "#ffd700",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-02-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-02-T1",
+            "PM-02-T2",
+            "PM-02-T3"
+          ],
+          "output": {
+            "task_id": "PM-02-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json",
+              "provenance-passports.csv"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "a24ee01aaae2c3513d83abdd5d7af6cdb6a5fa5313912ba7b8978043c621f373",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-02-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-02-T4"
+          ],
+          "output": {
+            "task_id": "PM-02-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

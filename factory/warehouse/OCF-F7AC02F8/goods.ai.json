@@ -1,0 +1,64 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Human Gate Window Kit",
+  "planet": "hollow",
+  "design": "production_manifest_pm-04",
+  "manifest": "PM-04",
+  "manifestHash": "ef5fcbba687d337a89f66fa5a39ee5c52de97c8b1d55839abc350a23bf5cd100",
+  "orchestrator": "Ace",
+  "fields": [
+    "window",
+    "lane",
+    "mode",
+    "shows",
+    "truth_labels",
+    "held_by",
+    "approved_by",
+    "external_action",
+    "receipt"
+  ],
+  "csvFile": "gate-windows.csv",
+  "job": "gates as windows you choose to open: flow, watch, hold, approve, with truth labels that never fake",
+  "steps": [
+    "Internal work flows and records; windows are chosen, not walls.",
+    "Watch labels recorded versus live, always.",
+    "Hold pauses that one lane only; the rest keeps working.",
+    "Approve records a tap for an internal step; it never rewrites truth.",
+    "Spend, publish, send and sale always need the explicit human tap."
+  ],
+  "traps": [
+    "a window that fakes live",
+    "approve used to rewrite rights",
+    "one hold freezing the whole system",
+    "external action on silence"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:hollow"
+  ],
+  "materialIds": [
+    "MAT-7a41fd7df4",
+    "MAT-f096ba4676"
+  ],
+  "internalSources": [
+    "factory/human_gate_windows.py",
+    "factory/audit_freeze.py"
+  ],
+  "makerRole": "VANTA",
+  "checkerRole": "STAGE-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

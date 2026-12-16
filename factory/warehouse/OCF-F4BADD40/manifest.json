@@ -1,0 +1,231 @@
+{
+  "sku": "OCF-F4BADD40",
+  "combo": "production-manifest|PM-07|almanac",
+  "title": "AI Climate Dial Cards",
+  "planet": "almanac",
+  "design": "production_manifest_pm-07",
+  "maker": "AUGER-1",
+  "checker": "STAGE-1",
+  "locals": "locals:almanac",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "b199c425b2023f6a2a1c1d626ecada5b74e30d533f409ff5c673df5ddb1c692a",
+    "climate-dials.csv": "e28ca033ad7d426f55b0e732fd703c7d6de40cbfde72ca27d609c2b213ec5434",
+    "goods.html": "9129b35d6a0e8e578dda449d99fa03706671cccb5c5e48adb75b267c324c39c3",
+    "production-manifest.json": "ec8c04ba50464ead301a6768251fcd33aa708e8dcaddd66c6eb973d3301fa404",
+    "cheat-sheet-recipe.md": "9171ca233007ec95c417f20ce113ee924040f33adaa8a4be8c46da86bf24bf1f",
+    "goods.ai.json": "2f08685770c528a065f2c4024eaeb8ac642587de74b511eb8881c4e6d9664ba0",
+    "RIGHTS-PROVENANCE.md": "c4e872a1e1cf626800940c678417eb82834bf225dac3208fa170172ab0e4a2d5",
+    "package.zip": "e11ccd6e9dbbbad848bdc6e17a7177909ce6081d4ea3077e0c21e1ea10dbd9e7"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "85b4bc724d7aaeee845d2f8ab69b8ca0ccf6a488204bba7ed2b60ff8e79c8f5f",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-07",
+    "orchestrator": "Ace",
+    "manifestHash": "f24469b2ea22285b5357bffa70e93f9555c18d6607b0c3d594ecc60cd1986ec9",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:almanac"
+    ],
+    "materialIds": [
+      "MAT-df840c1c10",
+      "MAT-bc17f3ea98"
+    ],
+    "internalSources": [
+      "factory/climate.py",
+      "factory/rd_swarm.json"
+    ],
+    "organizers": [
+      "SILAS Counts",
+      "ANAIS Seals"
+    ],
+    "workers": [
+      {
+        "task": "PM-07-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "AUGER-1"
+      },
+      {
+        "task": "PM-07-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-07-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-07-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-07-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-07-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "AUGER-1",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-07-T1",
+            "file": "goods.md",
+            "sha256": "b199c425b2023f6a2a1c1d626ecada5b74e30d533f409ff5c673df5ddb1c692a",
+            "characters": 3192,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-07-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-07-T1"
+          ],
+          "output": {
+            "task_id": "PM-07-T2",
+            "file": "climate-dials.csv",
+            "sha256": "e28ca033ad7d426f55b0e732fd703c7d6de40cbfde72ca27d609c2b213ec5434",
+            "header": [
+              "card",
+              "dial",
+              "setting",
+              "when_to_use",
+              "never_overrides",
+              "checked_by",
+              "notes"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-07-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-07-T1"
+          ],
+          "output": {
+            "task_id": "PM-07-T3",
+            "file": "goods.html",
+            "sha256": "9129b35d6a0e8e578dda449d99fa03706671cccb5c5e48adb75b267c324c39c3",
+            "hex": "#b0ff70",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-07-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-07-T1",
+            "PM-07-T2",
+            "PM-07-T3"
+          ],
+          "output": {
+            "task_id": "PM-07-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "climate-dials.csv",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "e11ccd6e9dbbbad848bdc6e17a7177909ce6081d4ea3077e0c21e1ea10dbd9e7",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-07-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-07-T4"
+          ],
+          "output": {
+            "task_id": "PM-07-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

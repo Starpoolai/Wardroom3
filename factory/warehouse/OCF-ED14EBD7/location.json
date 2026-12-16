@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-ED14EBD7",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.022289 AM PST",
+        "utc": "2026-12-16T19:35:30.022289+00:00",
+        "epochNs": 1797449730022288776,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "VANTA",
+      "role": "maker role",
+      "where": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.023310 AM PST",
+        "utc": "2026-12-16T19:35:30.023310+00:00",
+        "epochNs": 1797449730023310128,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.024346 AM PST",
+        "utc": "2026-12-16T19:35:30.024346+00:00",
+        "epochNs": 1797449730024345710,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow warehouse",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.024395 AM PST",
+        "utc": "2026-12-16T19:35:30.024395+00:00",
+        "epochNs": 1797449730024394864,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->hollow",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 489.92,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.022289 AM PST",
+        "utc": "2026-12-16T19:35:30.022289+00:00",
+        "epochNs": 1797449730022288776,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.023310 AM PST",
+        "utc": "2026-12-16T19:35:30.023310+00:00",
+        "epochNs": 1797449730023310128,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001021,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 479677.92,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "hollow->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 798.75,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.023310 AM PST",
+        "utc": "2026-12-16T19:35:30.023310+00:00",
+        "epochNs": 1797449730023310128,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.024346 AM PST",
+        "utc": "2026-12-16T19:35:30.024346+00:00",
+        "epochNs": 1797449730024345710,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001036,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 771305.41,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow warehouse",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->hollow",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 798.75,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.024346 AM PST",
+        "utc": "2026-12-16T19:35:30.024346+00:00",
+        "epochNs": 1797449730024345710,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.024395 AM PST",
+        "utc": "2026-12-16T19:35:30.024395+00:00",
+        "epochNs": 1797449730024394864,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 4.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 16249949.14,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "5bc09feae791302224c2b685bd12a43fe49b88fc004d78cecff98623c87392e1",
+    "checklist-index.csv": "48563bb5b62c5b9eb4518c71a7bce8aab432d0a17d5eff6e8e7a5830ab833e20",
+    "cheat-sheet-recipe.md": "aa6af4810c771ecd793d2a2b57d88afa0edd799e4e4898521d1c3034949353d0",
+    "goods.html": "bd5ddc58abcea5f83576911e9038b4ee3bd8e66191c070cbefb966c74e14aac7",
+    "goods.ai.json": "bf586a2bb4308f3831270ba2e25e155ced900c3c5027e9307f3516fb242a854f",
+    "RIGHTS-PROVENANCE.md": "1940fcc379deef0f3a1505c1f09121a979470dfd5afb6d9405e56a7e1ee926a9"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "05f02b750c6b03b081fba651d1a74619416e42c32767e69ccb6ea2c1c37662b4"
+}

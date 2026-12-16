@@ -1,0 +1,63 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Color-Shape Routing Board",
+  "planet": "farreach",
+  "design": "production_manifest_pm-10",
+  "manifest": "PM-10",
+  "manifestHash": "cde4b326d3c8cdd93ee9210eb9220e7920b3189d2ffb0beb1a5ab86692c434fb",
+  "orchestrator": "Ace",
+  "fields": [
+    "lane",
+    "color_hex",
+    "shape",
+    "means",
+    "gate",
+    "ledger_check",
+    "fallback",
+    "owner"
+  ],
+  "csvFile": "routing-board.csv",
+  "job": "color says who and how hard, shape says what and how it connects; the ledger and gates still decide",
+  "steps": [
+    "Color routes first; the recorded ledger always decides.",
+    "One color per owner, one shape per kind of work.",
+    "A recolor is a state change and needs checker proof.",
+    "Color-blind safe: shape and label carry the same meaning.",
+    "No route exists until it is recorded with a fallback."
+  ],
+  "traps": [
+    "color as decoration with no ledger",
+    "meaning carried by color alone",
+    "a recolor without proof",
+    "motion on a board sold as production"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:farreach"
+  ],
+  "materialIds": [
+    "MAT-fd551342a3",
+    "MAT-6db24d7950"
+  ],
+  "internalSources": [
+    "factory/color_index.py",
+    "factory/diagnostic_pulses.py"
+  ],
+  "makerRole": "NOVA-7",
+  "checkerRole": "STAGE-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

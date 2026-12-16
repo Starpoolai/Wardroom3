@@ -1,0 +1,233 @@
+{
+  "sku": "OCF-49FE96DB",
+  "combo": "production-manifest|PM-06|rnd",
+  "title": "Swarm Drill Pack",
+  "planet": "rnd",
+  "design": "production_manifest_pm-06",
+  "maker": "ORACLE-X",
+  "checker": "STAGE-1",
+  "locals": "locals:rnd",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "217767f790809aa9e29fe24e9477d5494eb317402ee7017464350f7a1a7af7c2",
+    "swarm-drills.csv": "ba77bfbcd99cec93963aa48caff2042dcfda63317c30cd89e36c39d089da7464",
+    "goods.html": "25c6ca5bf8b3937b75df9613bcd464ec0809dc1d6ec7f865fb6060b29d6ed49a",
+    "production-manifest.json": "d4c0c54e9229f29f93d001cc50d91d8db39ad27f392abe9f9986e790b072059e",
+    "cheat-sheet-recipe.md": "5948f5f22c326c02234eadc76929a728b8b0bd34de66ec4dbf2920d799feb90f",
+    "goods.ai.json": "aded55dd6d7e059f9d20b5ca9aef7a1d6080fd437129fd9eddfba5ee232b9b4a",
+    "RIGHTS-PROVENANCE.md": "53b7789aacb0b4b023a1d51431941e979f153f09191e05f357ee153169ee6fdc",
+    "package.zip": "ef5d302a2859ec88d19891a179987abefb414d8114e47d3bf7586bd28d722bfa"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "599432199b000d5329c6874f82a07f4460385f7f1b144d838ddf6f91caddb338",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-06",
+    "orchestrator": "Ace",
+    "manifestHash": "561565ba3c00d3d8104827269ec55ae2ac120790b1529332e9fb4fd30a4b5cf9",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:rnd"
+    ],
+    "materialIds": [
+      "MAT-cf31eb6bc3",
+      "MAT-d8615bbd9c"
+    ],
+    "internalSources": [
+      "factory/training_drills_100.json",
+      "factory/product_drills_10.py"
+    ],
+    "organizers": [
+      "SABLE Sieve",
+      "BRIO Bundle"
+    ],
+    "workers": [
+      {
+        "task": "PM-06-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "ORACLE-X"
+      },
+      {
+        "task": "PM-06-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-06-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-06-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-06-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-06-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "ORACLE-X",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-06-T1",
+            "file": "goods.md",
+            "sha256": "217767f790809aa9e29fe24e9477d5494eb317402ee7017464350f7a1a7af7c2",
+            "characters": 3116,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-06-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-06-T1"
+          ],
+          "output": {
+            "task_id": "PM-06-T2",
+            "file": "swarm-drills.csv",
+            "sha256": "ba77bfbcd99cec93963aa48caff2042dcfda63317c30cd89e36c39d089da7464",
+            "header": [
+              "drill",
+              "skill",
+              "fictional_input",
+              "expected",
+              "attempts",
+              "passes",
+              "pass_rate",
+              "exact_fails",
+              "lesson"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 20
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-06-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-06-T1"
+          ],
+          "output": {
+            "task_id": "PM-06-T3",
+            "file": "goods.html",
+            "sha256": "25c6ca5bf8b3937b75df9613bcd464ec0809dc1d6ec7f865fb6060b29d6ed49a",
+            "hex": "#ffb020",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-06-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-06-T1",
+            "PM-06-T2",
+            "PM-06-T3"
+          ],
+          "output": {
+            "task_id": "PM-06-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json",
+              "swarm-drills.csv"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "ef5d302a2859ec88d19891a179987abefb414d8114e47d3bf7586bd28d722bfa",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-06-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-06-T4"
+          ],
+          "output": {
+            "task_id": "PM-06-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

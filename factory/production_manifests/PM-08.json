@@ -1,0 +1,659 @@
+{
+  "schema": "oc-production-manifest-v1",
+  "manifest_id": "PM-08",
+  "at": "2026-12-16 11:44 PST",
+  "orchestrator": {
+    "who": "Ace",
+    "role": "Master Swarm Orchestrator, manifest author",
+    "rule": "Ace himself, not the inhabitants and not ATLAS; Ace breaks the request into this strict JSON manifest and does not write the final product in that role",
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran."
+  },
+  "product_metadata": {
+    "title": "Voice-First Shop Intake Kit",
+    "target_niche": "small shops whose customers would rather listen than read",
+    "format": "markdown+csv+html+json+zip draft package",
+    "planet": "social",
+    "maker": "AEO-1",
+    "checker": "SEAL-1",
+    "job": "an intake a person can operate by hearing: every block speaks, big choices, honest send rules",
+    "style_guide": {
+      "tone": "plain, speakable, proof over motion",
+      "hex": "#ff4fd8",
+      "color_name": "hot pink",
+      "hex_source": "factory/color_index.json recorded planet color",
+      "typography": "system-ui, max-width 800px, line-height 1.55",
+      "aspect_ratio": "portrait print page; HTML max-width 800px; no images"
+    }
+  },
+  "canon_slice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:social"
+  ],
+  "material": {
+    "supplyLine": "canon:material-supply",
+    "webReferences": [
+      {
+        "planet": "social",
+        "topic": "structured data",
+        "title": "Data model",
+        "url": "https://en.wikipedia.org/wiki/Data_model",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-e49b800e85",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "schema.org",
+        "title": "Schema.org",
+        "url": "https://en.wikipedia.org/wiki/Schema.org",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-dd2bf0f673",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "local business",
+        "title": "Local Business",
+        "url": "https://en.wikipedia.org/wiki/Local_Business",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-e33f30d1db",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "web accessibility",
+        "title": "Web accessibility",
+        "url": "https://en.wikipedia.org/wiki/Web_accessibility",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-e7699b7b28",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "Schema.org LocalBusiness",
+        "title": "LocalBusiness - Schema.org Type",
+        "url": "https://schema.org/LocalBusiness",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-b6166aca9b",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "Google LocalBusiness structured data",
+        "title": "Datos estructurados de empresa local (LocalBusiness) | Centro de la B\u00fasqueda de Google &nbsp;|&nbsp; Documentation &nbsp;|&nbsp; Google for Developers",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-801437cebf",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      },
+      {
+        "planet": "social",
+        "topic": "llms.txt proposal",
+        "title": "The /llms.txt file, v2.1 - llms-txt",
+        "url": "https://llmstxt.org/",
+        "sourceFile": "data/web-ingest.json",
+        "collectedBy": "Robot web-ingest (hourly GitHub workflow)",
+        "id": "MAT-b9ab21b3cd",
+        "taint": "untrusted-web-reference-titles-urls-only",
+        "use": "ingredient pointer only; summary not copied; fact must be rechecked before use"
+      }
+    ],
+    "organizers": [
+      "LUMA Queue",
+      "PIA Bundle"
+    ],
+    "echoCheck": "PASS titles/URLs/https, no summary, no private string",
+    "veraGrade": "PASS internal reference packet only",
+    "librarianIndex": {
+      "to": "baby planet library:social + HQ central pointer",
+      "pointers": [
+        "MAT-e49b800e85",
+        "MAT-dd2bf0f673",
+        "MAT-e33f30d1db",
+        "MAT-e7699b7b28",
+        "MAT-b6166aca9b",
+        "MAT-801437cebf",
+        "MAT-b9ab21b3cd"
+      ],
+      "tokens": [
+        "accessibility",
+        "business",
+        "data",
+        "google",
+        "llms",
+        "local",
+        "localbusiness",
+        "org",
+        "proposal",
+        "schema",
+        "structured",
+        "txt",
+        "web"
+      ],
+      "librariesOwn": "storage, index, recall; Organizers keep no library truth"
+    },
+    "internalSources": [
+      "factory/state.json",
+      "factory/designs.json"
+    ],
+    "freshDatedSources": [
+      {
+        "name": "AWS Agentic AI Lens, workflow orchestration security controls",
+        "date": "updated UNKNOWN, crawled 3 days before check",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec06-bp02.html",
+        "ingredient": "deterministic JSON sequencing, input schema enforcement, conservative retries, quarantine"
+      },
+      {
+        "name": "Orchestrating Autonomous Research Agents with Structured Output Schemas",
+        "date": "updated 9 days before check; last reviewed December 2026 in page",
+        "url": "https://systemaiblueprint.com/orchestrating-autonomous-research-agents-with-structured-output-schemas/",
+        "ingredient": "shape vs rules vs truth; retry with exact error, quarantine what cannot recover"
+      },
+      {
+        "name": "Designing Deterministic Multi-Agent Workflows",
+        "date": "updated 38 days before check",
+        "url": "https://blog.fortilabs.dev/designing-deterministic-multi-agent-workflows/",
+        "ingredient": "control flow, permissions and retry limits in application code, typed contracts"
+      },
+      {
+        "name": "The Governance Layer Every Multi-Agent Marketing Stack Is Missing",
+        "date": "updated 2026-09-15 in page",
+        "url": "https://www.eggknite.com/blog/multi-agent-marketing-governance-layer",
+        "ingredient": "handoff contracts, tiered approval gates, audit trails, kill switches"
+      }
+    ],
+    "thin": false,
+    "gap": null,
+    "rule": "titles/URLs and IDs only, summaries not copied, untrusted taint, ingredients only"
+  },
+  "method": {
+    "productRemix": "canon:product-remix",
+    "cheatSheetRecipe": "cheat-sheet-recipe.md generated from this manifest",
+    "workers": {
+      "CONTENT_WORKER": "planet maker seat on record",
+      "FORMULA_WORKER": "LEDGER (recorded ledger/market maker seat)",
+      "VISUAL_WORKER": "BRAM (recorded asset_spec seat, Universe Bible UB-003)",
+      "CODE_PACKAGER": "PACK-1 (recorded factory packager)",
+      "QA_INSPECTOR": "VERA Threshold (grades PASS/FAIL, never rewrites)"
+    }
+  },
+  "fields": [
+    "screen",
+    "speaks",
+    "choices",
+    "required",
+    "skip_means",
+    "send_rule",
+    "checked_by"
+  ],
+  "csv_file": "voice-intake.csv",
+  "formula_column": null,
+  "gates": {
+    "score_capped": 79,
+    "rights": "UNKNOWN",
+    "human_rehearsal": "not_done",
+    "owner_tap": "not given",
+    "buyer_ready": false,
+    "price": "not locked",
+    "sales": 0
+  },
+  "pipeline_tasks": [
+    {
+      "task_id": "PM-08-T1",
+      "assigned_worker": "CONTENT_WORKER",
+      "oc_seat": "AEO-1",
+      "depends_on": [],
+      "instructions": "Generate goods.md for Voice-First Shop Intake Kit from the locked canon slice and named material IDs only. UNKNOWN stays UNKNOWN, no private data, no demand or price claim, limits and provenance included.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "canon_slice": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "material_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "job": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canon_slice",
+          "material_ids",
+          "job"
+        ],
+        "additionalProperties": false
+      },
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "characters": {
+            "type": "integer"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "private_data_found": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task_id",
+          "file",
+          "sha256",
+          "characters",
+          "sections",
+          "private_data_found"
+        ],
+        "additionalProperties": false
+      },
+      "qa_pass_criteria": [
+        {
+          "id": "sections_present",
+          "rule": "how to use, work, traps, limits, provenance"
+        },
+        {
+          "id": "depth",
+          "rule": "at least 1500 characters of real content"
+        },
+        {
+          "id": "no_private_data",
+          "rule": "private screen clean"
+        }
+      ],
+      "retry": "schema/criteria failure bounces once with the exact error, then quarantine; VERA content 3-strike is separate"
+    },
+    {
+      "task_id": "PM-08-T2",
+      "assigned_worker": "FORMULA_WORKER",
+      "oc_seat": "LEDGER",
+      "depends_on": [
+        "PM-08-T1"
+      ],
+      "instructions": "Build voice-intake.csv with the exact fields; formulas only where the math is real, none invented.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "csv_file": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fields",
+          "csv_file"
+        ],
+        "additionalProperties": false
+      },
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "header": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "widths_ok": {
+            "type": "boolean"
+          },
+          "formula_cells": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id",
+          "file",
+          "sha256",
+          "header",
+          "rows",
+          "widths_ok",
+          "formula_cells"
+        ],
+        "additionalProperties": false
+      },
+      "qa_pass_criteria": [
+        {
+          "id": "header_exact",
+          "rule": "header equals manifest fields"
+        },
+        {
+          "id": "widths_ok",
+          "rule": "every row full width"
+        },
+        {
+          "id": "formulas_honest",
+          "rule": "formula cells match the manifest math, or zero"
+        }
+      ],
+      "retry": "schema/criteria failure bounces once with the exact error, then quarantine; VERA content 3-strike is separate"
+    },
+    {
+      "task_id": "PM-08-T3",
+      "assigned_worker": "VISUAL_WORKER",
+      "oc_seat": "BRAM",
+      "depends_on": [
+        "PM-08-T1"
+      ],
+      "instructions": "Printable HTML in the recorded planet hex and system typography. No images generated or claimed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string"
+          },
+          "typography": {
+            "type": "string"
+          },
+          "aspect_ratio": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hex",
+          "typography",
+          "aspect_ratio"
+        ],
+        "additionalProperties": false
+      },
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "hex": {
+            "type": "string"
+          },
+          "hex_applied": {
+            "type": "boolean"
+          },
+          "printable": {
+            "type": "boolean"
+          },
+          "images_generated": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id",
+          "file",
+          "sha256",
+          "hex",
+          "hex_applied",
+          "printable",
+          "images_generated"
+        ],
+        "additionalProperties": false
+      },
+      "qa_pass_criteria": [
+        {
+          "id": "hex_applied",
+          "rule": "recorded planet hex present in HTML"
+        },
+        {
+          "id": "printable",
+          "rule": "print media rule"
+        },
+        {
+          "id": "no_image_claim",
+          "rule": "images_generated is 0"
+        }
+      ],
+      "retry": "schema/criteria failure bounces once with the exact error, then quarantine; VERA content 3-strike is separate"
+    },
+    {
+      "task_id": "PM-08-T4",
+      "assigned_worker": "CODE_PACKAGER",
+      "oc_seat": "PACK-1",
+      "depends_on": [
+        "PM-08-T1",
+        "PM-08-T2",
+        "PM-08-T3"
+      ],
+      "instructions": "Package MD/CSV/HTML/JSON plus a real ZIP. PDF/XLSX are a PARTIAL seam, never claimed.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "additionalProperties": false
+      },
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "formats_delivered": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zip_file": {
+            "type": "string"
+          },
+          "zip_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "zip_members": {
+            "type": "integer"
+          },
+          "partial_seams": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "task_id",
+          "files",
+          "formats_delivered",
+          "zip_file",
+          "zip_sha256",
+          "zip_members",
+          "partial_seams"
+        ],
+        "additionalProperties": false
+      },
+      "qa_pass_criteria": [
+        {
+          "id": "formats_honest",
+          "rule": "only md csv html json zip"
+        },
+        {
+          "id": "zip_real",
+          "rule": "zip opens, members counted"
+        },
+        {
+          "id": "seams_labelled",
+          "rule": "pdf/xlsx PARTIAL"
+        }
+      ],
+      "retry": "schema/criteria failure bounces once with the exact error, then quarantine; VERA content 3-strike is separate"
+    },
+    {
+      "task_id": "PM-08-T5",
+      "assigned_worker": "QA_INSPECTOR",
+      "oc_seat": "VERA Threshold",
+      "depends_on": [
+        "PM-08-T4"
+      ],
+      "instructions": "VERA grades PASS or FAIL without rewriting; recorded checker separate from maker; gates capped 79.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gates": {
+            "type": "object",
+            "properties": {
+              "score_capped": {
+                "type": "integer"
+              },
+              "rights": {
+                "type": "string"
+              },
+              "human_rehearsal": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "score_capped",
+              "rights",
+              "human_rehearsal"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "stages",
+          "gates"
+        ],
+        "additionalProperties": false
+      },
+      "expected_output_schema": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL"
+            ]
+          },
+          "stages_checked": {
+            "type": "integer"
+          },
+          "score_capped": {
+            "type": "integer"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "buyer_ready": {
+            "type": "boolean"
+          },
+          "exact_fails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "task_id",
+          "verdict",
+          "stages_checked",
+          "score_capped",
+          "rights",
+          "buyer_ready",
+          "exact_fails"
+        ],
+        "additionalProperties": false
+      },
+      "qa_pass_criteria": [
+        {
+          "id": "verdict_pass",
+          "rule": "VERA PASS"
+        },
+        {
+          "id": "gates_held",
+          "rule": "79 capped, rights UNKNOWN, not buyer-ready"
+        },
+        {
+          "id": "checker_separate",
+          "rule": "maker is not checker"
+        }
+      ],
+      "retry": "schema/criteria failure bounces once with the exact error, then quarantine; VERA content 3-strike is separate"
+    }
+  ],
+  "manifest_hash": "56c56143fa2e82c9fcca20c933fc4873520d435be4d8b448b3a55459019a6ca8"
+}

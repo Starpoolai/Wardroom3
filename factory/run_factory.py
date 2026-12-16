@@ -22,6 +22,8 @@ from social_moon import moon as social_moon
 from design_content import C as DESIGN_CONTENT, AUDIENCE
 from ace_orders import ordered_combos, conductor, cycle as conductor_cycle, PRIORITY
 import location as LOC
+from product_remix import run_product_remix
+from production_manifest import run_production
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC = ROOT / "factory"; WARE = FAC / "warehouse"; STATE = FAC / "state.json"
@@ -243,6 +245,12 @@ def main():
     ap.add_argument("--freeze", help="scope:target (job/planet/agent/lane/whole)")
     ap.add_argument("--unfreeze", help="scope:target; Ace or owner only, fault must audit clean")
     ap.add_argument("--by", default="Iceman"); ap.add_argument("--reason", default="manual")
+    ap.add_argument("--planet-products", action="store_true",
+                    help="Product-Remix Drill lane: each active planet remixes a seed "
+                         "product in its domain; files come out of this factory run")
+    ap.add_argument("--production-manifests", action="store_true",
+                    help="Ace Master Swarm Orchestrator lane: Ace strict JSON manifests first, "
+                         "material supply line, then factory executes the future orders")
     a = ap.parse_args(); limit = max(0, min(a.max, MAX_PER_RUN))
     state = load_state(); topics = harvest(state)
     all_designs = json.loads((FAC/"designs.json").read_text())["designs"]
@@ -325,6 +333,10 @@ def main():
         (out/"manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
         LOC.append_ledger(loc_record)
         done.add(combo); state["warehouse"].append(manifest); made.append(sku); made_manifests.append(manifest)
+    remix_made, remix_record = (run_product_remix(state, all_designs, FAC, WARE, sha, WAREHOUSE_CAP)
+                                if a.planet_products else ([], None))
+    prod_made, prod_record = (run_production(state, FAC, WARE, sha, WAREHOUSE_CAP)
+                              if a.production_manifests else ([], None))
     planets = (state.get("planetWork") or {}) if af.is_frozen(state, "lane", "planets") \
         else run_planets(state, all_designs, topics, FAC, WARE, sha, combos)
     # Granite Seat: baby brain advises R&D only when a runner-local model exists
@@ -346,7 +358,15 @@ def main():
         f.write("\n## Planets\nAll 17 did their named job or said blocked plainly. See PLANETS.md.\n"
                 + "\n".join(f"- {p}: {b}" for p,b in pkt["blockedPlanets"].items()) + "\n")
     state["lastRun"] = {"run":state["runs"],"at":datetime.now(timezone.utc).isoformat(),
-                        "made":made,"warehouse":len(state["warehouse"]),
+                        "made":made + [m["sku"] for m in remix_made] + [m["sku"] for m in prod_made],
+                        "productRemix": ({"made": len(remix_made),
+                          "planets": remix_record["planets"],
+                          "seedTypesCovered": remix_record["seedTypesCovered"],
+                          "failures": remix_record["failures"]} if remix_record else None),
+                        "productionManifests": ({"orchestrator":"Ace","manifests":len(prod_record["manifests"]),
+                          "made":len(prod_made),"material":prod_record["materialCounts"],
+                          "failures":prod_record["failures"]} if prod_record else None),
+                        "warehouse":len(state["warehouse"]),
                         "cap":WAREHOUSE_CAP,"peerLessons":len(debrief["peerLessons"]),
                         "aceRoleTrainee":debrief["aceRole"]["trainee"],"planetsWorking":sum(1 for r in planets.values() if r["status"].startswith("working")),"planetsBlocked":[p for p,r in planets.items() if r["blocked"]],"rndExperiment":(planets.get("rnd",{}).get("output",{}).get("experiment") or {}).get("id"),
                         "echoCritical":post["critical"],"activeFreezes":[[f["scope"],f["target"]] for f in state.get("freezes",[])],"llmUsed":debrief["llm"]["used"],"note":"checked drafts only, 79 capped, not buyer-ready"}

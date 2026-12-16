@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-5C193485",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.996702 AM PST",
+        "utc": "2026-12-16T19:35:29.996702+00:00",
+        "epochNs": 1797449729996701842,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "VANTA",
+      "role": "maker role",
+      "where": {
+        "sector": "remote",
+        "planet": "veil",
+        "planetName": "The Veil",
+        "station": "veil works",
+        "coordinates": {
+          "x": -95.42,
+          "y": 224.96,
+          "orbit": 420,
+          "baseAngle": 1.8,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.998132 AM PST",
+        "utc": "2026-12-16T19:35:29.998132+00:00",
+        "epochNs": 1797449729998132117,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.999337 AM PST",
+        "utc": "2026-12-16T19:35:29.999337+00:00",
+        "epochNs": 1797449729999337153,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "remote",
+        "planet": "veil",
+        "planetName": "The Veil",
+        "station": "veil warehouse",
+        "coordinates": {
+          "x": -95.42,
+          "y": 224.96,
+          "orbit": 420,
+          "baseAngle": 1.8,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.999384 AM PST",
+        "utc": "2026-12-16T19:35:29.999384+00:00",
+        "epochNs": 1797449729999383693,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "veil",
+        "planetName": "The Veil",
+        "station": "veil works",
+        "coordinates": {
+          "x": -95.42,
+          "y": 224.96,
+          "orbit": 420,
+          "baseAngle": 1.8,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->veil",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 244.36,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.996702 AM PST",
+        "utc": "2026-12-16T19:35:29.996702+00:00",
+        "epochNs": 1797449729996701842,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.998132 AM PST",
+        "utc": "2026-12-16T19:35:29.998132+00:00",
+        "epochNs": 1797449729998132117,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.00143,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 170848.26,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "remote",
+        "planet": "veil",
+        "planetName": "The Veil",
+        "station": "veil works",
+        "coordinates": {
+          "x": -95.42,
+          "y": 224.96,
+          "orbit": 420,
+          "baseAngle": 1.8,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "veil->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 387.98,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.998132 AM PST",
+        "utc": "2026-12-16T19:35:29.998132+00:00",
+        "epochNs": 1797449729998132117,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.999337 AM PST",
+        "utc": "2026-12-16T19:35:29.999337+00:00",
+        "epochNs": 1797449729999337153,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001205,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 321965.48,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "veil",
+        "planetName": "The Veil",
+        "station": "veil warehouse",
+        "coordinates": {
+          "x": -95.42,
+          "y": 224.96,
+          "orbit": 420,
+          "baseAngle": 1.8,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->veil",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 387.98,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.999337 AM PST",
+        "utc": "2026-12-16T19:35:29.999337+00:00",
+        "epochNs": 1797449729999337153,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.999384 AM PST",
+        "utc": "2026-12-16T19:35:29.999384+00:00",
+        "epochNs": 1797449729999383693,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 4.7e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 8336484.74,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "8db5bc572848ee1abaf1ec07566138c8daff2f906a743824e3a761143f051d8c",
+    "canon-card-index.csv": "8ab82baed213a2fb865bf4c3323330ee0bcf2c4295a6f498ebffb7c34e05ca28",
+    "cheat-sheet-recipe.md": "02859b7f713cdc836f12bffb80101b22bfe01e75ea2a8ab3e16bb104d5c02e6b",
+    "goods.html": "42d102fe36119c6bbeb5fb61f6a5c8dd289efcac58308094170e66e5dbf410cc",
+    "goods.ai.json": "bf09f04792f5a765e5bfd17a2959fbd4f6fbb97f2371942b698d8204702128ba",
+    "RIGHTS-PROVENANCE.md": "d84c31edf5579199f790e9f40ccb22f9988b83b64ec202e96ead87ac21d3cdff"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "7593313e8812ca66d5db9aa863fe7dfcd9b7a6538f6516e0e770dd1f644ada09"
+}

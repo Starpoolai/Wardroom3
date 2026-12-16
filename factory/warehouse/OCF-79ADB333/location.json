@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-79ADB333",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.923681 AM PST",
+        "utc": "2026-12-16T19:35:29.923681+00:00",
+        "epochNs": 1797449729923680526,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "QUILL",
+      "role": "maker role",
+      "where": {
+        "sector": "inner",
+        "planet": "ebook",
+        "planetName": "E-Book Nexus",
+        "station": "ebook works",
+        "coordinates": {
+          "x": -70.68,
+          "y": 66.47,
+          "orbit": 140,
+          "baseAngle": 2.1,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.925215 AM PST",
+        "utc": "2026-12-16T19:35:29.925215+00:00",
+        "epochNs": 1797449729925214426,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.926198 AM PST",
+        "utc": "2026-12-16T19:35:29.926198+00:00",
+        "epochNs": 1797449729926197690,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "inner",
+        "planet": "ebook",
+        "planetName": "E-Book Nexus",
+        "station": "ebook warehouse",
+        "coordinates": {
+          "x": -70.68,
+          "y": 66.47,
+          "orbit": 140,
+          "baseAngle": 2.1,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.926230 AM PST",
+        "utc": "2026-12-16T19:35:29.926230+00:00",
+        "epochNs": 1797449729926230049,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "ebook",
+        "planetName": "E-Book Nexus",
+        "station": "ebook works",
+        "coordinates": {
+          "x": -70.68,
+          "y": 66.47,
+          "orbit": 140,
+          "baseAngle": 2.1,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->ebook",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 97.03,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.923681 AM PST",
+        "utc": "2026-12-16T19:35:29.923681+00:00",
+        "epochNs": 1797449729923680526,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.925215 AM PST",
+        "utc": "2026-12-16T19:35:29.925215+00:00",
+        "epochNs": 1797449729925214426,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001534,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 63257.06,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "inner",
+        "planet": "ebook",
+        "planetName": "E-Book Nexus",
+        "station": "ebook works",
+        "coordinates": {
+          "x": -70.68,
+          "y": 66.47,
+          "orbit": 140,
+          "baseAngle": 2.1,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "ebook->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 406.22,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.925215 AM PST",
+        "utc": "2026-12-16T19:35:29.925215+00:00",
+        "epochNs": 1797449729925214426,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.926198 AM PST",
+        "utc": "2026-12-16T19:35:29.926198+00:00",
+        "epochNs": 1797449729926197690,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000983,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 413134.21,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "ebook",
+        "planetName": "E-Book Nexus",
+        "station": "ebook warehouse",
+        "coordinates": {
+          "x": -70.68,
+          "y": 66.47,
+          "orbit": 140,
+          "baseAngle": 2.1,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->ebook",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 406.22,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.926198 AM PST",
+        "utc": "2026-12-16T19:35:29.926198+00:00",
+        "epochNs": 1797449729926197690,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.926230 AM PST",
+        "utc": "2026-12-16T19:35:29.926230+00:00",
+        "epochNs": 1797449729926230049,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 3.2e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 12553539.97,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "6ab8c23e204550fff12dd8f72e32fadbea58640493f9a08c14618f543c9f55e4",
+    "faq-tracker.csv": "94fe7b490e7fc7a010bbf2694f9e2a24e168290d3e49b6d9877de8acbbdb88e5",
+    "cheat-sheet-recipe.md": "4e1531c2a92187c24a35135007af6eac0124eafc7d850205c72e9565ca887753",
+    "goods.html": "c87c5719b44f5ca139149754518e29045196ca59cbb6301e30603d2d4cb0d569",
+    "goods.ai.json": "1dea791f0b5f3c8bd03c43dbb2378042affb914373effa5505f1a409134197d0",
+    "RIGHTS-PROVENANCE.md": "f8597d743efce290a1fcd7cd0318a206dad3fa6dcacde37f525871e14d76a470"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "9781baa8689a5858942cdda4ba31f127d26d71b077b2aacbae65de9e695c86d9"
+}

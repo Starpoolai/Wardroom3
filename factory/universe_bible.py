@@ -38,9 +38,15 @@ def canon(s=None):
  facts["canon:gates"]={"id":"canon:gates","kind":"rule","text":"Audit 80+ and CLEAR guardrail before storefront; sale needs rights CLEAR, human rehearsal and owner tap. Drafts capped 79."}
  facts["canon:information"]={"id":"canon:information","kind":"rule","text":"Information is cargo in packets, never destroyed; rerouted and reworked. This is how ideas flow around."}
  facts["canon:dropworld"]={"id":"canon:dropworld","kind":"planet","text":"Dropworld is sealed."}
+ facts["canon:checker"]={"id":"canon:checker","kind":"rule","text":"Maker and contributors never check their own work; VERA grades PASS or FAIL without rewriting."}
+ facts["canon:ingredients"]={"id":"canon:ingredients","kind":"rule","text":"Outside material is ingredients for our own recipe, never copying."}
+ facts["canon:truth"]={"id":"canon:truth","kind":"rule","text":"Missing state is UNKNOWN. Confidence never becomes truth."}
+ facts["canon:product-remix"]={"id":"canon:product-remix","kind":"method","text":"Product-Remix Drill, standing method: Ace makes a seed product with cheat sheet and recipe, each active planet remixes the process in its domain from a locked canon slice, and the product comes out of the OC factory code with checker, VERA, drills, hashes and gates. Ace authors templates in code; deterministic factory code replicates. No desk copies, no live smaller models claimed."}
+ facts["canon:production-manifest"]={"id":"canon:production-manifest","kind":"method","text":"Ace himself is Master Swarm Orchestrator, not the inhabitants or ATLAS: Ace breaks a request into a strict JSON production manifest (style guide, canon slice, gates, CONTENT/FORMULA/VISUAL/CODE_PACKAGER/QA_INSPECTOR tasks with dependencies, schemas and QA criteria) and does not write the final product in that role; named OC seats and deterministic factory code execute, VERA is QA, schema failure bounces once then quarantine."}
+ facts["canon:material-supply"]={"id":"canon:material-supply","kind":"method","text":"They need material: Robot web-ingest and Ace feeder titles/URLs, canon, locals shelves and libraries, R&D scrap in sandbox taint, drills failures and lessons, and owner orders go through the 32 Organizers who clean dedupe taint and compress packets, Echo check, VERA grade, librarians index pointers, then Ace manifests and planet jobs. Web summaries are not copied; untrusted taint travels."}
  for p,w in s["planetWork"].items():
   facts[f"planet:{p}"]={"id":f"planet:{p}","kind":"planet",
-   "text":str(w.get("job") or w.get("work") or w.get("role") or f"{p} recorded planet work")[:240],
+   "text":str(w.get("namedJob") or w.get("job") or w.get("work") or w.get("role") or f"{p} recorded planet work")[:240],
    "status":w.get("status","recorded")}
  for d in s["warehouse"][:8]:
   facts[f"draft:{d['sku']}"]={"id":f"draft:{d['sku']}","kind":"draft",
@@ -150,11 +156,7 @@ def build(write=True):
   "nextProof":"one approved model-dock worker on one locked packet, same boundary, then human rehearsal"}
  if write:
   OUT.write_text(json.dumps(out,indent=1,sort_keys=True)+"\n")
-  (FAC/"UNIVERSE-BIBLE.md").write_text(
-   "# OC Universe Bible and worker packets\n\nDec 16, 2026 11:07 AM PST. Central feature, deterministic packets, model seam only.\n\n"
-   f"Batch UB-BATCH-001: 4 jobs, {out['counts']['passed']} passed, {out['counts']['quarantined']} quarantined after one exact-error bounce. "
-   "Locked canon slices, [OPEN_SLOT], 3 Canon Hooks, cross-links, VERA 3-strike content gate separate. "
-   "Run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 buyer-ready/sales.\n")
+  # UNIVERSE-BIBLE.md is written only by universe_bible_book.py (full book)
  return out
 if __name__=="__main__":
  d=build(); print(d["counts"],d["honest"])

@@ -1,0 +1,64 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Assay Provenance Handoff Cards",
+  "planet": "assay",
+  "design": "product_remix_03",
+  "seedType": "03",
+  "seedName": "shift handoff cards",
+  "drill": "PD10-03",
+  "method": "canon:product-remix",
+  "firstRun": true,
+  "fields": [
+    "card",
+    "what_happened",
+    "unfinished",
+    "owner",
+    "next_action",
+    "due",
+    "proof_attached",
+    "signed_out",
+    "signed_in"
+  ],
+  "job": "proof handed from maker to checker to warehouse without a gap",
+  "steps": [
+    "Fill the card for your moment before you leave, not from memory later.",
+    "Unfinished work gets its own line with an owner and a next action.",
+    "Attach proof, or write UNKNOWN; never promise proof that is not there.",
+    "Both sides sign; an unsigned card is a rumor.",
+    "The incoming shift reads the card back before starting."
+  ],
+  "traps": [
+    "all good written over an unowned problem",
+    "proof promised, not attached",
+    "one signature",
+    "incidents with private details left on the counter"
+  ],
+  "contentCount": 12,
+  "csvFile": "handoff-card-index.csv",
+  "csvRows": 12,
+  "canonSlice": [
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:assay"
+  ],
+  "organizers": [
+    "PETRA Hash",
+    "GIDEON Proof"
+  ],
+  "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+  "readiness": "draft",
+  "makerRole": "SEAL-1",
+  "checkerRole": "GUARD-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite, 3 strikes to MARLO Outway or human",
+  "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+  "factoryRun": 15,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

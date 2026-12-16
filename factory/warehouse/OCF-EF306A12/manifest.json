@@ -1,0 +1,240 @@
+{
+  "sku": "OCF-EF306A12",
+  "combo": "production-manifest|PM-01|command",
+  "title": "Agent Handoff Passport",
+  "planet": "command",
+  "design": "production_manifest_pm-01",
+  "maker": "QUILL",
+  "checker": "SEAL-1",
+  "locals": "locals:command",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "8541f40e27b8d997cb1efa5e4484d26a6c6d91ecdce11dc5c7e35d0c1680c0e2",
+    "handoff-passports.csv": "7bf654dbfcb50d854ba9f4e6411b9501e5cd5b25aa8187566fbcb3717e55d9f7",
+    "goods.html": "af82c082159db34604bb5508a0e964744b28c43efc82b63c1f65a503d862712b",
+    "production-manifest.json": "90c231cd0edbe99da054347a106f8d20e168b3df84a468b53d0be003fea80cdb",
+    "cheat-sheet-recipe.md": "263cfe9355afbd11b96f81dbba43e13e5ddf6f186fb34521e3daee1a4be87ca5",
+    "goods.ai.json": "1e3b12ccea07fcf94ad3d28baaf64e6b954354ed5f1876dd468dbb722fed481c",
+    "RIGHTS-PROVENANCE.md": "b3207c3f5a53c7f1e04b8e02314b954d09943e878a431840c58be36d26bf498e",
+    "package.zip": "7abaa68890a1a455470337177c6788b2adbf882b679116ac18ccaa45f82cd2ab"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "06d48f7a6e1d17af0c41e005ad563896c541664077f9b33ef269a5c49e455b99",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-01",
+    "orchestrator": "Ace",
+    "manifestHash": "d469b477720f488c3f828cc2419f4088061ff2d42b430b98ed01acbd292823b4",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:command"
+    ],
+    "materialIds": [
+      "MAT-b2ea018899",
+      "MAT-32f11b5499",
+      "MAT-ba57a7a3f3",
+      "MAT-9e2fd894d1",
+      "MAT-b7dc9f4d54",
+      "MAT-f01a69c6c3"
+    ],
+    "internalSources": [
+      "factory/rerouting.py",
+      "factory/location.py"
+    ],
+    "organizers": [
+      "TESSA Intake",
+      "NOOR Rollup"
+    ],
+    "workers": [
+      {
+        "task": "PM-01-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "QUILL"
+      },
+      {
+        "task": "PM-01-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-01-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-01-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-01-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-01-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "QUILL",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-01-T1",
+            "file": "goods.md",
+            "sha256": "8541f40e27b8d997cb1efa5e4484d26a6c6d91ecdce11dc5c7e35d0c1680c0e2",
+            "characters": 3873,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-01-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-01-T1"
+          ],
+          "output": {
+            "task_id": "PM-01-T2",
+            "file": "handoff-passports.csv",
+            "sha256": "7bf654dbfcb50d854ba9f4e6411b9501e5cd5b25aa8187566fbcb3717e55d9f7",
+            "header": [
+              "passport",
+              "task",
+              "sender",
+              "receiver",
+              "state",
+              "sources_allowed",
+              "constraints",
+              "withheld",
+              "sent_at",
+              "receipt_received",
+              "days_open",
+              "next_step"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 20
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-01-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-01-T1"
+          ],
+          "output": {
+            "task_id": "PM-01-T3",
+            "file": "goods.html",
+            "sha256": "af82c082159db34604bb5508a0e964744b28c43efc82b63c1f65a503d862712b",
+            "hex": "#00e5ff",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-01-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-01-T1",
+            "PM-01-T2",
+            "PM-01-T3"
+          ],
+          "output": {
+            "task_id": "PM-01-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "handoff-passports.csv",
+              "package.zip",
+              "production-manifest.json"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "7abaa68890a1a455470337177c6788b2adbf882b679116ac18ccaa45f82cd2ab",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-01-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-01-T4"
+          ],
+          "output": {
+            "task_id": "PM-01-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

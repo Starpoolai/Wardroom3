@@ -1,0 +1,233 @@
+{
+  "sku": "OCF-F7AC02F8",
+  "combo": "production-manifest|PM-04|hollow",
+  "title": "Human Gate Window Kit",
+  "planet": "hollow",
+  "design": "production_manifest_pm-04",
+  "maker": "VANTA",
+  "checker": "STAGE-1",
+  "locals": "locals:hollow",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "c9daaf8c241583682324570f54c2487bf338663e44eb1d02ed17725f2e7a9955",
+    "gate-windows.csv": "79187a95af1a9e5aa44999b1c843ae588dadb7529205deb8566feafaa2e50d38",
+    "goods.html": "78282c78451480933722f40aa31819635fcfb5863718615f29048cbd1c4d12fa",
+    "production-manifest.json": "fcb6af1376d05257c96d457f116a9c7b38b8400a42672160b4a132d071a17274",
+    "cheat-sheet-recipe.md": "b36f82377932d0a0851f0157095e9d3c6fe6b003ea51d35898aaaf013c135b43",
+    "goods.ai.json": "01a9db02a57a14897e08859b5b0db9923adf09132341cd2ac7b6adf8f136a90f",
+    "RIGHTS-PROVENANCE.md": "6d2b1894035c14002d11753f8f05d5b48f01d45bdb5eca362d515f9711bf93e2",
+    "package.zip": "a01b0225dce642b715441c00fa0246b1f8f2d9f26df4a45f6c05170468ce23cf"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "a88e8eb0cf68e7ae7e491442ba55b51d0b82e97891fd884f8fd04798b1fa3839",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-04",
+    "orchestrator": "Ace",
+    "manifestHash": "ef5fcbba687d337a89f66fa5a39ee5c52de97c8b1d55839abc350a23bf5cd100",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:hollow"
+    ],
+    "materialIds": [
+      "MAT-7a41fd7df4",
+      "MAT-f096ba4676"
+    ],
+    "internalSources": [
+      "factory/human_gate_windows.py",
+      "factory/audit_freeze.py"
+    ],
+    "organizers": [
+      "MOSS Depth",
+      "RUE Finds"
+    ],
+    "workers": [
+      {
+        "task": "PM-04-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "VANTA"
+      },
+      {
+        "task": "PM-04-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-04-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-04-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-04-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-04-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "VANTA",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-04-T1",
+            "file": "goods.md",
+            "sha256": "c9daaf8c241583682324570f54c2487bf338663e44eb1d02ed17725f2e7a9955",
+            "characters": 3264,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-04-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-04-T1"
+          ],
+          "output": {
+            "task_id": "PM-04-T2",
+            "file": "gate-windows.csv",
+            "sha256": "79187a95af1a9e5aa44999b1c843ae588dadb7529205deb8566feafaa2e50d38",
+            "header": [
+              "window",
+              "lane",
+              "mode",
+              "shows",
+              "truth_labels",
+              "held_by",
+              "approved_by",
+              "external_action",
+              "receipt"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-04-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-04-T1"
+          ],
+          "output": {
+            "task_id": "PM-04-T3",
+            "file": "goods.html",
+            "sha256": "78282c78451480933722f40aa31819635fcfb5863718615f29048cbd1c4d12fa",
+            "hex": "#ff5c8a",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-04-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-04-T1",
+            "PM-04-T2",
+            "PM-04-T3"
+          ],
+          "output": {
+            "task_id": "PM-04-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "cheat-sheet-recipe.md",
+              "gate-windows.csv",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "a01b0225dce642b715441c00fa0246b1f8f2d9f26df4a45f6c05170468ce23cf",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-04-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-04-T4"
+          ],
+          "output": {
+            "task_id": "PM-04-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

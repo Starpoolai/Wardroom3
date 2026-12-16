@@ -1,0 +1,71 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Agent Handoff Passport",
+  "planet": "command",
+  "design": "production_manifest_pm-01",
+  "manifest": "PM-01",
+  "manifestHash": "d469b477720f488c3f828cc2419f4088061ff2d42b430b98ed01acbd292823b4",
+  "orchestrator": "Ace",
+  "fields": [
+    "passport",
+    "task",
+    "sender",
+    "receiver",
+    "state",
+    "sources_allowed",
+    "constraints",
+    "withheld",
+    "sent_at",
+    "receipt_received",
+    "days_open",
+    "next_step"
+  ],
+  "csvFile": "handoff-passports.csv",
+  "job": "one passport per handoff so the receiver knows the task, state, sources, limits and what must stay behind",
+  "steps": [
+    "Fill the passport before the handoff, never from memory after it.",
+    "Name what is known, what is UNKNOWN and what must stay behind.",
+    "The receiver receipts it or refuses it with the exact missing field.",
+    "Authority never travels by implication: approvals are named or absent.",
+    "Close only with an outcome hash or a named next step."
+  ],
+  "traps": [
+    "a chat transcript dumped as a handoff",
+    "UNKNOWN quietly filled with a guess",
+    "authority implied by tone",
+    "private context travelling because nobody cut it"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:command"
+  ],
+  "materialIds": [
+    "MAT-b2ea018899",
+    "MAT-32f11b5499",
+    "MAT-ba57a7a3f3",
+    "MAT-9e2fd894d1",
+    "MAT-b7dc9f4d54",
+    "MAT-f01a69c6c3"
+  ],
+  "internalSources": [
+    "factory/rerouting.py",
+    "factory/location.py"
+  ],
+  "makerRole": "QUILL",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

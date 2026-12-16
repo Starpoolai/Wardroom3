@@ -1,0 +1,63 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Canon Slice Builder Kit",
+  "planet": "veil",
+  "design": "production_manifest_pm-03",
+  "manifest": "PM-03",
+  "manifestHash": "c7a2ada7ada97d1da769281e7719e66502302bf81ff05ccec6fa364abf2ce3e3",
+  "orchestrator": "Ace",
+  "fields": [
+    "slice",
+    "job",
+    "canon_ids",
+    "locked_facts",
+    "open_slots",
+    "proposed_delta",
+    "checked_by",
+    "state"
+  ],
+  "csvFile": "canon-slices.csv",
+  "job": "cut a locked slice of canon by exact ID for one worker, with open slots and proposed deltas",
+  "steps": [
+    "One worker, one product, one locked slice by exact ID.",
+    "Missing detail is [OPEN_SLOT], never a guess that hardens into canon.",
+    "A conflict bounces once with the exact ID that was broken.",
+    "New detail is a proposed delta, owner-gated, never an overwrite.",
+    "Run the slice test: can a worker build from this slice alone?"
+  ],
+  "traps": [
+    "the whole universe dumped into every small worker",
+    "a worker rewriting canon to fit the scene",
+    "franchise names or art",
+    "a delta merged without the owner tap"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:veil"
+  ],
+  "materialIds": [
+    "MAT-05343ec743",
+    "MAT-f05f7e8057"
+  ],
+  "internalSources": [
+    "factory/universe_bible.py",
+    "factory/UNIVERSE-BIBLE.md"
+  ],
+  "makerRole": "VANTA",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

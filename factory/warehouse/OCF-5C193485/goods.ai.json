@@ -1,0 +1,63 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Veil Symbol Canon Card Deck",
+  "planet": "veil",
+  "design": "product_remix_10",
+  "seedType": "10",
+  "seedName": "worldbuilding canon cards",
+  "drill": "PD10-10",
+  "method": "canon:product-remix",
+  "firstRun": true,
+  "fields": [
+    "card",
+    "type",
+    "canon_id",
+    "locked_fact",
+    "state",
+    "open_slot",
+    "proposed_delta",
+    "checked_by"
+  ],
+  "job": "original symbols and story facts locked by exact ID, slots left open",
+  "steps": [
+    "One fact per card, with its exact canon ID.",
+    "Draft against locked slices only; a conflict bounces once with the exact ID.",
+    "Missing detail is [OPEN_SLOT], never a guess that hardens into canon.",
+    "New detail is a proposed delta, owner-gated, never an overwrite.",
+    "Run the slice test before locking: can a worker build from this card alone?"
+  ],
+  "traps": [
+    "a worker quietly rewriting canon to fit the scene",
+    "franchise names or art",
+    "guesses locked as facts",
+    "a delta merged without the owner tap"
+  ],
+  "contentCount": 24,
+  "csvFile": "canon-card-index.csv",
+  "csvRows": 24,
+  "canonSlice": [
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:veil"
+  ],
+  "organizers": [
+    "ORLA Symbols",
+    "JUNO Decks"
+  ],
+  "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+  "readiness": "draft",
+  "makerRole": "VANTA",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite, 3 strikes to MARLO Outway or human",
+  "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+  "factoryRun": 15,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

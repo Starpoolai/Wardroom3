@@ -6,31 +6,59 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 14,
+  "run": 16,
   "status": "working",
   "blocked": null,
-  "recordedTopics": 0,
-  "warehouseDrafts": 2,
+  "recordedTopics": 2,
+  "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0014",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0016",
+      "hypothesis": "at least half the planets have recorded data to build from",
       "measurement": {
-        "checked": 42,
-        "passed": 42,
-        "minChars": 1218
+        "planetsWithData": 16,
+        "of": 17,
+        "which": [
+          "almanac",
+          "assay",
+          "command",
+          "ebook",
+          "farreach",
+          "hollow",
+          "influencer",
+          "m2m",
+          "market",
+          "patternry",
+          "pleasure",
+          "printforge",
+          "proving",
+          "rnd",
+          "social",
+          "veil"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-B2D5DC06",
-      "planet": "pleasure",
-      "planetName": "Pleasure Planet",
-      "name": "Recorded-State Sheet Kit",
-      "fromDesign": "recovery_day_planner",
-      "angle": "recorded-state",
-      "refs": [],
+      "id": "NPD-9061017F",
+      "planet": "influencer",
+      "planetName": "AI Influencer World",
+      "name": "W3C Making Audio And Video Accessible Workbook Kit",
+      "fromDesign": "character_sheet",
+      "angle": "W3C making audio and video accessible",
+      "refs": [
+        {
+          "topic": "W3C making audio and video accessible",
+          "title": "Making Audio and Video Media Accessible",
+          "url": "https://www.w3.org/WAI/media/av/"
+        },
+        {
+          "topic": "captions transcripts audio description WebVTT",
+          "title": "Captions, Transcripts and Audio Description with WebVTT",
+          "url": "https://www.urhoba.net/en/post/web-mobile-accessibility-accessible-media-captions-and-transcripts"
+        }
+      ],
       "group": {
         "oldSpark": "ORACLE-X",
         "newAgent": "Nia Compass",
@@ -38,12 +66,12 @@
       },
       "screen": {
         "warehouseGap": false,
-        "recordedData": false,
+        "recordedData": true,
         "enabledDesign": true,
         "checkerExists": true,
         "distinctId": true
       },
-      "screenScore": "3/5",
+      "screenScore": "4/5",
       "stage": "spec_ready",
       "gates": [
         "prototype draft only",
@@ -51,12 +79,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 14,
-      "specHash": "e74a26bee17b4e5e8569866a92fc59dade5e52593d5575a9f1ba82774ebbb3fc"
+      "run": 16,
+      "specHash": "35aa239cad4b0d763358c3ecbe654e934979ac79adde0f70cabcf99dbbc151f1"
     },
-    "advancedToPrototype": "NPD-91C6E28F",
+    "advancedToPrototype": "NPD-B24E4203",
     "pipeline": {
-      "prototype_draft": 9,
+      "prototype_draft": 11,
       "spec_ready": 1
     },
     "graniteSeat": {

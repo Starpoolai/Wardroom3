@@ -139,8 +139,20 @@
    "ok": true
   },
   {
-   "audit_id": "MA-2026-12-16-018",
-   "entryHash": "d03765c8639dab545df34dbaffba778fc4caa12d19d0778693a604d4b2e26881",
+   "ok": false,
+   "why": "append-only: audit_id exists with a different body; append a new entry"
+  },
+  {
+   "ok": false,
+   "why": "append-only: audit_id exists with a different body; append a new entry"
+  },
+  {
+   "ok": false,
+   "why": "append-only: audit_id exists with a different body; append a new entry"
+  },
+  {
+   "audit_id": "MA-2026-12-16-021",
+   "entryHash": "5e1a3afa45381e7bfa0d703cf9d38e570a52c04a6ef93b9f2088954cf88bfb95",
    "idempotent": true,
    "notification": {
     "hq": [
@@ -157,8 +169,26 @@
    "ok": true
   },
   {
-   "audit_id": "MA-2026-12-16-019",
-   "entryHash": "50d37b159e058d21fefd168a7dac9ecb9b2758c8602978883e5812d88b26bb7a",
+   "audit_id": "MA-2026-12-16-022",
+   "entryHash": "3fbaf210019a14787d2d81249de264ca96333eda9de28bf7a009c6a31f6bac5e",
+   "idempotent": true,
+   "notification": {
+    "hq": [
+     "ATLAS",
+     "Tova Meridian",
+     "ROUTE-1",
+     "Echo"
+    ],
+    "learning": "distilled rules/notes/playbook; no neural weight training",
+    "lessonsFiled": 3,
+    "ok": true,
+    "topic": "topic:master_audit"
+   },
+   "ok": true
+  },
+  {
+   "audit_id": "MA-2026-12-16-023",
+   "entryHash": "164dccce6104e30c9c010438903733cb2a6fb568db0584f7b43d12f0f11e8b68",
    "idempotent": true,
    "notification": {
     "hq": [
@@ -178,7 +208,7 @@
  "at": "2026-12-16 08:57 PST",
  "chain": {
   "bad": [],
-  "entries": 19,
+  "entries": 23,
   "ok": true
  },
  "cinematicActions": [
@@ -447,6 +477,58 @@
    "visibility": "shared",
    "when": "2026-12-16",
    "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-020",
+   "kind": "upgrade-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-020. 1 changed, 1 fixed, 1 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-020 upgrade-audit PARTIAL: 5-line Bible report became a full generated book from the record; counts, names, planets and drafts read at build time; missing stays OPEN_SLOT; premise, gates, planets, agents, species, systems, history, drafts, formats, worker contract, forbidden claims, open slots, index",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-021",
+   "kind": "product-drills-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-021. 1 changed, 1 fixed, 2 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-021 product-drills-audit PARTIAL: 10 product workflows now have recorded drills, cheat sheets and duplication recipes inside OC; sentiment-conditional review asks rewritten neutral by the independent checker; same link for everyone; callback queue, gating screen, handoff, contract refusal, inventory formulas, no-show rate, 30 days, 60 checks, true FAQ, canon bounce; re-derive from the job and locked canon slice; seller material is ingredients only",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-022",
+   "kind": "product-remix-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-022. 1 changed, 1 fixed, 2 new, 4 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-022 product-remix-audit PARTIAL: one standing way Ace drills OC: Ace makes a seed product, gives it to the planets with cheat sheet and recipe, they remix it in their domain and it comes out of the factory; desk copies never relabeled: delivered files are generated, checked and packaged by factory code in the run; Ace templates versus deterministic replication recorded in every manifest; run_factory --planet-products lane: locked canon slice, independent checker, VERA gate, seed drills rerun, hashes, location ledger, state manifests; 16 domain remixes covering all 10 seed types; Dropworld sealed, none; not 160 copies",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-023",
+   "kind": "production-manifest-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-023. 2 changed, 1 fixed, 2 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-023 production-manifest-audit PARTIAL: Ace himself is Master Swarm Orchestrator, not inhabitants or ATLAS; Ace manifests first, factory executes; Organizer payloads did not include web topics and no manifest consumed them; supply line wired end to end; Robot and Ace feeder titles/URLs through locals, 32 Organizers, Echo, VERA and librarian pointers into Ace manifests; summaries not copied; 10 strict JSON manifests: style guide, canon slice, gates, five worker roles, dependencies, schemas, QA every stage; 10 future OC-native kits from run 16, MD/CSV/HTML/JSON/ZIP, hashes and provenance; generic trackers not built",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
   }
  ],
  "future": "bi-weekly Master Audit calls append_entry(entry) with the same schema; HQ notified each time",
@@ -598,6 +680,34 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-020 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 1 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked slice from the book, then human rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-021 (product-drills-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: planets remix the seeds inside the factory, then human rights check and rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-022 (product-remix-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 4 blocked/partial. Next proof: human rights check and human rehearsal on one remix, then owner tap",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-023 (production-manifest-audit, PARTIAL): 2 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Echo",
     "kind": "master_audit",
     "state": "filed",
@@ -731,6 +841,34 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-020 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 1 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked slice from the book, then human rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-021 (product-drills-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: planets remix the seeds inside the factory, then human rights check and rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-022 (product-remix-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 4 blocked/partial. Next proof: human rights check and human rehearsal on one remix, then owner tap",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-023 (production-manifest-audit, PARTIAL): 2 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "ROUTE-1",
     "kind": "master_audit",
     "state": "filed",
@@ -864,6 +1002,34 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-020 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 1 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked slice from the book, then human rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-021 (product-drills-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: planets remix the seeds inside the factory, then human rights check and rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-022 (product-remix-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 4 blocked/partial. Next proof: human rights check and human rehearsal on one remix, then owner tap",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-023 (production-manifest-audit, PARTIAL): 2 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Tova Meridian",
     "kind": "master_audit",
     "state": "filed",
@@ -994,11 +1160,39 @@
     "kind": "master_audit",
     "state": "filed",
     "text": "Master Audit MA-2026-12-16-019 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked packet, same boundary",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-020 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 1 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked slice from the book, then human rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-021 (product-drills-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: planets remix the seeds inside the factory, then human rights check and rehearsal",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-022 (product-remix-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 4 blocked/partial. Next proof: human rights check and human rehearsal on one remix, then owner tap",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-023 (production-manifest-audit, PARTIAL): 2 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
     "topic": "master audit trail index lessons"
    }
   ],
   "learning": "distilled rules/notes/playbook in hq-master-archive; no neural weight training",
-  "lessonsFiled": 57,
+  "lessonsFiled": 69,
   "roles": [
    "ATLAS",
    "Tova Meridian",
@@ -1028,7 +1222,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "GUARD-1": [
     "MA-2026-12-16-002"
@@ -1067,6 +1265,9 @@
    "blueprint": [
     "MA-2026-12-16-006"
    ],
+   "book": [
+    "MA-2026-12-16-020"
+   ],
    "boundary": [
     "MA-2026-12-16-019"
    ],
@@ -1080,7 +1281,8 @@
     "MA-2026-12-16-010"
    ],
    "canon": [
-    "MA-2026-12-16-006"
+    "MA-2026-12-16-006",
+    "MA-2026-12-16-020"
    ],
    "capacity": [
     "MA-2026-12-16-006"
@@ -1131,10 +1333,13 @@
     "MA-2026-12-16-008"
    ],
    "drift": [
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020"
    ],
    "drills": [
-    "MA-2026-12-16-002"
+    "MA-2026-12-16-002",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022"
    ],
    "drones": [
     "MA-2026-12-16-003",
@@ -1165,20 +1370,28 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021"
+   ],
+   "factory lane": [
+    "MA-2026-12-16-022"
    ],
    "flow": [
     "MA-2026-12-16-012"
    ],
    "formats": [
-    "MA-2026-12-16-008"
+    "MA-2026-12-16-008",
+    "MA-2026-12-16-023"
    ],
    "gate": [
     "MA-2026-12-16-003"
    ],
    "gates": [
     "MA-2026-12-16-008",
-    "MA-2026-12-16-011"
+    "MA-2026-12-16-011",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "hand-in-hand": [
     "MA-2026-12-16-015"
@@ -1196,6 +1409,9 @@
    ],
    "history-lore": [
     "MA-2026-12-16-001"
+   ],
+   "honesty": [
+    "MA-2026-12-16-022"
    ],
    "honeypot": [
     "MA-2026-12-16-004"
@@ -1238,6 +1454,15 @@
    "loop": [
     "MA-2026-12-16-003"
    ],
+   "manifests": [
+    "MA-2026-12-16-023"
+   ],
+   "market": [
+    "MA-2026-12-16-022"
+   ],
+   "material": [
+    "MA-2026-12-16-023"
+   ],
    "memory": [
     "MA-2026-12-16-007"
    ],
@@ -1248,7 +1473,8 @@
     "MA-2026-12-16-010"
    ],
    "models": [
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020"
    ],
    "modules": [
     "MA-2026-12-16-019"
@@ -1271,12 +1497,18 @@
    "orchestration": [
     "MA-2026-12-16-019"
    ],
+   "orchestrator": [
+    "MA-2026-12-16-023"
+   ],
    "overhead": [
     "MA-2026-12-16-005",
     "MA-2026-12-16-006"
    ],
    "packets": [
     "MA-2026-12-16-004"
+   ],
+   "patternry": [
+    "MA-2026-12-16-022"
    ],
    "phases": [
     "MA-2026-12-16-011"
@@ -1285,7 +1517,16 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020"
+   ],
+   "printforge": [
+    "MA-2026-12-16-022"
+   ],
+   "products": [
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "proof": [
     "MA-2026-12-16-011"
@@ -1297,6 +1538,9 @@
    "readability": [
     "MA-2026-12-16-017"
    ],
+   "recipes": [
+    "MA-2026-12-16-021"
+   ],
    "registry": [
     "MA-2026-12-16-004",
     "MA-2026-12-16-007",
@@ -1307,9 +1551,18 @@
     "MA-2026-12-16-017",
     "MA-2026-12-16-018"
    ],
+   "rehearsal": [
+    "MA-2026-12-16-021"
+   ],
    "resilience": [
     "MA-2026-12-16-005",
     "MA-2026-12-16-013"
+   ],
+   "review-gating": [
+    "MA-2026-12-16-021"
+   ],
+   "rights": [
+    "MA-2026-12-16-021"
    ],
    "route": [
     "MA-2026-12-16-009"
@@ -1319,6 +1572,9 @@
    ],
    "sandbox": [
     "MA-2026-12-16-002"
+   ],
+   "scraper-chain": [
+    "MA-2026-12-16-023"
    ],
    "seams": [
     "MA-2026-12-16-007"
@@ -1427,6 +1683,18 @@
    ],
    "MA-2026-12-16-019": [
     "MA-2026-12-16-019"
+   ],
+   "MA-2026-12-16-020": [
+    "MA-2026-12-16-020"
+   ],
+   "MA-2026-12-16-021": [
+    "MA-2026-12-16-021"
+   ],
+   "MA-2026-12-16-022": [
+    "MA-2026-12-16-022"
+   ],
+   "MA-2026-12-16-023": [
+    "MA-2026-12-16-023"
    ]
   },
   "changeType": {
@@ -1449,7 +1717,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "changed": [
     "MA-2026-12-16-001",
@@ -1470,7 +1742,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "fixed": [
     "MA-2026-12-16-001",
@@ -1491,7 +1767,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "new": [
     "MA-2026-12-16-001",
@@ -1512,7 +1792,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ]
   },
   "commit": {
@@ -1531,11 +1815,21 @@
    "3aacfd0": [
     "MA-2026-12-16-018"
    ],
+   "62f2534": [
+    "MA-2026-12-16-020"
+   ],
    "96b8282": [
     "MA-2026-12-16-013"
    ],
+   "9eed578": [
+    "MA-2026-12-16-023"
+   ],
    "a3423c0": [
     "MA-2026-12-16-016"
+   ],
+   "a49f3d3": [
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022"
    ],
    "b255511": [
     "MA-2026-12-16-014"
@@ -1580,12 +1874,25 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ]
   },
   "kind": {
    "baseline": [
     "MA-2026-12-16-001"
+   ],
+   "product-drills-audit": [
+    "MA-2026-12-16-021"
+   ],
+   "product-remix-audit": [
+    "MA-2026-12-16-022"
+   ],
+   "production-manifest-audit": [
+    "MA-2026-12-16-023"
    ],
    "upgrade-audit": [
     "MA-2026-12-16-002",
@@ -1605,7 +1912,8 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020"
    ]
   },
   "planet": {
@@ -1626,10 +1934,21 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "market": [
-    "MA-2026-12-16-003"
+    "MA-2026-12-16-003",
+    "MA-2026-12-16-022"
+   ],
+   "patternry": [
+    "MA-2026-12-16-022"
+   ],
+   "printforge": [
+    "MA-2026-12-16-022"
    ],
    "rnd": [
     "MA-2026-12-16-008",
@@ -1661,7 +1980,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "blocked": [
     "MA-2026-12-16-001",
@@ -1682,7 +2005,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ],
    "partial": [
     "MA-2026-12-16-001",
@@ -1703,7 +2030,8 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020"
    ],
    "recorded": [
     "MA-2026-12-16-001",
@@ -1724,7 +2052,11 @@
     "MA-2026-12-16-016",
     "MA-2026-12-16-017",
     "MA-2026-12-16-018",
-    "MA-2026-12-16-019"
+    "MA-2026-12-16-019",
+    "MA-2026-12-16-020",
+    "MA-2026-12-16-021",
+    "MA-2026-12-16-022",
+    "MA-2026-12-16-023"
    ]
   }
  },
@@ -4333,12 +4665,546 @@
     "universe-bible": "15/15"
    },
    "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "A book that drifts from the record is slop with chapters."
+   ],
+   "at": "2026-12-16T11:16:00-08:00",
+   "audit_id": "MA-2026-12-16-020",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "models",
+     "status": "partial",
+     "text": "no live smaller AIs or shared live brain; packets and seam"
+    },
+    {
+     "area": "phone",
+     "status": "partial",
+     "text": "local only, phone test owed"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "canon",
+     "planet": "command",
+     "status": "recorded",
+     "text": "5-line Bible report became a full generated book from the record"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "62f2534",
+   "entryHash": "57e8ec9e7f174b9a2a982d4f41befebaec01f3b440bd183feaccf2bbc6335ef2",
+   "evidence": [
+    {
+     "file": "factory/UNIVERSE-BIBLE.md",
+     "label": "14 chapters, canon IDs and index",
+     "sha256": "969d9eb12ff9f63ab58a6e2f3bf238ae0833c44ad94e748ccfc2fd857d36e405"
+    },
+    {
+     "file": "factory/universe_bible_book.py",
+     "label": "generator, no hand drift",
+     "sha256": "e78ad357cbc4b3474c5cdaaadf5c03443b648a6e8b0a3c61eef869da6a234df6"
+    },
+    {
+     "file": "factory/test_universe_bible_book.py",
+     "label": "state match and private screen",
+     "sha256": "36623e1703b5eca827be960d0d4fa611e3e5c97f93ea8040828e32ce72862115"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "drift",
+     "status": "recorded",
+     "text": "counts, names, planets and drafts read at build time; missing stays OPEN_SLOT"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "Canon recorded only; owner secret inside OC",
+     "source": "factory/universe_bible_book.py"
+    }
+   ],
+   "kind": "upgrade-audit",
+   "lessons": [
+    "IF the record changes THEN rebuild the book, never hand-edit canon.",
+    "IF a name is not recorded THEN OPEN_SLOT.",
+    "IF a book is big THEN it is still not a product or a sale."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "book",
+     "status": "recorded",
+     "text": "premise, gates, planets, agents, species, systems, history, drafts, formats, worker contract, forbidden claims, open slots, index"
+    }
+   ],
+   "nextProof": "one approved model-dock worker on one locked slice from the book, then human rehearsal",
+   "prevHash": "50d37b159e058d21fefd168a7dac9ecb9b2758c8602978883e5812d88b26bb7a",
+   "scope": "Full OC Universe Bible book generated from recorded truth only",
+   "seq": 20,
+   "state": "local after 62f2534; generated book, not pushed in this build, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "generated, cited per chapter, indexed by canon ID",
+     "source": "factory/UNIVERSE-BIBLE.md"
+    }
+   ],
+   "tests": {
+    "universe-bible-book": "state counts and names match, private strings refused"
+   },
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "Finished files are not buyer-ready files; the gates are the product too."
+   ],
+   "at": "2026-12-16T11:30:00-08:00",
+   "audit_id": "MA-2026-12-16-021",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "rights",
+     "status": "blocked",
+     "text": "rights UNKNOWN pending human check on all 10"
+    },
+    {
+     "area": "rehearsal",
+     "status": "blocked",
+     "text": "human rehearsal and phone test not done; owner tap not given"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, 0 buyer-ready, 0 listed, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "products",
+     "planet": "command",
+     "status": "recorded",
+     "text": "10 product workflows now have recorded drills, cheat sheets and duplication recipes inside OC"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "a49f3d3",
+   "entryHash": "5e1a3afa45381e7bfa0d703cf9d38e570a52c04a6ef93b9f2088954cf88bfb95",
+   "evidence": [
+    {
+     "file": "factory/product_drills_10.json",
+     "label": "10 drills Generate Execute Grade Distill, fictional inputs",
+     "sha256": "6fb071c72fc79db3ea5ca4ad164df5f640b065811f58ee8f66d080c514084475"
+    },
+    {
+     "file": "factory/PRODUCT-DRILLS-10.md",
+     "label": "cheat sheets, contracts, canon slices, recipes",
+     "sha256": "e62a65cba1b14424377b0d25d9b473618988cabb0b86c4115022310d3ca95116"
+    },
+    {
+     "file": "factory/test_product_drills_10.py",
+     "label": "gates, math, gating screen, canon bounce",
+     "sha256": "950b8b5d343de9664b81fe38fe5ed1f8f363dfcdb0c995b0c1abc57a5b47f60c"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "review-gating",
+     "status": "recorded",
+     "text": "sentiment-conditional review asks rewritten neutral by the independent checker; same link for everyone"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "independent checker, maker never checks own work",
+     "source": "factory/product_drills_10.py"
+    }
+   ],
+   "kind": "product-drills-audit",
+   "lessons": [
+    "IF a review ask depends on being happy THEN it is gating; rewrite neutral.",
+    "IF a count is claimed THEN the checker counts cards, days and questions.",
+    "IF a drill passes THEN rights, rehearsal and owner tap still decide sale."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "drills",
+     "status": "recorded",
+     "text": "callback queue, gating screen, handoff, contract refusal, inventory formulas, no-show rate, 30 days, 60 checks, true FAQ, canon bounce"
+    },
+    {
+     "area": "recipes",
+     "status": "recorded",
+     "text": "re-derive from the job and locked canon slice; seller material is ingredients only"
+    }
+   ],
+   "nextProof": "planets remix the seeds inside the factory, then human rights check and rehearsal",
+   "prevHash": "57e8ec9e7f174b9a2a982d4f41befebaec01f3b440bd183feaccf2bbc6335ef2",
+   "scope": "10 original finished-file seed products independently checked and drilled in OC, cheat sheets and duplication recipes",
+   "seq": 21,
+   "state": "local after a49f3d3; seed files on the desk, not buyer-ready, listed, priced or sold; not pushed",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "fictional drill inputs only, no private data inside OC",
+     "source": "factory/product_drills_10.json"
+    }
+   ],
+   "tests": {
+    "internalPass": "10/10 workflow only",
+    "product-drills-10": "14/14"
+   },
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "The product came out of the factory run, and the split is on the record: Ace templates, deterministic code replicates. No live smaller models."
+   ],
+   "at": "2026-12-16T11:31:00-08:00",
+   "audit_id": "MA-2026-12-16-022",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "market",
+     "planet": "market",
+     "status": "blocked",
+     "text": "READINESS ONLY: needs current sourced evidence, no market claims"
+    },
+    {
+     "area": "patternry",
+     "planet": "patternry",
+     "status": "blocked",
+     "text": "READINESS ONLY: real measurements, materials and a sewn test owed"
+    },
+    {
+     "area": "printforge",
+     "planet": "printforge",
+     "status": "blocked",
+     "text": "PREFLIGHT ONLY: printer, filament and a test print owed"
+    },
+    {
+     "area": "gates",
+     "status": "blocked",
+     "text": "rights UNKNOWN, human rehearsal not done, owner tap not given, 0 buyer-ready, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "drills",
+     "planet": "command",
+     "status": "recorded",
+     "text": "one standing way Ace drills OC: Ace makes a seed product, gives it to the planets with cheat sheet and recipe, they remix it in their domain and it comes out of the factory"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "a49f3d3",
+   "entryHash": "3fbaf210019a14787d2d81249de264ca96333eda9de28bf7a009c6a31f6bac5e",
+   "evidence": [
+    {
+     "file": "factory/product_remix.py",
+     "label": "standing method, seed templates, planet assignments, checker, VERA, drills, packaging",
+     "sha256": "b7eda5ed240826678227155ae47d960d8ac8d471852fd8b2c7fe49c0caaa5999"
+    },
+    {
+     "file": "factory/product_remix.json",
+     "label": "run 15 record, 16 warehouse manifests, readiness labels",
+     "sha256": "b06684a7a40a7b60ab3d9982da88aac0e04a8f3df48d0705d0a9c0b670548fb0"
+    },
+    {
+     "file": "factory/PRODUCT-REMIX.md",
+     "label": "method and first-run table",
+     "sha256": "322740f7819b4d5347e7e98390e7d9a64a34ace9ed0181245576ff720958b287"
+    },
+    {
+     "file": "factory/test_product_remix.py",
+     "label": "16 planets, 10 types, hashes, parse, gates, idempotency",
+     "sha256": "23ec12ffcd40e35f41bbd8dcbbd351abcdca0bd0362168ef4ec9880fc2c2da5a"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 58,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 15,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "honesty",
+     "status": "recorded",
+     "text": "desk copies never relabeled: delivered files are generated, checked and packaged by factory code in the run; Ace templates versus deterministic replication recorded in every manifest"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "canon:product-remix in the Universe Bible and registry",
+     "source": "factory/product_remix.py"
+    }
+   ],
+   "kind": "product-remix-audit",
+   "lessons": [
+    "IF Ace makes a seed product THEN planets remix the process in their domain, never relabel the file.",
+    "IF a product is claimed from the factory THEN the run, checker, hashes and manifest must say so.",
+    "IF a planet is blocked THEN readiness only, said plainly, no claim."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "factory lane",
+     "status": "recorded",
+     "text": "run_factory --planet-products lane: locked canon slice, independent checker, VERA gate, seed drills rerun, hashes, location ledger, state manifests"
+    },
+    {
+     "area": "products",
+     "status": "recorded",
+     "text": "16 domain remixes covering all 10 seed types; Dropworld sealed, none; not 160 copies"
+    }
+   ],
+   "nextProof": "human rights check and human rehearsal on one remix, then owner tap",
+   "prevHash": "5e1a3afa45381e7bfa0d703cf9d38e570a52c04a6ef93b9f2088954cf88bfb95",
+   "scope": "Product-Remix Drill standing method and first run: 16 active planets remix the 10 seed products, output from OC factory run 15",
+   "seq": 22,
+   "state": "local after a49f3d3; factory run 15, 58 drafts capped 79, not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "Organizers and libraries referenced per planet; VERA PASS recorded",
+     "source": "factory/product_remix.json"
+    }
+   ],
+   "tests": {
+    "echo": "run 15 critical 0",
+    "product-remix": "16 planets, 10 types, hashes and parse",
+    "seedDrills": "10/10 internal"
+   },
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "Ace did his part first, then the factory executed. They need material, and now the material has a recorded road in."
+   ],
+   "at": "2026-12-16T11:44:00-08:00",
+   "audit_id": "MA-2026-12-16-023",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "formats",
+     "status": "blocked",
+     "text": "PDF and XLSX PARTIAL seam, not generated"
+    },
+    {
+     "area": "material",
+     "status": "blocked",
+     "text": "11 planets thin at 2 or fewer web references; Ace feeder owes more"
+    },
+    {
+     "area": "gates",
+     "status": "blocked",
+     "text": "rights UNKNOWN, human rehearsal not done, owner tap not given, 0 buyer-ready, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "orchestrator",
+     "planet": "command",
+     "status": "recorded",
+     "text": "Ace himself is Master Swarm Orchestrator, not inhabitants or ATLAS; Ace manifests first, factory executes"
+    },
+    {
+     "agent": "Echo",
+     "area": "material",
+     "planet": "command",
+     "status": "recorded",
+     "text": "Organizer payloads did not include web topics and no manifest consumed them; supply line wired end to end"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "9eed578",
+   "entryHash": "164dccce6104e30c9c010438903733cb2a6fb568db0584f7b43d12f0f11e8b68",
+   "evidence": [
+    {
+     "file": "factory/production_manifest.py",
+     "label": "Ace manifests, material chain, factory execution, QA, quarantine",
+     "sha256": "2340d604d66020a055b5968ec7bc6fe4851b36b18013f30abbf1af2116df1f65"
+    },
+    {
+     "file": "factory/production_manifest.json",
+     "label": "10 manifests, run 16 warehouse, drills, material counts",
+     "sha256": "a0509b7bb9c5d9d3beeaefbdef7d06422bf9f831238af891c5aff1db4601bcad"
+    },
+    {
+     "file": "factory/material_supply.json",
+     "label": "51 references, 32 Organizers, packets, thin planets",
+     "sha256": "1126ca0e74fa1e3cc42baaf3ae973da871fc49d096ec9d42cddad29196c5d435"
+    },
+    {
+     "file": "factory/PRODUCTION-MANIFEST.md",
+     "label": "who processes the scraper, material per planet, 10 products",
+     "sha256": "27f2ddc96acc5c9fa3c1e8fcbcaf4fb99abf032aa859e7518d8094a22f761177"
+    },
+    {
+     "file": "factory/test_production_manifest.py",
+     "label": "manifests, hashes, zip, chain, bounce, idempotency",
+     "sha256": "78e50db5d340755edf5d157e6907e2a997c2a994d914619584ac7ed12f71f438"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 68,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 16,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "scraper-chain",
+     "status": "recorded",
+     "text": "Robot and Ace feeder titles/URLs through locals, 32 Organizers, Echo, VERA and librarian pointers into Ace manifests; summaries not copied"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "canon:production-manifest and canon:material-supply in the Universe Bible and registry",
+     "source": "factory/production_manifest.py"
+    }
+   ],
+   "kind": "production-manifest-audit",
+   "lessons": [
+    "IF a manifest is written THEN factory code must execute and hash it, or it is only paper.",
+    "IF material has no road to a job THEN the swarm is making something out of nothing.",
+    "IF a format was not generated THEN it is a PARTIAL seam, never a deliverable."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "manifests",
+     "status": "recorded",
+     "text": "10 strict JSON manifests: style guide, canon slice, gates, five worker roles, dependencies, schemas, QA every stage"
+    },
+    {
+     "area": "products",
+     "status": "recorded",
+     "text": "10 future OC-native kits from run 16, MD/CSV/HTML/JSON/ZIP, hashes and provenance; generic trackers not built"
+    }
+   ],
+   "nextProof": "Ace feeder thickens the 11 thin planets; human rights check and rehearsal on one future kit",
+   "prevHash": "3fbaf210019a14787d2d81249de264ca96333eda9de28bf7a009c6a31f6bac5e",
+   "scope": "Ace Master Swarm Orchestrator production manifests, material supply line, 10 future OC-native products from factory run 16",
+   "seq": 23,
+   "state": "local after 9eed578; factory run 16, 68 drafts capped 79, not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "untrusted taint on every web reference; thin planets named",
+     "source": "factory/material_supply.json"
+    }
+   ],
+   "tests": {
+    "echo": "run 16 critical 0",
+    "material": "51 references, 32 Organizers, 16 planets",
+    "production-manifest": "10 manifests, 10 products, hashes and zip"
+   },
+   "timezone": "America/Los_Angeles"
   }
  ],
  "verification": {
   "MA-2026-12-16-001": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/state.json",
@@ -4356,7 +5222,7 @@
   },
   "MA-2026-12-16-002": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -4365,7 +5231,7 @@
   },
   "MA-2026-12-16-003": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/quality_gate.json",
@@ -4379,7 +5245,7 @@
   },
   "MA-2026-12-16-004": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -4388,7 +5254,7 @@
   },
   "MA-2026-12-16-005": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -4397,7 +5263,7 @@
   },
   "MA-2026-12-16-006": {
    "auditedCommit": "df226ea",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -4406,7 +5272,7 @@
   },
   "MA-2026-12-16-007": {
    "auditedCommit": "ec4b2d0",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4424,7 +5290,7 @@
   },
   "MA-2026-12-16-008": {
    "auditedCommit": "c90cef6",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4438,7 +5304,7 @@
   },
   "MA-2026-12-16-009": {
    "auditedCommit": "c90cef6",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4456,7 +5322,7 @@
   },
   "MA-2026-12-16-010": {
    "auditedCommit": "c967393",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4474,7 +5340,7 @@
   },
   "MA-2026-12-16-011": {
    "auditedCommit": "c967393",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4492,7 +5358,7 @@
   },
   "MA-2026-12-16-012": {
    "auditedCommit": "19f4a94",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4506,7 +5372,7 @@
   },
   "MA-2026-12-16-013": {
    "auditedCommit": "96b8282",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4524,7 +5390,7 @@
   },
   "MA-2026-12-16-014": {
    "auditedCommit": "b255511",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/diagnostic_pulses.json",
@@ -4542,7 +5408,7 @@
   },
   "MA-2026-12-16-015": {
    "auditedCommit": "2ca3761",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/information_organizers.json",
@@ -4556,7 +5422,7 @@
   },
   "MA-2026-12-16-016": {
    "auditedCommit": "a3423c0",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [
     {
      "file": "factory/../harness-window-close.js",
@@ -4570,7 +5436,7 @@
   },
   "MA-2026-12-16-017": {
    "auditedCommit": "0c4c9df",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -4579,16 +5445,83 @@
   },
   "MA-2026-12-16-018": {
    "auditedCommit": "3aacfd0",
-   "currentHead": "228b7b0",
+   "currentHead": "9eed578",
+   "evidenceFlags": [
+    {
+     "file": "factory/run_factory.py",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    },
+    {
+     "file": "factory/test_locals_harvest.py",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    }
+   ],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": false,
+   "staleCommit": true,
+   "why": "broken evidence flagged"
+  },
+  "MA-2026-12-16-019": {
+   "auditedCommit": "228b7b0",
+   "currentHead": "9eed578",
+   "evidenceFlags": [
+    {
+     "file": "factory/universe_bible.json",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    },
+    {
+     "file": "factory/UNIVERSE-BIBLE.md",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    },
+    {
+     "file": "factory/test_universe_bible.py",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    }
+   ],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": false,
+   "staleCommit": true,
+   "why": "broken evidence flagged"
+  },
+  "MA-2026-12-16-020": {
+   "auditedCommit": "62f2534",
+   "currentHead": "9eed578",
+   "evidenceFlags": [
+    {
+     "file": "factory/UNIVERSE-BIBLE.md",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    },
+    {
+     "file": "factory/universe_bible_book.py",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    }
+   ],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": false,
+   "staleCommit": true,
+   "why": "broken evidence flagged"
+  },
+  "MA-2026-12-16-021": {
+   "auditedCommit": "a49f3d3",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
    "staleCommit": true,
    "why": ""
   },
-  "MA-2026-12-16-019": {
-   "auditedCommit": "228b7b0",
-   "currentHead": "228b7b0",
+  "MA-2026-12-16-022": {
+   "auditedCommit": "a49f3d3",
+   "currentHead": "9eed578",
+   "evidenceFlags": [],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": true,
+   "staleCommit": true,
+   "why": ""
+  },
+  "MA-2026-12-16-023": {
+   "auditedCommit": "9eed578",
+   "currentHead": "9eed578",
    "evidenceFlags": [],
    "freshness": "current at check",
    "ok": true,

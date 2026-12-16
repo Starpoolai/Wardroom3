@@ -1,0 +1,76 @@
+{
+  "sku": "OCF-D90154CD",
+  "combo": "product-remix|market|PD10-05",
+  "title": "Consumer Market Evidence Shelf Inventory",
+  "planet": "market",
+  "design": "product_remix_05",
+  "maker": "LEDGER",
+  "checker": "SEAL-1",
+  "locals": "locals:market",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "b471458266890eedf7ab53f96d38d6efd4a38b52719948bc85c69577f2cfc5d2",
+    "inventory-tracker.csv": "3480efd4947a6f2a9c34e077b002a591f799df4f736576b69d1c6ba4da3dac07",
+    "cheat-sheet-recipe.md": "76e9c653d7ca2ef6d9d28a30b26749a1819efe04ca1eb5d6f4783d3102a7b74c",
+    "goods.html": "42389ecef0ba6c2f2be5a436efad058ec67334b7854644fcadf66f042993a045",
+    "goods.ai.json": "5dfb8c41485d128a52d40ba1038aa922eb8c4c1ea9f56dd540236edcf723432f",
+    "RIGHTS-PROVENANCE.md": "17a3bc25c1ec0dc5ca4644c072af96a2f8768734b8f362fad8b7da9f784a68f9"
+  },
+  "run": 15,
+  "location": {
+    "recordHash": "53f2f5a13d950e879bb29806afcd633c8ee798dca0f8d8fe42a6d66006d50b85",
+    "file": "location.json",
+    "events": 4,
+    "transitions": 3
+  },
+  "productRemix": {
+    "method": "canon:product-remix",
+    "firstRun": true,
+    "seedType": "05",
+    "seedName": "inventory tracker formulas",
+    "drill": "PD10-05",
+    "drillEvidence": {
+      "rows": [
+        {
+          "value": 55.5,
+          "status": "OK",
+          "order": 3
+        },
+        {
+          "value": 11.25,
+          "status": "LOW",
+          "order": 5
+        },
+        {
+          "value": 0.0,
+          "status": "OUT",
+          "order": 6
+        }
+      ]
+    },
+    "drillInternal": "PASS",
+    "canonSlice": [
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:market"
+    ],
+    "organizers": [
+      "ROWAN Routes",
+      "MABEL Evidence"
+    ],
+    "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+    "vera": "PASS",
+    "veraSeat": "VERA Threshold",
+    "contentCount": 10,
+    "readiness": "READINESS ONLY: needs current sourced evidence; no market claims, prices or demand numbers",
+    "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+    "cameFrom": "OC factory run 15, factory/product_remix.py lane in factory/run_factory.py; no desk file copied"
+  }
+}

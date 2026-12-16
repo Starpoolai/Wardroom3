@@ -1,0 +1,64 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Agent QA Bouncer Kit",
+  "planet": "proving",
+  "design": "production_manifest_pm-05",
+  "manifest": "PM-05",
+  "manifestHash": "56a21b08aed47f423692a6ab2604dfb57ef5964c1002726f4311d29790a9ba04",
+  "orchestrator": "Ace",
+  "fields": [
+    "job",
+    "maker",
+    "bouncer",
+    "checklist",
+    "verdict",
+    "exact_fails",
+    "strikes",
+    "route",
+    "locked_version"
+  ],
+  "csvFile": "qa-bouncer.csv",
+  "job": "a bouncer that grades PASS or FAIL without rewriting, locks a pass, and escalates at three strikes",
+  "steps": [
+    "Write the checklist before the draft, in checks a stranger can grade.",
+    "The bouncer grades only; rewriting is the maker's job.",
+    "PASS locks the version out of drafting.",
+    "Schema failure bounces once with the exact error, then quarantine.",
+    "Three content strikes escalate the best version to a supervisor or human."
+  ],
+  "traps": [
+    "the bouncer quietly fixing the work",
+    "exhaustion degraded into a pass",
+    "maker checking own work",
+    "confidence sold as a quality score"
+  ],
+  "contentCount": 10,
+  "canonSlice": [
+    "canon:production-manifest",
+    "canon:material-supply",
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:proving"
+  ],
+  "materialIds": [
+    "MAT-8aa2831055",
+    "MAT-70f29a130c"
+  ],
+  "internalSources": [
+    "factory/quality_gate.py",
+    "factory/draft_exit.json"
+  ],
+  "makerRole": "STAGE-1",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite",
+  "factoryRun": 16,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

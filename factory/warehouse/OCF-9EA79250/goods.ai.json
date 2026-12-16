@@ -1,0 +1,66 @@
+{
+  "schema": "oc-factory-goods/1",
+  "title": "Proving Ground Rehearsal No-Show Tracker",
+  "planet": "proving",
+  "design": "product_remix_06",
+  "seedType": "06",
+  "seedName": "appointment no-show tracker",
+  "drill": "PD10-06",
+  "method": "canon:product-remix",
+  "firstRun": true,
+  "fields": [
+    "id",
+    "booked_for",
+    "kind",
+    "reminder_48h",
+    "reminder_day_before",
+    "confirmed",
+    "showed",
+    "late_minutes",
+    "reason",
+    "rebooked",
+    "next_step"
+  ],
+  "job": "rehearsal sessions booked and counted, failures kept on the record",
+  "steps": [
+    "Log every booking, not only the ones that went wrong.",
+    "Send the reminder scripts on schedule; record that they were sent.",
+    "Mark showed, late or no-show the same day, with the reason if known.",
+    "Weekly rate is no-shows divided by booked, times 100. Show the math.",
+    "Test one change for seven days, then compare. No guaranteed result."
+  ],
+  "traps": [
+    "counting only failures",
+    "a rate with no denominator",
+    "fees or messages without the owner's lawful policy and consent",
+    "promising fewer no-shows on the cover"
+  ],
+  "contentCount": 10,
+  "csvFile": "no-show-tracker.csv",
+  "csvRows": 33,
+  "canonSlice": [
+    "canon:product-remix",
+    "canon:gates",
+    "canon:checker",
+    "canon:ingredients",
+    "canon:truth",
+    "planet:proving"
+  ],
+  "organizers": [
+    "BRAMME Drills",
+    "LOTTA Fails"
+  ],
+  "libraries": "planet library + hq-master-archive pointers; Organizers separate",
+  "readiness": "draft",
+  "makerRole": "STAGE-1",
+  "checkerRole": "SEAL-1",
+  "vera": "VERA Threshold PASS/FAIL, no rewrite, 3 strikes to MARLO Outway or human",
+  "honestSplit": "Ace authors templates/recipes/assignments in code; deterministic OC factory code replicates, checks and packages. No live smaller models, no inhabitant-alone claim, no desk copies relabeled.",
+  "factoryRun": 15,
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false,
+  "price": "not locked",
+  "sales": 0
+}

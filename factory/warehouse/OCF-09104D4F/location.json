@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-09104D4F",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.934914 AM PST",
+        "utc": "2026-12-16T19:35:29.934914+00:00",
+        "epochNs": 1797449729934913989,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "ORACLE-X",
+      "role": "maker role",
+      "where": {
+        "sector": "inner",
+        "planet": "rnd",
+        "planetName": "R&D Laboratory",
+        "station": "rnd works",
+        "coordinates": {
+          "x": -124.19,
+          "y": -79.09,
+          "orbit": 190,
+          "baseAngle": 4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.936990 AM PST",
+        "utc": "2026-12-16T19:35:29.936990+00:00",
+        "epochNs": 1797449729936990383,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.938657 AM PST",
+        "utc": "2026-12-16T19:35:29.938657+00:00",
+        "epochNs": 1797449729938657042,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "inner",
+        "planet": "rnd",
+        "planetName": "R&D Laboratory",
+        "station": "rnd warehouse",
+        "coordinates": {
+          "x": -124.19,
+          "y": -79.09,
+          "orbit": 190,
+          "baseAngle": 4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:29.938708 AM PST",
+        "utc": "2026-12-16T19:35:29.938708+00:00",
+        "epochNs": 1797449729938708028,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "rnd",
+        "planetName": "R&D Laboratory",
+        "station": "rnd works",
+        "coordinates": {
+          "x": -124.19,
+          "y": -79.09,
+          "orbit": 190,
+          "baseAngle": 4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->rnd",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 147.24,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.934914 AM PST",
+        "utc": "2026-12-16T19:35:29.934914+00:00",
+        "epochNs": 1797449729934913989,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.936990 AM PST",
+        "utc": "2026-12-16T19:35:29.936990+00:00",
+        "epochNs": 1797449729936990383,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.002076,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 70911.4,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "inner",
+        "planet": "rnd",
+        "planetName": "R&D Laboratory",
+        "station": "rnd works",
+        "coordinates": {
+          "x": -124.19,
+          "y": -79.09,
+          "orbit": 190,
+          "baseAngle": 4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "rnd->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 530.34,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.936990 AM PST",
+        "utc": "2026-12-16T19:35:29.936990+00:00",
+        "epochNs": 1797449729936990383,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.938657 AM PST",
+        "utc": "2026-12-16T19:35:29.938657+00:00",
+        "epochNs": 1797449729938657042,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001667,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 318205.46,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "inner",
+        "planet": "rnd",
+        "planetName": "R&D Laboratory",
+        "station": "rnd warehouse",
+        "coordinates": {
+          "x": -124.19,
+          "y": -79.09,
+          "orbit": 190,
+          "baseAngle": 4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->rnd",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 530.34,
+      "depart": {
+        "pst": "2026-12-16 11:35:29.938657 AM PST",
+        "utc": "2026-12-16T19:35:29.938657+00:00",
+        "epochNs": 1797449729938657042,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:29.938708 AM PST",
+        "utc": "2026-12-16T19:35:29.938708+00:00",
+        "epochNs": 1797449729938708028,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 5.1e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 10401678.89,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "42ac7a8fd999a5d1d01cc85a057c26a9a927a1417a4b2627787f652e060f27ac",
+    "task-contract-index.csv": "fe21ffa6949bdf7b2ea1269365d324eb79daad819db9f18c2eefab56a67a9d47",
+    "cheat-sheet-recipe.md": "386af05712875700e9a1966e9fe7651d35d5179771188de18273cc0e25f5c032",
+    "goods.html": "667a358a95e83c2503595f7dd527e9df88b0b9e7e9a270556aed626492476bc8",
+    "goods.ai.json": "f875190039c4775947379847f34c328e93fb60d4a1509b5e86784aa11dec0d95",
+    "RIGHTS-PROVENANCE.md": "4b6e52f9ac168b63a2f399efc6e527eb0b379cc9abc531e41168d7f83a67e53e"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "167368808d4e68231a820cfa70104d9633b46f8ef2ea988056e7cf0b949350b8"
+}

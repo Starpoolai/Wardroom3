@@ -1,0 +1,385 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-F7AC02F8",
+  "kind": "production-manifest factory package",
+  "run": 16,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "material_packet",
+      "who": "MOSS Depth, RUE Finds",
+      "role": "Organizers",
+      "where": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:46:48.193088 AM PST",
+        "utc": "2026-12-16T19:46:48.193088+00:00",
+        "epochNs": 1797450408193087658,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 16,
+      "tick": "UNKNOWN",
+      "route": "material supply line",
+      "note": "scraper/feeder titles and URLs, taint, Echo and VERA checked, library pointers"
+    },
+    {
+      "n": 2,
+      "step": "manifest",
+      "who": "Ace",
+      "role": "Master Swarm Orchestrator",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:46:48.193148 AM PST",
+        "utc": "2026-12-16T19:46:48.193148+00:00",
+        "epochNs": 1797450408193147808,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 16,
+      "tick": "UNKNOWN",
+      "route": "production manifest lane",
+      "note": "Ace himself; strict JSON manifest first"
+    },
+    {
+      "n": 3,
+      "step": "make",
+      "who": "VANTA",
+      "role": "maker role",
+      "where": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:46:48.193167 AM PST",
+        "utc": "2026-12-16T19:46:48.193167+00:00",
+        "epochNs": 1797450408193167177,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 16,
+      "tick": "UNKNOWN",
+      "route": "production manifest lane",
+      "note": "deterministic factory code executed the packets"
+    },
+    {
+      "n": 4,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:46:48.193180 AM PST",
+        "utc": "2026-12-16T19:46:48.193180+00:00",
+        "epochNs": 1797450408193179686,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 16,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "QA every stage plus VERA gate"
+    },
+    {
+      "n": 5,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow warehouse",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:46:48.193192 AM PST",
+        "utc": "2026-12-16T19:46:48.193192+00:00",
+        "epochNs": 1797450408193192285,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 16,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "material_packet",
+      "toStep": "manifest",
+      "route": "hollow->command",
+      "pipeline": "production manifest lane",
+      "distanceMapUnits": 489.92,
+      "depart": {
+        "pst": "2026-12-16 11:46:48.193088 AM PST",
+        "utc": "2026-12-16T19:46:48.193088+00:00",
+        "epochNs": 1797450408193087658,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:46:48.193148 AM PST",
+        "utc": "2026-12-16T19:46:48.193148+00:00",
+        "epochNs": 1797450408193147808,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 6e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 8144970.91,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "manifest",
+      "toStep": "make",
+      "route": "command->hollow",
+      "pipeline": "production manifest lane",
+      "distanceMapUnits": 489.92,
+      "depart": {
+        "pst": "2026-12-16 11:46:48.193148 AM PST",
+        "utc": "2026-12-16T19:46:48.193148+00:00",
+        "epochNs": 1797450408193147808,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:46:48.193167 AM PST",
+        "utc": "2026-12-16T19:46:48.193167+00:00",
+        "epochNs": 1797450408193167177,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 1.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 25294026.54,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow works",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "hollow->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 798.75,
+      "depart": {
+        "pst": "2026-12-16 11:46:48.193167 AM PST",
+        "utc": "2026-12-16T19:46:48.193167+00:00",
+        "epochNs": 1797450408193167177,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:46:48.193180 AM PST",
+        "utc": "2026-12-16T19:46:48.193180+00:00",
+        "epochNs": 1797450408193179686,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 1.3e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 63854025.1,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "hollow",
+        "planetName": "The Hollow",
+        "station": "hollow warehouse",
+        "coordinates": {
+          "x": -485.48,
+          "y": 65.79,
+          "orbit": 500,
+          "baseAngle": 2.9,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->hollow",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 798.75,
+      "depart": {
+        "pst": "2026-12-16 11:46:48.193180 AM PST",
+        "utc": "2026-12-16T19:46:48.193180+00:00",
+        "epochNs": 1797450408193179686,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:46:48.193192 AM PST",
+        "utc": "2026-12-16T19:46:48.193192+00:00",
+        "epochNs": 1797450408193192285,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 1.3e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 63397888.72,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "c9daaf8c241583682324570f54c2487bf338663e44eb1d02ed17725f2e7a9955",
+    "gate-windows.csv": "79187a95af1a9e5aa44999b1c843ae588dadb7529205deb8566feafaa2e50d38",
+    "goods.html": "78282c78451480933722f40aa31819635fcfb5863718615f29048cbd1c4d12fa",
+    "production-manifest.json": "fcb6af1376d05257c96d457f116a9c7b38b8400a42672160b4a132d071a17274",
+    "cheat-sheet-recipe.md": "b36f82377932d0a0851f0157095e9d3c6fe6b003ea51d35898aaaf013c135b43",
+    "goods.ai.json": "01a9db02a57a14897e08859b5b0db9923adf09132341cd2ac7b6adf8f136a90f",
+    "RIGHTS-PROVENANCE.md": "6d2b1894035c14002d11753f8f05d5b48f01d45bdb5eca362d515f9711bf93e2",
+    "package.zip": "a01b0225dce642b715441c00fa0246b1f8f2d9f26df4a45f6c05170468ce23cf"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "a88e8eb0cf68e7ae7e491442ba55b51d0b82e97891fd884f8fd04798b1fa3839"
+}

@@ -1,0 +1,232 @@
+{
+  "sku": "OCF-D2FF589F",
+  "combo": "production-manifest|PM-03|veil",
+  "title": "Canon Slice Builder Kit",
+  "planet": "veil",
+  "design": "production_manifest_pm-03",
+  "maker": "VANTA",
+  "checker": "SEAL-1",
+  "locals": "locals:veil",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "43b878632673faf0bd53df5b849f0bac41b3993603343c564e35039570054cab",
+    "canon-slices.csv": "90cbd2de535e2a24ad94a6be91dccd676f3876204238ef6e90f0de7c2fad01a0",
+    "goods.html": "ef73e33f5a528ba9d08cfb1f5d99b9de2afddd023134f7af90883e24e7aa1ebf",
+    "production-manifest.json": "955d5845d12d4db9e6f09e3ec0b96822b0ae27a66b74599dddc1585435255f1f",
+    "cheat-sheet-recipe.md": "2ac7dc3f65f299163ea39e1a126b927be4a65ac0d1cf5eb1d549dd7cfebfa7b4",
+    "goods.ai.json": "7c24de79659e06811b71632733d4e2cbac3a50b866d8e0d79c911926da3a1d50",
+    "RIGHTS-PROVENANCE.md": "4715fa399be86bb820547ed6cf52fa171497f224a32fa9b54a1a75aa19f33b2b",
+    "package.zip": "6a0b85488bb8026c5e754bf2662ab764ea16b30b45d05de527f53e5bc2b2802e"
+  },
+  "run": 16,
+  "location": {
+    "recordHash": "707c11ac1089674ea852c9f69b0e4b4b1a69bbf8c6e438752a34907673b66d74",
+    "file": "location.json",
+    "events": 5,
+    "transitions": 4
+  },
+  "productionManifest": {
+    "id": "PM-03",
+    "orchestrator": "Ace",
+    "manifestHash": "c7a2ada7ada97d1da769281e7719e66502302bf81ff05ccec6fa364abf2ce3e3",
+    "canonSlice": [
+      "canon:production-manifest",
+      "canon:material-supply",
+      "canon:product-remix",
+      "canon:gates",
+      "canon:checker",
+      "canon:ingredients",
+      "canon:truth",
+      "planet:veil"
+    ],
+    "materialIds": [
+      "MAT-05343ec743",
+      "MAT-f05f7e8057"
+    ],
+    "internalSources": [
+      "factory/universe_bible.py",
+      "factory/UNIVERSE-BIBLE.md"
+    ],
+    "organizers": [
+      "ORLA Symbols",
+      "JUNO Decks"
+    ],
+    "workers": [
+      {
+        "task": "PM-03-T1",
+        "worker": "CONTENT_WORKER",
+        "seat": "VANTA"
+      },
+      {
+        "task": "PM-03-T2",
+        "worker": "FORMULA_WORKER",
+        "seat": "LEDGER"
+      },
+      {
+        "task": "PM-03-T3",
+        "worker": "VISUAL_WORKER",
+        "seat": "BRAM"
+      },
+      {
+        "task": "PM-03-T4",
+        "worker": "CODE_PACKAGER",
+        "seat": "PACK-1"
+      },
+      {
+        "task": "PM-03-T5",
+        "worker": "QA_INSPECTOR",
+        "seat": "VERA Threshold"
+      }
+    ],
+    "execution": {
+      "state": "PASS",
+      "stages": [
+        {
+          "task_id": "PM-03-T1",
+          "worker": "CONTENT_WORKER",
+          "seat": "VANTA",
+          "depends_on": [],
+          "output": {
+            "task_id": "PM-03-T1",
+            "file": "goods.md",
+            "sha256": "43b878632673faf0bd53df5b849f0bac41b3993603343c564e35039570054cab",
+            "characters": 3122,
+            "sections": [
+              "## How to use it",
+              "## The work",
+              "## Traps this kit prevents",
+              "## Limits",
+              "Provenance:"
+            ],
+            "private_data_found": false
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-03-T2",
+          "worker": "FORMULA_WORKER",
+          "seat": "LEDGER",
+          "depends_on": [
+            "PM-03-T1"
+          ],
+          "output": {
+            "task_id": "PM-03-T2",
+            "file": "canon-slices.csv",
+            "sha256": "90cbd2de535e2a24ad94a6be91dccd676f3876204238ef6e90f0de7c2fad01a0",
+            "header": [
+              "slice",
+              "job",
+              "canon_ids",
+              "locked_facts",
+              "open_slots",
+              "proposed_delta",
+              "checked_by",
+              "state"
+            ],
+            "rows": 20,
+            "widths_ok": true,
+            "formula_cells": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-03-T3",
+          "worker": "VISUAL_WORKER",
+          "seat": "BRAM",
+          "depends_on": [
+            "PM-03-T1"
+          ],
+          "output": {
+            "task_id": "PM-03-T3",
+            "file": "goods.html",
+            "sha256": "ef73e33f5a528ba9d08cfb1f5d99b9de2afddd023134f7af90883e24e7aa1ebf",
+            "hex": "#7a5cff",
+            "hex_applied": true,
+            "printable": true,
+            "images_generated": 0
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-03-T4",
+          "worker": "CODE_PACKAGER",
+          "seat": "PACK-1",
+          "depends_on": [
+            "PM-03-T1",
+            "PM-03-T2",
+            "PM-03-T3"
+          ],
+          "output": {
+            "task_id": "PM-03-T4",
+            "files": [
+              "RIGHTS-PROVENANCE.md",
+              "canon-slices.csv",
+              "cheat-sheet-recipe.md",
+              "goods.ai.json",
+              "goods.html",
+              "goods.md",
+              "package.zip",
+              "production-manifest.json"
+            ],
+            "formats_delivered": [
+              "md",
+              "csv",
+              "html",
+              "json",
+              "zip"
+            ],
+            "zip_file": "package.zip",
+            "zip_sha256": "6a0b85488bb8026c5e754bf2662ab764ea16b30b45d05de527f53e5bc2b2802e",
+            "zip_members": 7,
+            "partial_seams": [
+              "PDF PARTIAL: not generated by stdlib factory",
+              "XLSX PARTIAL: CSV formulas only, save as workbook after opening"
+            ]
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        },
+        {
+          "task_id": "PM-03-T5",
+          "worker": "QA_INSPECTOR",
+          "seat": "VERA Threshold",
+          "depends_on": [
+            "PM-03-T4"
+          ],
+          "output": {
+            "task_id": "PM-03-T5",
+            "verdict": "PASS",
+            "stages_checked": 4,
+            "score_capped": 79,
+            "rights": "UNKNOWN",
+            "buyer_ready": false,
+            "exact_fails": []
+          },
+          "bounces": [],
+          "qa": "PASS schema and every criterion"
+        }
+      ],
+      "vera": "VERA Threshold PASS, no rewrite; content 3-strike separate"
+    },
+    "formats": [
+      "md",
+      "csv",
+      "html",
+      "json",
+      "zip"
+    ],
+    "partialSeams": [
+      "PDF PARTIAL",
+      "XLSX PARTIAL"
+    ],
+    "honestSplit": "Ace authors the manifest and templates in code; deterministic OC factory code executes, checks and packages. No live smaller models, no orchestrator model ran.",
+    "cameFrom": "OC factory run 16, factory/production_manifest.py lane in factory/run_factory.py; Ace manifest first, then factory execution"
+  }
+}

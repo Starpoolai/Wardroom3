@@ -1,0 +1,300 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-291BB409",
+  "kind": "product-remix factory package",
+  "run": 15,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "remix_assignment",
+      "who": "Ace",
+      "role": "teacher",
+      "where": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.009581 AM PST",
+        "utc": "2026-12-16T19:35:30.009581+00:00",
+        "epochNs": 1797449730009580532,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "Ace template and recipe; locked canon slice"
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "NOVA-7",
+      "role": "maker role",
+      "where": {
+        "sector": "remote",
+        "planet": "farreach",
+        "planetName": "Far Reach",
+        "station": "farreach works",
+        "coordinates": {
+          "x": -51.59,
+          "y": -251.4,
+          "orbit": 460,
+          "baseAngle": 4.6,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.010659 AM PST",
+        "utc": "2026-12-16T19:35:30.010659+00:00",
+        "epochNs": 1797449730010658528,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "product-remix lane",
+      "note": "deterministic factory code generated the files"
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker role",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.011831 AM PST",
+        "utc": "2026-12-16T19:35:30.011831+00:00",
+        "epochNs": 1797449730011831247,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": "independent checker plus VERA gate"
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "remote",
+        "planet": "farreach",
+        "planetName": "Far Reach",
+        "station": "farreach warehouse",
+        "coordinates": {
+          "x": -51.59,
+          "y": -251.4,
+          "orbit": 460,
+          "baseAngle": 4.6,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-16 11:35:30.011860 AM PST",
+        "utc": "2026-12-16T19:35:30.011860+00:00",
+        "epochNs": 1797449730011860390,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 15,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "core",
+        "planet": "command",
+        "planetName": "Command HQ",
+        "station": "command works",
+        "coordinates": {
+          "x": 0.0,
+          "y": 0.0,
+          "orbit": 0,
+          "baseAngle": 0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "farreach",
+        "planetName": "Far Reach",
+        "station": "farreach works",
+        "coordinates": {
+          "x": -51.59,
+          "y": -251.4,
+          "orbit": 460,
+          "baseAngle": 4.6,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "remix_assignment",
+      "toStep": "make",
+      "route": "command->farreach",
+      "pipeline": "product-remix lane",
+      "distanceMapUnits": 256.64,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.009581 AM PST",
+        "utc": "2026-12-16T19:35:30.009581+00:00",
+        "epochNs": 1797449730009580532,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.010659 AM PST",
+        "utc": "2026-12-16T19:35:30.010659+00:00",
+        "epochNs": 1797449730010658528,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001078,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 238071.38,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "remote",
+        "planet": "farreach",
+        "planetName": "Far Reach",
+        "station": "farreach works",
+        "coordinates": {
+          "x": -51.59,
+          "y": -251.4,
+          "orbit": 460,
+          "baseAngle": 4.6,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "farreach->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 607.63,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.010659 AM PST",
+        "utc": "2026-12-16T19:35:30.010659+00:00",
+        "epochNs": 1797449730010658528,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.011831 AM PST",
+        "utc": "2026-12-16T19:35:30.011831+00:00",
+        "epochNs": 1797449730011831247,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.001173,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 518137.76,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "remote",
+        "planet": "farreach",
+        "planetName": "Far Reach",
+        "station": "farreach warehouse",
+        "coordinates": {
+          "x": -51.59,
+          "y": -251.4,
+          "orbit": 460,
+          "baseAngle": 4.6,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->farreach",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 607.63,
+      "depart": {
+        "pst": "2026-12-16 11:35:30.011831 AM PST",
+        "utc": "2026-12-16T19:35:30.011831+00:00",
+        "epochNs": 1797449730011831247,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-16 11:35:30.011860 AM PST",
+        "utc": "2026-12-16T19:35:30.011860+00:00",
+        "epochNs": 1797449730011860390,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 20849946.81,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "8c1a8b915ec0a6d92df8c1702edeb056262c8402c4aac3bb5e8f375189150938",
+    "callback-tracker.csv": "af697086528f2431b4df39030af1b35be879de21076162958865236d68fbac1e",
+    "cheat-sheet-recipe.md": "6faaac57ef2833ef153a07737743f0c6d824fbbfcdbbcd4fde8666c72d0d4801",
+    "goods.html": "0a5647635517466b157f5254d4d09786aefa81a83a0a7a492e72f7f8b4d10660",
+    "goods.ai.json": "4f9308a3f906a4bf6c9b28dab45569309001ca81e8709af3c70e20fe78241ecb",
+    "RIGHTS-PROVENANCE.md": "acbd16db524496100a3c95cec6c512a7c5b3fe2e7fb31c378e833077779a4dbc"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "f1797ee00125a968fecfe0f910da429753378531cd9efef7a1819c7c82f5bb98"
+}
