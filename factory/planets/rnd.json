@@ -6,40 +6,43 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 11,
+  "run": 12,
   "status": "working",
   "blocked": null,
   "recordedTopics": 2,
   "warehouseDrafts": 2,
   "output": {
     "experiment": {
-      "id": "EXP-0011",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0012",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 33,
-        "passed": 33,
-        "minChars": 1218
+        "pairsChecked": 630,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-DE372874",
-      "planet": "pleasure",
-      "planetName": "Pleasure Planet",
-      "name": "Niosh Safe Work Practices Long Hours Sheet Kit",
-      "fromDesign": "recovery_day_planner",
-      "angle": "NIOSH safe work practices long hours",
+      "id": "NPD-4411EDDA",
+      "planet": "hollow",
+      "planetName": "The Hollow",
+      "name": "Usgs Karst Groundwater Pathway Mapping Sheet Kit",
+      "fromDesign": "depth_map_sheet",
+      "angle": "USGS karst groundwater pathway mapping",
       "refs": [
         {
-          "topic": "NIOSH sleep and work",
-          "title": "Sleep and Work",
-          "url": "https://www.cdc.gov/niosh/bulletin/2012/sleep-and-work.html"
+          "topic": "USGS karst groundwater pathway mapping",
+          "title": "Groundwater tracing used to delineate recharge areas and map karst groundwater pathways for subterranean streams at Oregon Caves National Monument and Preserve",
+          "url": "https://pubs.usgs.gov/publication/sir20255084"
         },
         {
-          "topic": "NIOSH safe work practices long hours",
-          "title": "Safe Work Practices for Managers and Workers",
-          "url": "https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/safework.html"
+          "topic": "NPS cave environment monitoring protocol",
+          "title": "Integrated monitoring protocol for cave entrance\u2026 \u2014 NPS DataStore",
+          "url": "https://irma.nps.gov/DataStore/Reference/Profile/2239126"
         }
       ],
       "group": {
@@ -62,12 +65,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 11,
-      "specHash": "6096524c285e9b76a6dd755f512623c6e338432e124e1c05a80f6d809800c823"
+      "run": 12,
+      "specHash": "b484188cdbb60190ef6702239d6330789054098ceb7b72688746204d9e41e2b0"
     },
-    "advancedToPrototype": "NPD-F510FD02",
+    "advancedToPrototype": "NPD-DE372874",
     "pipeline": {
-      "prototype_draft": 6,
+      "prototype_draft": 7,
       "spec_ready": 1
     },
     "graniteSeat": {

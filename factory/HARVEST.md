@@ -35,3 +35,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-3F3166FC · influencer · Short-Video Shot List — A Two-Person Shop Edition · MUSE-9 → STAGE-1 79/100 capped
 - OCF-FB5E0AA8 · command · Standup and Decision Log — A Two-Person Shop Edition · ATLAS → SEAL-1 79/100 capped
 - OCF-7B188577 · social · AEO Storefront Skeleton (Blank) — A Two-Person Shop Edition · AEO-1 → SEAL-1 79/100 capped
+- OCF-D664499A · assay · Provenance Passport — A Two-Person Shop Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-409E2EA8 · social · 30-Day Content Calendar (Blank) — A Two-Person Shop Edition · VANTA → STAGE-1 79/100 capped
+- OCF-F9923012 · ebook · Short Guide Workbook (Blank) — A Two-Person Shop Edition · QUILL → SEAL-1 79/100 capped
