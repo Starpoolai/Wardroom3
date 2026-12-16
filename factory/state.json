@@ -1,7 +1,7 @@
 {
   "schema": "oc-factory-state/1",
-  "runs": 8,
-  "cursor": 24,
+  "runs": 9,
+  "cursor": 30,
   "warehouse": [
     {
       "sku": "OCF-8B292DA3",
@@ -530,9 +530,97 @@
         "goods.ai.json": "e13317f41399e852416a096ef6bc3dba0faecb81680864d0f23350efe73a9388"
       },
       "run": 8
+    },
+    {
+      "sku": "OCF-6D962DFD",
+      "combo": "rehearsal_report|a solo owner",
+      "title": "Human Rehearsal Report Form \u2014 A Solo Owner Edition",
+      "planet": "proving",
+      "design": "rehearsal_report",
+      "maker": "STAGE-1",
+      "checker": "SEAL-1",
+      "locals": "locals:proving",
+      "score_capped": 79,
+      "state": "draft_needs_review",
+      "buyerReady": false,
+      "humanRehearsal": "not_done",
+      "rights": "UNKNOWN",
+      "files": {
+        "goods.md": "51d7bb6c30bb0060f18c2f8352e49aa2f8191049200a831984b06df31b46c0c8",
+        "goods.html": "ff1ee157060b0b018583d106ed705dce816a0534b9de63c682a96f6f29819a93",
+        "blank.csv": "0da4b1fd8f83cba65836aaf14c1db67fff3cfb19374f623626d10b8fa92230dd",
+        "goods.ai.json": "c182a384b3b6cc8110004c126bb91fe456af0ebd909c4a19dd6b76c5b2c9fa7b"
+      },
+      "run": 9
+    },
+    {
+      "sku": "OCF-BDE2E97A",
+      "combo": "forecast_seal_log|a solo owner",
+      "title": "Sealed Forecast Log (Blank) \u2014 A Solo Owner Edition",
+      "planet": "almanac",
+      "design": "forecast_seal_log",
+      "maker": "AUGER-1",
+      "checker": "STAGE-1",
+      "locals": "locals:almanac",
+      "score_capped": 79,
+      "state": "draft_needs_review",
+      "buyerReady": false,
+      "humanRehearsal": "not_done",
+      "rights": "UNKNOWN",
+      "files": {
+        "goods.md": "490edb1a7efd8be657bc19a0b552c0348d6e2aa658b100160847042f3a3f1a5c",
+        "goods.html": "aa1b99be091c1c02f925c00278a138bdab5c0e874f0f861f909edd120b8a5ada",
+        "blank.csv": "5a76f48854ad68171e7422e621b9e71191796f15e4682d21f9a58ef0a997e78b",
+        "goods.ai.json": "acb12cf26220946ac54842cafbff878910e2806b3bb413ae1ef2383c15694625"
+      },
+      "run": 9
+    },
+    {
+      "sku": "OCF-6A68B9AA",
+      "combo": "handoff_cards|a two-person shop",
+      "title": "Handoff Cards \u2014 A Two-Person Shop Edition",
+      "planet": "command",
+      "design": "handoff_cards",
+      "maker": "QUILL",
+      "checker": "SEAL-1",
+      "locals": "locals:command",
+      "score_capped": 79,
+      "state": "draft_needs_review",
+      "buyerReady": false,
+      "humanRehearsal": "not_done",
+      "rights": "UNKNOWN",
+      "files": {
+        "goods.md": "d38461c5c2bf8c444927c3e3e78d199a9b7fe1678642ce27cbfc45dad20235ce",
+        "goods.html": "98cb9b50f69fb6448e0e104af0a745e316ff6cd8c814a589707fea8cf8f0a20f",
+        "blank.csv": "81996023f61a38348461d0e211a6f8af1b07d80b0a13f7d575fce4fc23eb2dd7",
+        "goods.ai.json": "aceed4e346b0ef78a5cb6a3d4e07287997299b4f3d8dabbda1871aca3a31fbc5"
+      },
+      "run": 9
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "sku": "OCF-E637BCDF",
+      "fails": [
+        "too_similar:OCF-BDE2E97A"
+      ],
+      "run": 9
+    },
+    {
+      "sku": "OCF-6C460814",
+      "fails": [
+        "too_similar:OCF-BDE2E97A"
+      ],
+      "run": 9
+    },
+    {
+      "sku": "OCF-5A38610B",
+      "fails": [
+        "too_similar:OCF-BDE2E97A"
+      ],
+      "run": 9
+    }
+  ],
   "locals": {
     "command": {
       "filed": 6,
@@ -667,24 +755,24 @@
     }
   },
   "lastRun": {
-    "run": 8,
-    "at": "2026-12-16T03:02:56.333477+00:00",
+    "run": 9,
+    "at": "2026-12-16T03:16:24.319632+00:00",
     "made": [
-      "OCF-51673846",
-      "OCF-9D92EF67",
-      "OCF-494970FD"
+      "OCF-6D962DFD",
+      "OCF-BDE2E97A",
+      "OCF-6A68B9AA"
     ],
-    "warehouse": 24,
+    "warehouse": 27,
     "cap": 120,
     "peerLessons": 3,
-    "aceRoleTrainee": "MUSE-9",
+    "aceRoleTrainee": "NOVA-7",
     "planetsWorking": 15,
     "planetsBlocked": [
       "market",
       "patternry",
       "printforge"
     ],
-    "rndExperiment": "EXP-0008",
+    "rndExperiment": "EXP-0009",
     "echoCritical": 0,
     "activeFreezes": [],
     "llmUsed": false,
@@ -1704,6 +1792,208 @@
         "used": false,
         "reason": "no runner-local model; deterministic debrief stands"
       }
+    },
+    {
+      "run": 9,
+      "made": [
+        {
+          "sku": "OCF-6D962DFD",
+          "title": "Human Rehearsal Report Form \u2014 A Solo Owner Edition",
+          "maker": "STAGE-1",
+          "checker": "SEAL-1",
+          "score_capped": 79,
+          "files": [
+            "blank.csv",
+            "goods.ai.json",
+            "goods.html",
+            "goods.md"
+          ]
+        },
+        {
+          "sku": "OCF-BDE2E97A",
+          "title": "Sealed Forecast Log (Blank) \u2014 A Solo Owner Edition",
+          "maker": "AUGER-1",
+          "checker": "STAGE-1",
+          "score_capped": 79,
+          "files": [
+            "blank.csv",
+            "goods.ai.json",
+            "goods.html",
+            "goods.md"
+          ]
+        },
+        {
+          "sku": "OCF-6A68B9AA",
+          "title": "Handoff Cards \u2014 A Two-Person Shop Edition",
+          "maker": "QUILL",
+          "checker": "SEAL-1",
+          "score_capped": 79,
+          "files": [
+            "blank.csv",
+            "goods.ai.json",
+            "goods.html",
+            "goods.md"
+          ]
+        }
+      ],
+      "checks": "independent checker: hashes, sections, depth, private-data screen, AI JSON",
+      "failures": [
+        {
+          "sku": "OCF-E637BCDF",
+          "fails": [
+            "too_similar:OCF-BDE2E97A"
+          ],
+          "run": 9
+        },
+        {
+          "sku": "OCF-6C460814",
+          "fails": [
+            "too_similar:OCF-BDE2E97A"
+          ],
+          "run": 9
+        },
+        {
+          "sku": "OCF-5A38610B",
+          "fails": [
+            "too_similar:OCF-BDE2E97A"
+          ],
+          "run": 9
+        }
+      ],
+      "lessons": [
+        {
+          "sku": "OCF-6D962DFD",
+          "lesson": "rehearsal_report passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        },
+        {
+          "sku": "OCF-BDE2E97A",
+          "lesson": "forecast_seal_log passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        },
+        {
+          "sku": "OCF-6A68B9AA",
+          "lesson": "handoff_cards passed hashes/sections at 79 capped; 6 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        },
+        {
+          "sku": "OCF-E637BCDF",
+          "lesson": "Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker."
+        },
+        {
+          "sku": "OCF-6C460814",
+          "lesson": "Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker."
+        },
+        {
+          "sku": "OCF-5A38610B",
+          "lesson": "Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker."
+        }
+      ],
+      "peerLessons": [
+        {
+          "run": 9,
+          "teacher": "STAGE-1",
+          "checker": "SEAL-1",
+          "student": "GUARD-1",
+          "sku": "OCF-6D962DFD",
+          "taught": {
+            "design": "rehearsal_report",
+            "requiredSections": [
+              "## How to use it",
+              "## Limits",
+              "Provenance:",
+              "Not buyer-ready"
+            ],
+            "gates": [
+              "maker != checker",
+              "hashes match",
+              "79 capped",
+              "rehearsal+rights+owner owed"
+            ]
+          },
+          "teachBackPassed": true
+        },
+        {
+          "run": 9,
+          "teacher": "AUGER-1",
+          "checker": "STAGE-1",
+          "student": "PACK-1",
+          "sku": "OCF-BDE2E97A",
+          "taught": {
+            "design": "forecast_seal_log",
+            "requiredSections": [
+              "## How to use it",
+              "## Limits",
+              "Provenance:",
+              "Not buyer-ready"
+            ],
+            "gates": [
+              "maker != checker",
+              "hashes match",
+              "79 capped",
+              "rehearsal+rights+owner owed"
+            ]
+          },
+          "teachBackPassed": true
+        },
+        {
+          "run": 9,
+          "teacher": "QUILL",
+          "checker": "SEAL-1",
+          "student": "ATLAS",
+          "sku": "OCF-6A68B9AA",
+          "taught": {
+            "design": "handoff_cards",
+            "requiredSections": [
+              "## How to use it",
+              "## Limits",
+              "Provenance:",
+              "Not buyer-ready"
+            ],
+            "gates": [
+              "maker != checker",
+              "hashes match",
+              "79 capped",
+              "rehearsal+rights+owner owed"
+            ]
+          },
+          "teachBackPassed": true
+        }
+      ],
+      "aceRole": {
+        "run": 9,
+        "trainee": "NOVA-7",
+        "boundedTo": [
+          "inspect",
+          "red-team",
+          "assign",
+          "check",
+          "teach"
+        ],
+        "never": [
+          "spend",
+          "publish",
+          "price",
+          "sell",
+          "approve as owner",
+          "buyer-ready"
+        ],
+        "inspect": {
+          "warehouse": 27,
+          "madeThisRun": 3,
+          "failures": 3
+        },
+        "redTeam": [
+          "drafts are not buyer-ready",
+          "public repo: no secrets/private data/models",
+          "missing planet data means spec-only",
+          "checker must stay independent"
+        ],
+        "assignNext": "standup_decision_log | a two-person shop",
+        "checkLatestHashes": true,
+        "teach": "3 peer lessons this run"
+      },
+      "llm": {
+        "used": false,
+        "reason": "no runner-local model; deterministic debrief stands"
+      }
     }
   ],
   "peerLessons": [
@@ -2120,6 +2410,75 @@
         ]
       },
       "teachBackPassed": true
+    },
+    {
+      "run": 9,
+      "teacher": "STAGE-1",
+      "checker": "SEAL-1",
+      "student": "GUARD-1",
+      "sku": "OCF-6D962DFD",
+      "taught": {
+        "design": "rehearsal_report",
+        "requiredSections": [
+          "## How to use it",
+          "## Limits",
+          "Provenance:",
+          "Not buyer-ready"
+        ],
+        "gates": [
+          "maker != checker",
+          "hashes match",
+          "79 capped",
+          "rehearsal+rights+owner owed"
+        ]
+      },
+      "teachBackPassed": true
+    },
+    {
+      "run": 9,
+      "teacher": "AUGER-1",
+      "checker": "STAGE-1",
+      "student": "PACK-1",
+      "sku": "OCF-BDE2E97A",
+      "taught": {
+        "design": "forecast_seal_log",
+        "requiredSections": [
+          "## How to use it",
+          "## Limits",
+          "Provenance:",
+          "Not buyer-ready"
+        ],
+        "gates": [
+          "maker != checker",
+          "hashes match",
+          "79 capped",
+          "rehearsal+rights+owner owed"
+        ]
+      },
+      "teachBackPassed": true
+    },
+    {
+      "run": 9,
+      "teacher": "QUILL",
+      "checker": "SEAL-1",
+      "student": "ATLAS",
+      "sku": "OCF-6A68B9AA",
+      "taught": {
+        "design": "handoff_cards",
+        "requiredSections": [
+          "## How to use it",
+          "## Limits",
+          "Provenance:",
+          "Not buyer-ready"
+        ],
+        "gates": [
+          "maker != checker",
+          "hashes match",
+          "79 capped",
+          "rehearsal+rights+owner owed"
+        ]
+      },
+      "teachBackPassed": true
     }
   ],
   "workerSkills": {
@@ -2132,12 +2491,12 @@
       "points": 3
     },
     "STAGE-1": {
-      "jobs": 1,
-      "checks": 9,
-      "taught": 1,
+      "jobs": 2,
+      "checks": 10,
+      "taught": 2,
       "learned": 0,
       "aceRole": 0,
-      "points": 21
+      "points": 26
     },
     "ROUTE-1": {
       "jobs": 1,
@@ -2175,17 +2534,17 @@
       "jobs": 0,
       "checks": 3,
       "taught": 0,
-      "learned": 1,
+      "learned": 2,
       "aceRole": 1,
-      "points": 11
+      "points": 13
     },
     "QUILL": {
-      "jobs": 0,
+      "jobs": 1,
       "checks": 0,
-      "taught": 0,
+      "taught": 1,
       "learned": 1,
       "aceRole": 0,
-      "points": 2
+      "points": 5
     },
     "WEAVE-1": {
       "jobs": 1,
@@ -2205,19 +2564,19 @@
     },
     "SEAL-1": {
       "jobs": 2,
-      "checks": 5,
+      "checks": 7,
       "taught": 2,
       "learned": 1,
       "aceRole": 0,
-      "points": 18
+      "points": 22
     },
     "PACK-1": {
       "jobs": 1,
       "checks": 0,
       "taught": 1,
-      "learned": 1,
+      "learned": 2,
       "aceRole": 0,
-      "points": 5
+      "points": 7
     },
     "CIPHER-X": {
       "jobs": 2,
@@ -2240,8 +2599,8 @@
       "checks": 0,
       "taught": 1,
       "learned": 2,
-      "aceRole": 0,
-      "points": 7
+      "aceRole": 1,
+      "points": 10
     },
     "VANTA": {
       "jobs": 2,
@@ -2271,9 +2630,17 @@
       "jobs": 0,
       "checks": 0,
       "taught": 0,
-      "learned": 1,
+      "learned": 2,
       "aceRole": 0,
-      "points": 2
+      "points": 4
+    },
+    "AUGER-1": {
+      "jobs": 1,
+      "checks": 0,
+      "taught": 1,
+      "learned": 0,
+      "aceRole": 0,
+      "points": 3
     }
   },
   "aceRoleTraining": [
@@ -2474,11 +2841,44 @@
       "assignNext": "rehearsal_report | a solo owner",
       "checkLatestHashes": true,
       "teach": "3 peer lessons this run"
+    },
+    {
+      "run": 9,
+      "trainee": "NOVA-7",
+      "boundedTo": [
+        "inspect",
+        "red-team",
+        "assign",
+        "check",
+        "teach"
+      ],
+      "never": [
+        "spend",
+        "publish",
+        "price",
+        "sell",
+        "approve as owner",
+        "buyer-ready"
+      ],
+      "inspect": {
+        "warehouse": 27,
+        "madeThisRun": 3,
+        "failures": 3
+      },
+      "redTeam": [
+        "drafts are not buyer-ready",
+        "public repo: no secrets/private data/models",
+        "missing planet data means spec-only",
+        "checker must stay independent"
+      ],
+      "assignNext": "standup_decision_log | a two-person shop",
+      "checkLatestHashes": true,
+      "teach": "3 peer lessons this run"
     }
   ],
   "almanacSeal": {
-    "run": 8,
-    "predictedWarehouse": 27,
+    "run": 9,
+    "predictedWarehouse": 30,
     "note": "next run adds max 3 if queue and checker allow"
   },
   "rndExperiments": [
@@ -2531,6 +2931,20 @@
         "checked": 24,
         "passed": 24,
         "minChars": 1218
+      },
+      "result": "held",
+      "verdict": "keep"
+    },
+    {
+      "id": "EXP-0009",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
+      "measurement": {
+        "pairsChecked": 351,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
@@ -2698,7 +3112,7 @@
         "distinctId": true
       },
       "screenScore": "5/5",
-      "stage": "spec_ready",
+      "stage": "prototype_draft",
       "gates": [
         "prototype draft only",
         "independent checker",
@@ -2706,7 +3120,39 @@
         "no price, demand or sales claim"
       ],
       "run": 8,
-      "specHash": "ae0b5cc4d5ea2f285139918286d1b56af89609c68f99c2c2fea31db5dc635e26"
+      "specHash": "ae0b5cc4d5ea2f285139918286d1b56af89609c68f99c2c2fea31db5dc635e26",
+      "prototypeHash": "3c12912a4536c084966f266275d6460b920a4ed9317673f7359b54dfa2158ee6"
+    },
+    {
+      "id": "NPD-8A795711",
+      "planet": "dropworld",
+      "planetName": "Dropworld",
+      "name": "Recorded-State Log Kit",
+      "fromDesign": "capsule_custody_log",
+      "angle": "recorded-state",
+      "refs": [],
+      "group": {
+        "oldSpark": "ORACLE-X",
+        "newAgent": "Nia Compass",
+        "babyBrain": "Granite Seat (advisory only, checker authoritative)"
+      },
+      "screen": {
+        "warehouseGap": true,
+        "recordedData": false,
+        "enabledDesign": true,
+        "checkerExists": true,
+        "distinctId": true
+      },
+      "screenScore": "4/5",
+      "stage": "spec_ready",
+      "gates": [
+        "prototype draft only",
+        "independent checker",
+        "rehearsal+rights+owner owed",
+        "no price, demand or sales claim"
+      ],
+      "run": 9,
+      "specHash": "1b154ed6c94cdf4cf27dc0db470fda8303ed2aee81a7a06a869d911ebfc0b582"
     }
   ],
   "planetWork": {
@@ -2717,21 +3163,21 @@
         "ATLAS",
         "QUILL"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 6,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 3,
       "output": {
         "nextAssignments": [
-          "rehearsal_report | a solo owner",
-          "forecast_seal_log | a solo owner",
-          "weekly_count | a solo owner"
+          "standup_decision_log | a two-person shop",
+          "aeo_skeleton | a two-person shop",
+          "content_calendar | a two-person shop"
         ],
         "planetsWithoutRecordedData": [
           "dropworld"
         ],
-        "warehouse": 24
+        "warehouse": 27
       }
     },
     "social": {
@@ -2741,14 +3187,14 @@
         "AEO-1",
         "VANTA"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 7,
       "warehouseDrafts": 2,
       "output": {
         "draftOnlyNoPosting": true,
-        "post": "Stop losing the next step. New OC draft in the warehouse: Agent Scenario Test Pack \u2014 A Solo Owner Edition. Checked draft, not for sale yet."
+        "post": "Stop losing the next step. New OC draft in the warehouse: Handoff Cards \u2014 A Two-Person Shop Edition. Checked draft, not for sale yet."
       }
     },
     "ebook": {
@@ -2758,7 +3204,7 @@
         "QUILL",
         "SCRIBE-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
@@ -2771,7 +3217,7 @@
           "The blocker",
           "Close the day"
         ],
-        "sourceSku": "OCF-494970FD",
+        "sourceSku": "OCF-6A68B9AA",
         "sections": 5
       }
     },
@@ -2783,42 +3229,34 @@
         "Nia Compass",
         "Granite Seat"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
       "warehouseDrafts": 2,
       "output": {
         "experiment": {
-          "id": "EXP-0008",
-          "hypothesis": "every warehouse draft clears depth and limits sections",
+          "id": "EXP-0009",
+          "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
           "measurement": {
-            "checked": 24,
-            "passed": 24,
-            "minChars": 1218
+            "pairsChecked": 351,
+            "maxJaccard": 0.75,
+            "closest": [
+              "OCF-25D297A7",
+              "OCF-0A8EBD6C"
+            ]
           },
           "result": "held",
           "verdict": "keep"
         },
         "newCandidate": {
-          "id": "NPD-E3CF93D6",
-          "planet": "almanac",
-          "planetName": "The Almanac",
-          "name": "Noaa Monthly Forecast Verification Log Kit",
-          "fromDesign": "forecast_seal_log",
-          "angle": "NOAA monthly forecast verification",
-          "refs": [
-            {
-              "topic": "NOAA monthly forecast verification",
-              "title": "Monthly Alaska Verification",
-              "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
-            },
-            {
-              "topic": "NOAA seasonal forecast verification Heidke skill score",
-              "title": "Seasonal Verification Part 2: Electric Boogaloo",
-              "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
-            }
-          ],
+          "id": "NPD-8A795711",
+          "planet": "dropworld",
+          "planetName": "Dropworld",
+          "name": "Recorded-State Log Kit",
+          "fromDesign": "capsule_custody_log",
+          "angle": "recorded-state",
+          "refs": [],
           "group": {
             "oldSpark": "ORACLE-X",
             "newAgent": "Nia Compass",
@@ -2826,12 +3264,12 @@
           },
           "screen": {
             "warehouseGap": true,
-            "recordedData": true,
+            "recordedData": false,
             "enabledDesign": true,
             "checkerExists": true,
             "distinctId": true
           },
-          "screenScore": "5/5",
+          "screenScore": "4/5",
           "stage": "spec_ready",
           "gates": [
             "prototype draft only",
@@ -2839,12 +3277,12 @@
             "rehearsal+rights+owner owed",
             "no price, demand or sales claim"
           ],
-          "run": 8,
-          "specHash": "ae0b5cc4d5ea2f285139918286d1b56af89609c68f99c2c2fea31db5dc635e26"
+          "run": 9,
+          "specHash": "1b154ed6c94cdf4cf27dc0db470fda8303ed2aee81a7a06a869d911ebfc0b582"
         },
-        "advancedToPrototype": "NPD-73AF21F3",
+        "advancedToPrototype": "NPD-E3CF93D6",
         "pipeline": {
-          "prototype_draft": 3,
+          "prototype_draft": 4,
           "spec_ready": 1
         },
         "graniteSeat": {
@@ -2860,7 +3298,7 @@
         "AURA",
         "BEAT-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
@@ -2868,11 +3306,11 @@
       "output": {
         "heaviestLoad": [
           [
-            9,
+            10,
             "STAGE-1"
           ],
           [
-            4,
+            7,
             "SEAL-1"
           ],
           [
@@ -2891,7 +3329,7 @@
         "MUSE-9",
         "WEAVE-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
@@ -2904,7 +3342,7 @@
           "proof attached",
           "next person picks it up"
         ],
-        "sourceSku": "OCF-494970FD"
+        "sourceSku": "OCF-6A68B9AA"
       }
     },
     "market": {
@@ -2914,14 +3352,14 @@
         "LEDGER",
         "PACK-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working_internal_audit",
       "blocked": "external market evidence: Ace brings current sourced research",
       "recordedTopics": 2,
       "warehouseDrafts": 2,
       "output": {
         "externalPricesOrDemand": "none recorded - none invented",
-        "draftsBlockedFromListing": 24,
+        "draftsBlockedFromListing": 27,
         "why": "rehearsal, rights, owner approval owed"
       }
     },
@@ -2932,14 +3370,14 @@
         "CIPHER-X",
         "GUARD-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
       "warehouseDrafts": 2,
       "output": {
         "schema": "oc-factory-goods/1",
-        "aiFilesValid": 24,
+        "aiFilesValid": 27,
         "invalid": []
       }
     },
@@ -2950,7 +3388,7 @@
         "VANTA",
         "MUSE-9"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
@@ -2971,16 +3409,16 @@
         "NOVA-7",
         "ROUTE-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
       "warehouseDrafts": 2,
       "output": {
         "routeOrder": [
-          "proving",
-          "almanac",
-          "almanac",
+          "command",
+          "social",
+          "social",
           "dropworld"
         ],
         "why": "queue first, then planets starved of recorded data"
@@ -2993,7 +3431,7 @@
         "VANTA",
         "SCRIBE-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
@@ -3013,7 +3451,7 @@
             "chars": 1227
           }
         ],
-        "measured": 24
+        "measured": 27
       }
     },
     "assay": {
@@ -3023,13 +3461,13 @@
         "SEAL-1",
         "GUARD-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 7,
       "warehouseDrafts": 2,
       "output": {
-        "filesHashVerified": 96,
+        "filesHashVerified": 108,
         "mismatches": [],
         "provenance": "manifest per SKU"
       }
@@ -3040,11 +3478,11 @@
       "workers": [
         "STAGE-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 1,
+      "warehouseDrafts": 2,
       "output": {
         "scenarios": {
           "makerIsCheckerRefused": true,
@@ -3060,26 +3498,26 @@
       "workers": [
         "AUGER-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 0,
+      "warehouseDrafts": 1,
       "output": {
         "counts": {
-          "warehouse": 24,
-          "runs": 8,
+          "warehouse": 27,
+          "runs": 9,
           "planetsWithData": 16
         },
         "priorSealChecked": {
-          "sealedRun": 7,
-          "predictedWarehouse": 24,
-          "actualWarehouse": 24,
+          "sealedRun": 8,
+          "predictedWarehouse": 27,
+          "actualWarehouse": 27,
           "held": true
         },
         "newSeal": {
-          "run": 8,
-          "predictedWarehouse": 27,
+          "run": 9,
+          "predictedWarehouse": 30,
           "note": "next run adds max 3 if queue and checker allow"
         }
       }
@@ -3090,7 +3528,7 @@
       "workers": [
         "SEAM-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "blocked_physical",
       "blocked": "real measurements, materials and a sewn test: Ace/owner packet",
       "recordedTopics": 4,
@@ -3109,7 +3547,7 @@
       "workers": [
         "LAYER-1"
       ],
-      "run": 8,
+      "run": 9,
       "status": "blocked_physical",
       "blocked": "printer, filament and a test print: Ace/owner packet",
       "recordedTopics": 5,
@@ -3128,14 +3566,14 @@
       "workers": [
         "SIFT"
       ],
-      "run": 8,
+      "run": 9,
       "status": "working",
       "blocked": null,
       "recordedTopics": 0,
       "warehouseDrafts": 0,
       "output": {
-        "sealedIndexEntries": 24,
-        "indexHash": "b2ae996619cebb8223f9a7ddb89bfc504e21253ff267a8c013fac966b3b0a105"
+        "sealedIndexEntries": 27,
+        "indexHash": "b105aeb8f6c8d1f3acec52f9d804d07f5ea81a34b77cb42eb116a48205b0bb2b"
       }
     }
   },
@@ -3217,6 +3655,31 @@
     },
     {
       "run": 8,
+      "working": [
+        "command",
+        "social",
+        "ebook",
+        "rnd",
+        "pleasure",
+        "influencer",
+        "market",
+        "m2m",
+        "veil",
+        "farreach",
+        "hollow",
+        "assay",
+        "proving",
+        "almanac",
+        "dropworld"
+      ],
+      "blocked": {
+        "market": "external market evidence: Ace brings current sourced research",
+        "patternry": "real measurements, materials and a sewn test: Ace/owner packet",
+        "printforge": "printer, filament and a test print: Ace/owner packet"
+      }
+    },
+    {
+      "run": 9,
       "working": [
         "command",
         "social",
@@ -3516,6 +3979,66 @@
       "critical": 0,
       "warnings": 1,
       "freezesApplied": []
+    },
+    {
+      "schema": "oc-echo-audit/1",
+      "when": "pre-run",
+      "auditor": "Ace Echo",
+      "at": "2026-12-16T03:16:24.292242+00:00",
+      "runs": 8,
+      "checked": [
+        "state",
+        "hashes",
+        "warehouse",
+        "planets",
+        "queue",
+        "loops",
+        "duplicates",
+        "gates"
+      ],
+      "warehouse": 24,
+      "findings": [
+        {
+          "severity": "warning",
+          "code": "no_recorded_data",
+          "scope": "planet",
+          "target": "dropworld",
+          "detail": "spec-only until Ace brings real data"
+        }
+      ],
+      "critical": 0,
+      "warnings": 1,
+      "freezesApplied": []
+    },
+    {
+      "schema": "oc-echo-audit/1",
+      "when": "post-run",
+      "auditor": "Ace Echo",
+      "at": "2026-12-16T03:16:24.318916+00:00",
+      "runs": 9,
+      "checked": [
+        "state",
+        "hashes",
+        "warehouse",
+        "planets",
+        "queue",
+        "loops",
+        "duplicates",
+        "gates"
+      ],
+      "warehouse": 27,
+      "findings": [
+        {
+          "severity": "warning",
+          "code": "no_recorded_data",
+          "scope": "planet",
+          "target": "dropworld",
+          "detail": "spec-only until Ace brings real data"
+        }
+      ],
+      "critical": 0,
+      "warnings": 1,
+      "freezesApplied": []
     }
   ],
   "deferredCombos": [],
@@ -3541,5 +4064,2757 @@
       "dropworld": "Sealed custody planet: no web scrapers, no external trade or external data. Ace brings nothing from outside; only sealed internal custody records belong here."
     },
     "limit": "Reference titles and URLs for the natives to file and cite. No content copied, no market numbers claimed, rights still UNKNOWN for any goods, 0 sales."
-  }
+  },
+  "physicalStations": [
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "command",
+      "station": "command works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'nextAssignments': ['standup_decision_log | a two-person shop', 'aeo_skeleton | a two-person shop', 'content_calendar |",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "command",
+      "station": "command mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "command",
+      "station": "command locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "6 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "command",
+      "station": "command Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "command",
+      "station": "command drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": "deliveries",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "command",
+      "station": "command spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": "OCF-6A68B9AA",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "command-data",
+      "station": "command data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "command-goods",
+      "station": "command goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": "goods delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "command-learning",
+      "station": "command learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "command",
+      "station": "command trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "command",
+      "station": "command warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": "OCF-6A68B9AA",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "social",
+      "station": "social works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'draftOnlyNoPosting': True, 'post': 'Stop losing the next step. New OC draft in the warehouse: Handoff Cards \u2014 A Two-Pe",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "social",
+      "station": "social mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "social",
+      "station": "social locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "7 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "social",
+      "station": "social Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "social",
+      "station": "social drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "social",
+      "station": "social spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "social-data",
+      "station": "social data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "social-goods",
+      "station": "social goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "social-learning",
+      "station": "social learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "social",
+      "station": "social trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "social",
+      "station": "social warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "ebook",
+      "station": "ebook works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'draftOutline': ['The problem', 'One owner', 'Proof, not promises', 'The blocker', 'Close the day'], 'sourceSku': 'OCF-",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "ebook",
+      "station": "ebook mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "ebook",
+      "station": "ebook locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "ebook",
+      "station": "ebook Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "ebook",
+      "station": "ebook drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "ebook",
+      "station": "ebook spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "ebook-data",
+      "station": "ebook data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "ebook-goods",
+      "station": "ebook goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "ebook-learning",
+      "station": "ebook learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "ebook",
+      "station": "ebook trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "ebook",
+      "station": "ebook warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "rnd",
+      "station": "rnd works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'experiment': {'id': 'EXP-0009', 'hypothesis': 'no two warehouse titles are near-duplicates (Jaccard < 0.85)', 'measure",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "rnd",
+      "station": "rnd mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "rnd",
+      "station": "rnd locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "rnd",
+      "station": "rnd Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "rnd",
+      "station": "rnd drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "rnd",
+      "station": "rnd spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "rnd-data",
+      "station": "rnd data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "rnd-goods",
+      "station": "rnd goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "rnd-learning",
+      "station": "rnd learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "rnd",
+      "station": "rnd trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "rnd",
+      "station": "rnd warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "pleasure",
+      "station": "pleasure works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'heaviestLoad': [(10, 'STAGE-1'), (7, 'SEAL-1'), (3, 'MUSE-9')], 'restRule': 'heaviest workers rest first next rotation",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "pleasure",
+      "station": "pleasure mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "pleasure",
+      "station": "pleasure locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "pleasure",
+      "station": "pleasure Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "pleasure",
+      "station": "pleasure drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "pleasure",
+      "station": "pleasure spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "pleasure-data",
+      "station": "pleasure data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "pleasure-goods",
+      "station": "pleasure goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "pleasure-learning",
+      "station": "pleasure learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "pleasure",
+      "station": "pleasure trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "pleasure",
+      "station": "pleasure warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "influencer",
+      "station": "influencer works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'draftOnlyNoPosting': True, 'shots': ['hook: the lost handoff', 'the page filled in', 'proof attached', 'next person pi",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "influencer",
+      "station": "influencer mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "influencer",
+      "station": "influencer locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "influencer",
+      "station": "influencer Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "influencer",
+      "station": "influencer drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "influencer",
+      "station": "influencer spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "influencer-data",
+      "station": "influencer data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "influencer-goods",
+      "station": "influencer goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "influencer-learning",
+      "station": "influencer learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "influencer",
+      "station": "influencer trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "influencer",
+      "station": "influencer warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "market",
+      "station": "market works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'externalPricesOrDemand': 'none recorded - none invented', 'draftsBlockedFromListing': 27, 'why': 'rehearsal, rights, o",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "market",
+      "station": "market mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "market",
+      "station": "market locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "market",
+      "station": "market Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "market",
+      "station": "market drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "market",
+      "station": "market spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "market-data",
+      "station": "market data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "market-goods",
+      "station": "market goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "market-learning",
+      "station": "market learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "market",
+      "station": "market trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "market",
+      "station": "market warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "m2m",
+      "station": "m2m works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'schema': 'oc-factory-goods/1', 'aiFilesValid': 27, 'invalid': []}",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "m2m",
+      "station": "m2m mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "m2m",
+      "station": "m2m locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "m2m",
+      "station": "m2m Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "m2m",
+      "station": "m2m drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "m2m",
+      "station": "m2m spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "m2m-data",
+      "station": "m2m data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "m2m-goods",
+      "station": "m2m goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "m2m-learning",
+      "station": "m2m learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "m2m",
+      "station": "m2m trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "m2m",
+      "station": "m2m warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "veil",
+      "station": "veil works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'promptCards': ['Card 1: a sealed door, one named keeper, proof attached', 'Card 2: a sealed door, one named keeper, pr",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "veil",
+      "station": "veil mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "veil",
+      "station": "veil locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "veil",
+      "station": "veil Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "veil",
+      "station": "veil drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "veil",
+      "station": "veil spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "veil-data",
+      "station": "veil data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "veil-goods",
+      "station": "veil goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "veil-learning",
+      "station": "veil learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "veil",
+      "station": "veil trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "veil",
+      "station": "veil warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "farreach",
+      "station": "farreach works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'routeOrder': ['command', 'social', 'social', 'dropworld'], 'why': 'queue first, then planets starved of recorded data'",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "farreach",
+      "station": "farreach mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "farreach",
+      "station": "farreach locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "farreach",
+      "station": "farreach Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "farreach",
+      "station": "farreach drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "farreach",
+      "station": "farreach spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "farreach-data",
+      "station": "farreach data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "farreach-goods",
+      "station": "farreach goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "farreach-learning",
+      "station": "farreach learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "farreach",
+      "station": "farreach trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "farreach",
+      "station": "farreach warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "hollow",
+      "station": "hollow works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'shallowest': [{'sku': 'OCF-9F857252', 'chars': 1218}, {'sku': 'OCF-0CEAFF77', 'chars': 1220}, {'sku': 'OCF-68037CC4', ",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "hollow",
+      "station": "hollow mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "hollow",
+      "station": "hollow locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "hollow",
+      "station": "hollow Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "hollow",
+      "station": "hollow drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "hollow",
+      "station": "hollow spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "hollow-data",
+      "station": "hollow data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "hollow-goods",
+      "station": "hollow goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "hollow-learning",
+      "station": "hollow learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "hollow",
+      "station": "hollow trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "hollow",
+      "station": "hollow warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "assay",
+      "station": "assay works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'filesHashVerified': 108, 'mismatches': [], 'provenance': 'manifest per SKU'}",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "assay",
+      "station": "assay mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "assay",
+      "station": "assay locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "7 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "assay",
+      "station": "assay Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "assay",
+      "station": "assay drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "assay",
+      "station": "assay spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "assay-data",
+      "station": "assay data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "assay-goods",
+      "station": "assay goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "assay-learning",
+      "station": "assay learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "assay",
+      "station": "assay trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "assay",
+      "station": "assay warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "proving",
+      "station": "proving works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'scenarios': {'makerIsCheckerRefused': True, 'allCapped79': True, 'noneBuyerReady': True, 'tamperWouldBreakHash': True}",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "proving",
+      "station": "proving mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "proving",
+      "station": "proving locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "proving",
+      "station": "proving Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "proving",
+      "station": "proving drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": "deliveries",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "proving",
+      "station": "proving spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": "OCF-6D962DFD",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "proving-data",
+      "station": "proving data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "proving-goods",
+      "station": "proving goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": "goods delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "proving-learning",
+      "station": "proving learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "proving",
+      "station": "proving trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "proving",
+      "station": "proving warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": "OCF-6D962DFD",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "almanac",
+      "station": "almanac works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'counts': {'warehouse': 27, 'runs': 9, 'planetsWithData': 16}, 'priorSealChecked': {'sealedRun': 8, 'predictedWarehouse",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "almanac",
+      "station": "almanac mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "almanac",
+      "station": "almanac locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "2 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "almanac",
+      "station": "almanac Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "almanac",
+      "station": "almanac drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": "deliveries",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "almanac",
+      "station": "almanac spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": "OCF-BDE2E97A",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "almanac-data",
+      "station": "almanac data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "almanac-goods",
+      "station": "almanac goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": "goods delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "almanac-learning",
+      "station": "almanac learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "almanac",
+      "station": "almanac trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "almanac",
+      "station": "almanac warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": "OCF-BDE2E97A",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "patternry",
+      "station": "patternry works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": null,
+      "status": "standby",
+      "reason": "real measurements, materials and a sewn test: Ace/owner packet"
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "patternry",
+      "station": "patternry mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "planet blocked/standby"
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "patternry",
+      "station": "patternry locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "4 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "patternry",
+      "station": "patternry Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": null,
+      "status": "standby",
+      "reason": "planet standby"
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "patternry",
+      "station": "patternry drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "patternry",
+      "station": "patternry spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "patternry-data",
+      "station": "patternry data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "patternry-goods",
+      "station": "patternry goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "patternry-learning",
+      "station": "patternry learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "patternry",
+      "station": "patternry trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "patternry",
+      "station": "patternry warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "printforge",
+      "station": "printforge works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": null,
+      "status": "standby",
+      "reason": "printer, filament and a test print: Ace/owner packet"
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "printforge",
+      "station": "printforge mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "planet blocked/standby"
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "printforge",
+      "station": "printforge locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": "5 topics",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "printforge",
+      "station": "printforge Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": null,
+      "status": "standby",
+      "reason": "planet standby"
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "printforge",
+      "station": "printforge drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "printforge",
+      "station": "printforge spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "printforge-data",
+      "station": "printforge data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": "data delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "printforge-goods",
+      "station": "printforge goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "printforge-learning",
+      "station": "printforge learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "printforge",
+      "station": "printforge trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "printforge",
+      "station": "printforge warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "planet",
+      "name": "dropworld",
+      "station": "dropworld works",
+      "action": "named job",
+      "input": "recorded data",
+      "output": "{'sealedIndexEntries': 27, 'indexHash': 'b105aeb8f6c8d1f3acec52f9d804d07f5ea81a34b77cb42eb116a48205b0bb2b'}",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "mini-planet",
+      "name": "dropworld",
+      "station": "dropworld mini HQ/factory",
+      "action": "local council+factory",
+      "input": "planet data",
+      "output": "mini state",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "natives",
+      "name": "dropworld",
+      "station": "dropworld locals desk",
+      "action": "file topics",
+      "input": "web-ingest",
+      "output": null,
+      "status": "standby",
+      "reason": "no recorded data filed"
+    },
+    {
+      "run": 9,
+      "category": "heart",
+      "name": "dropworld",
+      "station": "dropworld Planet Heart",
+      "action": "coordinate natives/drones",
+      "input": "locals",
+      "output": "plan",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "drones",
+      "name": "dropworld",
+      "station": "dropworld drone station",
+      "action": "carry/scan/escort",
+      "input": "packets",
+      "output": null,
+      "status": "standby",
+      "reason": "no cargo this run"
+    },
+    {
+      "run": 9,
+      "category": "ships",
+      "name": "dropworld",
+      "station": "dropworld spaceport",
+      "action": "cargo to Proving Ground",
+      "input": "checked drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no draft shipped this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "dropworld-data",
+      "station": "dropworld data pipeline",
+      "action": "move data",
+      "input": "data",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "dropworld-goods",
+      "station": "dropworld goods pipeline",
+      "action": "move goods",
+      "input": "goods",
+      "output": null,
+      "status": "standby",
+      "reason": "nothing to move this run"
+    },
+    {
+      "run": 9,
+      "category": "pipeline",
+      "name": "dropworld-learning",
+      "station": "dropworld learning pipeline",
+      "action": "move learning",
+      "input": "learning",
+      "output": "learning delivered",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "trail",
+      "name": "dropworld",
+      "station": "dropworld trail weather",
+      "action": "scent/stone sensing",
+      "input": "recorded work",
+      "output": "trail advice (gates decide)",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "warehouse",
+      "name": "dropworld",
+      "station": "dropworld warehouse",
+      "action": "store drafts",
+      "input": "drafts",
+      "output": null,
+      "status": "standby",
+      "reason": "no new draft"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "AEO-1",
+      "station": "AEO-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "ATLAS",
+      "station": "ATLAS bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "AUGER-1",
+      "station": "AUGER-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": "draft/check",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "AURA",
+      "station": "AURA bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "BEAT-1",
+      "station": "BEAT-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "CIPHER-X",
+      "station": "CIPHER-X bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "FORGE-1",
+      "station": "FORGE-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "GUARD-1",
+      "station": "GUARD-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "LAYER-1",
+      "station": "LAYER-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "LEDGER",
+      "station": "LEDGER bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "MUSE-9",
+      "station": "MUSE-9 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "NOVA-7",
+      "station": "NOVA-7 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "ORACLE-X",
+      "station": "ORACLE-X bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "PACK-1",
+      "station": "PACK-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "QUILL",
+      "station": "QUILL bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": "draft/check",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "ROUTE-1",
+      "station": "ROUTE-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "SCRIBE-1",
+      "station": "SCRIBE-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "SEAL-1",
+      "station": "SEAL-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": "draft/check",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "SEAM-1",
+      "station": "SEAM-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "SIFT",
+      "station": "SIFT bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "STAGE-1",
+      "station": "STAGE-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": "draft/check",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "VANTA",
+      "station": "VANTA bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "agent",
+      "name": "WEAVE-1",
+      "station": "WEAVE-1 bench",
+      "action": "make/check",
+      "input": "design+schema",
+      "output": null,
+      "status": "standby",
+      "reason": "not assigned this run"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "handoff_cards",
+      "station": "command handoff_cards factory",
+      "action": "make Handoff Cards: One Line, One Owner, One Next Step with its own schema",
+      "input": "design schema+planet data",
+      "output": "OCF-6A68B9AA",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "standup_decision_log",
+      "station": "command standup_decision_log factory",
+      "action": "make Standup and Decision Log with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "aeo_skeleton",
+      "station": "social aeo_skeleton factory",
+      "action": "make AEO Storefront Skeleton (Blank) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "content_calendar",
+      "station": "social content_calendar factory",
+      "action": "make 30-Day Content Calendar (Blank) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "guide_workbook",
+      "station": "ebook guide_workbook factory",
+      "action": "make Short Guide Workbook (Blank) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "manuscript_checklist",
+      "station": "ebook manuscript_checklist factory",
+      "action": "make Manuscript Readiness Checklist with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "experiment_log",
+      "station": "rnd experiment_log factory",
+      "action": "make Experiment Log with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "error_repro_form",
+      "station": "rnd error_repro_form factory",
+      "action": "make Error Reproduction Form with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "recovery_day_planner",
+      "station": "pleasure recovery_day_planner factory",
+      "action": "make Recovery Day Planner with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "ambience_brief",
+      "station": "pleasure ambience_brief factory",
+      "action": "make Licensed Ambience Brief with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "physical/disabled lane"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "shot_list",
+      "station": "influencer shot_list factory",
+      "action": "make Short-Video Shot List with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "character_sheet",
+      "station": "influencer character_sheet factory",
+      "action": "make Character Consistency Sheet with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "evidence_dossier",
+      "station": "market evidence_dossier factory",
+      "action": "make Local Evidence Dossier (Blank Rows) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "listing_readiness",
+      "station": "market listing_readiness factory",
+      "action": "make Listing Readiness Checklist with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "intake_kit",
+      "station": "m2m intake_kit factory",
+      "action": "make Intake Form and JSON Kit with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "rules_template",
+      "station": "m2m rules_template factory",
+      "action": "make Helper Rules Template with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "symbol_cards",
+      "station": "veil symbol_cards factory",
+      "action": "make Original Symbol Cards (Blank Deck) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "story_prompt_deck",
+      "station": "veil story_prompt_deck factory",
+      "action": "make Story Prompt Deck (Blank) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "route_planner",
+      "station": "farreach route_planner factory",
+      "action": "make Fictional Route Planner with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "journey_log",
+      "station": "farreach journey_log factory",
+      "action": "make Journey Log with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "depth_map_sheet",
+      "station": "hollow depth_map_sheet factory",
+      "action": "make Fictional Depth Map Sheet with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "expedition_checklist",
+      "station": "hollow expedition_checklist factory",
+      "action": "make Fictional Expedition Checklist with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "provenance_passport",
+      "station": "assay provenance_passport factory",
+      "action": "make Provenance Passport with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "hash_ledger",
+      "station": "assay hash_ledger factory",
+      "action": "make Hash Ledger with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "scenario_pack",
+      "station": "proving scenario_pack factory",
+      "action": "make Agent Scenario Test Pack with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "rehearsal_report",
+      "station": "proving rehearsal_report factory",
+      "action": "make Human Rehearsal Report Form with its own schema",
+      "input": "design schema+planet data",
+      "output": "OCF-6D962DFD",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "forecast_seal_log",
+      "station": "almanac forecast_seal_log factory",
+      "action": "make Sealed Forecast Log (Blank) with its own schema",
+      "input": "design schema+planet data",
+      "output": "OCF-BDE2E97A",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "weekly_count",
+      "station": "almanac weekly_count factory",
+      "action": "make Weekly Count Calendar with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "measurement_sheet",
+      "station": "patternry measurement_sheet factory",
+      "action": "make Measurement Sheet (Template) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "physical/disabled lane"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "pattern_packet_checklist",
+      "station": "patternry pattern_packet_checklist factory",
+      "action": "make Pattern Packet Checklist (Template) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "physical/disabled lane"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "print_packet_checklist",
+      "station": "printforge print_packet_checklist factory",
+      "action": "make Print Packet Checklist (Template) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "physical/disabled lane"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "test_print_log",
+      "station": "printforge test_print_log factory",
+      "action": "make Test Print Log (Template) with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "physical/disabled lane"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "capsule_custody_log",
+      "station": "dropworld capsule_custody_log factory",
+      "action": "make Sealed Capsule Custody Log with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "specialty-factory",
+      "name": "sealed_index",
+      "station": "dropworld sealed_index factory",
+      "action": "make Sealed Index Template with its own schema",
+      "input": "design schema+planet data",
+      "output": null,
+      "status": "standby",
+      "reason": "lane not assigned this run; shared pipelines/trails/economy"
+    },
+    {
+      "run": 9,
+      "category": "tiny-brains",
+      "name": "TBs",
+      "station": "TB dock",
+      "action": "uncovered-planet help",
+      "input": "need",
+      "output": null,
+      "status": "standby",
+      "reason": "none deployed in headless factory; phone tap deploys"
+    },
+    {
+      "run": 9,
+      "category": "treasury",
+      "name": "Orbitals",
+      "station": "treasury",
+      "action": "energy commons quota",
+      "input": "burn/renewal",
+      "output": "runway",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "audit",
+      "name": "Echo+Iceman",
+      "station": "audit desk",
+      "action": "pre/post audit, freeze",
+      "input": "state+hashes",
+      "output": "AUDIT.md",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "edge",
+      "name": "edge",
+      "station": "edge box/PWA",
+      "action": "offline run",
+      "input": "cached OC",
+      "output": null,
+      "status": "standby",
+      "reason": "headless GitHub run; edge standby"
+    },
+    {
+      "run": 9,
+      "category": "factory",
+      "name": "factory",
+      "station": "factory coordinator (not a template)",
+      "action": "wake planet/specialty factories, check receipts",
+      "input": "schemas+data",
+      "output": "OCF-6D962DFD,OCF-BDE2E97A,OCF-6A68B9AA",
+      "status": "active",
+      "reason": ""
+    },
+    {
+      "run": 9,
+      "category": "shell",
+      "name": "Architect Shell",
+      "station": "command",
+      "action": "owner direction",
+      "input": "orders",
+      "output": null,
+      "status": "standby",
+      "reason": "owner not in this headless run; unaffected"
+    }
+  ]
 }

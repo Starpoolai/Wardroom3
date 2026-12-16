@@ -1,13 +1,16 @@
-# Ace follow-up packet — run 8
+# Ace follow-up packet — run 9
 
 GitHub woke it. Ace goes right after.
 
-Made: OCF-51673846, OCF-9D92EF67, OCF-494970FD · Failures: 0 · Peer lessons: 3 · Ace-role trainee: MUSE-9 · LLM used: False
+Made: OCF-6D962DFD, OCF-BDE2E97A, OCF-6A68B9AA · Failures: 3 · Peer lessons: 3 · Ace-role trainee: NOVA-7 · LLM used: False
 
 ## Lessons
-- provenance_passport passed hashes/sections at 79 capped; 7 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- hash_ledger passed hashes/sections at 79 capped; 7 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
-- scenario_pack passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- rehearsal_report passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- forecast_seal_log passed hashes/sections at 79 capped; 2 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- handoff_cards passed hashes/sections at 79 capped; 6 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
+- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
+- Failed too_similar:OCF-BDE2E97A; fix before remaking, never lower the checker.
 
 ## Ace brings next
 - real recorded data for planets with none

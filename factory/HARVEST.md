@@ -26,3 +26,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-51673846 · assay · Provenance Passport — A Solo Owner Edition · SEAL-1 → GUARD-1 79/100 capped
 - OCF-9D92EF67 · assay · Hash Ledger — A Solo Owner Edition · SEAL-1 → GUARD-1 79/100 capped
 - OCF-494970FD · proving · Agent Scenario Test Pack — A Solo Owner Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-6D962DFD · proving · Human Rehearsal Report Form — A Solo Owner Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-BDE2E97A · almanac · Sealed Forecast Log (Blank) — A Solo Owner Edition · AUGER-1 → STAGE-1 79/100 capped
+- OCF-6A68B9AA · command · Handoff Cards — A Two-Person Shop Edition · QUILL → SEAL-1 79/100 capped

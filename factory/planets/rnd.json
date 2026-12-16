@@ -6,42 +6,34 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 8,
+  "run": 9,
   "status": "working",
   "blocked": null,
   "recordedTopics": 2,
   "warehouseDrafts": 2,
   "output": {
     "experiment": {
-      "id": "EXP-0008",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0009",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 24,
-        "passed": 24,
-        "minChars": 1218
+        "pairsChecked": 351,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-E3CF93D6",
-      "planet": "almanac",
-      "planetName": "The Almanac",
-      "name": "Noaa Monthly Forecast Verification Log Kit",
-      "fromDesign": "forecast_seal_log",
-      "angle": "NOAA monthly forecast verification",
-      "refs": [
-        {
-          "topic": "NOAA monthly forecast verification",
-          "title": "Monthly Alaska Verification",
-          "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
-        },
-        {
-          "topic": "NOAA seasonal forecast verification Heidke skill score",
-          "title": "Seasonal Verification Part 2: Electric Boogaloo",
-          "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
-        }
-      ],
+      "id": "NPD-8A795711",
+      "planet": "dropworld",
+      "planetName": "Dropworld",
+      "name": "Recorded-State Log Kit",
+      "fromDesign": "capsule_custody_log",
+      "angle": "recorded-state",
+      "refs": [],
       "group": {
         "oldSpark": "ORACLE-X",
         "newAgent": "Nia Compass",
@@ -49,12 +41,12 @@
       },
       "screen": {
         "warehouseGap": true,
-        "recordedData": true,
+        "recordedData": false,
         "enabledDesign": true,
         "checkerExists": true,
         "distinctId": true
       },
-      "screenScore": "5/5",
+      "screenScore": "4/5",
       "stage": "spec_ready",
       "gates": [
         "prototype draft only",
@@ -62,12 +54,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 8,
-      "specHash": "ae0b5cc4d5ea2f285139918286d1b56af89609c68f99c2c2fea31db5dc635e26"
+      "run": 9,
+      "specHash": "1b154ed6c94cdf4cf27dc0db470fda8303ed2aee81a7a06a869d911ebfc0b582"
     },
-    "advancedToPrototype": "NPD-73AF21F3",
+    "advancedToPrototype": "NPD-E3CF93D6",
     "pipeline": {
-      "prototype_draft": 3,
+      "prototype_draft": 4,
       "spec_ready": 1
     },
     "graniteSeat": {
