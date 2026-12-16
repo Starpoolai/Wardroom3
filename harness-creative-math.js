@@ -1,0 +1,34 @@
+const c=require('./creative-math.js'),chip=require('./climate-chip.js'),fs=require('fs');
+let n=0,f=0;const ok=(x,m)=>{n++;if(!x){f++;console.log('FAIL',m)}};
+ok(c.dot([1,2],[3,4])===11,'dot');ok(Math.abs(c.cosine([1,0],[1,0])-1)<1e-9,'cosine');
+ok(c.matvec([[1,0],[0,2]],[3,4])[1]===8,'matvec');
+ok(c.latentBlend([0],[1],.25)[0]===.25,'latent');
+ok(Math.abs(c.softmax([1,2,3]).reduce((a,b)=>a+b,0)-1)<1e-9,'softmax');
+const r=c.run({seed:'t',temperature:74});
+ok(r.notes.length===16,'markov');ok(r.branches===10,'10 branches');
+const f2=x=>(x[0]-2)**2;ok(Math.abs(c.gradient(f2,[0])[0]+4)<1e-3,'gradient');
+ok(Math.abs(c.descend(f2,[0])[0]-2)<.05,'descend');
+ok(r.sdePoints.length===28,'sde points');
+ok(r.spectrum.length===64&&Math.max(...r.spectrum)>0,'fourier');
+ok(r.mesh.euler===0&&r.mesh.vertices===128,'torus Euler 0');
+ok(r.entropyBits>0&&r.entropyBits<2,'entropy');
+ok(r.layout&&Math.abs(r.layout.aspect-16/9)<=.25,'optimization constraint');
+const g=c.dijkstra({a:[['b',1],['c',5]],b:[['c',1]],c:[]},'a','c');
+ok(g.cost===2&&g.path.join('')==='abc','dijkstra');
+ok(r.ray&&r.ray.t===6,'ray sphere');ok(c.project([0,0,0])[0]===50,'project');
+ok(c.ASSIGNMENTS.length===10&&c.ASSIGNMENTS.every(a=>a.people.length&&a.planets.length),'all assigned people+planets');
+ok(c.SPECIALTY.length===4&&c.SPECIALTY.every(a=>a.spark&&a.createdBy==='Ace'&&a.created==='2026-12-15'),'specialty Sparks');
+ok(c.SPECIALTY.every(a=>a.training&&a.travel.includes('call-in')),'training travel');
+// every created agent: one special math, diversity
+let counts={},ids=new Set();
+for(let i=0;i<80;i++){const x=chip.generate({category:'workers',planet:['veil','rnd','patternry','pleasure','command','farreach'][i%6],mathCounts:counts},'create:'+i);
+ ok(!!x.mathAbility.primary.id&&x.mathAbility.secondary.id!==x.mathAbility.primary.id,'math inside '+i);
+ counts[x.mathAbility.primary.id]=(counts[x.mathAbility.primary.id]||0)+1;ids.add(x.mathAbility.primary.id)}
+ok(ids.size>=7,'diversity not all same: '+ids.size+' abilities in 80 agents');
+const a=chip.generate({category:'workers',planet:'veil'},'same'),b=chip.generate({category:'workers',planet:'veil'},'same');
+ok(a.mathAbility.primary.id===b.mathAbility.primary.id,'seed reproducible');
+const html=fs.readFileSync('index.html','utf8');
+ok(html.includes('a.mathAbility=a.climate.mathAbility'),'Create Agent persists math');
+ok(html.includes('creative-math.js'),'browser loaded');
+console.log(`creative-math ${n-f}/${n} abilities=${[...ids].join(',')} counts=${JSON.stringify(counts)}`);
+process.exit(f?1:0);

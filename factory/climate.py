@@ -16,6 +16,22 @@ TOOLS={"Boss":["ledger","council table","seal"],"Secretary":["index","calendar",
  "Chef":["ingredients","recipe","shelf"],"DJ":["signal board","feed","tempo"],
  "Musician":["score","voice","story"]}
 
+MATH=[("linear_algebra","Linear Algebra"),("probability","Probability"),("calculus","Differential Calculus"),("sde","Noise-to-Form SDE"),("fourier","Fourier Analysis"),("geometry","Geometry and Topology"),("entropy","Information Entropy"),("optimization","Optimization"),("graph","Graph Theory"),("projective","Projective and Ray Math")]
+MATH_PLANET={"veil":["linear_algebra","sde","entropy"],"influencer":["projective","fourier"],"rnd":["calculus","probability"],"patternry":["geometry","calculus"],"printforge":["geometry"],"pleasure":["fourier"],"almanac":["probability"],"command":["optimization","graph"],"farreach":["graph"],"ebook":["graph","entropy"],"m2m":["entropy"],"assay":["entropy"],"proving":["calculus"],"market":["optimization"],"social":["fourier"],"hollow":["geometry","projective"],"dropworld":["entropy"]}
+def math_ability(r,planet,state):
+    counts={}
+    for c in state.get("climateRuns",[]):
+        m=(c.get("mathAbility") or {}).get("primary",{}).get("id")
+        if m: counts[m]=counts.get(m,0)+1
+    fav=MATH_PLANET.get(planet,[])
+    w=[(5 if m[0] in fav else 1)/(1+counts.get(m[0],0)) for m in MATH]
+    primary=r.choices(MATH,weights=w)[0]
+    rest=[m for m in MATH if m[0]!=primary[0]]
+    secondary=r.choices(rest,weights=[1/(1+counts.get(m[0],0)) for m in rest])[0]
+    return {"primary":{"id":primary[0],"name":primary[1],"level":1,"XP":0,
+      "training":"teach-back + recorded checked work only","physicalEffect":"routed first to matching creative-math jobs; gates decide"},
+     "secondary":{"id":secondary[0],"name":secondary[1],"level":0},
+     "diversity":"seeded, planet-weighted, crowded abilities weighted down"}
 def generate(run, designs, topics, state, seed_extra="run"):
     seed=f"{run}:{seed_extra}"
     r=random.Random(int(hashlib.sha256(seed.encode()).hexdigest()[:16],16))
@@ -72,7 +88,7 @@ def generate(run, designs, topics, state, seed_extra="run"):
                   "trails":f"{len(topics.get(planet,[]))} recorded topics on {planet} trails",
                   "tools":TOOLS[skin]},
           "receipt":{"indexed":len(recorded)+len(public),"terms":len(index)}}},
-      "rejectedCombos":rejected,
+      "mathAbility":math_ability(r,planet,state),"rejectedCombos":rejected,
       "gates":"recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
       "rule":"Climate influences. Gates decide. Gates never melt.",
       "lore":"Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."}

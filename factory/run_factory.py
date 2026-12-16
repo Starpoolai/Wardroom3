@@ -16,6 +16,8 @@ from physical import receipts as physical_receipts
 from climate import generate as climate_generate
 from explorers import explore as natural_explore
 from corporate import corporate as corporate_model
+from creative_math import run_creative
+from creation_council import council as creation_council
 from design_content import C as DESIGN_CONTENT, AUDIENCE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -318,6 +320,8 @@ def main():
                         "echoCritical":post["critical"],"activeFreezes":[[f["scope"],f["target"]] for f in state.get("freezes",[])],"llmUsed":debrief["llm"]["used"],"note":"checked drafts only, 79 capped, not buyer-ready"}
     state["naturalExplorers"]=natural_explore(state, all_designs, topics, made_manifests)
     state["corporate"]=corporate_model(state, all_designs, topics, made_manifests, planets)
+    state["creativeMath"]=run_creative(state, topics, made_manifests, FAC)
+    state["creationCouncil"]=creation_council(state, made_manifests)
     phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
     state["physicalStations"]=phys
     (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,

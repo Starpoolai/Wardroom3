@@ -1,0 +1,13 @@
+const C=require('./creation-council.js');let n=0,f=0;const t=(a,b)=>{n++;if(!b){f++;console.log('FAIL',a)}};
+let r=C.council({runs:9,warehouse:Array(27).fill({}),retryCombos:[1,2,3]});
+t('4 brains',r.votes.length===4);t('no creation now',!r.proposal);t('sales zero',r.inputs.verifiedRealSales===0&&r.inputs.salesTerm===0);
+t('caps',C.CAPS.sparkCooldownRuns===30&&C.CAPS.pendingSpark===1&&C.CAPS.routineDronesPerRun===20);
+t('last say',/Ace\/owner/.test(r.lastSaySo));t('speech',/independent/.test(r.speech));
+let hot={salesTerm:1,salesReadiness:1,backlogTerm:1,bottleneck:1,speedGain:1,energy:1,budget:1,diversity:1,idleCapacity:0,failureRate:0,verifiedRealSales:10};
+t('hot formula',C.formula(hot)>=.72);
+t('bribe refused',!C.audit({kind:'spark',score:.9,claimedSales:10,final:'Ace',note:'bribe gift'},hot).ok);
+t('fake sales refused',!C.audit({kind:'spark',score:.9,claimedSales:99,final:'Ace'},hot).ok);
+t('council final refused',!C.audit({kind:'spark',score:.9,claimedSales:10,final:'council'},hot).ok);
+t('clean audit',C.audit({kind:'spark',score:.9,claimedSales:10,final:'Ace'},hot).ok);
+t('echo capacity',r.audit.echoCapacity.contextRuns===50);t('iceman capacity',r.audit.icemanCapacity.rules===10);
+console.log(`creation-council ${n-f}/${n}`);process.exit(f?1:0);

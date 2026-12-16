@@ -379,6 +379,11 @@ function marketSale(){
 /* agent engine — XP, skills, traits */
 function spawnAgent(name,roleKey,planetId,personaObj,autonomyVal){
  var a={id:'A-'+String(++uid).padStart(3,'0'),name:name,role:ROLES[roleKey]||'Specialist',roleKey:roleKey,planet:planetId,status:'working',task:null,progress:0,needTicks:0,energy:rand(70,100),load:rand(20,60),productivity:Math.round(rand(55,95)),credits:Math.round(rand(150,900)),createdTick:state.tick,completed:0,flags:0,persona:personaObj,autonomy:autonomyVal||3,memory:'',inputRes:null,blocked:false,skills:{},traits:[],strain:0,dutyTicks:0};
+ /* Dec 15 2026 owner: every UTCC tap creating an agent puts one special
+    math ability inside them. Seeded climate, diversity-weighted, persisted. */
+ if(window.OC7&&OC7.climateChip){var _mc={};state.agents.forEach(function(x){var m=x.mathAbility&&x.mathAbility.primary&&x.mathAbility.primary.id;if(m)_mc[m]=(_mc[m]||0)+1});
+  a.climate=OC7.climateChip.generate({category:'workers',planet:planetId,id:a.id,mathCounts:_mc},'create:'+a.id+':'+name+':'+state.tick);
+  a.mathAbility=a.climate.mathAbility;a.skills['math_'+a.mathAbility.primary.id]=0}
  assignTask(a);state.agents.push(a);state.chats[a.id]=[];
  feed('sys','🆕 '+a.name+' ['+a.id+'] · '+a.role+' on '+P[planetId].name);
  Bus.emit('agent_spawn',{id:a.id});
@@ -820,7 +825,7 @@ function renderOps(force){
   if(!created||state.agents.indexOf(created)<0){
    createAgentSay('Create Agent failed. Nothing was created, and your draft is kept exactly as typed.',e);
    return null}
-  var result='Created '+created.name+' ['+created.id+'], '+created.role+' on '+P[created.planet].name+', '+created.persona.name+', '+AUTON[created.autonomy]+'. Form cleared, ready to create a new agent.';
+  var result='Created '+created.name+' ['+created.id+'], '+created.role+' on '+P[created.planet].name+', '+created.persona.name+', '+AUTON[created.autonomy]+'. '+(created.mathAbility?created.mathAbility.speech+' ':'')+'Form cleared, ready to create a new agent.';
   CREATE_AGENT_STATUS=result;
   resetCreateAgentForm();
   createAgentSay(result,e);
@@ -30616,6 +30621,8 @@ console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · m
 <script src="climate-chip.js"></script>
 <script src="natural-explorers.js"></script>
 <script src="corporate.js"></script>
+<script src="creative-math.js"></script>
+<script src="creation-council.js"></script>
 <script src="pipelines.js"></script>
 <script src="conversation.js"></script>
 <script src="trail-guards.js"></script>

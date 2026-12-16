@@ -56,4 +56,15 @@ def receipts(state, designs, topics, made, planets):
     for r in corp.get("receipts",[]):
         add("corporate",r["company"]+" "+r["department"],r["station"],"corporate department work",
             r["input"],r["output"],r["status"]=="active",r["reason"])
+    cm=state.get("creativeMath") or {}
+    for r in cm.get("receipts",[]):
+        add("creative-math",r["name"],r["station"],r["action"]+" — "+", ".join(r["people"]),
+            r["input"],str(r["output"])[:160],r["status"]=="active","")
+    for a in cm.get("specialtyAgents",[]):
+        add("specialty-agent",a["name"],a["home"]+" "+a["seat"],a["travel"],
+            "call-in situation","creative math receipt + teach-back",True)
+    cc=state.get("creationCouncil") or {}
+    add("creation-council","Creation Council","council chamber","big brains vote/propose only; Echo/Iceman independent audit",
+        "verified sales/backlog/bottleneck/speed/idle/energy/budget/diversity/failures",
+        cc.get("speech"),bool(cc),"no council record")
     return R
