@@ -20,6 +20,7 @@ from creative_math import run_creative
 from creation_council import council as creation_council
 from social_moon import moon as social_moon
 from design_content import C as DESIGN_CONTENT, AUDIENCE
+from ace_orders import ordered_combos, conductor, PRIORITY
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC = ROOT / "factory"; WARE = FAC / "warehouse"; STATE = FAC / "state.json"
@@ -255,12 +256,14 @@ def main():
     state["runs"] += 1
     deferred = state.setdefault("deferredCombos", [])
     by_combo = {d["designId"] + "|" + x: (d, x) for d, x in combos}
-    pending = list(dict.fromkeys(c for c in list(state.setdefault("retryCombos",[])) + list(deferred) if c in by_combo and c not in done))
-    # Climate Chip: fresh seeded combo every run, produces a lane first.
+    queued = list(dict.fromkeys(c for c in list(state.setdefault("retryCombos",[])) + list(deferred) if c in by_combo and c not in done))
+    # Ace conductor: Supreme Grand Architect tempo, Ace cues product movements.
+    # Priority retries first, then ordered usable kits; held shallow work waits.
+    ace = ordered_combos(by_combo, done)
+    pending = list(dict.fromkeys([c for c in queued if c.split("|")[0] in PRIORITY] + ace + queued))
+    # Climate Chip still gives fresh seeded combination; it no longer picks product.
     clim = climate_generate(state["runs"], designs, topics, state)
     state.setdefault("climateRuns", []).append(clim); state["climateRuns"]=state["climateRuns"][-30:]
-    lane_combos=[c for c in by_combo if c.startswith(str(clim["lane"])+"|") and c not in done]
-    if lane_combos: pending = [lane_combos[0]] + [c for c in pending if c != lane_combos[0]]
     attempts=0
     while attempts < 12 and len(made) < limit and len(state["warehouse"]) < WAREHOUSE_CAP and (pending or state["cursor"] < len(combos)):
         if pending:
@@ -324,6 +327,7 @@ def main():
     state["creativeMath"]=run_creative(state, topics, made_manifests, FAC)
     state["creationCouncil"]=creation_council(state, made_manifests)
     state["socialMoon"]=social_moon(state, ROOT)
+    state["aceConductor"]=conductor(state, made_manifests)
     phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
     state["physicalStations"]=phys
     (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,
