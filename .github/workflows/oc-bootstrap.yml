@@ -1,0 +1,71 @@
+name: OC bootstrap (one time)
+
+on:
+  push:
+    branches: [main]
+    paths: ["oc-push-b0013c6.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oc-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Verify and unpack OC content
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys, zipfile
+          ZIP = "oc-push-b0013c6.zip"
+          EXPECTED_SHA256 = "93d4bb40c9f1da9c53b4e3141c874d7e0bb973444e30e982fdbf998f36154c5a"
+          WORKFLOWS = {".github/workflows/edge-distill.yml",
+                       ".github/workflows/oc-factory.yml"}
+          data = open(ZIP, "rb").read()
+          if hashlib.sha256(data).hexdigest() != EXPECTED_SHA256:
+              sys.exit("zip hash mismatch")
+          z = zipfile.ZipFile(ZIP)
+          infos = z.infolist()
+          paths = [i.filename for i in infos]
+          if len(paths) != 166 or len(set(paths)) != 166:
+              sys.exit(f"expected 166 unique files, got {len(paths)}")
+          if {p for p in paths if p.startswith(".github/workflows/")} != WORKFLOWS:
+              sys.exit("unexpected workflow paths")
+          for i in infos:
+              p = i.filename
+              if (i.is_dir() or p.startswith("/") or "\\" in p
+                      or ".." in p.split("/") or (i.external_attr >> 16) & 0o170000 == 0o120000):
+                  sys.exit(f"unsafe path: {p}")
+          # A workflow token may not write .github/workflows; the browser
+          # adds those two files last, after this content commit succeeds.
+          content = [p for p in paths if p not in WORKFLOWS]
+          for p in content:
+              os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
+              open(p, "wb").write(z.read(p))
+          z.close()
+          os.remove(ZIP)
+          raw = subprocess.check_output(
+              ["git", "status", "--porcelain", "-z", "--untracked-files=all"])
+          changed = {e[3:].decode() for e in raw.split(b"\0") if e}
+          allowed = set(content) | {ZIP}
+          if not changed <= allowed or ZIP not in changed:
+              sys.exit(f"unexpected changes: {sorted(changed - allowed)}")
+          print(f"verified 166 files by zip hash; wrote {len(content)} content files")
+          PY
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to commit"; exit 1; }
+          git commit -m "OC upgrades b0013c6: content files via verified bootstrap"
+          git push origin HEAD:main
