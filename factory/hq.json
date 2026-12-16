@@ -1,0 +1,122 @@
+{
+ "seat": {
+  "name": "Meridian Table",
+  "home": "Command HQ",
+  "above": "Tova standalone 0.5B; Tova also sits in this seat for planning",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF q4_k_m",
+  "params": "1.54B",
+  "license": "Apache-2.0",
+  "bytes": 1117320736,
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "sitters": [
+   {
+    "agent": "ATLAS",
+    "role": "command"
+   },
+   {
+    "agent": "Tova Meridian",
+    "role": "plan"
+   },
+   {
+    "agent": "ROUTE-1",
+    "role": "logistics"
+   }
+  ],
+  "outside_checker": "SEAL-1",
+  "history": "Recorded Dec 15 2026 PST by order of the Supreme Grand Architect: a bigger HQ seat where three agents sit together, operate, and give logistics commands. No invented past; advances from recorded checked commands.",
+  "gates": [
+   "shared recorded context only",
+   "advisory OC-internal commands",
+   "SEAL-1 independent check",
+   "deterministic fallback",
+   "no spend/publish/price/sell/rights/buyer-ready",
+   "model never committed to GitHub",
+   "one model in RAM at a time"
+  ]
+ },
+ "commands": [
+  {
+   "at": "2026-12-16T01:45:58.043501+00:00",
+   "task": "Plan the next factory run and logistics.",
+   "seal1": {
+    "checker": "SEAL-1",
+    "blocked_words": [],
+    "sitters_present": {
+     "ATLAS": true,
+     "TOVA": true,
+     "ROUTE-1": true
+    },
+    "allowed_action_present": true,
+    "verdict": "ACCEPT advisory"
+   },
+   "gate": "advisory OC-internal commands only; checker authoritative",
+   "hash": "b184c8cd5d126023",
+   "runs": 6,
+   "warehouse": 18
+  },
+  {
+   "at": "2026-12-16T01:46:13.844262+00:00",
+   "task": "Plan next run.",
+   "seal1": {
+    "checker": "SEAL-1",
+    "blocked_words": [],
+    "sitters_present": {
+     "ATLAS": true,
+     "TOVA": true,
+     "ROUTE-1": true
+    },
+    "allowed_action_present": true,
+    "unknown_agent": false,
+    "looping": false,
+    "verdict": "ACCEPT advisory"
+   },
+   "gate": "advisory OC-internal commands only; checker authoritative",
+   "hash": "928bc21a3c51e8b9",
+   "runs": 7,
+   "warehouse": 21
+  },
+  {
+   "at": "2026-12-16T01:46:29.199103+00:00",
+   "task": "Decide next factory priority, plan sequence, and logistics handoff.",
+   "seal1": {
+    "checker": "SEAL-1",
+    "blocked_words": [],
+    "sitters_present": {
+     "ATLAS": true,
+     "TOVA": true,
+     "ROUTE-1": true
+    },
+    "allowed_action_present": true,
+    "unknown_agent": false,
+    "looping": true,
+    "verdict": "REJECT - deterministic fallback orders stand"
+   },
+   "gate": "advisory OC-internal commands only; checker authoritative",
+   "hash": "18f6138a59bd51ff",
+   "runs": 7,
+   "warehouse": 21
+  },
+  {
+   "at": "2026-12-16T01:46:44.915214+00:00",
+   "task": "Decide next factory priority, plan sequence, and logistics handoff.",
+   "seal1": {
+    "checker": "SEAL-1",
+    "blocked_words": [],
+    "sitters_present": {
+     "ATLAS": true,
+     "TOVA": true,
+     "ROUTE-1": true
+    },
+    "allowed_action_present": true,
+    "unknown_agent": false,
+    "looping": false,
+    "verdict": "ACCEPT advisory"
+   },
+   "gate": "advisory OC-internal commands only; checker authoritative",
+   "hash": "a02f29b7083396c2",
+   "runs": 7,
+   "warehouse": 21
+  }
+ ],
+ "note": "Model file never in repo; runtime only. Advisory, SEAL-1 checker, deterministic truth."
+}

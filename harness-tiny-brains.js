@@ -1,0 +1,36 @@
+const fs=require('fs'),W=require('./pipelines.js');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const html=fs.readFileSync('index.html','utf8'),factory=JSON.parse(fs.readFileSync('factory/state.json','utf8'));
+const planets=[...html.matchAll(/\{id:'(\w+)',name:'([^']+)',color:/g)].slice(0,17).map(m=>({id:m[1],name:m[2]}));
+const tg=JSON.parse(fs.readFileSync('/home/hatch/workspace/goals/wardroom3-orbital-command-digital-products/files/two-groups-2026-12-15/two-groups.json','utf8'));
+const core={agents:tg.roster.groupA_old,newWorkers:tg.roster.groupB_new||tg.roster.groupB||[]};
+const civ=W.civilizationIndex(planets,factory,null,null,null,null,core,1000000);
+let st=W.createTinyBrainState();
+t(W.deployTinyBrain(planets,{},W.createTinyBrainState(),{},1).refused,'no recorded state, no posting invented');
+const needs=W.tinyBrainNeeds(planets,factory,{civ});
+console.log('NEEDS',needs.map(x=>x.planet+' '+x.score+' ('+x.why+')').join('\n'));
+let first=W.deployTinyBrain(planets,factory,st,{core,civ},1000);
+t(first.ok&&first.brain.planet===needs[0].planet,'one tap = neediest uncovered: '+first.speech);
+t(/answers to|Heart/.test(first.speech)&&/not an LLM/.test(first.brain.kind),'helper to natives, not LLM');
+const seen=new Set([first.brain.planet]);
+for(let i=0;i<16;i++){const r=W.deployTinyBrain(planets,factory,st,{core,civ},2000+i);
+ t(r.ok&&!seen.has(r.brain.planet),'tap '+(i+2)+' uncovered, no overlap: '+r.brain.id+' '+r.brain.planet);
+ seen.add(r.brain.planet)}
+t(seen.size===17&&W.tinyBrainCoverage(planets,st).overlaps.length===0,'all 17 covered exactly once');
+const extra=W.deployTinyBrain(planets,factory,st,{core,civ},9999);
+t(extra.refused&&/No overlap/.test(extra.why)&&st.brains.length===17,'18th tap posts nothing');
+t(W.moveTinyBrain(planets,st,'TB-01',st.brains[1].planet,{},10000).refused,'ordinary move onto covered planet refused');
+const forced=W.moveTinyBrain(planets,st,'TB-01',st.brains[1].planet,{force:true},10001);
+t(forced.ok&&forced.brain.forced&&forced.brain.slot===1&&/FORCIBLY/.test(forced.speech),'forcible move next to one, adjacent slot');
+t(W.tinyBrainCoverage(planets,st).overlaps.length===1&&W.tinyBrainCoverage(planets,st).forced===1,'only overlap is the forced one');
+t(st.history.length===18&&st.feed.length===18&&/Dec 15, 2026/.test(st.lore[0]),'history feed lore recorded');
+// filter / tracking / map
+const idx=W.filterIndex(planets,factory,{core,tinyBrains:st,now:1000000});
+t(idx.items.tinybrains.length===17&&idx.counts.tinybrains.count===17,'TBs in filter/tracking');
+t(idx.items.tinybrains.every(x=>x.spot&&/Current spot:/.test(x.speech)),'every TB current spot speakable');
+t(W.searchFilters(idx,'TB-01').results[0].id==='TB-01','search TB');
+const a=W.applyFilter('tinybrains');t(Object.keys(a.layers).filter(k=>a.layers[k]).join()=== 'tinybrains','TB layer isolated');
+const src=fs.readFileSync('pipelines.js','utf8');
+t(src.includes("tbBtn.id='tinyBrainBtn'")&&src.includes('🧩 TB +')&&src.includes('OC7_TINY_BRAINS'),'one-tap button + persistence');
+t(src.includes('if(LAY.tinybrains)'),'map layer');
+console.log(`tiny-brains ${n-f}/${n}`);process.exit(f?1:0);

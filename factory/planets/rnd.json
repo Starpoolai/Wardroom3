@@ -1,0 +1,84 @@
+{
+  "planet": "rnd",
+  "namedJob": "run experiments and develop new products",
+  "workers": [
+    "ORACLE-X",
+    "Nia Compass",
+    "Granite Seat"
+  ],
+  "run": 7,
+  "status": "working",
+  "blocked": null,
+  "recordedTopics": 0,
+  "warehouseDrafts": 2,
+  "output": {
+    "experiment": {
+      "id": "EXP-0007",
+      "hypothesis": "at least half the planets have recorded data to build from",
+      "measurement": {
+        "planetsWithData": 5,
+        "of": 17,
+        "which": [
+          "assay",
+          "command",
+          "patternry",
+          "printforge",
+          "social"
+        ]
+      },
+      "result": "failed: most planets are spec-only",
+      "verdict": "kill the assumption; Ace brings real data"
+    },
+    "newCandidate": {
+      "id": "NPD-73AF21F3",
+      "planet": "assay",
+      "planetName": "The Assay",
+      "name": "Provenance Log Kit",
+      "fromDesign": "hash_ledger",
+      "angle": "provenance",
+      "refs": [
+        {
+          "topic": "provenance",
+          "title": "Provenance",
+          "url": "https://en.wikipedia.org/wiki/Provenance"
+        },
+        {
+          "topic": "audit trail",
+          "title": "Audit trail",
+          "url": "https://en.wikipedia.org/wiki/Audit_trail"
+        }
+      ],
+      "group": {
+        "oldSpark": "ORACLE-X",
+        "newAgent": "Nia Compass",
+        "babyBrain": "Granite Seat (advisory only, checker authoritative)"
+      },
+      "screen": {
+        "warehouseGap": true,
+        "recordedData": true,
+        "enabledDesign": true,
+        "checkerExists": true,
+        "distinctId": true
+      },
+      "screenScore": "5/5",
+      "stage": "spec_ready",
+      "gates": [
+        "prototype draft only",
+        "independent checker",
+        "rehearsal+rights+owner owed",
+        "no price, demand or sales claim"
+      ],
+      "run": 7,
+      "specHash": "04c538726a9191df93d686bab06c2e122e8cae22b31daaee5428b4946461600b"
+    },
+    "advancedToPrototype": "NPD-590CC028",
+    "pipeline": {
+      "prototype_draft": 2,
+      "spec_ready": 1
+    },
+    "graniteSeat": {
+      "used": false,
+      "reason": "no runner-local model; deterministic debrief stands"
+    }
+  }
+}
