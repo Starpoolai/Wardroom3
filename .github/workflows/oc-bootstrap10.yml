@@ -1,0 +1,44 @@
+name: OC bootstrap 10 (one time)
+on:
+  push:
+    branches: [main]
+    paths: ["oc-push-62f2534.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: oc-bootstrap10
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Verify base and unpack
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,subprocess,sys,zipfile
+          ZIP="oc-push-62f2534.zip"; EXPECTED="2e6cbf34037f9e480058ea1075dc27a04ef17f522e75ad2ad8bdc541db7f9c52"; N=20
+          BASE="2ac546a62964b54bc41c006b4cbb474d3d0f8901"
+          changed=subprocess.check_output(["git","diff","--name-only",BASE,"HEAD"],text=True).splitlines()
+          allowed={ZIP,".github/workflows/oc-bootstrap10.yml"}
+          extra=[p for p in changed if p not in allowed]
+          if extra: sys.exit("main moved past live base; reconcile first: "+", ".join(extra[:20]))
+          if hashlib.sha256(open(ZIP,"rb").read()).hexdigest()!=EXPECTED: sys.exit("hash mismatch")
+          z=zipfile.ZipFile(ZIP); paths=[i.filename for i in z.infolist()]
+          if len(paths)!=N or len(set(paths))!=N: sys.exit("count")
+          for i in z.infolist():
+           p=i.filename
+           if i.is_dir() or p.startswith("/") or ".." in p.split("/") or p.startswith(".github/"): sys.exit("unsafe "+p)
+           os.makedirs(os.path.dirname(p) or ".",exist_ok=True); open(p,"wb").write(z.read(p))
+          os.remove(ZIP); print(f"verified {N} files on live base")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "OC locals fix and Universe Bible 62f2534 via verified bootstrap"
+          git push origin HEAD:main
