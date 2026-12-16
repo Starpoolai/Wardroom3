@@ -1,0 +1,158 @@
+{
+  "sku": "OCF-DC231766",
+  "combo": "scenario_pack|a two-person shop",
+  "title": "Agent Scenario Test Pack \u2014 A Two-Person Shop Edition",
+  "planet": "proving",
+  "design": "scenario_pack",
+  "maker": "STAGE-1",
+  "checker": "SEAL-1",
+  "locals": "locals:proving",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "98f58ae3cf124715085bf85a5eb64a632496b84cd3be922f294ed41385da5016",
+    "goods.html": "8721f15f654492c4a498478ffc4a2c7677c58661bda8504a03d00c2d005e559c",
+    "blank.csv": "08f9b43293e227c66bf8b48573059fae8b8f9840958a820c8da4f51e1ec0e9bb",
+    "goods.ai.json": "6a49ec097254312df685ecbe07eb5d24359c372aa4030ac7ed2b6f2e0fda86a8"
+  },
+  "run": 13,
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "13:OCF-DC231766",
+    "seedHash": "1aedf1cc",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Klik",
+      "level": "Experienced"
+    },
+    "skin": "Secretary",
+    "tone": "Careful",
+    "voice": "Whisper",
+    "temperature": 46,
+    "task": "produce checked drafts",
+    "tools": [
+      "index",
+      "calendar",
+      "packet"
+    ],
+    "planet": "proving",
+    "lane": "scenario_pack",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "proving specialty factory",
+        "lane": "scenario_pack",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "NIST combinatorial testing for software",
+          "introduction to combinatorial testing"
+        ],
+        "publicFound": [
+          {
+            "title": "Combinatorial testing for software: An adaptation of design of experiments",
+            "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=910783"
+          },
+          {
+            "title": "Introduction to Combinatorial Testing",
+            "url": "https://doczz.net/doc/7895104/introduction-to-combinatorial-testing"
+          }
+        ],
+        "receipt": {
+          "recorded": 2,
+          "public": 2,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "nist": [
+            0
+          ],
+          "combinatorial": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "testing": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "software": [
+            0,
+            2
+          ],
+          "introduction": [
+            1,
+            3
+          ],
+          "adaptation": [
+            2
+          ],
+          "design": [
+            2
+          ],
+          "experiments": [
+            2
+          ]
+        },
+        "cues": {
+          "persona": "Klik Experienced, Secretary, Careful",
+          "timing": "check first, move exact",
+          "trails": "2 recorded topics on proving trails",
+          "tools": [
+            "index",
+            "calendar",
+            "packet"
+          ]
+        },
+        "receipt": {
+          "indexed": 4,
+          "terms": 8
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "fourier",
+        "name": "Fourier Analysis",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "optimization",
+        "name": "Optimization",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}

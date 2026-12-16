@@ -1,0 +1,52 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-DC231766",
+  "title": "Agent Scenario Test Pack \u2014 A Two-Person Shop Edition",
+  "planet": "proving",
+  "design": "scenario_pack",
+  "fields": [
+    "scenario_id",
+    "factor_1",
+    "level_1",
+    "factor_2",
+    "level_2",
+    "factor_3",
+    "level_3",
+    "expected",
+    "actual",
+    "pass_fail",
+    "evidence",
+    "checker"
+  ],
+  "job": "Cover factor combinations instead of testing favourites",
+  "steps": [
+    "Pick factors that actually interact",
+    "Levels include the ugly ones",
+    "Expected written before running",
+    "Actual recorded without editing",
+    "Pass or fail with evidence and a checker",
+    "Fields, in order: scenario_id, factor_1, level_1, factor_2, level_2, factor_3, level_3, expected, actual, pass_fail, evidence, checker. Unknown stays UNKNOWN."
+  ],
+  "example": "Phone silent, low battery, new hire: expected text fallback, actual fallback shown, pass, screenshot",
+  "traps": [
+    "Only happy paths",
+    "Expected written after",
+    "No evidence"
+  ],
+  "refs": [
+    {
+      "topic": "NIST combinatorial testing for software",
+      "title": "Combinatorial testing for software: An adaptation of design of experiments",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=910783"
+    },
+    {
+      "topic": "introduction to combinatorial testing",
+      "title": "Introduction to Combinatorial Testing",
+      "url": "https://doczz.net/doc/7895104/introduction-to-combinatorial-testing"
+    }
+  ],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}

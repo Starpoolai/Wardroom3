@@ -38,3 +38,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-D664499A · assay · Provenance Passport — A Two-Person Shop Edition · SEAL-1 → GUARD-1 79/100 capped
 - OCF-409E2EA8 · social · 30-Day Content Calendar (Blank) — A Two-Person Shop Edition · VANTA → STAGE-1 79/100 capped
 - OCF-F9923012 · ebook · Short Guide Workbook (Blank) — A Two-Person Shop Edition · QUILL → SEAL-1 79/100 capped
+- OCF-A22CCAEB · m2m · Intake Form and JSON Kit — A Two-Person Shop Edition · CIPHER-X → STAGE-1 79/100 capped
+- OCF-CDD68DBB · m2m · Helper Rules Template — A Two-Person Shop Edition · CIPHER-X → GUARD-1 79/100 capped
+- OCF-DC231766 · proving · Agent Scenario Test Pack — A Two-Person Shop Edition · STAGE-1 → SEAL-1 79/100 capped
