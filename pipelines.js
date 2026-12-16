@@ -494,7 +494,7 @@ function civilizationIndex(planets,f,st,jobs,bst,dst,core,now){
   droneLocations:droneLocations,warehouses:warehouses,
   people:{factory:Object.keys(factoryAgents).map(function(k){return factoryAgents[k]}),
    core:coreAgents,newWorkers:newWorkers},travel:travel,fleets:fleets,
-  hearts:heartFeed(planets,f,dst),
+  hearts:heartFeed(planets,f,dst),trailWeather:(function(){var w=trailWeather(planets,f,{core:core});return {counts:w.counts,speech:w.speech,announcement:w.announcement.line,math:w.math.speech}})(),
   limit:'Recorded counts only; core/new-worker counts live in browser, factory counts from state.json. No fake proof, 0 sales.'}}
 
 /* BRAIN COUNCIL, ARCHITECT SHELL, ORBITAL TREASURY (Dec 15, 2026)
@@ -796,6 +796,830 @@ function economyTrade(planets,f,st,core,now){
  return {trades:st.trades,treaties:st.treaties,learning:L,economy:st.economy,view:treasuryView(treasury)}}
 
 
+/* TRAIL WEATHER — experimental emergence (Dec 15, 2026, owner order)
+   Our recipe from one outside ingredient: stigmergy, coordination through
+   traces left in a shared environment (see TRAIL-WEATHER.md for the dated
+   SwarmWorld 2026 citation; ingredients, never a copy). In OC the traces
+   are RECORDED WORK ONLY: checked drafts, native-filed topics, peer
+   teach-backs, R&D experiments, Echo audit findings, blockers and freezes
+   leave sweet or bitter scent on the 51 pipelines. Scent decays every
+   factory run, so old success fades unless real work renews it. Natives,
+   named agents and deployed TBs can sense it; the advice is ADVISORY only.
+   Gates, audit and Iceman freezes are supreme: a blocked or frozen route
+   is never recommended however sweet its trail, scent never performs
+   rehearsal, rights, approval, pricing or a sale, and no learning is
+   claimed beyond the recorded events themselves. Storm drills are
+   deterministic what-if tests on a copy, never events that happened.
+   Artifact traits inherit or mutate ONLY from recorded checked drafts, as
+   a gated R&D proposal. A new specialty behavior is named in lore ONLY
+   when its evidence threshold is met; below it, it stays an unnamed
+   seedling. Everything here is derived from recorded state, so the same
+   records always give the same weather. */
+var TRAIL={decayPerRun:.82,unknownAgeFactor:.5,
+ weights:{checkedDraft:3,nativeFiledTopic:.5,teachBack:2,experimentHeld:2,
+  experimentFailed:-2,auditWarning:-.5,auditCritical:-3,blocked:-2,freeze:-4,
+  failure:-2,teachBackFailed:-2},
+ threshold:{events:3,runs:2,kinds:2},
+ lore:'Founded Dec 15, 2026: Trail Weather began reading the scent recorded work leaves on the pipelines — sweet where checked work passed, bitter where it blocked or failed, fading every run unless real work renewed it. The natives, agents and Tiny Brains may sense it; the gates still decide.',
+ limit:'Experimental and advisory. Scent is derived from recorded events only, never ambient motion. Blocked or frozen routes are never recommended. Storm drills are what-if tests, trait crosses are gated proposals, and there are 0 sales.'};
+function trailCheckedDraft(w){
+ return !!(w&&w.sku&&w.planet&&w.maker&&w.checker&&w.maker!==w.checker&&
+  w.files&&Object.keys(w.files).length&&typeof w.score_capped==='number')}
+function trailFrozen(f,pl){
+ return (f.freezes||[]).filter(function(x){
+  return x.scope==='factory'||(x.scope==='planet'&&x.target===pl.planet)||
+   (x.scope==='lane'&&(x.target===pl.id||x.target===pl.kind))})}
+function trailDeposits(planets,f){
+ f=f||{};var out=[],unplaced=[],bySku={},ids={};
+ planets.forEach(function(p){ids[p.id]=1});
+ (f.warehouse||[]).forEach(function(w){if(w&&w.sku)bySku[w.sku]=w});
+ function add(pipeline,kind,amount,run,evidence,author){
+  if(!pipeline||!ids[pipeline.split('-')[0]])return;
+  out.push({pipeline:pipeline,kind:kind,amount:amount,
+   run:typeof run==='number'?run:null,evidence:evidence,author:author||'system:gates'})}
+ (f.warehouse||[]).forEach(function(w){
+  if(trailCheckedDraft(w))add(w.planet+'-goods','checkedDraft',TRAIL.weights.checkedDraft,w.run,
+   w.sku+' checked by '+w.checker+', '+w.score_capped+' capped, draft',w.maker);
+  else if(w&&w.sku)unplaced.push(w.sku+': not a fully recorded checked draft, no scent')});
+ Object.keys(f.locals||{}).forEach(function(pid){var l=f.locals[pid]||{};
+  if(l.filed)add(pid+'-data','nativeFiled',TRAIL.weights.nativeFiledTopic*l.filed,f.runs,
+   l.filed+' native-filed topics recorded now: '+(l.topics||[]).slice(0,3).join(', '),'natives:'+pid)});
+ (f.peerLessons||[]).forEach(function(x){var w=bySku[x.sku];
+  if(!w){unplaced.push('peer lesson for unknown '+(x.sku||'sku')+', no scent placed');return}
+  add(w.planet+'-learning',x.teachBackPassed?'teachBack':'teachBackFailed',
+   x.teachBackPassed?TRAIL.weights.teachBack:TRAIL.weights.teachBackFailed,x.run,
+   x.teacher+' taught '+x.student+' on '+x.sku+', teach-back '+(x.teachBackPassed?'passed':'failed'),x.teacher)});
+ (f.rndExperiments||[]).forEach(function(x){
+  var failed=/^failed/.test(x.result||'');
+  add('rnd-learning',failed?'experimentFailed':'experimentHeld',
+   failed?TRAIL.weights.experimentFailed:TRAIL.weights.experimentHeld,
+   typeof x.run==='number'?x.run:null,x.id+' '+x.result+': '+x.hypothesis,'planet:rnd')});
+ var audits=f.audits||[],last=audits[audits.length-1];
+ if(last)(last.findings||[]).forEach(function(x){
+  if(x.scope==='planet'&&ids[x.target])
+   add(x.target+'-data',x.severity==='critical'?'auditCritical':'auditWarning',
+    x.severity==='critical'?TRAIL.weights.auditCritical:TRAIL.weights.auditWarning,
+    typeof last.runs==='number'?last.runs:f.runs,
+    'Echo '+last.when+' audit '+x.severity+' '+x.code+': '+x.detail,'Ace Echo');
+  else unplaced.push('Echo finding '+x.code+' on '+x.scope+' '+x.target+', no pipeline scent')});
+ planetPipelines(planets,f).forEach(function(pl){
+  if(/blocked/.test(pl.status))add(pl.id,'blocked',TRAIL.weights.blocked,f.runs,
+   pl.name+' status '+pl.status.replace(/_/g,' '));
+  trailFrozen(f,pl).forEach(function(x){add(pl.id,'freeze',TRAIL.weights.freeze,f.runs,
+   'Iceman freeze '+x.scope+' '+x.target+': '+(x.reason||x.code||'recorded freeze'),'Iceman')})});
+ (f.debriefs||[]).forEach(function(d){(d.failures||[]).forEach(function(x){
+  var sku=typeof x==='string'?(x.match(/OCF-[A-Z0-9]+/)||[])[0]:x.sku,w=bySku[sku],
+   pid=w?w.planet:(typeof x==='object'?x.planet:null);
+  if(pid&&ids[pid])add(pid+'-goods','failure',TRAIL.weights.failure,d.run,
+   'recorded failure run '+d.run+': '+(typeof x==='string'?x:(x.detail||x.code||sku)));
+  else unplaced.push('recorded failure run '+d.run+' names no known planet, no scent placed')})});
+ return {deposits:out,unplaced:unplaced}}
+function trailStrength(deposit,currentRun){
+ if(typeof deposit.run!=='number')return deposit.amount*TRAIL.unknownAgeFactor;
+ var age=Math.max(0,(currentRun||0)-deposit.run);
+ return deposit.amount*Math.pow(TRAIL.decayPerRun,age)}
+function trailWeather(planets,f,ctx){
+ f=f||{};ctx=ctx||{};var run=f.runs||0,src=trailDeposits(planets,f),
+  pls=planetPipelines(planets,f),tbs=((ctx.tinyBrains||{}).brains)||[];
+ function pname(pid){return (planets.filter(function(p){return p.id===pid})[0]||{}).name||pid}
+ var trails=pls.map(function(pl){
+  var ds=src.deposits.filter(function(d){return d.pipeline===pl.id}).map(function(d){
+    return Object.assign({},d,{strength:Math.round(trailStrength(d,run)*1000)/1000})}),
+   sweet=ds.filter(function(d){return d.strength>0}).reduce(function(a,d){return a+d.strength},0),
+   bitter=ds.filter(function(d){return d.strength<0}).reduce(function(a,d){return a-d.strength},0),
+   freezes=trailFrozen(f,pl),blocked=/blocked/.test(pl.status),net=sweet-bitter;
+  sweet=Math.round(sweet*100)/100;bitter=Math.round(bitter*100)/100;net=Math.round(net*100)/100;
+  var weather=freezes.length?'frozen':blocked?'storm shadow':
+   !ds.length?'no trail':net>=3?'bright trail':net>0?'faint sweet':
+   net<=-2?'bitter weather':bitter>sweet?'crosswind':'still air',
+   sensors=[pname(pl.planet)+' natives'].concat(pl.workers||[])
+    .concat(tbs.filter(function(b){return b.planet===pl.planet}).map(function(b){return b.id}));
+  return {id:'trail:'+pl.id,pipeline:pl.id,planet:pl.planet,kind:pl.kind,
+   name:pl.name+' trail',route:pl.route,status:pl.status,blocked:blocked,
+   frozen:freezes.length>0,freezes:freezes,deposits:ds,sweet:sweet,bitter:bitter,
+   net:net,weather:weather,sensors:sensors,eligible:!blocked&&!freezes.length,
+   speech:pl.name+' trail: '+weather+', sweet '+sweet+', bitter '+bitter+', net '+net+
+    ' after decay of '+TRAIL.decayPerRun+' per factory run. '+
+    (ds.length?'Recorded scent: '+ds.slice(0,4).map(function(d){
+      return d.evidence+' ('+(d.strength>0?'+':'')+d.strength+')'}).join('; ')+'.':
+     'No recorded work has left scent here yet; none invented.')+
+    ' Sensed by '+sensors.join(', ')+'. '+
+    (freezes.length?'FROZEN by Iceman — scent cannot open it.':
+     blocked?'BLOCKED — scent cannot recommend it past the blocker.':
+     'Advisory only; checker, rehearsal, rights and owner gates still decide.')}});
+ var eligible=trails.filter(function(t){return t.eligible})
+   .sort(function(a,b){return b.net-a.net||a.pipeline.localeCompare(b.pipeline)}),
+  behaviors=trailBehaviors(planets,f,trails),
+  cross=trailTraitCross(planets,f,trails),
+  drills=trailStormDrills(planets,f,trails),
+  signatures=trailSignatures(planets,f,ctx),translators=trailTranslators(planets,f),
+  stone=stoneTrails(planets,f,trails),explorers=trailExplorers(planets,f,signatures,trails),
+  wom=wordOfMouth(planets,f,trails),math=trailMath(planets,f,trails,signatures,stone),
+  announcement=trailAnnouncement(planets,f,signatures,ctx),
+  energy=orbitalEnergy(planets,f,signatures,ctx.energyState),
+  competition=healthyCompetition(planets,f,signatures),
+  economy=economyKeepers(planets,f,ctx,{trails:trails,energy:energy,competition:competition});
+ trails.forEach(function(x){var e=energy.byPlanet[x.planet]||{average:70,speed:.77};
+  x.energy=e;x.speech+=' Planet energy average ◉'+e.average+', speed '+Math.round(e.speed*100)+' percent.'});
+ return {run:run,trails:trails,deposits:src.deposits,unplaced:src.unplaced,
+  strongest:eligible[0]||null,routeAdvice:eligible.slice(0,8),
+  behaviors:behaviors,traitCross:cross,stormDrills:drills,signatures:signatures,
+  translators:translators,stone:stone,explorers:explorers,wordOfMouth:wom,math:math,
+  announcement:announcement,energy:energy,competition:competition,economy:economy,feed:announcement.feed,radio:announcement.radio,ledger:announcement.ledger,
+  history:announcement.history.concat(src.deposits.map(function(d){return {run:d.run,pipeline:d.pipeline,
+   kind:d.kind,amount:d.amount,evidence:d.evidence}})),
+  lore:[TRAIL.lore].concat(behaviors.filter(function(b){return b.named})
+   .map(function(b){return b.lore})),
+  counts:{trails:trails.length,withScent:trails.filter(function(t){return t.deposits.length}).length,
+   bright:trails.filter(function(t){return t.weather==='bright trail'}).length,
+   storm:trails.filter(function(t){return t.weather==='storm shadow'||t.weather==='frozen'}).length,
+   noTrail:trails.filter(function(t){return t.weather==='no trail'}).length,
+   deposits:src.deposits.length,namedBehaviors:behaviors.filter(function(b){return b.named}).length,
+   seedlings:behaviors.filter(function(b){return !b.named}).length,
+   stoneBuilt:stone.filter(function(s){return s.built}).length,signatures:signatures.length,
+   translators:translators.filter(function(x){return x.named}).length,
+   explorers:explorers.explorers.length,wordOfMouth:wom.length,sales:0},
+  limit:TRAIL.limit,
+  speech:'Trail Weather, run '+run+': '+trails.filter(function(t){return t.deposits.length}).length+
+   ' of '+trails.length+' pipelines carry recorded scent, '+
+   trails.filter(function(t){return t.weather==='bright trail'}).length+' bright, '+
+   trails.filter(function(t){return t.weather==='storm shadow'||t.weather==='frozen'}).length+
+   ' under storm or freeze. '+(eligible[0]?'Strongest eligible route: '+eligible[0].name+
+   ', net '+eligible[0].net+'. ':'No eligible route. ')+TRAIL.limit}}
+/* Who can smell what: natives of the planet, its recorded named agents,
+   and a TB only when one is really deployed there. Advisory answer. */
+function senseTrail(planets,f,ctx,who,pid){
+ var w=trailWeather(planets,f,ctx),here=w.trails.filter(function(t){return t.planet===pid});
+ if(!here.length)return {ok:false,why:'unknown planet; no trail invented'};
+ var sensors=here[0].sensors;
+ if(sensors.indexOf(who)<0&&!/natives$/.test(who||''))
+  return {ok:false,why:who+' is not a recorded sensor on '+pid+
+   ' (natives, its named agents, or a deployed TB only). No sensing invented.',sensors:sensors};
+ var open=here.filter(function(t){return t.eligible})
+  .sort(function(a,b){return b.net-a.net||a.pipeline.localeCompare(b.pipeline)});
+ return {ok:true,who:who,planet:pid,trails:here,advice:open[0]||null,
+  speech:who+' senses '+here.map(function(t){return t.kind+' '+t.weather+' net '+t.net}).join(', ')+
+   '. '+(open[0]?'Advisory: '+open[0].pipeline+' carries the strongest eligible scent.':
+    'No eligible route here; blockers and freezes stand.')+' Gates decide.'}}
+/* Emergent specialty behaviors: named in lore ONLY at threshold —
+   at least 3 recorded events, across 2 runs, of 2 evidence kinds. */
+function trailBehaviors(planets,f,trails){
+ f=f||{};var out=[],bySku={};
+ (f.warehouse||[]).forEach(function(w){bySku[w.sku]=w});
+ function judge(b){
+  var runs={},kinds={};
+  b.events.forEach(function(e){if(typeof e.run==='number')runs[e.run]=1;kinds[e.kind]=1});
+  b.runs=Object.keys(runs).length;b.kinds=Object.keys(kinds).length;
+  b.named=b.events.length>=TRAIL.threshold.events&&b.runs>=TRAIL.threshold.runs&&
+   b.kinds>=TRAIL.threshold.kinds&&!b.frozen;
+  if(!b.named)b.name=null;
+  b.speech=(b.named?'Named behavior: '+b.name+'. ':'Unnamed seedling ('+b.pattern+'), below threshold. ')+
+   b.events.length+' recorded events, '+b.runs+' runs, '+b.kinds+' evidence kinds; threshold is '+
+   TRAIL.threshold.events+' events, '+TRAIL.threshold.runs+' runs, '+TRAIL.threshold.kinds+
+   ' kinds. Evidence: '+b.events.slice(0,4).map(function(e){return e.evidence}).join('; ')+
+   '. A pattern in records, not a claim of a new mind or a sale.';
+  if(b.named)b.lore='Trail Weather named "'+b.name+'" Dec 15, 2026, only after '+b.events.length+
+   ' recorded events across '+b.runs+' runs met the threshold. No earlier past is claimed.';
+  out.push(b)}
+ planets.forEach(function(p){
+  var drafts=(f.warehouse||[]).filter(function(w){return w.planet===p.id&&trailCheckedDraft(w)}),
+   lessons=(f.peerLessons||[]).filter(function(x){return (bySku[x.sku]||{}).planet===p.id&&x.teachBackPassed}),
+   frozen=(trails||[]).some(function(t){return t.planet===p.id&&t.frozen});
+  if(drafts.length||lessons.length)judge({pattern:'teach-back loop',planet:p.id,frozen:frozen,
+   name:p.name+' Teach-Back Loop',
+   events:drafts.map(function(w){return {kind:'checkedDraft',run:w.run,evidence:w.sku+' checked draft run '+w.run}})
+    .concat(lessons.map(function(x){return {kind:'teachBack',run:x.run,
+     evidence:x.teacher+' to '+x.student+' teach-back passed run '+x.run}}))});
+  var loc=(f.locals||{})[p.id]||{};
+  if(loc.filed&&drafts.length)judge({pattern:'native intake current',planet:p.id,frozen:frozen,
+   name:p.name+' Native Intake Current',
+   events:[{kind:'nativeFiled',run:f.runs,evidence:loc.filed+' native-filed topics'}]
+    .concat(drafts.map(function(w){return {kind:'checkedDraft',run:w.run,
+     evidence:w.sku+' checked draft run '+w.run}}))})});
+ var checkers={};
+ (f.warehouse||[]).filter(trailCheckedDraft).forEach(function(w){
+  (checkers[w.checker]=checkers[w.checker]||[]).push(w)});
+ Object.keys(checkers).sort().forEach(function(name){var ws=checkers[name],
+   planetsSeen={};ws.forEach(function(w){planetsSeen[w.planet]=1});
+  if(ws.length>=3&&Object.keys(planetsSeen).length>=3)
+   judge({pattern:'checker crossroads',planet:null,who:name,frozen:false,
+    name:name+' Checker Crossroads',
+    events:ws.map(function(w){return {kind:'checked:'+w.planet,run:w.run,
+     evidence:'checked '+w.sku+' from '+w.planet+' run '+w.run}})})});
+ return out}
+/* Trait inheritance/mutation: ONE gated proposal crossed from the two
+   recorded checked drafts on the strongest eligible goods trails. */
+function trailTraitCross(planets,f,trails){
+ f=f||{};var net={};
+ (trails||[]).forEach(function(t){net[t.pipeline]=t.eligible?t.net:-999});
+ var drafts=(f.warehouse||[]).filter(trailCheckedDraft)
+  .filter(function(w){return net[w.planet+'-goods']>-999})
+  .sort(function(a,b){return net[b.planet+'-goods']-net[a.planet+'-goods']||
+   (b.run||0)-(a.run||0)||a.sku.localeCompare(b.sku)});
+ var a=drafts[0],b=drafts.filter(function(w){return a&&w.planet!==a.planet})[0];
+ if(!a||!b)return {ok:false,why:'Fewer than two recorded checked drafts on eligible trails; no trait cross invented.'};
+ function traits(w){return {sku:w.sku,design:w.design,planet:w.planet,maker:w.maker,
+  checker:w.checker,scoreCapped:w.score_capped,formats:Object.keys(w.files).sort(),
+  audience:String(w.combo||'').split('|')[1]||'recorded audience only',run:w.run}}
+ var A=traits(a),B=traits(b),
+  mutation='one bounded mutation: carry '+A.design+' structure into '+B.planet+
+   ' domain words, keep every gate, change nothing else';
+ return {ok:true,id:'TRAIL-X-'+seal(A.sku+'|'+B.sku),parents:[A,B],
+  inherited:{structure:A.design+' from '+A.sku,domain:B.design+' / '+B.planet+' from '+B.sku,
+   formats:A.formats.filter(function(x){return B.formats.indexOf(x)>=0}),
+   gates:['maker != checker','hashes match','79 capped until human rehearsal',
+    'rights UNKNOWN until checked','owner approval before price or sale']},
+  mutation:mutation,state:'proposal_only',buyerReady:false,sales:0,
+  speech:'Trait cross proposal from recorded checked drafts '+A.sku+' and '+B.sku+
+   ': inherit '+A.design+' structure and '+B.planet+' domain, '+mutation+
+   '. Proposal only for R&D spec and independent checker; nothing built, priced or sold.'}}
+/* Storm drills: deterministic what-ifs on a copy of the weather. They test
+   whether eligible routes remain; they never change recorded state. */
+function trailStormDrills(planets,f,trails){
+ trails=trails||[];
+ function drill(id,name,cut,why){
+  var before=trails.filter(function(t){return t.eligible}),
+   after=before.filter(function(t){return !cut(t)}),
+   planetsLeft={};after.forEach(function(t){planetsLeft[t.planet]=1});
+  return {id:id,name:name,whatIf:why,eligibleBefore:before.length,
+   eligibleAfter:after.length,planetsWithRoute:Object.keys(planetsLeft).length,
+   resilience:before.length?Math.round(after.length/before.length*100):0,
+   changedRecordedState:false,
+   speech:name+' drill: '+why+' Eligible routes '+before.length+' to '+after.length+
+    ', '+Object.keys(planetsLeft).length+' planets keep a route, resilience '+
+    (before.length?Math.round(after.length/before.length*100):0)+
+    ' percent. A what-if test only; no storm happened and no record changed.'}}
+ var strongest=trails.filter(function(t){return t.eligible})
+   .sort(function(a,b){return b.net-a.net||a.pipeline.localeCompare(b.pipeline)})[0];
+ return [drill('data-drought','Data Drought',function(t){return t.kind==='data'},
+   'every native data pipeline stops for one run.'),
+  drill('brightest-lost','Brightest Trail Lost',
+   function(t){return strongest&&t.pipeline===strongest.pipeline},
+   'the strongest eligible trail ('+(strongest?strongest.pipeline:'none')+') is cut.'),
+  drill('learning-silence','Learning Silence',function(t){return t.kind==='teaching'},
+   'every learning and audit pipeline goes quiet.'),
+  drill('goods-freeze','Goods Freeze',function(t){return t.kind==='cargo'},
+   'Iceman freezes every goods lane; data and learning must carry the civilization.')]}
+
+
+/* TWO TRAILS, SIGNATURES, WORD OF MOUTH, PURPOSE, TRAIL MATH
+   (Dec 15, 2026, owner refinements; formulas and dated ingredients in
+   TRAIL-WEATHER.md). 1 SCENT Trails: fast-fading work signals above.
+   2 STONE Trails: slow niche construction — repeated recorded success
+   across runs lays a permanent shortcut, station or tool later workers
+   inherit; storms test scent, stone survives unless a critical audit or
+   Iceman freeze closes it. Every species, worker, agent, native group,
+   Planet Heart, TB and drone pool carries a unique trail signature.
+   Reading: IDENTITY gets the full meaning, same SPECIES gets more detail,
+   an OUTSIDER still notices the trail is there — basic direction,
+   strength and age, not the full meaning. Safety scent (blocker, freeze,
+   critical audit) is readable by everybody. Translators emerge only from
+   recorded cross-planet checking/teaching. A minority of explorers ignore
+   trails so the civilization cannot lock in. Word of mouth rolls related
+   information planet to planet with trust decay and distortion risk;
+   rumors never become facts. All math is deterministic, bounded and
+   advisory under the gates. */
+var TRAIL_PATTERNS=['dots','waves','chevrons','rings','dashes','spirals','triangles','crosshatch'];
+var TRAIL_SENSES={
+ 'natives':{senses:'home soil, filed topics, bitter weather',strengths:'knows its own planet first',blind:'far planets arrive as word of mouth'},
+ 'planet-heart':{senses:'all three home pipelines at once',strengths:'one shared picture for natives and drones',blind:'cannot rule, sell or leave its planet'},
+ 'tiny-brain':{senses:'need, blockers, queues',strengths:'tidy deterministic tree plus skill adapter',blind:'not an LLM, no Spark, no invention'},
+ 'drone-pool':{senses:'orders, custody seals, frozen lanes',strengths:'hands that carry, scan and mend',blind:'mindless; meaning is not theirs'},
+ 'core-agent':{senses:'jobs, gates, old routes',strengths:'named life and recorded experience',blind:'outsider scent is basic only'},
+ 'new-worker':{senses:'lessons, mentors, fresh trails',strengths:'teach-back and new eyes',blind:'thin history until records grow'},
+ 'named-agent':{senses:'recorded work and home pipelines',strengths:'maker or checker evidence',blind:'outsider scent is basic only'},
+ 'system':{senses:'gates, audits, freezes',strengths:'safety truth for everybody',blind:'no taste, no invention, no sale'}};
+function trailSignature(id,species,planet){
+ var h=parseInt(seal(id+'|'+species),16),s=TRAIL_SENSES[species]||TRAIL_SENSES['named-agent'];
+ return {id:id,species:species,planet:planet||null,
+  color:'hsl('+(h%360)+' 85% 65%)',pattern:TRAIL_PATTERNS[h%TRAIL_PATTERNS.length],
+  scentCode:'TW-'+seal(id+'|'+species).toUpperCase(),
+  decayPerRun:Math.round((.76+(h%13)/100)*100)/100,
+  senses:s.senses,strengths:s.strengths,blindSpots:s.blind,
+  speech:id+' trail signature: '+species+', color hsl '+(h%360)+', '+
+   TRAIL_PATTERNS[h%TRAIL_PATTERNS.length]+' pattern, scent code TW-'+
+   seal(id+'|'+species).toUpperCase()+', own scent fades at '+
+   Math.round((.76+(h%13)/100)*100)/100+' per run. Senses '+s.senses+
+   '. Strength: '+s.strengths+'. Blind spot: '+s.blind+
+   '. Assigned Dec 15, 2026; no earlier past claimed.'}}
+function trailSignatures(planets,f,ctx){
+ f=f||{};ctx=ctx||{};var core=ctx.core||{},out=[],seen={};
+ function add(id,species,planet){if(!id||seen[id])return;seen[id]=1;
+  out.push(trailSignature(id,species,planet))}
+ planets.forEach(function(p){
+  add('natives:'+p.id,'natives',p.id);add('heart:'+p.id,'planet-heart',p.id);
+  add('drones:'+p.id,'drone-pool',p.id);add('native-drones:'+p.id,'drone-pool',p.id);
+  add('planet:'+p.id,'system',p.id)});
+ (core.agents||[]).forEach(function(a){add(a.name,'core-agent',a.planet)});
+ (core.newWorkers||[]).forEach(function(a){add(a.name,'new-worker',a.seat||a.planet)});
+ Object.keys(f.planetWork||{}).forEach(function(pid){
+  ((f.planetWork[pid]||{}).workers||[]).forEach(function(n){add(n,'named-agent',pid)})});
+ (f.warehouse||[]).forEach(function(w){add(w.maker,'named-agent',w.planet);
+  add(w.checker,'named-agent',null)});
+ (f.peerLessons||[]).forEach(function(x){add(x.teacher,'named-agent',null);
+  add(x.student,'named-agent',null)});
+ (((ctx.tinyBrains||{}).brains)||[]).forEach(function(b){add(b.id,'tiny-brain',b.planet)});
+ add('Ace Echo','system','command');add('Iceman','system','command');
+ add('system:gates','system','command');add('SEAL-1','named-agent','assay');
+ return out}
+function trailTranslators(planets,f){
+ f=f||{};var bySku={},hits={};
+ (f.warehouse||[]).forEach(function(w){bySku[w.sku]=w;
+  if(trailCheckedDraft(w))(hits[w.checker]=hits[w.checker]||[]).push(
+   {planet:w.planet,run:w.run,evidence:'checked '+w.sku+' from '+w.planet})});
+ (f.peerLessons||[]).forEach(function(x){var w=bySku[x.sku];if(!w)return;
+  (hits[x.teacher]=hits[x.teacher]||[]).push({planet:w.planet,run:x.run,
+   evidence:'taught '+x.student+' on '+w.planet+' work'})});
+ return Object.keys(hits).sort().map(function(name){var ev=hits[name],ps={};
+   ev.forEach(function(e){ps[e.planet]=1});
+   return {name:name,events:ev,planets:Object.keys(ps),
+    named:ev.length>=3&&Object.keys(ps).length>=3,
+    speech:name+(ev.length>=3&&Object.keys(ps).length>=3?
+     ' is a Trail Translator':' is a translator seedling, below threshold')+
+     ': '+ev.length+' recorded cross-planet checks or lessons across '+
+     Object.keys(ps).length+' planets. A translator reads outsider scent at species detail, never private identity meaning, and gates still decide.'}})
+  .filter(function(x){return x.events.length>=2})}
+/* IDENTITY full > SPECIES detailed > OUTSIDER basic. Safety full for all. */
+function readTrail(planets,f,ctx,readerId,pipelineId){
+ var w=trailWeather(planets,f,ctx),t=w.trails.filter(function(x){return x.pipeline===pipelineId})[0];
+ if(!t)return {ok:false,why:'unknown pipeline; no trail invented'};
+ var sigs={};w.signatures.forEach(function(s){sigs[s.id]=s});
+ var reader=sigs[readerId];
+ if(!reader)return {ok:false,why:readerId+' has no recorded trail signature; no reading invented'};
+ var translator=w.translators.some(function(x){return x.named&&x.name===readerId});
+ var readings=t.deposits.map(function(d){
+  var author=sigs[d.author]||trailSignature(d.author||'system:gates','system',t.planet),
+   safety=['blocked','freeze','auditCritical'].indexOf(d.kind)>=0,
+   level=safety?'safety-full':d.author===readerId?'identity-full':
+    author.species===reader.species?'species-detailed':
+    translator?'translator-detailed':'outsider-basic',
+   age=typeof d.run==='number'?Math.max(0,(f.runs||0)-d.run)+' runs old':'age not recorded',
+   basic={present:true,direction:t.route.join(' to '),strength:d.strength,age:age,
+    signature:author.scentCode,color:author.color,pattern:author.pattern};
+  if(level==='outsider-basic')return {level:level,basic:basic,
+   speech:'A trail is there: '+author.pattern+' '+author.scentCode+', strength '+d.strength+
+    ', '+age+', direction '+basic.direction+'. Outsider reading; full meaning is not yours.'};
+  if(/detailed/.test(level))return {level:level,basic:basic,kind:d.kind,authorSpecies:author.species,
+   speech:(level==='translator-detailed'?'Translator reading: ':'Same-species reading: ')+
+    d.kind+' scent by '+author.species+', strength '+d.strength+', '+age+
+    ', on '+t.pipeline+'. More than an outsider gets; exact identity evidence stays with its maker.'};
+  return {level:level,basic:basic,kind:d.kind,author:d.author,evidence:d.evidence,
+   speech:(safety?'Safety scent, readable by everybody: ':'Your own trail, full meaning: ')+d.evidence+
+    ' ('+d.strength+', '+age+').'}});
+ return {ok:true,reader:reader,translator:translator,trail:t,readings:readings,
+  speech:readerId+' reads '+t.name+': '+(readings.length?readings.map(function(r){return r.speech}).join(' '):
+   'no recorded scent here yet.')+' Identity full, species detailed, outsider basic. Gates decide.'}}
+/* STONE Trails: stone integral of repeated recorded success. */
+function stoneTrails(planets,f,trails){
+ f=f||{};var bySku={};(f.warehouse||[]).forEach(function(w){bySku[w.sku]=w});
+ return (trails||[]).map(function(t){
+  var ev=[];
+  if(t.kind==='cargo'){
+   (f.warehouse||[]).filter(function(w){return w.planet===t.planet&&trailCheckedDraft(w)})
+    .forEach(function(w){ev.push({kind:'checkedDraft',run:w.run,weight:3,evidence:w.sku+' checked draft'});
+     (f.peerLessons||[]).filter(function(x){return x.sku===w.sku&&x.teachBackPassed})
+      .forEach(function(x){ev.push({kind:'teachBack',run:x.run,weight:2,evidence:'teach-back passed on '+w.sku})})})}
+  else if(t.kind==='teaching'){
+   (f.peerLessons||[]).filter(function(x){return (bySku[x.sku]||{}).planet===t.planet&&x.teachBackPassed})
+    .forEach(function(x){ev.push({kind:'teachBack',run:x.run,weight:2,evidence:x.teacher+' to '+x.student})});
+   if(t.planet==='rnd')(f.rndExperiments||[]).filter(function(x){return !/^failed/.test(x.result||'')})
+    .forEach(function(x){ev.push({kind:'experimentHeld',run:typeof x.run==='number'?x.run:null,weight:2,evidence:x.id+' held'})})}
+  else{var loc=(f.locals||{})[t.planet]||{};
+   if(loc.filed)ev.push({kind:'nativeFiled',run:f.runs,weight:loc.filed*.5,
+    evidence:loc.filed+' native-filed topics, one recorded snapshot'});
+   (f.planetHistory||[]).filter(function(h){return (h.working||[]).indexOf(t.planet)>=0})
+    .forEach(function(h){ev.push({kind:'planetWorking',run:h.run,weight:1,
+     evidence:'planet working recorded run '+h.run})})}
+  var runs={},kinds={};
+  ev.forEach(function(e){if(typeof e.run==='number')runs[e.run]=1;kinds[e.kind]=1});
+  /* stone integral: success kept almost whole, decay 0.995 per run */
+  var integral=Math.round(ev.reduce(function(a,e){
+    return a+e.weight*(typeof e.run==='number'?Math.pow(.995,Math.max(0,(f.runs||0)-e.run)):.5)},0)*100)/100,
+   critical=t.deposits.some(function(d){return d.kind==='auditCritical'}),
+   built=ev.length>=4&&Object.keys(runs).length>=2&&Object.keys(kinds).length>=2&&integral>=6,
+   closed=t.frozen||critical,
+   structure=t.kind==='cargo'?'permanent shortcut':t.kind==='data'?'stone station':'inherited tool';
+  return {id:'stone:'+t.pipeline,pipeline:t.pipeline,planet:t.planet,kind:t.kind,
+   structure:structure,built:built,closed:closed,events:ev,runs:Object.keys(runs).length,
+   kinds:Object.keys(kinds).length,integral:integral,threshold:{events:4,runs:2,kinds:2,integral:6},
+   decayPerRun:.995,stormSurvives:built&&!closed,
+   speech:t.name+' Stone Trail: '+(built?'a '+structure+' is laid in stone':'not stone yet')+
+    ' — '+ev.length+' recorded successes, '+Object.keys(runs).length+' runs, '+
+    Object.keys(kinds).length+' kinds, stone integral '+integral+' of 6. '+
+    (built?'Later workers inherit it; storms test scent, stone survives unless a critical audit or Iceman freeze closes it.':
+     'Repeated success across runs must lay it; nothing permanent is claimed early.')+
+    (closed?' CLOSED now by freeze or critical audit; gates supreme.':'')+
+    ' Evidence: '+(ev.slice(0,4).map(function(e){return e.evidence}).join('; ')||'none yet')+'.'}})}
+/* Minority explorers: epsilon 0.15, rotating by run, ignore scent. */
+function trailExplorers(planets,f,signatures,trails){
+ var people=(signatures||[]).filter(function(s){return /agent|worker/.test(s.species)}),
+  n=Math.max(1,Math.round(people.length*.15)),
+  picked=people.slice().sort(function(a,b){
+   return seal((f.runs||0)+'|'+a.id).localeCompare(seal((f.runs||0)+'|'+b.id))}).slice(0,n),
+  targets=(trails||[]).filter(function(t){return t.eligible})
+   .sort(function(a,b){return a.deposits.length-b.deposits.length||a.net-b.net||a.pipeline.localeCompare(b.pipeline)});
+ return {epsilon:.15,of:people.length,explorers:picked.map(function(s,i){
+   var t=targets[i%Math.max(1,targets.length)];
+   return {name:s.id,signature:s.scentCode,ignoresTrails:true,
+    explores:t?t.pipeline:null,
+    speech:s.id+' is a minority explorer this run: ignores scent on purpose and checks '+
+     (t?t.pipeline:'no eligible route')+' so strong trails cannot lock the civilization in. Blocked and frozen routes stay closed even to explorers.'}}),
+  speech:picked.length+' of '+people.length+' named people explore without trails this run, epsilon 0.15.'}}
+/* WORD OF MOUTH: related information rolls slowly, planet to planet. */
+function wordOfMouth(planets,f,trails){
+ f=f||{};var order=planets.map(function(p){return p.id}),sources=[];
+ (f.warehouse||[]).filter(trailCheckedDraft).slice(-3).forEach(function(w){
+  sources.push({origin:w.planet,run:w.run,text:w.sku+' '+w.title+' checked draft, 79 capped, not buyer-ready',
+   related:(f.peerLessons||[]).filter(function(x){return x.sku===w.sku})
+    .map(function(x){return x.teacher+' taught '+x.student+' on it'})})});
+ (f.rndExperiments||[]).slice(-1).forEach(function(x){
+  sources.push({origin:'rnd',run:f.runs,text:x.id+' '+x.result+': '+x.hypothesis,related:[]})});
+ planetPipelines(planets,f).filter(function(p){return /blocked/.test(p.status)}).forEach(function(p){
+  sources.push({origin:p.planet,run:f.runs,text:p.name+' blocked: '+p.status.replace(/_/g,' '),related:[]})});
+ return sources.map(function(s,si){
+  var hash=seal(s.origin+'|'+s.run+'|'+s.text),start=order.indexOf(s.origin),
+   hops=planets.map(function(p,i){
+    var d=Math.min((i-start+order.length)%order.length,(start-i+order.length)%order.length),
+     /* Bayesian trust: recorded source prior .9, each mouth .92 reliable */
+     like=Math.pow(.92,d),trust=d===0?1:Math.round((.9*like)/(.9*like+.1*(1-like+.01))*1000)/1000;
+    return {planet:p.id,hops:d,arrivesRun:(s.run||0)+d,trust:trust,
+     distortionRisk:Math.round((1-Math.pow(.92,d))*100)/100,
+     status:d===0?'recorded source':'word-of-mouth copy, unverified until Echo or SEAL-1 checks the source hash',
+     carrier:d===0?'record':'travelers, natives and agents on the data trails'}});
+  return {id:'WOM-'+hash.toUpperCase(),sourceHash:hash,origin:s.origin,run:s.run,
+   text:s.text,related:s.related,hops:hops,pipeline:s.origin+'-data',
+   speech:'Word of mouth from '+s.origin+': '+s.text+
+    (s.related.length?' Related: '+s.related.join('; ')+'.':'')+
+    ' Source hash '+hash+'. It rolls one planet per run through travelers, natives and agents; trust decays, distortion risk rises, and Echo or SEAL-1 must check the hash before anybody acts. A rumor never becomes a fact or a sale.'}})}
+/* OC TRAIL MATH — deterministic, bounded, advisory. Plain words included. */
+function trailMath(planets,f,trails,signatures,stone){
+ f=f||{};trails=trails||[];var byId={};trails.forEach(function(t){byId[t.pipeline]=t});
+ var order=planets.map(function(p){return p.id});
+ function neighbors(t){
+  var i=order.indexOf(t.planet),out=trails.filter(function(x){return x.planet===t.planet&&x.pipeline!==t.pipeline});
+  [order[(i+1)%order.length],order[(i-1+order.length)%order.length]].forEach(function(pid){
+   var x=byId[pid+'-'+t.pipeline.split('-')[1]];if(x)out.push(x)});
+  return out}
+ var diffusion=trails.map(function(t){
+   var ns=neighbors(t),avg=ns.length?ns.reduce(function(a,x){return a+x.net},0)/ns.length:t.net,
+    /* reaction-diffusion: keep 84%, diffuse 16% toward neighbors, clamp */
+    next=Math.max(-10,Math.min(10,t.net*.84+avg*.16));
+   return {pipeline:t.pipeline,net:t.net,neighborAverage:Math.round(avg*100)/100,
+    nextRun:Math.round(next*100)/100,neighbors:ns.map(function(x){return x.pipeline})}}),
+  flux=trails.map(function(t){
+   var ns=neighbors(t),avg=ns.length?ns.reduce(function(a,x){return a+x.net},0)/ns.length:0,
+    resistance=t.eligible?Math.round((1+t.bitter)*100)/100:null;
+   return {pipeline:t.pipeline,resistance:resistance,
+    flux:t.eligible?Math.round((t.net-avg)/resistance*1000)/1000:0,
+    note:t.eligible?'flux = scent gradient / resistance, Ohm-like':'blocked or frozen: infinite resistance, zero flux'}}),
+  kinds={};
+ trails.forEach(function(t){t.deposits.forEach(function(d){kinds[d.kind]=(kinds[d.kind]||0)+1})});
+ var total=Object.keys(kinds).reduce(function(a,k){return a+kinds[k]},0),
+  entropy=total?-Object.keys(kinds).reduce(function(a,k){var p=kinds[k]/total;
+   return a+p*Math.log2(p)},0):0,
+  prev=trails.map(function(t){return t.deposits.reduce(function(a,d){
+    return a+(typeof d.run==='number'&&d.run<=(f.runs||0)-1?trailStrength(d,(f.runs||0)-1):0)},0)}),
+  calculus=trails.map(function(t,i){return {pipeline:t.pipeline,
+   ratePerRun:Math.round((t.net-prev[i])*100)/100,
+   totalIntegral:Math.round(t.deposits.reduce(function(a,d){return a+Math.abs(d.amount)},0)*100)/100,
+   limit:'scent tends to 0 as runs pass without new recorded work'}}),
+  gradient=trails.filter(function(t){return t.eligible})
+   .sort(function(a,b){return b.net-a.net||a.pipeline.localeCompare(b.pipeline)})[0]||null,
+  refraction=trails.map(function(t){
+   var speedHere=1+Math.max(0,t.net)/10,
+    angle=Math.round(Math.asin(Math.min(1,Math.sin(Math.PI/6)/speedHere))*180/Math.PI*10)/10;
+   return {pipeline:t.pipeline,scentSpeed:Math.round(speedHere*100)/100,refractionAngle:angle,
+    straightness:t.eligible?Math.round(Math.min(1,.55+Math.max(0,t.net)/20)*100)/100:0}});
+ return {decay:'scent(run) = deposit x speciesDecay^(age in runs); base '+TRAIL.decayPerRun+
+   ', signatures '+(signatures||[]).slice(0,3).map(function(s){return s.id+' '+s.decayPerRun}).join(', '),
+  diffusion:diffusion,flux:flux,gradient:gradient?gradient.pipeline:null,
+  calculus:calculus,entropy:Math.round(entropy*1000)/1000,depositKinds:kinds,
+  refraction:refraction,epsilon:.15,
+  stoneIntegral:(stone||[]).filter(function(s){return s.built}).map(function(s){
+   return {pipeline:s.pipeline,integral:s.integral}}),
+  speech:'OC Trail Math in plain words: scent fades by multiplication every run, spreads a little to neighbor pipelines, flows down the scent gradient against resistance, and blocked routes have zero flow. Calculus rate shows what changed this run, the integral totals recorded work, and the limit is zero without new work. Diversity entropy '+
+   Math.round(entropy*1000)/1000+' bits. Explorers are epsilon 0.15. Stone needs an integral of 6. Math advises; gates decide.'}}
+/* Announcement: everybody is told, origin Dec 15, 2026. */
+function trailAnnouncement(planets,f,signatures,ctx){
+ var line='Trail Weather, founded Dec 15, 2026 by the Supreme Grand Architect: recorded work leaves fast Scent Trails and, when success repeats across runs, slow Stone Trails. Your own trail reads full, your species reads more, outsiders notice direction, strength and age. Word of mouth rolls slowly and must be hash-checked. Gates, audit and freezes are supreme; 0 sales.',
+  packets=[];
+ (signatures||[]).forEach(function(s){packets.push({to:s.id,species:s.species,
+   kind:/natives/.test(s.species)?'native teaching packet':
+    s.species==='planet-heart'?'Heart packet':s.species==='tiny-brain'?'TB packet':'agent teaching packet',
+   text:line+' Your signature: '+s.speech})});
+ planets.forEach(function(p){packets.push({to:p.id+' mini council',species:'council',
+   kind:'council packet',text:line})});
+ packets.push({to:'Private Brain Channel',species:'council',kind:'council packet',text:line});
+ return {origin:'Dec 15, 2026, Supreme Grand Architect',line:line,packets:packets,
+  feed:['🌦 '+line],radio:[{id:'TRAIL-WEATHER',text:line}],
+  ledger:[{id:'TRAIL-WEATHER',at:'2026-12-15',origin:'Supreme Grand Architect',text:line}],
+  history:[{id:'TRAIL-WEATHER',at:'2026-12-15',text:line+' No invented past.'}],
+  lore:[TRAIL.lore],
+  answer:function(who){return who+': '+line}}}
+/* PURPOSE LEDGER — no decoration without a job. */
+function purposeLedger(planets,f,ctx,tw){
+ f=f||{};ctx=ctx||{};tw=tw||trailWeather(planets,f,ctx);var out=[];
+ function add(cat,id,name,drive,purpose,serves,success,failure,gates,planet){
+  out.push({category:cat,id:'purpose:'+id,name:name,planet:planet||null,drive:drive,
+   purpose:purpose,serves:serves,successEvidence:success,failureSignal:failure,gates:gates,
+   speech:name+'. Drive: '+drive+'. Purpose: '+purpose+'. Serves '+serves+
+    '. Success evidence: '+success+'. Failure signal: '+failure+'. Gates: '+gates+
+    '. No decoration without a job.'})}
+ var G='recorded truth, independent checker, audit and freeze, human rehearsal, rights and owner approval before any sale';
+ planets.forEach(function(p){var w=(f.planetWork||{})[p.id]||{};
+  add('planets','planet:'+p.id,p.name,'do its named job',w.namedJob||p.desc||'recorded planet work',
+   'its natives and the whole civilization','recorded topics, checked drafts, lessons',
+   'blocked pipeline or empty shelves',G,p.id);
+  [['government','natives decide','native control and representation'],
+   ['mini HQ and Heart','one shared picture','coordinate natives, drones and pipelines'],
+   ['mini council','consent before treaties','natives decide offers'],
+   ['mini factory','make checked goods','domain production'],
+   ['specialties','deep skill','domain agents and native specialty groups'],
+   ['mini warehouse','custody','intake shelf and draft queue'],
+   ['mini treasury','stable economy','planet budget in Orbitals'],
+   ['pipelines','movement with reason','data, goods, learning routes'],
+   ['drones','hands','carry, scan, mend, escort, never destroy'],
+   ['training','grow people','peer lessons and teach-back'],
+   ['trade','stabilize','treaties and recorded offers'],
+   ['audit and freeze','stop damage small','Echo findings, Iceman scope'],
+   ['feed and lore','memory','recorded history only'],
+   ['Trail Weather','sense recorded work','scent, stone and word of mouth'],
+   ['tracking','see everything','current spot and basis']]
+  .forEach(function(x){add('mini-systems','mini:'+p.id+':'+x[0].replace(/ /g,'-'),
+    p.name+' '+x[0],x[1],x[2],'the natives of '+p.name,'recorded state changes',
+    'empty, blocked or frozen records',G,p.id)});
+  add('natives','natives:'+p.id,p.name+' natives','home and craft',
+   'file real data, control the mini planet, teach visitors','their planet',
+   'filed topics and heritage lessons','empty shelves',G,p.id);
+  add('hearts','heart:'+p.id,p.name+' Heart','coordination','small central intelligence, never ruler',
+   'natives and agents','heart plan and priorities','blocked or frozen pipelines',G,p.id);
+  add('drone-pools','drones:'+p.id,p.name+' task drones','orders','120 mindless hands',
+   'agents and natives','finished recorded tasks','frozen lane','never destruction; '+G,p.id);
+  add('drone-pools','native-drones:'+p.id,p.name+' native drones','native orders',
+   '60 native-owned hands','the natives','native work records','agents commanding instead of asking',G,p.id);
+  add('warehouses','shelf:'+p.id,p.name+' intake shelf','custody','native topics and draft intake',
+   'natives and factory','filed counts','empty shelf',G,p.id)});
+ tw.signatures.filter(function(s){return /agent|worker/.test(s.species)}).forEach(function(s){
+  add('agents-workers','agent:'+s.id,s.id,'named life and craft',
+   'make, check, teach or explore from recorded work','their planet and civilization',
+   'checked drafts, lessons, audits','no recorded work or failed teach-back',G,s.planet)});
+ (((ctx.tinyBrains||{}).brains)||[]).forEach(function(b){
+  add('tiny-brains',b.id,b.id+' Tiny Brain','need',b.job,'the natives and Heart',
+   'tidy queues and honest blockers','overlap or invention',G,b.planet)});
+ add('tiny-brains','tb-button','TB button','coverage','one tap, neediest uncovered planet, no overlap',
+  'uncovered planets','recorded deployments','overlap without force',G,'command');
+ jobsFromFactory(f).forEach(function(j){
+  add('ships',j.id,j.sku+' ship','custody',j.purpose,'maker, checker and natives',
+   'sealed manifest and arrival record','frozen destination','arrival is never rehearsal or sale; '+G,j.planet)});
+ planetPipelines(planets,f).forEach(function(p){
+  add('pipelines',p.id,p.name,'travel goal',p.travelGoal,'its planet and Command',
+   p.recorded+' recorded','blocked status',G,p.planet)});
+ add('warehouses','warehouse','Orbital Warehouse','custody','checked drafts under cap','everybody',
+  (f.warehouse||[]).length+' drafts','placeholder or duplicate',G,'command');
+ add('warehouses','proving','Proving Ground dock','proof','human rehearsal queue','owner and buyers later',
+  'rehearsal records','drafts waiting',G,'proving');
+ [['treasury','Orbital Treasury','stable economy','10 to 20 days of Orbitals, never dollars'],
+  ['audit','Ace Echo audit','truth','find damage before it breaks'],
+  ['audit','Iceman freeze','safety','freeze only the scope at fault'],
+  ['trails','Scent Trails','fast signal','fading scent from recorded work'],
+  ['trails','Stone Trails','slow niche construction','inherited shortcuts, stations and tools'],
+  ['trails','Word of Mouth','related news','slow hash-checked information'],
+  ['trails','Minority Explorers','anti lock-in','ignore trails, epsilon 0.15'],
+  ['trails','Trail Translators','understanding','cross-planet detail at threshold'],
+  ['edge','Edge and offline','keep running','PWA, RAG, skill chips, scenarios'],
+  ['factory','Scheduled factory','real products','checked drafts, debrief, peer teaching'],
+  ['factory','Ace follow-up','real data','Ace brings data, teaches and fixes after GitHub'],
+  ['council','Brain Council','logistics','private channel, deadlock breaker'],
+  ['council','Meridian Table','command','three-seat advisory brain'],
+  ['shell','Supreme Grand Architect Shell','sovereignty','unaffected simulation command'],
+  ['filter','Filter and tracking','sight','every thing, current spot, tap to hear'],
+  ['conversation','Conversation','understanding','recorded answers only'],
+  ['content','Content engine','reach','drafts only until owner tap'],
+  ['economy','Trade and treaties','stability','Orbitals inside budgets'],
+  ['learning','Teaching curriculum','growth','lessons, exams, teach-back'],
+  ['data','Real-data feeder','truth','public sources, titles and URLs'],
+  ['energy','Orbital Energy','fuel and battery','low slows, same species may give or loan'],
+  ['energy','Healthy Competition','quality speed helping','no destruction or sabotage'],
+  ['economy','Economy Keepers','keep it alive','paid jobs, tolls, rescue, rest, no silent minting'],
+  ['sync','One-truth sync','one universe','conflicts stop, snapshots and undo']]
+ .forEach(function(x){add(x[0],x[1].toLowerCase().replace(/[^a-z0-9]+/g,'-'),x[1],x[2],x[3],
+   'the whole civilization','recorded proof','missing or invented records',G,'command')});
+ BRAINS.forEach(function(b){add('big-brains','brain:'+b.id,b.name,'tour and teach',
+  'separate fleet, recommendations and audit','every planet','recorded visits',
+  'deadlock or loop',G,b.home)});
+ return {entries:out,categories:out.reduce(function(a,e){a[e.category]=(a[e.category]||0)+1;return a},{}),
+  speech:'Purpose Ledger: '+out.length+' systems and things, every one with a drive, purpose, who it serves, success evidence, failure signal and gates. No decoration without a job.'}}
+
+
+/* HEALTHY COMPETITION + ORBITAL ENERGY (Dec 15, 2026, owner order)
+   Orbitals are fuel, energy, battery inside the simulation — never
+   dollars. Less energy means run slow, never killed or deleted, unless
+   somebody gives some. Same species may gift or loan with receipts and
+   trust; other species move energy only by trade or treaty. Competition
+   is quality, speed and helping — no destruction, no sabotage, nobody
+   loses their life or records. Treasury limits cap every transfer, the
+   Supreme Grand Architect Shell is unaffected, and gates stay supreme. */
+var ENERGY={base:70,floor:10,full:120,transferCap:40,
+ lore:'Founded Dec 15, 2026: Orbitals became fuel and battery as well as currency. Low energy slows a worker, never kills or deletes them; the same species may give or loan energy with receipts, other species trade by treaty, and competition stayed healthy — quality, speed and helping, no destruction.'};
+function orbitalEnergy(planets,f,signatures,state){
+ f=f||{};var work={};
+ function bump(id,n,why){if(!id)return;work[id]=work[id]||{points:0,why:[]};
+  work[id].points+=n;work[id].why.push(why)}
+ (f.warehouse||[]).filter(trailCheckedDraft).forEach(function(w){
+  bump(w.maker,12,w.sku+' checked draft');bump(w.checker,8,'checked '+w.sku);
+  bump('natives:'+w.planet,4,'home draft '+w.sku)});
+ (f.peerLessons||[]).forEach(function(x){if(x.teachBackPassed){
+  bump(x.teacher,7,'taught '+x.student);bump(x.student,5,'teach-back passed')}});
+ Object.keys(f.locals||{}).forEach(function(pid){
+  bump('natives:'+pid,(f.locals[pid].filed||0)*2,'filed real topics');
+  bump('heart:'+pid,(f.locals[pid].filed||0),'coordinated intake')});
+ var balances={};
+ (signatures||[]).forEach(function(s){
+  var earned=(work[s.id]||{}).points||0,
+   balance=Math.max(ENERGY.floor,ENERGY.base+earned+(((state||{}).adjust||{})[s.id]||0));
+  balances[s.id]={id:s.id,species:s.species,planet:s.planet,balance:balance,earned:earned,
+   speed:Math.round((.45+.55*Math.min(1,balance/ENERGY.full))*100)/100,
+   low:balance<85,why:((work[s.id]||{}).why||[]).slice(0,4),
+   speech:s.id+' energy ◉'+balance+' simulation Orbitals, speed '+
+    Math.round((.45+.55*Math.min(1,balance/ENERGY.full))*100)+
+    ' percent. '+(balance<85?'Low battery: runs slow until somebody gives some. Never killed, never deleted.':
+    'Charged from recorded work.')+' Orbitals never dollars.'}});
+ function pool(key){var out={};
+  Object.keys(balances).forEach(function(id){var b=balances[id],k=b[key]||'command';
+   out[k]=out[k]||{id:k,balance:0,members:0};out[k].balance+=b.balance;out[k].members++});
+  Object.keys(out).forEach(function(k){out[k].average=Math.round(out[k].balance/out[k].members);
+   out[k].speed=Math.round((.45+.55*Math.min(1,out[k].average/ENERGY.full))*100)/100});
+  return out}
+ return {balances:balances,bySpecies:pool('species'),byPlanet:pool('planet'),
+  receipts:(state||{}).receipts||[],lore:ENERGY.lore,sales:0,
+  shell:{unaffected:true,speech:'Supreme Grand Architect Shell: unaffected by energy, competition, freeze and economy. Unlimited simulation Orbitals, never real money.'},
+  speech:'Orbital energy: '+Object.keys(balances).length+' batteries, '+
+   Object.keys(balances).filter(function(k){return balances[k].low}).length+
+   ' low and running slow, nobody killed or deleted. Same species may gift or loan; other species trade or treaty. Orbitals never dollars, 0 sales.'}}
+function transferEnergy(planets,f,signatures,state,o){
+ state=state||{adjust:{},receipts:[]};state.adjust=state.adjust||{};state.receipts=state.receipts||[];
+ o=o||{};var e=orbitalEnergy(planets,f,signatures,state),a=e.balances[o.from],b=e.balances[o.to];
+ if(/shell|super-seed|SEEDKEEPER/i.test(o.from||'')||/shell|super-seed|SEEDKEEPER/i.test(o.to||''))
+  return {ok:false,refused:true,why:'The Architect Shell is unaffected; energy never debits or limits it.'};
+ if(!a||!b)return {ok:false,refused:true,why:'Unknown battery; no transfer invented.'};
+ if(!(o.amount>0)||o.amount>ENERGY.transferCap)
+  return {ok:false,refused:true,why:'Treasury limit: one transfer is 1 to '+ENERGY.transferCap+' Orbitals.'};
+ var same=a.species===b.species,kind=o.kind||(same?'gift':'trade');
+ if(!same&&['trade','treaty'].indexOf(kind)<0)
+  return {ok:false,refused:true,why:'Other species move energy only by trade or treaty, with SEAL-1 gating.'};
+ if(a.balance-o.amount<ENERGY.floor)
+  return {ok:false,refused:true,why:'Floor stands: nobody is drained below ◉'+ENERGY.floor+'. Low slows, never kills.'};
+ state.adjust[o.from]=(state.adjust[o.from]||0)-o.amount;
+ state.adjust[o.to]=(state.adjust[o.to]||0)+o.amount;
+ var r={id:'NRG-'+seal(o.from+'|'+o.to+'|'+o.amount+'|'+state.receipts.length).toUpperCase(),
+  from:o.from,to:o.to,amount:o.amount,kind:kind,sameSpecies:same,
+  trust:same?.95:.85,checker:same?'receipt both ways':'SEAL-1 trade/treaty gate',
+  repay:kind==='loan'?'recorded loan, repay from future recorded work, no interest in dollars':null,
+  speech:o.from+' gave ◉'+o.amount+' energy to '+o.to+' by '+kind+
+   '. Receipt recorded, trust '+(same?.95:.85)+'. Orbitals never dollars.'};
+ state.receipts.push(r);return {ok:true,receipt:r,state:state,
+  energy:orbitalEnergy(planets,f,signatures,state),speech:r.speech}}
+function healthyCompetition(planets,f,signatures){
+ f=f||{};var s={};
+ function row(id){return s[id]=s[id]||{name:id,quality:0,speed:0,helping:0,evidence:[]}}
+ (f.warehouse||[]).filter(trailCheckedDraft).forEach(function(w){
+  row(w.maker).quality+=3;row(w.maker).speed+=Math.max(0,3-((f.runs||0)-w.run));
+  row(w.maker).evidence.push(w.sku+' checked draft');
+  row(w.checker).quality+=2;row(w.checker).helping+=1});
+ (f.peerLessons||[]).forEach(function(x){if(x.teachBackPassed){
+  row(x.teacher).helping+=3;row(x.student).helping+=1;
+  row(x.teacher).evidence.push('taught '+x.student)}});
+ var board=Object.keys(s).map(function(k){var r=s[k];
+   r.total=r.quality+r.speed+r.helping;
+   r.speech=r.name+': quality '+r.quality+', speed '+r.speed+', helping '+r.helping+
+    ', total '+r.total+'. Healthy competition only: no destruction, no sabotage, nobody deleted, gates decide.';
+   return r}).sort(function(a,b){return b.total-a.total||a.name.localeCompare(b.name)});
+ return {board:board,rules:'quality + recent speed + helping; helping counts, harm is refused and scores nothing',
+  speech:'Healthy competition: '+(board[0]?board[0].speech:'no recorded work yet.')+
+   ' Everybody keeps their life, records and floor energy.'}}
+
+
+/* ECONOMY KEEPERS (Dec 15, 2026, owner order)
+   What keeps the Orbital economy alive without silent minting: paid useful
+   jobs, trade and treaties, same-species energy sharing, a treasury floor,
+   recycling failed drafts and data, maintenance and repair work, teaching
+   bounties, tiny trail tolls, warehouse demand signals, competition
+   prizes, an insurance and rescue fund, rest and recharge, real-data
+   injections by Ace or the owner, anti-hoarding decay above the cap, and
+   individual savings, budgets and reputation. Every Orbital here is
+   allocated from the recorded Orbital Treasury or moved between recorded
+   batteries; if no treasury is loaded the ledger is queued and unpaid.
+   Orbitals are never dollars, internal demand is never market demand,
+   and there are 0 sales. */
+var ECONOMY={cap:140,floor:10,toll:1,allocationCap:3000,
+ lore:'Founded Dec 15, 2026: the Economy Keepers began paying for useful recorded work from the Treasury allocation — jobs, teaching, repair, recycling, tiny trail tolls, prizes, rescue and rest — with no silent minting and Orbitals never dollars.'};
+function economyKeepers(planets,f,ctx,parts){
+ f=f||{};ctx=ctx||{};parts=parts||{};
+ var trails=parts.trails||[],energy=parts.energy||{balances:{},receipts:[]},
+  competition=parts.competition||{board:[]},cst=ctx.council||{},treasury=cst.treasury||null,
+  allocation=treasury?Math.min(ECONOMY.allocationCap,Math.floor(treasury.balance*.005)):0,
+  entries=[];
+ function add(kind,to,amount,why,source){
+  entries.push({kind:kind,to:to,amount:amount,why:why,
+   source:source||'Orbital Treasury allocation',run:f.runs||0,
+   id:'ECO-'+seal(kind+'|'+to+'|'+why+'|'+(f.runs||0)).toUpperCase()})}
+ /* paid useful jobs: recorded checked work and native filing only */
+ (f.warehouse||[]).filter(trailCheckedDraft).forEach(function(w){
+  add('paid-useful-job',w.maker,20,w.sku+' checked draft, 79 capped');
+  add('paid-useful-job',w.checker,10,'independent check of '+w.sku)});
+ Object.keys(f.locals||{}).forEach(function(pid){var l=f.locals[pid]||{};
+  if(l.filed)add('paid-useful-job','natives:'+pid,l.filed*2,l.filed+' real topics filed')});
+ /* teaching bounties */
+ (f.peerLessons||[]).filter(function(x){return x.teachBackPassed}).forEach(function(x){
+  add('teaching-bounty',x.teacher,12,'taught '+x.student+', teach-back passed on '+x.sku)});
+ /* recycling: recorded failures become lessons and material, never goods */
+ (f.rndExperiments||[]).filter(function(x){return /^failed/.test(x.result||'')}).forEach(function(x){
+  add('recycling','planet:rnd',15,x.id+' failed experiment recycled into a recorded lesson: '+x.verdict)});
+ (f.debriefs||[]).forEach(function(d){(d.failures||[]).forEach(function(x,i){
+  add('recycling','command',10,'recorded failure run '+d.run+' #'+i+' recycled into repair data')})});
+ /* maintenance and repair */
+ trails.filter(function(t){return t.blocked||t.frozen}).forEach(function(t){
+  add('maintenance-repair','drones:'+t.planet,30,'watch and repair plan for '+t.pipeline+
+   ' ('+t.weather+'); blocker itself stays honest')});
+ /* tiny trail tolls on recorded ship jobs, to the home natives */
+ jobsFromFactory(f).forEach(function(j){
+  add('trail-toll','natives:'+j.planet,ECONOMY.toll,
+   'tiny toll for recorded '+j.kind+' job '+j.sku+'; safety and explorers exempt',
+   'recorded job budget')});
+ /* competition prizes, helping counts */
+ competition.board.slice(0,3).forEach(function(r,i){
+  add('competition-prize',r.name,[50,30,20][i],
+   'healthy competition #'+(i+1)+': quality '+r.quality+', speed '+r.speed+', helping '+r.helping)});
+ /* insurance / rescue + rest / recharge */
+ add('insurance-rescue','rescue-fund',200,'freeze, storm and low-battery rescue pool');
+ var low=Object.keys(energy.balances).map(function(k){return energy.balances[k]})
+   .filter(function(b){return b.low});
+ low.forEach(function(b){add('rest-recharge',b.id,2,
+  'rest and recharge at '+Math.round(b.speed*100)+' percent speed; slow, never deleted')});
+ /* anti-hoarding: decay above cap flows to rescue, nobody drained */
+ var hoarding=Object.keys(energy.balances).map(function(k){return energy.balances[k]})
+  .filter(function(b){return b.balance>ECONOMY.cap}).map(function(b){
+   var decay=Math.ceil((b.balance-ECONOMY.cap)*.10);
+   return {id:b.id,balance:b.balance,cap:ECONOMY.cap,decay:decay,to:'rescue-fund',
+    speech:b.id+' holds ◉'+b.balance+' above the ◉'+ECONOMY.cap+' cap; ◉'+decay+
+     ' decays to the rescue fund this run. Savings under the cap are safe.'}});
+ hoarding.forEach(function(h){add('anti-hoarding','rescue-fund',h.decay,
+  h.id+' excess above cap','recorded battery excess')});
+ var total=entries.reduce(function(a,e){return a+e.amount},0),
+  funded=!!treasury&&total<=allocation+entries.filter(function(e){
+    return e.source!=='Orbital Treasury allocation'}).reduce(function(a,e){return a+e.amount},0),
+  treasuryDue=entries.filter(function(e){return e.source==='Orbital Treasury allocation'})
+   .reduce(function(a,e){return a+e.amount},0);
+ /* Debit the recorded Treasury once per run, idempotent. No minting. */
+ var charged=false;
+ if(treasury&&treasuryDue<=allocation){
+  treasury.economyKeepersCharged=treasury.economyKeepersCharged||{};
+  if(!treasury.economyKeepersCharged[f.runs||0]){
+   treasury.economyKeepersCharged[f.runs||0]=treasuryDue;
+   treasury.balance-=treasuryDue;charged=true;
+   treasury.transactions=treasury.transactions||[];
+   treasury.transactions.push({at:null,kind:'economy_keepers_run_'+(f.runs||0),
+    orbitals:-treasuryDue,why:'paid useful jobs, teaching, repair, recycling, prizes, rescue and rest; allocation only, no silent minting, sales 0'})}}
+ var demand=planets.map(function(p){
+   var drafts=(f.warehouse||[]).filter(function(w){return w.planet===p.id}),
+    loc=(f.locals||{})[p.id]||{filed:0};
+   return {planet:p.id,drafts:drafts.length,filed:loc.filed||0,
+    signal:!loc.filed?'needs real data':drafts.length>=2?'rehearsal queue full, teach and repair':
+     'room for one checked draft',
+    speech:p.name+' warehouse demand signal: '+drafts.length+' drafts, '+(loc.filed||0)+
+     ' filed topics — '+(!loc.filed?'needs real data':drafts.length>=2?
+     'rehearsal queue full, teach and repair':'room for one checked draft')+
+     '. Internal signal only, never market demand or a sale.'}}),
+  people=Object.keys(energy.balances).map(function(k){var b=energy.balances[k],
+    c=competition.board.filter(function(r){return r.name===k})[0];
+   return {id:k,species:b.species,balance:b.balance,
+    savings:Math.max(0,b.balance-100),budget:120,floor:ECONOMY.floor,
+    reputation:c?c.total:0,speed:b.speed,
+    speech:k+': battery ◉'+b.balance+', savings ◉'+Math.max(0,b.balance-100)+
+     ', budget ◉120, floor ◉10, reputation '+(c?c.total:0)+
+     ' from recorded quality, speed and helping.'}}),
+  feeder=f.dataFeeder||null;
+ return {entries:entries,total:total,treasuryDue:treasuryDue,allocation:allocation,
+  funded:funded,charged:charged,queued:!treasury,
+  tradeTreaties:(cst.trades||[]).concat(cst.treaties||[]),
+  energySharing:energy.receipts||[],
+  treasuryFloor:{individual:ECONOMY.floor,
+   treasury:treasury?{balance:treasury.balance,runwayDays:(treasuryView(treasury)||{}).runwayDays}:null,
+   speech:'Floor ◉10 per battery; Treasury low warning stands, owner or Ace injects recorded resources. No silent minting.'},
+  demandSignals:demand,antiHoarding:hoarding,people:people,
+  dataInjections:feeder?[{by:feeder.by,checkedAt:feeder.checkedAt,filled:feeder.filled,
+    speech:'Real-data injection by '+feeder.by+', checked '+feeder.checkedAt+': '+
+     (feeder.filled||[]).length+' planets filled with public titles and URLs. '+feeder.limit}]:[],
+  categories:entries.reduce(function(a,e){a[e.kind]=(a[e.kind]||0)+1;return a},{}),
+  lore:ECONOMY.lore,sales:0,
+  speech:'Economy Keepers run '+(f.runs||0)+': '+entries.length+' recorded ledger entries, ◉'+total+
+   ' total, ◉'+treasuryDue+' from a ◉'+allocation+' Treasury allocation'+
+   (treasury?'':' (no Treasury loaded here, so queued and unpaid)')+
+   '. Paid useful jobs, teaching bounties, repair, recycling, tiny trail tolls, prizes, rescue, rest and anti-hoarding. Trade and treaties '+
+   ((cst.trades||[]).length+(cst.treaties||[]).length)+', same-species energy receipts '+
+   (energy.receipts||[]).length+'. No silent minting, Orbitals never dollars, 0 sales.'}}
+
+
 /* FILTER + LIVE TRACKING MAP (Dec 15, 2026, owner order)
    One clear FILTER screen over the civilization index: tap a preset and
    the overlay shows ONLY that layer (the core planets stay as the base
@@ -815,7 +1639,7 @@ function economyTrade(planets,f,st,core,now){
    and there are 0 sales. Search finds planet, agent, or any tracked
    thing by recorded name; no match says so and invents nothing. */
 var FILTER_LAYERS=['planets','drones','ships','brains','people','natives','pipelines',
- 'warehouses','blocked','trade','hearts','stations','traveling','specialties','tinybrains','markers'];
+ 'warehouses','blocked','trade','hearts','stations','traveling','specialties','tinybrains','trails','purpose','markers'];
 var FILTER_PRESETS=[
  {id:'all',label:'All',icon:'🌐',layers:FILTER_LAYERS.slice()},
  {id:'planets',label:'Planets',icon:'🪐',layers:['planets']},
@@ -833,6 +1657,8 @@ var FILTER_PRESETS=[
  {id:'traveling',label:'Traveling',icon:'✈',layers:['traveling']},
  {id:'specialties',label:'Specialties',icon:'⭐',layers:['specialties']},
  {id:'tinybrains',label:'Tiny Brains',icon:'🧩',layers:['tinybrains']},
+ {id:'trails',label:'Trail Weather',icon:'🌦',layers:['trails']},
+ {id:'purpose',label:'Purpose Ledger',icon:'🎯',layers:['purpose']},
  {id:'shell',label:'Shell & Treasury',icon:'👑',layers:['markers']}];
 function applyFilter(id){
  var p=FILTER_PRESETS.filter(function(x){return x.id===id})[0],layers={};
@@ -1014,6 +1840,45 @@ function filterIndex(planets,f,ctx){
      'the one Tiny Brain covering this planet, no overlap'),[-58,-58+(b.slot||0)*18]),
    speech:b.kind+'. Job: '+b.job+'. Posted because: '+((b.need||{}).why||'recorded need')+
     '. Answers to '+b.answersTo+'. '+b.limit})});
+ /* Trail Weather: scent on every pipeline, recorded events only */
+ var tw=trailWeather(planets,f,ctx);
+ tw.trails.forEach(function(x){var off=x.kind==='data'?[-16,-62]:x.kind==='cargo'?[16,-62]:[0,64];
+  push('trails',{id:x.id,name:x.name,planet:x.planet,weather:x.weather,net:x.net,
+   sweet:x.sweet,bitter:x.bitter,eligible:x.eligible,
+   at:at(x.planet,'scent over its home pipeline; route '+x.route.map(place).join(' to '),off),
+   speech:x.speech})});
+ tw.behaviors.filter(function(b){return b.named&&b.planet}).forEach(function(b,i){
+  push('trails',{id:'behavior:'+b.planet+':'+b.pattern.replace(/ /g,'-'),name:b.name,
+   planet:b.planet,weather:'named behavior',net:0,eligible:true,
+   at:at(b.planet,'named only where its recorded evidence met threshold',[72,58+i*14]),
+   speech:b.speech+' '+b.lore})});
+ tw.stone.filter(function(s){return s.built}).forEach(function(s){
+  push('trails',{id:s.id,name:'Stone Trail: '+s.pipeline+' '+s.structure,planet:s.planet,
+   weather:'stone',net:s.integral,eligible:!s.closed,
+   at:at(s.planet,'stone laid where recorded success repeated',[84,-8]),speech:s.speech})});
+ tw.wordOfMouth.forEach(function(s,i){
+  push('trails',{id:s.id,name:'Word of mouth from '+s.origin,planet:s.origin,
+   weather:'word of mouth',net:0,eligible:true,
+   at:at(s.origin,'rolling one planet per run on the data trails',[-84,-8+i*10]),speech:s.speech})});
+ push('trails',{id:'trail-math',name:'OC Trail Math',planet:'command',weather:'math',net:0,eligible:true,
+  at:at('command','the math table at Command HQ',[84,72]),speech:tw.math.speech+' '+tw.math.decay+'.'});
+ push('trails',{id:'trail-announcement',name:'Trail Weather announcement',planet:'command',
+  weather:'announcement',net:0,eligible:true,at:at('command','feed, radio, ledger and teaching packets',[58,84]),
+  speech:tw.announcement.line+' '+tw.announcement.packets.length+' packets to agents, natives, Hearts, TBs and councils.'});
+ push('trails',{id:'trail-explorers',name:'Minority Explorers',planet:'command',weather:'explorers',
+  net:0,eligible:true,at:at('command','rotating minority, epsilon 0.15',[-58,84]),
+  speech:tw.explorers.speech+' '+tw.explorers.explorers.map(function(x){return x.speech}).join(' ')});
+ push('trails',{id:'orbital-energy',name:'Orbital Energy and Healthy Competition',planet:'command',
+  weather:'energy',net:0,eligible:true,at:at('command','batteries, receipts and leaderboard',[0,96]),
+  speech:tw.energy.speech+' '+tw.competition.speech+' '+tw.energy.lore});
+ push('trails',{id:'economy-keepers',name:'Economy Keepers',planet:'command',
+  weather:'economy',net:0,eligible:true,at:at('command','Treasury allocation ledger',[28,96]),
+  speech:tw.economy.speech+' '+tw.economy.lore});
+ var pl2=purposeLedger(planets,f,ctx,tw);
+ pl2.entries.forEach(function(e,i){
+  push('purpose',{id:e.id,name:e.name,planet:e.planet||'command',category2:e.category,
+   at:at(e.planet||'command','Purpose Ledger: '+e.category,[-90+(i%7)*8,90+Math.floor(i/7)%5*7]),
+   speech:e.speech})});
  /* Shell + Treasury */
  var shell=architectShell();
  push('shell',{id:'super-seed',name:shell.name,planet:shell.planet,
@@ -1023,9 +1888,9 @@ function filterIndex(planets,f,ctx){
   push('shell',{id:'orbital-treasury',name:'Orbital Treasury',planet:'command',
    at:at('command','the treasury vault at Command HQ',[96,18]),
    speech:v.speech+' Owner or Ace can inject more resources, recorded.'})}
- var primary={};Object.keys(items).forEach(function(k){if(k!=='blocked'&&k!=='traveling')
+ var primary={};Object.keys(items).forEach(function(k){if(k!=='blocked'&&k!=='traveling'&&k!=='purpose')
   items[k].forEach(function(x){primary[x.id]=1})});
- var counts={all:{count:Object.keys(primary).length,unit:'tracked things (blocked and traveling are views, not double counted)'},
+ var counts={all:{count:Object.keys(primary).length,unit:'tracked things (blocked, traveling and purpose are views, not double counted)'},
   planets:{count:c.planets,unit:'planets'},
   drones:{count:c.drones,unit:'drones and mindless units in '+items.drones.length+' tracked pools'},
   ships:{count:c.ships,unit:'recorded ships, '+c.shipsFlying+' flying, '+c.shipsDocked+' docked'},
@@ -1041,11 +1906,13 @@ function filterIndex(planets,f,ctx){
   traveling:{count:c.traveling,unit:'recorded movements right now'},
   specialties:{count:items.specialties.length,unit:'specialty seats and native groups: 3 domain agent seats and 3 native specialty groups on every planet, named only where records support'},
   tinybrains:{count:items.tinybrains.length,unit:'Tiny Brains deployed, one per covered planet, no overlap unless forcibly moved; tap TB + to deploy another where needed'},
+  trails:{count:tw.counts.trails,unit:'pipeline trails, '+tw.counts.withScent+' with recorded scent, '+tw.counts.bright+' bright, '+tw.counts.storm+' storm or frozen, '+tw.counts.namedBehaviors+' named behaviors at threshold, experimental and advisory, gates supreme, 0 sales'},
+  purpose:{count:pl2.entries.length,unit:'systems and things with drive, purpose, who it serves, success evidence, failure signal and gates; no decoration without a job'},
   shell:{count:items.shell.length,unit:cst.treasury?'the Architect Shell and the Orbital Treasury':'the Architect Shell; treasury loads with recorded state'}};
  var presets=FILTER_PRESETS.map(function(p){return {id:p.id,label:p.label,icon:p.icon,layers:p.layers.slice(),
    count:counts[p.id].count,unit:counts[p.id].unit,
    speech:p.label+': '+counts[p.id].count.toLocaleString()+' '+counts[p.id].unit+'.'}});
- return {run:f.runs||0,at:now,civ:civ,presets:presets,counts:counts,items:items,
+ return {run:f.runs||0,at:now,civ:civ,trailWeather:tw,purposeLedger:pl2,presets:presets,counts:counts,items:items,
   people:people,limit:'Recorded state only. Base planets always stay on the map; a filter isolates the overlay. '+
    'Current spot is page-open movement, a live core planet, an assignment, or a home seat — said plainly, never GPS. '+
    'Aggregates are pools, not people. Orbitals never dollars, 0 sales.'}}
@@ -1232,6 +2099,9 @@ function miniPlanet(planets,f,ctx,pid){
     ((hist.blocked||{})[pid]?'blocked — '+hist.blocked[pid]:
      (hist.working||[]).indexOf(pid)>=0?'working':'not listed')+
     '. Lore: a native-controlled mini of the whole civilization, '+gov.government+' under '+gov.ruler+'.'},
+  {id:'trails',label:'🌦 Trail Weather',count:(idx.trailWeather?idx.trailWeather.trails.filter(function(x){return x.planet===pid&&x.deposits.length}).length:0),
+   speech:(idx.trailWeather?idx.trailWeather.trails.filter(function(x){return x.planet===pid}).map(function(x){return x.speech}).join(' '):'No trail record loaded.')+
+    ' Experimental scent from recorded work only; natives, named agents and a deployed TB may sense it, gates and freezes still decide.'},
   {id:'tracking',label:'🔎 Tracking here',count:Object.keys(here).reduce(function(a,k){
      return a+(k==='blocked'||k==='traveling'?0:here[k].length)},0),
    speech:Object.keys(here).map(function(k){return k+' '+here[k].length}).join(', ')+
@@ -1319,7 +2189,7 @@ function moveTinyBrain(planets,st,id,pid,opts,now){
  st.feed.push(line);
  return {ok:true,brain:b,coverage:tinyBrainCoverage(planets,st),speech:line}}
 
-var api={TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
+var api={TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
  createState:createState,advance:advance,ships:ships,status:status,planetPipelines:planetPipelines,feedback:feedback};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 
@@ -1386,7 +2256,10 @@ function boot(){
  fetch('factory/state.json',{cache:'no-store'}).then(function(r){return r.json()})
   .then(function(f){factory=f;jobs=jobsFromFactory(f);advance(st,jobs,Date.now());save();
    var before=(cst.feed||[]).length;brainCouncil(planets,factory,cst,null,Date.now(),{scrapers:((root.OC7&&root.OC7.X&&root.OC7.X.scrapers)||(root.OC7&&root.OC7.scrapers)||[])});saveCouncil();
-   (cst.feed||[]).slice(before).forEach(function(l){try{root.OC.feed('sys',l)}catch(e){}})})
+   (cst.feed||[]).slice(before).forEach(function(l){try{root.OC.feed('sys',l)}catch(e){}});
+   try{if(!localStorage.getItem('OC7_TRAIL_WEATHER_ANNOUNCED')){
+    root.OC.feed('sys',trailWeather(planets,factory,{tinyBrains:tst}).announcement.line);
+    localStorage.setItem('OC7_TRAIL_WEATHER_ANNOUNCED','2026-12-15')}}catch(e){}})
   .catch(function(){legend.textContent='🕸 PIPELINE WEB — no factory state reachable, no ships invented'});
  function pos(n,scale){var p=planets.filter(function(x){return x.id===n.planet})[0];
   var b=root.OC.planetPos(p);return {x:b.x+n.dx*scale,y:b.y+n.dy*scale}}
@@ -1525,7 +2398,7 @@ function boot(){
  function liveFilter(){var now=Date.now();
   if(filterCache&&now-filterCache.at<1500)return filterCache.index;
   var idx=filterIndex(planets,factory,{st:st,jobs:jobs,bst:bst,dst:dst,core:fullCore(),council:cst,tinyBrains:tst,now:now});
-  filterCache={at:now,index:idx};return idx}
+  filterCache={at:now,index:idx};saveCouncil();return idx}
  function nodeXY(x,scale){var n=byId[x]||byId['planet:'+x];return n?pos(n,scale):null}
  function itemXY(x,scale){var a=x.at||{};
   if(a.kind==='route'){var u=nodeXY(a.from,scale),v=nodeXY(a.to,scale);if(!u||!v)return null;
@@ -1587,6 +2460,18 @@ function boot(){
    g.strokeStyle='#3cffb0';g.beginPath();g.arc(p.x,p.y,11*scale,0,7);g.stroke();
    g.font='bold '+(12*scale)+'px monospace';g.textAlign='center';g.fillText('🧩',p.x,p.y+4*scale);
    g.fillStyle='#a8ffe0';g.font='bold '+(8*scale)+'px monospace';g.fillText(x.id,p.x,p.y+22*scale);hit(p,22,x)});
+  if(LAY.trails)it.trails.forEach(function(x){var p=itemXY(x,scale);if(!p)return;
+   var named=x.weather==='named behavior',bad=x.weather==='storm shadow'||x.weather==='frozen'||x.weather==='bitter weather';
+   g.strokeStyle=named?'#ffd700':bad?'#ff8a3c':x.net>0?'#3cffb0':'rgba(160,190,210,.6)';
+   g.beginPath();g.arc(p.x,p.y,(named?10:6+Math.min(8,Math.abs(x.net)))*scale,0,7);g.stroke();
+   g.font='bold '+((FILTER.id==='trails'?12:9)*scale)+'px monospace';g.textAlign='center';
+   g.fillText(named?'✦':x.weather==='frozen'?'🧊':bad?'🌩':x.net>0?'〰':'·',p.x,p.y+4*scale);
+   if(FILTER.id==='trails'){g.fillStyle=bad?'#ffb020':'#a8ffe0';
+    g.font='bold '+(8*scale)+'px monospace';
+    g.fillText(named?'NAMED':x.weather.toUpperCase()+' '+x.net,p.x,p.y+24*scale)}
+   hit(p,20,x)});
+  if(LAY.purpose&&FILTER.id==='purpose')it.purpose.slice(0,220).forEach(function(x){
+   var p=itemXY(x,scale);if(!p)return;dot(p.x,p.y,2.6,'#ffd700');hit(p,12,x)});
   if(HL){var fresh=null;Object.keys(it).forEach(function(k){it[k].forEach(function(x){
      if(!fresh&&x.id===HL.id)fresh=x})});
    var hp=itemXY(fresh||HL,scale);
@@ -1736,6 +2621,11 @@ function boot(){
   highlight:function(){return HL},
   miniPlanet:function(pid){return miniPlanet(planets,factory,{index:liveFilter(),council:cst,core:fullCore(),dst:dst},pid)},
   miniPlanets:function(){return miniPlanets(planets,factory,{index:liveFilter(),council:cst,core:fullCore(),dst:dst})},
+  trailWeather:function(){return trailWeather(planets,factory,{tinyBrains:tst})},
+  senseTrail:function(who,pid){return senseTrail(planets,factory,{tinyBrains:tst},who,pid)},
+  readTrail:function(who,pid){return readTrail(planets,factory,{tinyBrains:tst,core:fullCore()},who,pid)},
+  purposeLedger:function(){return purposeLedger(planets,factory,{tinyBrains:tst,core:fullCore()})},
+  transferEnergy:function(o){return transferEnergy(planets,factory,trailSignatures(planets,factory,{tinyBrains:tst,core:fullCore()}),root.__OC_ENERGY_STATE=root.__OC_ENERGY_STATE||{adjust:{},receipts:[]},o)},
   factory:function(){return factory},planets:function(){return planets},councilStateRaw:function(){return cst},
   tinyBrains:function(){return tst},
   deployTB:function(){var r=deployTinyBrain(planets,factory,tst,{core:fullCore(),civ:liveFilter().civ},Date.now());saveTB();filterCache=null;return r},

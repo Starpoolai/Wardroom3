@@ -1,0 +1,13 @@
+const g=require('./trail-guards.js');let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+let p=g.privateFirst('SEAL-1',['a','b'],{'SEAL-1':{a:1,b:5}});t(p.privateSignal.id==='b'&&!p.seenTrail,'private first');
+t(!g.privateFirst('X',['a'],{}).ok,'memory required');
+t(g.combine(p,{a:99},{a:3}).ranked[0].id==='b','trail capped+congestion');
+t(g.gridlock({x:{flow:10,capacity:5,throughput:1}}).length===1,'gridlock');
+t(!g.diversityFloor(['a','a','a','a','a']).ok,'diversity floor');
+t(g.circuitBreaker({id:'t',failures:4,successes:1}).tripped,'breaker');
+t(g.reputation([1],[{score:0,sourceHash:'h'},{score:0}]).gossipUsed===1,'dual reputation');
+t(!g.energyCommons(100,30,20).ok&&/deep/.test(g.energyCommons(22,20,90).stress),'commons');
+t(g.citationRewards([{id:'a',citations:100}])[0].reward===100,'citation');
+t(/helped/.test(g.abProof({success:8,time:5},{success:5,time:9}).verdict),'ab');
+t(/NOT prove/.test(g.abProof({success:5,time:5},{success:5,time:9}).verdict),'ab honest');
+console.log(`trail-guards ${n-f}/${n}`);process.exit(f?1:0);

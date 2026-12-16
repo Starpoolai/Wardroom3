@@ -96,7 +96,7 @@ function registerHQ(env,hq){
  if(added.length&&env.feed)env.feed('sys','🪑 '+line);
  return {ok:true,added:added,line:line}}
 /* Dynamic owner chat: many grounded types, thread memory, no invented facts. */
-var CHAT_TYPES=['greeting','how_are_you','mood','energy','identity','hq','job','latest_job','first_job','count_jobs','checked','planet','natives','topics','pipeline','cargo','warehouse','lessons','learned_today','taught','mentor','relationships','checker','blockers','freezes','audit','experiments','new_products','goal','dream','lore','story','opinion_best','opinion_weakest','recommend','priority','next','teach_me','quiz','quiz_answer','ask_owner','joke','thanks','goodbye','small_talk','run_time','skills','ace_role','data_gaps','sales','rights','rehearsal','quality','duplicates','who_busy','compare','followup_why','followup_more','followup_proof','thread_memory','unknown'];
+var CHAT_TYPES=['greeting','how_are_you','mood','energy','identity','hq','job','latest_job','first_job','count_jobs','checked','planet','natives','topics','pipeline','cargo','warehouse','lessons','learned_today','taught','mentor','relationships','checker','blockers','freezes','audit','experiments','new_products','goal','dream','lore','story','opinion_best','opinion_weakest','recommend','priority','next','teach_me','quiz','quiz_answer','ask_owner','joke','thanks','goodbye','small_talk','run_time','skills','ace_role','data_gaps','sales','rights','rehearsal','quality','duplicates','who_busy','compare','followup_why','followup_more','followup_proof','thread_memory','trails','purpose','unknown'];
 var VOICES=['direct','warm','checklist-first','quiet','bold','careful'];
 function voiceOf(a){var h=0;String(a).split('').forEach(function(c){h=(h*31+c.charCodeAt(0))>>>0});return VOICES[h%VOICES.length]}
 function ctx(a,f){f=f||{};var wh=f.warehouse||[],home=homeOf(a,f);
@@ -112,7 +112,7 @@ function detect(q,s,a){
  ['followup_more',/^\s*(more|and then|continue|go on|who else)/],['thread_memory',/remember|we talked|earlier|last question/],
  ['quiz',/quiz|test me/],['teach_me',/teach me|explain how|how do you make/],['ask_owner',/ask me|your question|question for me/],
  ['greeting',/^\s*(hi|hello|hey|yo)\b/],['how_are_you',/how are you|how you doing/],['mood',/mood|feel/],['energy',/energy|tired|rest/],
- ['joke',/joke|funny/],['thanks',/thank|good job/],['goodbye',/bye|later|good night/],['small_talk',/weather|coffee|music|day going/],
+ ['joke',/joke|funny/],['thanks',/thank|good job/],['goodbye',/bye|later|good night/],['trails',/trail|scent|stone trail|word of mouth|stigmergy/],['purpose',/purpose ledger|drive and purpose/],['small_talk',/weather|coffee|music|day going/],
  ['dream',/dream|wish|hope/],['story',/story|tell me about a delivery|adventure/],['lore',/lore|history|origin/],
  ['opinion_best',/best|strongest|favorite|favourite/],['opinion_weakest',/weakest|worst|concern/],
  ['recommend',/recommend|suggest|should we/],['priority',/priority|most important/],['learned_today',/learned today|today.*learn|latest lesson/],
@@ -152,7 +152,9 @@ function dynamic(a,type,f,hq,s,q){
  case 'experiments':return (f.rndExperiments||[]).map(function(x){return x.id+' '+x.result+' ('+x.verdict+')'}).join('; ')||no('experiments');
  case 'new_products':return (f.rndPipeline||[]).map(function(x){return x.id+' '+x.name+', '+x.stage+', '+x.screenScore}).join('; ')||no('candidates');
  case 'dream':return 'In lore, my goal is '+(c.work?c.work.namedJob:'real checked work')+' done so well a human rehearsal passes. That is aspiration, not a claim.';
- case 'lore':return 'Recorded only: Floor Awakening, pipeline web, Meridian Table, run '+(f.runs||0)+'. No invented past.';
+ case 'trails':return 'Trail Weather, founded Dec 15, 2026 by the Supreme Grand Architect. Recorded work leaves fast Scent Trails; repeated success across runs lays slow Stone Trails later workers inherit. My own trail reads full, my species reads more, outsiders notice direction, strength and age. Word of mouth rolls slowly and Echo or SEAL-1 must hash-check it. A minority explores without trails. Gates, audit and freezes are supreme; 0 sales.';
+ case 'purpose':return 'Purpose Ledger: every system and thing has a drive, purpose, who it serves, success evidence, failure signal and gates. No decoration without a job. My job here is '+(c.work?c.work.namedJob:'recorded work')+'.';
+ case 'lore':return 'Recorded only: Floor Awakening, pipeline web, Meridian Table, Trail Weather founded Dec 15, 2026, run '+(f.runs||0)+'. No invented past.';
  case 'story':return last?'Recorded story: run '+last.run+', '+last.maker+' made '+last.sku+' '+last.title+'; '+last.checker+' checked it 79 capped. It waits for human rehearsal, not a sale.':no('deliveries');
  case 'opinion_best':return 'Evidence opinion: independent checking is strongest; '+(f.rndExperiments&&f.rndExperiments[0]?f.rndExperiments[0].id+' held':'hashes recorded')+'.';
  case 'opinion_weakest':return 'Evidence opinion: missing recorded data. Only '+Object.keys(f.locals||{}).length+' of 17 planets have filed topics.';

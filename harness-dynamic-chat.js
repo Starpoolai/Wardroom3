@@ -5,7 +5,7 @@ let s={},seen=new Set();
 for(const [type,q] of Object.entries(Q)){let r=C.chat(s,'ORACLE-X',q,f,hq);seen.add(r.type);t(type+'='+r.type,r.type===type&&r.text.length>15)}
 let s2={};C.chat(s2,'ATLAS','quiz me',f,hq);let qa=C.chat(s2,'ATLAS',String(f.warehouse.length),f,hq);seen.add(qa.type);
 t('quiz_answer',qa.type==='quiz_answer'&&/Correct/.test(qa.text));
-t('types>30',C.CHAT_TYPES.length===61&&seen.size>=60);
+t('types>30',C.CHAT_TYPES.length===63&&seen.size>=60);
 t('thread',s.threads['ORACLE-X'].length===30);
 t('voices vary',new Set(C.agents(f).map(C.voiceOf)).size>=4);
 let ch=C.chatter(f);console.log('chatter actual',ch.messages.length,ch.caps);

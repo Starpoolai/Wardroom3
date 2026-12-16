@@ -16,7 +16,7 @@ const idx=W.filterIndex(planets,factory,ctx),c=idx.civ.counts;
 console.log('FILTERS',idx.presets.map(p=>p.label+' '+p.count).join(' · '));
 console.log('TRACKED items',Object.entries(idx.items).map(([k,v])=>k+' '+v.length).join(' · '));
 // isolation: every preset, exactly one layer on
-t(idx.presets.length===17,'17 presets');
+t(idx.presets.length===19,'19 presets');
 for(const p of W.FILTER_PRESETS){
  const a=W.applyFilter(p.id),on=Object.keys(a.layers).filter(k=>a.layers[k]);
  if(p.id==='all')t(on.length===W.FILTER_LAYERS.length,'all = every layer');

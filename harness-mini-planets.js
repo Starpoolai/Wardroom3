@@ -12,7 +12,7 @@ let cst=W.createCouncilState();W.brainCouncil(planets,factory,cst,civ,T0,core);
 const ctx={st,jobs,bst,dst:W.createDroneState(),core,council:cst,now:T0+180000};
 const idx=W.filterIndex(planets,factory,ctx);
 const minis=W.miniPlanets(planets,factory,{...ctx,index:idx});
-const WANT=['government','hq','council','factory','specialties','warehouse','treasury','pipelines','drones','training','trade','audit','feed','tracking'];
+const WANT=['government','hq','council','factory','specialties','warehouse','treasury','pipelines','drones','training','trade','audit','feed','trails','tracking'];
 t(minis.length===17&&minis.every(m=>m.ok),'all 17 mini planets');
 for(const m of minis){
  t(JSON.stringify(m.sections.map(s=>s.id))===JSON.stringify(WANT),m.planet+' fractal sections complete');

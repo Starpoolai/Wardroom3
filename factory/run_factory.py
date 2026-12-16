@@ -6,12 +6,13 @@ advisory only if OC_LLM_CLI/OC_LLM_MODEL point to a runner-local model
 (data/web-ingest.json topic titles/URLs as provenance; summaries never copied).
 Goods are DRAFTS capped 79/100: no rehearsal, rights UNKNOWN, not buyer-ready.
 """
-import argparse, csv, hashlib, html, io, json, os, re, subprocess, time
+import argparse, csv, shutil, hashlib, html, io, json, os, re, subprocess, time
 from datetime import datetime, timezone
 from pathlib import Path
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
 from planet_work import run_planets
 import audit_freeze as af
+from physical import receipts as physical_receipts
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC = ROOT / "factory"; WARE = FAC / "warehouse"; STATE = FAC / "state.json"
@@ -50,20 +51,21 @@ def make(sku, d, aud, refs):
     prob, rit = PROB[(seed//7) % len(PROB)], RITUAL[(seed//13) % len(RITUAL)]
     base = re.sub(r"[:].*", "", d["name"]).strip()
     title = f"{base} — {aud.title()} Edition"
-    fields = ["Date","Owner","What happened","Proof","Blocker","Next step","Due","Done?"]
-    steps = [f"Start with {rit}.", f"Name where {prob} today, in one plain line.",
-             "Give every open item one owner and one due time.",
-             "Attach the proof: photo, receipt, hash, or named record.",
-             "Raise the first blocker early; do not bury it.",
-             "Close by checking yesterday before planning tomorrow.",
-             "File the page where the next person will actually look."]
+    schemas = json.loads((FAC/"design_schemas.json").read_text())["designSchemas"]
+    fields = schemas[d["designId"]]  # KeyError = no schema, no template product
+    steps = [f"Open one {base} row for {aud}; never reuse another design's columns.",
+             f"Fill {fields[0]} and {fields[1]} first, in plain words.",
+             "Then complete, in order: " + ", ".join(fields[2:-1]) + ".",
+             f"Close the row only when {fields[-1]} is honest and checkable.",
+             f"If a {base} field is unknown, write UNKNOWN; do not guess it.",
+             f"Have a second person read the {fields[0]} row back before filing it."]
     ref_lines = "\n".join(f"- {r['title']} — {r['url']}" for r in refs) or "- No recorded planet data this run; design spec only."
     md = (f"# {title}\n\nFor {aud} on {d['planetName']}. Problem: {prob}.\n\n## How to use it\n"
           + "\n".join(f"{i+1}. {s}" for i, s in enumerate(steps))
           + "\n\n## The page\n| " + " | ".join(fields) + " |\n|" + "---|"*len(fields)
           + "\n| " + " | ".join([""]*len(fields)) + " |\n"
-          + "\n## Worked example\nOwner named, proof attached, blocker raised before noon, next step due at close. "
-            "The next person could pick it up without asking what happened.\n"
+          + "\n## Worked example\n" + "; ".join(f"{f}=example-{f}" for f in fields)
+            + f". That is a {base} row, not a generic page.\n"
           + "\n## Limits\nDraft. Human rehearsal not done. Rights UNKNOWN. Not buyer-ready, "
             "not priced, not published. It records work; it does not decide money, safety, medical or legal questions.\n"
           + f"\n## Recorded ingredients (links only, no wording copied)\n{ref_lines}\n"
@@ -93,8 +95,23 @@ def check(out, files, maker, checker):
         if need not in md: fails.append("missing:"+need)
     if len(md) < 700: fails.append("too_shallow")
     if re.search(r"\b\d{3}[- ]\d{3}[- ]\d{4}\b|password\s*[:=]", md, re.I): fails.append("private")
-    try: json.loads((out/"goods.ai.json").read_text())
-    except Exception: fails.append("bad_ai_json")
+    try: ai=json.loads((out/"goods.ai.json").read_text())
+    except Exception: fails.append("bad_ai_json"); ai={}
+    # Ace run8 gate: CSV matches design; body not >0.65 similar to siblings
+    schemas=json.loads((FAC/"design_schemas.json").read_text())["designSchemas"]
+    if ai.get("fields") != schemas.get(ai.get("design")): fails.append("schema_mismatch")
+    csv_head=(out/"blank.csv").read_text().splitlines()[0] if (out/"blank.csv").exists() else ""
+    if csv_head != ",".join(schemas.get(ai.get("design"),[])): fails.append("csv_schema_mismatch")
+    tok=lambda t:set(re.findall(r"[a-z0-9_]+",t.lower()))
+    mine=tok(md.split("## Limits")[0])
+    for sib in WARE.glob("*/goods.md"):
+        if sib.parent == out: continue
+        try: sai=json.loads((sib.parent/"goods.ai.json").read_text())
+        except Exception: continue
+        if sai.get("design")==ai.get("design"): continue
+        other=tok(sib.read_text().split("## Limits")[0])
+        if mine and other and len(mine&other)/len(mine|other) > 0.65:
+            fails.append("too_similar:"+sib.parent.name); break
     return fails, (79 if not fails else max(0, 79 - 15*len(fails)))
 
 REQUIRED = ["## How to use it","## Limits","Provenance:","Not buyer-ready"]
@@ -254,7 +271,7 @@ def main():
         title, out, files = make(sku, d, aud, refs)
         fails, score = check(out, files, maker, checker)
         if fails:
-            f={"sku":sku,"fails":fails,"run":state["runs"]}; state["lessons"].append(f); failures.append(f); continue
+            f={"sku":sku,"fails":fails,"run":state["runs"]}; state["lessons"].append(f); failures.append(f); shutil.rmtree(out, ignore_errors=True); continue
         manifest = {"sku":sku,"combo":combo,"title":title,"planet":d["planet"],"design":d["designId"],
                     "maker":maker,"checker":checker,"locals":"locals:"+d["planet"],"score_capped":score,
                     "state":"draft_needs_review","buyerReady":False,"humanRehearsal":"not_done",
@@ -286,6 +303,11 @@ def main():
                         "cap":WAREHOUSE_CAP,"peerLessons":len(debrief["peerLessons"]),
                         "aceRoleTrainee":debrief["aceRole"]["trainee"],"planetsWorking":sum(1 for r in planets.values() if r["status"].startswith("working")),"planetsBlocked":[p for p,r in planets.items() if r["blocked"]],"rndExperiment":(planets.get("rnd",{}).get("output",{}).get("experiment") or {}).get("id"),
                         "echoCritical":post["critical"],"activeFreezes":[[f["scope"],f["target"]] for f in state.get("freezes",[])],"llmUsed":debrief["llm"]["used"],"note":"checked drafts only, 79 capped, not buyer-ready"}
+    phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
+    state["physicalStations"]=phys
+    (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,
+      "active":sum(1 for r in phys if r["status"]=="active"),
+      "standby":sum(1 for r in phys if r["status"]=="standby")}, indent=2)+"\n")
     STATE.write_text(json.dumps(state, indent=2) + "\n")
     (FAC/"HARVEST.md").write_text("# OC scheduled factory warehouse\n\nChecked drafts only. "
         "Not buyer-ready: human rehearsal + rights + owner approval still owed. 0 sales claimed.\n\n"
