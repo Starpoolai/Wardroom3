@@ -1,0 +1,8397 @@
+{
+ "at": "2026-12-16 12:22 PST",
+ "backboneSummary": {
+  "allPlanetsHQReachableEverySample": true,
+  "brushPairsMax": 15,
+  "brushPairsMin": 2,
+  "clusterConnectedEverySample": true,
+  "distinctPlanetHQPaths": 57,
+  "farthestM2MFarreach": {
+   "tick": 5637,
+   "units": 829.997
+  },
+  "hqTransitTicksMax": 77,
+  "hqTransitTicksMin": 3
+ },
+ "comet": {
+  "duplicateWork": {
+   "ok": false,
+   "queue": {
+    "lane": "job-tree",
+    "queuedBehind": "m2m natives",
+    "resource": "PM-09",
+    "seat": "farreach natives",
+    "task": "JT-PM-09-m2m"
+   },
+   "refused": "OVERLAP: m2m natives holds job-tree/PM-09; queued, never double-worked"
+  },
+  "firstLease": {
+   "lease": {
+    "claimed": 4605,
+    "expires": 4905,
+    "id": "29d930187381",
+    "lane": "job-tree",
+    "resource": "PM-09",
+    "seat": "m2m natives",
+    "task": "JT-PM-09-m2m"
+   },
+   "ok": true
+  },
+  "packet": {
+   "hash": "34957ddd6c5e1447940500ad6618b0d9d123cbc0660ffca1d760891a261f5913",
+   "id": "COMET-JT-PM-09-m2m",
+   "jobGravity": [
+    {
+     "jobStateLevel": 3,
+     "planetRadius": 370.0,
+     "ring": "outer"
+    },
+    {
+     "jobStateLevel": 2,
+     "planetRadius": 370.0,
+     "ring": "middle"
+    },
+    {
+     "jobStateLevel": 1,
+     "planetRadius": 370.0,
+     "ring": "inner"
+    },
+    {
+     "jobStateLevel": 0,
+     "planetRadius": 370.0,
+     "ring": "core"
+    }
+   ],
+   "kind": "temporary bounded job packet",
+   "lease": "29d930187381",
+   "manifest": "PM-09",
+   "planet": "m2m",
+   "priority": "high",
+   "ring": "outer",
+   "rule": "proof moves the job inward; priority may choose a faster recorded lane; M2M track never shrinks",
+   "sparkBeing": false
+  },
+  "released": {
+   "ok": true
+  },
+  "repulsion": "refused: leases, claims and dedupe; planet angles stay fixed by track"
+ },
+ "config": {
+  "brushUnits": 120.0,
+  "center": "command",
+  "detachUnits": 180.0,
+  "limits": {
+   "branch": "existing local oc-push-ready isolation; no new branch or GitHub push",
+   "install": "stdlib only; no dependency installer or auto-commit",
+   "interface": "unchanged; data for existing map/filter",
+   "liveBrowserTick": "UNKNOWN headless",
+   "sealed": "dropworld excluded",
+   "server": "none; no Redis, WebSocket or daemon claim"
+  },
+  "moons": [
+   {
+    "baseAngle": 0.0,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "almanac natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "almanac",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 2.399963,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "almanac ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "almanac",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.799926,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "almanac bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "almanac",
+    "spark": false
+   },
+   {
+    "baseAngle": 0.916704,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "assay natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "assay",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 3.316667,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "assay ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "assay",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.71663,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "assay bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "assay",
+    "spark": false
+   },
+   {
+    "baseAngle": 1.833407,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "command natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "command",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.23337,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "command ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "command",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 0.350148,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "command bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "command",
+    "spark": false
+   },
+   {
+    "baseAngle": 2.750111,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "ebook natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "ebook",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.150074,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "ebook ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "ebook",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 1.266852,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "ebook bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "ebook",
+    "spark": false
+   },
+   {
+    "baseAngle": 3.666815,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "farreach natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "farreach",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 6.066778,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "farreach ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "farreach",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 2.183555,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "farreach bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "farreach",
+    "spark": false
+   },
+   {
+    "baseAngle": 4.583518,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "hollow natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "hollow",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 0.700296,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "hollow ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "hollow",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 3.100259,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "hollow bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "hollow",
+    "spark": false
+   },
+   {
+    "baseAngle": 5.500222,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "influencer natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "influencer",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 1.617,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "influencer ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "influencer",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.016963,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "influencer bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "influencer",
+    "spark": false
+   },
+   {
+    "baseAngle": 0.133741,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "m2m natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "m2m",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 2.533704,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "m2m ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "m2m",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.933667,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "m2m bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "m2m",
+    "spark": false
+   },
+   {
+    "baseAngle": 1.050444,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "market natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "market",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 3.450407,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "market ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "market",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.85037,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "market bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "market",
+    "spark": false
+   },
+   {
+    "baseAngle": 1.967148,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "patternry natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "patternry",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.367111,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "patternry ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "patternry",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 0.483889,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "patternry bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "patternry",
+    "spark": false
+   },
+   {
+    "baseAngle": 2.883852,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "pleasure natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "pleasure",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.283815,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "pleasure ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "pleasure",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 1.400592,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "pleasure bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "pleasure",
+    "spark": false
+   },
+   {
+    "baseAngle": 3.800555,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "printforge natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "printforge",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 6.200518,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "printforge ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "printforge",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 2.317296,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "printforge bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "printforge",
+    "spark": false
+   },
+   {
+    "baseAngle": 4.717259,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "proving natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "proving",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 0.834037,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "proving ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "proving",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 3.234,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "proving bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "proving",
+    "spark": false
+   },
+   {
+    "baseAngle": 5.633963,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "rnd natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "rnd",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 1.75074,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "rnd ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "rnd",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 4.150703,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "rnd bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "rnd",
+    "spark": false
+   },
+   {
+    "baseAngle": 0.267481,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "social natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "social",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 2.667444,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "social ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "social",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.067407,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "social bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "social",
+    "spark": false
+   },
+   {
+    "baseAngle": 1.184185,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "veil natives",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "natives",
+    "localAngularVelocity": 0.031,
+    "localRadius": 12.0,
+    "planet": "veil",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 3.584148,
+    "brain": "deterministic recorded seat",
+    "capabilities": "recorded cluster node",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": true,
+    "id": "veil ship",
+    "independentDecisions": "bounded recorded rules",
+    "kind": "ship",
+    "localAngularVelocity": 0.019,
+    "localRadius": 22.0,
+    "planet": "veil",
+    "spark": "not created by this layer"
+   },
+   {
+    "baseAngle": 5.984111,
+    "brain": false,
+    "capabilities": "50 own-planet safe capabilities",
+    "computeWeight": "UNKNOWN",
+    "existingClusterNode": false,
+    "id": "veil bounded drone pool",
+    "independentDecisions": false,
+    "kind": "bounded-drone-pool",
+    "localAngularVelocity": 0.043,
+    "localRadius": 30.0,
+    "planet": "veil",
+    "spark": false
+   }
+  ],
+  "payloadSchemas": {
+   "cargo": {
+    "required": [
+     "id",
+     "from",
+     "to",
+     "hash",
+     "custody"
+    ],
+    "rule": "store-and-forward backbone; truth never deleted"
+   },
+   "checked-knowledge": {
+    "required": [
+     "from",
+     "materialId",
+     "taint",
+     "rights",
+     "provenanceHash",
+     "checker",
+     "hash"
+    ],
+    "rule": "checked packets only; raw dreams stay R&D sandbox"
+   },
+   "comet-job": {
+    "required": [
+     "id",
+     "planet",
+     "manifest",
+     "lease",
+     "ring",
+     "hash"
+    ],
+    "rule": "temporary bounded packet, not a Spark being"
+   },
+   "diagnostic-pulse": {
+    "required": [
+     "origin",
+     "topic",
+     "hash"
+    ],
+    "rule": "localized except core HQ system heartbeat"
+   }
+  },
+  "planets": [
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "almanac",
+    "limit": null,
+    "name": "The Almanac",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0018,
+     "baseAngle": 5.0,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 3490.7,
+     "radius": 620.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "assay",
+    "limit": null,
+    "name": "The Assay",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0024000000000000002,
+     "baseAngle": 1.0,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 2618.0,
+     "radius": 540.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "command",
+    "limit": null,
+    "name": "Command HQ",
+    "planetFixed": true,
+    "track": {
+     "angularVelocity": 0.0,
+     "baseAngle": 0.0,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": null,
+     "radius": 0.0,
+     "shape": "center"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "ebook",
+    "limit": null,
+    "name": "E-Book Nexus",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0204,
+     "baseAngle": 2.1,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 308.0,
+     "radius": 140.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "farreach",
+    "limit": null,
+    "name": "Far Reach",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0042,
+     "baseAngle": 4.6,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 1496.0,
+     "radius": 460.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "hollow",
+    "limit": null,
+    "name": "The Hollow",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.003,
+     "baseAngle": 2.9,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 2094.4,
+     "radius": 500.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "influencer",
+    "limit": null,
+    "name": "AI Influencer World",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0126,
+     "baseAngle": 5.3,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 498.7,
+     "radius": 280.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "m2m",
+    "limit": null,
+    "name": "M2M Exchange",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0072,
+     "baseAngle": 3.4,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 872.7,
+     "radius": 370.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "market",
+    "limit": "READINESS ONLY",
+    "name": "Consumer Market",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.009600000000000001,
+     "baseAngle": 1.2,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 654.5,
+     "radius": 325.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "patternry",
+    "limit": "READINESS ONLY",
+    "name": "The Patternry",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.00162,
+     "baseAngle": 1.35,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 3878.5,
+     "radius": 660.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "pleasure",
+    "limit": null,
+    "name": "Pleasure Planet",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0138,
+     "baseAngle": 3.0,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 455.3,
+     "radius": 235.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "printforge",
+    "limit": "PREFLIGHT ONLY",
+    "name": "The Print Forge",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.00156,
+     "baseAngle": 1.55,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 4027.7,
+     "radius": 688.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "proving",
+    "limit": null,
+    "name": "The Proving Ground",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0021,
+     "baseAngle": 3.5,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 2992.0,
+     "radius": 580.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "rd.raw.entropy",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "rnd",
+    "limit": null,
+    "name": "R&D Laboratory",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0162,
+     "baseAngle": 4.0,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 387.9,
+     "radius": 190.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "social",
+    "limit": null,
+    "name": "Social Media Hub",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.027,
+     "baseAngle": 0.4,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 232.7,
+     "radius": 90.0,
+     "shape": "ellipse"
+    }
+   },
+   {
+    "acceptedPayloadSchemas": [
+     "cargo",
+     "checked-knowledge",
+     "comet-job",
+     "diagnostic-pulse"
+    ],
+    "autoConnect": false,
+    "center": "command",
+    "clusterTopics": [
+     "agent.status",
+     "cargo",
+     "color",
+     "diagnostic.pulse",
+     "rd.clean.specs",
+     "swarm.findings",
+     "system.heartbeat"
+    ],
+    "computeWeight": "UNKNOWN",
+    "connectionRange": 120.0,
+    "consent": "both planets decide from common ground, need and capacity",
+    "detachRange": 180.0,
+    "id": "veil",
+    "limit": null,
+    "name": "The Veil",
+    "planetFixed": false,
+    "track": {
+     "angularVelocity": 0.0054,
+     "baseAngle": 1.8,
+     "fixed": true,
+     "orbitY": 0.55,
+     "periodTicks": 1163.6,
+     "radius": 420.0,
+     "shape": "ellipse"
+    }
+   }
+  ],
+  "schema": "oc-spatial-routing-config-v1"
+ },
+ "dryRun": {
+  "daemon": false,
+  "finite": true,
+  "liveBrowserTick": "UNKNOWN headless",
+  "schema": "oc-spatial-telemetry-v1",
+  "startTick": 4600,
+  "telemetry": [
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 46.367
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 78.292
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.504
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.787
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.658
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.03
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 66.613
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.070444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.806986,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.809473,
+      "y": 0.372392
+     },
+     "x": 161.209,
+     "y": -236.955
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.104073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.812339,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.462248,
+      "y": 0.559334
+     },
+     "x": 141.246,
+     "y": -188.088
+    },
+    "m2mFarreachUnits": 52.787,
+    "tick": 4600
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 46.292
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 78.754
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.565
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.721
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.019
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.036
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 66.116
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.074644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.807655,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.806613,
+      "y": 0.376568
+     },
+     "x": 163.017,
+     "y": -236.58
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.111273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.813484,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.454862,
+      "y": 0.56907
+     },
+     "x": 143.705,
+     "y": -187.524
+    },
+    "m2mFarreachUnits": 52.721,
+    "tick": 4601
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 46.217
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 79.282
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.639
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.67
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.39
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.042
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.647
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.078844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.808323,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.803722,
+      "y": 0.380738
+     },
+     "x": 164.822,
+     "y": -236.202
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.118473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.81463,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.447349,
+      "y": 0.578776
+     },
+     "x": 146.156,
+     "y": -186.95
+    },
+    "m2mFarreachUnits": 52.67,
+    "tick": 4602
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 46.141
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 79.874
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.723
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.635
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.771
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.048
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.204
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.083044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.808992,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.800798,
+      "y": 0.384901
+     },
+     "x": 166.624,
+     "y": -235.819
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.125673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.815776,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.439709,
+      "y": 0.588453
+     },
+     "x": 148.599,
+     "y": -186.367
+    },
+    "m2mFarreachUnits": 52.635,
+    "tick": 4603
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 46.066
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 80.528
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.814
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.615
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.164
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.054
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.788
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.087244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.80966,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.797843,
+      "y": 0.389058
+     },
+     "x": 168.423,
+     "y": -235.432
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.132873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.816922,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.431942,
+      "y": 0.598099
+     },
+     "x": 151.035,
+     "y": -185.773
+    },
+    "m2mFarreachUnits": 52.615,
+    "tick": 4604
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.991
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 81.241
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 66.907
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.61
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.568
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.06
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.399
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.091444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.810328,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.794856,
+      "y": 0.393207
+     },
+     "x": 170.22,
+     "y": -235.041
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.140073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.818068,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.42405,
+      "y": 0.607714
+     },
+     "x": 153.463,
+     "y": -185.17
+    },
+    "m2mFarreachUnits": 52.61,
+    "tick": 4605
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.916
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 82.011
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 67.999
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.621
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.985
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.067
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.036
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.095644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.810997,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.791838,
+      "y": 0.39735
+     },
+     "x": 172.013,
+     "y": -234.645
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.147273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.819214,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.416031,
+      "y": 0.617297
+     },
+     "x": 155.883,
+     "y": -184.558
+    },
+    "m2mFarreachUnits": 52.621,
+    "tick": 4606
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.84
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 82.834
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 69.089
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.646
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.413
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.073
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.701
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.099844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.811665,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.788788,
+      "y": 0.401486
+     },
+     "x": 173.803,
+     "y": -234.246
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.154473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.82036,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.407888,
+      "y": 0.626848
+     },
+     "x": 158.295,
+     "y": -183.936
+    },
+    "m2mFarreachUnits": 52.646,
+    "tick": 4607
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.765
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 83.707
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 70.171
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.687
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 60.856
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.079
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.391
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.104044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.812334,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.785706,
+      "y": 0.405614
+     },
+     "x": 175.591,
+     "y": -233.842
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.161673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.821506,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.39962,
+      "y": 0.636367
+     },
+     "x": 160.699,
+     "y": -183.304
+    },
+    "m2mFarreachUnits": 52.687,
+    "tick": 4608
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.69
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 84.629
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 71.245
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.742
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 60.312
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.086
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.108
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.108244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.813002,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.782593,
+      "y": 0.409736
+     },
+     "x": 177.375,
+     "y": -233.435
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.168873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.822652,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.391227,
+      "y": 0.645853
+     },
+     "x": 163.094,
+     "y": -182.663
+    },
+    "m2mFarreachUnits": 52.742,
+    "tick": 4609
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.615
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 85.594
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 72.306
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.812
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 59.782
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.092
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.851
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.112444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.813671,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.779448,
+      "y": 0.41385
+     },
+     "x": 179.156,
+     "y": -233.023
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.176073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.823798,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.38271,
+      "y": 0.655306
+     },
+     "x": 165.481,
+     "y": -182.013
+    },
+    "m2mFarreachUnits": 52.812,
+    "tick": 4610
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.539
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 86.602
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 73.353
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.896
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 59.267
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.099
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.619
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.116644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.814339,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.776272,
+      "y": 0.417957
+     },
+     "x": 180.934,
+     "y": -232.607
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.183273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.824944,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.37407,
+      "y": 0.664724
+     },
+     "x": 167.86,
+     "y": -181.353
+    },
+    "m2mFarreachUnits": 52.896,
+    "tick": 4611
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.464
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 87.647
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 74.384
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.994
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 58.768
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.106
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.413
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.120844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.815008,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.773065,
+      "y": 0.422056
+     },
+     "x": 182.708,
+     "y": -232.187
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.190473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.82609,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.365307,
+      "y": 0.674108
+     },
+     "x": 170.229,
+     "y": -180.683
+    },
+    "m2mFarreachUnits": 52.994,
+    "tick": 4612
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.389
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.728
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 75.395
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.107
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 58.284
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.113
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.231
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.125044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.815676,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.769826,
+      "y": 0.426148
+     },
+     "x": 184.48,
+     "y": -231.763
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.197673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.827235,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.356421,
+      "y": 0.683457
+     },
+     "x": 172.59,
+     "y": -180.004
+    },
+    "m2mFarreachUnits": 53.107,
+    "tick": 4613
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.314
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.842
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 76.385
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.233
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 57.817
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.12
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.073
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.129244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.816345,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.766557,
+      "y": 0.430233
+     },
+     "x": 186.248,
+     "y": -231.335
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.204873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.828381,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.347413,
+      "y": 0.692771
+     },
+     "x": 174.942,
+     "y": -179.316
+    },
+    "m2mFarreachUnits": 53.233,
+    "tick": 4614
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.238
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 90.984
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 77.352
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.373
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 57.367
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.127
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.938
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.133444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.817013,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.763256,
+      "y": 0.43431
+     },
+     "x": 188.013,
+     "y": -230.903
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.212073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.829527,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.338283,
+      "y": 0.702049
+     },
+     "x": 177.285,
+     "y": -178.619
+    },
+    "m2mFarreachUnits": 53.373,
+    "tick": 4615
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.163
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 92.153
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 78.293
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.526
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.935
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.134
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.827
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.137644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.817681,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.759924,
+      "y": 0.438379
+     },
+     "x": 189.774,
+     "y": -230.466
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.219273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.830673,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.329032,
+      "y": 0.71129
+     },
+     "x": 179.619,
+     "y": -177.912
+    },
+    "m2mFarreachUnits": 53.526,
+    "tick": 4616
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.088
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 93.346
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 79.208
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.693
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.521
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.141
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.738
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.141844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.81835,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.75656,
+      "y": 0.442441
+     },
+     "x": 191.533,
+     "y": -230.026
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.226473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.831819,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.31966,
+      "y": 0.720494
+     },
+     "x": 181.943,
+     "y": -177.196
+    },
+    "m2mFarreachUnits": 53.693,
+    "tick": 4617
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 45.013
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 94.559
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 80.094
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.872
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.125
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.148
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.67
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.146044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.819018,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.753166,
+      "y": 0.446494
+     },
+     "x": 193.288,
+     "y": -229.581
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.233673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.832965,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.310168,
+      "y": 0.729661
+     },
+     "x": 184.258,
+     "y": -176.471
+    },
+    "m2mFarreachUnits": 53.872,
+    "tick": 4618
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.937
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 95.79
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 80.95
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.064
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.748
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.156
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.624
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.150244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.819687,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.749741,
+      "y": 0.45054
+     },
+     "x": 195.039,
+     "y": -229.133
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.240873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.834111,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.300556,
+      "y": 0.738791
+     },
+     "x": 186.563,
+     "y": -175.737
+    },
+    "m2mFarreachUnits": 54.064,
+    "tick": 4619
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.862
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 97.036
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 81.774
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.269
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.391
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.163
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.598
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.154444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.820355,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.746285,
+      "y": 0.454578
+     },
+     "x": 196.787,
+     "y": -228.68
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.248073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.835257,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.290825,
+      "y": 0.747882
+     },
+     "x": 188.859,
+     "y": -174.994
+    },
+    "m2mFarreachUnits": 54.269,
+    "tick": 4620
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.787
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 98.294
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 82.565
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.485
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.054
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.171
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.592
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.158644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.821024,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.742799,
+      "y": 0.458608
+     },
+     "x": 198.532,
+     "y": -228.224
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.255273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.836403,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.280976,
+      "y": 0.756934
+     },
+     "x": 191.145,
+     "y": -174.241
+    },
+    "m2mFarreachUnits": 54.485,
+    "tick": 4621
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.712
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 99.563
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 83.322
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.714
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.737
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.179
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.604
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.162844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.821692,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.739281,
+      "y": 0.46263
+     },
+     "x": 200.273,
+     "y": -227.763
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.262473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.837549,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.271008,
+      "y": 0.765947
+     },
+     "x": 193.421,
+     "y": -173.48
+    },
+    "m2mFarreachUnits": 54.714,
+    "tick": 4622
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.636
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 100.839
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 84.043
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.954
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.441
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.186
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.634
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.167044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.822361,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.735733,
+      "y": 0.466643
+     },
+     "x": 202.01,
+     "y": -227.298
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.269673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.838695,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.260922,
+      "y": 0.77492
+     },
+     "x": 195.687,
+     "y": -172.709
+    },
+    "m2mFarreachUnits": 54.954,
+    "tick": 4623
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.561
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 102.121
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 84.727
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.205
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.167
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.194
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.682
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.171244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.823029,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.732154,
+      "y": 0.470649
+     },
+     "x": 203.744,
+     "y": -226.83
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.276873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.83984,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.250719,
+      "y": 0.783853
+     },
+     "x": 197.943,
+     "y": -171.93
+    },
+    "m2mFarreachUnits": 55.205,
+    "tick": 4624
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.486
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 103.405
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 85.373
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.468
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.914
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.202
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.746
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.175444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.823698,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.728545,
+      "y": 0.474646
+     },
+     "x": 205.474,
+     "y": -226.357
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.284073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.840986,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.240399,
+      "y": 0.792746
+     },
+     "x": 200.188,
+     "y": -171.142
+    },
+    "m2mFarreachUnits": 55.468,
+    "tick": 4625
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.411
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 104.69
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 85.98
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 55.741
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.683
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.21
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.826
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.179644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.824366,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.724905,
+      "y": 0.478635
+     },
+     "x": 207.201,
+     "y": -225.88
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.291273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.842132,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.229964,
+      "y": 0.801597
+     },
+     "x": 202.423,
+     "y": -170.344
+    },
+    "m2mFarreachUnits": 55.741,
+    "tick": 4626
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.335
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 105.974
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 86.547
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.025
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.474
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.218
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.92
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.183844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.825034,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.721235,
+      "y": 0.482615
+     },
+     "x": 208.924,
+     "y": -225.4
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.298473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.843278,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.219412,
+      "y": 0.810407
+     },
+     "x": 204.648,
+     "y": -169.538
+    },
+    "m2mFarreachUnits": 56.025,
+    "tick": 4627
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.26
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 107.254
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 87.073
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.319
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.288
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.227
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.029
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.188044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.825703,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.717534,
+      "y": 0.486587
+     },
+     "x": 210.644,
+     "y": -224.915
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.305673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.844424,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.208746,
+      "y": 0.819175
+     },
+     "x": 206.862,
+     "y": -168.724
+    },
+    "m2mFarreachUnits": 56.319,
+    "tick": 4628
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.185
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 108.529
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 87.558
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.622
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.125
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.235
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.151
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.192244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.826371,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.713803,
+      "y": 0.49055
+     },
+     "x": 212.359,
+     "y": -224.427
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.312873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.84557,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.197965,
+      "y": 0.8279
+     },
+     "x": 209.066,
+     "y": -167.9
+    },
+    "m2mFarreachUnits": 56.622,
+    "tick": 4629
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.109
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 109.796
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.0
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 56.936
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.984
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.243
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.285
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.196444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.82704,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.710042,
+      "y": 0.494505
+     },
+     "x": 214.071,
+     "y": -223.934
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.320073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.846716,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.18707,
+      "y": 0.836582
+     },
+     "x": 211.258,
+     "y": -167.068
+    },
+    "m2mFarreachUnits": 56.936,
+    "tick": 4630
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 44.034
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 111.055
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.4
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 57.258
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.867
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.252
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.43
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.200644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.827708,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.706251,
+      "y": 0.49845
+     },
+     "x": 215.779,
+     "y": -223.438
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.327273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.847862,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.176062,
+      "y": 0.845221
+     },
+     "x": 213.44,
+     "y": -166.227
+    },
+    "m2mFarreachUnits": 57.258,
+    "tick": 4631
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.958
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 112.302
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.756
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 57.59
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.773
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.261
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.586
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.204844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.828377,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.70243,
+      "y": 0.502387
+     },
+     "x": 217.484,
+     "y": -222.937
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.334473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.849008,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.164941,
+      "y": 0.853817
+     },
+     "x": 215.61,
+     "y": -165.377
+    },
+    "m2mFarreachUnits": 57.59,
+    "tick": 4632
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.883
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 113.537
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.068
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 57.931
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.702
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.269
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.753
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.209044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.829045,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.698578,
+      "y": 0.506316
+     },
+     "x": 219.184,
+     "y": -222.433
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.341673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.850154,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.153708,
+      "y": 0.862368
+     },
+     "x": 217.77,
+     "y": -164.519
+    },
+    "m2mFarreachUnits": 57.931,
+    "tick": 4633
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.808
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 114.757
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.336
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 58.28
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.655
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.278
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.928
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.213244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.829714,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.694697,
+      "y": 0.510235
+     },
+     "x": 220.881,
+     "y": -221.925
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.348873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.8513,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.142363,
+      "y": 0.870874
+     },
+     "x": 219.918,
+     "y": -163.653
+    },
+    "m2mFarreachUnits": 58.28,
+    "tick": 4634
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.732
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 115.962
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.559
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 58.637
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.631
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.287
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.111
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.217444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.830382,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.690786,
+      "y": 0.514145
+     },
+     "x": 222.574,
+     "y": -221.412
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.356073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.852446,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.130907,
+      "y": 0.879335
+     },
+     "x": 222.054,
+     "y": -162.778
+    },
+    "m2mFarreachUnits": 58.637,
+    "tick": 4635
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.657
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 117.15
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.736
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 119.64
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 59.002
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.631
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.296
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.302
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.221644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.83105,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.686844,
+      "y": 0.518046
+     },
+     "x": 224.262,
+     "y": -220.896
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.363273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.853591,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.11934,
+      "y": 0.88775
+     },
+     "x": 224.179,
+     "y": -161.894
+    },
+    "m2mFarreachUnits": 59.002,
+    "tick": 4636
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.581
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 118.319
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.869
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 118.272
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 59.375
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.654
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.305
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.5
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.225844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.831719,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.682874,
+      "y": 0.521938
+     },
+     "x": 225.947,
+     "y": -220.376
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.370473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.854737,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.107664,
+      "y": 0.89612
+     },
+     "x": 226.293,
+     "y": -161.002
+    },
+    "m2mFarreachUnits": 59.375,
+    "tick": 4637
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.506
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "ebook"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 119.468
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.955
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 116.963
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 59.756
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.7
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.315
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.704
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.230044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.832387,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.678873,
+      "y": 0.525821
+     },
+     "x": 227.628,
+     "y": -219.852
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.377673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.855883,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.095879,
+      "y": 0.904443
+     },
+     "x": 228.395,
+     "y": -160.102
+    },
+    "m2mFarreachUnits": 59.756,
+    "tick": 4638
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.43
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.996
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 115.716
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 60.143
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.768
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.324
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.913
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.234244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.833056,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.674843,
+      "y": 0.529695
+     },
+     "x": 229.305,
+     "y": -219.325
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.384873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.857029,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.083984,
+      "y": 0.912719
+     },
+     "x": 230.485,
+     "y": -159.193
+    },
+    "m2mFarreachUnits": 60.143,
+    "tick": 4639
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.355
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.992
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 114.531
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 60.537
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.86
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.333
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.127
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.238444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.833724,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.670783,
+      "y": 0.533559
+     },
+     "x": 230.978,
+     "y": -218.793
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.392073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.858175,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.071982,
+      "y": 0.920948
+     },
+     "x": 232.563,
+     "y": -158.276
+    },
+    "m2mFarreachUnits": 60.537,
+    "tick": 4640
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.279
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.941
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 113.412
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 60.938
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 52.975
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.343
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.345
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.242644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.834393,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.666694,
+      "y": 0.537414
+     },
+     "x": 232.647,
+     "y": -218.258
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.399273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.859321,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.059872,
+      "y": 0.929129
+     },
+     "x": 234.629,
+     "y": -157.351
+    },
+    "m2mFarreachUnits": 60.938,
+    "tick": 4641
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.204
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.845
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 112.359
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.346
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.111
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.353
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.566
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.246844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.835061,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.662575,
+      "y": 0.541259
+     },
+     "x": 234.311,
+     "y": -217.718
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.406473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.860467,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.047656,
+      "y": 0.937262
+     },
+     "x": 236.682,
+     "y": -156.418
+    },
+    "m2mFarreachUnits": 61.346,
+    "tick": 4642
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.128
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.703
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 111.375
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 61.76
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.27
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.362
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.789
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.251044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.83573,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.658428,
+      "y": 0.545095
+     },
+     "x": 235.972,
+     "y": -217.175
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.413673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.861613,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.035333,
+      "y": 0.945346
+     },
+     "x": 238.724,
+     "y": -155.477
+    },
+    "m2mFarreachUnits": 61.76,
+    "tick": 4643
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 43.053
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.516
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 110.46
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.179
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.45
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.372
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.015
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.255244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.836398,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.65425,
+      "y": 0.548921
+     },
+     "x": 237.628,
+     "y": -216.628
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.420873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.862759,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.022905,
+      "y": 0.953382
+     },
+     "x": 240.753,
+     "y": -154.527
+    },
+    "m2mFarreachUnits": 62.179,
+    "tick": 4644
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 42.977
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.284
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 109.616
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 62.604
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.652
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.382
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.242
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.259444,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.837067,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.650044,
+      "y": 0.552737
+     },
+     "x": 239.28,
+     "y": -216.077
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.428073,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.863905,
+     "radius": 370.0,
+     "velocity": {
+      "x": 2.010372,
+      "y": 0.961368
+     },
+     "x": 242.77,
+     "y": -153.57
+    },
+    "m2mFarreachUnits": 62.604,
+    "tick": 4645
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 42.901
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 89.007
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 108.845
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.035
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 53.875
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.392
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.47
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.263644,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.837735,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.645809,
+      "y": 0.556544
+     },
+     "x": 240.928,
+     "y": -215.523
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.435273,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.865051,
+     "radius": 370.0,
+     "velocity": {
+      "x": 1.997735,
+      "y": 0.969304
+     },
+     "x": 244.774,
+     "y": -152.605
+    },
+    "m2mFarreachUnits": 63.035,
+    "tick": 4646
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 42.826
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.686
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 108.147
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.471
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.118
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.403
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.698
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.267844,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.838403,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.641544,
+      "y": 0.560341
+     },
+     "x": 242.572,
+     "y": -214.964
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.442473,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.866197,
+     "radius": 370.0,
+     "velocity": {
+      "x": 1.984995,
+      "y": 0.97719
+     },
+     "x": 246.765,
+     "y": -151.632
+    },
+    "m2mFarreachUnits": 63.471,
+    "tick": 4647
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 42.75
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 88.321
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 107.522
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 63.912
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.381
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.413
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 65.925
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.272044,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.839072,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.637251,
+      "y": 0.564128
+     },
+     "x": 244.211,
+     "y": -214.402
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.449673,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.867342,
+     "radius": 370.0,
+     "velocity": {
+      "x": 1.972151,
+      "y": 0.985025
+     },
+     "x": 248.744,
+     "y": -150.65
+    },
+    "m2mFarreachUnits": 63.912,
+    "tick": 4648
+   },
+   {
+    "brushPairs": [
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "almanac",
+       "proving"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 42.674
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "command",
+       "social"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 87.912
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "ebook",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 106.971
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "farreach",
+       "m2m"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 64.358
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "market",
+       "veil"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 54.663
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "patternry",
+       "printforge"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 33.423
+     },
+     {
+      "autoConnect": false,
+      "next": "both planets decide",
+      "pair": [
+       "pleasure",
+       "rnd"
+      ],
+      "state": "BRUSH WINDOW ONLY",
+      "units": 66.152
+     }
+    ],
+    "clusterNodesReached": 106,
+    "farreach": {
+     "angle": 5.276244,
+     "angularVelocity": 0.0042,
+     "connectionRange": 120.0,
+     "id": "farreach",
+     "phase": 0.83974,
+     "radius": 460.0,
+     "velocity": {
+      "x": 1.632928,
+      "y": 0.567905
+     },
+     "x": 245.846,
+     "y": -213.836
+    },
+    "hqReachable": true,
+    "m2m": {
+     "angle": 5.456873,
+     "angularVelocity": 0.0072,
+     "connectionRange": 120.0,
+     "id": "m2m",
+     "phase": 0.868488,
+     "radius": 370.0,
+     "velocity": {
+      "x": 1.959205,
+      "y": 0.992809
+     },
+     "x": 250.709,
+     "y": -149.661
+    },
+    "m2mFarreachUnits": 64.358,
+    "tick": 4649
+   }
+  ],
+  "ticks": 50,
+  "validation": {
+   "errors": [],
+   "moons": 48,
+   "ok": true,
+   "planets": 16
+  }
+ },
+ "farthest": {
+  "clusterNodesReached": 106,
+  "farreachToHQ": {
+   "hops": 2,
+   "lanes": [
+    {
+     "available": true,
+     "from": "farreach Heart",
+     "fromPlanet": "farreach",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 224,
+     "removedByDistance": false,
+     "to": "ebook Heart",
+     "toPlanet": "ebook",
+     "transitTicks": 23,
+     "units": 372.742
+    },
+    {
+     "available": true,
+     "from": "ebook Heart",
+     "fromPlanet": "ebook",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 65,
+     "removedByDistance": false,
+     "to": "command Heart",
+     "toPlanet": "command",
+     "transitTicks": 7,
+     "units": 108.647
+    }
+   ],
+   "orbitals": 289,
+   "path": [
+    "farreach Heart",
+    "ebook Heart",
+    "command Heart"
+   ],
+   "storeAndForward": true,
+   "transitTicks": 30,
+   "treeOverlayUsed": false
+  },
+  "m2mFarreachUnits": 829.997,
+  "m2mToFarreachBackbone": {
+   "hops": 2,
+   "lanes": [
+    {
+     "available": true,
+     "from": "m2m Heart",
+     "fromPlanet": "m2m",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 279,
+     "removedByDistance": false,
+     "to": "ebook Heart",
+     "toPlanet": "ebook",
+     "transitTicks": 29,
+     "units": 465.527
+    },
+    {
+     "available": true,
+     "from": "ebook Heart",
+     "fromPlanet": "ebook",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 224,
+     "removedByDistance": false,
+     "to": "farreach Heart",
+     "toPlanet": "farreach",
+     "transitTicks": 23,
+     "units": 372.742
+    }
+   ],
+   "orbitals": 503,
+   "path": [
+    "m2m Heart",
+    "ebook Heart",
+    "farreach Heart"
+   ],
+   "storeAndForward": true,
+   "transitTicks": 52,
+   "treeOverlayUsed": false
+  },
+  "m2mToHQ": {
+   "hops": 2,
+   "lanes": [
+    {
+     "available": true,
+     "from": "m2m Heart",
+     "fromPlanet": "m2m",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 142,
+     "removedByDistance": false,
+     "to": "influencer Heart",
+     "toPlanet": "influencer",
+     "transitTicks": 15,
+     "units": 236.332
+    },
+    {
+     "available": true,
+     "from": "influencer Heart",
+     "fromPlanet": "influencer",
+     "kind": "persistent store-and-forward relay",
+     "orbitals": 125,
+     "removedByDistance": false,
+     "to": "command Heart",
+     "toPlanet": "command",
+     "transitTicks": 13,
+     "units": 208.246
+    }
+   ],
+   "orbitals": 267,
+   "path": [
+    "m2m Heart",
+    "influencer Heart",
+    "command Heart"
+   ],
+   "storeAndForward": true,
+   "transitTicks": 28,
+   "treeOverlayUsed": false
+  },
+  "thoughtTree": "detached healthfully; no torn or lost truth",
+  "tick": 5637
+ },
+ "honest": "deterministic local spatial data and routing; static OC, live tick UNKNOWN, not live or phone-verified",
+ "redTeam": [
+  "proximity is a brush window, never auto-connect",
+  "job gravity never shrinks a fixed planet track",
+  "leases replace repulsion for duplicate work",
+  "moons are recorded nodes/bounded pools; comets are packets, not Spark beings",
+  "no server, Redis, WebSocket, 100 ms daemon, install script, new branch or GitHub push",
+  "same interface; coordinates feed existing map/filter data"
+ ],
+ "schema": "oc-spatial-routing-v1",
+ "stateAtBrush": {
+  "brush": [
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "almanac",
+     "proving"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 45.991
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "command",
+     "ebook"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 81.241
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "command",
+     "social"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 66.907
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "farreach",
+     "m2m"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 52.61
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "market",
+     "veil"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 62.568
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "patternry",
+     "printforge"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 33.06
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "pleasure",
+     "rnd"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 64.399
+   }
+  ],
+  "moons": {
+   "almanac bounded drone pool": {
+    "angle": 1.752996,
+    "id": "almanac bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "almanac",
+    "x": 459.607,
+    "y": 241.75
+   },
+   "almanac natives": {
+    "angle": 4.524923,
+    "id": "almanac natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "almanac",
+    "x": 462.807,
+    "y": 219.039
+   },
+   "almanac ship": {
+    "angle": 1.930369,
+    "id": "almanac ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "almanac",
+    "x": 457.302,
+    "y": 236.849
+   },
+   "assay bounded drone pool": {
+    "angle": 2.6697,
+    "id": "assay bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "assay",
+    "x": 443.404,
+    "y": -138.62
+   },
+   "assay natives": {
+    "angle": 5.441627,
+    "id": "assay natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "assay",
+    "x": 478.121,
+    "y": -151.042
+   },
+   "assay ship": {
+    "angle": 2.847073,
+    "id": "assay ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "assay",
+    "x": 449.072,
+    "y": -142.608
+   },
+   "command bounded drone pool": {
+    "angle": 3.586403,
+    "id": "command bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "command",
+    "x": -27.081,
+    "y": -7.1
+   },
+   "command natives": {
+    "angle": 0.075145,
+    "id": "command natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "command",
+    "x": 11.966,
+    "y": 0.495
+   },
+   "command ship": {
+    "angle": 3.763776,
+    "id": "command ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "command",
+    "x": -17.877,
+    "y": -7.052
+   },
+   "ebook bounded drone pool": {
+    "angle": 4.503107,
+    "id": "ebook bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "ebook",
+    "x": -37.253,
+    "y": 58.946
+   },
+   "ebook natives": {
+    "angle": 0.991849,
+    "id": "ebook natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "ebook",
+    "x": -24.454,
+    "y": 80.61
+   },
+   "ebook ship": {
+    "angle": 4.68048,
+    "id": "ebook ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "ebook",
+    "x": -31.722,
+    "y": 62.992
+   },
+   "farreach bounded drone pool": {
+    "angle": 5.41981,
+    "id": "farreach bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "farreach",
+    "x": 189.716,
+    "y": -247.582
+   },
+   "farreach natives": {
+    "angle": 1.908553,
+    "id": "farreach natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "farreach",
+    "x": 166.244,
+    "y": -228.814
+   },
+   "farreach ship": {
+    "angle": 5.597184,
+    "id": "farreach ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "farreach",
+    "x": 187.243,
+    "y": -242.706
+   },
+   "hollow bounded drone pool": {
+    "angle": 0.053329,
+    "id": "hollow bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "hollow",
+    "x": -237.227,
+    "y": -231.564
+   },
+   "hollow natives": {
+    "angle": 2.825256,
+    "id": "hollow natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "hollow",
+    "x": -278.589,
+    "y": -230.391
+   },
+   "hollow ship": {
+    "angle": 0.230702,
+    "id": "hollow ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "hollow",
+    "x": -245.767,
+    "y": -229.677
+   },
+   "influencer bounded drone pool": {
+    "angle": 0.970033,
+    "id": "influencer bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "influencer",
+    "x": 263.86,
+    "y": 86.243
+   },
+   "influencer natives": {
+    "angle": 3.74196,
+    "id": "influencer natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "influencer",
+    "x": 237.0,
+    "y": 68.903
+   },
+   "influencer ship": {
+    "angle": 1.147406,
+    "id": "influencer ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "influencer",
+    "x": 255.941,
+    "y": 83.664
+   },
+   "m2m bounded drone pool": {
+    "angle": 1.886737,
+    "id": "m2m bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "m2m",
+    "x": 144.142,
+    "y": -169.487
+   },
+   "m2m natives": {
+    "angle": 4.658664,
+    "id": "m2m natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "m2m",
+    "x": 152.819,
+    "y": -191.76
+   },
+   "m2m ship": {
+    "angle": 2.06411,
+    "id": "m2m ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "m2m",
+    "x": 143.045,
+    "y": -174.513
+   },
+   "market bounded drone pool": {
+    "angle": 2.80344,
+    "id": "market bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "market",
+    "x": 18.689,
+    "y": 182.346
+   },
+   "market natives": {
+    "angle": 5.575367,
+    "id": "market natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "market",
+    "x": 56.107,
+    "y": 172.581
+   },
+   "market ship": {
+    "angle": 2.980813,
+    "id": "market ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "market",
+    "x": 25.274,
+    "y": 178.809
+   },
+   "patternry bounded drone pool": {
+    "angle": 3.720144,
+    "id": "patternry bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "patternry",
+    "x": -564.311,
+    "y": 200.318
+   },
+   "patternry natives": {
+    "angle": 0.208886,
+    "id": "patternry natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "patternry",
+    "x": -527.454,
+    "y": 210.709
+   },
+   "patternry ship": {
+    "angle": 3.897517,
+    "id": "patternry ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "patternry",
+    "x": -555.201,
+    "y": 201.04
+   },
+   "pleasure bounded drone pool": {
+    "angle": 4.636847,
+    "id": "pleasure bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "pleasure",
+    "x": -199.403,
+    "y": -86.804
+   },
+   "pleasure natives": {
+    "angle": 1.12559,
+    "id": "pleasure natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "pleasure",
+    "x": -191.971,
+    "y": -64.394
+   },
+   "pleasure ship": {
+    "angle": 4.814221,
+    "id": "pleasure ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "pleasure",
+    "x": -194.903,
+    "y": -82.388
+   },
+   "printforge bounded drone pool": {
+    "angle": 5.553551,
+    "id": "printforge bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "printforge",
+    "x": -507.826,
+    "y": 230.152
+   },
+   "printforge natives": {
+    "angle": 2.042293,
+    "id": "printforge natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "printforge",
+    "x": -535.64,
+    "y": 247.031
+   },
+   "printforge ship": {
+    "angle": 5.730924,
+    "id": "printforge ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "printforge",
+    "x": -511.46,
+    "y": 234.803
+   },
+   "proving bounded drone pool": {
+    "angle": 0.18707,
+    "id": "proving bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "proving",
+    "x": 506.815,
+    "y": 184.276
+   },
+   "proving natives": {
+    "angle": 2.958997,
+    "id": "proving natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "proving",
+    "x": 465.537,
+    "y": 182.405
+   },
+   "proving ship": {
+    "angle": 0.364443,
+    "id": "proving ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "proving",
+    "x": 497.893,
+    "y": 185.52
+   },
+   "rnd bounded drone pool": {
+    "angle": 1.103773,
+    "id": "rnd bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "rnd",
+    "x": -176.137,
+    "y": 8.343
+   },
+   "rnd natives": {
+    "angle": 3.875701,
+    "id": "rnd natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "rnd",
+    "x": -198.553,
+    "y": -10.812
+   },
+   "rnd ship": {
+    "angle": 1.281146,
+    "id": "rnd ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "rnd",
+    "x": -183.36,
+    "y": 5.206
+   },
+   "social bounded drone pool": {
+    "angle": 2.020477,
+    "id": "social bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "social",
+    "x": 40.858,
+    "y": -24.782
+   },
+   "social natives": {
+    "angle": 4.792404,
+    "id": "social natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "social",
+    "x": 54.857,
+    "y": -46.221
+   },
+   "social ship": {
+    "angle": 2.19785,
+    "id": "social ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "social",
+    "x": 40.989,
+    "y": -29.844
+   },
+   "veil bounded drone pool": {
+    "angle": 2.937181,
+    "id": "veil bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "veil",
+    "x": -14.033,
+    "y": 234.195
+   },
+   "veil natives": {
+    "angle": 5.709108,
+    "id": "veil natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "veil",
+    "x": 25.418,
+    "y": 227.262
+   },
+   "veil ship": {
+    "angle": 3.114554,
+    "id": "veil ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "veil",
+    "x": -6.65,
+    "y": 231.173
+   }
+  },
+  "planets": {
+   "almanac": {
+    "angle": 0.722629,
+    "angularVelocity": 0.0018,
+    "connectionRange": 120.0,
+    "id": "almanac",
+    "phase": 0.11501,
+    "radius": 620.0,
+    "velocity": {
+     "x": -0.738077,
+     "y": 0.460393
+    },
+    "x": 465.043,
+    "y": 225.523
+   },
+   "assay": {
+    "angle": 5.768815,
+    "angularVelocity": 0.0024000000000000002,
+    "connectionRange": 120.0,
+    "id": "assay",
+    "phase": 0.918135,
+    "radius": 540.0,
+    "velocity": {
+     "x": 0.637615,
+     "y": 0.620565
+    },
+    "x": 470.125,
+    "y": -146.12
+   },
+   "command": {
+    "angle": 0.0,
+    "angularVelocity": 0.0,
+    "connectionRange": 120.0,
+    "id": "command",
+    "phase": 0.0,
+    "radius": 0.0,
+    "velocity": {
+     "x": -0.0,
+     "y": 0.0
+    },
+    "x": 0.0,
+    "y": 0.0
+   },
+   "ebook": {
+    "angle": 1.79422,
+    "angularVelocity": 0.0204,
+    "connectionRange": 120.0,
+    "id": "ebook",
+    "phase": 0.285559,
+    "radius": 140.0,
+    "velocity": {
+     "x": -2.785013,
+     "y": -0.348042
+    },
+    "x": -31.02,
+    "y": 75.086
+   },
+   "farreach": {
+    "angle": 5.091444,
+    "angularVelocity": 0.0042,
+    "connectionRange": 120.0,
+    "id": "farreach",
+    "phase": 0.810328,
+    "radius": 460.0,
+    "velocity": {
+     "x": 1.794856,
+     "y": 0.393207
+    },
+    "x": 170.22,
+    "y": -235.041
+   },
+   "hollow": {
+    "angle": 4.148629,
+    "angularVelocity": 0.003,
+    "connectionRange": 120.0,
+    "id": "hollow",
+    "phase": 0.660275,
+    "radius": 500.0,
+    "velocity": {
+     "x": 1.267878,
+     "y": -0.440853
+    },
+    "x": -267.184,
+    "y": -232.444
+   },
+   "influencer": {
+    "angle": 0.491147,
+    "angularVelocity": 0.0126,
+    "connectionRange": 120.0,
+    "id": "influencer",
+    "phase": 0.078168,
+    "radius": 280.0,
+    "velocity": {
+     "x": -1.663937,
+     "y": 1.71103
+    },
+    "x": 246.902,
+    "y": 72.632
+   },
+   "m2m": {
+    "angle": 5.140073,
+    "angularVelocity": 0.0072,
+    "connectionRange": 120.0,
+    "id": "m2m",
+    "phase": 0.818068,
+    "radius": 370.0,
+    "velocity": {
+     "x": 2.42405,
+     "y": 0.607714
+    },
+    "x": 153.463,
+    "y": -185.17
+   },
+   "market": {
+    "angle": 1.425703,
+    "angularVelocity": 0.009600000000000001,
+    "connectionRange": 120.0,
+    "id": "market",
+    "phase": 0.226908,
+    "radius": 325.0,
+    "velocity": {
+     "x": -3.087216,
+     "y": 0.248108
+    },
+    "x": 46.99,
+    "y": 176.872
+   },
+   "patternry": {
+    "angle": 2.526915,
+    "angularVelocity": 0.00162,
+    "connectionRange": 120.0,
+    "id": "patternry",
+    "phase": 0.402171,
+    "radius": 660.0,
+    "velocity": {
+     "x": -0.616603,
+     "y": -0.480421
+    },
+    "x": -539.193,
+    "y": 209.34
+   },
+   "pleasure": {
+    "angle": 3.717147,
+    "angularVelocity": 0.0138,
+    "connectionRange": 120.0,
+    "id": "pleasure",
+    "phase": 0.591602,
+    "radius": 235.0,
+    "velocity": {
+     "x": 1.765164,
+     "y": -1.496287
+    },
+    "x": -197.139,
+    "y": -70.351
+   },
+   "printforge": {
+    "angle": 2.450615,
+    "angularVelocity": 0.00156,
+    "connectionRange": 120.0,
+    "id": "printforge",
+    "phase": 0.390027,
+    "radius": 688.0,
+    "velocity": {
+     "x": -0.683992,
+     "y": -0.454902
+    },
+    "x": -530.189,
+    "y": 241.151
+   },
+   "proving": {
+    "angle": 0.604129,
+    "angularVelocity": 0.0021,
+    "connectionRange": 120.0,
+    "id": "proving",
+    "phase": 0.09615,
+    "radius": 580.0,
+    "velocity": {
+     "x": -0.69188,
+     "y": 0.551326
+    },
+    "x": 477.338,
+    "y": 181.207
+   },
+   "rnd": {
+    "angle": 3.202776,
+    "angularVelocity": 0.0162,
+    "connectionRange": 120.0,
+    "id": "rnd",
+    "phase": 0.509738,
+    "radius": 190.0,
+    "velocity": {
+     "x": 0.188206,
+     "y": -1.689732
+    },
+    "x": -189.644,
+    "y": -6.39
+   },
+   "social": {
+    "angle": 5.354479,
+    "angularVelocity": 0.027,
+    "connectionRange": 120.0,
+    "id": "social",
+    "phase": 0.852192,
+    "radius": 90.0,
+    "velocity": {
+     "x": 1.946055,
+     "y": 0.800391
+    },
+    "x": 53.898,
+    "y": -39.642
+   },
+   "veil": {
+    "angle": 1.534259,
+    "angularVelocity": 0.0054,
+    "connectionRange": 120.0,
+    "id": "veil",
+    "phase": 0.244185,
+    "radius": 420.0,
+    "velocity": {
+     "x": -2.266486,
+     "y": 0.045567
+    },
+    "x": 15.342,
+    "y": 230.846
+   }
+  },
+  "tick": 4605
+ },
+ "stateAtFarthest": {
+  "brush": [
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "almanac",
+     "proving"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 67.968
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "command",
+     "ebook"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 108.647
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "command",
+     "social"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 52.424
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "hollow",
+     "veil"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 56.007
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "influencer",
+     "rnd"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 83.101
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "market",
+     "pleasure"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 79.143
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "patternry",
+     "printforge"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 94.351
+   },
+   {
+    "autoConnect": false,
+    "next": "both planets decide",
+    "pair": [
+     "rnd",
+     "social"
+    ],
+    "state": "BRUSH WINDOW ONLY",
+    "units": 119.828
+   }
+  ],
+  "moons": {
+   "almanac bounded drone pool": {
+    "angle": 2.146699,
+    "id": "almanac bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "almanac",
+    "x": -541.187,
+    "y": 195.367
+   },
+   "almanac natives": {
+    "angle": 5.100997,
+    "id": "almanac natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "almanac",
+    "x": -520.302,
+    "y": 175.42
+   },
+   "almanac ship": {
+    "angle": 2.688813,
+    "id": "almanac ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "almanac",
+    "x": -544.632,
+    "y": 186.821
+   },
+   "assay bounded drone pool": {
+    "angle": 3.063403,
+    "id": "assay bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "assay",
+    "x": -236.025,
+    "y": 275.802
+   },
+   "assay natives": {
+    "angle": 6.017701,
+    "id": "assay natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "assay",
+    "x": -194.537,
+    "y": 272.781
+   },
+   "assay ship": {
+    "angle": 3.605517,
+    "id": "assay ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "assay",
+    "x": -225.792,
+    "y": 269.099
+   },
+   "command bounded drone pool": {
+    "angle": 3.980106,
+    "id": "command bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "command",
+    "x": -20.057,
+    "y": -12.27
+   },
+   "command natives": {
+    "angle": 0.651218,
+    "id": "command natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "command",
+    "x": 9.544,
+    "y": 4.001
+   },
+   "command ship": {
+    "angle": 4.52222,
+    "id": "command ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "command",
+    "x": -4.159,
+    "y": -11.882
+   },
+   "ebook bounded drone pool": {
+    "angle": 4.89681,
+    "id": "ebook bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "ebook",
+    "x": -86.277,
+    "y": -74.366
+   },
+   "ebook natives": {
+    "angle": 1.567922,
+    "id": "ebook natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "ebook",
+    "x": -91.744,
+    "y": -51.546
+   },
+   "ebook ship": {
+    "angle": 5.438924,
+    "id": "ebook ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "ebook",
+    "x": -77.164,
+    "y": -67.191
+   },
+   "farreach bounded drone pool": {
+    "angle": 5.813513,
+    "id": "farreach bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "farreach",
+    "x": -433.248,
+    "y": -7.738
+   },
+   "farreach natives": {
+    "angle": 2.484626,
+    "id": "farreach natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "farreach",
+    "x": -469.502,
+    "y": 3.761
+   },
+   "farreach ship": {
+    "angle": 0.072442,
+    "id": "farreach ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "farreach",
+    "x": -438.058,
+    "y": 0.606
+   },
+   "hollow bounded drone pool": {
+    "angle": 0.447032,
+    "id": "hollow bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "hollow",
+    "x": 313.22,
+    "y": 232.638
+   },
+   "hollow natives": {
+    "angle": 3.401329,
+    "id": "hollow natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "hollow",
+    "x": 274.571,
+    "y": 223.81
+   },
+   "hollow ship": {
+    "angle": 0.989146,
+    "id": "hollow ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "hollow",
+    "x": 298.255,
+    "y": 235.615
+   },
+   "influencer bounded drone pool": {
+    "angle": 1.363736,
+    "id": "influencer bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "influencer",
+    "x": 174.015,
+    "y": 139.411
+   },
+   "influencer natives": {
+    "angle": 4.318033,
+    "id": "influencer natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "influencer",
+    "x": 163.236,
+    "y": 117.17
+   },
+   "influencer ship": {
+    "angle": 1.90585,
+    "id": "influencer ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "influencer",
+    "x": 160.613,
+    "y": 134.69
+   },
+   "m2m bounded drone pool": {
+    "angle": 2.28044,
+    "id": "m2m bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "m2m",
+    "x": 350.45,
+    "y": 13.352
+   },
+   "m2m natives": {
+    "angle": 5.234738,
+    "id": "m2m natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "m2m",
+    "x": 375.984,
+    "y": -4.885
+   },
+   "m2m ship": {
+    "angle": 2.822554,
+    "id": "m2m ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "m2m",
+    "x": 349.107,
+    "y": 4.63
+   },
+   "market bounded drone pool": {
+    "angle": 3.197143,
+    "id": "market bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "market",
+    "x": 77.61,
+    "y": -169.592
+   },
+   "market natives": {
+    "angle": 6.151441,
+    "id": "market natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "market",
+    "x": 119.46,
+    "y": -169.543
+   },
+   "market ship": {
+    "angle": 3.739257,
+    "id": "market ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "market",
+    "x": 89.378,
+    "y": -175.485
+   },
+   "patternry bounded drone pool": {
+    "angle": 4.113847,
+    "id": "patternry bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "patternry",
+    "x": -341.191,
+    "y": -329.792
+   },
+   "patternry natives": {
+    "angle": 0.784959,
+    "id": "patternry natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "patternry",
+    "x": -315.799,
+    "y": -311.495
+   },
+   "patternry ship": {
+    "angle": 4.655961,
+    "id": "patternry ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "patternry",
+    "x": -325.529,
+    "y": -328.241
+   },
+   "pleasure bounded drone pool": {
+    "angle": 5.03055,
+    "id": "pleasure bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "pleasure",
+    "x": 157.149,
+    "y": -116.174
+   },
+   "pleasure natives": {
+    "angle": 1.701663,
+    "id": "pleasure natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "pleasure",
+    "x": 146.198,
+    "y": -93.958
+   },
+   "pleasure ship": {
+    "angle": 5.572665,
+    "id": "pleasure ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "pleasure",
+    "x": 164.44,
+    "y": -108.394
+   },
+   "printforge bounded drone pool": {
+    "angle": 5.947254,
+    "id": "printforge bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "printforge",
+    "x": -389.06,
+    "y": -306.252
+   },
+   "printforge natives": {
+    "angle": 2.618366,
+    "id": "printforge natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "printforge",
+    "x": -427.778,
+    "y": -297.515
+   },
+   "printforge ship": {
+    "angle": 0.206182,
+    "id": "printforge ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "printforge",
+    "x": -395.849,
+    "y": -298.336
+   },
+   "proving bounded drone pool": {
+    "angle": 0.580773,
+    "id": "proving bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "proving",
+    "x": -515.614,
+    "y": 124.487
+   },
+   "proving natives": {
+    "angle": 3.53507,
+    "id": "proving natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "proving",
+    "x": -551.778,
+    "y": 112.904
+   },
+   "proving ship": {
+    "angle": 1.122887,
+    "id": "proving ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "proving",
+    "x": -531.167,
+    "y": 126.34
+   },
+   "rnd bounded drone pool": {
+    "angle": 1.497476,
+    "id": "rnd bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "rnd",
+    "x": 93.151,
+    "y": 108.205
+   },
+   "rnd natives": {
+    "angle": 4.451774,
+    "id": "rnd natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "rnd",
+    "x": 87.861,
+    "y": 85.372
+   },
+   "rnd ship": {
+    "angle": 2.03959,
+    "id": "rnd ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "rnd",
+    "x": 81.013,
+    "y": 102.544
+   },
+   "social bounded drone pool": {
+    "angle": 2.41418,
+    "id": "social bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "social",
+    "x": -43.079,
+    "y": 59.148
+   },
+   "social natives": {
+    "angle": 5.368478,
+    "id": "social natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "social",
+    "x": -13.352,
+    "y": 42.947
+   },
+   "social ship": {
+    "angle": 2.956294,
+    "id": "social ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "social",
+    "x": -42.295,
+    "y": 50.406
+   },
+   "veil bounded drone pool": {
+    "angle": 3.330884,
+    "id": "veil bounded drone pool",
+    "kind": "bounded-drone-pool",
+    "localRadius": 30.0,
+    "planet": "veil",
+    "x": 255.877,
+    "y": 166.399
+   },
+   "veil natives": {
+    "angle": 0.001996,
+    "id": "veil natives",
+    "kind": "natives",
+    "localRadius": 12.0,
+    "planet": "veil",
+    "x": 297.341,
+    "y": 169.517
+   },
+   "veil ship": {
+    "angle": 3.872998,
+    "id": "veil ship",
+    "kind": "ship",
+    "localRadius": 22.0,
+    "planet": "veil",
+    "x": 268.968,
+    "y": 161.422
+   }
+  },
+  "planets": {
+   "almanac": {
+    "angle": 2.580229,
+    "angularVelocity": 0.0018,
+    "connectionRange": 120.0,
+    "id": "almanac",
+    "phase": 0.410656,
+    "radius": 620.0,
+    "velocity": {
+     "x": -0.594092,
+     "y": -0.5196
+    },
+    "x": -524.849,
+    "y": 181.528
+   },
+   "assay": {
+    "angle": 1.962429,
+    "angularVelocity": 0.0024000000000000002,
+    "connectionRange": 120.0,
+    "id": "assay",
+    "phase": 0.31233,
+    "radius": 540.0,
+    "velocity": {
+     "x": -1.197876,
+     "y": -0.272075
+    },
+    "x": -206.117,
+    "y": 274.513
+   },
+   "command": {
+    "angle": 0.0,
+    "angularVelocity": 0.0,
+    "connectionRange": 120.0,
+    "id": "command",
+    "phase": 0.0,
+    "radius": 0.0,
+    "velocity": {
+     "x": -0.0,
+     "y": 0.0
+    },
+    "x": 0.0,
+    "y": 0.0
+   },
+   "ebook": {
+    "angle": 3.997464,
+    "angularVelocity": 0.0204,
+    "connectionRange": 120.0,
+    "id": "ebook",
+    "phase": 0.636216,
+    "radius": 140.0,
+    "velocity": {
+     "x": 2.156688,
+     "y": -1.029754
+    },
+    "x": -91.778,
+    "y": -58.146
+   },
+   "farreach": {
+    "angle": 3.142659,
+    "angularVelocity": 0.0042,
+    "connectionRange": 120.0,
+    "id": "farreach",
+    "phase": 0.50017,
+    "radius": 460.0,
+    "velocity": {
+     "x": 0.00206,
+     "y": -1.062599
+    },
+    "x": -460.0,
+    "y": -0.27
+   },
+   "hollow": {
+    "angle": 0.961444,
+    "angularVelocity": 0.003,
+    "connectionRange": 120.0,
+    "id": "hollow",
+    "phase": 0.153019,
+    "radius": 500.0,
+    "velocity": {
+     "x": -1.230028,
+     "y": 0.472178
+    },
+    "x": 286.168,
+    "y": 225.505
+   },
+   "influencer": {
+    "angle": 0.927976,
+    "angularVelocity": 0.0126,
+    "connectionRange": 120.0,
+    "id": "influencer",
+    "phase": 0.147692,
+    "radius": 280.0,
+    "velocity": {
+     "x": -2.823841,
+     "y": 1.163182
+    },
+    "x": 167.847,
+    "y": 123.263
+   },
+   "m2m": {
+    "angle": 0.004103,
+    "angularVelocity": 0.0072,
+    "connectionRange": 120.0,
+    "id": "m2m",
+    "phase": 0.000653,
+    "radius": 370.0,
+    "velocity": {
+     "x": -0.01093,
+     "y": 1.465188
+    },
+    "x": 369.997,
+    "y": 0.835
+   },
+   "market": {
+    "angle": 5.049718,
+    "angularVelocity": 0.009600000000000001,
+    "connectionRange": 120.0,
+    "id": "market",
+    "phase": 0.803688,
+    "radius": 325.0,
+    "velocity": {
+     "x": 2.944164,
+     "y": 0.56794
+    },
+    "x": 107.564,
+    "y": -168.676
+   },
+   "patternry": {
+    "angle": 4.198755,
+    "angularVelocity": 0.00162,
+    "connectionRange": 120.0,
+    "id": "patternry",
+    "phase": 0.668253,
+    "radius": 660.0,
+    "velocity": {
+     "x": 0.931235,
+     "y": -0.288941
+    },
+    "x": -324.288,
+    "y": -316.16
+   },
+   "pleasure": {
+    "angle": 5.392376,
+    "angularVelocity": 0.0138,
+    "connectionRange": 120.0,
+    "id": "pleasure",
+    "phase": 0.858223,
+    "radius": 235.0,
+    "velocity": {
+     "x": 2.521694,
+     "y": 1.121529
+    },
+    "x": 147.764,
+    "y": -100.502
+   },
+   "printforge": {
+    "angle": 4.060535,
+    "angularVelocity": 0.00156,
+    "connectionRange": 120.0,
+    "id": "printforge",
+    "phase": 0.646254,
+    "radius": 688.0,
+    "velocity": {
+     "x": 0.853215,
+     "y": -0.358115
+    },
+    "x": -417.383,
+    "y": -300.813
+   },
+   "proving": {
+    "angle": 2.771329,
+    "angularVelocity": 0.0021,
+    "connectionRange": 120.0,
+    "id": "proving",
+    "phase": 0.441071,
+    "radius": 580.0,
+    "velocity": {
+     "x": -0.440747,
+     "y": -0.624502
+    },
+    "x": -540.695,
+    "y": 115.434
+   },
+   "rnd": {
+    "angle": 1.07162,
+    "angularVelocity": 0.0162,
+    "connectionRange": 120.0,
+    "id": "rnd",
+    "phase": 0.170554,
+    "radius": 190.0,
+    "velocity": {
+     "x": -2.702414,
+     "y": 0.810395
+    },
+    "x": 90.953,
+    "y": 91.749
+   },
+   "social": {
+    "angle": 1.802553,
+    "angularVelocity": 0.027,
+    "connectionRange": 120.0,
+    "id": "social",
+    "phase": 0.286885,
+    "radius": 90.0,
+    "velocity": {
+     "x": -2.365033,
+     "y": -0.306977
+    },
+    "x": -20.672,
+    "y": 48.177
+   },
+   "veil": {
+    "angle": 0.823873,
+    "angularVelocity": 0.0054,
+    "connectionRange": 120.0,
+    "id": "veil",
+    "phase": 0.131124,
+    "radius": 420.0,
+    "velocity": {
+     "x": -1.66422,
+     "y": 0.847464
+    },
+    "x": 285.341,
+    "y": 169.504
+   }
+  },
+  "tick": 5637
+ },
+ "validation": {
+  "errors": [],
+  "moons": 48,
+  "ok": true,
+  "planets": 16,
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "additionalProperties": false,
+   "properties": {
+    "brushUnits": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "center": {
+     "const": "command"
+    },
+    "detachUnits": {
+     "exclusiveMinimum": 0,
+     "type": "number"
+    },
+    "limits": {
+     "type": "object"
+    },
+    "moons": {
+     "type": "array"
+    },
+    "payloadSchemas": {
+     "type": "object"
+    },
+    "planets": {
+     "maxItems": 16,
+     "minItems": 16,
+     "type": "array"
+    },
+    "schema": {
+     "const": "oc-spatial-routing-config-v1"
+    }
+   },
+   "required": [
+    "schema",
+    "center",
+    "brushUnits",
+    "detachUnits",
+    "payloadSchemas",
+    "planets",
+    "moons",
+    "limits"
+   ],
+   "title": "OC spatial routing config",
+   "type": "object"
+  }
+ }
+}

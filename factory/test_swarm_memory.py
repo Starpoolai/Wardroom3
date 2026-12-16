@@ -57,7 +57,7 @@ ck(not a["visitorOtherPlanetNo"]["ok"] and not a["visitorAfterNo"]["ok"] and not
 ck(not a["selfAuthorizationNo"]["ok"] and not a["dropworldVisitNo"]["ok"],"no self auth sealed")
 c=d["cargoLibrarian"]
 ck(len(c["tenParts"])==10 and len(c["planetBiddingSystems"])==17,"cargo 10 parts 17 bidding")
-ck(d["counts"]["cargo"]==36 and d["counts"]["ships"]==17 and d["counts"]["convoys"]==1 and d["counts"]["qRows"]>4000,"cargo ships convoy Q")
+ck(d["counts"]["cargo"]==68 and d["counts"]["ships"]==17 and d["counts"]["convoys"]==1 and d["counts"]["qRows"]>4000,"cargo ships convoy Q")
 ck(c["realRecordedReroute"]["destination"]=="assay" and c["realRecordedReroute"]["triggers"][0]["trigger"]=="blocked_gate","real blocked reroute")
 ck(c["realRecordedReroute"]["contractNet"]["winner"]["planet"]=="assay" and c["realRecordedReroute"]["qRouting"]["nextHop"],"contract net plus Q")
 ck(c["realRecordedReroute"]["gossip"]["babyContents"]=="none","gossip no baby contents")

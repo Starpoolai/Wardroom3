@@ -62,7 +62,7 @@ def blueprints(fp=None):
   "systems":list(SOURCES),"truthDeleted":0,"sameInterface":"existing Creation Deck"}
  def b(kind,gives,never,creator): return dict(base,kind=kind,gives=gives,never=never,creator=creator)
  return {
- "agent":b("agent",["unique Spark","mini librarian 64/256KiB","planet 10+10 sheets","templates/golden","cargo events","color prediction","nervous bus","gate windows","failure retrieval","rewards/crates","direct individual drones one ability each","filter/cinematic/lore","criteria"],
+ "agent":b("agent",["unique Spark","mini librarian 128/512KiB","planet 10+10 sheets","templates/golden","cargo events","color prediction","nervous bus","gate windows","failure retrieval","rewards/crates","direct individual drones one ability each","filter/cinematic/lore","criteria"],
    ["check own work","baby access without lease","external action"],"owner/Ace/identified upper AI only"),
  "planet":b("planet",["baby librarian scoped","small R&D","native triad seats","factory + mini factory","spaceport/dock/station","ships and native crews","10+10 sheet slots from recorded production","color identity/productivity","cargo/events","nervous","gates","failure retrieval","crates","filter/cinematic/lore"],
    ["invented production","decorative dormant","sealed contents"],"owner/Ace direction"),
@@ -109,7 +109,7 @@ def spawn(kind,name,planet="assay",creator="Ace",domain=None,label="recorded",bp
   "speak":f"{kind} {name}, current blueprint. Librarians, sheets, cargo, color, nervous system, gates, failure retrieval and crates already in."}
  if kind=="agent":
   p=ps["planets"][planet]
-  rec.update({"spark":"unique","miniLibrarian":{"records":64,"bytes":262144,"ownWorkOnly":True},
+  rec.update({"spark":"unique","miniLibrarian":{"records":128,"bytes":524288,"ownWorkOnly":True},
    "cheatSheets":len(p["cheatSheets"]),"schematics":len(p["schematics"]),
    "planetProduces":cur.get("produces"),"color":cur.get("color"),"code":cur.get("code")})
  elif kind=="planet":

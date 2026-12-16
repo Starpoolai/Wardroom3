@@ -3,10 +3,10 @@
  "blueprints": {
   "agent": {
    "creator": "owner/Ace/identified upper AI only",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "unique Spark",
-    "mini librarian 64/256KiB",
+    "mini librarian 128/512KiB",
     "planet 10+10 sheets",
     "templates/golden",
     "cargo events",
@@ -58,7 +58,7 @@
   },
   "drone": {
    "creator": "in-universe allowed",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "fixed orders",
     "color lookup reader",
@@ -110,7 +110,7 @@
   },
   "native": {
    "creator": "planet recorded",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "baby librarian own planet",
     "planet sheets",
@@ -159,7 +159,7 @@
   },
   "planet": {
    "creator": "owner/Ace direction",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "baby librarian scoped",
     "small R&D",
@@ -215,7 +215,7 @@
   },
   "product": {
    "creator": "recorded ticket",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "Idea Packet append-only relay",
     "criteria 458",
@@ -265,7 +265,7 @@
   },
   "ship": {
    "creator": "recorded construction",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "manifest/hash/custody",
     "native crew and equipment",
@@ -325,7 +325,7 @@
    "label": "recorded",
    "planet": "command",
    "speak": "Current agent blueprint. No redraw, no old start.",
-   "text": "Current agent blueprint oc-creation-v2-2026-12-16: unique Spark; mini librarian 64/256KiB; planet 10+10 sheets; templates/golden; cargo events; color prediction; nervous bus; gate windows; failure retrieval; rewards/crates; direct individual drones one ability each; filter/cinematic/lore; criteria"
+   "text": "Current agent blueprint oc-creation-v2-2026-12-16: unique Spark; mini librarian 128/512KiB; planet 10+10 sheets; templates/golden; cargo events; color prediction; nervous bus; gate windows; failure retrieval; rewards/crates; direct individual drones one ability each; filter/cinematic/lore; criteria"
   },
   {
    "kind": "creation-board",
@@ -392,12 +392,12 @@
   "audit receipt"
  ],
  "current": {
-  "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+  "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
   "sources": {
    "capabilityRegistry": {
     "file": "factory/capability_registry.json",
     "gives": "structured capability schemas, intent search, broadcasts, ACKs, sandbox ping, rollback; needed additive pieces only",
-    "sha256": "6b4318e5b883fc9c3f40a5b35b81febe219740e72d7cf3fcdcd20e0e9bc879e3"
+    "sha256": "246cafa4495fe1e2668cdbd08fc0c4eeaeba55ba00ddd133f262828c4469fe2e"
    },
    "cargoEvents": {
     "file": "factory/master_orchestrator.json",
@@ -442,7 +442,7 @@
    "filterCinematicLore": {
     "file": "factory/swarm_24_more.py",
     "gives": "universal filter, Cinematic Display Filter, history/lore recorded only",
-    "sha256": "b781fbd429bfb036618c534a579bb16039cc9abbd94aa41f5abd95c3e9a73fb2"
+    "sha256": "367ae258b165651f01ff80f357bcd01ba39e72719370dd8456d24cd0efc11326"
    },
    "gateWindows": {
     "file": "factory/human_gate_windows.json",
@@ -462,7 +462,7 @@
    "masterAudit": {
     "file": "factory/master_audit.json",
     "gives": "append-only hash-chained Master Audit trail and index, HQ notified, lessons filed, changed fixed new blocked",
-    "sha256": "6b0828982a1a21a461e791511980331e4e7b15c4fc982471504b864f9bfcf24b"
+    "sha256": "6579cc6997db22a94db2df96f597a22cbc79d75ee199ef78630b544d6ee13273"
    },
    "memoryShop": {
     "file": "factory/memory_shop.json",
@@ -472,7 +472,7 @@
    "miniLibrarians": {
     "file": "factory/mini_librarians.json",
     "gives": "main named AI agents only, 64 records / 256 KiB, own work only",
-    "sha256": "52bbbac829d1c756ac3c649257d435f92c9fb21788d7a8092b0592ec6463ed20"
+    "sha256": "928c97f2c8aadd31f3e169347c116e0a371db19417690ecc7ab5eb91cc334ecf"
    },
    "nervousSystem": {
     "file": "factory/async_nervous_system.json",
@@ -492,7 +492,7 @@
    "qualityGate": {
     "file": "factory/quality_gate.json",
     "gives": "VERA Bouncer and MARLO Outway agencies, PASS lock, strike 3, drone instructions, planet visits",
-    "sha256": "b505ac8e33ca73683da3dd29c60c268a15f840d2aab8b7bab8be697c9f33a094"
+    "sha256": "76815d1555a2997955fdad51b0d22c0b46e1223d1421ddb18cafeb91bbb19ff9"
    },
    "rerouting": {
     "file": "factory/rerouting.json",
@@ -552,7 +552,7 @@
    "speak": "Current agent blueprint. No redraw, no old start.",
    "status": "current",
    "system": "creation-board",
-   "text": "Current agent blueprint oc-creation-v2-2026-12-16: unique Spark; mini librarian 64/256KiB; planet 10+10 sheets; templates/golden; cargo events; color prediction; nervous bus; gate windows; failure retrieval; rewards/crates; direct individual drones one ability each; filter/cinematic/lore; criteria",
+   "text": "Current agent blueprint oc-creation-v2-2026-12-16: unique Spark; mini librarian 128/512KiB; planet 10+10 sheets; templates/golden; cargo events; color prediction; nervous bus; gate windows; failure retrieval; rewards/crates; direct individual drones one ability each; filter/cinematic/lore; criteria",
    "visibility": "shared",
    "when": "2026-12-16",
    "who": "Ace"
@@ -653,7 +653,7 @@
  "proof": {
   "agent": {
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -695,7 +695,7 @@
    },
    "gives": [
     "unique Spark",
-    "mini librarian 64/256KiB",
+    "mini librarian 128/512KiB",
     "planet 10+10 sheets",
     "templates/golden",
     "cargo events",
@@ -708,14 +708,14 @@
     "filter/cinematic/lore",
     "criteria"
    ],
-   "id": "CREATE-b4661683d085eb",
+   "id": "CREATE-82313a2c860b9c",
    "kind": "agent",
    "label": "labelled test",
    "lore": "Dec 16, 2026 agent TEST-CURRENT-AGENT spawned from the current Creation Board, not the old system.",
    "miniLibrarian": {
-    "bytes": 262144,
+    "bytes": 524288,
     "ownWorkOnly": true,
-    "records": 64
+    "records": 128
    },
    "name": "TEST-CURRENT-AGENT",
    "never": [
@@ -732,8 +732,8 @@
    "speak": "agent TEST-CURRENT-AGENT, current blueprint. Librarians, sheets, cargo, color, nervous system, gates, failure retrieval and crates already in."
   },
   "autoUpdate": {
-   "afterLabelledChange": "3916de78b0b9b11ea1869348604841389b35aae8192850edcaa7d33e9a43d8b6",
-   "before": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "afterLabelledChange": "8f1ff7db7c797c80a7efa2bd65e02059c3666655fdb4947e84fdd02adbdbce97",
+   "before": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "changed": true,
    "driftAfterChange": {
     "current": false,
@@ -748,7 +748,7 @@
   },
   "drone": {
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -796,7 +796,7 @@
     "failure report up chain",
     "filter/cinematic"
    ],
-   "id": "CREATE-bf6699b6964879",
+   "id": "CREATE-06525591519025",
    "kind": "drone",
    "label": "labelled test",
    "learning": false,
@@ -834,7 +834,7 @@
   },
   "native": {
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -881,7 +881,7 @@
     "failure retrieval",
     "lore"
    ],
-   "id": "CREATE-96596525431639",
+   "id": "CREATE-ba7d754ca55b93",
    "kind": "native",
    "label": "labelled test",
    "lore": "Dec 16, 2026 native TEST-NATIVE spawned from the current Creation Board, not the old system.",
@@ -960,10 +960,10 @@
     ],
     "appendOnly": true,
     "creator": "owner/Ace/identified upper AI only",
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "gives": [
      "unique Spark",
-     "mini librarian 64/256KiB",
+     "mini librarian 128/512KiB",
      "planet 10+10 sheets",
      "templates/golden",
      "cargo events",
@@ -1051,10 +1051,10 @@
    ],
    "appendOnly": true,
    "creator": "owner/Ace/identified upper AI only",
-   "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+   "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
    "gives": [
     "unique Spark",
-    "mini librarian 64/256KiB",
+    "mini librarian 128/512KiB",
     "planet 10+10 sheets",
     "templates/golden",
     "cargo events",
@@ -1115,7 +1115,7 @@
   "planet": {
    "babyLibrarian": "scoped natives/recorded visitors",
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -1169,7 +1169,7 @@
     "crates",
     "filter/cinematic/lore"
    ],
-   "id": "CREATE-b86edb57c8b197",
+   "id": "CREATE-7da72da5d15841",
    "kind": "planet",
    "label": "labelled test",
    "lore": "Dec 16, 2026 planet TEST-CURRENT-PLANET spawned from the current Creation Board, not the old system.",
@@ -1195,7 +1195,7 @@
   "product": {
    "auditCap": 79,
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -1245,7 +1245,7 @@
     "filter/lore"
    ],
    "humanRehearsal": "not_done",
-   "id": "CREATE-41a88d5cb40808",
+   "id": "CREATE-7179a3a138a6ae",
    "kind": "product",
    "label": "labelled test",
    "lore": "Dec 16, 2026 product TEST-PACKET spawned from the current Creation Board, not the old system.",
@@ -1262,7 +1262,7 @@
   },
   "ship": {
    "blueprint": {
-    "fingerprint": "5e42f564e1bae6ea9f80f31482cc79338c63d8d5f15271895b390356c576f976",
+    "fingerprint": "ccc2690f9a39d7cca8378fee7d5546927416952ca61a47747937a83532ae1138",
     "systems": [
      "librarians",
      "miniLibrarians",
@@ -1309,7 +1309,7 @@
     "rewards/crates",
     "cinematic HUD"
    ],
-   "id": "CREATE-24fcc706e75126",
+   "id": "CREATE-8409177f942dc2",
    "kind": "ship",
    "label": "labelled test",
    "lore": "Dec 16, 2026 ship TEST-SKIFF spawned from the current Creation Board, not the old system.",

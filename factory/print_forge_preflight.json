@@ -1,0 +1,168 @@
+{
+ "at": "2026-12-16 12:29 PST",
+ "factory": {
+  "buyerReady": 0,
+  "dollars": 0,
+  "drafts": 68,
+  "humanRehearsal": "not done",
+  "rights": "UNKNOWN",
+  "run": 16,
+  "sales": 0,
+  "scoreCapped": 79
+ },
+ "filterRows": [
+  {
+   "gate": "preflight",
+   "id": "PF-PREFLIGHT-001",
+   "kind": "preflight",
+   "planet": "printforge",
+   "speak": "Print Forge preflight only. No printer, filament or test print.",
+   "status": "PREFLIGHT_ONLY",
+   "system": "print-forge",
+   "text": "Print Forge preflight work order and OpenSCAD blank. Compile, STL, slicer, renders and test print BLOCKED.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "printforge natives"
+  }
+ ],
+ "gates": {
+  "openscadCompileSTL": "BLOCKED tool absent",
+  "printerFilamentTestPrint": "BLOCKED none recorded",
+  "prusaSlicerTimeFilament": "BLOCKED tool absent",
+  "schemaStaticGeometry": "PASS",
+  "trimeshWatertightBounds": "BLOCKED tool absent",
+  "visualFourRenders": "BLOCKED no renders, no vision LLM inside OC"
+ },
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/print_forge_preflight.json",
+   "id": "2026-12-16-print-forge-preflight",
+   "kind": "print-forge",
+   "text": "Dec 16, 2026 recorded: Print Forge got a deterministic work order and parametric OpenSCAD preflight; compile, STL, slicer, renders and test print stayed BLOCKED."
+  }
+ ],
+ "honest": "preflight only; no STL, watertight, G-code, print time, filament, render, printer, test print, buyer-ready or sale",
+ "jobTree": {
+  "cycle": "fixed track, moving planet; backbone connected, tree consent unchanged",
+  "natives": "printforge natives",
+  "planet": "printforge",
+  "rings": [
+   "outer work order",
+   "middle parametric code",
+   "inner VERA static gates",
+   "core recorded truth"
+  ]
+ },
+ "nextProof": "owner-approved tool install or printer profile, then compile and mesh audit",
+ "openscad": "// OC Print Forge preflight, original parametric blank. Units: mm.\nx=60.0; y=20.0; z=8.0; wall=2.4;\nslots=4; slot_w=5.0; $fn=64;\ndifference() {\n  cube([x,y,z]);\n  for(i=[0:slots-1])\n    translate([wall+i*(slot_w+wall), wall, wall])\n      cube([slot_w, y-2*wall, z]);\n}\n",
+ "openscadHash": "05f9e2307ce57c5fe4a7c9f7d9d03198418a438b511dbb8eb03e48881bae736c",
+ "proof": {
+  "badCases": [
+   [
+    "Z=0 bed required"
+   ],
+   [
+    "wall below 1.2mm preflight floor"
+   ],
+   [
+    "maker never checks own work"
+   ],
+   [
+    "Print Forge preflight only"
+   ],
+   [
+    "slots exceed x bounds"
+   ],
+   [
+    "protected design refused"
+   ]
+  ],
+  "repairThreeStrikes": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "exactError": [
+      "Z=0 bed required"
+     ]
+    },
+    {
+     "attempt": 2,
+     "exactError": [
+      "wall below 1.2mm preflight floor"
+     ]
+    },
+    {
+     "attempt": 3,
+     "exactError": [
+      "maker never checks own work"
+     ]
+    }
+   ],
+   "cancelled": false,
+   "fate": "MARLO/human hold",
+   "truthDeleted": 0
+  },
+  "staticPass": true,
+  "vera": "PASS static preflight only, without rewriting"
+ },
+ "redTeam": [
+  "Ace outside orchestrator; zero LLM agents inside OC",
+  "preflight only, no product or sale",
+  "absent tools BLOCKED, never faked",
+  "3 strikes MARLO/human, never cancel/delete",
+  "explicit dimensions, UNKNOWN slicer thresholds",
+  "maker/checker separate, rights UNKNOWN"
+ ],
+ "research": {
+  "checked": "2026-12-16 12:29 PST",
+  "rule": "ingredients only, OC recipe; claims unverified",
+  "sources": [
+   {
+    "date": "2026-11-16",
+    "ingredient": "params first, mm, Z=0, manifold/bbox/overhang gates, visual check",
+    "url": "https://skillmd.com/skills/ksprashu/cad"
+   },
+   {
+    "date": "2026-12-01",
+    "ingredient": "unitless STL footgun, pre-slice manifold auditor, slicer only after pass",
+    "url": "https://framesfield.com/guides/ai-parametric-code-cad-mcp-and-watertight-3d-printing-guide"
+   }
+  ],
+  "timezone": "America/Los_Angeles"
+ },
+ "schema": "oc-print-forge-preflight-v1",
+ "tools": {
+  "openscad": null,
+  "prusaSlicer": null,
+  "trimesh": false
+ },
+ "workOrder": {
+  "bed_z_mm": 0.0,
+  "checker": "VERA Threshold",
+  "dimensions_mm": {
+   "x": 60.0,
+   "y": 20.0,
+   "z": 8.0
+  },
+  "fn": 64,
+  "inputsRule": "dimensions and thresholds are explicit work-order inputs, not market claims",
+  "ip": "original simple geometry; no protected design, logo or character",
+  "maker": "printforge natives",
+  "niche": "internal preflight drill only",
+  "object": "original parametric cable comb blank",
+  "product_id": "PF-PREFLIGHT-001",
+  "rights": "UNKNOWN",
+  "schema": "oc-print-work-order-v1",
+  "slot_width_mm": 5.0,
+  "slots": 4,
+  "status": "PREFLIGHT_ONLY",
+  "thresholds": {
+   "max_filament_g": "UNKNOWN_UNTIL_SLICER",
+   "max_print_hours": "UNKNOWN_UNTIL_SLICER",
+   "supports": "UNKNOWN_UNTIL_SLICER"
+  },
+  "tolerance_mm": 0.3,
+  "wall_thickness_mm": 2.4
+ }
+}

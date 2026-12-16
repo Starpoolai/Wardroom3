@@ -45,6 +45,10 @@ import brain_dock as B
 FAC = B.FAC
 DB, OUT = FAC / "swarm_memory.db", FAC / "swarm_memory.json"
 SHARED = "oc-central-truth"
+# Dec 16 2026 12:59 PM PST promotion: baby planet library 2000 records /
+# 8 MiB -> 4000 records / 16 MiB (200%), enforced in _file below.
+PLANET_MEMORY_CAP = {"records": 4000, "bytes": 16 * 1024 * 1024}
+PLANET_MEMORY_CAP_BEFORE = {"records": 2000, "bytes": 8 * 1024 * 1024}
 MASTER = "hq-master-archive"
 LOGISTICS = ("ATLAS", "Tova Meridian", "ROUTE-1")
 CARGO_TEN_PARTS = ["1 central logistics command ATLAS monitor, Tova planner, ROUTE-1 executor; Cargo Librarian records sight/truth",
@@ -144,13 +148,64 @@ def embed(text, dim=256):
     n = math.sqrt(sum(x * x for x in v)) or 1.0
     return [round(x / n, 6) for x in v]
 def _cos(a, b): return round(sum(x * y for x, y in zip(a, b)), 6)
+_NAMED = None
+def named_agents():
+    """Every recorded named identity in OC, from the records themselves.
+
+    Wiring gap fixed Dec 16 2026: memory used to recognise only the HQ
+    seats and QUILL, so most named agents were refused as UNKNOWN by the
+    very memory system they were supposed to use. Nobody invented, nobody
+    dropped: 58 main named (mini_librarians.json, planets from
+    drone_ability.json, sealed pair from the mini record), VERA/MARLO
+    agencies, 32 Organizers, 4 Creative Math specialty Sparks, resident
+    Thinkers NIXA/BRAM and BABY AI host (index.html). Natives stay unnamed
+    seat IDs; drones never appear here."""
+    global _NAMED
+    if _NAMED is not None: return _NAMED
+    def j(n):
+        f = FAC / n; return json.loads(f.read_text()) if f.exists() else {}
+    out = {}
+    drones = j("drone_ability.json").get("agents", {})
+    mini = j("mini_librarians.json")
+    for name in mini.get("agents", []):
+        sealed = name in mini.get("sealed", [])
+        out[name] = {"name": name, "kind": "main named AI agent",
+          "planet": "dropworld" if sealed else (drones.get(name) or {}).get("planet"),
+          "sealed": sealed, "species": "spark-agents",
+          "source": "factory/mini_librarians.json + drone_ability.json"}
+    for a in j("quality_gate.json").get("agencies", []):
+        out[a["agent"]] = {"name": a["agent"], "kind": "named agency agent",
+          "planet": a.get("planet", "command"), "sealed": False,
+          "species": "spark-agents", "source": "factory/quality_gate.json",
+          "job": a.get("agency"), "character": a.get("character")}
+    for a in j("information_organizers.json").get("species", {}).get("people", []):
+        out[a["name"]] = {"name": a["name"], "kind": "Organizer",
+          "planet": a["planet"], "sealed": False, "species": "species-organizers",
+          "source": "factory/information_organizers.json",
+          "job": a.get("pairRole"), "partner": a.get("partner")}
+    for name, home, job in (("Sable Noise", "veil", "SDE noise-to-form"),
+          ("Tess Curvature", "patternry", "3D mesh and topology"),
+          ("Optima Vale", "command", "constraint think tank"),
+          ("Lux Ray", "influencer", "camera and light")):
+        out[name] = {"name": name, "kind": "Creative Math specialty Spark",
+          "planet": home, "sealed": False, "species": "spark-agents",
+          "source": "factory/creative_math.py SPECIALTY", "job": job}
+    for name, home, job in (("NIXA", "rnd", "Need Thinker, proposals only"),
+          ("BRAM", "command", "Making Thinker, proposals only"),
+          ("BABY AI", "command", "resident host and deterministic calculators")):
+        out[name] = {"name": name, "kind": "resident named identity",
+          "planet": home, "sealed": False, "species": "spark-agents",
+          "source": "index.html THINKERS / Baby AI host", "job": job}
+    _NAMED = out; return out
+
 def species_of(agent):
     for sid, s in SPECIES.items():
         if agent == s["agent"]: return sid
     if agent in ("ATLAS", "Echo", "ROUTE-1", "SEAL-1", "Tova Meridian"): return "hq"
     if re.search(r"-(monitor|planner|executor)$", str(agent)): return "natives"
     if str(agent).startswith("locals:"): return "locals"
-    return None
+    rec = named_agents().get(agent)
+    return rec["species"] if rec and not rec["sealed"] else None
 
 def planet_of(agent):
     m = re.match(r"^(?:locals:)?([a-z0-9]+)(?:-(?:monitor|planner|executor))?$", str(agent))
@@ -176,6 +231,7 @@ class SwarmMemory:
           kind TEXT, topic TEXT, text TEXT, author TEXT, source TEXT,
           visibility TEXT, planet TEXT, embedding TEXT, hash TEXT,
           PRIMARY KEY(id, namespace));
+        CREATE INDEX IF NOT EXISTS memories_namespace ON memories(namespace, hash);
         CREATE TABLE IF NOT EXISTS scratchpad(task_id TEXT PRIMARY KEY, agent TEXT,
           species TEXT, resource TEXT, status TEXT, note TEXT, expires REAL, planet TEXT);
         CREATE TABLE IF NOT EXISTS inbox(id TEXT PRIMARY KEY, agent TEXT, species TEXT,
@@ -213,7 +269,18 @@ class SwarmMemory:
     def close(self): self.db.close()
     def _audit(self, event, detail):
         self.db.execute("INSERT INTO audit(event,detail) VALUES(?,?)", (event, json.dumps(detail, sort_keys=True)))
+    def planet_memory_usage(self, planet):
+        r = self.db.execute("SELECT COUNT(*),COALESCE(SUM(LENGTH(topic)+LENGTH(text)),0) "
+                            "FROM memories WHERE namespace=?", (f"planet:{planet}",)).fetchone()
+        return {"records": r[0], "bytes": r[1], "cap": PLANET_MEMORY_CAP}
     def _file(self, namespace, layer, kind, topic, text, author, source, visibility="species", planet=None):
+        if namespace.startswith("planet:"):
+            u = self.planet_memory_usage(namespace[7:])
+            exists = self.db.execute("SELECT 1 FROM memories WHERE namespace=? AND hash=?",
+                (namespace, B.sha(f"{layer}|{kind}|{topic}|{text}"))).fetchone()
+            if not exists and (u["records"] >= PLANET_MEMORY_CAP["records"] or
+                    u["bytes"] + len(str(topic)) + len(str(text)) > PLANET_MEMORY_CAP["bytes"]):
+                return None  # full baby library: file up to HQ, truth never deleted
         h = B.sha(f"{layer}|{kind}|{topic}|{text}")
         mid = "MEM-" + h[:12]
         self.db.execute("INSERT OR IGNORE INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",

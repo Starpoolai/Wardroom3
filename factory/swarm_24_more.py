@@ -463,6 +463,7 @@ class UniversalFilter:
         rows += load("orchestrator_teacher.json").get("filterRows",[])
         rows += load("resilience_tiers.json").get("filterRows",[])
         rows += load("capability_registry.json").get("filterRows",[])
+        rows += load("cascade_update.json").get("filterRows",[]) if (FAC/"cascade_update.json").exists() else []
         # access first
         out=[]
         for r in rows:
@@ -538,6 +539,8 @@ def history(x,report):
                for h in load("resilience_tiers.json").get("historyEntries",[])]
     events += [(h["id"],h["at"],h["kind"],h["text"],h["evidence"])
                for h in load("capability_registry.json").get("historyEntries",[])]
+    events += [(h["id"],h["at"],h["kind"],h["text"],h["evidence"])
+               for h in (load("cascade_update.json").get("historyEntries",[]) if (FAC/"cascade_update.json").exists() else [])]
     entries=[]
     for id_,at,kind,text,ev in events:
         h=B.sha(stable([id_,at,kind,text,ev]))

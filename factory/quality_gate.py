@@ -62,7 +62,7 @@ SCHEMAS={"verdict":{"status":"PASS|FAIL","reason":"one short sentence","sku":"st
    "evidence":"hashes/links","missingPiece":"str|null","confidence":"1-10",
    "hash":"sha256","checker":BOUNCER,"rewrote":False},
  "agency":{"name":"str","agent":"named Spark agent","desk":"drone communication desk",
-   "miniLibrarian":"64/256KiB","memoryTier":"M0","colorShape":"identity"},
+   "miniLibrarian":"128/512KiB","memoryTier":"M0","colorShape":"identity"},
  "instruction":{"planet":"active planet","packet":"checklist/verdict/missing/state/strikes/suggestion/route",
    "drone":"bounded","lease":"id","checkpoint":"hash/custody/heartbeat"},
  "visit":{"agent":"str","planet":"str","lease":"HQ/ROUTE-1/Heart","returnTicket":True,
@@ -140,7 +140,7 @@ class Gate:
   for a in specs:
    a.update({"spark":"unique, created by Ace at Supreme Grand Architect direction",
     "creation":spawns[a["agent"]],"planet":"command","memoryTier":"M0 64 records / 256 KiB",
-    "miniLibrarian":{"records":64,"bytes":262144,"ownWorkOnly":True},
+    "miniLibrarian":{"records":128,"bytes":524288,"ownWorkOnly":True},
     "cheatSheets":[s["id"] for s in sheets["cheatSheets"]],
     "schematics":[s.get("id",s["focus"]) for s in sheets["schematics"]],
     "libraries":"HQ Main Central + Cargo + own mini; baby only during visit lease",
@@ -149,7 +149,7 @@ class Gate:
    self.db.execute("INSERT OR IGNORE INTO quality_agencies VALUES(?,?)",
     (a["agency"],json.dumps(a,sort_keys=True,default=str)))
    self.db.execute("INSERT OR IGNORE INTO mini_librarians VALUES(?,?,?,?,?,?)",
-    (a["agent"],"command","spark-agents",0,64,262144))
+    (a["agent"],"command","spark-agents",0,128,524288))
    text=a["role"]+" "+a["desk"]; h=sha(text)
    self.db.execute("INSERT OR IGNORE INTO mini_records VALUES(?,?,?,?,?,?,?,?,?,?,?)",
     ("MINI-"+h[:12],a["agent"],"creation","drafting loop exit",text,

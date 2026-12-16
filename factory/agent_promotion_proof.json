@@ -1,0 +1,1804 @@
+{
+ "aceInLoop": false,
+ "at": "2026-12-16",
+ "comparison": {
+  "byTemperatureNew": {
+   "0.0": {
+    "fails": {},
+    "jobs": 2,
+    "junkOrFail": 0,
+    "validNovelPass": 2
+   },
+   "0.8": {
+    "fails": {
+     "AUGER-1": [
+      "schema keys",
+      "label"
+     ]
+    },
+    "jobs": 2,
+    "junkOrFail": 1,
+    "validNovelPass": 1
+   },
+   "1.1": {
+    "fails": {
+     "Nia Compass": [
+      "title already in warehouse"
+     ]
+    },
+    "jobs": 2,
+    "junkOrFail": 1,
+    "validNovelPass": 1
+   }
+  },
+  "honest": "Larger model passed 4 of 6, old 3 of 6 on this small sample; slower and more RAM. Small sample, not a broad quality claim.",
+  "new": {
+   "fail": 2,
+   "groundedIds": 6,
+   "jobs": 6,
+   "novelTitle": 5,
+   "pass": 4,
+   "schemaValid": 5,
+   "seconds": [
+    61.84,
+    41.49,
+    49.07,
+    39.78,
+    42.51,
+    42.94
+   ],
+   "totalSeconds": 277.63
+  },
+  "old": {
+   "fail": 3,
+   "groundedIds": 6,
+   "jobs": 6,
+   "novelTitle": 5,
+   "pass": 3,
+   "schemaValid": 6,
+   "seconds": [
+    27.07,
+    24.4,
+    19.11,
+    30.1,
+    32.2,
+    42.83
+   ],
+   "totalSeconds": 175.71
+  },
+  "sameSixJobs": true,
+  "temperaturesAssignedAcrossJobs": "0.0,0.0,0.8,0.8,1.1,1.1; compute honestly allowed assigned temperatures, not 18 calls"
+ },
+ "createdAgents": [
+  "AUGER-1",
+  "LAYER-1",
+  "MUSE-9",
+  "NOVA-7",
+  "Nia Compass",
+  "ORACLE-X",
+  "QUILL",
+  "SEAM-1",
+  "TESSA Intake",
+  "Tess Curvature"
+ ],
+ "harness": [
+  {
+   "aceInLoop": false,
+   "agent": "QUILL",
+   "attempts": [
+    {
+     "attempt": 1,
+     "fails": [],
+     "raw": "{\"title\":\"Digital Workbook for Accessibility Compliance\",\"ingredient_ids\":[\"OCF-B3814676\", \"MAT-da2d82bfac\"],\"idea\":\"A digital workbook designed to ensure EPUB accessibility standards are met through structured content guidelines\",\"steps\":[\"Create a blank workbook using the Short Guide Workbook (Blank) \\u2014 A Solo Owner Edition\", \"Integrate EPUB Accessibility 1.1 guidelines into the workbook structure\", \"Validate the workbook against accessibility standards using automated tools\"], \"label\":\"DREAM/UNVERIFIED\"}",
+     "seconds": 51.52,
+     "status": "PASS",
+     "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 217,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "total_tokens": 336
+     }
+    }
+   ],
+   "lease": true,
+   "lessonFiled": true,
+   "memoryHits": 5,
+   "order": {
+    "agent": "QUILL",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "OCF-B3814676",
+     "MAT-da2d82bfac"
+    ],
+    "ingredients": [
+     {
+      "id": "OCF-B3814676",
+      "kind": "warehouse-draft",
+      "title": "Short Guide Workbook (Blank) \u2014 A Solo Owner Edition"
+     },
+     {
+      "id": "MAT-da2d82bfac",
+      "kind": "web-reference",
+      "title": "EPUB Accessibility 1.1"
+     }
+    ],
+    "planet": "ebook",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packaged": true,
+   "packet": {
+    "idea": "A digital workbook designed to ensure EPUB accessibility standards are met through structured content guidelines",
+    "ingredient_ids": [
+     "OCF-B3814676",
+     "MAT-da2d82bfac"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Create a blank workbook using the Short Guide Workbook (Blank) \u2014 A Solo Owner Edition",
+     "Integrate EPUB Accessibility 1.1 guidelines into the workbook structure",
+     "Validate the workbook against accessibility standards using automated tools"
+    ],
+    "title": "Digital Workbook for Accessibility Compliance"
+   },
+   "planet": "ebook",
+   "sensedPackets": 3,
+   "shelfSize": 15,
+   "state": "checked sandbox packet",
+   "stoppedAt": "cap 79, rights UNKNOWN, human rehearsal, owner tap; no warehouse, price, publish or sale",
+   "temperature": 0.9,
+   "trace": [
+    {
+     "ack": "aceb9763b4c3af91",
+     "ok": true,
+     "tool": "inbox.read"
+    },
+    {
+     "ack": "1aa0615724799b13",
+     "ok": true,
+     "tool": "ingredients.list"
+    },
+    {
+     "ack": "ab216475d06d92eb",
+     "ok": true,
+     "tool": "job_tree.read"
+    },
+    {
+     "ack": "b66f2c51a002dbd9",
+     "ok": true,
+     "tool": "cycle.read"
+    },
+    {
+     "ack": "d2a9380e00de52aa",
+     "ok": true,
+     "tool": "factory.state"
+    },
+    {
+     "ack": "b88b3e4a0d0205fa",
+     "ok": true,
+     "tool": "registry.search"
+    },
+    {
+     "ack": "44d468fefc4c5942",
+     "ok": true,
+     "tool": "memory.search"
+    },
+    {
+     "ack": "53d696f117fee922",
+     "ok": true,
+     "tool": "drones.direct_fixed"
+    },
+    {
+     "ack": "aa9f6e9e0f194297",
+     "ok": true,
+     "tool": "packaging.packet"
+    },
+    {
+     "ack": "5716c790549c59b9",
+     "ok": true,
+     "tool": "memory.save"
+    }
+   ],
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "aceInLoop": false,
+   "agent": "NOVA-7",
+   "attempts": [
+    {
+     "attempt": 1,
+     "fails": [],
+     "raw": "{\"title\":\"M2M Data Sync with WebSockets\",\"ingredient_ids\":[\"MAT-cf722bae28\", \"CHEAT-3cb415dcd47d58\"],\"idea\":\"Synchronize data between devices using real-time WebSockets and JSON schema validation\",\"steps\":[\"Set up a WebSocket server on m2m domain using OpenAPI specifications\",\"Define JSON schema for data exchange using M2M Exchange cheat sheet\",\"Validate and relay data between connected devices through Webhooks\"],\"label\":\"DREAM/UNVERIFIED\"}",
+     "seconds": 44.8,
+     "status": "PASS",
+     "usage": {
+      "completion_tokens": 118,
+      "prompt_tokens": 236,
+      "prompt_tokens_details": {
+       "cached_tokens": 10
+      },
+      "total_tokens": 354
+     }
+    }
+   ],
+   "lease": true,
+   "lessonFiled": true,
+   "memoryHits": 5,
+   "order": {
+    "agent": "NOVA-7",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "MAT-cf722bae28",
+     "CHEAT-3cb415dcd47d58"
+    ],
+    "ingredients": [
+     {
+      "id": "MAT-cf722bae28",
+      "kind": "web-reference",
+      "title": "OpenAPI, WebSockets, Webhooks & Interoperability"
+     },
+     {
+      "id": "CHEAT-3cb415dcd47d58",
+      "kind": "cheat-sheet",
+      "title": "M2M Exchange cheat sheet 1: JSON schema"
+     }
+    ],
+    "planet": "m2m",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packaged": true,
+   "packet": {
+    "idea": "Synchronize data between devices using real-time WebSockets and JSON schema validation",
+    "ingredient_ids": [
+     "MAT-cf722bae28",
+     "CHEAT-3cb415dcd47d58"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Set up a WebSocket server on m2m domain using OpenAPI specifications",
+     "Define JSON schema for data exchange using M2M Exchange cheat sheet",
+     "Validate and relay data between connected devices through Webhooks"
+    ],
+    "title": "M2M Data Sync with WebSockets"
+   },
+   "planet": "m2m",
+   "sensedPackets": 0,
+   "shelfSize": 15,
+   "state": "checked sandbox packet",
+   "stoppedAt": "cap 79, rights UNKNOWN, human rehearsal, owner tap; no warehouse, price, publish or sale",
+   "temperature": 0.9,
+   "trace": [
+    {
+     "ack": "401d8d7e731425b6",
+     "ok": true,
+     "tool": "inbox.read"
+    },
+    {
+     "ack": "14b44d619319efe2",
+     "ok": true,
+     "tool": "ingredients.list"
+    },
+    {
+     "ack": "0faa8296ecdb3e8f",
+     "ok": true,
+     "tool": "job_tree.read"
+    },
+    {
+     "ack": "eb189f626bcb7deb",
+     "ok": true,
+     "tool": "cycle.read"
+    },
+    {
+     "ack": "f0cc9976aa8aea3a",
+     "ok": true,
+     "tool": "factory.state"
+    },
+    {
+     "ack": "eb9ee2d5347c6092",
+     "ok": true,
+     "tool": "registry.search"
+    },
+    {
+     "ack": "f5658f563cd9e102",
+     "ok": true,
+     "tool": "memory.search"
+    },
+    {
+     "ack": "312ff262642560ea",
+     "ok": true,
+     "tool": "drones.direct_fixed"
+    },
+    {
+     "ack": "d2dfbc2da7c0f8dc",
+     "ok": true,
+     "tool": "packaging.packet"
+    },
+    {
+     "ack": "94cbf0f57c0ab6f7",
+     "ok": true,
+     "tool": "memory.save"
+    }
+   ],
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "aceInLoop": false,
+   "agent": "TESSA Intake",
+   "attempts": [
+    {
+     "attempt": 1,
+     "fails": [],
+     "raw": "{\"title\":\"Command HQ Data Slice with Solo Owner Cards\",\"ingredient_ids\":[\"planet:command\", \"OCF-8B292DA3\"],\"idea\":\"A unique digital packet combining canonical command data with a solo owner handoff card\",\"steps\":[\"Extract a canon slice from Command HQ archives\",\"Generate a solo owner handoff card using the warehouse-draft template\",\"Combine the two into a single, self-contained digital packet\"],\"label\":\"DREAM/UNVERIFIED\"}",
+     "seconds": 40.92,
+     "status": "PASS",
+     "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 204,
+      "prompt_tokens_details": {
+       "cached_tokens": 10
+      },
+      "total_tokens": 304
+     }
+    }
+   ],
+   "lease": true,
+   "lessonFiled": true,
+   "memoryHits": 5,
+   "order": {
+    "agent": "TESSA Intake",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "planet:command",
+     "OCF-8B292DA3"
+    ],
+    "ingredients": [
+     {
+      "id": "planet:command",
+      "kind": "canon",
+      "title": "Command HQ canon slice"
+     },
+     {
+      "id": "OCF-8B292DA3",
+      "kind": "warehouse-draft",
+      "title": "Handoff Cards \u2014 A Solo Owner Edition"
+     }
+    ],
+    "planet": "command",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packaged": true,
+   "packet": {
+    "idea": "A unique digital packet combining canonical command data with a solo owner handoff card",
+    "ingredient_ids": [
+     "planet:command",
+     "OCF-8B292DA3"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Extract a canon slice from Command HQ archives",
+     "Generate a solo owner handoff card using the warehouse-draft template",
+     "Combine the two into a single, self-contained digital packet"
+    ],
+    "title": "Command HQ Data Slice with Solo Owner Cards"
+   },
+   "planet": "command",
+   "sensedPackets": 0,
+   "shelfSize": 16,
+   "state": "checked sandbox packet",
+   "stoppedAt": "cap 79, rights UNKNOWN, human rehearsal, owner tap; no warehouse, price, publish or sale",
+   "temperature": 0.8,
+   "trace": [
+    {
+     "ack": "7911fe9c600734fb",
+     "ok": true,
+     "tool": "inbox.read"
+    },
+    {
+     "ack": "8f0655233f3a0246",
+     "ok": true,
+     "tool": "ingredients.list"
+    },
+    {
+     "ack": "a345b3ad0160bcdc",
+     "ok": true,
+     "tool": "job_tree.read"
+    },
+    {
+     "ack": "da469f5aed24eaaf",
+     "ok": true,
+     "tool": "cycle.read"
+    },
+    {
+     "ack": "d258c09576a7e4d9",
+     "ok": true,
+     "tool": "factory.state"
+    },
+    {
+     "ack": "7e31c09b6b339fdf",
+     "ok": true,
+     "tool": "registry.search"
+    },
+    {
+     "ack": "f0438527e8e41b74",
+     "ok": true,
+     "tool": "memory.search"
+    },
+    {
+     "ack": "eb4d98d5c3a98c64",
+     "ok": true,
+     "tool": "packaging.packet"
+    },
+    {
+     "ack": "c565f40107e45ba6",
+     "ok": true,
+     "tool": "memory.save"
+    }
+   ],
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "aceInLoop": false,
+   "agent": "Tess Curvature",
+   "attempts": [
+    {
+     "attempt": 1,
+     "fails": [],
+     "raw": "{\"title\":\"Patternry Fusion Fabric\",\"ingredient_ids\":[\"RECIPE-remix-patternry\", \"MAT-54f2b13a8d\"],\"idea\":\"A woven fabric created by blending patternry data with schema-aware sewing patterns\",\"steps\":[\"Extract patternry data from orbital fabric archives\",\"Integrate schema-aware sewing patterns into the data stream\",\"Weave the combined data into a new fabric structure\"],\"label\":\"DREAM/UNVERIFIED\"}",
+     "seconds": 43.54,
+     "status": "PASS",
+     "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 216,
+      "prompt_tokens_details": {
+       "cached_tokens": 10
+      },
+      "total_tokens": 314
+     }
+    }
+   ],
+   "lease": true,
+   "lessonFiled": true,
+   "memoryHits": 5,
+   "order": {
+    "agent": "Tess Curvature",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "RECIPE-remix-patternry",
+     "MAT-54f2b13a8d"
+    ],
+    "ingredients": [
+     {
+      "id": "RECIPE-remix-patternry",
+      "kind": "recipe",
+      "title": "patternry product-remix recipe"
+     },
+     {
+      "id": "MAT-54f2b13a8d",
+      "kind": "web-reference",
+      "title": "GarmentWeaver: Schema-Aware Sewing Patterns"
+     }
+    ],
+    "planet": "patternry",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packaged": true,
+   "packet": {
+    "idea": "A woven fabric created by blending patternry data with schema-aware sewing patterns",
+    "ingredient_ids": [
+     "RECIPE-remix-patternry",
+     "MAT-54f2b13a8d"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Extract patternry data from orbital fabric archives",
+     "Integrate schema-aware sewing patterns into the data stream",
+     "Weave the combined data into a new fabric structure"
+    ],
+    "title": "Patternry Fusion Fabric"
+   },
+   "planet": "patternry",
+   "sensedPackets": 0,
+   "shelfSize": 16,
+   "state": "checked sandbox packet",
+   "stoppedAt": "cap 79, rights UNKNOWN, human rehearsal, owner tap; no warehouse, price, publish or sale",
+   "temperature": 0.9,
+   "trace": [
+    {
+     "ack": "c8e8973786d81801",
+     "ok": true,
+     "tool": "inbox.read"
+    },
+    {
+     "ack": "4d7a4d9ef352d5b6",
+     "ok": true,
+     "tool": "ingredients.list"
+    },
+    {
+     "ack": "a178a03d5423af61",
+     "ok": true,
+     "tool": "job_tree.read"
+    },
+    {
+     "ack": "e07476f2542dacbd",
+     "ok": true,
+     "tool": "cycle.read"
+    },
+    {
+     "ack": "69bb4af7a839ebaa",
+     "ok": true,
+     "tool": "factory.state"
+    },
+    {
+     "ack": "464dbe53cf1e50f0",
+     "ok": true,
+     "tool": "registry.search"
+    },
+    {
+     "ack": "a652c37fda7a959e",
+     "ok": true,
+     "tool": "memory.search"
+    },
+    {
+     "ack": "5a8ad9cd9ea9861e",
+     "ok": true,
+     "tool": "packaging.packet"
+    },
+    {
+     "ack": "ad682f9bd184bf51",
+     "ok": true,
+     "tool": "memory.save"
+    }
+   ],
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  }
+ ],
+ "headquartersThree": [
+  {
+   "agent": "ATLAS",
+   "contextSlot": 4096,
+   "ok": true,
+   "seconds": 176.37,
+   "text": "{\n  \"seat\": \"ATLAS\",\n  \"note\": \"The 'Patternry' and 'Print Forge' sectors are blocked due to the need for real measurements, materials, and test prints. The 'Dropworld' sector is operational but sealed, indicating it may require further authorization or review.\",\n  \"blocker\": \"real measurements, materials and a sewn test: Ace/owner packet for Patternry; printer, filament and a test print: Ace/owner packet for Print Forge\",\n  \"label\": \"ADVISORY\"\n}",
+   "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 1629,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    },
+    "total_tokens": 1745
+   }
+  },
+  {
+   "agent": "Tova Meridian",
+   "contextSlot": 4096,
+   "ok": true,
+   "seconds": 174.31,
+   "text": "{\n  \"seat\": \"Tova Meridian\",\n  \"note\": \"The Meridian Table remains operational with 16 runs and 68 warehouse capacity. The Command HQ and Social Media Hub are working on critical topics related to incident management, escalation, and structured data. The market sector is in an internal audit due to external market evidence. The Patternry and Print Forge are blocked due to physical requirements. The Assay and Proving Ground are working on provenance and combinatorial testing. The Dropworld is operational with no real carrier or warehouse. The advisory is focused on the market and the outer sectors.\",\n  \"blocker\": \"external market evidence: Ace brings current sourced research\",\n  \"label\": \"ADVISORY\"\n}",
+   "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 1633,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    },
+    "total_tokens": 1790
+   }
+  },
+  {
+   "agent": "ROUTE-1",
+   "contextSlot": 4096,
+   "ok": true,
+   "seconds": 135.84,
+   "text": "{\n  \"seat\": \"ROUTE-1\",\n  \"note\": \"The Far Reach sector is working on convoy movement planning and facts, with workers NOVA-7 and ROUTE-1. No immediate blockers are present in this sector.\",\n  \"blocker\": \"None\",\n  \"label\": \"ADVISORY\"\n}",
+   "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 1632,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    },
+    "total_tokens": 1704
+   }
+  }
+ ],
+ "heldOutNew": [
+  {
+   "agent": "ORACLE-X",
+   "ok": true,
+   "order": {
+    "agent": "ORACLE-X",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "MAT-41cfc01cd3",
+     "SCHEMATIC-411bc6a86b5121"
+    ],
+    "ingredients": [
+     {
+      "id": "MAT-41cfc01cd3",
+      "kind": "web-reference",
+      "title": "LAIF: Autoresearch for the Rest of Us"
+     },
+     {
+      "id": "SCHEMATIC-411bc6a86b5121",
+      "kind": "schematic",
+      "title": "R&D Laboratory schematic 1: hypothesis"
+     }
+    ],
+    "planet": "rnd",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A digital packet combining an autoresearch tool with a hypothesis-based R&D schematic for planetary experimentation",
+    "ingredient_ids": [
+     "MAT-41cfc01cd3",
+     "SCHEMATIC-411bc6a86b5121"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Integrate LAIF's autoresearch framework into the R&D Laboratory schematic to automate hypothesis testing",
+     "Use the schematic's structured hypothesis framework to guide data-driven research decisions",
+     "Generate a self-sustaining research cycle that leverages both the autoresearch tool and the schematic for continuous planetary experimentation"
+    ],
+    "title": "LAIF: Autoresearch for the rest of us with R&D Laboratory schematic 1: hypothesis"
+   },
+   "planet": "rnd",
+   "raw": "{\"title\":\"LAIF: Autoresearch for the rest of us with R&D Laboratory schematic 1: hypothesis\",\"ingredient_ids\":[\"MAT-41cfc01cd3\",\"SCHEMATIC-411bc6a86b5121\"],\"idea\":\"A digital packet combining an autoresearch tool with a hypothesis-based R&D schematic for planetary experimentation\",\"steps\":[\"Integrate LAIF's autoresearch framework into the R&D Laboratory schematic to automate hypothesis testing\",\"Use the schematic's structured hypothesis framework to guide data-driven research decisions\",\"Generate a self-sustaining research cycle that leverages both the autoresearch tool and the schematic for continuous planetary experimentation\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 61.84,
+   "temperature": 0.0,
+   "usage": {
+    "completion_tokens": 154,
+    "prompt_tokens": 233,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 387
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "SEAM-1",
+   "ok": true,
+   "order": {
+    "agent": "SEAM-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "DRILL-055",
+     "MAT-1357292496"
+    ],
+    "ingredients": [
+     {
+      "id": "DRILL-055",
+      "kind": "drill",
+      "title": "Disk/Storage Full Simulation"
+     },
+     {
+      "id": "MAT-1357292496",
+      "kind": "web-reference",
+      "title": "Ethylene-vinyl acetate"
+     }
+    ],
+    "planet": "patternry",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "Simulate a data overload scenario using stored information and ethylene-vinyl acetate material",
+    "ingredient_ids": [
+     "DRILL-055",
+     "MAT-1357292496"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Initiate DRILL-055 to generate a synthetic data surge",
+     "Apply MAT-1357292496 to create a physical data barrier",
+     "Monitor system responses to the simulated data flood"
+    ],
+    "title": "Data Flood Simulation"
+   },
+   "planet": "patternry",
+   "raw": "{\"title\":\"Data Flood Simulation\",\"ingredient_ids\":[\"DRILL-055\", \"MAT-1357292496\"],\"idea\":\"Simulate a data overload scenario using stored information and ethylene-vinyl acetate material\",\"steps\":[\"Initiate DRILL-055 to generate a synthetic data surge\",\"Apply MAT-1357292496 to create a physical data barrier\",\"Monitor system responses to the simulated data flood\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 41.49,
+   "temperature": 0.0,
+   "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 320
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "MUSE-9",
+   "ok": true,
+   "order": {
+    "agent": "MUSE-9",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "RECIPE-remix-influencer",
+     "MAT-073acafa2e"
+    ],
+    "ingredients": [
+     {
+      "id": "RECIPE-remix-influencer",
+      "kind": "recipe",
+      "title": "influencer product-remix recipe"
+     },
+     {
+      "id": "MAT-073acafa2e",
+      "kind": "web-reference",
+      "title": "Consistent Character AI Video: The Character Lock Method"
+     }
+    ],
+    "planet": "influencer",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A digital packet that blends influencer product-remix with consistent character AI video to create a dynamic, personalized content stream",
+    "ingredient_ids": [
+     "RECIPE-remix-influencer",
+     "MAT-073acafa2e"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Use the influencer product-remix recipe to curate a selection of trending digital assets",
+     "Apply the Consistent Character AI Video: The Character Lock Method to maintain a stable and recognizable visual identity",
+     "Integrate the two elements to create a seamless, high-impact digital content stream"
+    ],
+    "title": "Influencer Product-Remix with Character Lock"
+   },
+   "planet": "influencer",
+   "raw": "{\"title\":\"Influencer Product-Remix with Character Lock\",\"ingredient_ids\":[\"RECIPE-remix-influencer\", \"MAT-073acafa2e\"],\"idea\":\"A digital packet that blends influencer product-remix with consistent character AI video to create a dynamic, personalized content stream\",\"steps\":[\"Use the influencer product-remix recipe to curate a selection of trending digital assets\",\"Apply the Consistent Character AI Video: The Character Lock Method to maintain a stable and recognizable visual identity\",\"Integrate the two elements to create a seamless, high-impact digital content stream\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 49.07,
+   "temperature": 0.8,
+   "usage": {
+    "completion_tokens": 138,
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 351
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "AUGER-1",
+   "ok": true,
+   "order": {
+    "agent": "AUGER-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "SCHEMATIC-df9946c521f167",
+     "RECIPE-remix-almanac"
+    ],
+    "ingredients": [
+     {
+      "id": "SCHEMATIC-df9946c521f167",
+      "kind": "schematic",
+      "title": "The Almanac schematic 1: warehouse count"
+     },
+     {
+      "id": "RECIPE-remix-almanac",
+      "kind": "recipe",
+      "title": "almanac product-remix recipe"
+     }
+    ],
+    "planet": "almanac",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "Combine warehouse count data with almanac product remix to optimize storage and production",
+    "ingredient_ids": [
+     "SCHEMATIC-df9946c521f167",
+     "RECIPE-remix-almanac"
+    ],
+    "steps": [
+     "Analyze warehouse count schematic to identify storage patterns",
+     "Apply almanac product remix recipe to adjust production schedules",
+     "Integrate adjusted production schedules with storage data for efficiency"
+    ],
+    "title": "Almanac Warehouse Count and Product Remix"
+   },
+   "planet": "almanac",
+   "raw": "{\"title\":\"Almanac Warehouse Count and Product Remix\",\"ingredient_ids\":[\"SCHEMATIC-df9946c521f167\", \"RECIPE-remix-almanac\"],\"idea\":\"Combine warehouse count data with almanac product remix to optimize storage and production\",\"steps\":[\"Analyze warehouse count schematic to identify storage patterns\",\"Apply almanac product remix recipe to adjust production schedules\",\"Integrate adjusted production schedules with storage data for efficiency\"]}",
+   "seconds": 39.78,
+   "temperature": 0.8,
+   "usage": {
+    "completion_tokens": 103,
+    "prompt_tokens": 232,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 335
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [
+     "schema keys",
+     "label"
+    ],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "FAIL"
+   }
+  },
+  {
+   "agent": "LAYER-1",
+   "ok": true,
+   "order": {
+    "agent": "LAYER-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "OCF-DB57F7BE",
+     "MAT-73cceb05c5"
+    ],
+    "ingredients": [
+     {
+      "id": "OCF-DB57F7BE",
+      "kind": "warehouse-draft",
+      "title": "Print Forge Preflight Readiness Checklist"
+     },
+     {
+      "id": "MAT-73cceb05c5",
+      "kind": "web-reference",
+      "title": "Fused filament fabrication"
+     }
+    ],
+    "planet": "printforge",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A digital packet that combines the Preflight Readiness Checklist with fused filament fabrication parameters for optimal print outcomes",
+    "ingredient_ids": [
+     "OCF-DB57F7BE",
+     "MAT-73cceb05c5"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Generate a digital packet using the Print Forge Preflight Readiness Checklist",
+     "Map fabrication settings to the checklist items using fused filament fabrication standards",
+     "Validate the integrated packet for consistency and compatibility"
+    ],
+    "title": "Print Forge Preflight Readiness Checklist Integration"
+   },
+   "planet": "printforge",
+   "raw": "{\"title\":\"Print Forge Preflight Readiness Checklist Integration\",\"ingredient_ids\":[\"OCF-DB57F7BE\", \"MAT-73cceb05c5\"],\"idea\":\"A digital packet that combines the Preflight Readiness Checklist with fused filament fabrication parameters for optimal print outcomes\",\"steps\":[\"Generate a digital packet using the Print Forge Preflight Readiness Checklist\",\"Map fabrication settings to the checklist items using fused filament fabrication standards\",\"Validate the integrated packet for consistency and compatibility\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 42.51,
+   "temperature": 1.1,
+   "usage": {
+    "completion_tokens": 112,
+    "prompt_tokens": 210,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 322
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "Nia Compass",
+   "ok": true,
+   "order": {
+    "agent": "Nia Compass",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "OCF-68037CC4",
+     "MAT-d8615bbd9c"
+    ],
+    "ingredients": [
+     {
+      "id": "OCF-68037CC4",
+      "kind": "warehouse-draft",
+      "title": "Error Reproduction Form \u2014 A Solo Owner Edition"
+     },
+     {
+      "id": "MAT-d8615bbd9c",
+      "kind": "web-reference",
+      "title": "Statistical Education Project"
+     }
+    ],
+    "planet": "rnd",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A digital tool for tracking and analyzing errors in real-time data streams using statistical education frameworks",
+    "ingredient_ids": [
+     "OCF-68037CC4",
+     "MAT-d8615bbd9c"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Create a personalized error log for each data entry on planet rnd",
+     "Integrate statistical analysis to identify patterns in error types",
+     "Generate a visual report to help owners debug and improve data integrity"
+    ],
+    "title": "Error Reproduction Form \u2014 A Solo Owner Edition"
+   },
+   "planet": "rnd",
+   "raw": "{\"title\":\"Error Reproduction Form \\u2014 A Solo Owner Edition\",\"ingredient_ids\":[\"OCF-68037CC4\",\"MAT-d8615bbd9c\"],\"idea\":\"A digital tool for tracking and analyzing errors in real-time data streams using statistical education frameworks\",\"steps\":[\"Create a personalized error log for each data entry on planet rnd\",\"Integrate statistical analysis to identify patterns in error types\",\"Generate a visual report to help owners debug and improve data integrity\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 42.94,
+   "temperature": 1.1,
+   "usage": {
+    "completion_tokens": 116,
+    "prompt_tokens": 217,
+    "prompt_tokens_details": {
+     "cached_tokens": 10
+    },
+    "total_tokens": 333
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [
+     "title already in warehouse"
+    ],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": false,
+    "rewrote": false,
+    "status": "FAIL"
+   }
+  }
+ ],
+ "heldOutOld": [
+  {
+   "agent": "ORACLE-X",
+   "ok": true,
+   "order": {
+    "agent": "ORACLE-X",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "MAT-41cfc01cd3",
+     "SCHEMATIC-411bc6a86b5121"
+    ],
+    "ingredients": [
+     {
+      "id": "MAT-41cfc01cd3",
+      "kind": "web-reference",
+      "title": "LAIF: Autoresearch for the Rest of Us"
+     },
+     {
+      "id": "SCHEMATIC-411bc6a86b5121",
+      "kind": "schematic",
+      "title": "R&D Laboratory schematic 1: hypothesis"
+     }
+    ],
+    "planet": "rnd",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A virtual research lab where anyone can access cutting-edge scientific knowledge and tools.",
+    "ingredient_ids": [
+     "MAT-41cfc01cd3",
+     "SCHEMATIC-411bc6a86b5121"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Develop a web-based platform for LAIF that allows users to input their hypotheses and receive real-time feedback from experts.",
+     "Create a detailed R&D Laboratory schematic that outlines the steps and tools needed for conducting research.",
+     "Integrate AI algorithms to analyze user inputs and provide personalized research guidance and resources."
+    ],
+    "title": "LAIF: A Virtual Research Lab for Everyone"
+   },
+   "planet": "rnd",
+   "raw": "{\n  \"title\": \"LAIF: A Virtual Research Lab for Everyone\",\n  \"ingredient_ids\": [\"MAT-41cfc01cd3\", \"SCHEMATIC-411bc6a86b5121\"],\n  \"idea\": \"A virtual research lab where anyone can access cutting-edge scientific knowledge and tools.\",\n  \"steps\": [\n    \"Develop a web-based platform for LAIF that allows users to input their hypotheses and receive real-time feedback from experts.\",\n    \"Create a detailed R&D Laboratory schematic that outlines the steps and tools needed for conducting research.\",\n    \"Integrate AI algorithms to analyze user inputs and provide personalized research guidance and resources.\"\n  ],\n  \"label\": \"DREAM/UNVERIFIED\"\n}",
+   "seconds": 27.07,
+   "temperature": 0.0,
+   "usage": {
+    "completion_tokens": 157,
+    "prompt_tokens": 254,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "total_tokens": 411
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "SEAM-1",
+   "ok": true,
+   "order": {
+    "agent": "SEAM-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "DRILL-055",
+     "MAT-1357292496"
+    ],
+    "ingredients": [
+     {
+      "id": "DRILL-055",
+      "kind": "drill",
+      "title": "Disk/Storage Full Simulation"
+     },
+     {
+      "id": "MAT-1357292496",
+      "kind": "web-reference",
+      "title": "Ethylene-vinyl acetate"
+     }
+    ],
+    "planet": "patternry",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A virtual reality simulation where users can explore the effects of ethylene-vinyl acetate on disk storage capacity",
+    "ingredient_ids": [
+     "DRILL-055",
+     "MAT-1357292496"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Develop a VR environment with a disk storage simulation",
+     "Integrate ethylene-vinyl acetate into the simulation",
+     "Allow users to manipulate and observe the disk storage capacity changes"
+    ],
+    "title": "A virtual reality simulation where users can explore the effects of ethylene-vinyl acetate on disk storage capacity"
+   },
+   "planet": "patternry",
+   "raw": "{\n  \"title\": \"A virtual reality simulation where users can explore the effects of ethylene-vinyl acetate on disk storage capacity\",\n  \"ingredient_ids\": [\"DRILL-055\", \"MAT-1357292496\"],\n  \"idea\": \"A virtual reality simulation where users can explore the effects of ethylene-vinyl acetate on disk storage capacity\",\n  \"steps\": [\"Develop a VR environment with a disk storage simulation\", \"Integrate ethylene-vinyl acetate into the simulation\", \"Allow users to manipulate and observe the disk storage capacity changes\"],\n  \"label\": \"DREAM/UNVERIFIED\"\n}",
+   "seconds": 24.4,
+   "temperature": 0.0,
+   "usage": {
+    "completion_tokens": 140,
+    "prompt_tokens": 229,
+    "prompt_tokens_details": {
+     "cached_tokens": 31
+    },
+    "total_tokens": 369
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [
+     "title"
+    ],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "FAIL"
+   }
+  },
+  {
+   "agent": "MUSE-9",
+   "ok": true,
+   "order": {
+    "agent": "MUSE-9",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "RECIPE-remix-influencer",
+     "MAT-073acafa2e"
+    ],
+    "ingredients": [
+     {
+      "id": "RECIPE-remix-influencer",
+      "kind": "recipe",
+      "title": "influencer product-remix recipe"
+     },
+     {
+      "id": "MAT-073acafa2e",
+      "kind": "web-reference",
+      "title": "Consistent Character AI Video: The Character Lock Method"
+     }
+    ],
+    "planet": "influencer",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A video tutorial on how to create consistent, AI-generated characters for influencers, using a remix recipe.",
+    "ingredient_ids": [
+     "RECIPE-remix-influencer",
+     "MAT-073acafa2e"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Create an influencer product remix recipe.",
+     "Incorporate the Character Lock Method video into the remix.",
+     "Develop a series of tutorials on AI-generated character creation for influencers."
+    ],
+    "title": "Consistent Character AI Video: The Character Lock Method"
+   },
+   "planet": "influencer",
+   "raw": "{\"title\":\"Consistent Character AI Video: The Character Lock Method\",\"ingredient_ids\":[\"RECIPE-remix-influencer\", \"MAT-073acafa2e\"],\"idea\":\"A video tutorial on how to create consistent, AI-generated characters for influencers, using a remix recipe.\",\"steps\":[\"Create an influencer product remix recipe.\",\"Incorporate the Character Lock Method video into the remix.\",\"Develop a series of tutorials on AI-generated character creation for influencers.\"],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 19.11,
+   "temperature": 0.8,
+   "usage": {
+    "completion_tokens": 106,
+    "prompt_tokens": 234,
+    "prompt_tokens_details": {
+     "cached_tokens": 31
+    },
+    "total_tokens": 340
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  },
+  {
+   "agent": "AUGER-1",
+   "ok": true,
+   "order": {
+    "agent": "AUGER-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "SCHEMATIC-df9946c521f167",
+     "RECIPE-remix-almanac"
+    ],
+    "ingredients": [
+     {
+      "id": "SCHEMATIC-df9946c521f167",
+      "kind": "schematic",
+      "title": "The Almanac schematic 1: warehouse count"
+     },
+     {
+      "id": "RECIPE-remix-almanac",
+      "kind": "recipe",
+      "title": "almanac product-remix recipe"
+     }
+    ],
+    "planet": "almanac",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A digital packet idea for an advanced warehouse management system with personalized product recommendations and automated inventory updates.",
+    "ingredient_ids": [
+     "SCHEMATIC-df9946c521f167",
+     "RECIPE-remix-almanac"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [],
+    "title": "Warehouse of the Future"
+   },
+   "planet": "almanac",
+   "raw": "{\"title\":\"Warehouse of the Future\",\"ingredient_ids\":[\"SCHEMATIC-df9946c521f167\", \"RECIPE-remix-almanac\"],\"idea\":\"A digital packet idea for an advanced warehouse management system with personalized product recommendations and automated inventory updates.\",\"steps\":[],\"label\":\"DREAM/UNVERIFIED\"}",
+   "seconds": 30.1,
+   "temperature": 0.8,
+   "usage": {
+    "completion_tokens": 75,
+    "prompt_tokens": 253,
+    "prompt_tokens_details": {
+     "cached_tokens": 31
+    },
+    "total_tokens": 328
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [
+     "three steps"
+    ],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "FAIL"
+   }
+  },
+  {
+   "agent": "LAYER-1",
+   "ok": true,
+   "order": {
+    "agent": "LAYER-1",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "OCF-DB57F7BE",
+     "MAT-73cceb05c5"
+    ],
+    "ingredients": [
+     {
+      "id": "OCF-DB57F7BE",
+      "kind": "warehouse-draft",
+      "title": "Print Forge Preflight Readiness Checklist"
+     },
+     {
+      "id": "MAT-73cceb05c5",
+      "kind": "web-reference",
+      "title": "Fused filament fabrication"
+     }
+    ],
+    "planet": "printforge",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A comprehensive digital packet for a Print Forge Preflight Readiness Checklist using Fused Filament Fabrication.",
+    "ingredient_ids": [
+     "OCF-DB57F7BE",
+     "MAT-73cceb05c5"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Collect all required hardware components and software tools.",
+     "Initiate the Fused Filament Fabrication process to ensure smooth operation.",
+     "Conduct a thorough inspection and validation of the Print Forge Preflight Readiness Checklist."
+    ],
+    "title": "Print Forge Preflight Readiness Checklist"
+   },
+   "planet": "printforge",
+   "raw": "{\n  \"title\": \"Print Forge Preflight Readiness Checklist\",\n  \"ingredient_ids\": [\"OCF-DB57F7BE\", \"MAT-73cceb05c5\"],\n  \"idea\": \"A comprehensive digital packet for a Print Forge Preflight Readiness Checklist using Fused Filament Fabrication.\",\n  \"steps\": [\n    \"Collect all required hardware components and software tools.\",\n    \"Initiate the Fused Filament Fabrication process to ensure smooth operation.\",\n    \"Conduct a thorough inspection and validation of the Print Forge Preflight Readiness Checklist.\"\n  ],\n  \"label\": \"DREAM/UNVERIFIED\"\n}",
+   "seconds": 32.2,
+   "temperature": 1.1,
+   "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 231,
+    "prompt_tokens_details": {
+     "cached_tokens": 31
+    },
+    "total_tokens": 367
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [
+     "title already in warehouse"
+    ],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": false,
+    "rewrote": false,
+    "status": "FAIL"
+   }
+  },
+  {
+   "agent": "Nia Compass",
+   "ok": true,
+   "order": {
+    "agent": "Nia Compass",
+    "constraint": "exactly those two ingredient IDs, own planet domain, three steps, no price, no sale, no rights claim, DREAM/UNVERIFIED",
+    "ingredientIds": [
+     "OCF-68037CC4",
+     "MAT-d8615bbd9c"
+    ],
+    "ingredients": [
+     {
+      "id": "OCF-68037CC4",
+      "kind": "warehouse-draft",
+      "title": "Error Reproduction Form \u2014 A Solo Owner Edition"
+     },
+     {
+      "id": "MAT-d8615bbd9c",
+      "kind": "web-reference",
+      "title": "Statistical Education Project"
+     }
+    ],
+    "planet": "rnd",
+    "schema": {
+     "idea": "one sentence",
+     "ingredient_ids": "exact two IDs",
+     "label": "DREAM/UNVERIFIED",
+     "steps": "three short strings",
+     "title": "str"
+    },
+    "source": "recorded ingredient shelf, factory/ingredient_specs.json"
+   },
+   "packet": {
+    "idea": "A tool for owners to manage error patterns and improve operational efficiency.",
+    "ingredient_ids": [
+     "OCF-68037CC4",
+     "MAT-d8615bbd9c"
+    ],
+    "label": "DREAM/UNVERIFIED",
+    "steps": [
+     "Develop a digital interface for recording and analyzing errors.",
+     "Collaborate with educators to develop statistical algorithms for error prediction.",
+     "Integrate the tool into the system to enhance its usability."
+    ],
+    "title": "The Solo Owner's Error Reproduction Form"
+   },
+   "planet": "rnd",
+   "raw": "```json\n{\n  \"title\": \"The Solo Owner's Error Reproduction Form\",\n  \"ingredient_ids\": [\"OCF-68037CC4\", \"MAT-d8615bbd9c\"],\n  \"idea\": \"A tool for owners to manage error patterns and improve operational efficiency.\",\n  \"steps\": [\n    \"Develop a digital interface for recording and analyzing errors.\",\n    \"Collaborate with educators to develop statistical algorithms for error prediction.\",\n    \"Integrate the tool into the system to enhance its usability.\"\n  ],\n  \"label\": \"DREAM/UNVERIFIED\"\n}\n```",
+   "seconds": 42.83,
+   "temperature": 1.1,
+   "usage": {
+    "completion_tokens": 128,
+    "prompt_tokens": 238,
+    "prompt_tokens_details": {
+     "cached_tokens": 31
+    },
+    "total_tokens": 366
+   },
+   "verdict": {
+    "checker": "VERA Threshold",
+    "fails": [],
+    "gate": "PASS is a sandbox packet only; cap 79, rights UNKNOWN, human rehearsal not done, no warehouse, no sale",
+    "groundedIds": true,
+    "novelTitle": true,
+    "rewrote": false,
+    "status": "PASS"
+   }
+  }
+ ],
+ "how": "Orders chosen deterministically from recorded ingredient shelves; local model created strict JSON; deterministic VERA-style checker graded; Ace wrote no runtime steps, words or filter decisions in the proof run.",
+ "modelNew": {
+  "contextSlot": 4096,
+  "model": "Qwen3-4B Q4_K_M",
+  "paramsB": 4.0,
+  "peakRssKB": 4169212,
+  "speedNote": "about 3.9 generation tokens/sec measured in server log for agent packets; shared 1.5 CPU machine"
+ },
+ "modelOld": {
+  "contextSlot": 2048,
+  "model": "Qwen2.5-1.5B q4_k_m",
+  "paramsB": 1.54,
+  "peakRssKB": 1922336
+ },
+ "planetMemory": {
+  "dropworld": "sealed, none",
+  "how": "isolated temporary SQLite database, 4000 probe records per active planet, retrieval through search_memory, over-cap refused, temporary file removed; OC truth polluted 0, truth deleted 0",
+  "planets": {
+   "almanac": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 181780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "assay": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 173780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "command": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 181780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "ebook": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 173780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "farreach": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 185780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "hollow": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 177780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "influencer": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 193780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "m2m": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 165780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "market": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 177780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "patternry": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 189780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "pleasure": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 185780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "printforge": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 193780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "proving": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 181780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "rnd": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 165780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "social": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 177780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   },
+   "veil": {
+    "overCapRefused": true,
+    "retrieved": true,
+    "usage": {
+     "bytes": 169780,
+     "cap": {
+      "bytes": 16777216,
+      "records": 4000
+     },
+     "records": 4000
+    }
+   }
+  },
+  "seconds": 272.4
+ },
+ "queue": [
+  "AEO-1",
+  "ANAIS Seals",
+  "ATLAS",
+  "AURA",
+  "Aya Archive",
+  "BABY AI",
+  "BEAT-1",
+  "BRAM",
+  "BRAMME Drills",
+  "BRIO Bundle",
+  "Bran Garden",
+  "Bran Ledger",
+  "CAS Preflight",
+  "CATCH-1",
+  "CATO Routes",
+  "CIPHER-X",
+  "Cleo Archive",
+  "DEAL-1",
+  "Echo",
+  "FEN Chapters",
+  "FORGE-1",
+  "Fenn Route",
+  "GIDEON Proof",
+  "GUARD-1",
+  "Gaia Tide",
+  "HILDE Layers",
+  "Hollis Hollow",
+  "ISLA Cargo",
+  "Iceman",
+  "Ilsa Route",
+  "Ivo Route",
+  "JUNO Decks",
+  "Juno Cargo",
+  "KEY-1",
+  "KEY-2",
+  "KIKO Frames",
+  "Kito Forge",
+  "LEDGER",
+  "LEDGER-2",
+  "LEDGER-3",
+  "LOTTA Fails",
+  "LUMA Queue",
+  "Lux Ray",
+  "MABEL Evidence",
+  "MARLO Outway",
+  "MIDAS",
+  "MIRTA Seams",
+  "MOSS Depth",
+  "Mira Summit",
+  "NIXA",
+  "NIXO Schema",
+  "NOOR Rollup",
+  "Nia Meadow",
+  "ODETTE Margin",
+  "ORLA Symbols",
+  "OTTO Measures",
+  "Optima Vale",
+  "PACK-1",
+  "PACK-2",
+  "PETRA Hash",
+  "PIA Bundle",
+  "Pema Archive",
+  "RADAR-1",
+  "ROUTE-1",
+  "ROUTE-2",
+  "ROWAN Routes",
+  "RUE Finds",
+  "Rook Willow",
+  "SABLE Sieve",
+  "SCRIBE-1",
+  "SEAL-1",
+  "SHIP-1",
+  "SHIP-2",
+  "SILAS Counts",
+  "SMITH-1",
+  "SOLA Load",
+  "STAGE-1",
+  "Sable Noise",
+  "Sable Route",
+  "TARA Topics",
+  "Tamsin Ledger",
+  "Tova Meridian",
+  "VANTA",
+  "VEDA Sheets",
+  "VERA Threshold",
+  "WEAVE-1",
+  "WREN Rest"
+ ],
+ "queueRule": "remaining active named agents recorded queue, rotation few awake, not claimed created",
+ "summary": {
+  "aceInLoop": false,
+  "agentsCreated": 10,
+  "harnessAgents": 4,
+  "harnessPass": 4,
+  "heldOutNewPass": 4,
+  "heldOutOldPass": 3,
+  "hqThreeRan": 3,
+  "modelRan": true,
+  "planetMemoryPlanets": 16,
+  "warehouseInflated": 0
+ }
+}

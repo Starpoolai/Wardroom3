@@ -1,0 +1,258 @@
+{
+ "aceInLoop": false,
+ "at": "2026-12-16",
+ "capabilitiesRemoved": 0,
+ "deadManDrill": {
+  "action": "lease expired, last unacknowledged task re-queued, agent stood down on record; no container restart, cargo preserved",
+  "fired": true,
+  "label": "LABELLED DRILL",
+  "switch": "dead-man: lease heartbeat missed 3 ticks"
+ },
+ "diagnosticRules": [
+  "handoff loop >3 exchanges no new piece",
+  "stalled/zombie lease",
+  "context bloat >85% librarian compression link+hash",
+  "schema drift quarantine VERA",
+  "dead-man switch"
+ ],
+ "droneTelemetry": "emitted by pool/controller/lease, not drone minds; regular drones no brain",
+ "echoInspector": {
+  "resolved": "maker rebuilds bounded packet with exact schema; VERA rechecks; rights UNKNOWN",
+  "source": "deterministic recorded answer",
+  "who": "Echo, read-only, advises never commands",
+  "whoIsDroppingTasks": "UNKNOWN beyond recorded case; no invented blame",
+  "whyDidThisTraceStall": "why did AUGER-1 packet fail ['schema keys', 'label'] \u2014 packet broke recorded schema/label gate; checker right"
+ },
+ "events": [
+  {
+   "agent": "ATLAS",
+   "color": "green",
+   "kind": "hq_order",
+   "memory": "recorded caps",
+   "parent_span_id": null,
+   "role": "command",
+   "snapshot": {
+    "decisionSummary": "{'assigned': ['QUILL', 'NOVA-7'], 'from': 'Headquarters (ATLAS, Tova Meridian, ROUTE-1 routine order)', 'owner': 'Supreme Grand Architect commands big things', 'recordedTruth': 'agent_promotion_proof.json', 'what': 'one bounded checked pack",
+    "inputHash": "be07f1a45f5b",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-575cdffdc3f5",
+   "status": "WORKING",
+   "tick": 1,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "QUILL",
+   "color": "green",
+   "kind": "handoff",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-575cdffdc3f5",
+   "role": "words",
+   "snapshot": {
+    "decisionSummary": "{'added': 'Digital Workbook for Accessibility Compliance', 'grabbedBy': 'QUILL', 'passedTo': 'NOVA-7', 'piece': 'words', 'proofId': 'agent_promotion_proof.json:815d90c847af'}",
+    "inputHash": "c21d6032bcaf",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-9b6bcfe13343",
+   "status": "WORKING",
+   "tick": 2,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "NOVA-7",
+   "color": "green",
+   "kind": "handoff",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-9b6bcfe13343",
+   "role": "data sync",
+   "snapshot": {
+    "decisionSummary": "{'added': 'M2M Data Sync with WebSockets', 'grabbedBy': 'NOVA-7', 'passedTo': 'Tess Curvature', 'piece': 'data sync', 'proofId': 'agent_promotion_proof.json:25963f7f4fac'}",
+    "inputHash": "d7cffc438d6b",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-b0599247e872",
+   "status": "WORKING",
+   "tick": 3,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "Tess Curvature",
+   "color": "green",
+   "kind": "handoff",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-b0599247e872",
+   "role": "math/topology",
+   "snapshot": {
+    "decisionSummary": "{'added': 'Patternry Fusion Fabric', 'calledHow': 'fireman case: capability knowledge only, zero personal relationship before', 'grabbedBy': 'Tess Curvature', 'passedTo': 'VERA Threshold', 'piece': 'math/topology', 'proofId': 'agent_promoti",
+    "inputHash": "238f86285a82",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-287b819f449e",
+   "status": "WORKING",
+   "tick": 4,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "VERA Threshold",
+   "color": "green",
+   "kind": "check",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-287b819f449e",
+   "role": "checker",
+   "snapshot": {
+    "decisionSummary": "PASS packets, gates stop",
+    "inputHash": "48ef62ac19e9",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-64be6967ab38",
+   "status": "IDLE",
+   "tick": 5,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "AUGER-1",
+   "color": "yellow",
+   "kind": "loop",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-64be6967ab38",
+   "role": "maker",
+   "snapshot": {
+    "decisionSummary": "{'exchanges': 4, 'lastExchanges': ['maker resubmits same packet', 'checker same fails', 'maker resubmits', 'checker same fails'], 'question': \"why did AUGER-1 packet fail ['schema keys', 'label']\", 'trigger': 'same task exchanged more than ",
+    "inputHash": "93bd456f88e0",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-fb147e193e8c",
+   "status": "BLOCKED",
+   "tick": 6,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "ATLAS",
+   "color": "yellow",
+   "kind": "hq_halt",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-fb147e193e8c",
+   "role": "command",
+   "snapshot": {
+    "decisionSummary": "Headquarters noticed, halted this trace only, ordered stop until judge sent; cargo preserved, other work flows, no token burn",
+    "inputHash": "2b01d7907ccd",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-6a6b81304577",
+   "status": "BLOCKED",
+   "tick": 7,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "VEDA Sheets",
+   "color": "green",
+   "kind": "judge_travel",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-6a6b81304577",
+   "role": "rotating judge",
+   "snapshot": {
+    "decisionSummary": "{'context': 'original HQ order + last exchanges + failure reason + recorded truth/pieces/identities', 'duty': 'rotating, no fixated judge, least tied neutral, no exact hard line', 'rotation': {'last': 'none recorded', 'next': 'least tied el",
+    "inputHash": "16f1f2fb78e1",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-4eb005205c07",
+   "status": "WORKING",
+   "tick": 8,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  },
+  {
+   "agent": "VEDA Sheets",
+   "color": "green",
+   "kind": "judgment",
+   "memory": "recorded caps",
+   "parent_span_id": "SPAN-4eb005205c07",
+   "role": "judge",
+   "snapshot": {
+    "decisionSummary": "{'binding': 'OC routine only; never gates, rights, price, publish, buyer-ready, owner', 'directive': 'maker rebuilds bounded packet with exact schema; VERA rechecks; rights UNKNOWN', 'lock': 'debate locked on this version; new recorded evid",
+    "inputHash": "f6ca2964c0a5",
+    "outputSchema": "strict JSON packet"
+   },
+   "span_id": "SPAN-15f4708b1180",
+   "status": "IDLE",
+   "tick": 9,
+   "timestamp": "2026-12-16",
+   "tokenComputeBurn": "recorded proof seconds or UNKNOWN",
+   "trace_id": "TRACE-PUZZLE-001"
+  }
+ ],
+ "factory": {
+  "buyerReady": 0,
+  "drafts": 68,
+  "rights": "UNKNOWN",
+  "run": 16,
+  "sales": 0,
+  "scoreCapped": 79
+ },
+ "familyTree": "parent_span_id chain reconstructs HQ order -> pieces -> check -> loop -> halt -> judge -> judgment",
+ "honest": "local only; static GitHub Pages limits; not live, not phone-verified, not always-on; 0 buyer-ready, 0 sales",
+ "pulse": "only core HQ system-wide heartbeat; localized diagnostic pulses; tick/cycle bounded",
+ "refused": [
+  "Redis/Kafka/ClickHouse/Timescale/Elasticsearch/Grafana/React/WebSockets/containers claimed",
+  "kill the trace",
+  "restart worker container",
+  "paid model fallback",
+  "invented chain of thought"
+ ],
+ "schema": "oc-observability-v1",
+ "store": "local SQLite/JSON recorded store; server seams PARTIAL/BLOCKED",
+ "surfaces": "color green/yellow/red speakable/tappable in existing feed/filter/dashboard records; interface otherwise same",
+ "truthDeleted": 0,
+ "vitals": {
+  "ATLAS": {
+   "color": "yellow",
+   "status": "BLOCKED",
+   "task": "command"
+  },
+  "AUGER-1": {
+   "color": "yellow",
+   "status": "BLOCKED",
+   "task": "maker"
+  },
+  "NOVA-7": {
+   "color": "green",
+   "status": "WORKING",
+   "task": "data sync"
+  },
+  "QUILL": {
+   "color": "green",
+   "status": "WORKING",
+   "task": "words"
+  },
+  "Tess Curvature": {
+   "color": "green",
+   "status": "WORKING",
+   "task": "math/topology"
+  },
+  "VEDA Sheets": {
+   "color": "green",
+   "status": "IDLE",
+   "task": "judge"
+  },
+  "VERA Threshold": {
+   "color": "green",
+   "status": "IDLE",
+   "task": "checker"
+  }
+ }
+}

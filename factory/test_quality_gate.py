@@ -7,7 +7,7 @@ def t(n,x): c.append((n,bool(x)))
 t("counts",d["counts"]=={"GOT_LOCAL":9,"PARTIAL":3,"BLOCKED":3})
 t("agencies",[a["agent"] for a in d["agencies"]]==["VERA Threshold","MARLO Outway"]
   and all(a["creation"]["ok"] and a["creation"]["currentAtSpawn"] for a in d["agencies"]))
-t("mini sheets",all(a["miniLibrarian"]["records"]==64 and len(a["cheatSheets"])==10
+t("mini sheets",all(a["miniLibrarian"]["records"]==128 and len(a["cheatSheets"])==10
   and len(a["schematics"])==10 for a in d["agencies"]))
 t("pass lock",p["pass"]["status"]=="PASS" and p["pass"]["state"]=="READY_FOR_NEXT_PATH"
   and not p["pass"]["rewrote"] and p["pass"]["skipFurtherDrafting"])

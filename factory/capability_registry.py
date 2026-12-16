@@ -238,6 +238,57 @@ def inventory():
  out.append(entry("oc.pdf_xlsx_packaging","PDF and XLSX factory packaging","system","PARTIAL",
   "partial seam only; stdlib factory delivers MD/CSV/HTML/JSON/ZIP, CSV formulas saved as a workbook after opening",
   "factory/production_manifest.py",tags=("pdf","xlsx","seam")))
+ out.append(entry("oc.job_trees","Small planet job trees in rotating OC","system","GOT_LOCAL",
+  "temporary bounded trees on home planets; rings are task state, cluster lateral lanes, gravity proof, 3 laps to MARLO hold, actual orbit brush windows, both-planet consent, healthy detach and return, fixed tracks with moving planets, cycle-priced persistent store-and-forward backbone that distance never breaks, modular spatial config, bounded moons, comet job packets, finite dry-run telemetry, lanes dissolve and recipe stays",
+  "factory/job_trees.py",inputs=io(manifest="object",ingredientIds="array"),outputs=io(evidenceCrown="object",shapeHash="string"),
+  tags=("job-tree","orbital","rings","rerouting")))
+ out.append(entry("oc.native_job_tree_mind","Native job-tree processing mind","system","GOT_LOCAL",
+  "deterministic natives read roots and taint, choose ready branches, name blockers, count laps, use cluster lanes and recall shapes; all prior native capabilities preserved, no LLM per native",
+  "factory/job_trees.py",inputs=io(planet="string",tree="object"),outputs=io(ready="array",blockers="object"),
+  tags=("natives","job-tree","planet","libraries")))
+ out.append(entry("oc.ingredient_specs","Detailed planet ingredient specs","system","GOT_LOCAL",
+  "248 ingredients, minimum 15 per active planet, source taint construct assembly filing packaging handoff; Dropworld none",
+  "factory/ingredient_specs.py",inputs=io(planet="string"),outputs=io(ingredients="array"),tags=("material","ingredients","specs")))
+ out.append(entry("oc.gated_validation","Gated validation five planets","system","GOT_LOCAL",
+  "schema grounding factual sandbox preflight on market rnd m2m proving assay; eleven rerouting room; hard sale gates universal",
+  "factory/gated_validation.py",inputs=io(job="object"),outputs=io(gates="object"),tags=("gates","validation","rerouting")))
+ out.append(entry("oc.spatial_routing","Spatial routing and cycle backbone data","system","GOT_LOCAL",
+  "fixed tracks moving planets, brush consent, bounded moons, comet job packets, finite dry-run; no server or auto-connect",
+  "factory/spatial_routing.py",inputs=io(tick="integer"),outputs=io(state="object"),tags=("spatial","orbital","routing")))
+ out.append(entry("oc.cascade_update","Cascade update index and contradiction stop","system","GOT_LOCAL",
+  "every addition updates index lore agents feed filter Bible libraries audit registry tests docs; crush remove contradict holds for owner",
+  "factory/cascade_update.py",inputs=io(addition="object"),outputs=io(cascade="object"),tags=("cascade","index","lore","filter")))
+ out.append(entry("oc.print_forge_preflight","Print Forge preflight work orders","system","PARTIAL",
+  "deterministic JSON work order, parametric OpenSCAD, static gates, native job tree; compile STL slicer renders printer test print BLOCKED",
+  "factory/print_forge_preflight.py",inputs=io(workOrder="object"),outputs=io(preflight="object"),tags=("printforge","openscad","preflight")))
+ out.append(entry("oc.orbital_cycle_learning","Cycle-aware orbital learning and prediction","system","GOT_LOCAL",
+  "orbit circle cycle as first-class math: phase period recurrence relative phase synodic period; bounded programs orbit planets; deterministic ridge learning vs no-cycle baseline, analytic prior separate; both planets decide, interface unchanged",
+  "factory/orbital_cycle_learning.py",inputs=io(tick="integer",pair="array"),outputs=io(cycle="object",prediction="object"),
+  tags=("orbital","cycle","learning","prediction","natives")))
+ out.append(entry("oc.echo_hq_contact","Echo and Command HQ read-only key questions","system","GOT_LOCAL",
+  "named question packets to Ace Echo and Command HQ, deterministic answers from recorded files with sources ACK hash; commands gated or refused, UNKNOWN never invented, zero LLM agents",
+  "factory/echo_hq_contact.py",inputs=io(question="object"),outputs=io(response="object"),
+  tags=("echo","hq","contact","questions","audit")))
+ out.append(entry("oc.super_seed_operator","Super Seed Shell operator screen","system","GOT_LOCAL",
+  "special option dashboard in the Shell: placed in the world, cycle and bottleneck, who is here, Echo HQ questions, give knowledge simulation Orbitals or recorded files with receipts, existing Shell abilities, bugs fixed; phone test owed",
+  "factory/super_seed_operator.py",inputs=io(option="object"),outputs=io(receipt="object"),
+  tags=("shell","operator","dashboard","orbitals","gifts")))
+ out.append(entry("oc.agent_promotion","Agent promotion, larger shared model and creative aspects","system","PARTIAL",
+  "99 named identities reconciled, 97 active, 2 sealed; one shared local Qwen3-4B Q4_K_M Apache-2.0 model through the dock, Dreamer facet each, doubled mini and planet memory caps enforced, typed tools into existing systems, agent loop with Ace out of the loop; local process only, GitHub Pages has no model, not always-on or phone-verified",
+  "factory/agent_promotion.py",inputs=io(order="object"),outputs=io(packet="object"),
+  tags=("agents","model","creative","memory","harness")))
+ out.append(entry("oc.native_worker_upgrade","Natives and workers upgrade","system","PARTIAL",
+  "Native triads keep deterministic job-tree minds; exact-ID material reaching, summary cards, Planner model turn only when earned, Organizer ambiguity only, librarian recall, crews hands not heads, Hearts cycle readiness, regular drones no brain. Unseen-job proof fewer moves and laps, VERA checked, lesson reused. Local only.",
+  "factory/native_worker_upgrade.py",inputs=io(order="object"),outputs=io(record="object"),
+  tags=("oc","native_worker_upgrade")))
+ out.append(entry("oc.system_integration","Full system update integration, puzzle, friendship and judgment","system","PARTIAL",
+  "Capability broadcast ACK rollback, recorded chat feed worries, common interest good news, assigned puzzle joint work with identification, fireman capability knowledge, friendship meter filing, HQ halt rotating judge dispute records, doom auditor Iceman drones proving, bad behavior slower for a period, Universe Bible new chapter not finished. Local only, not phone-verified.",
+  "factory/system_integration.py",inputs=io(order="object"),outputs=io(record="object"),
+  tags=("oc","system_integration")))
+ out.append(entry("oc.observability","Central observability traces vitals and Echo inspector","system","PARTIAL",
+  "Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.",
+  "factory/observability.py",inputs=io(order="object"),outputs=io(record="object"),
+  tags=("oc","observability")))
  out.append(entry("oc.capability_registry","Capability registry and broadcasts","system","GOT_LOCAL",
   "structured schemas, intent search, targeted and global broadcasts, ACKs, sandbox ping, rollback",
   "factory/capability_registry.py",inputs=io(query="string"),outputs=io(results="array")))

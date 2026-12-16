@@ -48,6 +48,21 @@ def build(write=True):
       f"capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, "
       f"0 shipped, 0 sales, $0. Motion is never production proof.\n")
 
+    A("**This Universe Bible is not finished yet.** It is a living record; "
+      "more chapters are coming, open slots and UNKNOWNs remain, generated "
+      "from recorded truth and updated as Orbital Command proves more.\n")
+    _si=j("system_integration.json")
+    if _si:
+        _ch=_si.get("bibleChapter",{})
+        A("## New chapter. "+str(_ch.get("title","Dec 16, 2026"))+"\n")
+        A(str(_ch.get("notFinished",""))+"\n")
+        A("HQ three biggest central processing. Puzzle work, friendship filing, "
+          "rotating judge duty and dispute records from recorded proof only. "
+          +str(_ch.get("nativesWorkers",""))+"\n")
+        for _n,_c in sorted(_ch.get("characters",{}).items()):
+            A(f"- {_n}: {_c.get('changed')}. Created: {', '.join(x for x in _c.get('created',[]) if x) or 'none yet, queued'}. Identity kept {_c.get('identityKept')}.")
+        A(str(_ch.get("badBehavior",""))+"\n")
+        A(src("system_integration.json","agent_promotion_proof.json"))
     A("## Chapter 1. Premise and north star\n")
     A("`canon:oc` Orbital Command is a living simulation, a real "
       "digital-product factory, an AI agent swarm, a dashboard, and a "
@@ -220,6 +235,30 @@ def build(write=True):
          "Some Orchestrator packets govern Ace himself as Lead Coordinator and Teacher.", "orchestrator_teacher.json"),
         ("system:resilience", "Scorecard: completion, recovery, loop and deadlock, communication overhead, handoff latency. Capacity Level 2 proven locally; Level 3 synthetic only.",
          "Counts alone never prove a level.", "resilience_tiers.json"),
+        ("system:job-trees", "Small temporary job trees on the planets with the natives, inside the rotating dynamic network. Fixed tracks, moving planets around the central; trees brush, both planets decide, healthy detach, knowledge kept, smaller local trees, return next cycle. HQ pipeline and cluster network do not break from distance.",
+         "Deterministic local ticks; live browser tick UNKNOWN; no server, auto-connect or LLM per native.", "job_trees.json"),
+        ("system:ingredient-specs-gates", "248 detailed ingredient specs, minimum 15 per active planet. Gated validation on five planets only; eleven keep rerouting room; hard sale gates universal.",
+         "Pointers and specs are not finished or buyer-ready products.", "ingredient_specs.json"),
+        ("system:spatial-routing", "Spatial routing data: 16 planets, 48 bounded moons, comet job packets, strict schema, finite dry-run telemetry.",
+         "No WebSocket, Redis, daemon, installer or live claim.", "spatial_routing.json"),
+        ("system:cascade-update", "`canon:cascade-update` Every addition cascades through index, history, characters and lore, agents, feed, filter, Bible, libraries, audit, registry, tests and docs.",
+         "Crush, remove or contradict stops that part; the owner is told. Interface unchanged without his tap.", "cascade_update.json"),
+        ("system:print-forge-preflight", "Deterministic work order and parametric OpenSCAD on the Print Forge native job tree, static gates and VERA.",
+         "PREFLIGHT ONLY. Compile, STL, watertight, slicer, renders, printer and test print BLOCKED.", "print_forge_preflight.json"),
+        ("system:orbital-cycle-learning", "`canon:orbital-cycle-learning` The system knows the orbit, circle and cycle: phase, period, recurrence and relative phase. Bounded programs orbit their planets; cycle-aware learning needs far fewer samples than no-cycle.",
+         "Deterministic local ticks; analytic prior is math, not learning; live display bridge held for owner tap; no neural or phone claim.", "orbital_cycle_learning.json"),
+        ("system:echo-hq-contact", "`canon:echo-hq-contact` Named read-only key questions to Ace Echo and Command HQ, deterministic recorded answers with sources, ACK and hash.",
+         "Questions only; gated actions refused; zero LLM agents; live browser tick UNKNOWN; not phone-verified.", "echo_hq_contact.json"),
+        ("system:super-seed-operator", "`canon:super-seed-operator` Operator screen in the Super Seed Shell: placed in the world, special options, gifts with receipts.",
+         "Local harness proof only; NOT phone-verified; Orbitals simulation value; no fake proof.", "super_seed_operator.json"),
+        ("system:agent-promotion", "`canon:agent-promotion` 99 named identities promoted beside their identity: one larger shared local model, creative Dreamer facet each, doubled memory, typed tools, agent loop with Ace out of the loop.",
+         "Local process only; GitHub Pages and phone have no model; not always-on, not phone-verified; cap 79, rights UNKNOWN.", "agent_promotion.json"),
+        ("system:native_worker_upgrade", "`canon:native_worker_upgrade` Natives are helped deterministically first: exact material, summary cards and ready branches; a model turn is earned only for an unclear blocker or real legal choice. Crews are hands, Hearts decide timing with both planets, regular drones never get a brain.",
+         "Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.", "native_worker_upgrade.json"),
+        ("system:system_integration", "`canon:system_integration` No one agent has the answer. HQ orders, assigned agents choose how, each grabs a puzzle piece and passes it along. Know of each other by capability; really know each other through shared work. Loops resolve to judgment by rotating duty. This Bible is not finished yet.",
+         "Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.", "system_integration.json"),
+        ("system:observability", "`canon:observability` Every order can be traced as a family tree of recorded pieces. Only HQ has the system-wide heartbeat. Echo inspects records and advises, never commands. Loops resolve to judgment; cargo is preserved.",
+         "Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.", "observability.json"),
     ]
     for cid, body, limit, f in systems:
         A(f"### `{cid}`\n\n{body}\n\nLimit: {limit}\n")

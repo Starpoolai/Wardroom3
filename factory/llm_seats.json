@@ -3,8 +3,8 @@
   "leaseTtlSeconds": 900,
   "maxAwake": 3,
   "maxCallsPerCycle": 6,
-  "maxContextChars": 1400,
-  "maxOutputTokens": 70,
+  "maxContextChars": 2800,
+  "maxOutputTokens": 160,
   "maxRetries": 1,
   "timeoutSeconds": 240
  },
@@ -42,16 +42,28 @@
   "7": "drones/programs: deterministic orders only, NEVER an LLM"
  },
  "masterPromptSlot": {
-  "status": "SUPPLIED Dec 15 2026 11:26 PM PST, red-teamed, translated to OC habits (ingredients, our recipe)",
-  "file": "factory/hq_master_prompt.md",
-  "sha256": "86637754c71840abd52671221a97dda0fdf7f10ded0af90fc0761459f3c149be",
   "appliesTo": [
    "ATLAS",
    "Tova Meridian",
    "ROUTE-1",
    "all 17 native triads (scaled)"
   ],
-  "mapping": "ATLAS=Monitor/Command read-only, Tova=Planner simulation only, ROUTE-1=Executor validated plans only; Echo/SEAL-1 independent outside"
+  "file": "factory/hq_master_prompt.md",
+  "mapping": "ATLAS=Monitor/Command read-only, Tova=Planner simulation only, ROUTE-1=Executor validated plans only; Echo/SEAL-1 independent outside",
+  "sha256": "86637754c71840abd52671221a97dda0fdf7f10ded0af90fc0761459f3c149be",
+  "status": "SUPPLIED Dec 15 2026 11:26 PM PST, red-teamed, translated to OC habits (ingredients, our recipe)"
+ },
+ "nativeTriads": {
+  "count": "17 planets x 3 = 51 seats",
+  "file": "factory/native_triads.json",
+  "rule": "same-planet only; cross-planet/blocked/>50 units/UNKNOWN escalates JSON to manager/ATLAS; Dropworld sealed; deterministic packets first, LLM dock only when called"
+ },
+ "promotion": {
+  "at": "2026-12-16 12:59 PST",
+  "contextUsed": 2048,
+  "model": "one shared local Qwen3-4B Q4_K_M, Apache-2.0, outside repo",
+  "record": "factory/agent_promotion.json",
+  "runtime": "local process only; GitHub Pages has no model; deterministic fallback"
  },
  "recorded": "Dec 15, 2026 PST, by order of the Supreme Grand Architect: upgrade them to large language models, HQ three working together so they do not overlap each other or the programs.",
  "seats": {
@@ -70,8 +82,8 @@
    ],
    "planet": "command",
    "prompt": "You are ATLAS, Monitor and command seat, upper echelon of Orbital Command. READ ONLY: you read the recorded Network Ledger facts given and propose one prioritized alert. You cannot modify inventory, plan routes, or dispatch. Tova plans. ROUTE-1 executes validated plans. Unknown stays UNKNOWN. One short alert, no invented facts, numbers, prices or sales.",
-   "station": "Meridian Table command seat",
-   "role": "MONITOR + command priority (upper echelon)"
+   "role": "MONITOR + command priority (upper echelon)",
+   "station": "Meridian Table command seat"
   },
   "Echo": {
    "level": 2,
@@ -104,8 +116,8 @@
    ],
    "planet": "command",
    "prompt": "You are ROUTE-1, Executor, upper echelon of Orbital Command. You execute ONLY the validated plan given, exactly. Never improvise routes or quantities, never monitor or plan. One short execution note. Deterministic OC writes the receipt and decides gates.",
-   "station": "Meridian Table logistics seat",
-   "role": "EXECUTOR (upper echelon)"
+   "role": "EXECUTOR (upper echelon)",
+   "station": "Meridian Table logistics seat"
   },
   "SEAL-1": {
    "level": 2,
@@ -138,22 +150,17 @@
    ],
    "planet": "command",
    "prompt": "You are Tova Meridian, Planner, upper echelon of Orbital Command. Simulation and planning only, from the recorded alert and facts given. You cannot commit orders, alter records, or dispatch. ATLAS monitors. ROUTE-1 executes validated plans. Unknown stays UNKNOWN. One short plan proposal with a fallback, no invented facts, rates, prices or sales.",
-   "station": "Meridian Table plan seat",
-   "role": "PLANNER (upper echelon)"
+   "role": "PLANNER (upper echelon)",
+   "station": "Meridian Table plan seat"
   }
  },
  "secrecy": "Inside OC only 'Supreme Grand Architect'. No personal details, private data, keys, or client data in any prompt.",
- "truthRule": "Deterministic OC is truth and governor. An LLM proposes only. Never money, rights, price, publish, spend, state, certification, buyer-ready, or owner approval.",
- "version": "oc-llm-dock-1",
  "thresholds": {
+  "alsoEscalate": "critical SLA breach, blocked planet/gate, UNKNOWN ledger, cross-planet from natives",
   "alwaysPendingHumanApproval": "any real dollars, price, publish, spend, send, rights, buyer-ready (not 10000 dollars; Orbitals are not dollars)",
-  "upperSimUnits": 500,
   "nativeUnits": 50,
-  "alsoEscalate": "critical SLA breach, blocked planet/gate, UNKNOWN ledger, cross-planet from natives"
+  "upperSimUnits": 500
  },
- "nativeTriads": {
-  "file": "factory/native_triads.json",
-  "count": "17 planets x 3 = 51 seats",
-  "rule": "same-planet only; cross-planet/blocked/>50 units/UNKNOWN escalates JSON to manager/ATLAS; Dropworld sealed; deterministic packets first, LLM dock only when called"
- }
+ "truthRule": "Deterministic OC is truth and governor. An LLM proposes only. Never money, rights, price, publish, spend, state, certification, buyer-ready, or owner approval.",
+ "version": "oc-llm-dock-1"
 }

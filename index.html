@@ -3900,9 +3900,18 @@ function bindFeed(){
  $('suiteBody').querySelectorAll('[data-cf]').forEach(function(b){b.onclick=function(){X.commsFilter=b.dataset.cf;renderSuite()}});
  var rt=$('radioToggle');if(rt)rt.onclick=function(){radioToggle();renderSuite()};
  var rr=$('radioRead');if(rr)rr.onclick=function(){radioReadLatest()}}
+/* OC integration additive Dec 16 2026: recorded packets only */
+var OCIntegration=null;
+function ocIntegrationHTML(){
+ if(!OCIntegration){fetch('factory/system_integration.json').then(function(r){return r.json()}).then(function(d){OCIntegration=d;if(typeof renderSuite==='function')renderSuite()}).catch(function(){OCIntegration={chat:[],worries:{},relationshipStatus:{},disputes:[]}});return '<div class="card" data-speak="Recorded agent packets loading. Deterministic recorded answers on this page; model turns only where the local model is present, labelled.">Recorded agent packets loading…</div>'}
+ var d=OCIntegration,h='<div class="sect" data-speak="What they are saying, worrying about, and relationship status. Recorded packets only, no invented chatter. Big buttons, speak first.">RECORDED PACKETS · WORRIES · RELATIONSHIPS</div>';
+ h+=(d.chat||[]).slice(0,8).map(function(c){return '<button class="pbtn" style="min-height:56px;width:100%;text-align:left" data-speak="'+esc(c.from+'. '+c.source+'. '+c.text)+'">'+esc(c.from)+' · '+esc(c.source)+'<br>'+esc(c.text)+'</button>'}).join('');
+ h+=Object.keys(d.relationshipStatus||{}).map(function(k){var r=d.relationshipStatus[k];return '<button class="pbtn" style="min-height:56px;width:100%;text-align:left" data-speak="'+esc(k+'. '+r.level+', meter '+r.meter+'. Last change '+(r.lastChange?r.lastChange.why:''))+'">'+esc(k)+' · '+esc(r.level)+' '+r.meter+'</button>'}).join('');
+ h+=(d.disputes||[]).map(function(c){return '<button class="pbtn" style="min-height:56px;width:100%;text-align:left" data-speak="'+esc('Dispute '+c.caseId+'. Judge '+c.judge.who+'. '+c.verdict.directive)+'">⚖ '+esc(c.caseId)+' · '+esc(c.judge.who)+'</button>'}).join('');
+ return h}
 /* ── [CHAT TAB] ── */
 function chatHTML(){
- return (typeof thoughtLineHTML==='function'?thoughtLineHTML():'')+(typeof sparkChatHTML==='function'?sparkChatHTML():'')+
+ return ocIntegrationHTML()+(typeof thoughtLineHTML==='function'?thoughtLineHTML():'')+(typeof sparkChatHTML==='function'?sparkChatHTML():'')+
   '<div class="sect" data-speak="Chat plus. The same read-only Spark thread as the main Chat screen. It works with no key, and questions never travel, trade, export, or make products.">CHAT+ — same Spark thread · local · read-only</div>'+
   SUITE.map(function(s){
    return '<div class="card" data-speak="Chat with '+esc(s.name)+', '+esc(s.persona.name)+' on '+esc(WORLD_NAME(s.planetId))+'. Tap a message to hear it."><div class="row1"><span class="name">'+s.persona.em+' '+s.name+'</span>'+
@@ -15647,7 +15656,7 @@ function dbState(){if(!X.driverBodies||typeof X.driverBodies!=='object')
  return X.driverBodies}
 function dbShellName(b){return String(b.hostName||'SHELL HOST').replace('BODY HOST','SHELL HOST')}
 function dbSave(){SS('OC7_DRIVER_BODIES',dbState())}
-function dbBodies(){dbExpire();return Object.keys(dbState().bodies).map(function(k){return dbState().bodies[k]})}
+function dbBodies(){dbState();dbExpire();Object.keys(dbState().bodies).forEach(function(k){var b=dbState().bodies[k];if(b.travel&&tickNow()>=b.travel.etaTick)dbArrive({bodyKey:k})});return Object.keys(dbState().bodies).map(function(k){return dbState().bodies[k]})}
 function dbBody(key){return dbState().bodies[key]||null}
 function dbDescriptors(){return dbBodies().map(function(b){return {id:'driver-body:'+b.key,kind:'driver_body',
  name:dbShellName(b),planetId:b.planetId,rank:'driver_body',
@@ -15693,7 +15702,7 @@ function dbEnter(input){input=input||{};dbExpire();var session=X.thoughtLine&&X.
  var b=session.identity==='johntrail'?dbBody('super-seed'):session.identity==='guest'?dbGuestBody(session):dbBody(session.identity);
  if(input.bodyKey&&input.bodyKey!==b.key)return acRefuse('Identified '+session.displayName+' may enter only their own Shell. Cairo and Discipulus are distinct; Ace Echo is not a body.');
  if(b.occupant&&b.occupant.sessionId!==session.id)return acRefuse('Shell already has one occupant.');
- if(b.occupant)return {ok:true,idempotent:true,body:b};
+ if(b.occupant){if(input.start)return acRefuse('You are already in this Shell at '+b.station+'. The start place was not silently ignored: use fast travel or local maneuver to move.');return {ok:true,idempotent:true,body:b}}
  var start=session.identity==='johntrail'?dbSuperParseStart(input):null,resolved=null;
  if(start){resolved=dbSuperResolveStart(start);
   if(resolved.error)return acRefuse(resolved.error);
@@ -15775,7 +15784,7 @@ function dbTravel(input){input=input||{};var x=dbOccupied(input);if(x.error)retu
 function dbArrive(input){input=input||{};dbExpire();var b=dbBody(input.bodyKey||'ace');
  if(!b||!b.travel)return acRefuse('No recorded driver body transit.');
  if(tickNow()<b.travel.etaTick)return acRefuse('Shuttle has not arrived. ETA tick '+b.travel.etaTick+'; no teleport or fake arrival.');
- var to=b.travel.to;b.planetId=to;b.travel=null;b.station='Driver Body Dock';b.state=b.occupant?'occupied':'vacant_docked';
+ var to=b.travel.to;b.planetId=to;b.travel=null;b.shipPresence=null;b.station=b.key==='super-seed'?'Super Seed Dock':'Driver Body Dock';b.state=b.occupant?'occupied':'vacant_docked';
  var r=dbReceipt('arrival',b,'acted',b.hostName+' arrived at '+WORLD_NAME(to)+' by recorded shuttle.',[b.shuttle.id],input.idempotencyKey);
  dbHistory('driver-body-arrival:'+r.id,'driver_body_travel',b,r.summary,[r.id]);dbSave();return {ok:true,body:b,receipt:r}}
 function dbInspect(input){var x=dbOccupied(input||{});if(x.error)return x.error;var b=x.body;
@@ -15850,6 +15859,8 @@ function dbNormalizeBody(b){b.wallet=b.wallet||{cap:120,lastCycle:null};b.wallet
  b.debts=Array.isArray(b.debts)?b.debts:[];b.escorts=Array.isArray(b.escorts)?b.escorts.slice(0,3):[];
  b.upgrades=Array.isArray(b.upgrades)?b.upgrades.slice(0,8):[];b.cargo=Array.isArray(b.cargo)?b.cargo.slice(0,3):[];
  b.assignments=Array.isArray(b.assignments)?b.assignments:[];b.passes=Array.isArray(b.passes)?b.passes:[];
+ if(!b.shuttle||typeof b.shuttle!=='object')b.shuttle={id:'body-shuttle-'+(b.key||'shell'),fuel:100,capacity:1};
+ if(!Array.isArray(b.pointers))b.pointers=[];if(b.travel===undefined)b.travel=null;
  b.shuttle.cargoCapacity=3;b.shuttle.cargoMassCapacity=15;return b}
 function dbAccount(b){if(X.physics&&!X.physics.migrated&&typeof physMigrate==='function')physMigrate();return 'driver-body:'+b.key}
 function dbWallet(b){return {balance:physAccount(dbAccount(b)),cap:120,lastCycle:b.wallet.lastCycle,
@@ -16314,6 +16325,7 @@ function dbSuperAct(input){input=input||{};var x=dbSuperOccupied(input);if(x.err
  if(action==='issue_orbitals'){var amt=Math.round(Number(input.amount)||0);
   if(!isFinite(amt)||amt<1)return acRefuse('Architect issuance needs a positive recorded Orbital amount. Issuance is unlimited and repeatable inside the simulation; each issuance is a finite recorded number, never Infinity.');
   earnORB(amt,'Architect treasury issuance inside simulation — SUPER SEED SHELL, simulation Orbitals only, not real money, revenue or sale');
+  try{if(OC.saveState)OC.saveState()}catch(e){}
   result={issued:amt,treasury:OC.state.credits,unlimited:true,repeatable:true,currency:'simulation Orbitals',
    realFinance:'excluded: no confirmed USD ledger entry, revenue, sale or real money is created'}}
  else if(['create_spark','create_drone','create_officer'].indexOf(action)>-1){
@@ -16492,7 +16504,7 @@ function dbSuperCommandFleet(input){var t=dbSuperFleetTotals(),
   ' of '+t.total+' total recorded ships. The other '+t.keepsRunning+' keep the universe and factory running.',
   {blocker:'fifty_percent_cap',totals:t});
  dbSuperReleaseFleet();
- var deployed=grActive().reduce(function(n,d){return n+d.ships},0),
+ var deployed=(typeof grCounts==='function'?grCounts().deployedShips:grActive().reduce(function(n,d){return n+d.ships},0)),
  reserveTake=Math.min(want,Math.max(0,600-deployed)),left=want-reserveTake;
  var inFlight=(OC.state.flights||[]).map(function(f){return f.shipId}).filter(Boolean);
  var factory=shipEnsureAll().filter(function(sh){return inFlight.indexOf(sh.id)<0}).slice(0,left);
@@ -16987,7 +16999,7 @@ function cdExecute(d){
   if(!t.ok)return cdFail('Pilot Training refused: '+(t.reason||'blocked')+' Draft kept.',{blocker:t.blocker});
   return {ok:true,record:t.trainee,text:'Enrolled '+t.trainee.name+' ['+t.trainee.id+'] at '+t.station.name+' for '+t.trainee.levelId+' pilot training, state '+t.trainee.state.replace(/_/g,' ')+', tick '+t.trainee.enrolledTick+'. Next step: recorded training start, supervised flights, teach-back and independent test. Enrollment is not a license. Form cleared, ready for the next creation.'}}
  if(cat==='super'){
-  var js=tlStartDriver({identity:'johntrail'});
+  var js=(X.thoughtLine&&X.thoughtLine.driver&&X.thoughtLine.driver.identity==='johntrail')?{ok:true,session:X.thoughtLine.driver}:tlStartDriver({identity:'johntrail'});
   if(!js.ok)return cdFail('Super Seed Shell refused: '+(js.reason||'Johntrail session required')+' Draft kept.');
   var se=dbEnter({bodyKey:'super-seed',start:d.start,confirmed:true,expiryTicks:500});
   if(!se.ok)return cdFail('Super Seed Shell refused: '+(se.reason||'blocked')+' Draft kept.');
@@ -30649,6 +30661,7 @@ console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · m
 <script src="trail-guards.js"></script>
 <script src="edge-run.js"></script>
 <script src="shell-presence.js"></script>
+<script src="super-seed-operator.js"></script>
 <script src="window-close.js"></script>
 </body>
 </html>

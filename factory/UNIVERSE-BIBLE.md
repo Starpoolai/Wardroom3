@@ -4,6 +4,118 @@ Orbital Command, recorded canon. Generated Dec 16, 2026 from the factory record 
 
 Honest state at generation: factory run 16, 68 drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 shipped, 0 sales, $0. Motion is never production proof.
 
+**This Universe Bible is not finished yet.** It is a living record; more chapters are coming, open slots and UNKNOWNs remain, generated from recorded truth and updated as Orbital Command proves more.
+
+## New chapter. Dec 16, 2026 — Promotion, Puzzle and Judgment
+
+This Universe Bible is not finished yet. It is a living record; more chapters are coming, open slots and UNKNOWNs remain, generated from recorded truth and updated as Orbital Command proves more.
+
+HQ three biggest central processing. Puzzle work, friendship filing, rotating judge duty and dispute records from recorded proof only. A lot better on material reaching and order in this local proof; not proof of product quality, sales, phone or always-on work. Model turns 0 because rules were clear.
+
+- AEO-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 29d0b684f4a8b134f954d72425fecc1913a23df26734d532bf0af8acf56a2fa7.
+- ANAIS Seals: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept ec12aad02b4d16d75a7bc89dc2935b3e0626ccd874af1c9eb6e52d915dcd8998.
+- ATLAS: larger shared local model, Dreamer facet, doubled memory, typed tools ; HQ three biggest central processing. Created: none yet, queued. Identity kept d6d98dfb41fc16b4ef92d3781fc7945646c0c596a8ee0352de4392c3ea9333ee.
+- AUGER-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Almanac Warehouse Count and Product Remix. Identity kept a7159049a0bfb9dcb8fbcb2653799c5b810c495a62f8f0bbf98c59b528f96873.
+- AURA: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d1e12000ac739b43b4405b456576366b6a2fb67a740038495a1c901266a75ec1.
+- Aya Archive: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d3e0a713c4e579978dae76b3ccd9ae8b66f46d488c02634ac9b07f0d5e76d07e.
+- BABY AI: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept ad78fe8fa59e3d3f62ec008dacd8d88463a927ba559bdf69079c72b64b98aa5f.
+- BEAT-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 1e3effaeb45abaaa1e550b292f8cb2a94d8442fa6e9bcf9dc6caac619526dd14.
+- BRAM: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept e95b88128f91d93f0ce0ca5caccbcc7eedc2824b761742e60c8dd2b4da7d0b07.
+- BRAMME Drills: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 181bf23955cb33a442dd062cb2d34a186fe31625a17fb34d96a04494ecdc0bd1.
+- BRIO Bundle: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 71a4642dce1fe5fcd8ed0d9997ddb03af496a567fe775247e1a5bbba8d56c26d.
+- Bran Garden: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 99d361c06f2ea1d4bc89acabdc7e3dd0400aec330cabaebd50fa5c62871d6009.
+- Bran Ledger: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 22625e882972b32f0db04e3e6cbd6b562cb957cd5d5f5a048e07784c8bbde1f6.
+- CAS Preflight: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 4cb269b9952026f1e0425833de1b7d270217ac3674c79659d5a2dd15fa2b9aff.
+- CATCH-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 138602bc6f75969238441dd2cbf22d791c19a83e95af3bf4fee4dd39b8f74eb7.
+- CATO Routes: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept b8ab7b8e174e30ce37a4748cae7653e9d4f46db452573cd0b8d3733e6ba82e5b.
+- CIPHER-X: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d1be45c9902e369ba475c094c43e5d34e9a4e835026519cf1ea8230de792ae97.
+- Cleo Archive: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 02d121c3d9ca6a7591c12b50019796f27c821bb2bc6818af4202dce1cfbce3f8.
+- DEAL-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept afa94985356a2c125678739df6c375f3495dd5b83c43ddbc2601e127ced3cfe2.
+- Echo: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept f9da8e0060516353509d932626cd0ae080e50d1a638d1959d6caa260efa3abf1.
+- FEN Chapters: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 8a09ed34bf1429e318c0e5e55ebffaa5aeecdc23898151da013bd5143b1d58c7.
+- FORGE-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept efe5fa2df945043f1ea6944d0629e31ed5e2eda95cc22693fbe7b0d54382ac35.
+- Fenn Route: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 8ec1c5195c3a387d79b851b60afa7a91b91206901473dff77648b979a3954712.
+- GIDEON Proof: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 52a9238b1b01927c26fe64c5f538239001fc8b2ccf072469f0cd100fbad09ab0.
+- GUARD-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 557a2474f4d3fa2fc80b3ffcb12e19786477b7ac771a6218e8ebbc703e4ba39e.
+- Gaia Knot: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept ffb34ae5467a6d43e5014076e47e4539273cddceab65e8aba2a8fb3460ee31fb.
+- Gaia Tide: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 5af7a4f6cb61213a85456ea4c3351aa55d3c9f3bbc163e4bfd5e6069fb86c5f3.
+- HILDE Layers: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 045f63a920d8d7a6bebfc87d2b4c0b4b648596521f5fc3e05e6c5426f6884bd2.
+- Hollis Hollow: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 946cc3812e0b670f53fa23ffbfc0304801ed6682d8d4200e48b66694fd031b26.
+- ISLA Cargo: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 236bc5b846f7a0b27e1a55326899ead9bdec1052d0f7b6feab925a7e41f186ac.
+- Iceman: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept c7ba05e614528edb1d192a13eb1e345382de138db0d4a9ed30c0ffaba0137077.
+- Ilsa Route: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 27e49f055f15cafbdaee8c58404fc6bd54f62e7121ace31a3b3095270a158a4e.
+- Ivo Route: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept b93d29a55c214005be80883ce204f5e5ecc02125dc9466c79db75e5fcae79ab7.
+- JUNO Decks: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d50dfe94029b7c1cd1f85d8978b6ec4521d959a6bd01b40428d399c6cfcb053d.
+- Juno Cargo: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 6daa92dba98d1f51bb896afb2b5d187355a975b9651148d2ca7d43a6b8ced260.
+- KEY-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 65489cc476eacea11bcc2a06f2da52a8c4325a2904cc0234891568b528f42116.
+- KEY-2: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 1b9a3dada4a95beaaab734df7405d04ac5006620c5b3dca125b6b480fda33a1a.
+- KIKO Frames: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 18fa1a4b08bf0884ae4bc46ef86f081df97db5c019fddb7ba342f0b9f79526e4.
+- Kito Forge: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 4c9129ffff3f727a7e4ee44f7f0e05ff9fc6138b8167674516a2e91738b9ab14.
+- LAYER-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Print Forge Preflight Readiness Checklist Integration. Identity kept e15a905ba29f6ae687286e55ce5dcf9e2a62b7cd8bc18ba010ba0c1c203c406a.
+- LEDGER: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 22a3175568248d1560f6797ac94c0f438b16250c28e0384b98aef6e1fca019d5.
+- LEDGER-2: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept a79104062cb7ffa32b9f730bb47f6648a78e6320dc8ab64550dd72fb4fefaaef.
+- LEDGER-3: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 3a1416a77c7793fd632e4ff89d0eec35ab9a297b454c7082e89e80b34fb0963d.
+- LOTTA Fails: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept ff36e76ef2bcb2bf9b0199c9a409e7789c8277d26733d7b1cdac32fe5d98dc1f.
+- LUMA Queue: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 6db2b6b7d914c90fb7659d22e889e9c35cd8aef7f74c89f7a54185212ba34d66.
+- Lux Ray: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept da89ecde2dcacabfc54c3d4873fa165fae854c6a4014b5e5a8f5ecb73be01e3a.
+- MABEL Evidence: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept f956c9b4e995436f1951fed94e6564c7d9d97b4ec6ed3d4156c5133a357c7ff1.
+- MARLO Outway: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept da64b4f3f8bc344e5b86663f4631849efce7dd0c1348ea718f7d4daadd7a6cf3.
+- MIDAS: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 5c8812c87a6e5dee1c40b042ccc2e80580c29cdd28830e0fcba8e6eb6840c776.
+- MIRTA Seams: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 9dcbe9028a1fb21486232a652fce0c3082f13888169157b57fac3f894854baca.
+- MOSS Depth: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 3f6340265e91b04d57021418c35dcd293e9cbe87cdb1fff3a45457039f3d99f7.
+- MUSE-9: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Influencer Product-Remix with Character Lock. Identity kept 43c4b42829bffda62588ba19dff522b6b4b050eb455d6c89abdbbdd89a2b06e2.
+- Mira Summit: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept a56495dbdad0b32020a2f0b990799c8581ddec251b900c7d139facf7d11e3b21.
+- NIXA: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 1f3df8bf1ef6e247316c0ca59fab6ec43e6d30add7971928240594f7b7a428c2.
+- NIXO Schema: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 81253a6095a93fb1360cc861416ed2858d5c994f7fd1f862589938da9305c9a0.
+- NOOR Rollup: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept c6fcb67671eab915bede16d7e0e9042b0c512cc96b7a495ae3be93e8ab6ba609.
+- NOVA-7: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: M2M Data Sync with WebSockets. Identity kept 73022963c9ca5f8f266f710db61a23b5ae844d778244111c3e2cb22618cd9525.
+- Nia Compass: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Error Reproduction Form — A Solo Owner Edition. Identity kept 12028a45561e081badc2db26f1e2d83078af00b2b47378881af41d774123a59e.
+- Nia Meadow: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 79c8a8378b3372fbde824fa69fb7f1b4e5da7d1761f22afe92c2b00db0f230bc.
+- ODETTE Margin: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept c8e73138689d41fdf9db4e9dca30675c1ab1f7a2320517e1b4604aefcbc79cd3.
+- ORACLE-X: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: LAIF: Autoresearch for the rest of us with R&D Laboratory schematic 1: hypothesis. Identity kept 18ff09434cd47aea23929512658c4b346bb8e7087c28d6577411781281100710.
+- ORLA Symbols: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 660ff7e6e748cb6ce94b13598cbd82c106ba31d1073bde417a3c0b86afcd2eaa.
+- OTTO Measures: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 8de21e1819280d0a32e1f40ac4f4503b736827253b136fa3fb60c30707853750.
+- Optima Vale: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept ece601567e0a9eb21f3004e38893d95298b9b52e9301916b7ac96a8d05868286.
+- PACK-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept b5e42954b31e11f3a34847f2df33ece1c66a3266b2712b5e0f5798d4c27ac93e.
+- PACK-2: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept f43bd93de1724741ec60366209db9b6889daebed27f1dd3f39cb5259db3847d7.
+- PETRA Hash: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 3af5e6e66a7149e0ecbbeab095832f426d39c21a398da0b73524a467fd6aab2e.
+- PIA Bundle: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d8db34602518837ee72e8f855d46437ebf881739b11fb3095988473d92f44827.
+- Pema Archive: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept f9491e38682ab8a1b20205d87adf4c3965ccbc93da2c0353de84e3475135b134.
+- QUILL: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Digital Workbook for Accessibility Compliance. Identity kept d1265ce43341c43eb65c8a380317383319910dd012619fdd62f9603d3b551851.
+- RADAR-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 15495b94094e046bc296f2316b09f846acc5a9e22b40e8b5249bf4394792a4ba.
+- ROUTE-1: larger shared local model, Dreamer facet, doubled memory, typed tools ; HQ three biggest central processing. Created: none yet, queued. Identity kept 06c8e5da5c3f08dea40c10a04b218ebb780f495a62ebc49327e4c627bd8e8cdf.
+- ROUTE-2: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept efe5aa5aa36057743737e61b6cc7680886568453eb3f62ea6428fb213d252f3f.
+- ROWAN Routes: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 19606ee2d43512ca24629d2e445cf637a41b405949c91e64c214fe26c72ecbcf.
+- RUE Finds: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 4e4e887273241db8759a6e1c197b318ac078a18f1fa3f74181b225df01a0fd69.
+- Rook Willow: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 225e562d868d026a322094a05148178bb0a5c54eab67b2da3d3a3d90c908fc7f.
+- SABLE Sieve: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 1d733a0689d029099432dd86366ca76abb142943f2f6b4f3e26e38631d2b9d07.
+- SCRIBE-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept a4f2d9ab31b87c8ee98cdc7de7bf3d7de6b7f4d15b12a521b8a74afb97bbf6d8.
+- SEAL-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 4a1a0aa9d361863a496aee7e75523de323ce46f61a5ad6175ab64c3309879b2a.
+- SEAM-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Data Flood Simulation. Identity kept 461d5030ad1bf8612b9134e25a4baf9859d5c1249b2bbbe1a0b344a5b0eaa6cb.
+- SHIP-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 853a5227cfcd47dc73c951a4c15ff0b85cde182d1ed91021b815090c730aa1de.
+- SHIP-2: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 9f4d1c7cfa2c2afa1c55772abcef701bfea9e2bd2fa9d9c5234a095ac786e6fb.
+- SIFT: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 735141297baa22dbafd234a2e5cf40e3f84e4d33e320ab1a0bf44fffd3f63681.
+- SILAS Counts: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 26d14e558bd38a7ba5e3ef27404ad123b104f654f087e00e828b1157fe7293b5.
+- SMITH-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept e9758df49292f30c6531e2c8d55f7d0d7ef76c128d0022f8391a825b71db3fa5.
+- SOLA Load: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept cfd9577551f53437a8fb4105644fcaf5f02e4283c0f7f691f747990848265448.
+- STAGE-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept e5996511ab5f2c65c3a87b0cb33018fba2b0f5bd7c70ccbacee29f64ab203d56.
+- Sable Noise: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 8629552fae837dfc52fce927590a7c76c85a19e4b365e27fd3298bfd35e8298f.
+- Sable Route: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept a67bad74a01e405f62ccee3c637e4aee8f0465949cb94c81df304d05546ea163.
+- TARA Topics: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 56073814fc722feda8eaa76a19fcf589e5c554e2cdc2d6223ebf5892485af71c.
+- TESSA Intake: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Command HQ Data Slice with Solo Owner Cards. Identity kept e89424074d66b042ffdd5756d8da3f765e88646865eb072f008dd7536bbcaef4.
+- Tamsin Ledger: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 7ab06a1d3dd0b56e243c05499dbac73d89a4f3bf490f9ff094d419ebb2abf712.
+- Tess Curvature: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: Patternry Fusion Fabric. Identity kept eea9a581adbc6c84dd21ab6e78bef5b98bcc77d8921ecb410cd9022caf553f46.
+- Tova Meridian: larger shared local model, Dreamer facet, doubled memory, typed tools ; HQ three biggest central processing. Created: none yet, queued. Identity kept 6c4d5e4bb74a41d255fb6e7babf8acd5585496783697502249ba59a62c3749ce.
+- VANTA: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 8074ade29e3118db63300bb827dc00d58629eac09fe7efaeafd18d70a3806b73.
+- VEDA Sheets: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 174ad9c595adad049dd13aaa0b7d7ce08fa7b1b01067c1b29b33d21859c297f1.
+- VERA Threshold: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept d4ab74ed80bfce8458abe55044c0fa46575801f422e0f61959f4b9141f819610.
+- WEAVE-1: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept 397bb131ed4efad792b6442821d862fb92770a779c30acedad42ff635cfa02f7.
+- WREN Rest: larger shared local model, Dreamer facet, doubled memory, typed tools. Created: none yet, queued. Identity kept cff1d528346f6d8aebd8ee0440880e82f55b21f52b83e335ab05ba1752fb5146.
+BAD BEHAVIOR: breaking recorded truth; disobeying Command halt; cheating gates; harming the flow with poison, destruction, sealed attempts, leakage, loop burn or hoarding a piece. NOT bad behavior: wrong once, UNKNOWN, asking help, disagreement before judgment, annoyance, labelled Dreamer hallucination, honest failed test. Auditor and Iceman, slower for a period to think, proving before full speed.
+
+
+> Sources: `factory/system_integration.json`, `factory/agent_promotion_proof.json`
+
 ## Chapter 1. Premise and north star
 
 `canon:oc` Orbital Command is a living simulation, a real digital-product factory, an AI agent swarm, a dashboard, and a content engine driven by one recorded truth. It is not a video game.
@@ -420,7 +532,7 @@ Limit: Schema failure is a separate boundary: bounce once with the exact error, 
 
 ### `system:registry`
 
-Capability registry: 1237 entries, 588 GOT_LOCAL, 602 PARTIAL, 47 BLOCKED. Versioned schemas, owner, inputs, outputs, permissions, checker, rollback.
+Capability registry: 1251 entries, 597 GOT_LOCAL, 607 PARTIAL, 47 BLOCKED. Versioned schemas, owner, inputs, outputs, permissions, checker, rollback.
 
 Limit: Redis, etcd, Kafka, NATS and vector databases are partial seams only. Lexical-concept search, not neural embeddings.
 
@@ -429,7 +541,7 @@ Limit: Redis, etcd, Kafka, NATS and vector databases are partial seams only. Lex
 
 ### `system:master-audit`
 
-Append-only hash-chained trail and index, 23 entries. Changed, fixed, new, blocked, tests, lessons, next proof. HQ and the system are notified.
+Append-only hash-chained trail and index, 37 entries. Changed, fixed, new, blocked, tests, lessons, next proof. HQ and the system are notified.
 
 Limit: Learning is distilled rules and playbooks, not neural weight training.
 
@@ -517,6 +629,114 @@ Limit: Counts alone never prove a level.
 
 > Sources: `factory/resilience_tiers.json`
 
+### `system:job-trees`
+
+Small temporary job trees on the planets with the natives, inside the rotating dynamic network. Fixed tracks, moving planets around the central; trees brush, both planets decide, healthy detach, knowledge kept, smaller local trees, return next cycle. HQ pipeline and cluster network do not break from distance.
+
+Limit: Deterministic local ticks; live browser tick UNKNOWN; no server, auto-connect or LLM per native.
+
+
+> Sources: `factory/job_trees.json`
+
+### `system:ingredient-specs-gates`
+
+248 detailed ingredient specs, minimum 15 per active planet. Gated validation on five planets only; eleven keep rerouting room; hard sale gates universal.
+
+Limit: Pointers and specs are not finished or buyer-ready products.
+
+
+> Sources: `factory/ingredient_specs.json`
+
+### `system:spatial-routing`
+
+Spatial routing data: 16 planets, 48 bounded moons, comet job packets, strict schema, finite dry-run telemetry.
+
+Limit: No WebSocket, Redis, daemon, installer or live claim.
+
+
+> Sources: `factory/spatial_routing.json`
+
+### `system:cascade-update`
+
+`canon:cascade-update` Every addition cascades through index, history, characters and lore, agents, feed, filter, Bible, libraries, audit, registry, tests and docs.
+
+Limit: Crush, remove or contradict stops that part; the owner is told. Interface unchanged without his tap.
+
+
+> Sources: `factory/cascade_update.json`
+
+### `system:print-forge-preflight`
+
+Deterministic work order and parametric OpenSCAD on the Print Forge native job tree, static gates and VERA.
+
+Limit: PREFLIGHT ONLY. Compile, STL, watertight, slicer, renders, printer and test print BLOCKED.
+
+
+> Sources: `factory/print_forge_preflight.json`
+
+### `system:orbital-cycle-learning`
+
+`canon:orbital-cycle-learning` The system knows the orbit, circle and cycle: phase, period, recurrence and relative phase. Bounded programs orbit their planets; cycle-aware learning needs far fewer samples than no-cycle.
+
+Limit: Deterministic local ticks; analytic prior is math, not learning; live display bridge held for owner tap; no neural or phone claim.
+
+
+> Sources: `factory/orbital_cycle_learning.json`
+
+### `system:echo-hq-contact`
+
+`canon:echo-hq-contact` Named read-only key questions to Ace Echo and Command HQ, deterministic recorded answers with sources, ACK and hash.
+
+Limit: Questions only; gated actions refused; zero LLM agents; live browser tick UNKNOWN; not phone-verified.
+
+
+> Sources: `factory/echo_hq_contact.json`
+
+### `system:super-seed-operator`
+
+`canon:super-seed-operator` Operator screen in the Super Seed Shell: placed in the world, special options, gifts with receipts.
+
+Limit: Local harness proof only; NOT phone-verified; Orbitals simulation value; no fake proof.
+
+
+> Sources: `factory/super_seed_operator.json`
+
+### `system:agent-promotion`
+
+`canon:agent-promotion` 99 named identities promoted beside their identity: one larger shared local model, creative Dreamer facet each, doubled memory, typed tools, agent loop with Ace out of the loop.
+
+Limit: Local process only; GitHub Pages and phone have no model; not always-on, not phone-verified; cap 79, rights UNKNOWN.
+
+
+> Sources: `factory/agent_promotion.json`
+
+### `system:native_worker_upgrade`
+
+`canon:native_worker_upgrade` Natives are helped deterministically first: exact material, summary cards and ready branches; a model turn is earned only for an unclear blocker or real legal choice. Crews are hands, Hearts decide timing with both planets, regular drones never get a brain.
+
+Limit: Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.
+
+
+> Sources: `factory/native_worker_upgrade.json`
+
+### `system:system_integration`
+
+`canon:system_integration` No one agent has the answer. HQ orders, assigned agents choose how, each grabs a puzzle piece and passes it along. Know of each other by capability; really know each other through shared work. Loops resolve to judgment by rotating duty. This Bible is not finished yet.
+
+Limit: Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.
+
+
+> Sources: `factory/system_integration.json`
+
+### `system:observability`
+
+`canon:observability` Every order can be traced as a family tree of recorded pieces. Only HQ has the system-wide heartbeat. Echo inspects records and advises, never commands. Loops resolve to judgment; cargo is preserved.
+
+Limit: Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.
+
+
+> Sources: `factory/observability.json`
+
 ## Chapter 8. History and lore from the record
 
 No invented past. History here is recorded runs and audit entries.
@@ -557,6 +777,20 @@ No invented past. History here is recorded runs and audit entries.
 - `history:MA-2026-12-16-021` MA-2026-12-16-021 (2026-12-16): 10 original finished-file seed products independently checked and drilled in OC, cheat sheets and duplication recipes
 - `history:MA-2026-12-16-022` MA-2026-12-16-022 (2026-12-16): Product-Remix Drill standing method and first run: 16 active planets remix the 10 seed products, output from OC factory run 15
 - `history:MA-2026-12-16-023` MA-2026-12-16-023 (2026-12-16): Ace Master Swarm Orchestrator production manifests, material supply line, 10 future OC-native products from factory run 16
+- `history:MA-2026-12-16-024` MA-2026-12-16-024 (2026-12-16): Every active planet at least 10 different ingredients with detailed construct, assembly, filing, packaging and handoff specs
+- `history:MA-2026-12-16-025` MA-2026-12-16-025 (2026-12-16): Full gated validation pipeline on five planets only, eleven keep rerouting room
+- `history:MA-2026-12-16-026` MA-2026-12-16-026 (2026-12-16): Small job trees on planets with natives inside rotating OC orbital network
+- `history:MA-2026-12-16-027` MA-2026-12-16-027 (2026-12-16): Fixed tracks, moving planets, thought-tree detach, unbroken OC backbone
+- `history:MA-2026-12-16-028` MA-2026-12-16-028 (2026-12-16): Modular spatial routing, bounded moons, comet job packets, finite dry-run
+- `history:MA-2026-12-16-029` MA-2026-12-16-029 (2026-12-16): Cascade update: index, lore, agents, feed, filter, Bible, libraries, registry
+- `history:MA-2026-12-16-030` MA-2026-12-16-030 (2026-12-16): Print Forge deterministic preflight, cascaded
+- `history:MA-2026-12-16-031` MA-2026-12-16-031 (2026-12-16): Cycle-aware orbital learning, programs orbiting planets, cascaded
+- `history:MA-2026-12-16-032` MA-2026-12-16-032 (2026-12-16): Read-only key questions to Ace Echo and Command HQ, cascaded
+- `history:MA-2026-12-16-033` MA-2026-12-16-033 (2026-12-16): Super Seed Shell operator screen and Shell bug fixes, cascaded
+- `history:MA-2026-12-16-034` MA-2026-12-16-034 (2026-12-16): Named agent promotion, larger shared local model, creative aspects, planet memory, systems wiring and harnesses, cascaded
+- `history:MA-2026-12-16-035` MA-2026-12-16-035 (2026-12-16): Natives and workers upgrade, cascaded
+- `history:MA-2026-12-16-036` MA-2026-12-16-036 (2026-12-16): Full system update integration, puzzle, friendship and judgment, cascaded
+- `history:MA-2026-12-16-037` MA-2026-12-16-037 (2026-12-16): Central observability traces vitals and Echo inspector, cascaded
 
 `canon:lore-rule` Lore advances from recorded checked work. Ambient and cinematic motion is display, never proof a product exists.
 
@@ -793,6 +1027,8 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `agent:VERA Threshold`
 - `agent:WEAVE-1`
 - `canon:ace`
+- `canon:agent-promotion`
+- `canon:cascade-update`
 - `canon:checker`
 - `canon:climate`
 - `canon:color-shape`
@@ -800,6 +1036,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `canon:drone-ability`
 - `canon:drones`
 - `canon:dropworld`
+- `canon:echo-hq-contact`
 - `canon:external`
 - `canon:formats`
 - `canon:gates`
@@ -809,14 +1046,19 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `canon:lore-rule`
 - `canon:material-supply`
 - `canon:meridian-table`
+- `canon:native_worker_upgrade`
 - `canon:north-star`
+- `canon:observability`
 - `canon:oc`
+- `canon:orbital-cycle-learning`
 - `canon:orbitals`
 - `canon:owner`
 - `canon:product-remix`
 - `canon:production-manifest`
 - `canon:sale`
 - `canon:sparks`
+- `canon:super-seed-operator`
+- `canon:system_integration`
 - `canon:tone`
 - `canon:truth`
 - `canon:universal-factory`
@@ -946,6 +1188,20 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `history:MA-2026-12-16-021`
 - `history:MA-2026-12-16-022`
 - `history:MA-2026-12-16-023`
+- `history:MA-2026-12-16-024`
+- `history:MA-2026-12-16-025`
+- `history:MA-2026-12-16-026`
+- `history:MA-2026-12-16-027`
+- `history:MA-2026-12-16-028`
+- `history:MA-2026-12-16-029`
+- `history:MA-2026-12-16-030`
+- `history:MA-2026-12-16-031`
+- `history:MA-2026-12-16-032`
+- `history:MA-2026-12-16-033`
+- `history:MA-2026-12-16-034`
+- `history:MA-2026-12-16-035`
+- `history:MA-2026-12-16-036`
+- `history:MA-2026-12-16-037`
 - `history:run-10`
 - `history:run-11`
 - `history:run-12`
@@ -1018,11 +1274,20 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `species:spark-agents`
 - `species:tailor`
 - `species:workers`
+- `system:agent-promotion`
+- `system:cascade-update`
 - `system:cluster-channels`
 - `system:drills`
+- `system:echo-hq-contact`
 - `system:immune`
+- `system:ingredient-specs-gates`
+- `system:job-trees`
 - `system:master-audit`
 - `system:memory`
+- `system:native_worker_upgrade`
+- `system:observability`
+- `system:orbital-cycle-learning`
+- `system:print-forge-preflight`
 - `system:product-remix`
 - `system:production-manifest`
 - `system:pulse-sense`
@@ -1030,10 +1295,13 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `system:registry`
 - `system:rerouting`
 - `system:resilience`
+- `system:spatial-routing`
+- `system:super-seed-operator`
+- `system:system_integration`
 - `system:teacher`
 - `system:vera-marlo`
 
-298 canon IDs indexed. A worker slice may cite only IDs that exist in the record; an unknown ID is refused, not invented.
+332 canon IDs indexed. A worker slice may cite only IDs that exist in the record; an unknown ID is refused, not invented.
 
 
 > Sources: `factory/state.json`, `factory/universe_bible_book.py`

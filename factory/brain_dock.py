@@ -95,13 +95,13 @@ class LocalGGUF:
     def __init__(self, cli=None, model=None):
         self.cli = cli or os.environ.get("OC_LLM_CLI"); self.model = model or os.environ.get("OC_LLM_MODEL")
         self.name = Path(self.model).name if self.model else "no local model"
-    def generate(self, system, prompt, n=70):
+    def generate(self, system, prompt, n=160, temperature=0.2, top_p=0.92, seed=1, context=2048):
         if not self.cli or not self.model or not Path(self.cli).exists() or not Path(self.model).exists():
             return {"ok": False, "reason": "no local model present; deterministic fallback"}
         t = time.time()
         try:
-            r = subprocess.run([self.cli, "-m", self.model, "-c", "768", "-n", str(n), "-t", "2",
-                "--temp", "0.2", "--repeat-penalty", "1.25", "-st", "--simple-io",
+            r = subprocess.run([self.cli, "-m", self.model, "-c", str(context), "-n", str(n), "-t", "2",
+                "--temp", str(temperature), "--top-p", str(top_p), "--seed", str(seed), "--repeat-penalty", "1.25", "-st", "--simple-io",
                 "--no-display-prompt", "--log-disable", "-sys", system, "-p", prompt],
                 capture_output=True, text=True, timeout=SEATS["budgets"]["timeoutSeconds"])
         except Exception as e: return {"ok": False, "reason": f"{type(e).__name__}; deterministic fallback"}

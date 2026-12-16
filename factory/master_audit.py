@@ -860,11 +860,350 @@ def production_manifest_entry():
   "checker":"Echo","authority":AUTH}
 
 
+def ingredient_specs_entry():
+ return {"audit_id":"MA-2026-12-16-024","at":"2026-12-16T11:53:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"ingredient-specs-audit",
+  "scope":"Every active planet at least 10 different ingredients with detailed construct, assembly, filing, packaging and handoff specs",
+  "status":"PARTIAL","commit":"566e703","maker":"Ace",
+  "state":"local after 566e703; 248 ingredients, minimum 15 per planet, not pushed, not phone-verified",
+  "evidence":[ev("ingredient_specs.py","fresh dated web, recorded material, detailed specs"),
+              ev("ingredient_specs.json","16 planets, 248 ingredients, envelopes and receipts"),
+              ev("INGREDIENT-SPECS.md","planet ingredient tables"),
+              ev("test_ingredient_specs.py","counts, kinds, specs, taint, idempotency")],
+  "changed":[c("material","thin planets thickened with 39 fresh dated web pointers, titles and URLs only","recorded","command","Echo")],
+  "fixed":[c("specs","ingredients are no longer names: construct, assembly, file and index, package, next-stage handoff on every one")],
+  "new":[c("ingredients","248 distinct ingredients across 16 planets, minimum 15, at least 7 kinds and 5 web each; Dropworld none")],
+  "blockedPartial":[c("blocked","market, patternry and printforge readiness or preflight only","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"ingredient-specs":"12/12"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["They need material, and material needs instructions: how to construct, assemble, file, package and send it on."],
+  "hqNotes":[{"note":"ingredient specs indexed per planet library","source":"factory/ingredient_specs.json"}],
+  "systemNotes":[{"note":"untrusted taint on every web reference","source":"factory/ingredient_specs.py"}],
+  "lessons":["IF a planet has ingredients THEN each one carries its full spec and handoff.",
+             "IF material is thin THEN feed it dated pointers, never invent knowledge."],
+  "nextProof":"one factory job consuming ingredient spec IDs end to end, then human rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def gated_validation_entry():
+ return {"audit_id":"MA-2026-12-16-025","at":"2026-12-16T11:56:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"gated-validation-audit",
+  "scope":"Full gated validation pipeline on five planets only, eleven keep rerouting room",
+  "status":"PARTIAL","commit":"ef82046","maker":"Ace",
+  "state":"local after ef82046; market, rnd, m2m, proving, assay gated; not pushed, not phone-verified",
+  "evidence":[ev("gated_validation.py","schema, grounding, factual, sandbox, preflight gates"),
+              ev("gated_validation.json","five seeds pass, nine fail cases, reroute paths"),
+              ev("GATED-VALIDATION.md","why these five, roles, fail paths"),
+              ev("test_gated_validation.py","counts, roles, UNKNOWN price, unsafe code")],
+  "changed":[c("validation","creative ideation separated from factual, structural and utility checks on five planets","recorded","proving","Echo")],
+  "fixed":[c("rerouting","full pipeline not on all planets; eleven creative lanes stay open with named fail paths")],
+  "new":[c("gates","required JSON fields, vague auto-reject, safe sandbox, completeness, pre-flight rubric")],
+  "blockedPartial":[c("evidence","human complaint OPEN_SLOT; market readiness only","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"gated-validation":"14/14"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Five planets carry the full gates so the other eleven can still move and reroute."],
+  "hqNotes":[{"note":"gated validation indexed, five planets","source":"factory/gated_validation.json"}],
+  "systemNotes":[{"note":"pricing and temperature UNKNOWN; sandbox arithmetic only","source":"factory/gated_validation.py"}],
+  "lessons":["IF a planet invents facts easily THEN gate it fully; leave the rest room to reroute.",
+             "IF a field is vague THEN reject it in code, not in a prompt."],
+  "nextProof":"one factory job through the five gates end to end, then human rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def job_trees_entry():
+ return {"audit_id":"MA-2026-12-16-026","at":"2026-12-16T12:14:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"job-trees-audit",
+  "scope":"Small job trees on planets with natives inside rotating OC orbital network",
+  "status":"PARTIAL","commit":"b3566a7","maker":"Ace",
+  "state":"local after b3566a7; rings are task state, cluster flow primary, not pushed, not phone-verified",
+  "evidence":[ev("job_trees.py","native mind, bounded trees, gravity, laps, reroute"),
+              ev("job_trees.json","PM-09 five gates, VERA, 16 native minds, bad cases"),
+              ev("JOB-TREES.md","planet trees and honest limits"),
+              ev("test_job_trees.py","caps, natives, gates, replay, preservation")],
+  "changed":[c("network","orbital rings reconciled as task state; planets keep rotating and pulses start anywhere","recorded","m2m","Echo")],
+  "fixed":[c("loops","three laps hold for MARLO/human; score and clockwise-only traffic never decide")],
+  "new":[c("natives","deterministic job-tree mind on 16 planets, all prior native capabilities preserved")],
+  "blockedPartial":[c("proof","recorded PM-09 evidence crown, no new warehouse product","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"job-trees":"32/32"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["The tree is small and local; Orbital Command keeps rotating."],
+  "hqNotes":[{"note":"job trees indexed on planets with natives","source":"factory/job_trees.json"}],
+  "systemNotes":[{"note":"deterministic native processing, no LLM per native","source":"factory/job_trees.py"}],
+  "lessons":["IF a job needs shape THEN grow a small planet tree inside the rotating network; distance and cycles decide contact windows, both planets consent.",
+             "IF work circles three laps THEN MARLO holds it; circling is not progress."],
+  "nextProof":"one new factory order born as a planet job tree, then phone test",
+  "checker":"Echo","authority":AUTH}
+
+
+def orbital_cycle_entry():
+ d=json.loads((FAC/"job_trees.json").read_text()); y=d["proof"]["orbitalCycleBackbone"]
+ return {"audit_id":"MA-2026-12-16-027","at":"2026-12-16T12:20:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"orbital-cycle-backbone-audit",
+  "scope":"Fixed tracks, moving planets, thought-tree detach, unbroken OC backbone",
+  "status":"PARTIAL","commit":"d525a14","maker":"Ace",
+  "state":"local after d525a14; distance prices store-and-forward lanes and never removes them; not pushed or phone-verified",
+  "evidence":[ev("job_trees.py","cycle backbone routes, samples, special ticks"),
+              ev("job_trees.json","125 samples, all HQ reachable, cluster connected"),
+              ev("test_job_trees.py","fixed track, farthest, detached tree, consent")],
+  "changed":[c("network","thought-tree overlay separated from persistent cluster/HQ backbone","recorded","command","Echo")],
+  "fixed":[c("cycle","phase changes neighbors, relay ticks, Orbitals, paths, windows and local growth")],
+  "new":[c("proof",f"{y['sampling']['samples']} samples to tick {y['sampling']['horizonTicks']}; farthest M2M-Far Reach {y['summary']['farthestM2MFarreach']}")],
+  "blockedPartial":[c("proof","live browser tick UNKNOWN; distance-only local model, no server or phone proof","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"job-trees":"40/40"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["The track is fixed. The planet is not. The tree can detach; the network does not break from distance."],
+  "hqNotes":[{"note":"HQ heartbeat, record and gates reachable; HQ does not dictate tree consent","source":"factory/job_trees.json"}],
+  "systemNotes":[{"note":"engine ticks and Orbitals, not server latency or real physics","source":"factory/job_trees.py"}],
+  "lessons":["IF planets spread far THEN detach the thought tree healthfully and store-and-forward on the backbone.",
+             "IF rotation changes nothing THEN it is animation; phase must change neighbors, cost, paths and windows."],
+  "nextProof":"one new factory order born as a planet job tree across a contact cycle, then phone test",
+  "checker":"Echo","authority":AUTH}
+
+
+def spatial_routing_entry():
+ return {"audit_id":"MA-2026-12-16-028","at":"2026-12-16T12:22:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"spatial-routing-audit",
+  "scope":"Modular spatial routing, bounded moons, comet job packets, finite dry-run",
+  "status":"PARTIAL","commit":"d525a14","maker":"Ace",
+  "state":"local; fixed tracks, brush consent, leases, no server, installer, new branch, push or interface change",
+  "evidence":[ev("spatial_routing.py","schema, config, state, comet lease, finite dry-run"),
+              ev("spatial_routing.json","16 planets, 48 moons, 50 ticks, far backbone"),
+              ev("spatial_routing_config.json","real OC tracks and payload schemas"),
+              ev("test_spatial_routing.py","consent, drones, lease, far connected")],
+  "changed":[c("network","spatial coordinates feed existing map/filter data","recorded","command","Echo")],
+  "fixed":[c("safety","job gravity and leases replace planet shrinking, repulsion and auto-connect")],
+  "new":[c("spatial","16 planets, 48 bounded moons, comet PM-09 packet, 50-tick telemetry")],
+  "blockedPartial":[c("proof","static local ticks; no WebSocket, Redis, daemon, live tick or phone proof","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"spatial-routing":"12/12","job-trees":"40/40"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Proximity opens a window. Both planets decide."],
+  "hqNotes":[{"note":"spatial layer indexed; backbone remains whole","source":"factory/spatial_routing.json"}],
+  "systemNotes":[{"note":"comets are packets, drones bounded, compute weight UNKNOWN","source":"factory/spatial_routing.py"}],
+  "lessons":["IF priority rises THEN move the job, never the planet track.",
+             "IF work duplicates THEN lease and dedupe, never repulsion."],
+  "nextProof":"one new factory order across a brush cycle, then phone test",
+  "checker":"Echo","authority":AUTH}
+
+
+def cascade_entry():
+ return {"audit_id":"MA-2026-12-16-029","at":"2026-12-16T12:25:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"cascade-update-audit",
+  "scope":"Cascade update: index, lore, agents, feed, filter, Bible, libraries, registry",
+  "status":"PARTIAL","commit":"df25b12","maker":"Ace",
+  "state":"local; additive cascade, interface unchanged, contradictions held for owner",
+  "evidence":[ev("cascade_update.py","checklist, surfaces, held contradictions"),
+              ev("cascade_update.json","filter rows, history, feed, character knowledge"),
+              ev("CASCADE-UPDATE.md","owner exact words and held decisions"),
+              ev("test_cascade_update.py","findability and no-loss counts")],
+  "changed":[c("system","ingredient specs, gated validation, job trees, spatial routing known to index feed filter Bible lore agents","recorded","command","Echo")],
+  "fixed":[c("cascade","additions no longer live only in their own files")],
+  "new":[c("rule","crush remove contradict stops that part and owner is told")],
+  "blockedPartial":[c("interface","new visible card held for owner tap and phone test","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"cascade-update":"see test_cascade_update.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Update the cascade. Hold the contradiction. Tell the owner."],
+  "hqNotes":[{"note":"cascade index known to HQ","source":"factory/cascade_update.json"}],
+  "systemNotes":[{"note":"recorded truth only, truth deleted 0","source":"factory/cascade_update.py"}],
+  "lessons":["IF something is added THEN cascade it everywhere it touches.",
+             "IF a cascade would crush or contradict THEN stop that part and tell the owner."],
+  "nextProof":"owner phone test; one new factory order born as a planet job tree",
+  "checker":"Echo","authority":AUTH}
+
+
+def print_forge_entry():
+ return {"audit_id":"MA-2026-12-16-030","at":"2026-12-16T12:29:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"print-forge-preflight-audit",
+  "scope":"Print Forge deterministic preflight, cascaded","status":"PARTIAL","commit":"1f01ed0","maker":"Ace",
+  "state":"local preflight only; tools absent BLOCKED; interface unchanged",
+  "evidence":[ev("print_forge_preflight.py","work order, OpenSCAD, static gates"),
+              ev("print_forge_preflight.json","bad cases, blocked tools, job tree"),
+              ev("print_forge_preflight.scad","parametric original blank"),
+              ev("test_print_forge_preflight.py","honest blocked gates")],
+  "changed":[c("printforge","preflight known to cascade index feed filter Bible lore agents","recorded","printforge","Echo")],
+  "fixed":[c("claims","no faked STL watertight slicer time filament or render")],
+  "new":[c("preflight","PF-PREFLIGHT-001 static pass, six bad cases")],
+  "blockedPartial":[c("tools","OpenSCAD trimesh PrusaSlicer renders printer test print BLOCKED","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"print-forge":"10/10"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Preflight only. Absent tool means blocked, never invented."],
+  "hqNotes":[{"note":"Print Forge preflight indexed","source":"factory/print_forge_preflight.json"}],
+  "systemNotes":[{"note":"zero LLM agents inside OC","source":"factory/print_forge_preflight.py"}],
+  "lessons":["IF a tool is absent THEN block that gate and name it.","IF three strikes fail THEN MARLO or human hold, never delete."],
+  "nextProof":"owner-approved tool install or printer profile, then compile and mesh audit",
+  "checker":"Echo","authority":AUTH}
+
+
+def orbital_cycle_learning_entry():
+ return {"audit_id":"MA-2026-12-16-031","at":"2026-12-16T12:37:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"orbital-cycle-learning-audit",
+  "scope":"Cycle-aware orbital learning, programs orbiting planets, cascaded","status":"PARTIAL","commit":"aa176c0","maker":"Ace",
+  "state":"local deterministic; structure and interface unchanged; live display bridge held for owner tap",
+  "evidence":[ev("orbital_cycle_learning.py","phase period recurrence, programs, ridge learning, planning"),
+              ev("orbital_cycle_learning.json","held-out curve, loop, bottleneck, bad cases"),
+              ev("ORBITAL-CYCLE-LEARNING.md","owner exact words and proof"),
+              ev("test_orbital_cycle_learning.py","cycle vs no-cycle, consent, cascade")],
+  "changed":[c("network","orbit circle cycle first-class in index feed filter Bible lore agents natives","recorded","command","Echo")],
+  "fixed":[c("claims","analytic prior separated from learning; no neural live or phone claim")],
+  "new":[c("learning","16 cycle samples per pair MAE 0.901 units, window hit 1.0; no-cycle 244.763, 0.585")],
+  "blockedPartial":[c("interface","live display bridge held for owner tap and phone test","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"orbital-cycle-learning":"see test_orbital_cycle_learning.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Know the circle. Prepare before the window. Both planets decide."],
+  "hqNotes":[{"note":"cycle learning indexed; backbone whole","source":"factory/orbital_cycle_learning.json"}],
+  "systemNotes":[{"note":"deterministic ridge plus analytic prior, no neural learning","source":"factory/orbital_cycle_learning.py"}],
+  "lessons":["IF the system knows phase and period THEN it learns the cycle from far fewer outcomes.","IF a prediction is good THEN prepare only; gates and consent still decide."],
+  "nextProof":"owner tap for live display bridge, then phone test",
+  "checker":"Echo","authority":AUTH}
+
+
+def echo_hq_contact_entry():
+ return {"audit_id":"MA-2026-12-16-032","at":"2026-12-16T12:47:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"echo-hq-contact-audit",
+  "scope":"Read-only key questions to Ace Echo and Command HQ, cascaded","status":"PARTIAL","commit":"d4213ff","maker":"Ace",
+  "state":"local deterministic; interface unchanged; transcript generated from records at ask time",
+  "evidence":[ev("echo_hq_contact.py","question packets, recorded answers, refusals"),
+              ev("test_echo_hq_contact.py","records, unknown, malformed, gated, cascade")],
+  "changed":[c("network","Echo and HQ contact in index feed filter Bible lore agents natives","recorded","command","Echo")],
+  "fixed":[c("claims","filter 149/150 diagnosed from records, not silently fixed; no invented inhabitant speech")],
+  "new":[c("contact","18 named key questions, ACK and hash, append-only contact log")],
+  "blockedPartial":[c("interface","no new screen in this piece; live browser tick UNKNOWN","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"echo-hq-contact":"see test_echo_hq_contact.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Ask a named question. Read the sources. UNKNOWN is an answer."],
+  "hqNotes":[{"note":"contact indexed; questions never become commands","source":"factory/echo_hq_contact.py"}],
+  "systemNotes":[{"note":"deterministic recorded answers, zero LLM agents","source":"factory/echo_hq_contact.py"}],
+  "lessons":["IF a record is missing THEN answer UNKNOWN, never invent.","IF a question asks for a gated action THEN refuse it; the owner tap decides."],
+  "nextProof":"one new order born as a planet job tree, then human rights and rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def super_seed_operator_entry():
+ return {"audit_id":"MA-2026-12-16-033","at":"2026-12-16T12:49:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"super-seed-operator-audit",
+  "scope":"Super Seed Shell operator screen and Shell bug fixes, cascaded","status":"PARTIAL","commit":"887784b","maker":"Ace",
+  "state":"local harness tested; additive screen only; phone test owed",
+  "evidence":[ev("super_seed_operator.py","abilities, bugs fixed and left, gates")],
+  "changed":[c("shell","operator screen in index feed filter Bible lore agents natives","recorded","command","Echo")],
+  "fixed":[c("shell","expiry on load, tick arrival, legacy shuttle, fleet double count, orphaned session, silent start, issuance save")],
+  "new":[c("operator","placed in world, who is here, Echo HQ questions, knowledge Orbitals file gifts with receipts")],
+  "blockedPartial":[c("phone","not phone-verified; his phone test is the next proof","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"super-seed-operator":"harness-super-seed-operator.js"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Placed in the world. Big options. Receipts for every gift."],
+  "hqNotes":[{"note":"operator screen indexed; gates stay","source":"factory/super_seed_operator.py"}],
+  "systemNotes":[{"note":"deterministic records, no invented speech","source":"factory/super_seed_operator.py"}],
+  "lessons":["IF a Shell is in transit past ETA THEN recorded arrival happens, never fake arrival before it.","IF knowledge is given THEN it is a packet through review, not instant competence."],
+  "nextProof":"owner phone test of the operator screen",
+  "checker":"Echo","authority":AUTH}
+
+
+def agent_promotion_entry():
+ pr=json.loads((FAC/"agent_promotion_proof.json").read_text()) if (FAC/"agent_promotion_proof.json").exists() else {}
+ sm=pr.get("summary",{})
+ return {"audit_id":"MA-2026-12-16-034","at":"2026-12-16T12:59:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"agent-promotion-audit",
+  "scope":"Named agent promotion, larger shared local model, creative aspects, planet memory, systems wiring and harnesses, cascaded","status":"PARTIAL","commit":"a37ef3f","maker":"Ace",
+  "state":"local only; model runs only when a local process is called; GitHub Pages has no model; not always-on or phone-verified",
+  "evidence":[ev("agent_promotion.py","99 named identities, typed tools, agent loop, proof "+json.dumps(sm,sort_keys=True)[:500])],
+  "changed":[c("agents","99 named identities reconciled, 97 active promoted beside identity, 2 sealed; lore history identity hashes kept","recorded","command","Echo")],
+  "fixed":[c("memory","species_of recognised only HQ and QUILL; planet cap was paper only; mini database caps stayed old")],
+  "new":[c("promotion","one shared Qwen3-4B Q4_K_M Apache-2.0 local model, Dreamer facet each, doubled memory caps, typed tools, Ace out of the loop harness")],
+  "blockedPartial":[c("runtime","no server, not always-on, phone and GitHub Pages have no model","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"agent-promotion":"factory/test_agent_promotion.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Ace is not the runtime. Orders from recorded shelves, model creates, deterministic OC checks."],
+  "hqNotes":[{"note":"agent promotion indexed; gates stay","source":"factory/agent_promotion.py"}],
+  "systemNotes":[{"note":"one shared model in rotation, not 99 minds","source":"factory/agent_promotion.py"}],
+  "lessons":["IF a named agent is refused by memory THEN fix the registry from records, never invent a person.","IF sampling is hot THEN it stays in the Dreamer sandbox and deterministic gates stay cold."],
+  "nextProof":"more queued agents through the local loop, then one packet through rights and human rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+
+def native_worker_upgrade_entry():
+ return {"audit_id":"MA-2026-12-16-035","at":"2026-12-16T13:14:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"native_worker_upgrade-audit",
+  "scope":"Natives and workers upgrade, cascaded","status":"PARTIAL","commit":"2ec1ba5","maker":"Ace",
+  "state":"local only; not always-on or phone-verified; GitHub Pages has no model",
+  "evidence":[ev("native_worker_upgrade.py","Native triads keep deterministic job-tree minds; exact-ID material reaching, summary cards, Planner model turn only when earned, Organizer ambiguity only, librarian recall, crews hands not heads, Hearts cycle readiness, regular drones no brain. Unseen-job proof fewer moves and laps, VERA checked, lesson reused. Local only.")],
+  "changed":[c("oc","Native triads keep deterministic job-tree minds; exact-ID material reaching, summary cards, Planner model turn only when earned, Organizer ambiguity only, librarian recall, crews hands not heads, Hearts cycle readiness, regular drones no brain. Unseen-job proof fewer moves and laps, VERA checked, le","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named, never relabelled")],
+  "new":[c("oc","Natives and workers upgrade")],
+  "blockedPartial":[c("runtime","no server, not always-on, phone test owed","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"native_worker_upgrade":"factory/test_native_worker_upgrade.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Ace is not the runtime; recorded orders, deterministic OC checks, owner gates."],
+  "hqNotes":[{"note":"native_worker_upgrade indexed; gates stay","source":"factory/native_worker_upgrade.py"}],
+  "systemNotes":[{"note":"Natives and workers upgrade","source":"factory/native_worker_upgrade.py"}],
+  "lessons":["IF proof is local THEN never claim live, phone or sales.","IF a gate is UNKNOWN THEN stop at the gate."],
+  "nextProof":"phone test and real rights/rehearsal path",
+  "checker":"Echo","authority":AUTH}
+
+
+def system_integration_entry():
+ return {"audit_id":"MA-2026-12-16-036","at":"2026-12-16T13:15:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"system_integration-audit",
+  "scope":"Full system update integration, puzzle, friendship and judgment, cascaded","status":"PARTIAL","commit":"e3f2bd9","maker":"Ace",
+  "state":"local only; not always-on or phone-verified; GitHub Pages has no model",
+  "evidence":[ev("system_integration.py","Capability broadcast ACK rollback, recorded chat feed worries, common interest good news, assigned puzzle joint work with identification, fireman capability knowledge, friendship meter filing, HQ halt rotating judge dispute records, doom auditor Iceman drones proving, bad behavior slower for a period, Universe Bible new chapter not finished. Local only, not phone-verified.")],
+  "changed":[c("oc","Capability broadcast ACK rollback, recorded chat feed worries, common interest good news, assigned puzzle joint work with identification, fireman capability knowledge, friendship meter filing, HQ halt rotating judge dispute records, doom auditor Iceman drones proving, bad behavior slower for a perio","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named, never relabelled")],
+  "new":[c("oc","Full system update integration, puzzle, friendship and judgment")],
+  "blockedPartial":[c("runtime","no server, not always-on, phone test owed","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"system_integration":"factory/test_system_integration.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Ace is not the runtime; recorded orders, deterministic OC checks, owner gates."],
+  "hqNotes":[{"note":"system_integration indexed; gates stay","source":"factory/system_integration.py"}],
+  "systemNotes":[{"note":"Full system update integration, puzzle, friendship and judgment","source":"factory/system_integration.py"}],
+  "lessons":["IF proof is local THEN never claim live, phone or sales.","IF a gate is UNKNOWN THEN stop at the gate."],
+  "nextProof":"phone test and real rights/rehearsal path",
+  "checker":"Echo","authority":AUTH}
+
+
+def observability_entry():
+ return {"audit_id":"MA-2026-12-16-037","at":"2026-12-16T13:46:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"observability-audit",
+  "scope":"Central observability traces vitals and Echo inspector, cascaded","status":"PARTIAL","commit":"be9d1b1","maker":"Ace",
+  "state":"local only; not always-on or phone-verified; GitHub Pages has no model",
+  "evidence":[ev("observability.py","Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.")],
+  "changed":[c("oc","Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named, never relabelled")],
+  "new":[c("oc","Central observability traces vitals and Echo inspector")],
+  "blockedPartial":[c("runtime","no server, not always-on, phone test owed","blocked"),
+    c("gates","rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales","blocked")],
+  "tests":{"observability":"factory/test_observability.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Ace is not the runtime; recorded orders, deterministic OC checks, owner gates."],
+  "hqNotes":[{"note":"observability indexed; gates stay","source":"factory/observability.py"}],
+  "systemNotes":[{"note":"Central observability traces vitals and Echo inspector","source":"factory/observability.py"}],
+  "lessons":["IF proof is local THEN never claim live, phone or sales.","IF a gate is UNKNOWN THEN stop at the gate."],
+  "nextProof":"phone test and real rights/rehearsal path",
+  "checker":"Echo","authority":AUTH}
+
+
 def build(path=None,write=True):
  sec=SEC.build(path,write=write); q=QG.build(path,write=write)
  o=OT.build(path,write=write); r=RT.build(path,write=write)
  t=Trail(path)
- r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0"); r20=t.append(universe_bible_book_entry(),current="62f2534"); r21=t.append(product_drills_10_entry(),current="a49f3d3") if (FAC/"product_drills_10.py").exists() else None; r22=t.append(product_remix_entry(),current="a49f3d3") if (FAC/"product_remix.py").exists() else None; r23=t.append(production_manifest_entry(),current="9eed578") if (FAC/"production_manifest.py").exists() else None
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0"); r20=t.append(universe_bible_book_entry(),current="62f2534"); r21=t.append(product_drills_10_entry(),current="a49f3d3") if (FAC/"product_drills_10.py").exists() else None; r22=t.append(product_remix_entry(),current="a49f3d3") if (FAC/"product_remix.py").exists() else None; r23=t.append(production_manifest_entry(),current="9eed578") if (FAC/"production_manifest.py").exists() else None; r24=t.append(ingredient_specs_entry(),current="566e703") if (FAC/"ingredient_specs.py").exists() else None; r25=t.append(gated_validation_entry(),current="ef82046") if (FAC/"gated_validation.py").exists() else None; r26=t.append(job_trees_entry(),current="b3566a7") if (FAC/"job_trees.py").exists() else None; r27=t.append(orbital_cycle_entry(),current="d525a14") if (FAC/"job_trees.json").exists() else None; r28=t.append(spatial_routing_entry(),current="d525a14") if (FAC/"spatial_routing.py").exists() else None; r29=t.append(cascade_entry(),current="df25b12") if (FAC/"cascade_update.py").exists() else None; r30=t.append(print_forge_entry(),current="1f01ed0") if (FAC/"print_forge_preflight.py").exists() else None; r31=t.append(orbital_cycle_learning_entry(),current="aa176c0") if (FAC/"orbital_cycle_learning.py").exists() else None; r32=t.append(echo_hq_contact_entry(),current="d4213ff") if (FAC/"echo_hq_contact.py").exists() else None; r33=t.append(super_seed_operator_entry(),current="887784b") if (FAC/"super_seed_operator.py").exists() else None; r34=t.append(agent_promotion_entry(),current="a37ef3f") if (FAC/"agent_promotion.py").exists() else None; r35=t.append(native_worker_upgrade_entry(),current="2ec1ba5") if (FAC/"native_worker_upgrade.py").exists() else None; r36=t.append(system_integration_entry(),current="e3f2bd9") if (FAC/"system_integration.py").exists() else None; r37=t.append(observability_entry(),current="be9d1b1") if (FAC/"observability.py").exists() else None
  entries=t.entries(); chain=t.verify_chain()
  index={}
  for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
@@ -878,7 +1217,7 @@ def build(path=None,write=True):
   "and the lessons filed where the system can learn from them. No private data inside.")
  out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
   "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
-  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23],"chain":chain,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29,r30,r31,r32,r33,r34,r35,r36,r37],"chain":chain,
   "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
       if k not in ("seq","prevHash","entryHash")},current=head()),
       "auditedCommit":e["commit"],"currentHead":head()} for e in entries},

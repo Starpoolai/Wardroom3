@@ -24,8 +24,8 @@ import master_ai as MA
 FAC, OUT = B.FAC, B.FAC / "mini_librarians.json"
 ROSTER = Path.home() / "workspace/goals/wardroom3-orbital-command-digital-products/files/two-groups-2026-12-15/two-groups.json"
 CAPS = {  # new labelled caps; current measured sizes reported in build
- "mini_in_head": {"records": 64, "bytes": 256 * 1024},
- "baby_planet": {"records": 2000, "bytes": 8 * 1024 * 1024},
+ "mini_in_head": {"records": 128, "bytes": 512 * 1024},  # 200% Dec 16 2026 promotion
+ "baby_planet": {"records": 4000, "bytes": 16 * 1024 * 1024},  # 200%, enforced in swarm_memory
  "species_cargo_pruning": {"records": 10000, "bytes": 64 * 1024 * 1024},
  "main_central_hq": {"records": 100000, "bytes": 512 * 1024 * 1024}}
 TEN_PARTS = ["1 main named AI agents only, recorded roster",
@@ -84,6 +84,11 @@ class MiniLibrarians:
               (name, x["planet"], SM.species_of(name) or "spark-agents",
                1 if x["planet"] == "dropworld" else 0,
                CAPS["mini_in_head"]["records"], CAPS["mini_in_head"]["bytes"]))
+        # Promotion raises existing heads too; contents untouched.
+        self.db.execute("UPDATE mini_librarians SET cap_records=?, cap_bytes=?",
+          (CAPS["mini_in_head"]["records"], CAPS["mini_in_head"]["bytes"]))
+        self.db.execute("UPDATE mini_librarians SET cap_records=256, cap_bytes=1048576 "
+                        "WHERE agent IN ('ATLAS','Tova Meridian','ROUTE-1')")
         self.db.commit()
     def _head(self, agent, requester=None):
         requester = requester or agent

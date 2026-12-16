@@ -27,14 +27,14 @@ ck(len(b['countermeasures'])>=8,'bid countermeasures')
 ck(m['count']==58 and 'QUILL' in m['agents'] and 'Iceman' in m['agents'],'58 main named')
 ck(not any(a in m['agents'] for a in ('assay-monitor','Porter','Klik','Tailor')),'natives species excluded')
 caps=[m['caps'][k]['records'] for k in ('mini_in_head','baby_planet','species_cargo_pruning','main_central_hq')]
-ck(caps==sorted(caps) and caps[0]==64,'smaller caps')
+ck(caps==sorted(caps) and caps[0]==128,'smaller caps')
 ck(m['proof']['validator']['ok'] and m['proof']['ownRecall'],'own recall proof')
 ck(not m['proof']['otherAgentRefused']['ok'] and not m['proof']['nativeRefused']['ok'] and not m['proof']['droneRefused']['ok'],'access refusals')
 ck(set(m['sealed'])=={'Gaia Knot','SIFT'},'sealed')
 # Overflow in isolated DB: cap holds, link/hash stub remains.
 tmp=Path(tempfile.mkdtemp())/'brain.db'; x=ML.MiniLibrarians(tmp); x.setup()
-for i in range(70): x.file('QUILL','own_action',f'simulated own action {i}',{'i':i},now=1000+i)
-ck(x.usage('QUILL')['records']<=64,'overflow cap')
+for i in range(140): x.file('QUILL','own_action',f'simulated own action {i}',{'i':i},now=1000+i)
+ck(x.usage('QUILL')['records']<=128,'overflow cap')
 ck(any(r['kind']=='overflow_link' for r in x.search('QUILL','simulated own action',now=2000)['hits']) or
    x.db.execute("SELECT COUNT(*) FROM mini_records WHERE kind='overflow_link'").fetchone()[0]>0,'overflow link')
 x.close()

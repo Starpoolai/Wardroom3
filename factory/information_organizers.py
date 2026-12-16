@@ -257,7 +257,7 @@ def species():
               "color":cur["color"],"colorCode":cur["code"],"shape":shape,
               "identity":f"{cur['color']} {shape}; color says planet, shape says pair job",
               "namespace":"species-organizers/"+planet,
-              "ownWorkIndex":{"records":64,"bytes":262144,"scope":"own organizing work only",
+              "ownWorkIndex":{"records":128,"bytes":524288,"scope":"own organizing work only",
                               "miniLibrarian":False,"libraryDuties":False},
               "cluster":{"cluster":planet,"lanes":[planet+" Heart",planet+" natives"]+cur["workers"],
                          "pulse":"localized diagnostic and echo through Pulse Sense",

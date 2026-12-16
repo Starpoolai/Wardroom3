@@ -5,7 +5,7 @@ p=d['proof']
 ck("6 blueprints",len(d['blueprints'])==6)
 ck("25 sources hashed",len(d["current"]["sources"])==25 and all(len(v['sha256'])==64 for v in d['current']['sources'].values()))
 ck("agent current",p['agent']['ok'] and p['agent']['currentAtSpawn'] and not p['agent']['redrawNeeded'])
-ck("agent mini sheets",p['agent']['miniLibrarian']['records']==64 and p['agent']['cheatSheets']==10 and p['agent']['schematics']==10)
+ck("agent mini sheets",p['agent']['miniLibrarian']['records']==128 and p['agent']['cheatSheets']==10 and p['agent']['schematics']==10)
 ck("planet current honest",p['planet']['ok'] and p['planet']['productionInvented']==0 and p['planet']['sheetSlots']['cheatSheets']==10)
 ck("drone no brain",p['drone']['ok'] and not p['drone']['brain'] and not p['drone']['miniLibrarian'] and not p['drone']['learning'])
 ck("native ship product",all(p[k]['ok'] for k in ('native','ship','product')))
