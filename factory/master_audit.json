@@ -123,6 +123,7 @@
   {
    "audit_id": "MA-2026-12-16-017",
    "entryHash": "67d7d49e554911053a379e277b1dc90fc60146b5bf089664c7ded989e2c39db0",
+   "idempotent": true,
    "notification": {
     "hq": [
      "ATLAS",
@@ -135,16 +136,49 @@
     "ok": true,
     "topic": "topic:master_audit"
    },
-   "ok": true,
-   "prevHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
-   "seq": 17,
-   "staleCommit": false
+   "ok": true
+  },
+  {
+   "audit_id": "MA-2026-12-16-018",
+   "entryHash": "d03765c8639dab545df34dbaffba778fc4caa12d19d0778693a604d4b2e26881",
+   "idempotent": true,
+   "notification": {
+    "hq": [
+     "ATLAS",
+     "Tova Meridian",
+     "ROUTE-1",
+     "Echo"
+    ],
+    "learning": "distilled rules/notes/playbook; no neural weight training",
+    "lessonsFiled": 3,
+    "ok": true,
+    "topic": "topic:master_audit"
+   },
+   "ok": true
+  },
+  {
+   "audit_id": "MA-2026-12-16-019",
+   "entryHash": "50d37b159e058d21fefd168a7dac9ecb9b2758c8602978883e5812d88b26bb7a",
+   "idempotent": true,
+   "notification": {
+    "hq": [
+     "ATLAS",
+     "Tova Meridian",
+     "ROUTE-1",
+     "Echo"
+    ],
+    "learning": "distilled rules/notes/playbook; no neural weight training",
+    "lessonsFiled": 3,
+    "ok": true,
+    "topic": "topic:master_audit"
+   },
+   "ok": true
   }
  ],
  "at": "2026-12-16 08:57 PST",
  "chain": {
   "bad": [],
-  "entries": 17,
+  "entries": 19,
   "ok": true
  },
  "cinematicActions": [
@@ -387,6 +421,32 @@
    "visibility": "shared",
    "when": "2026-12-16",
    "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-018",
+   "kind": "upgrade-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-018. 1 changed, 2 fixed, 1 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-018 upgrade-audit PARTIAL: locals merge every recorded source, dedupe by URL; hourly Robot 0088e28 rewrote web-ingest with five planets; run 14 45e8a7a replaced shelves from that file alone; state restored 51 filed across 16 planets from existing records, kept five identical; test refuses a five-planet snapshot emptying feeder shelves",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-019",
+   "kind": "upgrade-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-019. 1 changed, 1 fixed, 2 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-019 upgrade-audit PARTIAL: Master Orchestrator batches 3-8 typed jobs from recorded canon only; locked canon slice by exact ID; missing is OPEN_SLOT; delta proposed owner-gated; schema bounce once with exact error then quarantine; VERA 3-strike content separate; cross-linked draft modules, never SKU or sale claims",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
   }
  ],
  "future": "bi-weekly Master Audit calls append_entry(entry) with the same schema; HQ notified each time",
@@ -524,6 +584,20 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-018 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 1 new, 3 blocked/partial. Next proof: push with approval, next factory run keeps 51 or more filed",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-019 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked packet, same boundary",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Echo",
     "kind": "master_audit",
     "state": "filed",
@@ -643,6 +717,20 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-018 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 1 new, 3 blocked/partial. Next proof: push with approval, next factory run keeps 51 or more filed",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-019 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked packet, same boundary",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "ROUTE-1",
     "kind": "master_audit",
     "state": "filed",
@@ -762,6 +850,20 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-018 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 1 new, 3 blocked/partial. Next proof: push with approval, next factory run keeps 51 or more filed",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-019 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked packet, same boundary",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Tova Meridian",
     "kind": "master_audit",
     "state": "filed",
@@ -878,11 +980,25 @@
     "kind": "master_audit",
     "state": "filed",
     "text": "Master Audit MA-2026-12-16-017 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone shows exact words and taps the X",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-018 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 1 new, 3 blocked/partial. Next proof: push with approval, next factory run keeps 51 or more filed",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-019 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 2 new, 3 blocked/partial. Next proof: one approved model-dock worker on one locked packet, same boundary",
     "topic": "master audit trail index lessons"
    }
   ],
   "learning": "distilled rules/notes/playbook in hq-master-archive; no neural weight training",
-  "lessonsFiled": 51,
+  "lessonsFiled": 57,
   "roles": [
    "ATLAS",
    "Tova Meridian",
@@ -910,7 +1026,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "GUARD-1": [
     "MA-2026-12-16-002"
@@ -948,6 +1066,9 @@
    ],
    "blueprint": [
     "MA-2026-12-16-006"
+   ],
+   "boundary": [
+    "MA-2026-12-16-019"
    ],
    "broadcasts": [
     "MA-2026-12-16-007"
@@ -1009,6 +1130,9 @@
    "dream100": [
     "MA-2026-12-16-008"
    ],
+   "drift": [
+    "MA-2026-12-16-019"
+   ],
    "drills": [
     "MA-2026-12-16-002"
    ],
@@ -1039,7 +1163,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "flow": [
     "MA-2026-12-16-012"
@@ -1059,7 +1185,8 @@
    ],
    "harvest": [
     "MA-2026-12-16-010",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-018"
    ],
    "heartbeat": [
     "MA-2026-12-16-014"
@@ -1105,6 +1232,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015"
    ],
+   "locals": [
+    "MA-2026-12-16-018"
+   ],
    "loop": [
     "MA-2026-12-16-003"
    ],
@@ -1116,6 +1246,12 @@
    ],
    "model": [
     "MA-2026-12-16-010"
+   ],
+   "models": [
+    "MA-2026-12-16-019"
+   ],
+   "modules": [
+    "MA-2026-12-16-019"
    ],
    "native": [
     "MA-2026-12-16-016"
@@ -1132,6 +1268,9 @@
    "network": [
     "MA-2026-12-16-002"
    ],
+   "orchestration": [
+    "MA-2026-12-16-019"
+   ],
    "overhead": [
     "MA-2026-12-16-005",
     "MA-2026-12-16-006"
@@ -1144,13 +1283,16 @@
    ],
    "phone": [
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "proof": [
     "MA-2026-12-16-011"
    ],
    "push": [
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018"
    ],
    "readability": [
     "MA-2026-12-16-017"
@@ -1162,7 +1304,8 @@
     "MA-2026-12-16-011"
    ],
    "regression": [
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018"
    ],
    "resilience": [
     "MA-2026-12-16-005",
@@ -1182,6 +1325,9 @@
    ],
    "security": [
     "MA-2026-12-16-002"
+   ],
+   "shelves": [
+    "MA-2026-12-16-018"
    ],
    "signing": [
     "MA-2026-12-16-002"
@@ -1275,6 +1421,12 @@
    ],
    "MA-2026-12-16-017": [
     "MA-2026-12-16-017"
+   ],
+   "MA-2026-12-16-018": [
+    "MA-2026-12-16-018"
+   ],
+   "MA-2026-12-16-019": [
+    "MA-2026-12-16-019"
    ]
   },
   "changeType": {
@@ -1295,7 +1447,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "changed": [
     "MA-2026-12-16-001",
@@ -1314,7 +1468,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "fixed": [
     "MA-2026-12-16-001",
@@ -1333,7 +1489,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "new": [
     "MA-2026-12-16-001",
@@ -1352,7 +1510,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ]
   },
   "commit": {
@@ -1362,8 +1522,14 @@
    "19f4a94": [
     "MA-2026-12-16-012"
    ],
+   "228b7b0": [
+    "MA-2026-12-16-019"
+   ],
    "2ca3761": [
     "MA-2026-12-16-015"
+   ],
+   "3aacfd0": [
+    "MA-2026-12-16-018"
    ],
    "96b8282": [
     "MA-2026-12-16-013"
@@ -1412,7 +1578,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ]
   },
   "kind": {
@@ -1435,7 +1603,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ]
   },
   "planet": {
@@ -1454,7 +1624,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "market": [
     "MA-2026-12-16-003"
@@ -1487,7 +1659,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "blocked": [
     "MA-2026-12-16-001",
@@ -1506,7 +1680,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "partial": [
     "MA-2026-12-16-001",
@@ -1525,7 +1701,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ],
    "recorded": [
     "MA-2026-12-16-001",
@@ -1544,7 +1722,9 @@
     "MA-2026-12-16-014",
     "MA-2026-12-16-015",
     "MA-2026-12-16-016",
-    "MA-2026-12-16-017"
+    "MA-2026-12-16-017",
+    "MA-2026-12-16-018",
+    "MA-2026-12-16-019"
    ]
   }
  },
@@ -3900,12 +4080,265 @@
     "window-close": "39/39"
    },
    "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "Reconciliation a3423c0 did not cause it; the drop was already in remote run 14."
+   ],
+   "at": "2026-12-16T11:05:00-08:00",
+   "audit_id": "MA-2026-12-16-018",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "push",
+     "status": "partial",
+     "text": "local only; live Robot and factory still run old harvest until pushed"
+    },
+    {
+     "area": "phone",
+     "status": "partial",
+     "text": "phone test owed"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "harvest",
+     "planet": "command",
+     "status": "recorded",
+     "text": "locals merge every recorded source, dedupe by URL"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "3aacfd0",
+   "entryHash": "d03765c8639dab545df34dbaffba778fc4caa12d19d0778693a604d4b2e26881",
+   "evidence": [
+    {
+     "file": "factory/run_factory.py",
+     "label": "harvest merges Robot snapshot plus Ace feeder records",
+     "sha256": "b906857636f477dde1b6f9740287f53e6fe3903e248e281bcb2d3b633aeb2160"
+    },
+    {
+     "file": "factory/test_locals_harvest.py",
+     "label": "run-14 drop regression",
+     "sha256": "339fff5ad83374d9742b9a86e731849a9d43299760ca5aaf5210e5803b898788"
+    },
+    {
+     "file": "factory/../data/ace-feeder-2026-12-15.json",
+     "label": "eleven feeder shelves still recorded",
+     "sha256": "ae33c0a39fae8b6516e0672bddc13a7c03da8a1635ede9452486deb551ad7e69"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "locals",
+     "status": "recorded",
+     "text": "hourly Robot 0088e28 rewrote web-ingest with five planets; run 14 45e8a7a replaced shelves from that file alone"
+    },
+    {
+     "area": "shelves",
+     "status": "recorded",
+     "text": "state restored 51 filed across 16 planets from existing records, kept five identical"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "One snapshot never replaces the shelves",
+     "source": "factory/run_factory.py"
+    }
+   ],
+   "kind": "upgrade-audit",
+   "lessons": [
+    "IF a robot snapshot covers five planets THEN merge it, never replace sixteen shelves.",
+    "IF drafts rise and shelves fall THEN name what was replaced before calling it progress.",
+    "IF a source file is unreadable THEN skip that source, never empty the shelves."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "regression",
+     "status": "recorded",
+     "text": "test refuses a five-planet snapshot emptying feeder shelves"
+    }
+   ],
+   "nextProof": "push with approval, next factory run keeps 51 or more filed",
+   "prevHash": "67d7d49e554911053a379e277b1dc90fc60146b5bf089664c7ded989e2c39db0",
+   "scope": "Visit 25 locals drop 51 filed/16 planets to 29/5 explained and fixed",
+   "seq": 18,
+   "state": "local fix after 3aacfd0; data never lost; not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "information is cargo, never destroyed; merge sources",
+     "source": "factory/run_factory.py"
+    }
+   ],
+   "tests": {
+    "locals-harvest": "9/9"
+   },
+   "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "A Bible a worker can rewrite is drift with a cover."
+   ],
+   "at": "2026-12-16T11:07:00-08:00",
+   "audit_id": "MA-2026-12-16-019",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "models",
+     "status": "partial",
+     "text": "no live smaller AIs spun up, no server; model dock seam"
+    },
+    {
+     "area": "phone",
+     "status": "partial",
+     "text": "local only, phone test owed"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "orchestration",
+     "planet": "command",
+     "status": "recorded",
+     "text": "Master Orchestrator batches 3-8 typed jobs from recorded canon only"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "228b7b0",
+   "entryHash": "50d37b159e058d21fefd168a7dac9ecb9b2758c8602978883e5812d88b26bb7a",
+   "evidence": [
+    {
+     "file": "factory/universe_bible.json",
+     "label": "batch, locked slices, bounce, quarantine",
+     "sha256": "ec83c38563381c23cfced2778455daebb901387b2d6f2f44105aeb49793b13bc"
+    },
+    {
+     "file": "factory/UNIVERSE-BIBLE.md",
+     "label": "recorded build report",
+     "sha256": "07f530424f27eaa355657f55b49beecea281cd5267548c940a51380e199cc72e"
+    },
+    {
+     "file": "factory/test_universe_bible.py",
+     "label": "15 checks",
+     "sha256": "4ab827f4fc77efaa4b1734a40ff48d5b8df75da1cb217596e9c0c7397f1f488f"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "drift",
+     "status": "recorded",
+     "text": "locked canon slice by exact ID; missing is OPEN_SLOT; delta proposed owner-gated"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "Canon recorded only; private data never in a slice",
+     "source": "factory/universe_bible.py"
+    }
+   ],
+   "kind": "upgrade-audit",
+   "lessons": [
+    "IF canon is not recorded THEN OPEN_SLOT, never guess.",
+    "IF schema fails THEN exact error once, then quarantine.",
+    "IF modules compound THEN drafts until rights, rehearsal and owner tap."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "boundary",
+     "status": "recorded",
+     "text": "schema bounce once with exact error then quarantine; VERA 3-strike content separate"
+    },
+    {
+     "area": "modules",
+     "status": "recorded",
+     "text": "cross-linked draft modules, never SKU or sale claims"
+    }
+   ],
+   "nextProof": "one approved model-dock worker on one locked packet, same boundary",
+   "prevHash": "d03765c8639dab545df34dbaffba778fc4caa12d19d0778693a604d4b2e26881",
+   "scope": "Universe Bible, task-split contract and strict worker schema as central OC feature",
+   "seq": 19,
+   "state": "local after 228b7b0; deterministic packets, model seam; not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "schema gate once, VERA content three strikes",
+     "source": "factory/universe_bible.json"
+    }
+   ],
+   "tests": {
+    "batch": "4 jobs, 3 passed, 1 quarantined",
+    "universe-bible": "15/15"
+   },
+   "timezone": "America/Los_Angeles"
   }
  ],
  "verification": {
   "MA-2026-12-16-001": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/state.json",
@@ -3923,7 +4356,7 @@
   },
   "MA-2026-12-16-002": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3932,7 +4365,7 @@
   },
   "MA-2026-12-16-003": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/quality_gate.json",
@@ -3946,7 +4379,7 @@
   },
   "MA-2026-12-16-004": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3955,7 +4388,7 @@
   },
   "MA-2026-12-16-005": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3964,7 +4397,7 @@
   },
   "MA-2026-12-16-006": {
    "auditedCommit": "df226ea",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3973,7 +4406,7 @@
   },
   "MA-2026-12-16-007": {
    "auditedCommit": "ec4b2d0",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3991,7 +4424,7 @@
   },
   "MA-2026-12-16-008": {
    "auditedCommit": "c90cef6",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4005,7 +4438,7 @@
   },
   "MA-2026-12-16-009": {
    "auditedCommit": "c90cef6",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4023,7 +4456,7 @@
   },
   "MA-2026-12-16-010": {
    "auditedCommit": "c967393",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4041,7 +4474,7 @@
   },
   "MA-2026-12-16-011": {
    "auditedCommit": "c967393",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4059,7 +4492,7 @@
   },
   "MA-2026-12-16-012": {
    "auditedCommit": "19f4a94",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4073,7 +4506,7 @@
   },
   "MA-2026-12-16-013": {
    "auditedCommit": "96b8282",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -4091,7 +4524,7 @@
   },
   "MA-2026-12-16-014": {
    "auditedCommit": "b255511",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/diagnostic_pulses.json",
@@ -4109,7 +4542,7 @@
   },
   "MA-2026-12-16-015": {
    "auditedCommit": "2ca3761",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/information_organizers.json",
@@ -4123,7 +4556,7 @@
   },
   "MA-2026-12-16-016": {
    "auditedCommit": "a3423c0",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
    "evidenceFlags": [
     {
      "file": "factory/../harness-window-close.js",
@@ -4137,7 +4570,25 @@
   },
   "MA-2026-12-16-017": {
    "auditedCommit": "0c4c9df",
-   "currentHead": "0c4c9df",
+   "currentHead": "228b7b0",
+   "evidenceFlags": [],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": true,
+   "staleCommit": true,
+   "why": ""
+  },
+  "MA-2026-12-16-018": {
+   "auditedCommit": "3aacfd0",
+   "currentHead": "228b7b0",
+   "evidenceFlags": [],
+   "freshness": "STALE: audited commit is not current HEAD",
+   "ok": true,
+   "staleCommit": true,
+   "why": ""
+  },
+  "MA-2026-12-16-019": {
+   "auditedCommit": "228b7b0",
+   "currentHead": "228b7b0",
    "evidenceFlags": [],
    "freshness": "current at check",
    "ok": true,

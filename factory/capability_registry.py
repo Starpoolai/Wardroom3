@@ -208,6 +208,13 @@ def inventory():
   "separate Organizer species, two per active planet, hand in hand with libraries; strict schemas, topics, dedupe, quarantine, compression, dual layer, rollups, 25 features",
   "factory/information_organizers.py",inputs=io(payload="object"),outputs=io(insights="array",rollup="object"),
   tags=("organizers","harvest","pub-sub","rollup")))
+ out.append(entry("oc.universe_bible","Universe Bible locked canon worker packets","system","GOT_LOCAL",
+  "recorded canon only, 3-8 typed jobs, locked slice, OPEN_SLOT, 3 Canon Hooks, cross-links, schema bounce once then quarantine, VERA separate",
+  "factory/universe_bible.py",inputs=io(batch="object"),outputs=io(results="array",quarantine="array"),
+  tags=("canon","orchestrator","worker","schema")))
+ out.append(entry("oc.universe_bible_model_workers","Live smaller model workers from Bible packets","system","PARTIAL",
+  "model dock seam only; no live smaller models spun up, no server proof",
+  "factory/universe_bible.py",tags=("canon","model","seam")))
  out.append(entry("oc.capability_registry","Capability registry and broadcasts","system","GOT_LOCAL",
   "structured schemas, intent search, targeted and global broadcasts, ACKs, sandbox ping, rollback",
   "factory/capability_registry.py",inputs=io(query="string"),outputs=io(results="array")))

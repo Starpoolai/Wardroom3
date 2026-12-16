@@ -676,11 +676,71 @@ def exact_words_entry():
   "checker":"Echo","authority":AUTH}
 
 
+def locals_entry():
+ return {"audit_id":"MA-2026-12-16-018","at":"2026-12-16T11:05:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Visit 25 locals drop 51 filed/16 planets to 29/5 explained and fixed",
+  "status":"PARTIAL","commit":"3aacfd0","maker":"Ace",
+  "state":"local fix after 3aacfd0; data never lost; not pushed, not phone-verified",
+  "evidence":[ev("run_factory.py","harvest merges Robot snapshot plus Ace feeder records"),
+              ev("test_locals_harvest.py","run-14 drop regression"),
+              ev("../data/ace-feeder-2026-12-15.json","eleven feeder shelves still recorded")],
+  "changed":[c("harvest","locals merge every recorded source, dedupe by URL","recorded","command","Echo")],
+  "fixed":[c("locals","hourly Robot 0088e28 rewrote web-ingest with five planets; run 14 45e8a7a replaced shelves from that file alone"),
+           c("shelves","state restored 51 filed across 16 planets from existing records, kept five identical")],
+  "new":[c("regression","test refuses a five-planet snapshot emptying feeder shelves")],
+  "blockedPartial":[c("push","local only; live Robot and factory still run old harvest until pushed","partial"),
+    c("phone","phone test owed","partial"),
+    c("factory","run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"locals-harvest":"9/9"},
+  "factoryState":{"run":14,"drafts":42,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["Reconciliation a3423c0 did not cause it; the drop was already in remote run 14."],
+  "hqNotes":[{"note":"One snapshot never replaces the shelves","source":"factory/run_factory.py"}],
+  "systemNotes":[{"note":"information is cargo, never destroyed; merge sources","source":"factory/run_factory.py"}],
+  "lessons":["IF a robot snapshot covers five planets THEN merge it, never replace sixteen shelves.",
+             "IF drafts rise and shelves fall THEN name what was replaced before calling it progress.",
+             "IF a source file is unreadable THEN skip that source, never empty the shelves."],
+  "nextProof":"push with approval, next factory run keeps 51 or more filed",
+  "checker":"Echo","authority":AUTH}
+
+
+def universe_bible_entry():
+ return {"audit_id":"MA-2026-12-16-019","at":"2026-12-16T11:07:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Universe Bible, task-split contract and strict worker schema as central OC feature",
+  "status":"PARTIAL","commit":"228b7b0","maker":"Ace",
+  "state":"local after 228b7b0; deterministic packets, model seam; not pushed, not phone-verified",
+  "evidence":[ev("universe_bible.json","batch, locked slices, bounce, quarantine"),
+              ev("UNIVERSE-BIBLE.md","recorded build report"),
+              ev("test_universe_bible.py","15 checks")],
+  "changed":[c("orchestration","Master Orchestrator batches 3-8 typed jobs from recorded canon only","recorded","command","Echo")],
+  "fixed":[c("drift","locked canon slice by exact ID; missing is OPEN_SLOT; delta proposed owner-gated")],
+  "new":[c("boundary","schema bounce once with exact error then quarantine; VERA 3-strike content separate"),
+         c("modules","cross-linked draft modules, never SKU or sale claims")],
+  "blockedPartial":[c("models","no live smaller AIs spun up, no server; model dock seam","partial"),
+    c("phone","local only, phone test owed","partial"),
+    c("factory","run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"universe-bible":"15/15","batch":"4 jobs, 3 passed, 1 quarantined"},
+  "factoryState":{"run":14,"drafts":42,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["A Bible a worker can rewrite is drift with a cover."],
+  "hqNotes":[{"note":"Canon recorded only; private data never in a slice","source":"factory/universe_bible.py"}],
+  "systemNotes":[{"note":"schema gate once, VERA content three strikes","source":"factory/universe_bible.json"}],
+  "lessons":["IF canon is not recorded THEN OPEN_SLOT, never guess.",
+             "IF schema fails THEN exact error once, then quarantine.",
+             "IF modules compound THEN drafts until rights, rehearsal and owner tap."],
+  "nextProof":"one approved model-dock worker on one locked packet, same boundary",
+  "checker":"Echo","authority":AUTH}
+
+
 def build(path=None,write=True):
  sec=SEC.build(path,write=write); q=QG.build(path,write=write)
  o=OT.build(path,write=write); r=RT.build(path,write=write)
  t=Trail(path)
- r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df")
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0")
  entries=t.entries(); chain=t.verify_chain()
  index={}
  for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
@@ -694,7 +754,7 @@ def build(path=None,write=True):
   "and the lessons filed where the system can learn from them. No private data inside.")
  out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
   "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
-  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17],"chain":chain,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19],"chain":chain,
   "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
       if k not in ("seq","prevHash","entryHash")},current=head()),
       "auditedCommit":e["commit"],"currentHead":head()} for e in entries},

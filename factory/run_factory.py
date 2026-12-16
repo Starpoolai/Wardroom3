@@ -42,16 +42,28 @@ def load_state():
             "lessons":[],"locals":{},"lastRun":None}
 
 def harvest(state):
-    """Locals file recorded web-ingest topics (titles/URLs only)."""
-    p = ROOT / "data" / "web-ingest.json"; topics = {}
-    if p.exists():
+    """Locals file recorded topics (titles/URLs only), all sources merged.
+
+    The hourly Robot rewrites data/web-ingest.json with its five active
+    planets only, so reading that file alone emptied the other eleven
+    shelves in run 14 (51 filed/16 planets -> 29/5). The Ace feeder
+    records still exist; merge every recorded source, dedupe by URL,
+    never let one snapshot replace the shelves."""
+    topics = {}
+    sources = [ROOT / "data" / "web-ingest.json"] + sorted((ROOT / "data").glob("ace-feeder-*.json"))
+    for p in sources:
+        if not p.exists(): continue
         try:
             data = json.loads(p.read_text())
-            for planet, items in (data.get("topics") or {}).items():
-                topics[planet] = [{"topic":i.get("topic"),"title":i.get("title"),"url":i.get("url")}
-                                  for i in items if i.get("url")][:8]
         except Exception:
-            topics = {}
+            continue  # one unreadable snapshot never empties the shelves
+        for planet, items in (data.get("topics") or {}).items():
+            shelf = topics.setdefault(planet, []); seen = {t["url"] for t in shelf}
+            for i in items:
+                if i.get("url") and i["url"] not in seen:
+                    shelf.append({"topic":i.get("topic"),"title":i.get("title"),"url":i.get("url")})
+                    seen.add(i["url"])
+    topics = {k: v[:8] for k, v in topics.items() if v}
     state["locals"] = {k: {"filed": len(v), "topics": [t["topic"] for t in v]} for k, v in topics.items()}
     return topics
 
