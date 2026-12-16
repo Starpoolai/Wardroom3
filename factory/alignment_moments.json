@@ -1,0 +1,5985 @@
+{
+ "schema": "oc-alignment-moments/1",
+ "at": {
+  "utc": "2026-12-16T08:16:12.288480+00:00",
+  "pst": "2026-12-16T00:16:12.288480-08:00"
+ },
+ "idea": "picture of itself at certain moments; see how things line up; predict when to do stuff",
+ "counts": {
+  "real": 45,
+  "simulated": 0,
+  "factory-run": 8,
+  "tracking-hop": 33,
+  "criteria-duck": 4
+ },
+ "actions": {
+  "route": {
+   "needs": [
+    "dataInPlace",
+    "destOpen",
+    "sourceOpen",
+    "leaseFree",
+    "criteriaPacket"
+   ],
+   "hard": [
+    "dataInPlace",
+    "destOpen",
+    "leaseFree"
+   ],
+   "speak": "Route lines up when the destination shelf holds the recorded data, both gates are open green, the lease is free and a criteria packet exists."
+  },
+  "redirect": {
+   "needs": [
+    "packetHeld",
+    "dataInPlace",
+    "destOpen",
+    "leaseFree",
+    "criteriaPacket"
+   ],
+   "hard": [
+    "dataInPlace",
+    "destOpen",
+    "leaseFree"
+   ],
+   "speak": "Redirect lines up when the packet is held red or pending gold and an open holder of the missing recorded data is known."
+  },
+  "check": {
+   "needs": [
+    "criteriaReady",
+    "checkerReady",
+    "destOpen",
+    "leaseFree",
+    "criteriaPacket"
+   ],
+   "hard": [
+    "checkerReady",
+    "criteriaPacket"
+   ],
+   "speak": "Check lines up when evidence chunks are ready and an independent white checker, never the maker, is free."
+  },
+  "package": {
+   "needs": [
+    "criteriaReady",
+    "checkerReady",
+    "dataInPlace",
+    "leaseFree",
+    "humanGatesClear"
+   ],
+   "hard": [
+    "criteriaReady",
+    "checkerReady",
+    "humanGatesClear"
+   ],
+   "speak": "Package for sale lines up only with machine done teal, independent checker, rights clear, human rehearsal and owner tap. Human gates never auto-pass."
+  },
+  "teach": {
+   "needs": [
+    "lessonRecorded",
+    "templateExists",
+    "destOpen",
+    "leaseFree"
+   ],
+   "hard": [
+    "lessonRecorded",
+    "templateExists"
+   ],
+   "speak": "Teach lines up when a checked lesson and the active baby template exist and the student planet is open."
+  },
+  "rest": {
+   "needs": [
+    "blockedOrSealedOrHumanGate"
+   ],
+   "hard": [
+    "blockedOrSealedOrHumanGate"
+   ],
+   "speak": "Rest lines up when a gate is blocked red, sealed purple, or waiting on a human. Waiting is the correct move."
+  }
+ },
+ "moments": [
+  {
+   "id": "M001",
+   "kind": "factory-run",
+   "label": "factory run 5",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 5. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M002",
+   "kind": "factory-run",
+   "label": "factory run 6",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 6. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M003",
+   "kind": "factory-run",
+   "label": "factory run 7",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 7. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M004",
+   "kind": "factory-run",
+   "label": "factory run 8",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 8. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M005",
+   "kind": "factory-run",
+   "label": "factory run 9",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 9. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M006",
+   "kind": "factory-run",
+   "label": "factory run 10",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 10. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M007",
+   "kind": "factory-run",
+   "label": "factory run 11",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 11. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M008",
+   "kind": "factory-run",
+   "label": "factory run 12",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": null,
+   "packetColor": null,
+   "features": {
+    "openPlanets": 13,
+    "blockedPlanets": [
+     "market",
+     "patternry",
+     "printforge"
+    ]
+   },
+   "outcome": null,
+   "detail": "13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "pixelsRead": true,
+   "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "factory run 12. 13 open, blocked market, patternry, printforge, Dropworld sealed."
+  },
+  {
+   "id": "M009",
+   "kind": "tracking-hop",
+   "label": "hop 1 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388816+00:00",
+    "pst": "2026-12-16T00:00:04.388816-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "command",
+    "social"
+   ],
+   "packetColor": "#f2b705",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 85.11,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-CYN1-O1",
+    "toCode": "P-PNK1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "778ad0807f81334d041c9eec508709f52ac8540fbd62fd23a1fc373efb0cb7c9",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 1 round1-nearest-color. Route command to social. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M010",
+   "kind": "tracking-hop",
+   "label": "hop 2 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388860+00:00",
+    "pst": "2026-12-16T00:00:04.388860-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "social",
+    "ebook"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 160.67,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-PNK1-O1",
+    "toCode": "P-BLU1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "017b476d8b6986cd8f79ae1e14336f674eff8f6efc53ed8a8aa77fc76f93ea2d",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 2 round1-nearest-color. Route social to ebook. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M011",
+   "kind": "tracking-hop",
+   "label": "hop 3 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388870+00:00",
+    "pst": "2026-12-16T00:00:04.388870-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "ebook",
+    "rnd"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 155.08,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-BLU1-O1",
+    "toCode": "P-GLD1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "8d4e14379107e0dd441b8c6d7bd2b0301168df7ae0478fe576595e68274a6db3",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 3 round1-nearest-color. Route ebook to rnd. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M012",
+   "kind": "tracking-hop",
+   "label": "hop 4 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388877+00:00",
+    "pst": "2026-12-16T00:00:04.388877-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "rnd",
+    "influencer"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 283.69,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-GLD1-O1",
+    "toCode": "P-PUR2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "39b86b35449215a35a0c5b2921fa6e4ef36be7789f91aa08341ccb7721176bee",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 4 round1-nearest-color. Route rnd to influencer. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M013",
+   "kind": "tracking-hop",
+   "label": "hop 5 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388884+00:00",
+    "pst": "2026-12-16T00:00:04.388884-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "influencer",
+    "market"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 297.14,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-PUR2-O1",
+    "toCode": "P-GRN1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "633e0cd6f7bf2bd23e1132a5a475b4781d43185f7072dafbb6a658eeea07c178",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 5 round1-nearest-color. Route influencer to market. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M014",
+   "kind": "tracking-hop",
+   "label": "hop 6 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388890+00:00",
+    "pst": "2026-12-16T00:00:04.388890-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "market",
+    "pleasure"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 380.53,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-GRN1-O1",
+    "toCode": "P-PUR1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "e49b26ce04f4911d18318e2164ddbab721ae353139b912607846a2085ffbd7d0",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 6 round1-nearest-color. Route market to pleasure. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M015",
+   "kind": "tracking-hop",
+   "label": "hop 7 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388897+00:00",
+    "pst": "2026-12-16T00:00:04.388897-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "pleasure",
+    "veil"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 248.12,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-PUR1-O1",
+    "toCode": "P-BLU2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "dd6f6635b1750fc189b584f780abe68960a5a607cba5b1b9f1698192a87af85f",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 7 round1-nearest-color. Route pleasure to veil. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M016",
+   "kind": "tracking-hop",
+   "label": "hop 8 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388903+00:00",
+    "pst": "2026-12-16T00:00:04.388903-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "veil",
+    "farreach"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 478.37,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-BLU2-O1",
+    "toCode": "P-TEA1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "a6860a72b1b45950e2263cbf4368d00d5944eb041d2e3ea1154ea71bc407dea6",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 8 round1-nearest-color. Route veil to farreach. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M017",
+   "kind": "tracking-hop",
+   "label": "hop 9 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388909+00:00",
+    "pst": "2026-12-16T00:00:04.388909-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "farreach",
+    "m2m"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 365.34,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-TEA1-O1",
+    "toCode": "P-RED1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "77c7edfb155346123b86ee53731e58512513f32309ea2645f44e343edf492b25",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 9 round1-nearest-color. Route farreach to m2m. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M018",
+   "kind": "tracking-hop",
+   "label": "hop 10 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388915+00:00",
+    "pst": "2026-12-16T00:00:04.388915-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "m2m",
+    "almanac"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 600.28,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-RED1-O1",
+    "toCode": "P-LIM1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "f36ed340e35011de598683801785459b08d3f36e3c989433691bba06778ad23d",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 10 round1-nearest-color. Route m2m to almanac. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M019",
+   "kind": "tracking-hop",
+   "label": "hop 11 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388921+00:00",
+    "pst": "2026-12-16T00:00:04.388921-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "almanac",
+    "printforge"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 723.58,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-LIM1-O1",
+    "toCode": "P-CYN2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "2786018321f5809e7f7222c71802e32dd66e701facca6899f94f60c9393a9a79",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 11 round1-nearest-color. Route almanac to printforge. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M020",
+   "kind": "tracking-hop",
+   "label": "hop 12 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388928+00:00",
+    "pst": "2026-12-16T00:00:04.388928-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "printforge",
+    "patternry"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 132.45,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-CYN2-O1",
+    "toCode": "P-GLD3-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need provenance; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "2e2f182945509a855488c9c140ae96ec46db1fb2e62c1372e287012526328e5e",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 12 round1-nearest-color. Route printforge to patternry. Need provenance; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M021",
+   "kind": "tracking-hop",
+   "label": "hop 13 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388935+00:00",
+    "pst": "2026-12-16T00:00:04.388935-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "patternry",
+    "assay"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 180.4,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-GLD3-O1",
+    "toCode": "P-GLD2-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need provenance; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "3c1b63a558d93b66753f31065d8e56bda36acd5d16e202fa27efcd6a0b5a589a",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 13 round1-nearest-color. Route patternry to assay. Need provenance; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M022",
+   "kind": "tracking-hop",
+   "label": "hop 14 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388959+00:00",
+    "pst": "2026-12-16T00:00:04.388959-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "assay",
+    "patternry"
+   ],
+   "packetColor": "#00bbf9",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": true,
+    "packetHeld": false,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 180.4,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-GLD2-O1",
+    "toCode": "P-GLD3-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "6fee842d0ca38cc3be285179fa9232f48784817a780d4817c86c3d8b0e3e6184",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 14 round1-nearest-color. Route assay to patternry. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M023",
+   "kind": "tracking-hop",
+   "label": "hop 15 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388965+00:00",
+    "pst": "2026-12-16T00:00:04.388965-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "patternry",
+    "market"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 189.49,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-GLD3-O1",
+    "toCode": "P-GRN1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "cdf9e665be0a8695128a81b976846324e6953f1c4696aa394059fdd7493fb58a",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 15 round1-nearest-color. Route patternry to market. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M024",
+   "kind": "tracking-hop",
+   "label": "hop 16 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388971+00:00",
+    "pst": "2026-12-16T00:00:04.388971-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "market",
+    "printforge"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": false,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 235.65,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-GRN1-O1",
+    "toCode": "P-CYN2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "62c73c3e2bcd743b37ddbb8e720f2ccfbfc91c947252eb1c28cfcce278929e79",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 16 round1-nearest-color. Route market to printforge. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M025",
+   "kind": "tracking-hop",
+   "label": "hop 17 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388977+00:00",
+    "pst": "2026-12-16T00:00:04.388977-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "printforge",
+    "social"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": false,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 365.53,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-CYN2-O1",
+    "toCode": "P-PNK1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "e9e1e6edc942818b0b41e4f08a102645c9a75355ebadb9eee85a25d4628fa373",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 17 round1-nearest-color. Route printforge to social. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M026",
+   "kind": "tracking-hop",
+   "label": "hop 18 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388983+00:00",
+    "pst": "2026-12-16T00:00:04.388983-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "social",
+    "command"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 85.11,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-PNK1-O1",
+    "toCode": "P-CYN1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "51e57a2204a3cf7f225137764f5b598ba72a3c5a576896441b66af2b522afa82",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 18 round1-nearest-color. Route social to command. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M027",
+   "kind": "tracking-hop",
+   "label": "hop 19 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388989+00:00",
+    "pst": "2026-12-16T00:00:04.388989-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "command",
+    "veil"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 244.36,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-CYN1-O1",
+    "toCode": "P-BLU2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "013ecfbd353ec230846d0939c74d341532135c5a6ad70d3df7bae7e4fd763db5",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 19 round1-nearest-color. Route command to veil. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M028",
+   "kind": "tracking-hop",
+   "label": "hop 20 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.388994+00:00",
+    "pst": "2026-12-16T00:00:04.388994-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "veil",
+    "influencer"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 433.04,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-BLU2-O1",
+    "toCode": "P-PUR2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "622fcb5969c89f23907d9e2f4a03cd2813893b460ed94e81f14d06df81aa0896",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 20 round1-nearest-color. Route veil to influencer. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M029",
+   "kind": "tracking-hop",
+   "label": "hop 21 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389000+00:00",
+    "pst": "2026-12-16T00:00:04.389000-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "influencer",
+    "ebook"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 298.19,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-PUR2-O1",
+    "toCode": "P-BLU1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "18f8c244dc733ee0399d56b7b4c7297d30e6ab880bec66eaa8b10fc1501fb64a",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 21 round1-nearest-color. Route influencer to ebook. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M030",
+   "kind": "tracking-hop",
+   "label": "hop 22 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389005+00:00",
+    "pst": "2026-12-16T00:00:04.389005-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "ebook",
+    "rnd"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 155.08,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-BLU1-O1",
+    "toCode": "P-GLD1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "8d4e14379107e0dd441b8c6d7bd2b0301168df7ae0478fe576595e68274a6db3",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 22 round1-nearest-color. Route ebook to rnd. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M031",
+   "kind": "tracking-hop",
+   "label": "hop 23 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389011+00:00",
+    "pst": "2026-12-16T00:00:04.389011-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "rnd",
+    "pleasure"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 145.73,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-GLD1-O1",
+    "toCode": "P-PUR1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "d9808e0d797fbbfd9e2f46fd7fac8bde2095dc28648fc826c1e5fac8d196ae42",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 23 round1-nearest-color. Route rnd to pleasure. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M032",
+   "kind": "tracking-hop",
+   "label": "hop 24 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389016+00:00",
+    "pst": "2026-12-16T00:00:04.389016-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "pleasure",
+    "almanac"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 534.86,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-PUR1-O1",
+    "toCode": "P-LIM1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "dc9d037c52f26daf1df15b7b96bddb06f82ed8bbbb77ff6a262bc40dde425001",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 24 round1-nearest-color. Route pleasure to almanac. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M033",
+   "kind": "tracking-hop",
+   "label": "hop 25 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389022+00:00",
+    "pst": "2026-12-16T00:00:04.389022-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "almanac",
+    "farreach"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 239.69,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-LIM1-O1",
+    "toCode": "P-TEA1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "7fe757f9386720aca46daf0013696c7d83f06ec1e19e4d44e11024907fd7b8b4",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 25 round1-nearest-color. Route almanac to farreach. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M034",
+   "kind": "tracking-hop",
+   "label": "hop 26 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389027+00:00",
+    "pst": "2026-12-16T00:00:04.389027-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "farreach",
+    "m2m"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 365.34,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-TEA1-O1",
+    "toCode": "P-RED1-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "77c7edfb155346123b86ee53731e58512513f32309ea2645f44e343edf492b25",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 26 round1-nearest-color. Route farreach to m2m. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M035",
+   "kind": "tracking-hop",
+   "label": "hop 27 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389034+00:00",
+    "pst": "2026-12-16T00:00:04.389034-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "m2m",
+    "hollow"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 173.77,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-RED1-O1",
+    "toCode": "P-PNK2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need scenario testing; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "d320bc93faa64b56ee3167297df467b0d7304f2382f8ff5fc982fc3263580142",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 27 round1-nearest-color. Route m2m to hollow. Need scenario testing; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M036",
+   "kind": "tracking-hop",
+   "label": "hop 28 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389040+00:00",
+    "pst": "2026-12-16T00:00:04.389040-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "hollow",
+    "proving"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 186.81,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-PNK2-O1",
+    "toCode": "P-ORG1-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need scenario testing; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "53b22854b3de061a4cf3963d84371531eafe58a07d769f71bf156cfff4ff341a",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 28 round1-nearest-color. Route hollow to proving. Need scenario testing; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M037",
+   "kind": "tracking-hop",
+   "label": "hop 29 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389058+00:00",
+    "pst": "2026-12-16T00:00:04.389058-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "proving",
+    "hollow"
+   ],
+   "packetColor": "#00bbf9",
+   "features": {
+    "dataInPlace": false,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": false,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 186.81,
+    "need": "machine schema",
+    "topic": "JSON Schema 2020-12 explained",
+    "fromCode": "P-ORG1-O1",
+    "toCode": "P-PNK2-O1",
+    "routeSuccessRateRecorded": 0.0
+   },
+   "outcome": false,
+   "detail": "Need machine schema; data not there; outcome fail.",
+   "pixelsRead": true,
+   "pictureSha256": "c75c5ccf782804194ef0469e91d8216490c983efc49e97b6b49e8363c9e3fbce",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 29 round1-nearest-color. Route proving to hollow. Need machine schema; data not there; outcome fail.",
+   "action": "redirect"
+  },
+  {
+   "id": "M038",
+   "kind": "tracking-hop",
+   "label": "hop 30 round1-nearest-color",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389065+00:00",
+    "pst": "2026-12-16T00:00:04.389065-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "hollow",
+    "m2m"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "distanceMapUnits": 173.77,
+    "need": "machine schema",
+    "topic": "JSON Schema 2020-12 explained",
+    "fromCode": "P-PNK2-O1",
+    "toCode": "P-RED1-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need machine schema; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "bcb1238e2eda23f3cc0370f1eb4ea34671cb4f477781364f366357c9e46e43c8",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 30 round1-nearest-color. Route hollow to m2m. Need machine schema; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M039",
+   "kind": "tracking-hop",
+   "label": "hop 31 round2-learned-routes",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389169+00:00",
+    "pst": "2026-12-16T00:00:04.389169-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "command",
+    "assay"
+   ],
+   "packetColor": "#f2b705",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": true,
+    "distanceMapUnits": 384.17,
+    "need": "provenance",
+    "topic": "chain of custody",
+    "fromCode": "P-CYN1-O1",
+    "toCode": "P-GLD2-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need provenance; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "6de1e4c119faa660797b6fc85eab24a5acaa3b22624dfdb733fabee6591912d7",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 31 round2-learned-routes. Route command to assay. Need provenance; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M040",
+   "kind": "tracking-hop",
+   "label": "hop 32 round2-learned-routes",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389184+00:00",
+    "pst": "2026-12-16T00:00:04.389184-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "assay",
+    "proving"
+   ],
+   "packetColor": "#00bbf9",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": false,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": true,
+    "distanceMapUnits": 909.93,
+    "need": "scenario testing",
+    "topic": "NIST combinatorial testing for software",
+    "fromCode": "P-GLD2-O1",
+    "toCode": "P-ORG1-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need scenario testing; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "45baa5ecbff5ad6c9b090821982a731032ce53e2e5c669f11eaa99ea93550f9c",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 32 round2-learned-routes. Route assay to proving. Need scenario testing; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M041",
+   "kind": "tracking-hop",
+   "label": "hop 33 round2-learned-routes",
+   "real": true,
+   "simulated": false,
+   "at": {
+    "utc": "2026-12-16T08:00:04.389196+00:00",
+    "pst": "2026-12-16T00:00:04.389196-08:00"
+   },
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "proving",
+    "m2m"
+   ],
+   "packetColor": "#00bbf9",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": false,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical hop record",
+    "criteriaPacket": true,
+    "priorSuccess": true,
+    "distanceMapUnits": 194.86,
+    "need": "machine schema",
+    "topic": "JSON Schema 2020-12 explained",
+    "fromCode": "P-ORG1-O1",
+    "toCode": "P-RED1-O1",
+    "routeSuccessRateRecorded": 1.0
+   },
+   "outcome": true,
+   "detail": "Need machine schema; data in place; outcome success.",
+   "pixelsRead": true,
+   "pictureSha256": "ab4238b998404838198aae4788195bddcdfabc19f3ba4be37b5a109d3d2edb44",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "hop 33 round2-learned-routes. Route proving to m2m. Need machine schema; data in place; outcome success.",
+   "action": "redirect"
+  },
+  {
+   "id": "M042",
+   "kind": "criteria-duck",
+   "label": "duck stage 1",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "command",
+    "veil"
+   ],
+   "packetColor": "#8d99ae",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": false,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical stage record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "priorMachineScore": null,
+    "chunks": [
+     {
+      "chunk": 1,
+      "name": "Subject",
+      "color": "#f4c20d",
+      "words": "yellow duck, orange beak, cigarette and smoke",
+      "criteria": [
+       "subject",
+       "duck_elements"
+      ]
+     },
+     {
+      "chunk": 2,
+      "name": "Character",
+      "color": "#27335f",
+      "words": "navy hat, red band and scarf",
+      "criteria": [
+       "hat",
+       "colors"
+      ]
+     },
+     {
+      "chunk": 3,
+      "name": "World",
+      "color": "#2787a8",
+      "words": "pond, reeds, sun, rings and details",
+      "criteria": [
+       "background_details",
+       "dimensions"
+      ]
+     },
+     {
+      "chunk": 4,
+      "name": "Proof and sale",
+      "color": "#f2b705",
+      "words": "hashes, alt text, provenance; rights, rehearsal and owner tap still stop sale",
+      "criteria": [
+       "files",
+       "alt",
+       "provenance_note",
+       "rights_clear",
+       "human_rehearsal",
+       "owner_sale_tap"
+      ]
+     }
+    ],
+    "humanGatesClear": false
+   },
+   "outcome": false,
+   "detail": "drew duck smoking a cigarette; machine 62, undone; sale gates still human.",
+   "pixelsRead": true,
+   "pictureSha256": "8f7032eb2497d29f723b9bebefef90ae96b43ae3337b196bb60ed33cb4d8d14e",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "duck stage 1. Route command to veil. drew duck smoking a cigarette; machine 62, undone; sale gates still human.",
+   "action": "check"
+  },
+  {
+   "id": "M043",
+   "kind": "criteria-duck",
+   "label": "duck stage 2",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "veil",
+    "influencer"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical stage record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "priorMachineScore": 62,
+    "chunks": [
+     {
+      "chunk": 1,
+      "name": "Subject",
+      "color": "#f4c20d",
+      "words": "yellow duck, orange beak, cigarette and smoke",
+      "criteria": [
+       "subject",
+       "duck_elements"
+      ]
+     },
+     {
+      "chunk": 2,
+      "name": "Character",
+      "color": "#27335f",
+      "words": "navy hat, red band and scarf",
+      "criteria": [
+       "hat",
+       "colors"
+      ]
+     },
+     {
+      "chunk": 3,
+      "name": "World",
+      "color": "#2787a8",
+      "words": "pond, reeds, sun, rings and details",
+      "criteria": [
+       "background_details",
+       "dimensions"
+      ]
+     },
+     {
+      "chunk": 4,
+      "name": "Proof and sale",
+      "color": "#f2b705",
+      "words": "hashes, alt text, provenance; rights, rehearsal and owner tap still stop sale",
+      "criteria": [
+       "files",
+       "alt",
+       "provenance_note",
+       "rights_clear",
+       "human_rehearsal",
+       "owner_sale_tap"
+      ]
+     }
+    ],
+    "humanGatesClear": false
+   },
+   "outcome": false,
+   "detail": "added the hat; machine 69, undone; sale gates still human.",
+   "pixelsRead": true,
+   "pictureSha256": "622fcb5969c89f23907d9e2f4a03cd2813893b460ed94e81f14d06df81aa0896",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "duck stage 2. Route veil to influencer. added the hat; machine 69, undone; sale gates still human.",
+   "action": "check"
+  },
+  {
+   "id": "M044",
+   "kind": "criteria-duck",
+   "label": "duck stage 3",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "influencer",
+    "farreach"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": true,
+    "criteriaReady": false,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical stage record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "priorMachineScore": 69,
+    "chunks": [
+     {
+      "chunk": 1,
+      "name": "Subject",
+      "color": "#f4c20d",
+      "words": "yellow duck, orange beak, cigarette and smoke",
+      "criteria": [
+       "subject",
+       "duck_elements"
+      ]
+     },
+     {
+      "chunk": 2,
+      "name": "Character",
+      "color": "#27335f",
+      "words": "navy hat, red band and scarf",
+      "criteria": [
+       "hat",
+       "colors"
+      ]
+     },
+     {
+      "chunk": 3,
+      "name": "World",
+      "color": "#2787a8",
+      "words": "pond, reeds, sun, rings and details",
+      "criteria": [
+       "background_details",
+       "dimensions"
+      ]
+     },
+     {
+      "chunk": 4,
+      "name": "Proof and sale",
+      "color": "#f2b705",
+      "words": "hashes, alt text, provenance; rights, rehearsal and owner tap still stop sale",
+      "criteria": [
+       "files",
+       "alt",
+       "provenance_note",
+       "rights_clear",
+       "human_rehearsal",
+       "owner_sale_tap"
+      ]
+     }
+    ],
+    "humanGatesClear": false
+   },
+   "outcome": false,
+   "detail": "added pond background, reeds, scarf and details; machine 81, undone; sale gates still human.",
+   "pixelsRead": true,
+   "pictureSha256": "c17101ea6bfee59798d8ff037dbcfe35e3e8fa342efe41ea24a9291d7bc3d69e",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "duck stage 3. Route influencer to farreach. added pond background, reeds, scarf and details; machine 81, undone; sale gates still human.",
+   "action": "check"
+  },
+  {
+   "id": "M045",
+   "kind": "criteria-duck",
+   "label": "duck stage 4",
+   "real": true,
+   "simulated": false,
+   "at": null,
+   "gates": {
+    "command": "open",
+    "social": "open",
+    "ebook": "open",
+    "rnd": "open",
+    "pleasure": "open",
+    "influencer": "open",
+    "market": "blocked",
+    "m2m": "open",
+    "veil": "open",
+    "farreach": "open",
+    "hollow": "open",
+    "assay": "open",
+    "proving": "open",
+    "almanac": "open",
+    "patternry": "blocked",
+    "printforge": "blocked",
+    "dropworld": "sealed"
+   },
+   "route": [
+    "farreach",
+    "assay"
+   ],
+   "packetColor": "#ef476f",
+   "features": {
+    "dataInPlace": true,
+    "destOpen": true,
+    "sourceOpen": true,
+    "packetHeld": true,
+    "near": false,
+    "criteriaReady": true,
+    "checkerReady": true,
+    "leaseFree": null,
+    "leaseEvidence": "UNKNOWN in historical stage record",
+    "criteriaPacket": true,
+    "priorSuccess": false,
+    "priorMachineScore": 81,
+    "chunks": [
+     {
+      "chunk": 1,
+      "name": "Subject",
+      "color": "#f4c20d",
+      "words": "yellow duck, orange beak, cigarette and smoke",
+      "criteria": [
+       "subject",
+       "duck_elements"
+      ]
+     },
+     {
+      "chunk": 2,
+      "name": "Character",
+      "color": "#27335f",
+      "words": "navy hat, red band and scarf",
+      "criteria": [
+       "hat",
+       "colors"
+      ]
+     },
+     {
+      "chunk": 3,
+      "name": "World",
+      "color": "#2787a8",
+      "words": "pond, reeds, sun, rings and details",
+      "criteria": [
+       "background_details",
+       "dimensions"
+      ]
+     },
+     {
+      "chunk": 4,
+      "name": "Proof and sale",
+      "color": "#f2b705",
+      "words": "hashes, alt text, provenance; rights, rehearsal and owner tap still stop sale",
+      "criteria": [
+       "files",
+       "alt",
+       "provenance_note",
+       "rights_clear",
+       "human_rehearsal",
+       "owner_sale_tap"
+      ]
+     }
+    ],
+    "humanGatesClear": false
+   },
+   "outcome": true,
+   "detail": "added licence/provenance note, alt text and export proof; machine 100, done; sale gates still human.",
+   "pixelsRead": true,
+   "pictureSha256": "a23ecbd00163d5ae458db5b58b82ad3b8c82e11d888a3c6dc3189f8f195a71d9",
+   "pixelsSeen": {
+    "command": {
+     "planetHexSeen": "#00e5ff",
+     "gateHexSeen": "#00a651"
+    },
+    "social": {
+     "planetHexSeen": "#ff4fd8",
+     "gateHexSeen": "#00a651"
+    },
+    "ebook": {
+     "planetHexSeen": "#4f8dff",
+     "gateHexSeen": "#00a651"
+    },
+    "rnd": {
+     "planetHexSeen": "#ffb020",
+     "gateHexSeen": "#00a651"
+    },
+    "pleasure": {
+     "planetHexSeen": "#9c27b0",
+     "gateHexSeen": "#00a651"
+    },
+    "influencer": {
+     "planetHexSeen": "#b44fff",
+     "gateHexSeen": "#00a651"
+    },
+    "market": {
+     "planetHexSeen": "#22e58c",
+     "gateHexSeen": "#d90429"
+    },
+    "m2m": {
+     "planetHexSeen": "#ff5533",
+     "gateHexSeen": "#00a651"
+    },
+    "veil": {
+     "planetHexSeen": "#7a5cff",
+     "gateHexSeen": "#00a651"
+    },
+    "farreach": {
+     "planetHexSeen": "#00c8b0",
+     "gateHexSeen": "#00a651"
+    },
+    "hollow": {
+     "planetHexSeen": "#ff5c8a",
+     "gateHexSeen": "#00a651"
+    },
+    "assay": {
+     "planetHexSeen": "#ffd700",
+     "gateHexSeen": "#00a651"
+    },
+    "proving": {
+     "planetHexSeen": "#ff8c42",
+     "gateHexSeen": "#00a651"
+    },
+    "almanac": {
+     "planetHexSeen": "#b0ff70",
+     "gateHexSeen": "#00a651"
+    },
+    "patternry": {
+     "planetHexSeen": "#ffcf5c",
+     "gateHexSeen": "#d90429"
+    },
+    "printforge": {
+     "planetHexSeen": "#5cc8ff",
+     "gateHexSeen": "#d90429"
+    },
+    "dropworld": {
+     "planetHexSeen": "#c9a7ff",
+     "gateHexSeen": "#3a0ca3"
+    }
+   },
+   "speak": "duck stage 4. Route farreach to assay. added licence/provenance note, alt text and export proof; machine 100, done; sale gates still human.",
+   "action": "check"
+  }
+ ],
+ "picture": {
+  "png": "factory/oc-alignment-moments.png",
+  "panels": [
+   "factory run 5",
+   "factory run 12",
+   "hop 1 round1-nearest-color",
+   "hop 13 round1-nearest-color",
+   "hop 30 round1-nearest-color",
+   "hop 33 round2-learned-routes",
+   "duck stage 4"
+  ],
+  "speak": [
+   "factory run 5. 13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "factory run 12. 13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "hop 1 round1-nearest-color. Route command to social. Need provenance; data not there; outcome fail.",
+   "hop 13 round1-nearest-color. Route patternry to assay. Need provenance; data in place; outcome success.",
+   "hop 30 round1-nearest-color. Route hollow to m2m. Need machine schema; data in place; outcome success.",
+   "hop 33 round2-learned-routes. Route proving to m2m. Need machine schema; data in place; outcome success.",
+   "duck stage 4. Route farreach to assay. added licence/provenance note, alt text and export proof; machine 100, done; sale gates still human."
+  ],
+  "sha256": "6c94ed14949bdf7d7655a5040ed356bf19d2a38995a0cabeb5ee4ea7e2b645bb"
+ },
+ "truth": "real recorded moments only; deterministic pixels; prediction advisory; ledger, leases, criteria and human gates decide"
+}

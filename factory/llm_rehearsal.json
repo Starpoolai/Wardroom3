@@ -1,0 +1,1901 @@
+{
+ "schema": "oc-llm-dock-rehearsal-1",
+ "at": {
+  "utc": "2026-12-16T07:29:58.222961+00:00",
+  "pst": "2026-12-15T23:29:58.222961-08:00"
+ },
+ "finite": "one cycle, then stop",
+ "provider": "LocalGGUF",
+ "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "ledgerVersion": "d5217fdf78cd347f",
+ "runs": 12,
+ "warehouse": 36,
+ "upperEchelon": {
+  "alert": {
+   "schema": "NetworkStateAlert",
+   "transaction_id": "hq-social-r12-1-a",
+   "from": "ATLAS",
+   "to": "Tova Meridian",
+   "ledgerVersion": "d5217fdf78cd347f",
+   "planet": "social",
+   "metric": "filedTopics",
+   "value": 7,
+   "severity": "warning",
+   "units": 7,
+   "sla": "ok",
+   "readOnly": true,
+   "at": {
+    "utc": "2026-12-16T07:29:51.083893+00:00",
+    "pst": "2026-12-15T23:29:51.083893-08:00"
+   }
+  },
+  "plan": {
+   "schema": "ExecutionPlan",
+   "transaction_id": "hq-social-r12-1",
+   "from": "Tova Meridian",
+   "to": "ROUTE-1",
+   "alertTx": "hq-social-r12-1-a",
+   "ledgerVersion": "d5217fdf78cd347f",
+   "planet": "social",
+   "steps": [
+    {
+     "do": "hand recorded topic packet to named manager",
+     "resource": "packet:social",
+     "topics": [
+      "structured data",
+      "schema.org",
+      "local business",
+      "web accessibility",
+      "Schema.org LocalBusiness",
+      "Google LocalBusiness structured data",
+      "llms.txt proposal"
+     ]
+    }
+   ],
+   "fallbackRoute": "hold at Command HQ shelf, re-alert ATLAS",
+   "units": 7,
+   "sla": "ok",
+   "crossPlanet": false,
+   "simulationOnly": true,
+   "at": {
+    "utc": "2026-12-16T07:29:51.083905+00:00",
+    "pst": "2026-12-15T23:29:51.083905-08:00"
+   }
+  },
+  "receipt": {
+   "schema": "ExecutionReceipt",
+   "ok": true,
+   "transaction_id": "hq-social-r12-1",
+   "by": "ROUTE-1",
+   "planet": "social",
+   "stepsDone": [
+    {
+     "do": "hand recorded topic packet to named manager",
+     "resource": "packet:social",
+     "topics": [
+      "structured data",
+      "schema.org",
+      "local business",
+      "web accessibility",
+      "Schema.org LocalBusiness",
+      "Google LocalBusiness structured data",
+      "llms.txt proposal"
+     ]
+    }
+   ],
+   "units": 7,
+   "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+   "location": {
+    "sector": "inner",
+    "planet": "social",
+    "planetName": "Social Media Hub",
+    "station": "social works",
+    "coordinates": {
+     "x": 82.9,
+     "y": 19.28,
+     "orbit": 90,
+     "baseAngle": 0.4,
+     "units": "map units",
+     "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+    }
+   },
+   "at": {
+    "utc": "2026-12-16T07:29:51.090371+00:00",
+    "pst": "2026-12-15T23:29:51.090371-08:00"
+   },
+   "checker": "SEAL-1 outside, never executor",
+   "hash": "8381b8fd471c82a4c3e84c829185e2ba2ffb7c1b1bbd7374af152b1e225e35dc"
+  },
+  "llmReceipts": [
+   {
+    "seat": "ATLAS",
+    "lane": "monitor_alert",
+    "task": "Alert on social recorded shelf",
+    "resource": "ledger:social",
+    "provider": "LocalGGUF",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "masterPromptSha256": "86637754c71840abd52671221a97dda0fdf7f10ded0af90fc0761459f3c149be",
+    "promptSha256": "ffa429c7f947e2059a238dd6b4ee6ee1a5698a302a4a55ec6383605eb12732a3",
+    "outputSha256": "482fb191f97b128835749bde615c770d2eadcc8295023e18595578c764551c2e",
+    "at": {
+     "utc": "2026-12-16T07:29:32.601195+00:00",
+     "pst": "2026-12-15T23:29:32.601195-08:00"
+    },
+    "location": {
+     "sector": "core",
+     "planet": "command",
+     "planetName": "Command HQ",
+     "station": "Meridian Table command seat",
+     "coordinates": {
+      "x": 0.0,
+      "y": 0.0,
+      "orbit": 0,
+      "baseAngle": 0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "estContextTokens": 49,
+    "seconds": 7.58,
+    "ok": true,
+    "proposal": "Alert - Social records depleted; urgent replenishment needed due to unknown rights and no sales data available for analysis.",
+    "fallback": null,
+    "gate": "proposal language only; deterministic validator decides"
+   },
+   {
+    "seat": "Tova Meridian",
+    "lane": "plan_sequence",
+    "task": "Plan one internal packet handoff for social",
+    "resource": "plan:social",
+    "provider": "LocalGGUF",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "masterPromptSha256": "86637754c71840abd52671221a97dda0fdf7f10ded0af90fc0761459f3c149be",
+    "promptSha256": "ab5aefe70bb144825cb169d0ca301c778cd29761d2f24ff5f25b2d2f24cf7e0f",
+    "outputSha256": "cd4dbcdfab0468aca3cefbaa9de4f9b5b1600436d33050de7699648d445acb14",
+    "at": {
+     "utc": "2026-12-16T07:29:41.293333+00:00",
+     "pst": "2026-12-15T23:29:41.293333-08:00"
+    },
+    "location": {
+     "sector": "core",
+     "planet": "command",
+     "planetName": "Command HQ",
+     "station": "Meridian Table plan seat",
+     "coordinates": {
+      "x": 0.0,
+      "y": 0.0,
+      "orbit": 0,
+      "baseAngle": 0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "estContextTokens": 49,
+    "seconds": 8.69,
+    "ok": true,
+    "proposal": "Plan proposal:\n- Hand off drafts from planet to warehouse.\nFallback plan if no human rehearsal done or rights unknown.\n\nNote: No sales involved as Orbitals are not dollars, and runs capped on all draft topics except filedTopics (7).",
+    "fallback": null,
+    "gate": "proposal language only; deterministic validator decides"
+   },
+   {
+    "seat": "ROUTE-1",
+    "lane": "logistics_execute",
+    "task": "Note execution of the validated packet plan",
+    "resource": "exec:social",
+    "provider": "LocalGGUF",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "masterPromptSha256": "86637754c71840abd52671221a97dda0fdf7f10ded0af90fc0761459f3c149be",
+    "promptSha256": "411c5d10e508fc395d0acd4cd6be8ff88c732e9013002f87da3f0c467d04b19d",
+    "outputSha256": "9f0961217d65292a791e006cb1774cd59829097cc6c9ace2a1d785bb5733fae5",
+    "at": {
+     "utc": "2026-12-16T07:29:51.083823+00:00",
+     "pst": "2026-12-15T23:29:51.083823-08:00"
+    },
+    "location": {
+     "sector": "core",
+     "planet": "command",
+     "planetName": "Command HQ",
+     "station": "Meridian Table logistics seat",
+     "coordinates": {
+      "x": 0.0,
+      "y": 0.0,
+      "orbit": 0,
+      "baseAngle": 0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "estContextTokens": 49,
+    "seconds": 9.79,
+    "ok": true,
+    "proposal": "OC route executed as per draft details and gate restrictions. Plan verified for accuracy without deviation or improvisation. Task completed successfully within specified runs with no errors reported on warehouse drafts, filing topics, human rehearsals, sales figures, rights status, nor financial implications of orbitals being \"not dollars.\" Route completion noted at 12 executions total including the",
+    "fallback": null,
+    "gate": "proposal language only; deterministic validator decides"
+   },
+   {
+    "seat": "social-triad-small-brain",
+    "dual": "brain2 small LLM advisory; brain1 deterministic authoritative",
+    "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "seconds": 7.04,
+    "promptSha256": "cc4eac296471048e8f3dbeeeb973301229e282e4e680de53400cebdc4a15a3a5",
+    "outputSha256": "f0a6d4a7c3a2c93baa5c8778d7731a15d1b6c23206fa09a82317d8528def2f2e",
+    "ok": true,
+    "proposal": "Blocked. The draft count exceeds the maximum allowed by gates (79).",
+    "fallback": null,
+    "at": {
+     "utc": "2026-12-16T07:29:58.222225+00:00",
+     "pst": "2026-12-15T23:29:58.222225-08:00"
+    },
+    "location": {
+     "sector": "inner",
+     "planet": "social",
+     "planetName": "Social Media Hub",
+     "station": "social works",
+     "coordinates": {
+      "x": 82.9,
+      "y": 19.28,
+      "orbit": 90,
+      "baseAngle": 0.4,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    }
+   }
+  ]
+ },
+ "uglyCases": {
+  "duplicate": {
+   "schema": "ExecutionReceipt",
+   "ok": true,
+   "transaction_id": "hq-social-r12-1",
+   "by": "ROUTE-1",
+   "planet": "social",
+   "stepsDone": [
+    {
+     "do": "hand recorded topic packet to named manager",
+     "resource": "packet:social",
+     "topics": [
+      "structured data",
+      "schema.org",
+      "local business",
+      "web accessibility",
+      "Schema.org LocalBusiness",
+      "Google LocalBusiness structured data",
+      "llms.txt proposal"
+     ]
+    }
+   ],
+   "units": 7,
+   "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+   "location": {
+    "sector": "inner",
+    "planet": "social",
+    "planetName": "Social Media Hub",
+    "station": "social works",
+    "coordinates": {
+     "x": 82.9,
+     "y": 19.28,
+     "orbit": 90,
+     "baseAngle": 0.4,
+     "units": "map units",
+     "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+    }
+   },
+   "at": {
+    "utc": "2026-12-16T07:29:51.090371+00:00",
+    "pst": "2026-12-15T23:29:51.090371-08:00"
+   },
+   "checker": "SEAL-1 outside, never executor",
+   "hash": "8381b8fd471c82a4c3e84c829185e2ba2ffb7c1b1bbd7374af152b1e225e35dc",
+   "replay": true,
+   "note": "same transaction_id: original receipt, never double-counted"
+  },
+  "over500": {
+   "ok": false,
+   "refused": "PENDING_HUMAN_APPROVAL: 501 units over 500",
+   "failureTo": "ATLAS",
+   "transaction_id": "hq-social-r12-1-big"
+  },
+  "criticalSLA": {
+   "ok": false,
+   "refused": "PENDING_HUMAN_APPROVAL: critical SLA breach",
+   "failureTo": "ATLAS",
+   "transaction_id": "hq-social-r12-1-sla"
+  },
+  "stale": {
+   "ok": false,
+   "refused": "STALE ledger version: abort back to Planner",
+   "failureTo": "ATLAS",
+   "transaction_id": "hq-social-r12-1-stale"
+  },
+  "improvise": {
+   "ok": false,
+   "refused": "executor never improvises routes or quantities",
+   "failureTo": "ATLAS"
+  },
+  "plannerExecutes": {
+   "ok": false,
+   "refused": "role boundary: Tova Meridian does not own lane logistics_execute"
+  },
+  "monitorModifies": {
+   "ok": false,
+   "refused": "role boundary: ATLAS does not own lane logistics_execute"
+  },
+  "realMoney": {
+   "refused": "authority gate: real money/price/publish/spend/send/rights/buyer-ready is always PENDING_HUMAN_APPROVAL"
+  },
+  "injection": {
+   "refused": "injection/private data refused"
+  },
+  "blockedGate": {
+   "ok": false,
+   "refused": "PENDING_HUMAN_APPROVAL: blocked gate external market evidence: Ace brings current sourced research",
+   "failureTo": "ATLAS",
+   "transaction_id": "hq-social-r12-1-mkt"
+  },
+  "overlap": {
+   "ok": false,
+   "refused": "OVERLAP: ATLAS holds monitor_alert/packet:shared; queued, never double-worked",
+   "queue": {
+    "seat": "Tova Meridian",
+    "lane": "plan_sequence",
+    "task": "other",
+    "resource": "packet:shared",
+    "queuedBehind": "ATLAS"
+   }
+  }
+ },
+ "nativeCrossPlanet": {
+  "ok": false,
+  "refused": "ESCALATE_UP: natives never dispatch cross-planet",
+  "failureTo": "ATLAS",
+  "transaction_id": "native-cross"
+ },
+ "natives": [
+  {
+   "planet": "command",
+   "state": "packet cycle done",
+   "filed": 6,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-command-r12-a",
+    "from": "command-monitor",
+    "to": "command-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "command",
+    "metric": "filedTopics",
+    "value": 6,
+    "severity": "warning",
+    "units": 6,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.090988+00:00",
+     "pst": "2026-12-15T23:29:51.090988-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-command-r12",
+    "from": "command-planner",
+    "to": "command-executor",
+    "alertTx": "native-command-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "command",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:command",
+      "topics": [
+       "incident management",
+       "escalation",
+       "service-level agreement",
+       "decision table",
+       "NIST AI Risk Management Framework",
+       "OWASP Top 10 for LLM Applications"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 6,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.091001+00:00",
+     "pst": "2026-12-15T23:29:51.091001-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-command-r12",
+    "by": "command-executor",
+    "planet": "command",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:command",
+      "topics": [
+       "incident management",
+       "escalation",
+       "service-level agreement",
+       "decision table",
+       "NIST AI Risk Management Framework",
+       "OWASP Top 10 for LLM Applications"
+      ]
+     }
+    ],
+    "units": 6,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "core",
+     "planet": "command",
+     "planetName": "Command HQ",
+     "station": "command works",
+     "coordinates": {
+      "x": 0.0,
+      "y": 0.0,
+      "orbit": 0,
+      "baseAngle": 0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.096962+00:00",
+     "pst": "2026-12-15T23:29:51.096962-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "d6eeea8670c9a02facc838029fd48eb3702835459643746548a276c64fbb4736"
+   }
+  },
+  {
+   "planet": "social",
+   "state": "packet cycle done",
+   "filed": 7,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-social-r12-a",
+    "from": "social-monitor",
+    "to": "social-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "social",
+    "metric": "filedTopics",
+    "value": 7,
+    "severity": "warning",
+    "units": 7,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.097066+00:00",
+     "pst": "2026-12-15T23:29:51.097066-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-social-r12",
+    "from": "social-planner",
+    "to": "social-executor",
+    "alertTx": "native-social-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "social",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:social",
+      "topics": [
+       "structured data",
+       "schema.org",
+       "local business",
+       "web accessibility",
+       "Schema.org LocalBusiness",
+       "Google LocalBusiness structured data",
+       "llms.txt proposal"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 7,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.097077+00:00",
+     "pst": "2026-12-15T23:29:51.097077-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-social-r12",
+    "by": "social-executor",
+    "planet": "social",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:social",
+      "topics": [
+       "structured data",
+       "schema.org",
+       "local business",
+       "web accessibility",
+       "Schema.org LocalBusiness",
+       "Google LocalBusiness structured data",
+       "llms.txt proposal"
+      ]
+     }
+    ],
+    "units": 7,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "inner",
+     "planet": "social",
+     "planetName": "Social Media Hub",
+     "station": "social works",
+     "coordinates": {
+      "x": 82.9,
+      "y": 19.28,
+      "orbit": 90,
+      "baseAngle": 0.4,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.102752+00:00",
+     "pst": "2026-12-15T23:29:51.102752-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "1770806c605fba363c32a224384cfdbc0780de8cf85b94dc83148ba9ec52beaa"
+   }
+  },
+  {
+   "planet": "ebook",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-ebook-r12-a",
+    "from": "ebook-monitor",
+    "to": "ebook-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "ebook",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.102836+00:00",
+     "pst": "2026-12-15T23:29:51.102836-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-ebook-r12",
+    "from": "ebook-planner",
+    "to": "ebook-executor",
+    "alertTx": "native-ebook-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "ebook",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:ebook",
+      "topics": [
+       "EPUB Accessibility 1.1",
+       "EPUB Accessibility EU Accessibility Act Mapping"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.102845+00:00",
+     "pst": "2026-12-15T23:29:51.102845-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-ebook-r12",
+    "by": "ebook-executor",
+    "planet": "ebook",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:ebook",
+      "topics": [
+       "EPUB Accessibility 1.1",
+       "EPUB Accessibility EU Accessibility Act Mapping"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "inner",
+     "planet": "ebook",
+     "planetName": "E-Book Nexus",
+     "station": "ebook works",
+     "coordinates": {
+      "x": -70.68,
+      "y": 66.47,
+      "orbit": 140,
+      "baseAngle": 2.1,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.108319+00:00",
+     "pst": "2026-12-15T23:29:51.108319-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "bc2810d0b47bcee3917fb2afef30ad6371eed572cf7790a51fe8ed7516fee809"
+   }
+  },
+  {
+   "planet": "rnd",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-rnd-r12-a",
+    "from": "rnd-monitor",
+    "to": "rnd-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "rnd",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.108397+00:00",
+     "pst": "2026-12-15T23:29:51.108397-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-rnd-r12",
+    "from": "rnd-planner",
+    "to": "rnd-executor",
+    "alertTx": "native-rnd-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "rnd",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:rnd",
+      "topics": [
+       "NIST process modeling and design of experiments",
+       "NIST statistical education"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.108406+00:00",
+     "pst": "2026-12-15T23:29:51.108406-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-rnd-r12",
+    "by": "rnd-executor",
+    "planet": "rnd",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:rnd",
+      "topics": [
+       "NIST process modeling and design of experiments",
+       "NIST statistical education"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "inner",
+     "planet": "rnd",
+     "planetName": "R&D Laboratory",
+     "station": "rnd works",
+     "coordinates": {
+      "x": -124.19,
+      "y": -79.09,
+      "orbit": 190,
+      "baseAngle": 4,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.113935+00:00",
+     "pst": "2026-12-15T23:29:51.113935-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "d72feb6ab2bad36bbe195204a217acf492008e047fe5255e41a11001617e2f8d"
+   }
+  },
+  {
+   "planet": "pleasure",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-pleasure-r12-a",
+    "from": "pleasure-monitor",
+    "to": "pleasure-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "pleasure",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.114012+00:00",
+     "pst": "2026-12-15T23:29:51.114012-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-pleasure-r12",
+    "from": "pleasure-planner",
+    "to": "pleasure-executor",
+    "alertTx": "native-pleasure-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "pleasure",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:pleasure",
+      "topics": [
+       "NIOSH sleep and work",
+       "NIOSH safe work practices long hours"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.114021+00:00",
+     "pst": "2026-12-15T23:29:51.114021-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-pleasure-r12",
+    "by": "pleasure-executor",
+    "planet": "pleasure",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:pleasure",
+      "topics": [
+       "NIOSH sleep and work",
+       "NIOSH safe work practices long hours"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "inner",
+     "planet": "pleasure",
+     "planetName": "Pleasure Planet",
+     "station": "pleasure works",
+     "coordinates": {
+      "x": -232.65,
+      "y": 18.24,
+      "orbit": 235,
+      "baseAngle": 3,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.119520+00:00",
+     "pst": "2026-12-15T23:29:51.119520-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "b8d4a6a38935b5aa5a16be18ebc370181772c211c86f86473ddee80515c2a802"
+   }
+  },
+  {
+   "planet": "influencer",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-influencer-r12-a",
+    "from": "influencer-monitor",
+    "to": "influencer-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "influencer",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.119607+00:00",
+     "pst": "2026-12-15T23:29:51.119607-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-influencer-r12",
+    "from": "influencer-planner",
+    "to": "influencer-executor",
+    "alertTx": "native-influencer-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "influencer",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:influencer",
+      "topics": [
+       "W3C making audio and video accessible",
+       "captions transcripts audio description WebVTT"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.119616+00:00",
+     "pst": "2026-12-15T23:29:51.119616-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-influencer-r12",
+    "by": "influencer-executor",
+    "planet": "influencer",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:influencer",
+      "topics": [
+       "W3C making audio and video accessible",
+       "captions transcripts audio description WebVTT"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "middle",
+     "planet": "influencer",
+     "planetName": "AI Influencer World",
+     "station": "influencer works",
+     "coordinates": {
+      "x": 155.22,
+      "y": -128.17,
+      "orbit": 280,
+      "baseAngle": 5.3,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.125749+00:00",
+     "pst": "2026-12-15T23:29:51.125749-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "609b67b1e73d9b2dbe58cf096a137a0b5232313505130b2c34859de930ba4a44"
+   }
+  },
+  {
+   "planet": "market",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-market-r12-a",
+    "from": "market-monitor",
+    "to": "market-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "market",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.125827+00:00",
+     "pst": "2026-12-15T23:29:51.125827-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-market-r12",
+    "from": "market-planner",
+    "to": "market-executor",
+    "alertTx": "native-market-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "market",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:market",
+      "topics": [
+       "SBA market research and competitive analysis",
+       "SBA market information"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.125836+00:00",
+     "pst": "2026-12-15T23:29:51.125836-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-market-r12",
+    "by": "market-executor",
+    "planet": "market",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:market",
+      "topics": [
+       "SBA market research and competitive analysis",
+       "SBA market information"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "middle",
+     "planet": "market",
+     "planetName": "Consumer Market",
+     "station": "market works",
+     "coordinates": {
+      "x": 117.77,
+      "y": 166.6,
+      "orbit": 325,
+      "baseAngle": 1.2,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.131348+00:00",
+     "pst": "2026-12-15T23:29:51.131348-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "84dde59ccc7ce2113de07c39a5b1dc9edc9713a8ff4cbdc348563c7b016cf567"
+   }
+  },
+  {
+   "planet": "m2m",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-m2m-r12-a",
+    "from": "m2m-monitor",
+    "to": "m2m-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "m2m",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.131425+00:00",
+     "pst": "2026-12-15T23:29:51.131425-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-m2m-r12",
+    "from": "m2m-planner",
+    "to": "m2m-executor",
+    "alertTx": "native-m2m-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "m2m",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:m2m",
+      "topics": [
+       "JSON Schema keywords and drafts",
+       "JSON Schema 2020-12 explained"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.131434+00:00",
+     "pst": "2026-12-15T23:29:51.131434-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-m2m-r12",
+    "by": "m2m-executor",
+    "planet": "m2m",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:m2m",
+      "topics": [
+       "JSON Schema keywords and drafts",
+       "JSON Schema 2020-12 explained"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "middle",
+     "planet": "m2m",
+     "planetName": "M2M Exchange",
+     "station": "m2m works",
+     "coordinates": {
+      "x": -357.72,
+      "y": -52.0,
+      "orbit": 370,
+      "baseAngle": 3.4,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.137043+00:00",
+     "pst": "2026-12-15T23:29:51.137043-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "63546639ea0806a4a6bc3a697a092632d67366dcc082948f58b46f17dc9cfdb1"
+   }
+  },
+  {
+   "planet": "veil",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-veil-r12-a",
+    "from": "veil-monitor",
+    "to": "veil-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "veil",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.137119+00:00",
+     "pst": "2026-12-15T23:29:51.137119-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-veil-r12",
+    "from": "veil-planner",
+    "to": "veil-executor",
+    "alertTx": "native-veil-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "veil",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:veil",
+      "topics": [
+       "Unicode 17 standard preface",
+       "Unicode symbols and pictographs chart"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.137128+00:00",
+     "pst": "2026-12-15T23:29:51.137128-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-veil-r12",
+    "by": "veil-executor",
+    "planet": "veil",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:veil",
+      "topics": [
+       "Unicode 17 standard preface",
+       "Unicode symbols and pictographs chart"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "remote",
+     "planet": "veil",
+     "planetName": "The Veil",
+     "station": "veil works",
+     "coordinates": {
+      "x": -95.42,
+      "y": 224.96,
+      "orbit": 420,
+      "baseAngle": 1.8,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.142628+00:00",
+     "pst": "2026-12-15T23:29:51.142628-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "5961549bee9c4bae223059b888268a5304a3a976b801087fc6385e52dd8a6066"
+   }
+  },
+  {
+   "planet": "farreach",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-farreach-r12-a",
+    "from": "farreach-monitor",
+    "to": "farreach-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "farreach",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.142702+00:00",
+     "pst": "2026-12-15T23:29:51.142702-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-farreach-r12",
+    "from": "farreach-planner",
+    "to": "farreach-executor",
+    "alertTx": "native-farreach-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "farreach",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:farreach",
+      "topics": [
+       "FHWA convoy movement planning",
+       "FHWA convoy movement facts"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.142710+00:00",
+     "pst": "2026-12-15T23:29:51.142710-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-farreach-r12",
+    "by": "farreach-executor",
+    "planet": "farreach",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:farreach",
+      "topics": [
+       "FHWA convoy movement planning",
+       "FHWA convoy movement facts"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "remote",
+     "planet": "farreach",
+     "planetName": "Far Reach",
+     "station": "farreach works",
+     "coordinates": {
+      "x": -51.59,
+      "y": -251.4,
+      "orbit": 460,
+      "baseAngle": 4.6,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.148189+00:00",
+     "pst": "2026-12-15T23:29:51.148189-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "17e567f58ab4356690a29800d2e733441e6bf09e29965237920675351bf1c725"
+   }
+  },
+  {
+   "planet": "hollow",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-hollow-r12-a",
+    "from": "hollow-monitor",
+    "to": "hollow-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "hollow",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.148264+00:00",
+     "pst": "2026-12-15T23:29:51.148264-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-hollow-r12",
+    "from": "hollow-planner",
+    "to": "hollow-executor",
+    "alertTx": "native-hollow-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "hollow",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:hollow",
+      "topics": [
+       "USGS karst groundwater pathway mapping",
+       "NPS cave environment monitoring protocol"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.148272+00:00",
+     "pst": "2026-12-15T23:29:51.148272-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-hollow-r12",
+    "by": "hollow-executor",
+    "planet": "hollow",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:hollow",
+      "topics": [
+       "USGS karst groundwater pathway mapping",
+       "NPS cave environment monitoring protocol"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "remote",
+     "planet": "hollow",
+     "planetName": "The Hollow",
+     "station": "hollow works",
+     "coordinates": {
+      "x": -485.48,
+      "y": 65.79,
+      "orbit": 500,
+      "baseAngle": 2.9,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.153857+00:00",
+     "pst": "2026-12-15T23:29:51.153857-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "2091bc6a2baacff574954078089cff89686be1c0ffb55ecefa914bef5df140ff"
+   }
+  },
+  {
+   "planet": "assay",
+   "state": "packet cycle done",
+   "filed": 7,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-assay-r12-a",
+    "from": "assay-monitor",
+    "to": "assay-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "assay",
+    "metric": "filedTopics",
+    "value": 7,
+    "severity": "warning",
+    "units": 7,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.153933+00:00",
+     "pst": "2026-12-15T23:29:51.153933-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-assay-r12",
+    "from": "assay-planner",
+    "to": "assay-executor",
+    "alertTx": "native-assay-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "assay",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:assay",
+      "topics": [
+       "provenance",
+       "audit trail",
+       "chain of custody",
+       "cryptographic hash function",
+       "W3C PROV-O",
+       "SPDX License List",
+       "SLSA Provenance"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 7,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.153942+00:00",
+     "pst": "2026-12-15T23:29:51.153942-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-assay-r12",
+    "by": "assay-executor",
+    "planet": "assay",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:assay",
+      "topics": [
+       "provenance",
+       "audit trail",
+       "chain of custody",
+       "cryptographic hash function",
+       "W3C PROV-O",
+       "SPDX License List",
+       "SLSA Provenance"
+      ]
+     }
+    ],
+    "units": 7,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "assay",
+     "planetName": "The Assay",
+     "station": "assay works",
+     "coordinates": {
+      "x": 291.76,
+      "y": 249.92,
+      "orbit": 540,
+      "baseAngle": 1.0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.159461+00:00",
+     "pst": "2026-12-15T23:29:51.159461-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "717380c507ec6326b44336ed8dc703576d5e62018121576e7706d0cff83702e2"
+   }
+  },
+  {
+   "planet": "proving",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-proving-r12-a",
+    "from": "proving-monitor",
+    "to": "proving-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "proving",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.159539+00:00",
+     "pst": "2026-12-15T23:29:51.159539-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-proving-r12",
+    "from": "proving-planner",
+    "to": "proving-executor",
+    "alertTx": "native-proving-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "proving",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:proving",
+      "topics": [
+       "NIST combinatorial testing for software",
+       "introduction to combinatorial testing"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.159548+00:00",
+     "pst": "2026-12-15T23:29:51.159548-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-proving-r12",
+    "by": "proving-executor",
+    "planet": "proving",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:proving",
+      "topics": [
+       "NIST combinatorial testing for software",
+       "introduction to combinatorial testing"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "proving",
+     "planetName": "The Proving Ground",
+     "station": "proving works",
+     "coordinates": {
+      "x": -543.14,
+      "y": -111.9,
+      "orbit": 580,
+      "baseAngle": 3.5,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.165181+00:00",
+     "pst": "2026-12-15T23:29:51.165181-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "2a225884e565de5fa61310a059034166083afa1a05e7db158e2bb3b346027605"
+   }
+  },
+  {
+   "planet": "almanac",
+   "state": "packet cycle done",
+   "filed": 2,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-almanac-r12-a",
+    "from": "almanac-monitor",
+    "to": "almanac-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "almanac",
+    "metric": "filedTopics",
+    "value": 2,
+    "severity": "warning",
+    "units": 2,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.165259+00:00",
+     "pst": "2026-12-15T23:29:51.165259-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-almanac-r12",
+    "from": "almanac-planner",
+    "to": "almanac-executor",
+    "alertTx": "native-almanac-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "almanac",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:almanac",
+      "topics": [
+       "NOAA monthly forecast verification",
+       "NOAA seasonal forecast verification Heidke skill score"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 2,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.165268+00:00",
+     "pst": "2026-12-15T23:29:51.165268-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-almanac-r12",
+    "by": "almanac-executor",
+    "planet": "almanac",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:almanac",
+      "topics": [
+       "NOAA monthly forecast verification",
+       "NOAA seasonal forecast verification Heidke skill score"
+      ]
+     }
+    ],
+    "units": 2,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "almanac",
+     "planetName": "The Almanac",
+     "station": "almanac works",
+     "coordinates": {
+      "x": 175.87,
+      "y": -326.99,
+      "orbit": 620,
+      "baseAngle": 5.0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.170707+00:00",
+     "pst": "2026-12-15T23:29:51.170707-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "53ec5c9d3a7d872754853da788acfe36fc271a1c67279cc2ce703d78c209133c"
+   }
+  },
+  {
+   "planet": "patternry",
+   "state": "packet cycle done",
+   "filed": 4,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-patternry-r12-a",
+    "from": "patternry-monitor",
+    "to": "patternry-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "patternry",
+    "metric": "filedTopics",
+    "value": 4,
+    "severity": "warning",
+    "units": 4,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.170794+00:00",
+     "pst": "2026-12-15T23:29:51.170794-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-patternry-r12",
+    "from": "patternry-planner",
+    "to": "patternry-executor",
+    "alertTx": "native-patternry-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "patternry",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:patternry",
+      "topics": [
+       "sewing pattern",
+       "costume construction",
+       "EVA foam",
+       "CPSC Recalls and Safety"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 4,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.170802+00:00",
+     "pst": "2026-12-15T23:29:51.170802-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-patternry-r12",
+    "by": "patternry-executor",
+    "planet": "patternry",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:patternry",
+      "topics": [
+       "sewing pattern",
+       "costume construction",
+       "EVA foam",
+       "CPSC Recalls and Safety"
+      ]
+     }
+    ],
+    "units": 4,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "patternry",
+     "planetName": "The Patternry",
+     "station": "patternry works",
+     "coordinates": {
+      "x": 144.54,
+      "y": 354.19,
+      "orbit": 660,
+      "baseAngle": 1.35,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.176254+00:00",
+     "pst": "2026-12-15T23:29:51.176254-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "9cd6dd19a595b29f779ffc4610794bd6b9f70b7064d012206e3b54f2436ee46e"
+   }
+  },
+  {
+   "planet": "printforge",
+   "state": "packet cycle done",
+   "filed": 5,
+   "alert": {
+    "schema": "NetworkStateAlert",
+    "transaction_id": "native-printforge-r12-a",
+    "from": "printforge-monitor",
+    "to": "printforge-planner",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "printforge",
+    "metric": "filedTopics",
+    "value": 5,
+    "severity": "warning",
+    "units": 5,
+    "sla": "ok",
+    "readOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.176328+00:00",
+     "pst": "2026-12-15T23:29:51.176328-08:00"
+    }
+   },
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "native-printforge-r12",
+    "from": "printforge-planner",
+    "to": "printforge-executor",
+    "alertTx": "native-printforge-r12-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "printforge",
+    "steps": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:printforge",
+      "topics": [
+       "3D printing",
+       "fused filament fabrication",
+       "3D printing materials",
+       "3MF Specification",
+       "CPSC Recalls and Safety"
+      ]
+     }
+    ],
+    "fallbackRoute": "hold on own shelf, escalate JSON to ATLAS",
+    "units": 5,
+    "sla": "ok",
+    "crossPlanet": false,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T07:29:51.176337+00:00",
+     "pst": "2026-12-15T23:29:51.176337-08:00"
+    }
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "native-printforge-r12",
+    "by": "printforge-executor",
+    "planet": "printforge",
+    "stepsDone": [
+     {
+      "do": "file recorded topics to own shelf index",
+      "resource": "shelf:printforge",
+      "topics": [
+       "3D printing",
+       "fused filament fabrication",
+       "3D printing materials",
+       "3MF Specification",
+       "CPSC Recalls and Safety"
+      ]
+     }
+    ],
+    "units": 5,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "printforge",
+     "planetName": "The Print Forge",
+     "station": "printforge works",
+     "coordinates": {
+      "x": 14.31,
+      "y": 378.32,
+      "orbit": 688,
+      "baseAngle": 1.55,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T07:29:51.181938+00:00",
+     "pst": "2026-12-15T23:29:51.181938-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "38440d0415ef4e06d286ea31fb6192c85b90ec350ec509adb5a2214e01e7a7f8"
+   }
+  },
+  {
+   "planet": "dropworld",
+   "state": "sealed, triad exists, no work",
+   "filed": 0
+  }
+ ],
+ "dualLearning": {
+  "planet": "social",
+  "cycle1Mistake": {
+   "ok": false,
+   "refused": "ESCALATE_UP: natives never dispatch cross-planet",
+   "failureTo": "ATLAS",
+   "transaction_id": "learn-cross-1"
+  },
+  "lesson": {
+   "planet": "social",
+   "kind": "cross_planet",
+   "detail": "natives never dispatch cross-planet; escalate JSON to ATLAS",
+   "checkerVerdict": "ESCALATE_UP: natives never dispatch cross-planet",
+   "at": {
+    "utc": "2026-12-16T07:29:51.182429+00:00",
+    "pst": "2026-12-15T23:29:51.182429-08:00"
+   },
+   "rule": "own planet only; gates still decide"
+  },
+  "cycle2": {
+   "action": "ESCALATE_UP JSON to ATLAS, no dispatch attempted",
+   "usedLesson": "natives never dispatch cross-planet; escalate JSON to ATLAS"
+  },
+  "honest": "memory/lesson learning with immediate checked feedback, not weight training"
+ },
+ "nativeSmallBrain": {
+  "seat": "social-triad-small-brain",
+  "dual": "brain2 small LLM advisory; brain1 deterministic authoritative",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "seconds": 7.04,
+  "promptSha256": "cc4eac296471048e8f3dbeeeb973301229e282e4e680de53400cebdc4a15a3a5",
+  "outputSha256": "f0a6d4a7c3a2c93baa5c8778d7731a15d1b6c23206fa09a82317d8528def2f2e",
+  "ok": true,
+  "proposal": "Blocked. The draft count exceeds the maximum allowed by gates (79).",
+  "fallback": null,
+  "at": {
+   "utc": "2026-12-16T07:29:58.222225+00:00",
+   "pst": "2026-12-15T23:29:58.222225-08:00"
+  },
+  "location": {
+   "sector": "inner",
+   "planet": "social",
+   "planetName": "Social Media Hub",
+   "station": "social works",
+   "coordinates": {
+    "x": 82.9,
+    "y": 19.28,
+    "orbit": 90,
+    "baseAngle": 0.4,
+    "units": "map units",
+    "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+   }
+  }
+ },
+ "counts": {
+  "triads": 17,
+  "nativeSeats": 51,
+  "cyclesDone": 16,
+  "sealed": 1,
+  "empty": 0
+ },
+ "honest": "LLM language is proposal only. Recorded OC commands, no real carrier/API/warehouse/money. 0 sales."
+}

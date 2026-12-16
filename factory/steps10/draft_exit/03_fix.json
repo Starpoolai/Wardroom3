@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 3,
+ "id": "03_fix",
+ "title": "Fix failures as a new version",
+ "gate": "v2 exists, v1 untouched, failures retested",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Take the failure list from practice, nothing else",
+   "owner": "ATLAS",
+   "input": "practice.json failures",
+   "output": "fix list",
+   "proof": "each failure named",
+   "fail": "stop: no failures, skip to 04"
+  },
+  {
+   "n": 2,
+   "do": "Confirm the generator fix in design_content.py",
+   "owner": "SEAL-1",
+   "input": "design_content steps",
+   "output": "fixed step text",
+   "proof": "sha256 + filing in steps",
+   "fail": "fix generator first"
+  },
+  {
+   "n": 3,
+   "do": "Copy v1 into a new v2 candidate folder",
+   "owner": "SEAL-1",
+   "input": "warehouse/<sku>/",
+   "output": "draft_exit/<sku>-v2/",
+   "proof": "v1 hashes unchanged after copy",
+   "fail": "stop: copy failed"
+  },
+  {
+   "n": 4,
+   "do": "Replace only the instruction steps that failed",
+   "owner": "SEAL-1",
+   "input": "v2 goods.md + fixed steps",
+   "output": "patched goods.md",
+   "proof": "diff limited to How to use it",
+   "fail": "revert v2, redo patch"
+  },
+  {
+   "n": 5,
+   "do": "Keep title, fields, example, traps, limits identical",
+   "owner": "SEAL-1",
+   "input": "v1 vs v2",
+   "output": "unchanged sections",
+   "proof": "section comparison",
+   "fail": "blocked: silent rewrite"
+  },
+  {
+   "n": 6,
+   "do": "Regenerate goods.html from the patched markdown",
+   "owner": "SEAL-1",
+   "input": "v2 goods.md",
+   "output": "v2 goods.html",
+   "proof": "html contains patched steps",
+   "fail": "blocked: html stale"
+  },
+  {
+   "n": 7,
+   "do": "Update goods.ai.json steps, keep gates not_done/UNKNOWN",
+   "owner": "SEAL-1",
+   "input": "v2 goods.ai.json",
+   "output": "patched AI lane",
+   "proof": "buyerReady still false",
+   "fail": "stop: gate upgraded in json"
+  },
+  {
+   "n": 8,
+   "do": "Keep blank.csv byte-identical to v1",
+   "owner": "locals:assay",
+   "input": "v1+v2 csv",
+   "output": "same csv hash",
+   "proof": "hashes equal",
+   "fail": "restore csv from v1"
+  },
+  {
+   "n": 9,
+   "do": "Hash every v2 file and record parent v1 freeze hash",
+   "owner": "GUARD-1",
+   "input": "v2 files",
+   "output": "v2 hash map",
+   "proof": "parent freeze named",
+   "fail": "blocked: orphan version"
+  },
+  {
+   "n": 10,
+   "do": "Rerun the failed probes on v2",
+   "owner": "GUARD-1",
+   "input": "v2 goods.md",
+   "output": "probe verdicts",
+   "proof": "sha256 + filing now present",
+   "fail": "back to substep 4, max 3 tries then blocked"
+  }
+ ]
+}

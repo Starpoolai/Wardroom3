@@ -1,0 +1,2819 @@
+{
+ "schema": "oc.criteria.rehearsal.v1",
+ "at": "2026-12-16T00:32:36-08:00",
+ "duck": {
+  "stages": [
+   {
+    "stage": 1,
+    "by": "veil-triad",
+    "planet": "veil",
+    "did": "drew duck smoking a cigarette",
+    "picture": "criteria_duck/duck-stage-1.png",
+    "svg": "criteria_duck/duck-stage-1.svg",
+    "elements": [
+     "duck",
+     "cigarette",
+     "smoke"
+    ],
+    "distinctColors": 12,
+    "state": "undone",
+    "color": "#ef476f",
+    "colorCode": "R-RED4-O1",
+    "machineScore": 62,
+    "auditScore": 40,
+    "missing": [
+     "alt",
+     "originality",
+     "taste",
+     "independent_checker",
+     "rights_clear",
+     "human_rehearsal",
+     "owner_sale_tap",
+     "duck_elements",
+     "hat",
+     "background_details",
+     "provenance_note",
+     "audit_80"
+    ],
+    "saleReady": false,
+    "whoJudgedWhat": [
+     {
+      "id": "subject",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['subject']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "named subject is present in element manifest"
+      }
+     },
+     {
+      "id": "dimensions",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['masterImage']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "master image at least 600 by 450"
+      }
+     },
+     {
+      "id": "files",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['files']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "SVG and PNG exist and hashes recompute"
+      }
+     },
+     {
+      "id": "colors",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['distinctColors']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "at least 8 distinct recorded colors"
+      }
+     },
+     {
+      "id": "alt",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['altText']",
+      "failRoute": {
+       "planet": "social",
+       "spot": "shelf:social",
+       "color": "#ff4fd8",
+       "colorCode": "S-PNK1-O2",
+       "gate": "open",
+       "pickUp": "alt text says the picture in words"
+      }
+     },
+     {
+      "id": "originality",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['licenceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "originality and licence note recorded"
+      }
+     },
+     {
+      "id": "taste",
+      "passed": false,
+      "judge": "LLM-advisory-only",
+      "phase": "build",
+      "gate": "soft",
+      "weight": 1,
+      "evidence": "recorded evidence['llmTasteScore']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "composition and clarity rubric at least 4 of 5, advice only"
+      }
+     },
+     {
+      "id": "recorded_truth",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['recordedTruth']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "ledger packet and sources"
+      }
+     },
+     {
+      "id": "lineage",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 2,
+      "evidence": "recorded evidence['lineage']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance lineage"
+      }
+     },
+     {
+      "id": "independent_checker",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "check",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['checker']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "independent SEAL-1/Echo verdict"
+      }
+     },
+     {
+      "id": "rights_clear",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['rights']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "owner rights attestation and licence review"
+      }
+     },
+     {
+      "id": "human_rehearsal",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['humanRehearsal']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "human rehearsal report"
+      }
+     },
+     {
+      "id": "owner_sale_tap",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "sale",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['ownerSaleTap']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "owner allow/deny tap"
+      }
+     },
+     {
+      "id": "duck_elements",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "missing picture element"
+      }
+     },
+     {
+      "id": "hat",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "influencer",
+       "spot": "shelf:influencer",
+       "color": "#b44fff",
+       "colorCode": "S-PUR2-O2",
+       "gate": "open",
+       "pickUp": "hat"
+      }
+     },
+     {
+      "id": "background_details",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "farreach",
+       "spot": "shelf:farreach",
+       "color": "#00c8b0",
+       "colorCode": "S-TEA1-O2",
+       "gate": "open",
+       "pickUp": "background and details"
+      }
+     },
+     {
+      "id": "export_pair",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['exportKinds']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "export pair"
+      }
+     },
+     {
+      "id": "provenance_note",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['provenanceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance note"
+      }
+     },
+     {
+      "id": "audit_80",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "derived audit 40, cap 79 without rights/rehearsal",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "audit evidence"
+      }
+     }
+    ],
+    "evidence": {
+     "recordedTruth": true,
+     "lineage": [
+      {
+       "stage": 1,
+       "by": "veil-triad",
+       "planet": "veil",
+       "colorCode": "T-BLU2-O3",
+       "did": "drew duck smoking a cigarette",
+       "at": "2026-12-16T00:32:32-08:00"
+      }
+     ],
+     "maker": "veil-triad",
+     "contributors": [],
+     "subject": "duck smoking a cigarette",
+     "elements": [
+      "duck",
+      "cigarette",
+      "smoke"
+     ],
+     "masterImage": "criteria_duck/duck-stage-1.png",
+     "distinctColors": 12,
+     "files": [
+      {
+       "path": "criteria_duck/duck-stage-1.svg",
+       "sha256": "bf87f1381e821a4da4a4d6badddbea17fe3c486ce1f37b97d3c007dd85703cbe"
+      },
+      {
+       "path": "criteria_duck/duck-stage-1.png",
+       "sha256": "a1e5ead42326ae4c7dc789e323553db30f36b0d9b633f9e6b8ada19c811956b0"
+      }
+     ],
+     "exportKinds": [
+      "svg",
+      "png"
+     ],
+     "rights": "UNKNOWN",
+     "humanRehearsal": "not_done",
+     "checker": {
+      "passed": false,
+      "judge": "SEAL-1"
+     }
+    },
+    "tracking": {
+     "from": "command",
+     "to": "veil",
+     "colorBefore": "#8d99ae",
+     "colorAfter": "#ef476f",
+     "reason": "drew duck smoking a cigarette"
+    }
+   },
+   {
+    "stage": 2,
+    "by": "influencer-triad",
+    "planet": "influencer",
+    "did": "added the hat",
+    "picture": "criteria_duck/duck-stage-2.png",
+    "svg": "criteria_duck/duck-stage-2.svg",
+    "elements": [
+     "duck",
+     "cigarette",
+     "smoke",
+     "hat"
+    ],
+    "distinctColors": 14,
+    "state": "undone",
+    "color": "#ef476f",
+    "colorCode": "R-RED4-O1",
+    "machineScore": 69,
+    "auditScore": 44,
+    "missing": [
+     "alt",
+     "originality",
+     "taste",
+     "independent_checker",
+     "rights_clear",
+     "human_rehearsal",
+     "owner_sale_tap",
+     "duck_elements",
+     "background_details",
+     "provenance_note",
+     "audit_80"
+    ],
+    "saleReady": false,
+    "whoJudgedWhat": [
+     {
+      "id": "subject",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['subject']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "named subject is present in element manifest"
+      }
+     },
+     {
+      "id": "dimensions",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['masterImage']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "master image at least 600 by 450"
+      }
+     },
+     {
+      "id": "files",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['files']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "SVG and PNG exist and hashes recompute"
+      }
+     },
+     {
+      "id": "colors",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['distinctColors']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "at least 8 distinct recorded colors"
+      }
+     },
+     {
+      "id": "alt",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['altText']",
+      "failRoute": {
+       "planet": "social",
+       "spot": "shelf:social",
+       "color": "#ff4fd8",
+       "colorCode": "S-PNK1-O2",
+       "gate": "open",
+       "pickUp": "alt text says the picture in words"
+      }
+     },
+     {
+      "id": "originality",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['licenceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "originality and licence note recorded"
+      }
+     },
+     {
+      "id": "taste",
+      "passed": false,
+      "judge": "LLM-advisory-only",
+      "phase": "build",
+      "gate": "soft",
+      "weight": 1,
+      "evidence": "recorded evidence['llmTasteScore']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "composition and clarity rubric at least 4 of 5, advice only"
+      }
+     },
+     {
+      "id": "recorded_truth",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['recordedTruth']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "ledger packet and sources"
+      }
+     },
+     {
+      "id": "lineage",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 2,
+      "evidence": "recorded evidence['lineage']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance lineage"
+      }
+     },
+     {
+      "id": "independent_checker",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "check",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['checker']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "independent SEAL-1/Echo verdict"
+      }
+     },
+     {
+      "id": "rights_clear",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['rights']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "owner rights attestation and licence review"
+      }
+     },
+     {
+      "id": "human_rehearsal",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['humanRehearsal']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "human rehearsal report"
+      }
+     },
+     {
+      "id": "owner_sale_tap",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "sale",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['ownerSaleTap']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "owner allow/deny tap"
+      }
+     },
+     {
+      "id": "duck_elements",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "missing picture element"
+      }
+     },
+     {
+      "id": "hat",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "influencer",
+       "spot": "shelf:influencer",
+       "color": "#b44fff",
+       "colorCode": "S-PUR2-O2",
+       "gate": "open",
+       "pickUp": "hat"
+      }
+     },
+     {
+      "id": "background_details",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "farreach",
+       "spot": "shelf:farreach",
+       "color": "#00c8b0",
+       "colorCode": "S-TEA1-O2",
+       "gate": "open",
+       "pickUp": "background and details"
+      }
+     },
+     {
+      "id": "export_pair",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['exportKinds']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "export pair"
+      }
+     },
+     {
+      "id": "provenance_note",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['provenanceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance note"
+      }
+     },
+     {
+      "id": "audit_80",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "derived audit 44, cap 79 without rights/rehearsal",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "audit evidence"
+      }
+     }
+    ],
+    "evidence": {
+     "recordedTruth": true,
+     "lineage": [
+      {
+       "stage": 1,
+       "by": "veil-triad",
+       "planet": "veil",
+       "colorCode": "T-BLU2-O3",
+       "did": "drew duck smoking a cigarette",
+       "at": "2026-12-16T00:32:32-08:00"
+      },
+      {
+       "stage": 2,
+       "by": "influencer-triad",
+       "planet": "influencer",
+       "colorCode": "T-PUR2-O3",
+       "did": "added the hat",
+       "at": "2026-12-16T00:32:32-08:00"
+      }
+     ],
+     "maker": "veil-triad",
+     "contributors": [
+      "influencer-triad"
+     ],
+     "subject": "duck smoking a cigarette",
+     "elements": [
+      "duck",
+      "cigarette",
+      "smoke",
+      "hat"
+     ],
+     "masterImage": "criteria_duck/duck-stage-2.png",
+     "distinctColors": 14,
+     "files": [
+      {
+       "path": "criteria_duck/duck-stage-2.svg",
+       "sha256": "9a63ea398e92bb131912ddd73c4e75740dcdd075764885987188acc890c95f19"
+      },
+      {
+       "path": "criteria_duck/duck-stage-2.png",
+       "sha256": "af8f89e87ce2aec0bf22fff3d75122d9be215ea9928e4ab958ab7cabd991d0bb"
+      }
+     ],
+     "exportKinds": [
+      "svg",
+      "png"
+     ],
+     "rights": "UNKNOWN",
+     "humanRehearsal": "not_done",
+     "checker": {
+      "passed": false,
+      "judge": "SEAL-1"
+     }
+    },
+    "tracking": {
+     "from": "veil",
+     "to": "influencer",
+     "colorBefore": "#ef476f",
+     "colorAfter": "#ef476f",
+     "reason": "added the hat"
+    }
+   },
+   {
+    "stage": 3,
+    "by": "farreach-triad",
+    "planet": "farreach",
+    "did": "added pond background, reeds, scarf and details",
+    "picture": "criteria_duck/duck-stage-3.png",
+    "svg": "criteria_duck/duck-stage-3.svg",
+    "elements": [
+     "background",
+     "pond",
+     "sun",
+     "reeds",
+     "details",
+     "duck",
+     "cigarette",
+     "smoke",
+     "hat",
+     "scarf",
+     "water_rings"
+    ],
+    "distinctColors": 20,
+    "state": "undone",
+    "color": "#ef476f",
+    "colorCode": "R-RED4-O1",
+    "machineScore": 81,
+    "auditScore": 52,
+    "missing": [
+     "alt",
+     "originality",
+     "taste",
+     "independent_checker",
+     "rights_clear",
+     "human_rehearsal",
+     "owner_sale_tap",
+     "provenance_note",
+     "audit_80"
+    ],
+    "saleReady": false,
+    "whoJudgedWhat": [
+     {
+      "id": "subject",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['subject']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "named subject is present in element manifest"
+      }
+     },
+     {
+      "id": "dimensions",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['masterImage']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "master image at least 600 by 450"
+      }
+     },
+     {
+      "id": "files",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['files']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "SVG and PNG exist and hashes recompute"
+      }
+     },
+     {
+      "id": "colors",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['distinctColors']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "at least 8 distinct recorded colors"
+      }
+     },
+     {
+      "id": "alt",
+      "passed": false,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['altText']",
+      "failRoute": {
+       "planet": "social",
+       "spot": "shelf:social",
+       "color": "#ff4fd8",
+       "colorCode": "S-PNK1-O2",
+       "gate": "open",
+       "pickUp": "alt text says the picture in words"
+      }
+     },
+     {
+      "id": "originality",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['licenceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "originality and licence note recorded"
+      }
+     },
+     {
+      "id": "taste",
+      "passed": false,
+      "judge": "LLM-advisory-only",
+      "phase": "build",
+      "gate": "soft",
+      "weight": 1,
+      "evidence": "recorded evidence['llmTasteScore']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "composition and clarity rubric at least 4 of 5, advice only"
+      }
+     },
+     {
+      "id": "recorded_truth",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['recordedTruth']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "ledger packet and sources"
+      }
+     },
+     {
+      "id": "lineage",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 2,
+      "evidence": "recorded evidence['lineage']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance lineage"
+      }
+     },
+     {
+      "id": "independent_checker",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "check",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['checker']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "independent SEAL-1/Echo verdict"
+      }
+     },
+     {
+      "id": "rights_clear",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['rights']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "owner rights attestation and licence review"
+      }
+     },
+     {
+      "id": "human_rehearsal",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['humanRehearsal']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "human rehearsal report"
+      }
+     },
+     {
+      "id": "owner_sale_tap",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "sale",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['ownerSaleTap']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "owner allow/deny tap"
+      }
+     },
+     {
+      "id": "duck_elements",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "missing picture element"
+      }
+     },
+     {
+      "id": "hat",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "influencer",
+       "spot": "shelf:influencer",
+       "color": "#b44fff",
+       "colorCode": "S-PUR2-O2",
+       "gate": "open",
+       "pickUp": "hat"
+      }
+     },
+     {
+      "id": "background_details",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "farreach",
+       "spot": "shelf:farreach",
+       "color": "#00c8b0",
+       "colorCode": "S-TEA1-O2",
+       "gate": "open",
+       "pickUp": "background and details"
+      }
+     },
+     {
+      "id": "export_pair",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['exportKinds']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "export pair"
+      }
+     },
+     {
+      "id": "provenance_note",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['provenanceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance note"
+      }
+     },
+     {
+      "id": "audit_80",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "derived audit 52, cap 79 without rights/rehearsal",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "audit evidence"
+      }
+     }
+    ],
+    "evidence": {
+     "recordedTruth": true,
+     "lineage": [
+      {
+       "stage": 1,
+       "by": "veil-triad",
+       "planet": "veil",
+       "colorCode": "T-BLU2-O3",
+       "did": "drew duck smoking a cigarette",
+       "at": "2026-12-16T00:32:32-08:00"
+      },
+      {
+       "stage": 2,
+       "by": "influencer-triad",
+       "planet": "influencer",
+       "colorCode": "T-PUR2-O3",
+       "did": "added the hat",
+       "at": "2026-12-16T00:32:32-08:00"
+      },
+      {
+       "stage": 3,
+       "by": "farreach-triad",
+       "planet": "farreach",
+       "colorCode": "T-TEA1-O3",
+       "did": "added pond background, reeds, scarf and details",
+       "at": "2026-12-16T00:32:33-08:00"
+      }
+     ],
+     "maker": "veil-triad",
+     "contributors": [
+      "influencer-triad",
+      "farreach-triad"
+     ],
+     "subject": "duck smoking a cigarette",
+     "elements": [
+      "background",
+      "pond",
+      "sun",
+      "reeds",
+      "details",
+      "duck",
+      "cigarette",
+      "smoke",
+      "hat",
+      "scarf",
+      "water_rings"
+     ],
+     "masterImage": "criteria_duck/duck-stage-3.png",
+     "distinctColors": 20,
+     "files": [
+      {
+       "path": "criteria_duck/duck-stage-3.svg",
+       "sha256": "923381c739be4520ae5c49aeb5808c562f44e40e2bb6259fd2f197decf3b119b"
+      },
+      {
+       "path": "criteria_duck/duck-stage-3.png",
+       "sha256": "d553710bd1421734454da925fcdff68bffd2305ace7b5fb6ca6b46348e225dbb"
+      }
+     ],
+     "exportKinds": [
+      "svg",
+      "png"
+     ],
+     "rights": "UNKNOWN",
+     "humanRehearsal": "not_done",
+     "checker": {
+      "passed": false,
+      "judge": "SEAL-1"
+     }
+    },
+    "tracking": {
+     "from": "influencer",
+     "to": "farreach",
+     "colorBefore": "#ef476f",
+     "colorAfter": "#ef476f",
+     "reason": "added pond background, reeds, scarf and details"
+    }
+   },
+   {
+    "stage": 4,
+    "by": "assay-triad",
+    "planet": "assay",
+    "did": "added licence/provenance note, alt text and export proof",
+    "picture": "criteria_duck/duck-stage-4.png",
+    "svg": "criteria_duck/duck-stage-4.svg",
+    "elements": [
+     "background",
+     "pond",
+     "sun",
+     "reeds",
+     "details",
+     "duck",
+     "cigarette",
+     "smoke",
+     "hat",
+     "scarf",
+     "water_rings"
+    ],
+    "distinctColors": 20,
+    "state": "done",
+    "color": "#06d6a0",
+    "colorCode": "R-TEA3-O1",
+    "machineScore": 100,
+    "auditScore": 76,
+    "missing": [
+     "taste",
+     "rights_clear",
+     "human_rehearsal",
+     "owner_sale_tap",
+     "audit_80"
+    ],
+    "saleReady": false,
+    "whoJudgedWhat": [
+     {
+      "id": "subject",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['subject']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "named subject is present in element manifest"
+      }
+     },
+     {
+      "id": "dimensions",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['masterImage']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "master image at least 600 by 450"
+      }
+     },
+     {
+      "id": "files",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['files']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "SVG and PNG exist and hashes recompute"
+      }
+     },
+     {
+      "id": "colors",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['distinctColors']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "at least 8 distinct recorded colors"
+      }
+     },
+     {
+      "id": "alt",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['altText']",
+      "failRoute": {
+       "planet": "social",
+       "spot": "shelf:social",
+       "color": "#ff4fd8",
+       "colorCode": "S-PNK1-O2",
+       "gate": "open",
+       "pickUp": "alt text says the picture in words"
+      }
+     },
+     {
+      "id": "originality",
+      "passed": true,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['licenceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "originality and licence note recorded"
+      }
+     },
+     {
+      "id": "taste",
+      "passed": false,
+      "judge": "LLM-advisory-only",
+      "phase": "build",
+      "gate": "soft",
+      "weight": 1,
+      "evidence": "recorded evidence['llmTasteScore']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "composition and clarity rubric at least 4 of 5, advice only"
+      }
+     },
+     {
+      "id": "recorded_truth",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['recordedTruth']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "ledger packet and sources"
+      }
+     },
+     {
+      "id": "lineage",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 2,
+      "evidence": "recorded evidence['lineage']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance lineage"
+      }
+     },
+     {
+      "id": "independent_checker",
+      "passed": true,
+      "judge": "SEAL-1",
+      "phase": "check",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['checker']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "independent SEAL-1/Echo verdict"
+      }
+     },
+     {
+      "id": "rights_clear",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['rights']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "owner rights attestation and licence review"
+      }
+     },
+     {
+      "id": "human_rehearsal",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['humanRehearsal']",
+      "failRoute": {
+       "planet": "proving",
+       "spot": "shelf:proving",
+       "color": "#ff8c42",
+       "colorCode": "S-ORG1-O2",
+       "gate": "open",
+       "pickUp": "human rehearsal report"
+      }
+     },
+     {
+      "id": "owner_sale_tap",
+      "passed": false,
+      "judge": "human/owner",
+      "phase": "sale",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "recorded evidence['ownerSaleTap']",
+      "failRoute": {
+       "planet": "command",
+       "spot": "shelf:command",
+       "color": "#00e5ff",
+       "colorCode": "S-CYN1-O2",
+       "gate": "open",
+       "pickUp": "owner allow/deny tap"
+      }
+     },
+     {
+      "id": "duck_elements",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "veil",
+       "spot": "shelf:veil",
+       "color": "#7a5cff",
+       "colorCode": "S-BLU2-O2",
+       "gate": "open",
+       "pickUp": "missing picture element"
+      }
+     },
+     {
+      "id": "hat",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "influencer",
+       "spot": "shelf:influencer",
+       "color": "#b44fff",
+       "colorCode": "S-PUR2-O2",
+       "gate": "open",
+       "pickUp": "hat"
+      }
+     },
+     {
+      "id": "background_details",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['elements']",
+      "failRoute": {
+       "planet": "farreach",
+       "spot": "shelf:farreach",
+       "color": "#00c8b0",
+       "colorCode": "S-TEA1-O2",
+       "gate": "open",
+       "pickUp": "background and details"
+      }
+     },
+     {
+      "id": "export_pair",
+      "passed": true,
+      "judge": "deterministic-program",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['exportKinds']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "export pair"
+      }
+     },
+     {
+      "id": "provenance_note",
+      "passed": true,
+      "judge": "SEAL-1",
+      "phase": "build",
+      "gate": "hard",
+      "weight": 1,
+      "evidence": "recorded evidence['provenanceNote']",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "provenance note"
+      }
+     },
+     {
+      "id": "audit_80",
+      "passed": false,
+      "judge": "SEAL-1",
+      "phase": "finished",
+      "gate": "hard",
+      "weight": 3,
+      "evidence": "derived audit 76, cap 79 without rights/rehearsal",
+      "failRoute": {
+       "planet": "assay",
+       "spot": "shelf:assay",
+       "color": "#ffd700",
+       "colorCode": "S-GLD2-O2",
+       "gate": "open",
+       "pickUp": "audit evidence"
+      }
+     }
+    ],
+    "evidence": {
+     "recordedTruth": true,
+     "lineage": [
+      {
+       "stage": 1,
+       "by": "veil-triad",
+       "planet": "veil",
+       "colorCode": "T-BLU2-O3",
+       "did": "drew duck smoking a cigarette",
+       "at": "2026-12-16T00:32:32-08:00"
+      },
+      {
+       "stage": 2,
+       "by": "influencer-triad",
+       "planet": "influencer",
+       "colorCode": "T-PUR2-O3",
+       "did": "added the hat",
+       "at": "2026-12-16T00:32:32-08:00"
+      },
+      {
+       "stage": 3,
+       "by": "farreach-triad",
+       "planet": "farreach",
+       "colorCode": "T-TEA1-O3",
+       "did": "added pond background, reeds, scarf and details",
+       "at": "2026-12-16T00:32:33-08:00"
+      },
+      {
+       "stage": 4,
+       "by": "assay-triad",
+       "planet": "assay",
+       "colorCode": "T-GLD2-O3",
+       "did": "added licence/provenance note, alt text and export proof",
+       "at": "2026-12-16T00:32:34-08:00"
+      }
+     ],
+     "maker": "veil-triad",
+     "contributors": [
+      "influencer-triad",
+      "farreach-triad",
+      "assay-triad"
+     ],
+     "subject": "duck smoking a cigarette",
+     "elements": [
+      "background",
+      "pond",
+      "sun",
+      "reeds",
+      "details",
+      "duck",
+      "cigarette",
+      "smoke",
+      "hat",
+      "scarf",
+      "water_rings"
+     ],
+     "masterImage": "criteria_duck/duck-stage-4.png",
+     "distinctColors": 20,
+     "files": [
+      {
+       "path": "criteria_duck/duck-stage-4.svg",
+       "sha256": "923381c739be4520ae5c49aeb5808c562f44e40e2bb6259fd2f197decf3b119b"
+      },
+      {
+       "path": "criteria_duck/duck-stage-4.png",
+       "sha256": "d553710bd1421734454da925fcdff68bffd2305ace7b5fb6ca6b46348e225dbb"
+      }
+     ],
+     "exportKinds": [
+      "svg",
+      "png"
+     ],
+     "rights": "UNKNOWN",
+     "humanRehearsal": "not_done",
+     "checker": {
+      "passed": true,
+      "judge": "SEAL-1"
+     },
+     "altText": "A yellow duck in a navy hat and red scarf floats on a pond, a lit cigarette in its orange beak, smoke curling up.",
+     "licenceNote": "Original procedural shapes drawn by OC criteria.py; no outside image used. Owner rights attestation still not recorded, so rights stay UNKNOWN.",
+     "provenanceNote": "Four recorded stages, veil to influencer to farreach to assay; hashes in criteria rehearsal."
+    },
+    "tracking": {
+     "from": "farreach",
+     "to": "assay",
+     "colorBefore": "#ef476f",
+     "colorAfter": "#06d6a0",
+     "reason": "added licence/provenance note, alt text and export proof"
+    }
+   }
+  ],
+  "picture": "criteria_duck/duck-stages.png",
+  "chunks": [
+   {
+    "chunk": 1,
+    "name": "Subject",
+    "color": "#f4c20d",
+    "words": "yellow duck, orange beak, cigarette and smoke",
+    "criteria": [
+     "subject",
+     "duck_elements"
+    ]
+   },
+   {
+    "chunk": 2,
+    "name": "Character",
+    "color": "#27335f",
+    "words": "navy hat, red band and scarf",
+    "criteria": [
+     "hat",
+     "colors"
+    ]
+   },
+   {
+    "chunk": 3,
+    "name": "World",
+    "color": "#2787a8",
+    "words": "pond, reeds, sun, rings and details",
+    "criteria": [
+     "background_details",
+     "dimensions"
+    ]
+   },
+   {
+    "chunk": 4,
+    "name": "Proof and sale",
+    "color": "#f2b705",
+    "words": "hashes, alt text, provenance; rights, rehearsal and owner tap still stop sale",
+    "criteria": [
+     "files",
+     "alt",
+     "provenance_note",
+     "rights_clear",
+     "human_rehearsal",
+     "owner_sale_tap"
+    ]
+   }
+  ],
+  "measure10": {
+   "schema": "oc.criteria.measure10.v1",
+   "packetId": "CRIT-DUCK_PICTURE-v2",
+   "measuresCreatedBy": "Ace",
+   "sources": {
+    "createdFirstBy": "Ace",
+    "from": [
+     "recorded OC truth (programs, designs, schemas, color body model, ledger, draft-exit, audit)",
+     "the product job and buyer",
+     "owner vision and gates",
+     "web rubric and chunking science checked Dec 16 2026 about 12:03 AM PST",
+     "current popular/market signals only when actually researched and dated; otherwise UNKNOWN"
+    ],
+    "popularityRule": "never invent popularity; no dated research in evidence means UNKNOWN",
+    "newMeasures": "any system may propose; independent checker reviews, owner gate approves a new version; no silent change"
+   },
+   "whole": {
+    "state": "done",
+    "color": "#06d6a0",
+    "machineScore": 100,
+    "auditScore": 76,
+    "saleReady": false
+   },
+   "chunks": [
+    {
+     "chunk": 1,
+     "id": "truth_and_place",
+     "name": "Truth and place",
+     "color": "#4361ee",
+     "words": "blue: what is it, where is it, what proof says so",
+     "criteria": [
+      "recorded_truth",
+      "lineage"
+     ],
+     "judges": [
+      "deterministic-program"
+     ],
+     "ratio": 1.0,
+     "level": 5,
+     "descriptor": "complete on evidence",
+     "missing": []
+    },
+    {
+     "chunk": 2,
+     "id": "the_work",
+     "name": "The work itself",
+     "color": "#fb5607",
+     "words": "orange: the system/product pieces that must exist",
+     "criteria": [
+      "subject",
+      "dimensions",
+      "files",
+      "colors",
+      "alt",
+      "originality",
+      "taste",
+      "duck_elements",
+      "hat",
+      "background_details",
+      "export_pair",
+      "provenance_note"
+     ],
+     "judges": [
+      "LLM-advisory-only",
+      "SEAL-1",
+      "deterministic-program"
+     ],
+     "ratio": 0.917,
+     "level": 4,
+     "descriptor": "strong, small gaps only",
+     "missing": [
+      "taste"
+     ]
+    },
+    {
+     "chunk": 3,
+     "id": "proof_and_checker",
+     "name": "Proof and checker",
+     "color": "#ffffff",
+     "words": "white: independent check and audit",
+     "criteria": [
+      "independent_checker",
+      "audit_80"
+     ],
+     "judges": [
+      "SEAL-1"
+     ],
+     "ratio": 0.5,
+     "level": 3,
+     "descriptor": "usable pieces, important gaps",
+     "missing": [
+      "audit_80"
+     ]
+    },
+    {
+     "chunk": 4,
+     "id": "human_and_sale",
+     "name": "Human and sale",
+     "color": "#f2b705",
+     "words": "gold: rights, rehearsal, owner tap",
+     "criteria": [
+      "rights_clear",
+      "human_rehearsal",
+      "owner_sale_tap"
+     ],
+     "judges": [
+      "human/owner"
+     ],
+     "ratio": 0.0,
+     "level": 1,
+     "descriptor": "missing or wrong",
+     "missing": [
+      "rights_clear",
+      "human_rehearsal",
+      "owner_sale_tap"
+     ]
+    }
+   ],
+   "ways": [
+    {
+     "n": 1,
+     "id": "hard_checklist",
+     "way": "hard checklist",
+     "program": "criteria.judge",
+     "judge": "deterministic-program",
+     "measures": "exact pass/fail evidence",
+     "score": 100,
+     "state": "done",
+     "missing": [
+      "taste",
+      "rights_clear",
+      "human_rehearsal",
+      "owner_sale_tap",
+      "audit_80"
+     ]
+    },
+    {
+     "n": 2,
+     "id": "analytic_rubric",
+     "way": "analytic rubric anchored 1-5",
+     "program": "criteria.measure10",
+     "judge": "SEAL-1",
+     "measures": "each chunk separately with descriptors",
+     "score": 3.25,
+     "chunks": [
+      {
+       "chunk": 1,
+       "id": "truth_and_place",
+       "name": "Truth and place",
+       "color": "#4361ee",
+       "words": "blue: what is it, where is it, what proof says so",
+       "criteria": [
+        "recorded_truth",
+        "lineage"
+       ],
+       "judges": [
+        "deterministic-program"
+       ],
+       "ratio": 1.0,
+       "level": 5,
+       "descriptor": "complete on evidence",
+       "missing": []
+      },
+      {
+       "chunk": 2,
+       "id": "the_work",
+       "name": "The work itself",
+       "color": "#fb5607",
+       "words": "orange: the system/product pieces that must exist",
+       "criteria": [
+        "subject",
+        "dimensions",
+        "files",
+        "colors",
+        "alt",
+        "originality",
+        "taste",
+        "duck_elements",
+        "hat",
+        "background_details",
+        "export_pair",
+        "provenance_note"
+       ],
+       "judges": [
+        "LLM-advisory-only",
+        "SEAL-1",
+        "deterministic-program"
+       ],
+       "ratio": 0.917,
+       "level": 4,
+       "descriptor": "strong, small gaps only",
+       "missing": [
+        "taste"
+       ]
+      },
+      {
+       "chunk": 3,
+       "id": "proof_and_checker",
+       "name": "Proof and checker",
+       "color": "#ffffff",
+       "words": "white: independent check and audit",
+       "criteria": [
+        "independent_checker",
+        "audit_80"
+       ],
+       "judges": [
+        "SEAL-1"
+       ],
+       "ratio": 0.5,
+       "level": 3,
+       "descriptor": "usable pieces, important gaps",
+       "missing": [
+        "audit_80"
+       ]
+      },
+      {
+       "chunk": 4,
+       "id": "human_and_sale",
+       "name": "Human and sale",
+       "color": "#f2b705",
+       "words": "gold: rights, rehearsal, owner tap",
+       "criteria": [
+        "rights_clear",
+        "human_rehearsal",
+        "owner_sale_tap"
+       ],
+       "judges": [
+        "human/owner"
+       ],
+       "ratio": 0.0,
+       "level": 1,
+       "descriptor": "missing or wrong",
+       "missing": [
+        "rights_clear",
+        "human_rehearsal",
+        "owner_sale_tap"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "id": "holistic",
+     "way": "holistic whole",
+     "program": "criteria.measure10",
+     "judge": "Echo",
+     "measures": "bigger picture after chunks, gates still cap it",
+     "score": 4,
+     "descriptor": "whole machine picture; human gates still separate",
+     "auditScore": 76
+    },
+    {
+     "n": 4,
+     "id": "pairwise_elo",
+     "way": "pairwise comparison and Elo",
+     "program": "criteria.measure10",
+     "judge": "deterministic-program",
+     "measures": "which version is better, repeatedly",
+     "score": {
+      "ratings": {
+       "stage 1": 954.2,
+       "stage 2": 984.6,
+       "stage 3": 1015.2,
+       "stage 4": 1046.0
+      },
+      "games": [
+       {
+        "a": "stage 1",
+        "b": "stage 2",
+        "winner": "stage 2"
+       },
+       {
+        "a": "stage 1",
+        "b": "stage 3",
+        "winner": "stage 3"
+       },
+       {
+        "a": "stage 1",
+        "b": "stage 4",
+        "winner": "stage 4"
+       },
+       {
+        "a": "stage 2",
+        "b": "stage 3",
+        "winner": "stage 3"
+       },
+       {
+        "a": "stage 2",
+        "b": "stage 4",
+        "winner": "stage 4"
+       },
+       {
+        "a": "stage 3",
+        "b": "stage 4",
+        "winner": "stage 4"
+       }
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "id": "exemplar_distance",
+     "way": "exemplar distance",
+     "program": "criteria.measure10",
+     "judge": "deterministic-program",
+     "measures": "distance from good and bad calibration exemplars",
+     "score": {
+      "distanceToGood": 2.0,
+      "distanceToBad": 3.742,
+      "closerTo": "good"
+     }
+    },
+    {
+     "n": 6,
+     "id": "immeasurable_proxies",
+     "way": "measurable proxies for immeasurables",
+     "program": "criteria.measure10",
+     "judge": "deterministic-program + LLM-advisory-only",
+     "measures": "taste, clarity, originality through observable signs",
+     "score": {
+      "clarity": {
+       "signsPassed": 3,
+       "of": 3,
+       "level": 5
+      },
+      "taste": {
+       "signsPassed": 3,
+       "of": 3,
+       "level": 5
+      },
+      "originality": {
+       "signsPassed": 3,
+       "of": 3,
+       "level": 5
+      }
+     },
+     "llm": "advisory rubric may comment; no LLM opinion counted in this deterministic score"
+    },
+    {
+     "n": 7,
+     "id": "inter_rater_kappa",
+     "way": "inter-rater agreement, Cohen kappa",
+     "program": "criteria.measure10",
+     "judge": "Echo",
+     "measures": "do two independent measuring programs agree beyond chance",
+     "score": 0.341,
+     "raters": [
+      "strict deterministic tests",
+      "Echo evidence-presence audit program"
+     ],
+     "agreement": 0.833
+    },
+    {
+     "n": 8,
+     "id": "buyer_rehearsal",
+     "way": "buyer/task rehearsal outcome",
+     "program": "human rehearsal record",
+     "judge": "human/owner",
+     "measures": "real person, real job, time, errors, verdict",
+     "score": "NOT DONE"
+    },
+    {
+     "n": 9,
+     "id": "market_signal",
+     "way": "market/popularity signal",
+     "program": "dated market research",
+     "judge": "Ace research + SEAL-1",
+     "measures": "current dated demand/competitor evidence or UNKNOWN",
+     "score": "UNKNOWN"
+    },
+    {
+     "n": 10,
+     "id": "chunk_reassembly",
+     "way": "chunk reassembly test",
+     "program": "criteria.measure10",
+     "judge": "deterministic-program + SEAL-1",
+     "measures": "break down, reassemble bigger picture, detect missing or extra",
+     "score": {
+      "chunks": 4,
+      "criteriaReassembled": 19,
+      "missing": [],
+      "extra": [],
+      "exact": true,
+      "brokenCopyDetected": {
+       "missing": [
+        "owner_sale_tap"
+       ],
+       "extra": [
+        "extra_invented_chunk"
+       ]
+      }
+     }
+    }
+   ],
+   "whoJudgedWhat": [
+    {
+     "id": "subject",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['subject']",
+     "failRoute": {
+      "planet": "veil",
+      "spot": "shelf:veil",
+      "color": "#7a5cff",
+      "colorCode": "S-BLU2-O2",
+      "gate": "open",
+      "pickUp": "named subject is present in element manifest"
+     }
+    },
+    {
+     "id": "dimensions",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['masterImage']",
+     "failRoute": {
+      "planet": "veil",
+      "spot": "shelf:veil",
+      "color": "#7a5cff",
+      "colorCode": "S-BLU2-O2",
+      "gate": "open",
+      "pickUp": "master image at least 600 by 450"
+     }
+    },
+    {
+     "id": "files",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['files']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "SVG and PNG exist and hashes recompute"
+     }
+    },
+    {
+     "id": "colors",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['distinctColors']",
+     "failRoute": {
+      "planet": "veil",
+      "spot": "shelf:veil",
+      "color": "#7a5cff",
+      "colorCode": "S-BLU2-O2",
+      "gate": "open",
+      "pickUp": "at least 8 distinct recorded colors"
+     }
+    },
+    {
+     "id": "alt",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['altText']",
+     "failRoute": {
+      "planet": "social",
+      "spot": "shelf:social",
+      "color": "#ff4fd8",
+      "colorCode": "S-PNK1-O2",
+      "gate": "open",
+      "pickUp": "alt text says the picture in words"
+     }
+    },
+    {
+     "id": "originality",
+     "passed": true,
+     "judge": "SEAL-1",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['licenceNote']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "originality and licence note recorded"
+     }
+    },
+    {
+     "id": "taste",
+     "passed": false,
+     "judge": "LLM-advisory-only",
+     "phase": "build",
+     "gate": "soft",
+     "weight": 1,
+     "evidence": "recorded evidence['llmTasteScore']",
+     "failRoute": {
+      "planet": "veil",
+      "spot": "shelf:veil",
+      "color": "#7a5cff",
+      "colorCode": "S-BLU2-O2",
+      "gate": "open",
+      "pickUp": "composition and clarity rubric at least 4 of 5, advice only"
+     }
+    },
+    {
+     "id": "recorded_truth",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "recorded evidence['recordedTruth']",
+     "failRoute": {
+      "planet": "command",
+      "spot": "shelf:command",
+      "color": "#00e5ff",
+      "colorCode": "S-CYN1-O2",
+      "gate": "open",
+      "pickUp": "ledger packet and sources"
+     }
+    },
+    {
+     "id": "lineage",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 2,
+     "evidence": "recorded evidence['lineage']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "provenance lineage"
+     }
+    },
+    {
+     "id": "independent_checker",
+     "passed": true,
+     "judge": "SEAL-1",
+     "phase": "check",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "recorded evidence['checker']",
+     "failRoute": {
+      "planet": "proving",
+      "spot": "shelf:proving",
+      "color": "#ff8c42",
+      "colorCode": "S-ORG1-O2",
+      "gate": "open",
+      "pickUp": "independent SEAL-1/Echo verdict"
+     }
+    },
+    {
+     "id": "rights_clear",
+     "passed": false,
+     "judge": "human/owner",
+     "phase": "finished",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "recorded evidence['rights']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "owner rights attestation and licence review"
+     }
+    },
+    {
+     "id": "human_rehearsal",
+     "passed": false,
+     "judge": "human/owner",
+     "phase": "finished",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "recorded evidence['humanRehearsal']",
+     "failRoute": {
+      "planet": "proving",
+      "spot": "shelf:proving",
+      "color": "#ff8c42",
+      "colorCode": "S-ORG1-O2",
+      "gate": "open",
+      "pickUp": "human rehearsal report"
+     }
+    },
+    {
+     "id": "owner_sale_tap",
+     "passed": false,
+     "judge": "human/owner",
+     "phase": "sale",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "recorded evidence['ownerSaleTap']",
+     "failRoute": {
+      "planet": "command",
+      "spot": "shelf:command",
+      "color": "#00e5ff",
+      "colorCode": "S-CYN1-O2",
+      "gate": "open",
+      "pickUp": "owner allow/deny tap"
+     }
+    },
+    {
+     "id": "duck_elements",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['elements']",
+     "failRoute": {
+      "planet": "veil",
+      "spot": "shelf:veil",
+      "color": "#7a5cff",
+      "colorCode": "S-BLU2-O2",
+      "gate": "open",
+      "pickUp": "missing picture element"
+     }
+    },
+    {
+     "id": "hat",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['elements']",
+     "failRoute": {
+      "planet": "influencer",
+      "spot": "shelf:influencer",
+      "color": "#b44fff",
+      "colorCode": "S-PUR2-O2",
+      "gate": "open",
+      "pickUp": "hat"
+     }
+    },
+    {
+     "id": "background_details",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['elements']",
+     "failRoute": {
+      "planet": "farreach",
+      "spot": "shelf:farreach",
+      "color": "#00c8b0",
+      "colorCode": "S-TEA1-O2",
+      "gate": "open",
+      "pickUp": "background and details"
+     }
+    },
+    {
+     "id": "export_pair",
+     "passed": true,
+     "judge": "deterministic-program",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['exportKinds']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "export pair"
+     }
+    },
+    {
+     "id": "provenance_note",
+     "passed": true,
+     "judge": "SEAL-1",
+     "phase": "build",
+     "gate": "hard",
+     "weight": 1,
+     "evidence": "recorded evidence['provenanceNote']",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "provenance note"
+     }
+    },
+    {
+     "id": "audit_80",
+     "passed": false,
+     "judge": "SEAL-1",
+     "phase": "finished",
+     "gate": "hard",
+     "weight": 3,
+     "evidence": "derived audit 76, cap 79 without rights/rehearsal",
+     "failRoute": {
+      "planet": "assay",
+      "spot": "shelf:assay",
+      "color": "#ffd700",
+      "colorCode": "S-GLD2-O2",
+      "gate": "open",
+      "pickUp": "audit evidence"
+     }
+    }
+   ]
+  },
+  "fitTemplate": {
+   "schema": "oc.criteria.fit-template.v1",
+   "system": "duck_picture",
+   "productType": "original duck picture",
+   "howToSeeFit": [
+    "survey the whole picture first",
+    "hold only these 4 chunks",
+    "measure one chunk at a time, color plus words",
+    "connect the chunks",
+    "reassemble the bigger picture and check missing or extra",
+    "gates decide the final color"
+   ],
+   "chunks": [
+    {
+     "chunk": 1,
+     "id": "truth_and_place",
+     "name": "Truth and place",
+     "color": "#4361ee",
+     "words": "blue: what is it, where is it, what proof says so",
+     "criteria": [
+      "recorded_truth",
+      "lineage"
+     ],
+     "seeIt": [
+      "every claim resolves to recorded OC evidence; nothing invented",
+      "maker, contributors, inputs, hops and hashes are recorded"
+     ],
+     "evidenceKeys": [
+      "recordedTruth",
+      "lineage"
+     ],
+     "judges": [
+      "deterministic-program"
+     ],
+     "exemplars": {
+      "good": "every listed evidence key present and at threshold; checker can recompute it",
+      "bad": "a claim with missing evidence, maker judging self, or a color changed without proof"
+     },
+     "rubricLevels": {
+      "1": "missing or wrong",
+      "2": "started, major evidence missing",
+      "3": "usable pieces, important gaps",
+      "4": "strong, small gaps only",
+      "5": "complete on evidence"
+     }
+    },
+    {
+     "chunk": 2,
+     "id": "the_work",
+     "name": "The work itself",
+     "color": "#fb5607",
+     "words": "orange: the system/product pieces that must exist",
+     "criteria": [
+      "subject",
+      "dimensions",
+      "files",
+      "colors",
+      "alt",
+      "originality",
+      "taste",
+      "duck_elements",
+      "hat",
+      "background_details",
+      "export_pair",
+      "provenance_note"
+     ],
+     "seeIt": [
+      "named subject is present in element manifest",
+      "master image at least 600 by 450",
+      "SVG and PNG exist and hashes recompute",
+      "at least 8 distinct recorded colors",
+      "alt text says the picture in words",
+      "originality and licence note recorded",
+      "composition and clarity rubric at least 4 of 5, advice only",
+      "duck, cigarette, hat, background, pond and details all present",
+      "hat added and present",
+      "background, pond and details present",
+      "SVG master and PNG export both recorded",
+      "procedural originality, contributors and stage lineage recorded"
+     ],
+     "evidenceKeys": [
+      "subject",
+      "masterImage",
+      "files",
+      "distinctColors",
+      "altText",
+      "licenceNote",
+      "llmTasteScore",
+      "elements",
+      "elements",
+      "elements",
+      "exportKinds",
+      "provenanceNote"
+     ],
+     "judges": [
+      "LLM-advisory-only",
+      "SEAL-1",
+      "deterministic-program"
+     ],
+     "exemplars": {
+      "good": "every listed evidence key present and at threshold; checker can recompute it",
+      "bad": "a claim with missing evidence, maker judging self, or a color changed without proof"
+     },
+     "rubricLevels": {
+      "1": "missing or wrong",
+      "2": "started, major evidence missing",
+      "3": "usable pieces, important gaps",
+      "4": "strong, small gaps only",
+      "5": "complete on evidence"
+     }
+    },
+    {
+     "chunk": 3,
+     "id": "proof_and_checker",
+     "name": "Proof and checker",
+     "color": "#ffffff",
+     "words": "white: independent check and audit",
+     "criteria": [
+      "independent_checker",
+      "audit_80"
+     ],
+     "seeIt": [
+      "independent checker passed it and maker is not the judge",
+      "independent audit score is at least 80 (capped at 79 while rights or rehearsal are missing)"
+     ],
+     "evidenceKeys": [
+      "checker",
+      "auditScore"
+     ],
+     "judges": [
+      "SEAL-1"
+     ],
+     "exemplars": {
+      "good": "every listed evidence key present and at threshold; checker can recompute it",
+      "bad": "a claim with missing evidence, maker judging self, or a color changed without proof"
+     },
+     "rubricLevels": {
+      "1": "missing or wrong",
+      "2": "started, major evidence missing",
+      "3": "usable pieces, important gaps",
+      "4": "strong, small gaps only",
+      "5": "complete on evidence"
+     }
+    },
+    {
+     "chunk": 4,
+     "id": "human_and_sale",
+     "name": "Human and sale",
+     "color": "#f2b705",
+     "words": "gold: rights, rehearsal, owner tap",
+     "criteria": [
+      "rights_clear",
+      "human_rehearsal",
+      "owner_sale_tap"
+     ],
+     "seeIt": [
+      "rights are explicitly CLEAR, never UNKNOWN",
+      "a real human used it for the real job and the result is recorded",
+      "owner tapped sale/publish/price approval for this exact hash"
+     ],
+     "evidenceKeys": [
+      "rights",
+      "humanRehearsal",
+      "ownerSaleTap"
+     ],
+     "judges": [
+      "human/owner"
+     ],
+     "exemplars": {
+      "good": "every listed evidence key present and at threshold; checker can recompute it",
+      "bad": "a claim with missing evidence, maker judging self, or a color changed without proof"
+     },
+     "rubricLevels": {
+      "1": "missing or wrong",
+      "2": "started, major evidence missing",
+      "3": "usable pieces, important gaps",
+      "4": "strong, small gaps only",
+      "5": "complete on evidence"
+     }
+    }
+   ],
+   "states": {
+    "undone": {
+     "color": "#ef476f",
+     "code": "R-RED4-O1",
+     "meaning": "a required build criterion is missing or failed; route to pick up the named data"
+    },
+    "done": {
+     "color": "#06d6a0",
+     "code": "R-TEA3-O1",
+     "meaning": "every hard machine/build criterion passed on evidence; not finished, not for sale"
+    },
+    "finished": {
+     "color": "#00a651",
+     "code": "G-GRN2-O1",
+     "meaning": "done plus independent checker, audit at least 80, rights CLEAR and human rehearsal"
+    },
+    "sale_stopped": {
+     "color": "#f2b705",
+     "code": "G-GLD4-O1",
+     "meaning": "finished or done work still waiting for a human gate or the owner sale tap"
+    }
+   },
+   "tenWays": [
+    "hard_checklist",
+    "analytic_rubric",
+    "holistic",
+    "pairwise_elo",
+    "exemplar_distance",
+    "immeasurable_proxies",
+    "inter_rater_kappa",
+    "buyer_rehearsal",
+    "market_signal",
+    "chunk_reassembly"
+   ],
+   "measures": {
+    "createdFirstBy": "Ace",
+    "from": [
+     "recorded OC truth (programs, designs, schemas, color body model, ledger, draft-exit, audit)",
+     "the product job and buyer",
+     "owner vision and gates",
+     "web rubric and chunking science checked Dec 16 2026 about 12:03 AM PST",
+     "current popular/market signals only when actually researched and dated; otherwise UNKNOWN"
+    ],
+    "popularityRule": "never invent popularity; no dated research in evidence means UNKNOWN",
+    "newMeasures": "any system may propose; independent checker reviews, owner gate approves a new version; no silent change"
+   }
+  },
+  "truth": "machine criteria pass at stage 4; sale stopped at rights UNKNOWN, human rehearsal not done, no owner tap. No sale faked."
+ },
+ "copyPass": {
+  "originalId": "CRIT-IMAGE_ART-v1",
+  "originalHash": "c2f61fdb08afcde74e2bfb95a112cae8f370a83650880c2f7057a6e5da2bf51a",
+  "originalUnchanged": true,
+  "copiedTo": "veil",
+  "adaptedId": "CRIT-VEIL_ART-v2",
+  "adaptedVersion": 2,
+  "adaptedHash": "0b2254c43724d88e1bf7b920a7d4bfc8b200fa298830ec411720d3c4a341f515",
+  "change": "distinct colors 8 to 10",
+  "passedTo": "assay",
+  "receipts": [
+   {
+    "transactionId": "CRIT-TX-fa01696b0aef7b9c",
+    "packetId": "CRIT-IMAGE_ART-v1",
+    "version": 1,
+    "packetHash": "abf1af5338616a45b646c66af3ba3d44b490a649b6c85dc3ac18989cf594e653",
+    "from": "command",
+    "to": "veil",
+    "at": "2026-12-16T00:32:36-08:00",
+    "hashVerified": true
+   },
+   {
+    "transactionId": "CRIT-TX-b787f347fccafd7a",
+    "packetId": "CRIT-VEIL_ART-v2",
+    "version": 2,
+    "packetHash": "0b2254c43724d88e1bf7b920a7d4bfc8b200fa298830ec411720d3c4a341f515",
+    "from": "veil",
+    "to": "assay",
+    "at": "2026-12-16T00:32:36-08:00",
+    "hashVerified": true
+   }
+  ],
+  "lineage": [
+   {
+    "event": "created",
+    "by": "Ace criteria program",
+    "from": "recorded OC programs, designs, color body model, draft-exit and audit"
+   },
+   {
+    "event": "copied exact",
+    "by": "command-executor",
+    "to": "veil",
+    "parentHash": "c2f61fdb08afcde74e2bfb95a112cae8f370a83650880c2f7057a6e5da2bf51a",
+    "version": 1
+   },
+   {
+    "event": "forked/adapted",
+    "by": "veil-triad",
+    "to": "veil_art",
+    "parentId": "CRIT-IMAGE_ART-v1",
+    "parentHash": "abf1af5338616a45b646c66af3ba3d44b490a649b6c85dc3ac18989cf594e653",
+    "fromVersion": 1,
+    "toVersion": 2,
+    "changes": [
+     "distinct colors 8 to 10 for veil art"
+    ]
+   }
+  ],
+  "tamperRefused": true
+ },
+ "counts": {
+  "systems": 29,
+  "planets": 17,
+  "criteria": 458,
+  "perSystem": {
+   "command": 18,
+   "social": 18,
+   "ebook": 18,
+   "rnd": 18,
+   "pleasure": 18,
+   "influencer": 18,
+   "market": 18,
+   "m2m": 18,
+   "veil": 18,
+   "farreach": 18,
+   "hollow": 18,
+   "assay": 18,
+   "proving": 18,
+   "almanac": 18,
+   "patternry": 18,
+   "printforge": 18,
+   "dropworld": 17,
+   "hq_logistics": 13,
+   "factory_goods": 13,
+   "image_art": 14,
+   "ebook_system": 12,
+   "social_system": 12,
+   "m2m_api": 12,
+   "print_system": 11,
+   "pattern_system": 11,
+   "market_listing": 12,
+   "checker": 12,
+   "memory_learning": 12,
+   "duck_picture": 19
+  }
+ }
+}

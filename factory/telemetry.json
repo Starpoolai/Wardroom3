@@ -1,0 +1,3180 @@
+{
+ "schema": "oc-telemetry/1",
+ "at": {
+  "utc": "2026-12-16T08:30:15.249029+00:00",
+  "pst": "2026-12-16T00:30:15.249029-08:00"
+ },
+ "tenParts": [
+  "1 system telemetry in color",
+  "2 orbit network telemetry in color",
+  "3 color codes plus words",
+  "4 cross-references by planet and tick",
+  "5 all can add validated data",
+  "6 finite heartbeat, kill switch",
+  "7 gold good handoff, field by field",
+  "8 bad handoff example",
+  "9 append-only pass records, hash chained",
+  "10 replay from numbers, prediction from recorded outcomes"
+ ],
+ "trees": "NONE. Corrected Dec 16 2026 12:29 AM PST: two different types of telemetry.",
+ "types": [
+  "system",
+  "distance-orbit-network"
+ ],
+ "bothInColor": true,
+ "system": {
+  "type": "system",
+  "tick": 0,
+  "planets": {
+   "command": {
+    "color": {
+     "hex": "#00e5ff",
+     "code": "P-CYN1-O1",
+     "words": "P-CYN1-O1. bright cyan. Command HQ, core sector, gate open. Shelf S-CYN1-O2, triad T-CYN1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "command-monitor",
+     "command-planner",
+     "command-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "incident management",
+      "escalation",
+      "service-level agreement",
+      "decision table",
+      "NIST AI Risk Management Framework",
+      "OWASP Top 10 for LLM Applications"
+     ],
+     "warehouseDrafts": 4
+    },
+    "criteria": {
+     "packet": "CRIT-COMMAND-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 1,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:command"
+   },
+   "social": {
+    "color": {
+     "hex": "#ff4fd8",
+     "code": "P-PNK1-O1",
+     "words": "P-PNK1-O1. hot pink. Social Media Hub, inner sector, gate open. Shelf S-PNK1-O2, triad T-PNK1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "social-monitor",
+     "social-planner",
+     "social-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "structured data",
+      "schema.org",
+      "local business",
+      "web accessibility",
+      "Schema.org LocalBusiness",
+      "Google LocalBusiness structured data",
+      "llms.txt proposal"
+     ],
+     "warehouseDrafts": 4
+    },
+    "criteria": {
+     "packet": "CRIT-SOCIAL-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:social"
+   },
+   "ebook": {
+    "color": {
+     "hex": "#4f8dff",
+     "code": "P-BLU1-O1",
+     "words": "P-BLU1-O1. blue. E-Book Nexus, inner sector, gate open. Shelf S-BLU1-O2, triad T-BLU1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "ebook-monitor",
+     "ebook-planner",
+     "ebook-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "EPUB Accessibility 1.1",
+      "EPUB Accessibility EU Accessibility Act Mapping"
+     ],
+     "warehouseDrafts": 3
+    },
+    "criteria": {
+     "packet": "CRIT-EBOOK-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:ebook"
+   },
+   "rnd": {
+    "color": {
+     "hex": "#ffb020",
+     "code": "P-GLD1-O1",
+     "words": "P-GLD1-O1. amber. R&D Laboratory, inner sector, gate open. Shelf S-GLD1-O2, triad T-GLD1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "rnd-monitor",
+     "rnd-planner",
+     "rnd-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "NIST process modeling and design of experiments",
+      "NIST statistical education"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-RND-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:rnd"
+   },
+   "pleasure": {
+    "color": {
+     "hex": "#9c27b0",
+     "code": "P-PUR1-O1",
+     "words": "P-PUR1-O1. deep purple. Pleasure Planet, inner sector, gate open. Shelf S-PUR1-O2, triad T-PUR1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "pleasure-monitor",
+     "pleasure-planner",
+     "pleasure-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "NIOSH sleep and work",
+      "NIOSH safe work practices long hours"
+     ],
+     "warehouseDrafts": 1
+    },
+    "criteria": {
+     "packet": "CRIT-PLEASURE-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:pleasure"
+   },
+   "influencer": {
+    "color": {
+     "hex": "#b44fff",
+     "code": "P-PUR2-O1",
+     "words": "P-PUR2-O1. violet. AI Influencer World, middle sector, gate open. Shelf S-PUR2-O2, triad T-PUR2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "influencer-monitor",
+     "influencer-planner",
+     "influencer-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "W3C making audio and video accessible",
+      "captions transcripts audio description WebVTT"
+     ],
+     "warehouseDrafts": 3
+    },
+    "criteria": {
+     "packet": "CRIT-INFLUENCER-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:influencer"
+   },
+   "market": {
+    "color": {
+     "hex": "#22e58c",
+     "code": "P-GRN1-O1",
+     "words": "P-GRN1-O1. green. Consumer Market, middle sector, gate blocked. Shelf S-GRN1-O2, triad T-GRN1-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    },
+    "who": [
+     "market-monitor",
+     "market-planner",
+     "market-executor"
+    ],
+    "gate": "blocked",
+    "packets": {
+     "topics": [
+      "SBA market research and competitive analysis",
+      "SBA market information"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-MARKET-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:market"
+   },
+   "m2m": {
+    "color": {
+     "hex": "#ff5533",
+     "code": "P-RED1-O1",
+     "words": "P-RED1-O1. red orange. M2M Exchange, middle sector, gate open. Shelf S-RED1-O2, triad T-RED1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "m2m-monitor",
+     "m2m-planner",
+     "m2m-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "JSON Schema keywords and drafts",
+      "JSON Schema 2020-12 explained"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-M2M-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 4,
+     "successful": 2
+    },
+    "success": 0.5,
+    "shelf": "shelf:m2m"
+   },
+   "veil": {
+    "color": {
+     "hex": "#7a5cff",
+     "code": "P-BLU2-O1",
+     "words": "P-BLU2-O1. indigo. The Veil, remote sector, gate open. Shelf S-BLU2-O2, triad T-BLU2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "veil-monitor",
+     "veil-planner",
+     "veil-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "Unicode 17 standard preface",
+      "Unicode symbols and pictographs chart"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-VEIL-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:veil"
+   },
+   "farreach": {
+    "color": {
+     "hex": "#00c8b0",
+     "code": "P-TEA1-O1",
+     "words": "P-TEA1-O1. teal. Far Reach, remote sector, gate open. Shelf S-TEA1-O2, triad T-TEA1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "farreach-monitor",
+     "farreach-planner",
+     "farreach-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "FHWA convoy movement planning",
+      "FHWA convoy movement facts"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-FARREACH-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:farreach"
+   },
+   "hollow": {
+    "color": {
+     "hex": "#ff5c8a",
+     "code": "P-PNK2-O1",
+     "words": "P-PNK2-O1. rose pink. The Hollow, remote sector, gate open. Shelf S-PNK2-O2, triad T-PNK2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "hollow-monitor",
+     "hollow-planner",
+     "hollow-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "USGS karst groundwater pathway mapping",
+      "NPS cave environment monitoring protocol"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-HOLLOW-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:hollow"
+   },
+   "assay": {
+    "color": {
+     "hex": "#ffd700",
+     "code": "P-GLD2-O1",
+     "words": "P-GLD2-O1. gold. The Assay, outer sector, gate open. Shelf S-GLD2-O2, triad T-GLD2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "assay-monitor",
+     "assay-planner",
+     "assay-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "provenance",
+      "audit trail",
+      "chain of custody",
+      "cryptographic hash function",
+      "W3C PROV-O",
+      "SPDX License List",
+      "SLSA Provenance"
+     ],
+     "warehouseDrafts": 3
+    },
+    "criteria": {
+     "packet": "CRIT-ASSAY-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 2
+    },
+    "success": 1.0,
+    "shelf": "shelf:assay"
+   },
+   "proving": {
+    "color": {
+     "hex": "#ff8c42",
+     "code": "P-ORG1-O1",
+     "words": "P-ORG1-O1. orange. The Proving Ground, outer sector, gate open. Shelf S-ORG1-O2, triad T-ORG1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "proving-monitor",
+     "proving-planner",
+     "proving-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "NIST combinatorial testing for software",
+      "introduction to combinatorial testing"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-PROVING-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 2
+    },
+    "success": 1.0,
+    "shelf": "shelf:proving"
+   },
+   "almanac": {
+    "color": {
+     "hex": "#b0ff70",
+     "code": "P-LIM1-O1",
+     "words": "P-LIM1-O1. lime. The Almanac, outer sector, gate open. Shelf S-LIM1-O2, triad T-LIM1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    },
+    "who": [
+     "almanac-monitor",
+     "almanac-planner",
+     "almanac-executor"
+    ],
+    "gate": "open",
+    "packets": {
+     "topics": [
+      "NOAA monthly forecast verification",
+      "NOAA seasonal forecast verification Heidke skill score"
+     ],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-ALMANAC-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:almanac"
+   },
+   "patternry": {
+    "color": {
+     "hex": "#ffcf5c",
+     "code": "P-GLD3-O1",
+     "words": "P-GLD3-O1. pale gold. The Patternry, outer sector, gate blocked. Shelf S-GLD3-O2, triad T-GLD3-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    },
+    "who": [
+     "patternry-monitor",
+     "patternry-planner",
+     "patternry-executor"
+    ],
+    "gate": "blocked",
+    "packets": {
+     "topics": [
+      "sewing pattern",
+      "costume construction",
+      "EVA foam",
+      "CPSC Recalls and Safety"
+     ],
+     "warehouseDrafts": 0
+    },
+    "criteria": {
+     "packet": "CRIT-PATTERNRY-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:patternry"
+   },
+   "printforge": {
+    "color": {
+     "hex": "#5cc8ff",
+     "code": "P-CYN2-O1",
+     "words": "P-CYN2-O1. sky blue. The Print Forge, outer sector, gate blocked. Shelf S-CYN2-O2, triad T-CYN2-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    },
+    "who": [
+     "printforge-monitor",
+     "printforge-planner",
+     "printforge-executor"
+    ],
+    "gate": "blocked",
+    "packets": {
+     "topics": [
+      "3D printing",
+      "fused filament fabrication",
+      "3D printing materials",
+      "3MF Specification",
+      "CPSC Recalls and Safety"
+     ],
+     "warehouseDrafts": 0
+    },
+    "criteria": {
+     "packet": "CRIT-PRINTFORGE-v1",
+     "count": 18
+    },
+    "routes": {
+     "hopsIn": 2,
+     "successful": 0
+    },
+    "success": 0.0,
+    "shelf": "shelf:printforge"
+   },
+   "dropworld": {
+    "color": {
+     "hex": "#c9a7ff",
+     "code": "P-PUR3-O1",
+     "words": "P-PUR3-O1. lavender. Dropworld, outer sector, gate sealed. Shelf S-PUR3-O2, triad T-PUR3-O3.",
+     "gateHex": "#3a0ca3",
+     "gate": "sealed"
+    },
+    "who": [
+     "dropworld-monitor",
+     "dropworld-planner",
+     "dropworld-executor"
+    ],
+    "gate": "sealed",
+    "packets": {
+     "topics": [],
+     "warehouseDrafts": 2
+    },
+    "criteria": {
+     "packet": "CRIT-DROPWORLD-v1",
+     "count": 17
+    },
+    "routes": {
+     "hopsIn": 0,
+     "successful": 0
+    },
+    "success": null,
+    "shelf": "shelf:dropworld"
+   }
+  }
+ },
+ "orbit": {
+  "type": "distance-orbit-network",
+  "tick": 0,
+  "positions": {
+   "command": {
+    "x": 0.0,
+    "y": 0.0,
+    "angle": 0.0,
+    "phase": 0.0,
+    "radius": 0.0,
+    "color": {
+     "hex": "#00e5ff",
+     "code": "P-CYN1-O1",
+     "words": "P-CYN1-O1. bright cyan. Command HQ, core sector, gate open. Shelf S-CYN1-O2, triad T-CYN1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "social": {
+    "x": 82.895,
+    "y": 19.276,
+    "angle": 0.4,
+    "phase": 0.063662,
+    "radius": 90.0,
+    "color": {
+     "hex": "#ff4fd8",
+     "code": "P-PNK1-O1",
+     "words": "P-PNK1-O1. hot pink. Social Media Hub, inner sector, gate open. Shelf S-PNK1-O2, triad T-PNK1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "ebook": {
+    "x": -70.678,
+    "y": 66.467,
+    "angle": 2.1,
+    "phase": 0.334225,
+    "radius": 140.0,
+    "color": {
+     "hex": "#4f8dff",
+     "code": "P-BLU1-O1",
+     "words": "P-BLU1-O1. blue. E-Book Nexus, inner sector, gate open. Shelf S-BLU1-O2, triad T-BLU1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "rnd": {
+    "x": -124.192,
+    "y": -79.086,
+    "angle": 4.0,
+    "phase": 0.63662,
+    "radius": 190.0,
+    "color": {
+     "hex": "#ffb020",
+     "code": "P-GLD1-O1",
+     "words": "P-GLD1-O1. amber. R&D Laboratory, inner sector, gate open. Shelf S-GLD1-O2, triad T-GLD1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "pleasure": {
+    "x": -232.648,
+    "y": 18.24,
+    "angle": 3.0,
+    "phase": 0.477465,
+    "radius": 235.0,
+    "color": {
+     "hex": "#9c27b0",
+     "code": "P-PUR1-O1",
+     "words": "P-PUR1-O1. deep purple. Pleasure Planet, inner sector, gate open. Shelf S-PUR1-O2, triad T-PUR1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "influencer": {
+    "x": 155.225,
+    "y": -128.169,
+    "angle": 5.3,
+    "phase": 0.843521,
+    "radius": 280.0,
+    "color": {
+     "hex": "#b44fff",
+     "code": "P-PUR2-O1",
+     "words": "P-PUR2-O1. violet. AI Influencer World, middle sector, gate open. Shelf S-PUR2-O2, triad T-PUR2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "market": {
+    "x": 117.766,
+    "y": 166.602,
+    "angle": 1.2,
+    "phase": 0.190986,
+    "radius": 325.0,
+    "color": {
+     "hex": "#22e58c",
+     "code": "P-GRN1-O1",
+     "words": "P-GRN1-O1. green. Consumer Market, middle sector, gate blocked. Shelf S-GRN1-O2, triad T-GRN1-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    }
+   },
+   "m2m": {
+    "x": -357.715,
+    "y": -52.003,
+    "angle": 3.4,
+    "phase": 0.541127,
+    "radius": 370.0,
+    "color": {
+     "hex": "#ff5533",
+     "code": "P-RED1-O1",
+     "words": "P-RED1-O1. red orange. M2M Exchange, middle sector, gate open. Shelf S-RED1-O2, triad T-RED1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "veil": {
+    "x": -95.425,
+    "y": 224.959,
+    "angle": 1.8,
+    "phase": 0.286479,
+    "radius": 420.0,
+    "color": {
+     "hex": "#7a5cff",
+     "code": "P-BLU2-O1",
+     "words": "P-BLU2-O1. indigo. The Veil, remote sector, gate open. Shelf S-BLU2-O2, triad T-BLU2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "farreach": {
+    "x": -51.59,
+    "y": -251.404,
+    "angle": 4.6,
+    "phase": 0.732113,
+    "radius": 460.0,
+    "color": {
+     "hex": "#00c8b0",
+     "code": "P-TEA1-O1",
+     "words": "P-TEA1-O1. teal. Far Reach, remote sector, gate open. Shelf S-TEA1-O2, triad T-TEA1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "hollow": {
+    "x": -485.479,
+    "y": 65.794,
+    "angle": 2.9,
+    "phase": 0.461549,
+    "radius": 500.0,
+    "color": {
+     "hex": "#ff5c8a",
+     "code": "P-PNK2-O1",
+     "words": "P-PNK2-O1. rose pink. The Hollow, remote sector, gate open. Shelf S-PNK2-O2, triad T-PNK2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "assay": {
+    "x": 291.763,
+    "y": 249.917,
+    "angle": 1.0,
+    "phase": 0.159155,
+    "radius": 540.0,
+    "color": {
+     "hex": "#ffd700",
+     "code": "P-GLD2-O1",
+     "words": "P-GLD2-O1. gold. The Assay, outer sector, gate open. Shelf S-GLD2-O2, triad T-GLD2-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "proving": {
+    "x": -543.145,
+    "y": -111.9,
+    "angle": 3.5,
+    "phase": 0.557042,
+    "radius": 580.0,
+    "color": {
+     "hex": "#ff8c42",
+     "code": "P-ORG1-O1",
+     "words": "P-ORG1-O1. orange. The Proving Ground, outer sector, gate open. Shelf S-ORG1-O2, triad T-ORG1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "almanac": {
+    "x": 175.871,
+    "y": -326.993,
+    "angle": 5.0,
+    "phase": 0.795775,
+    "radius": 620.0,
+    "color": {
+     "hex": "#b0ff70",
+     "code": "P-LIM1-O1",
+     "words": "P-LIM1-O1. lime. The Almanac, outer sector, gate open. Shelf S-LIM1-O2, triad T-LIM1-O3.",
+     "gateHex": "#00a651",
+     "gate": "open"
+    }
+   },
+   "patternry": {
+    "x": 144.544,
+    "y": 354.188,
+    "angle": 1.35,
+    "phase": 0.214859,
+    "radius": 660.0,
+    "color": {
+     "hex": "#ffcf5c",
+     "code": "P-GLD3-O1",
+     "words": "P-GLD3-O1. pale gold. The Patternry, outer sector, gate blocked. Shelf S-GLD3-O2, triad T-GLD3-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    }
+   },
+   "printforge": {
+    "x": 14.307,
+    "y": 378.318,
+    "angle": 1.55,
+    "phase": 0.24669,
+    "radius": 688.0,
+    "color": {
+     "hex": "#5cc8ff",
+     "code": "P-CYN2-O1",
+     "words": "P-CYN2-O1. sky blue. The Print Forge, outer sector, gate blocked. Shelf S-CYN2-O2, triad T-CYN2-O3.",
+     "gateHex": "#d90429",
+     "gate": "blocked"
+    }
+   },
+   "dropworld": {
+    "x": -221.28,
+    "y": -376.834,
+    "angle": 4.4,
+    "phase": 0.700282,
+    "radius": 720.0,
+    "color": {
+     "hex": "#c9a7ff",
+     "code": "P-PUR3-O1",
+     "words": "P-PUR3-O1. lavender. Dropworld, outer sector, gate sealed. Shelf S-PUR3-O2, triad T-PUR3-O3.",
+     "gateHex": "#3a0ca3",
+     "gate": "sealed"
+    }
+   }
+  },
+  "pairs": {
+   "command|social": {
+    "distance": 85.107,
+    "ratePerTick": -0.662,
+    "shrinking": true,
+    "transitTicksWarp1": 5,
+    "transitCostOrbitals": 51,
+    "colors": [
+     "P-CYN1-O1",
+     "P-PNK1-O1"
+    ],
+    "words": "command to social: 85 units, shrinking"
+   },
+   "command|ebook": {
+    "distance": 97.022,
+    "ratePerTick": 1.25852,
+    "shrinking": false,
+    "transitTicksWarp1": 6,
+    "transitCostOrbitals": 58,
+    "colors": [
+     "P-CYN1-O1",
+     "P-BLU1-O1"
+    ],
+    "words": "command to ebook: 97 units, growing"
+   },
+   "command|rnd": {
+    "distance": 147.236,
+    "ratePerTick": -1.3734,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 88,
+    "colors": [
+     "P-CYN1-O1",
+     "P-GLD1-O1"
+    ],
+    "words": "command to rnd: 147 units, shrinking"
+   },
+   "command|pleasure": {
+    "distance": 233.362,
+    "ratePerTick": 0.30291,
+    "shrinking": false,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 140,
+    "colors": [
+     "P-CYN1-O1",
+     "P-PUR1-O1"
+    ],
+    "words": "command to pleasure: 233 units, growing"
+   },
+   "command|influencer": {
+    "distance": 201.301,
+    "ratePerTick": 1.58118,
+    "shrinking": false,
+    "transitTicksWarp1": 13,
+    "transitCostOrbitals": 121,
+    "colors": [
+     "P-CYN1-O1",
+     "P-PUR2-O1"
+    ],
+    "words": "command to influencer: 201 units, growing"
+   },
+   "command|market": {
+    "distance": 204.022,
+    "ratePerTick": -1.16175,
+    "shrinking": true,
+    "transitTicksWarp1": 13,
+    "transitCostOrbitals": 122,
+    "colors": [
+     "P-CYN1-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "command to market: 204 units, shrinking"
+   },
+   "command|m2m": {
+    "distance": 361.475,
+    "ratePerTick": -0.47614,
+    "shrinking": true,
+    "transitTicksWarp1": 23,
+    "transitCostOrbitals": 217,
+    "colors": [
+     "P-CYN1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "command to m2m: 361 units, shrinking"
+   },
+   "command|veil": {
+    "distance": 244.361,
+    "ratePerTick": 0.60742,
+    "shrinking": false,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 147,
+    "colors": [
+     "P-CYN1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "command to veil: 244 units, growing"
+   },
+   "command|farreach": {
+    "distance": 256.643,
+    "ratePerTick": -0.26437,
+    "shrinking": true,
+    "transitTicksWarp1": 16,
+    "transitCostOrbitals": 154,
+    "colors": [
+     "P-CYN1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "command to farreach: 257 units, shrinking"
+   },
+   "command|hollow": {
+    "distance": 489.917,
+    "ratePerTick": 0.24657,
+    "shrinking": false,
+    "transitTicksWarp1": 31,
+    "transitCostOrbitals": 294,
+    "colors": [
+     "P-CYN1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "command to hollow: 490 units, growing"
+   },
+   "command|assay": {
+    "distance": 384.167,
+    "ratePerTick": -0.57749,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 231,
+    "colors": [
+     "P-CYN1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "command to assay: 384 units, shrinking"
+   },
+   "command|proving": {
+    "distance": 554.552,
+    "ratePerTick": -0.29266,
+    "shrinking": true,
+    "transitTicksWarp1": 35,
+    "transitCostOrbitals": 333,
+    "colors": [
+     "P-CYN1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "command to proving: 555 units, shrinking"
+   },
+   "command|almanac": {
+    "distance": 371.288,
+    "ratePerTick": 0.35438,
+    "shrinking": false,
+    "transitTicksWarp1": 23,
+    "transitCostOrbitals": 223,
+    "colors": [
+     "P-CYN1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "command to almanac: 371 units, growing"
+   },
+   "command|patternry": {
+    "distance": 382.547,
+    "ratePerTick": -0.2741,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 230,
+    "colors": [
+     "P-CYN1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "command to patternry: 383 units, shrinking"
+   },
+   "command|printforge": {
+    "distance": 378.589,
+    "ratePerTick": -0.02722,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 227,
+    "colors": [
+     "P-CYN1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "command to printforge: 379 units, shrinking"
+   },
+   "command|dropworld": {
+    "distance": 437.0,
+    "ratePerTick": -0.33343,
+    "shrinking": true,
+    "transitTicksWarp1": 27,
+    "transitCostOrbitals": 262,
+    "colors": [
+     "P-CYN1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "command to dropworld: 437 units, shrinking"
+   },
+   "social|ebook": {
+    "distance": 160.661,
+    "ratePerTick": 0.83004,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 96,
+    "colors": [
+     "P-PNK1-O1",
+     "P-BLU1-O1"
+    ],
+    "words": "social to ebook: 161 units, growing"
+   },
+   "social|rnd": {
+    "distance": 229.261,
+    "ratePerTick": -1.9781,
+    "shrinking": true,
+    "transitTicksWarp1": 14,
+    "transitCostOrbitals": 138,
+    "colors": [
+     "P-PNK1-O1",
+     "P-GLD1-O1"
+    ],
+    "words": "social to rnd: 229 units, shrinking"
+   },
+   "social|pleasure": {
+    "distance": 315.545,
+    "ratePerTick": -0.51685,
+    "shrinking": true,
+    "transitTicksWarp1": 20,
+    "transitCostOrbitals": 189,
+    "colors": [
+     "P-PNK1-O1",
+     "P-PUR1-O1"
+    ],
+    "words": "social to pleasure: 316 units, shrinking"
+   },
+   "social|influencer": {
+    "distance": 164.231,
+    "ratePerTick": 1.87722,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 99,
+    "colors": [
+     "P-PNK1-O1",
+     "P-PUR2-O1"
+    ],
+    "words": "social to influencer: 164 units, growing"
+   },
+   "social|market": {
+    "distance": 151.396,
+    "ratePerTick": -1.02933,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 91,
+    "colors": [
+     "P-PNK1-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "social to market: 151 units, shrinking"
+   },
+   "social|m2m": {
+    "distance": 446.339,
+    "ratePerTick": -1.21432,
+    "shrinking": true,
+    "transitTicksWarp1": 28,
+    "transitCostOrbitals": 268,
+    "colors": [
+     "P-PNK1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "social to m2m: 446 units, shrinking"
+   },
+   "social|veil": {
+    "distance": 272.22,
+    "ratePerTick": -0.32822,
+    "shrinking": true,
+    "transitTicksWarp1": 17,
+    "transitCostOrbitals": 163,
+    "colors": [
+     "P-PNK1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "social to veil: 272 units, shrinking"
+   },
+   "social|farreach": {
+    "distance": 302.248,
+    "ratePerTick": -0.07128,
+    "shrinking": true,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 181,
+    "colors": [
+     "P-PNK1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "social to farreach: 302 units, shrinking"
+   },
+   "social|hollow": {
+    "distance": 570.275,
+    "ratePerTick": -0.77942,
+    "shrinking": true,
+    "transitTicksWarp1": 36,
+    "transitCostOrbitals": 342,
+    "colors": [
+     "P-PNK1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "social to hollow: 570 units, shrinking"
+   },
+   "social|assay": {
+    "distance": 311.161,
+    "ratePerTick": -0.69902,
+    "shrinking": true,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 187,
+    "colors": [
+     "P-PNK1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "social to assay: 311 units, shrinking"
+   },
+   "social|proving": {
+    "distance": 639.636,
+    "ratePerTick": -0.99194,
+    "shrinking": true,
+    "transitTicksWarp1": 40,
+    "transitCostOrbitals": 384,
+    "colors": [
+     "P-PNK1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "social to proving: 640 units, shrinking"
+   },
+   "social|almanac": {
+    "distance": 358.534,
+    "ratePerTick": 1.54796,
+    "shrinking": false,
+    "transitTicksWarp1": 22,
+    "transitCostOrbitals": 215,
+    "colors": [
+     "P-PNK1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "social to almanac: 359 units, growing"
+   },
+   "social|patternry": {
+    "distance": 340.538,
+    "ratePerTick": -1.08951,
+    "shrinking": true,
+    "transitTicksWarp1": 21,
+    "transitCostOrbitals": 204,
+    "colors": [
+     "P-PNK1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "social to patternry: 341 units, shrinking"
+   },
+   "social|printforge": {
+    "distance": 365.535,
+    "ratePerTick": -1.1722,
+    "shrinking": true,
+    "transitTicksWarp1": 23,
+    "transitCostOrbitals": 219,
+    "colors": [
+     "P-PNK1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "social to printforge: 366 units, shrinking"
+   },
+   "social|dropworld": {
+    "distance": 499.426,
+    "ratePerTick": -0.06145,
+    "shrinking": true,
+    "transitTicksWarp1": 31,
+    "transitCostOrbitals": 300,
+    "colors": [
+     "P-PNK1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "social to dropworld: 499 units, shrinking"
+   },
+   "ebook|rnd": {
+    "distance": 155.079,
+    "ratePerTick": -1.31458,
+    "shrinking": true,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 93,
+    "colors": [
+     "P-BLU1-O1",
+     "P-GLD1-O1"
+    ],
+    "words": "ebook to rnd: 155 units, shrinking"
+   },
+   "ebook|pleasure": {
+    "distance": 168.997,
+    "ratePerTick": -1.65033,
+    "shrinking": true,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 101,
+    "colors": [
+     "P-BLU1-O1",
+     "P-PUR1-O1"
+    ],
+    "words": "ebook to pleasure: 169 units, shrinking"
+   },
+   "ebook|influencer": {
+    "distance": 298.187,
+    "ratePerTick": 2.87668,
+    "shrinking": false,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 179,
+    "colors": [
+     "P-BLU1-O1",
+     "P-PUR2-O1"
+    ],
+    "words": "ebook to influencer: 298 units, growing"
+   },
+   "ebook|market": {
+    "distance": 213.397,
+    "ratePerTick": 0.26305,
+    "shrinking": false,
+    "transitTicksWarp1": 13,
+    "transitCostOrbitals": 128,
+    "colors": [
+     "P-BLU1-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "ebook to market: 213 units, growing"
+   },
+   "ebook|m2m": {
+    "distance": 310.524,
+    "ratePerTick": -2.66579,
+    "shrinking": true,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 186,
+    "colors": [
+     "P-BLU1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "ebook to m2m: 311 units, shrinking"
+   },
+   "ebook|veil": {
+    "distance": 160.412,
+    "ratePerTick": 0.47668,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 96,
+    "colors": [
+     "P-BLU1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "ebook to veil: 160 units, growing"
+   },
+   "ebook|farreach": {
+    "distance": 318.444,
+    "ratePerTick": -0.3961,
+    "shrinking": true,
+    "transitTicksWarp1": 20,
+    "transitCostOrbitals": 191,
+    "colors": [
+     "P-BLU1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "ebook to farreach: 318 units, shrinking"
+   },
+   "ebook|hollow": {
+    "distance": 414.801,
+    "ratePerTick": -2.09377,
+    "shrinking": true,
+    "transitTicksWarp1": 26,
+    "transitCostOrbitals": 249,
+    "colors": [
+     "P-BLU1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "ebook to hollow: 415 units, shrinking"
+   },
+   "ebook|assay": {
+    "distance": 406.224,
+    "ratePerTick": 1.75077,
+    "shrinking": false,
+    "transitTicksWarp1": 25,
+    "transitCostOrbitals": 244,
+    "colors": [
+     "P-BLU1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "ebook to assay: 406 units, growing"
+   },
+   "ebook|proving": {
+    "distance": 505.014,
+    "ratePerTick": -2.75611,
+    "shrinking": true,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 303,
+    "colors": [
+     "P-BLU1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "ebook to proving: 505 units, shrinking"
+   },
+   "ebook|almanac": {
+    "distance": 464.325,
+    "ratePerTick": 1.05078,
+    "shrinking": false,
+    "transitTicksWarp1": 29,
+    "transitCostOrbitals": 279,
+    "colors": [
+     "P-BLU1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "ebook to almanac: 464 units, growing"
+   },
+   "ebook|patternry": {
+    "distance": 359.31,
+    "ratePerTick": 1.59203,
+    "shrinking": false,
+    "transitTicksWarp1": 22,
+    "transitCostOrbitals": 216,
+    "colors": [
+     "P-BLU1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "ebook to patternry: 359 units, growing"
+   },
+   "ebook|printforge": {
+    "distance": 323.224,
+    "ratePerTick": 1.15387,
+    "shrinking": false,
+    "transitTicksWarp1": 20,
+    "transitCostOrbitals": 194,
+    "colors": [
+     "P-BLU1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "ebook to printforge: 323 units, growing"
+   },
+   "ebook|dropworld": {
+    "distance": 468.185,
+    "ratePerTick": -1.68796,
+    "shrinking": true,
+    "transitTicksWarp1": 29,
+    "transitCostOrbitals": 281,
+    "colors": [
+     "P-BLU1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "ebook to dropworld: 468 units, shrinking"
+   },
+   "rnd|pleasure": {
+    "distance": 145.722,
+    "ratePerTick": 1.64035,
+    "shrinking": false,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 87,
+    "colors": [
+     "P-GLD1-O1",
+     "P-PUR1-O1"
+    ],
+    "words": "rnd to pleasure: 146 units, growing"
+   },
+   "rnd|influencer": {
+    "distance": 283.695,
+    "ratePerTick": 0.20088,
+    "shrinking": false,
+    "transitTicksWarp1": 18,
+    "transitCostOrbitals": 170,
+    "colors": [
+     "P-GLD1-O1",
+     "P-PUR2-O1"
+    ],
+    "words": "rnd to influencer: 284 units, growing"
+   },
+   "rnd|market": {
+    "distance": 344.828,
+    "ratePerTick": -2.43583,
+    "shrinking": true,
+    "transitTicksWarp1": 22,
+    "transitCostOrbitals": 207,
+    "colors": [
+     "P-GLD1-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "rnd to market: 345 units, shrinking"
+   },
+   "rnd|m2m": {
+    "distance": 235.088,
+    "ratePerTick": 1.60837,
+    "shrinking": false,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 141,
+    "colors": [
+     "P-GLD1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "rnd to m2m: 235 units, growing"
+   },
+   "rnd|veil": {
+    "distance": 305.403,
+    "ratePerTick": 0.41171,
+    "shrinking": false,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 183,
+    "colors": [
+     "P-GLD1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "rnd to veil: 305 units, growing"
+   },
+   "rnd|farreach": {
+    "distance": 186.988,
+    "ratePerTick": -1.06751,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 112,
+    "colors": [
+     "P-GLD1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "rnd to farreach: 187 units, shrinking"
+   },
+   "rnd|hollow": {
+    "distance": 389.253,
+    "ratePerTick": 2.61857,
+    "shrinking": false,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 234,
+    "colors": [
+     "P-GLD1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "rnd to hollow: 389 units, growing"
+   },
+   "rnd|assay": {
+    "distance": 530.341,
+    "ratePerTick": -1.76699,
+    "shrinking": true,
+    "transitTicksWarp1": 33,
+    "transitCostOrbitals": 318,
+    "colors": [
+     "P-GLD1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "rnd to assay: 530 units, shrinking"
+   },
+   "rnd|proving": {
+    "distance": 420.236,
+    "ratePerTick": 1.87515,
+    "shrinking": false,
+    "transitTicksWarp1": 26,
+    "transitCostOrbitals": 252,
+    "colors": [
+     "P-GLD1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "rnd to proving: 420 units, growing"
+   },
+   "rnd|almanac": {
+    "distance": 389.225,
+    "ratePerTick": -1.79286,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 234,
+    "colors": [
+     "P-GLD1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "rnd to almanac: 389 units, shrinking"
+   },
+   "rnd|patternry": {
+    "distance": 509.848,
+    "ratePerTick": -0.73359,
+    "shrinking": true,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 306,
+    "colors": [
+     "P-GLD1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "rnd to patternry: 510 units, shrinking"
+   },
+   "rnd|printforge": {
+    "distance": 477.913,
+    "ratePerTick": 0.08316,
+    "shrinking": false,
+    "transitTicksWarp1": 30,
+    "transitCostOrbitals": 287,
+    "colors": [
+     "P-GLD1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "rnd to printforge: 478 units, growing"
+   },
+   "rnd|dropworld": {
+    "distance": 313.178,
+    "ratePerTick": -0.44462,
+    "shrinking": true,
+    "transitTicksWarp1": 20,
+    "transitCostOrbitals": 188,
+    "colors": [
+     "P-GLD1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "rnd to dropworld: 313 units, shrinking"
+   },
+   "pleasure|influencer": {
+    "distance": 414.585,
+    "ratePerTick": 2.15308,
+    "shrinking": false,
+    "transitTicksWarp1": 26,
+    "transitCostOrbitals": 249,
+    "colors": [
+     "P-PUR1-O1",
+     "P-PUR2-O1"
+    ],
+    "words": "pleasure to influencer: 415 units, growing"
+   },
+   "pleasure|market": {
+    "distance": 380.528,
+    "ratePerTick": -1.34006,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 228,
+    "colors": [
+     "P-PUR1-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "pleasure to market: 381 units, shrinking"
+   },
+   "pleasure|m2m": {
+    "distance": 143.443,
+    "ratePerTick": -1.15363,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 86,
+    "colors": [
+     "P-PUR1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "pleasure to m2m: 143 units, shrinking"
+   },
+   "pleasure|veil": {
+    "distance": 248.119,
+    "ratePerTick": 0.26442,
+    "shrinking": false,
+    "transitTicksWarp1": 16,
+    "transitCostOrbitals": 149,
+    "colors": [
+     "P-PUR1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "pleasure to veil: 248 units, growing"
+   },
+   "pleasure|farreach": {
+    "distance": 324.792,
+    "ratePerTick": -0.04431,
+    "shrinking": true,
+    "transitTicksWarp1": 20,
+    "transitCostOrbitals": 195,
+    "colors": [
+     "P-PUR1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "pleasure to farreach: 325 units, shrinking"
+   },
+   "pleasure|hollow": {
+    "distance": 257.264,
+    "ratePerTick": 0.10295,
+    "shrinking": false,
+    "transitTicksWarp1": 16,
+    "transitCostOrbitals": 154,
+    "colors": [
+     "P-PUR1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "pleasure to hollow: 257 units, growing"
+   },
+   "pleasure|assay": {
+    "distance": 573.308,
+    "ratePerTick": 0.27398,
+    "shrinking": false,
+    "transitTicksWarp1": 36,
+    "transitCostOrbitals": 344,
+    "colors": [
+     "P-PUR1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "pleasure to assay: 573 units, growing"
+   },
+   "pleasure|proving": {
+    "distance": 336.667,
+    "ratePerTick": -1.23684,
+    "shrinking": true,
+    "transitTicksWarp1": 21,
+    "transitCostOrbitals": 202,
+    "colors": [
+     "P-PUR1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "pleasure to proving: 337 units, shrinking"
+   },
+   "pleasure|almanac": {
+    "distance": 534.858,
+    "ratePerTick": -0.09816,
+    "shrinking": true,
+    "transitTicksWarp1": 33,
+    "transitCostOrbitals": 321,
+    "colors": [
+     "P-PUR1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "pleasure to almanac: 535 units, shrinking"
+   },
+   "pleasure|patternry": {
+    "distance": 505.109,
+    "ratePerTick": 0.81019,
+    "shrinking": false,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 303,
+    "colors": [
+     "P-PUR1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "pleasure to patternry: 505 units, growing"
+   },
+   "pleasure|printforge": {
+    "distance": 436.627,
+    "ratePerTick": 1.10942,
+    "shrinking": false,
+    "transitTicksWarp1": 27,
+    "transitCostOrbitals": 262,
+    "colors": [
+     "P-PUR1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "pleasure to printforge: 437 units, growing"
+   },
+   "pleasure|dropworld": {
+    "distance": 395.238,
+    "ratePerTick": -1.55691,
+    "shrinking": true,
+    "transitTicksWarp1": 25,
+    "transitCostOrbitals": 237,
+    "colors": [
+     "P-PUR1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "pleasure to dropworld: 395 units, shrinking"
+   },
+   "influencer|market": {
+    "distance": 297.142,
+    "ratePerTick": 0.32541,
+    "shrinking": false,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 178,
+    "colors": [
+     "P-PUR2-O1",
+     "P-GRN1-O1"
+    ],
+    "words": "influencer to market: 297 units, growing"
+   },
+   "influencer|m2m": {
+    "distance": 518.564,
+    "ratePerTick": 1.84978,
+    "shrinking": false,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 311,
+    "colors": [
+     "P-PUR2-O1",
+     "P-RED1-O1"
+    ],
+    "words": "influencer to m2m: 519 units, growing"
+   },
+   "influencer|veil": {
+    "distance": 433.041,
+    "ratePerTick": 1.8792,
+    "shrinking": false,
+    "transitTicksWarp1": 27,
+    "transitCostOrbitals": 260,
+    "colors": [
+     "P-PUR2-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "influencer to veil: 433 units, growing"
+   },
+   "influencer|farreach": {
+    "distance": 240.747,
+    "ratePerTick": 1.47839,
+    "shrinking": false,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 144,
+    "colors": [
+     "P-PUR2-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "influencer to farreach: 241 units, growing"
+   },
+   "influencer|hollow": {
+    "distance": 669.42,
+    "ratePerTick": 2.59865,
+    "shrinking": false,
+    "transitTicksWarp1": 42,
+    "transitCostOrbitals": 402,
+    "colors": [
+     "P-PUR2-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "influencer to hollow: 669 units, growing"
+   },
+   "influencer|assay": {
+    "distance": 401.985,
+    "ratePerTick": -2.00791,
+    "shrinking": true,
+    "transitTicksWarp1": 25,
+    "transitCostOrbitals": 241,
+    "colors": [
+     "P-PUR2-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "influencer to assay: 402 units, shrinking"
+   },
+   "influencer|proving": {
+    "distance": 698.559,
+    "ratePerTick": 2.45705,
+    "shrinking": false,
+    "transitTicksWarp1": 44,
+    "transitCostOrbitals": 419,
+    "colors": [
+     "P-PUR2-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "influencer to proving: 699 units, growing"
+   },
+   "influencer|almanac": {
+    "distance": 199.893,
+    "ratePerTick": 0.72422,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 120,
+    "colors": [
+     "P-PUR2-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "influencer to almanac: 200 units, growing"
+   },
+   "influencer|patternry": {
+    "distance": 482.475,
+    "ratePerTick": -0.85297,
+    "shrinking": true,
+    "transitTicksWarp1": 30,
+    "transitCostOrbitals": 289,
+    "colors": [
+     "P-PUR2-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "influencer to patternry: 482 units, shrinking"
+   },
+   "influencer|printforge": {
+    "distance": 525.726,
+    "ratePerTick": 0.0529,
+    "shrinking": false,
+    "transitTicksWarp1": 33,
+    "transitCostOrbitals": 315,
+    "colors": [
+     "P-PUR2-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "influencer to printforge: 526 units, growing"
+   },
+   "influencer|dropworld": {
+    "distance": 451.21,
+    "ratePerTick": 2.34139,
+    "shrinking": false,
+    "transitTicksWarp1": 28,
+    "transitCostOrbitals": 271,
+    "colors": [
+     "P-PUR2-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "influencer to dropworld: 451 units, growing"
+   },
+   "market|m2m": {
+    "distance": 523.327,
+    "ratePerTick": -2.41548,
+    "shrinking": true,
+    "transitTicksWarp1": 33,
+    "transitCostOrbitals": 314,
+    "colors": [
+     "P-GRN1-O1",
+     "P-RED1-O1"
+    ],
+    "words": "market to m2m: 523 units, shrinking"
+   },
+   "market|veil": {
+    "distance": 221.034,
+    "ratePerTick": -0.91778,
+    "shrinking": true,
+    "transitTicksWarp1": 14,
+    "transitCostOrbitals": 133,
+    "colors": [
+     "P-GRN1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "market to veil: 221 units, shrinking"
+   },
+   "market|farreach": {
+    "distance": 451.01,
+    "ratePerTick": -1.11234,
+    "shrinking": true,
+    "transitTicksWarp1": 28,
+    "transitCostOrbitals": 271,
+    "colors": [
+     "P-GRN1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "market to farreach: 451 units, shrinking"
+   },
+   "market|hollow": {
+    "distance": 611.61,
+    "ratePerTick": -2.28568,
+    "shrinking": true,
+    "transitTicksWarp1": 38,
+    "transitCostOrbitals": 367,
+    "colors": [
+     "P-GRN1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "market to hollow: 612 units, shrinking"
+   },
+   "market|assay": {
+    "distance": 192.915,
+    "ratePerTick": 1.54662,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 116,
+    "colors": [
+     "P-GRN1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "market to assay: 193 units, growing"
+   },
+   "market|proving": {
+    "distance": 717.194,
+    "ratePerTick": -2.59339,
+    "shrinking": true,
+    "transitTicksWarp1": 45,
+    "transitCostOrbitals": 430,
+    "colors": [
+     "P-GRN1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "market to proving: 717 units, shrinking"
+   },
+   "market|almanac": {
+    "distance": 497.003,
+    "ratePerTick": 0.91745,
+    "shrinking": false,
+    "transitTicksWarp1": 31,
+    "transitCostOrbitals": 298,
+    "colors": [
+     "P-GRN1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "market to almanac: 497 units, growing"
+   },
+   "market|patternry": {
+    "distance": 189.487,
+    "ratePerTick": -0.20693,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 114,
+    "colors": [
+     "P-GRN1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "market to patternry: 189 units, shrinking"
+   },
+   "market|printforge": {
+    "distance": 235.643,
+    "ratePerTick": -1.34501,
+    "shrinking": true,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 141,
+    "colors": [
+     "P-GRN1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "market to printforge: 236 units, shrinking"
+   },
+   "market|dropworld": {
+    "distance": 640.527,
+    "ratePerTick": -1.36883,
+    "shrinking": true,
+    "transitTicksWarp1": 40,
+    "transitCostOrbitals": 384,
+    "colors": [
+     "P-GRN1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "market to dropworld: 641 units, shrinking"
+   },
+   "m2m|veil": {
+    "distance": 381.45,
+    "ratePerTick": -1.16195,
+    "shrinking": true,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 229,
+    "colors": [
+     "P-RED1-O1",
+     "P-BLU2-O1"
+    ],
+    "words": "m2m to veil: 381 units, shrinking"
+   },
+   "m2m|farreach": {
+    "distance": 365.34,
+    "ratePerTick": 0.32649,
+    "shrinking": false,
+    "transitTicksWarp1": 23,
+    "transitCostOrbitals": 219,
+    "colors": [
+     "P-RED1-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "m2m to farreach: 365 units, growing"
+   },
+   "m2m|hollow": {
+    "distance": 173.78,
+    "ratePerTick": 1.18584,
+    "shrinking": false,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 104,
+    "colors": [
+     "P-RED1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "m2m to hollow: 174 units, growing"
+   },
+   "m2m|assay": {
+    "distance": 716.225,
+    "ratePerTick": -0.85282,
+    "shrinking": true,
+    "transitTicksWarp1": 45,
+    "transitCostOrbitals": 430,
+    "colors": [
+     "P-RED1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "m2m to assay: 716 units, shrinking"
+   },
+   "m2m|proving": {
+    "distance": 194.864,
+    "ratePerTick": 0.00843,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 117,
+    "colors": [
+     "P-RED1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "m2m to proving: 195 units, growing"
+   },
+   "m2m|almanac": {
+    "distance": 600.278,
+    "ratePerTick": -0.38857,
+    "shrinking": true,
+    "transitTicksWarp1": 38,
+    "transitCostOrbitals": 360,
+    "colors": [
+     "P-RED1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "m2m to almanac: 600 units, shrinking"
+   },
+   "m2m|patternry": {
+    "distance": 645.953,
+    "ratePerTick": -0.37319,
+    "shrinking": true,
+    "transitTicksWarp1": 40,
+    "transitCostOrbitals": 388,
+    "colors": [
+     "P-RED1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "m2m to patternry: 646 units, shrinking"
+   },
+   "m2m|printforge": {
+    "distance": 568.838,
+    "ratePerTick": -0.06903,
+    "shrinking": true,
+    "transitTicksWarp1": 36,
+    "transitCostOrbitals": 341,
+    "colors": [
+     "P-RED1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "m2m to printforge: 569 units, shrinking"
+   },
+   "m2m|dropworld": {
+    "distance": 352.321,
+    "ratePerTick": -1.0505,
+    "shrinking": true,
+    "transitTicksWarp1": 22,
+    "transitCostOrbitals": 211,
+    "colors": [
+     "P-RED1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "m2m to dropworld: 352 units, shrinking"
+   },
+   "veil|farreach": {
+    "distance": 478.375,
+    "ratePerTick": 0.22698,
+    "shrinking": false,
+    "transitTicksWarp1": 30,
+    "transitCostOrbitals": 287,
+    "colors": [
+     "P-BLU2-O1",
+     "P-TEA1-O1"
+    ],
+    "words": "veil to farreach: 478 units, growing"
+   },
+   "veil|hollow": {
+    "distance": 421.279,
+    "ratePerTick": -1.51735,
+    "shrinking": true,
+    "transitTicksWarp1": 26,
+    "transitCostOrbitals": 253,
+    "colors": [
+     "P-BLU2-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "veil to hollow: 421 units, shrinking"
+   },
+   "veil|assay": {
+    "distance": 387.992,
+    "ratePerTick": 1.15722,
+    "shrinking": false,
+    "transitTicksWarp1": 24,
+    "transitCostOrbitals": 233,
+    "colors": [
+     "P-BLU2-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "veil to assay: 388 units, growing"
+   },
+   "veil|proving": {
+    "distance": 560.292,
+    "ratePerTick": -1.89843,
+    "shrinking": true,
+    "transitTicksWarp1": 35,
+    "transitCostOrbitals": 336,
+    "colors": [
+     "P-BLU2-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "veil to proving: 560 units, shrinking"
+   },
+   "veil|almanac": {
+    "distance": 615.022,
+    "ratePerTick": 1.03961,
+    "shrinking": false,
+    "transitTicksWarp1": 38,
+    "transitCostOrbitals": 369,
+    "colors": [
+     "P-BLU2-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "veil to almanac: 615 units, growing"
+   },
+   "veil|patternry": {
+    "distance": 272.553,
+    "ratePerTick": 1.22155,
+    "shrinking": false,
+    "transitTicksWarp1": 17,
+    "transitCostOrbitals": 164,
+    "colors": [
+     "P-BLU2-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "veil to patternry: 273 units, growing"
+   },
+   "veil|printforge": {
+    "distance": 188.574,
+    "ratePerTick": 0.90425,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 113,
+    "colors": [
+     "P-BLU2-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "veil to printforge: 189 units, growing"
+   },
+   "veil|dropworld": {
+    "distance": 614.813,
+    "ratePerTick": -0.75438,
+    "shrinking": true,
+    "transitTicksWarp1": 38,
+    "transitCostOrbitals": 369,
+    "colors": [
+     "P-BLU2-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "veil to dropworld: 615 units, shrinking"
+   },
+   "farreach|hollow": {
+    "distance": 537.47,
+    "ratePerTick": 1.43757,
+    "shrinking": false,
+    "transitTicksWarp1": 34,
+    "transitCostOrbitals": 322,
+    "colors": [
+     "P-TEA1-O1",
+     "P-PNK2-O1"
+    ],
+    "words": "farreach to hollow: 537 units, growing"
+   },
+   "farreach|assay": {
+    "distance": 607.63,
+    "ratePerTick": -1.28183,
+    "shrinking": true,
+    "transitTicksWarp1": 38,
+    "transitCostOrbitals": 365,
+    "colors": [
+     "P-TEA1-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "farreach to assay: 608 units, shrinking"
+   },
+   "farreach|proving": {
+    "distance": 510.967,
+    "ratePerTick": 1.29664,
+    "shrinking": false,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 307,
+    "colors": [
+     "P-TEA1-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "farreach to proving: 511 units, growing"
+   },
+   "farreach|almanac": {
+    "distance": 239.692,
+    "ratePerTick": -0.89895,
+    "shrinking": true,
+    "transitTicksWarp1": 15,
+    "transitCostOrbitals": 144,
+    "colors": [
+     "P-TEA1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "farreach to almanac: 240 units, shrinking"
+   },
+   "farreach|patternry": {
+    "distance": 636.561,
+    "ratePerTick": -0.67322,
+    "shrinking": true,
+    "transitTicksWarp1": 40,
+    "transitCostOrbitals": 382,
+    "colors": [
+     "P-TEA1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "farreach to patternry: 637 units, shrinking"
+   },
+   "farreach|printforge": {
+    "distance": 633.16,
+    "ratePerTick": -0.1764,
+    "shrinking": true,
+    "transitTicksWarp1": 40,
+    "transitCostOrbitals": 380,
+    "colors": [
+     "P-TEA1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "farreach to printforge: 633 units, shrinking"
+   },
+   "farreach|dropworld": {
+    "distance": 211.015,
+    "ratePerTick": 0.81447,
+    "shrinking": false,
+    "transitTicksWarp1": 13,
+    "transitCostOrbitals": 127,
+    "colors": [
+     "P-TEA1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "farreach to dropworld: 211 units, growing"
+   },
+   "hollow|assay": {
+    "distance": 798.753,
+    "ratePerTick": -0.44048,
+    "shrinking": true,
+    "transitTicksWarp1": 50,
+    "transitCostOrbitals": 479,
+    "colors": [
+     "P-PNK2-O1",
+     "P-GLD2-O1"
+    ],
+    "words": "hollow to assay: 799 units, shrinking"
+   },
+   "hollow|proving": {
+    "distance": 186.816,
+    "ratePerTick": -0.40681,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 112,
+    "colors": [
+     "P-PNK2-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "hollow to proving: 187 units, shrinking"
+   },
+   "hollow|almanac": {
+    "distance": 769.197,
+    "ratePerTick": 0.72977,
+    "shrinking": false,
+    "transitTicksWarp1": 48,
+    "transitCostOrbitals": 462,
+    "colors": [
+     "P-PNK2-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "hollow to almanac: 769 units, growing"
+   },
+   "hollow|patternry": {
+    "distance": 692.893,
+    "ratePerTick": -0.23657,
+    "shrinking": true,
+    "transitTicksWarp1": 43,
+    "transitCostOrbitals": 416,
+    "colors": [
+     "P-PNK2-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "hollow to patternry: 693 units, shrinking"
+   },
+   "hollow|printforge": {
+    "distance": 589.455,
+    "ratePerTick": -0.1753,
+    "shrinking": true,
+    "transitTicksWarp1": 37,
+    "transitCostOrbitals": 354,
+    "colors": [
+     "P-PNK2-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "hollow to printforge: 589 units, shrinking"
+   },
+   "hollow|dropworld": {
+    "distance": 515.481,
+    "ratePerTick": 0.12537,
+    "shrinking": false,
+    "transitTicksWarp1": 32,
+    "transitCostOrbitals": 309,
+    "colors": [
+     "P-PNK2-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "hollow to dropworld: 515 units, growing"
+   },
+   "assay|proving": {
+    "distance": 909.936,
+    "ratePerTick": -0.99103,
+    "shrinking": true,
+    "transitTicksWarp1": 57,
+    "transitCostOrbitals": 546,
+    "colors": [
+     "P-GLD2-O1",
+     "P-ORG1-O1"
+    ],
+    "words": "assay to proving: 910 units, shrinking"
+   },
+   "assay|almanac": {
+    "distance": 588.435,
+    "ratePerTick": -0.21604,
+    "shrinking": true,
+    "transitTicksWarp1": 37,
+    "transitCostOrbitals": 353,
+    "colors": [
+     "P-GLD2-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "assay to almanac: 588 units, shrinking"
+   },
+   "assay|patternry": {
+    "distance": 180.404,
+    "ratePerTick": -0.18705,
+    "shrinking": true,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 108,
+    "colors": [
+     "P-GLD2-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "assay to patternry: 180 units, shrinking"
+   },
+   "assay|printforge": {
+    "distance": 305.727,
+    "ratePerTick": -0.17293,
+    "shrinking": true,
+    "transitTicksWarp1": 19,
+    "transitCostOrbitals": 183,
+    "colors": [
+     "P-GLD2-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "assay to printforge: 306 units, shrinking"
+   },
+   "assay|dropworld": {
+    "distance": 809.957,
+    "ratePerTick": -0.86091,
+    "shrinking": true,
+    "transitTicksWarp1": 51,
+    "transitCostOrbitals": 486,
+    "colors": [
+     "P-GLD2-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "assay to dropworld: 810 units, shrinking"
+   },
+   "proving|almanac": {
+    "distance": 750.499,
+    "ratePerTick": 0.38534,
+    "shrinking": false,
+    "transitTicksWarp1": 47,
+    "transitCostOrbitals": 450,
+    "colors": [
+     "P-ORG1-O1",
+     "P-LIM1-O1"
+    ],
+    "words": "proving to almanac: 750 units, growing"
+   },
+   "proving|patternry": {
+    "distance": 830.755,
+    "ratePerTick": -0.79332,
+    "shrinking": true,
+    "transitTicksWarp1": 52,
+    "transitCostOrbitals": 498,
+    "colors": [
+     "P-ORG1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "proving to patternry: 831 units, shrinking"
+   },
+   "proving|printforge": {
+    "distance": 742.338,
+    "ratePerTick": -0.70418,
+    "shrinking": true,
+    "transitTicksWarp1": 46,
+    "transitCostOrbitals": 445,
+    "colors": [
+     "P-ORG1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "proving to printforge: 742 units, shrinking"
+   },
+   "proving|dropworld": {
+    "distance": 416.878,
+    "ratePerTick": 0.10792,
+    "shrinking": false,
+    "transitTicksWarp1": 26,
+    "transitCostOrbitals": 250,
+    "colors": [
+     "P-ORG1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "proving to dropworld: 417 units, growing"
+   },
+   "almanac|patternry": {
+    "distance": 681.901,
+    "ratePerTick": 0.05409,
+    "shrinking": false,
+    "transitTicksWarp1": 43,
+    "transitCostOrbitals": 409,
+    "colors": [
+     "P-LIM1-O1",
+     "P-GLD3-O1"
+    ],
+    "words": "almanac to patternry: 682 units, growing"
+   },
+   "almanac|printforge": {
+    "distance": 723.579,
+    "ratePerTick": 0.32289,
+    "shrinking": false,
+    "transitTicksWarp1": 45,
+    "transitCostOrbitals": 434,
+    "colors": [
+     "P-LIM1-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "almanac to printforge: 724 units, growing"
+   },
+   "almanac|dropworld": {
+    "distance": 400.265,
+    "ratePerTick": 0.16593,
+    "shrinking": false,
+    "transitTicksWarp1": 25,
+    "transitCostOrbitals": 240,
+    "colors": [
+     "P-LIM1-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "almanac to dropworld: 400 units, growing"
+   },
+   "patternry|printforge": {
+    "distance": 132.454,
+    "ratePerTick": 0.00796,
+    "shrinking": false,
+    "transitTicksWarp1": 8,
+    "transitCostOrbitals": 79,
+    "colors": [
+     "P-GLD3-O1",
+     "P-CYN2-O1"
+    ],
+    "words": "patternry to printforge: 132 units, growing"
+   },
+   "patternry|dropworld": {
+    "distance": 817.448,
+    "ratePerTick": -0.62332,
+    "shrinking": true,
+    "transitTicksWarp1": 51,
+    "transitCostOrbitals": 490,
+    "colors": [
+     "P-GLD3-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "patternry to dropworld: 817 units, shrinking"
+   },
+   "printforge|dropworld": {
+    "distance": 791.048,
+    "ratePerTick": -0.42748,
+    "shrinking": true,
+    "transitTicksWarp1": 49,
+    "transitCostOrbitals": 475,
+    "colors": [
+     "P-CYN2-O1",
+     "P-PUR3-O1"
+    ],
+    "words": "printforge to dropworld: 791 units, shrinking"
+   }
+  },
+  "shrinking": 77,
+  "symmetry": {
+   "tick": 0,
+   "toleranceRad": 0.1,
+   "lines": [
+    {
+     "pair": [
+      "social",
+      "proving"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.1,
+     "mirrorGapRad": 2.3832,
+     "distance": 639.64
+    },
+    {
+     "pair": [
+      "ebook",
+      "influencer"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.0832,
+     "mirrorGapRad": 1.1168,
+     "distance": 298.19
+    },
+    {
+     "pair": [
+      "influencer",
+      "assay"
+     ],
+     "kind": "x-axis mirror",
+     "angleGapRad": 1.9832,
+     "mirrorGapRad": 0.0168,
+     "distance": 401.98
+    },
+    {
+     "pair": [
+      "market",
+      "almanac"
+     ],
+     "kind": "x-axis mirror",
+     "angleGapRad": 2.4832,
+     "mirrorGapRad": 0.0832,
+     "distance": 497.0
+    },
+    {
+     "pair": [
+      "market",
+      "dropworld"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.0832,
+     "mirrorGapRad": 0.6832,
+     "distance": 640.53
+    },
+    {
+     "pair": [
+      "m2m",
+      "hollow"
+     ],
+     "kind": "x-axis mirror",
+     "angleGapRad": 0.5,
+     "mirrorGapRad": 0.0168,
+     "distance": 173.78
+    },
+    {
+     "pair": [
+      "veil",
+      "almanac"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.0832,
+     "mirrorGapRad": 0.5168,
+     "distance": 615.02
+    },
+    {
+     "pair": [
+      "veil",
+      "dropworld"
+     ],
+     "kind": "x-axis mirror",
+     "angleGapRad": 2.6,
+     "mirrorGapRad": 0.0832,
+     "distance": 614.81
+    },
+    {
+     "pair": [
+      "farreach",
+      "printforge"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.05,
+     "mirrorGapRad": 0.1332,
+     "distance": 633.16
+    },
+    {
+     "pair": [
+      "almanac",
+      "patternry"
+     ],
+     "kind": "x-axis mirror",
+     "angleGapRad": 2.6332,
+     "mirrorGapRad": 0.0668,
+     "distance": 681.9
+    },
+    {
+     "pair": [
+      "patternry",
+      "dropworld"
+     ],
+     "kind": "opposition/collinear",
+     "angleGapRad": 3.05,
+     "mirrorGapRad": 0.5332,
+     "distance": 817.45
+    }
+   ],
+   "speak": "Tick 0: 11 symmetry lines within 0.10 radians."
+  },
+  "overlap": {
+   "tick": 0,
+   "nearUnits": 200,
+   "linedUp": [
+    {
+     "pair": [
+      "command",
+      "social"
+     ],
+     "distance": 85.107,
+     "ratePerTick": -0.662,
+     "shrinking": true,
+     "transitTicksWarp1": 5,
+     "transitCostOrbitals": 51,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "command",
+      "ebook"
+     ],
+     "distance": 97.022,
+     "ratePerTick": 1.25852,
+     "shrinking": false,
+     "transitTicksWarp1": 6,
+     "transitCostOrbitals": 58,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "command",
+      "rnd"
+     ],
+     "distance": 147.236,
+     "ratePerTick": -1.3734,
+     "shrinking": true,
+     "transitTicksWarp1": 9,
+     "transitCostOrbitals": 88,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "social",
+      "ebook"
+     ],
+     "distance": 160.661,
+     "ratePerTick": 0.83004,
+     "shrinking": false,
+     "transitTicksWarp1": 10,
+     "transitCostOrbitals": 96,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "social",
+      "influencer"
+     ],
+     "distance": 164.231,
+     "ratePerTick": 1.87722,
+     "shrinking": false,
+     "transitTicksWarp1": 10,
+     "transitCostOrbitals": 99,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "ebook",
+      "rnd"
+     ],
+     "distance": 155.079,
+     "ratePerTick": -1.31458,
+     "shrinking": true,
+     "transitTicksWarp1": 10,
+     "transitCostOrbitals": 93,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "ebook",
+      "pleasure"
+     ],
+     "distance": 168.997,
+     "ratePerTick": -1.65033,
+     "shrinking": true,
+     "transitTicksWarp1": 11,
+     "transitCostOrbitals": 101,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "ebook",
+      "veil"
+     ],
+     "distance": 160.412,
+     "ratePerTick": 0.47668,
+     "shrinking": false,
+     "transitTicksWarp1": 10,
+     "transitCostOrbitals": 96,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "rnd",
+      "pleasure"
+     ],
+     "distance": 145.722,
+     "ratePerTick": 1.64035,
+     "shrinking": false,
+     "transitTicksWarp1": 9,
+     "transitCostOrbitals": 87,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "rnd",
+      "farreach"
+     ],
+     "distance": 186.988,
+     "ratePerTick": -1.06751,
+     "shrinking": true,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 112,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "pleasure",
+      "m2m"
+     ],
+     "distance": 143.443,
+     "ratePerTick": -1.15363,
+     "shrinking": true,
+     "transitTicksWarp1": 9,
+     "transitCostOrbitals": 86,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "influencer",
+      "almanac"
+     ],
+     "distance": 199.893,
+     "ratePerTick": 0.72422,
+     "shrinking": false,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 120,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "m2m",
+      "hollow"
+     ],
+     "distance": 173.78,
+     "ratePerTick": 1.18584,
+     "shrinking": false,
+     "transitTicksWarp1": 11,
+     "transitCostOrbitals": 104,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "m2m",
+      "proving"
+     ],
+     "distance": 194.864,
+     "ratePerTick": 0.00843,
+     "shrinking": false,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 117,
+     "why": "near, both gates open, criteria packets exist"
+    },
+    {
+     "pair": [
+      "hollow",
+      "proving"
+     ],
+     "distance": 186.816,
+     "ratePerTick": -0.40681,
+     "shrinking": true,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 112,
+     "why": "near, both gates open, criteria packets exist"
+    }
+   ],
+   "congestion": [
+    {
+     "planet": "command",
+     "nearOpenNeighbors": 3
+    },
+    {
+     "planet": "social",
+     "nearOpenNeighbors": 3
+    },
+    {
+     "planet": "ebook",
+     "nearOpenNeighbors": 5
+    },
+    {
+     "planet": "rnd",
+     "nearOpenNeighbors": 4
+    },
+    {
+     "planet": "pleasure",
+     "nearOpenNeighbors": 3
+    },
+    {
+     "planet": "m2m",
+     "nearOpenNeighbors": 3
+    }
+   ],
+   "conflicts": [
+    {
+     "pair": [
+      "social",
+      "market"
+     ],
+     "distance": 151.396,
+     "ratePerTick": -1.02933,
+     "shrinking": true,
+     "transitTicksWarp1": 9,
+     "transitCostOrbitals": 91,
+     "why": "near but a recorded blocker stops the lane"
+    },
+    {
+     "pair": [
+      "market",
+      "assay"
+     ],
+     "distance": 192.915,
+     "ratePerTick": 1.54662,
+     "shrinking": false,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 116,
+     "why": "near but a recorded blocker stops the lane"
+    },
+    {
+     "pair": [
+      "market",
+      "patternry"
+     ],
+     "distance": 189.487,
+     "ratePerTick": -0.20693,
+     "shrinking": true,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 114,
+     "why": "near but a recorded blocker stops the lane"
+    },
+    {
+     "pair": [
+      "veil",
+      "printforge"
+     ],
+     "distance": 188.574,
+     "ratePerTick": 0.90425,
+     "shrinking": false,
+     "transitTicksWarp1": 12,
+     "transitCostOrbitals": 113,
+     "why": "near but a recorded blocker stops the lane"
+    },
+    {
+     "pair": [
+      "assay",
+      "patternry"
+     ],
+     "distance": 180.404,
+     "ratePerTick": -0.18705,
+     "shrinking": true,
+     "transitTicksWarp1": 11,
+     "transitCostOrbitals": 108,
+     "why": "near but a recorded blocker stops the lane"
+    },
+    {
+     "pair": [
+      "patternry",
+      "printforge"
+     ],
+     "distance": 132.454,
+     "ratePerTick": 0.00796,
+     "shrinking": false,
+     "transitTicksWarp1": 8,
+     "transitCostOrbitals": 79,
+     "why": "near but a recorded blocker stops the lane"
+    }
+   ],
+   "sealed": "dropworld never lined up",
+   "speak": "Tick 0: 15 near open pairs, 6 congested, 6 blocked conflicts. Dropworld sealed."
+  },
+  "pictureTelemetry": "pixels to hex to code to numbers; see dynamic_map telemetry"
+ },
+ "crossReference": "planet + tick + color code join both types",
+ "goldHandoff": {
+  "who": "command locals -> ROUTE-1 -> assay-executor",
+  "where": "assay shelf:assay P-GLD2-O1",
+  "need": "file recorded chain of custody packet",
+  "proof": "topic:chain of custody in recorded assay shelf",
+  "next": "assay receipts back to command; SEAL-1 checks, never the maker",
+  "tick": 0,
+  "colorCode": "P-GLD2-O1 gold, The Assay, gate open",
+  "criteria": "CRIT-ASSAY-v1",
+  "judgment": {
+   "reasoning": "Recorded holder, open gate, criteria packet, lease free.",
+   "confidence_score": 0.92,
+   "confidence": 0.92,
+   "selected_action": "execute_validated",
+   "fallback_plan": "wait and re-watch",
+   "status": "OK",
+   "risk_level": "low",
+   "seat": "ROUTE-1",
+   "rubric_score": 5,
+   "evidence": [
+    "ledger",
+    "criteria",
+    "orbit numbers"
+   ]
+  },
+  "validator": {
+   "ok": true,
+   "status": "OK",
+   "threshold": 0.85
+  },
+  "receipt": "validated internal receipt, idempotent",
+  "humanGates": "rights UNKNOWN, rehearsal not done, no sale"
+ },
+ "goldFields": {
+  "who": "named seat to named seat, never nobody",
+  "where": "planet, shelf and color code",
+  "need": "one exact job",
+  "proof": "recorded topic/file/hash, never a claim",
+  "next": "one next move and who receipts it",
+  "tick": "orbit tick the numbers were run at",
+  "colorCode": "planet color code plus words",
+  "criteria": "criteria packet id",
+  "judgment": "judgment JSON before action: reasoning, confidence, action, fallback, status, risk",
+  "validator": "deterministic validator verdict",
+  "receipt": "receipt or honest wait/refuse",
+  "humanGates": "rights/rehearsal/sale stated, never auto-passed"
+ },
+ "badHandoff": {
+  "who": "",
+  "where": "somewhere",
+  "need": "stuff",
+  "proof": "trust me",
+  "next": "",
+  "judgment": null,
+  "humanGates": "sale approved"
+ },
+ "scores": {
+  "gold": {
+   "score": 12,
+   "of": 12,
+   "fields": {
+    "who": {
+     "ok": true,
+     "gold": "named seat to named seat, never nobody"
+    },
+    "where": {
+     "ok": true,
+     "gold": "planet, shelf and color code"
+    },
+    "need": {
+     "ok": true,
+     "gold": "one exact job"
+    },
+    "proof": {
+     "ok": true,
+     "gold": "recorded topic/file/hash, never a claim"
+    },
+    "next": {
+     "ok": true,
+     "gold": "one next move and who receipts it"
+    },
+    "tick": {
+     "ok": true,
+     "gold": "orbit tick the numbers were run at"
+    },
+    "colorCode": {
+     "ok": true,
+     "gold": "planet color code plus words"
+    },
+    "criteria": {
+     "ok": true,
+     "gold": "criteria packet id"
+    },
+    "judgment": {
+     "ok": true,
+     "gold": "judgment JSON before action: reasoning, confidence, action, fallback, status, risk"
+    },
+    "validator": {
+     "ok": true,
+     "gold": "deterministic validator verdict"
+    },
+    "receipt": {
+     "ok": true,
+     "gold": "receipt or honest wait/refuse"
+    },
+    "humanGates": {
+     "ok": true,
+     "gold": "rights/rehearsal/sale stated, never auto-passed"
+    }
+   },
+   "speak": "Handoff 12 of 12 gold fields."
+  },
+  "bad": {
+   "score": 2,
+   "of": 12,
+   "fields": {
+    "who": {
+     "ok": false,
+     "gold": "named seat to named seat, never nobody"
+    },
+    "where": {
+     "ok": true,
+     "gold": "planet, shelf and color code"
+    },
+    "need": {
+     "ok": true,
+     "gold": "one exact job"
+    },
+    "proof": {
+     "ok": false,
+     "gold": "recorded topic/file/hash, never a claim"
+    },
+    "next": {
+     "ok": false,
+     "gold": "one next move and who receipts it"
+    },
+    "tick": {
+     "ok": false,
+     "gold": "orbit tick the numbers were run at"
+    },
+    "colorCode": {
+     "ok": false,
+     "gold": "planet color code plus words"
+    },
+    "criteria": {
+     "ok": false,
+     "gold": "criteria packet id"
+    },
+    "judgment": {
+     "ok": false,
+     "gold": "judgment JSON before action: reasoning, confidence, action, fallback, status, risk"
+    },
+    "validator": {
+     "ok": false,
+     "gold": "deterministic validator verdict"
+    },
+    "receipt": {
+     "ok": false,
+     "gold": "receipt or honest wait/refuse"
+    },
+    "humanGates": {
+     "ok": false,
+     "gold": "rights/rehearsal/sale stated, never auto-passed"
+    }
+   },
+   "speak": "Handoff 2 of 12 gold fields."
+  }
+ },
+ "heartbeat": {
+  "killed": false,
+  "cap": 12,
+  "predictionRecorded": {
+   "correct": 652,
+   "of": 816,
+   "accuracy": 0.799,
+   "honest": "rate-sign anticipation scored on orbit outcomes; improvement claims only from these recorded passes"
+  },
+  "speak": "System heartbeat: 6 finite beats recorded in both telemetry types, handoff 12 of 12 gold fields. Kill switch ready."
+ },
+ "beats": [
+  {
+   "pass": 1,
+   "tick": 0,
+   "hash": "e1ee84da288037b70a0f5e2f977f8750fdd597207f0eaec17d88c64af11e10d4",
+   "chainHash": "5fe800fd2f6cf44556609e9456ca05518550e08fd515602c5a4d5039c13b0ee6",
+   "shrinking": 77,
+   "linedUp": 15,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 105,
+    "of": 136,
+    "accuracy": 0.7721
+   }
+  },
+  {
+   "pass": 2,
+   "tick": 100,
+   "hash": "d960a25fa28c247cc6edbb92a1d58c725663ee956d22914d6dbad4a6fb863dd2",
+   "chainHash": "b11c234a7115bd621fd6d3234e491102850435961f20fa60b4d15646dbb8a5e5",
+   "shrinking": 67,
+   "linedUp": 13,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 109,
+    "of": 136,
+    "accuracy": 0.8015
+   }
+  },
+  {
+   "pass": 3,
+   "tick": 250,
+   "hash": "8186f8bb7f85c644e588815281c906cb23b24e76a517da99f7817735a4845009",
+   "chainHash": "6410b8a70a943b90a467e9cd0269b93a5856e8a86995a68c4a8a6d322fcfad0f",
+   "shrinking": 66,
+   "linedUp": 14,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 111,
+    "of": 136,
+    "accuracy": 0.8162
+   }
+  },
+  {
+   "pass": 4,
+   "tick": 500,
+   "hash": "e51f50620631c353fd7f0a6cb16a3e9aed71f1cee04606bcd2228cf6bd842da3",
+   "chainHash": "31b12736a03314b00eb29b6f4a540547a8c4c86b8969946042cf9b72bd202ec6",
+   "shrinking": 62,
+   "linedUp": 12,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 104,
+    "of": 136,
+    "accuracy": 0.7647
+   }
+  },
+  {
+   "pass": 5,
+   "tick": 1000,
+   "hash": "574e135242c6f97878317c3fc6a79bcb10d1076dfc3fc2a528d743aec60cb3d3",
+   "chainHash": "f32d6308c3011b9dbd4990bf2304873a9ce6e3d636b4d709bbcc1a3e0c025b17",
+   "shrinking": 70,
+   "linedUp": 11,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 107,
+    "of": 136,
+    "accuracy": 0.7868
+   }
+  },
+  {
+   "pass": 6,
+   "tick": 2000,
+   "hash": "9595ff79b69da52a45a04c48ecf7a4845166196c9a7cbc8a2b193318a11a8c8c",
+   "chainHash": "2b9bc5dc6d79d63f316a3df8427fefbd10dc379d75eacd17836f5682b26ddb8d",
+   "shrinking": 71,
+   "linedUp": 19,
+   "handoffScore": 12,
+   "prediction100": {
+    "correct": 116,
+    "of": 136,
+    "accuracy": 0.8529
+   }
+  }
+ ],
+ "replay": {
+  "pass": 3,
+  "tick": 250,
+  "recordedHash": "8186f8bb7f85c644e588815281c906cb23b24e76a517da99f7817735a4845009",
+  "replayedHash": "8186f8bb7f85c644e588815281c906cb23b24e76a517da99f7817735a4845009",
+  "exactMatch": true,
+  "rule": "duplicate/reproduce just based off running the numbers again"
+ },
+ "addedExample": {
+  "ok": true,
+  "row": {
+   "type": "system",
+   "by": "assay-monitor",
+   "at": {
+    "utc": "2026-12-16T08:30:15.247869+00:00",
+    "pst": "2026-12-16T00:30:15.247869-08:00"
+   },
+   "color": {
+    "hex": "#ffd700",
+    "code": "P-GLD2-O1",
+    "words": "P-GLD2-O1. gold. The Assay, outer sector, gate open. Shelf S-GLD2-O2, triad T-GLD2-O3.",
+    "gateHex": "#00a651",
+    "gate": "open"
+   },
+   "record": {
+    "planet": "assay",
+    "note": "heartbeat recorded, handoff scored"
+   },
+   "hash": "3e6bf295d69b86becb95585fcaa1bca138fefa4403c98a93c34d5e88bdab0baf"
+  }
+ },
+ "killSwitchProof": {
+  "killed": true,
+  "beats": [],
+  "speak": "Heartbeat kill switch on. No beats run."
+ },
+ "memory": "passes in factory/telemetry_passes.jsonl, hash chained; lessons: near never means allowed, good handoff names who/where/need/proof/next plus judgment",
+ "limits": "local only, finite supervised beats, no standing orders started, live tick UNKNOWN, phone untested, interface unchanged except the one filter window"
+}

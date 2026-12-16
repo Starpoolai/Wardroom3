@@ -1,0 +1,4082 @@
+{
+ "schema": "oc-dynamic-map/1",
+ "at": {
+  "utc": "2026-12-16T08:26:38.198086+00:00",
+  "pst": "2026-12-16T00:26:38.198086-08:00"
+ },
+ "internalOnly": true,
+ "interface": "unchanged; index.html read-only for orbit math",
+ "time": "tick 0 = recorded base angles; 1 tick = 1 second while page open; live tick UNKNOWN headless",
+ "tenParts": [
+  "1 rotating map moments from actual orbit code",
+  "2 picture index: hash, moment, colors, codes",
+  "3 color file index",
+  "4 overlay filters: gates routes criteria leases packets success time",
+  "5 overlap detection: lines up, congestion, conflicts",
+  "6 filter as command through judgment and HQ",
+  "7 orbit numbers: distance matrix, shrinking rates, windows",
+  "8 line symmetry, collinearity, picture telemetry, reproduction",
+  "9 anticipation learning training, gold and held-out",
+  "10 skill-pack teach-back words, speakable internal, tests"
+ ],
+ "orbits": {
+  "command": {
+   "planet": "command",
+   "hex": "#00e5ff",
+   "radius": 0.0,
+   "speed": 0.0,
+   "baseAngle": 0.0,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0,
+   "periodTicks": null
+  },
+  "social": {
+   "planet": "social",
+   "hex": "#ff4fd8",
+   "radius": 90.0,
+   "speed": 0.00045,
+   "baseAngle": 0.4,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.027,
+   "periodTicks": 232.7
+  },
+  "ebook": {
+   "planet": "ebook",
+   "hex": "#4f8dff",
+   "radius": 140.0,
+   "speed": 0.00034,
+   "baseAngle": 2.1,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0204,
+   "periodTicks": 308.0
+  },
+  "rnd": {
+   "planet": "rnd",
+   "hex": "#ffb020",
+   "radius": 190.0,
+   "speed": 0.00027,
+   "baseAngle": 4.0,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0162,
+   "periodTicks": 387.9
+  },
+  "pleasure": {
+   "planet": "pleasure",
+   "hex": "#9c27b0",
+   "radius": 235.0,
+   "speed": 0.00023,
+   "baseAngle": 3.0,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0138,
+   "periodTicks": 455.3
+  },
+  "influencer": {
+   "planet": "influencer",
+   "hex": "#b44fff",
+   "radius": 280.0,
+   "speed": 0.00021,
+   "baseAngle": 5.3,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0126,
+   "periodTicks": 498.7
+  },
+  "market": {
+   "planet": "market",
+   "hex": "#22e58c",
+   "radius": 325.0,
+   "speed": 0.00016,
+   "baseAngle": 1.2,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.009600000000000001,
+   "periodTicks": 654.5
+  },
+  "m2m": {
+   "planet": "m2m",
+   "hex": "#ff5533",
+   "radius": 370.0,
+   "speed": 0.00012,
+   "baseAngle": 3.4,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0072,
+   "periodTicks": 872.7
+  },
+  "veil": {
+   "planet": "veil",
+   "hex": "#7a5cff",
+   "radius": 420.0,
+   "speed": 9e-05,
+   "baseAngle": 1.8,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0054,
+   "periodTicks": 1163.6
+  },
+  "farreach": {
+   "planet": "farreach",
+   "hex": "#00c8b0",
+   "radius": 460.0,
+   "speed": 7e-05,
+   "baseAngle": 4.6,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0042,
+   "periodTicks": 1496.0
+  },
+  "hollow": {
+   "planet": "hollow",
+   "hex": "#ff5c8a",
+   "radius": 500.0,
+   "speed": 5e-05,
+   "baseAngle": 2.9,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.003,
+   "periodTicks": 2094.4
+  },
+  "assay": {
+   "planet": "assay",
+   "hex": "#ffd700",
+   "radius": 540.0,
+   "speed": 4e-05,
+   "baseAngle": 1.0,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0024000000000000002,
+   "periodTicks": 2618.0
+  },
+  "proving": {
+   "planet": "proving",
+   "hex": "#ff8c42",
+   "radius": 580.0,
+   "speed": 3.5e-05,
+   "baseAngle": 3.5,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0021,
+   "periodTicks": 2992.0
+  },
+  "almanac": {
+   "planet": "almanac",
+   "hex": "#b0ff70",
+   "radius": 620.0,
+   "speed": 3e-05,
+   "baseAngle": 5.0,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.0018,
+   "periodTicks": 3490.7
+  },
+  "patternry": {
+   "planet": "patternry",
+   "hex": "#ffcf5c",
+   "radius": 660.0,
+   "speed": 2.7e-05,
+   "baseAngle": 1.35,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.00162,
+   "periodTicks": 3878.5
+  },
+  "printforge": {
+   "planet": "printforge",
+   "hex": "#5cc8ff",
+   "radius": 688.0,
+   "speed": 2.6e-05,
+   "baseAngle": 1.55,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.00156,
+   "periodTicks": 4027.7
+  },
+  "dropworld": {
+   "planet": "dropworld",
+   "hex": "#c9a7ff",
+   "radius": 720.0,
+   "speed": 2.3e-05,
+   "baseAngle": 4.4,
+   "orbitY": 0.55,
+   "radiansPerTick": 0.00138,
+   "periodTicks": 4553.0
+  }
+ },
+ "positionsTick0": {
+  "command": {
+   "x": 0.0,
+   "y": 0.0,
+   "angle": 0.0,
+   "phase": 0.0,
+   "radius": 0.0
+  },
+  "social": {
+   "x": 82.895,
+   "y": 19.276,
+   "angle": 0.4,
+   "phase": 0.063662,
+   "radius": 90.0
+  },
+  "ebook": {
+   "x": -70.678,
+   "y": 66.467,
+   "angle": 2.1,
+   "phase": 0.334225,
+   "radius": 140.0
+  },
+  "rnd": {
+   "x": -124.192,
+   "y": -79.086,
+   "angle": 4.0,
+   "phase": 0.63662,
+   "radius": 190.0
+  },
+  "pleasure": {
+   "x": -232.648,
+   "y": 18.24,
+   "angle": 3.0,
+   "phase": 0.477465,
+   "radius": 235.0
+  },
+  "influencer": {
+   "x": 155.225,
+   "y": -128.169,
+   "angle": 5.3,
+   "phase": 0.843521,
+   "radius": 280.0
+  },
+  "market": {
+   "x": 117.766,
+   "y": 166.602,
+   "angle": 1.2,
+   "phase": 0.190986,
+   "radius": 325.0
+  },
+  "m2m": {
+   "x": -357.715,
+   "y": -52.003,
+   "angle": 3.4,
+   "phase": 0.541127,
+   "radius": 370.0
+  },
+  "veil": {
+   "x": -95.425,
+   "y": 224.959,
+   "angle": 1.8,
+   "phase": 0.286479,
+   "radius": 420.0
+  },
+  "farreach": {
+   "x": -51.59,
+   "y": -251.404,
+   "angle": 4.6,
+   "phase": 0.732113,
+   "radius": 460.0
+  },
+  "hollow": {
+   "x": -485.479,
+   "y": 65.794,
+   "angle": 2.9,
+   "phase": 0.461549,
+   "radius": 500.0
+  },
+  "assay": {
+   "x": 291.763,
+   "y": 249.917,
+   "angle": 1.0,
+   "phase": 0.159155,
+   "radius": 540.0
+  },
+  "proving": {
+   "x": -543.145,
+   "y": -111.9,
+   "angle": 3.5,
+   "phase": 0.557042,
+   "radius": 580.0
+  },
+  "almanac": {
+   "x": 175.871,
+   "y": -326.993,
+   "angle": 5.0,
+   "phase": 0.795775,
+   "radius": 620.0
+  },
+  "patternry": {
+   "x": 144.544,
+   "y": 354.188,
+   "angle": 1.35,
+   "phase": 0.214859,
+   "radius": 660.0
+  },
+  "printforge": {
+   "x": 14.307,
+   "y": 378.318,
+   "angle": 1.55,
+   "phase": 0.24669,
+   "radius": 688.0
+  },
+  "dropworld": {
+   "x": -221.28,
+   "y": -376.834,
+   "angle": 4.4,
+   "phase": 0.700282,
+   "radius": 720.0
+  }
+ },
+ "distanceMatrixTick0": {
+  "command|social": {
+   "distance": 85.107,
+   "ratePerTick": -0.662,
+   "shrinking": true,
+   "transitTicksWarp1": 5,
+   "transitCostOrbitals": 51
+  },
+  "command|ebook": {
+   "distance": 97.022,
+   "ratePerTick": 1.25852,
+   "shrinking": false,
+   "transitTicksWarp1": 6,
+   "transitCostOrbitals": 58
+  },
+  "command|rnd": {
+   "distance": 147.236,
+   "ratePerTick": -1.3734,
+   "shrinking": true,
+   "transitTicksWarp1": 9,
+   "transitCostOrbitals": 88
+  },
+  "command|pleasure": {
+   "distance": 233.362,
+   "ratePerTick": 0.30291,
+   "shrinking": false,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 140
+  },
+  "command|influencer": {
+   "distance": 201.301,
+   "ratePerTick": 1.58118,
+   "shrinking": false,
+   "transitTicksWarp1": 13,
+   "transitCostOrbitals": 121
+  },
+  "command|market": {
+   "distance": 204.022,
+   "ratePerTick": -1.16175,
+   "shrinking": true,
+   "transitTicksWarp1": 13,
+   "transitCostOrbitals": 122
+  },
+  "command|m2m": {
+   "distance": 361.475,
+   "ratePerTick": -0.47614,
+   "shrinking": true,
+   "transitTicksWarp1": 23,
+   "transitCostOrbitals": 217
+  },
+  "command|veil": {
+   "distance": 244.361,
+   "ratePerTick": 0.60742,
+   "shrinking": false,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 147
+  },
+  "command|farreach": {
+   "distance": 256.643,
+   "ratePerTick": -0.26437,
+   "shrinking": true,
+   "transitTicksWarp1": 16,
+   "transitCostOrbitals": 154
+  },
+  "command|hollow": {
+   "distance": 489.917,
+   "ratePerTick": 0.24657,
+   "shrinking": false,
+   "transitTicksWarp1": 31,
+   "transitCostOrbitals": 294
+  },
+  "command|assay": {
+   "distance": 384.167,
+   "ratePerTick": -0.57749,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 231
+  },
+  "command|proving": {
+   "distance": 554.552,
+   "ratePerTick": -0.29266,
+   "shrinking": true,
+   "transitTicksWarp1": 35,
+   "transitCostOrbitals": 333
+  },
+  "command|almanac": {
+   "distance": 371.288,
+   "ratePerTick": 0.35438,
+   "shrinking": false,
+   "transitTicksWarp1": 23,
+   "transitCostOrbitals": 223
+  },
+  "command|patternry": {
+   "distance": 382.547,
+   "ratePerTick": -0.2741,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 230
+  },
+  "command|printforge": {
+   "distance": 378.589,
+   "ratePerTick": -0.02722,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 227
+  },
+  "command|dropworld": {
+   "distance": 437.0,
+   "ratePerTick": -0.33343,
+   "shrinking": true,
+   "transitTicksWarp1": 27,
+   "transitCostOrbitals": 262
+  },
+  "social|ebook": {
+   "distance": 160.661,
+   "ratePerTick": 0.83004,
+   "shrinking": false,
+   "transitTicksWarp1": 10,
+   "transitCostOrbitals": 96
+  },
+  "social|rnd": {
+   "distance": 229.261,
+   "ratePerTick": -1.9781,
+   "shrinking": true,
+   "transitTicksWarp1": 14,
+   "transitCostOrbitals": 138
+  },
+  "social|pleasure": {
+   "distance": 315.545,
+   "ratePerTick": -0.51685,
+   "shrinking": true,
+   "transitTicksWarp1": 20,
+   "transitCostOrbitals": 189
+  },
+  "social|influencer": {
+   "distance": 164.231,
+   "ratePerTick": 1.87722,
+   "shrinking": false,
+   "transitTicksWarp1": 10,
+   "transitCostOrbitals": 99
+  },
+  "social|market": {
+   "distance": 151.396,
+   "ratePerTick": -1.02933,
+   "shrinking": true,
+   "transitTicksWarp1": 9,
+   "transitCostOrbitals": 91
+  },
+  "social|m2m": {
+   "distance": 446.339,
+   "ratePerTick": -1.21432,
+   "shrinking": true,
+   "transitTicksWarp1": 28,
+   "transitCostOrbitals": 268
+  },
+  "social|veil": {
+   "distance": 272.22,
+   "ratePerTick": -0.32822,
+   "shrinking": true,
+   "transitTicksWarp1": 17,
+   "transitCostOrbitals": 163
+  },
+  "social|farreach": {
+   "distance": 302.248,
+   "ratePerTick": -0.07128,
+   "shrinking": true,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 181
+  },
+  "social|hollow": {
+   "distance": 570.275,
+   "ratePerTick": -0.77942,
+   "shrinking": true,
+   "transitTicksWarp1": 36,
+   "transitCostOrbitals": 342
+  },
+  "social|assay": {
+   "distance": 311.161,
+   "ratePerTick": -0.69902,
+   "shrinking": true,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 187
+  },
+  "social|proving": {
+   "distance": 639.636,
+   "ratePerTick": -0.99194,
+   "shrinking": true,
+   "transitTicksWarp1": 40,
+   "transitCostOrbitals": 384
+  },
+  "social|almanac": {
+   "distance": 358.534,
+   "ratePerTick": 1.54796,
+   "shrinking": false,
+   "transitTicksWarp1": 22,
+   "transitCostOrbitals": 215
+  },
+  "social|patternry": {
+   "distance": 340.538,
+   "ratePerTick": -1.08951,
+   "shrinking": true,
+   "transitTicksWarp1": 21,
+   "transitCostOrbitals": 204
+  },
+  "social|printforge": {
+   "distance": 365.535,
+   "ratePerTick": -1.1722,
+   "shrinking": true,
+   "transitTicksWarp1": 23,
+   "transitCostOrbitals": 219
+  },
+  "social|dropworld": {
+   "distance": 499.426,
+   "ratePerTick": -0.06145,
+   "shrinking": true,
+   "transitTicksWarp1": 31,
+   "transitCostOrbitals": 300
+  },
+  "ebook|rnd": {
+   "distance": 155.079,
+   "ratePerTick": -1.31458,
+   "shrinking": true,
+   "transitTicksWarp1": 10,
+   "transitCostOrbitals": 93
+  },
+  "ebook|pleasure": {
+   "distance": 168.997,
+   "ratePerTick": -1.65033,
+   "shrinking": true,
+   "transitTicksWarp1": 11,
+   "transitCostOrbitals": 101
+  },
+  "ebook|influencer": {
+   "distance": 298.187,
+   "ratePerTick": 2.87668,
+   "shrinking": false,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 179
+  },
+  "ebook|market": {
+   "distance": 213.397,
+   "ratePerTick": 0.26305,
+   "shrinking": false,
+   "transitTicksWarp1": 13,
+   "transitCostOrbitals": 128
+  },
+  "ebook|m2m": {
+   "distance": 310.524,
+   "ratePerTick": -2.66579,
+   "shrinking": true,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 186
+  },
+  "ebook|veil": {
+   "distance": 160.412,
+   "ratePerTick": 0.47668,
+   "shrinking": false,
+   "transitTicksWarp1": 10,
+   "transitCostOrbitals": 96
+  },
+  "ebook|farreach": {
+   "distance": 318.444,
+   "ratePerTick": -0.3961,
+   "shrinking": true,
+   "transitTicksWarp1": 20,
+   "transitCostOrbitals": 191
+  },
+  "ebook|hollow": {
+   "distance": 414.801,
+   "ratePerTick": -2.09377,
+   "shrinking": true,
+   "transitTicksWarp1": 26,
+   "transitCostOrbitals": 249
+  },
+  "ebook|assay": {
+   "distance": 406.224,
+   "ratePerTick": 1.75077,
+   "shrinking": false,
+   "transitTicksWarp1": 25,
+   "transitCostOrbitals": 244
+  },
+  "ebook|proving": {
+   "distance": 505.014,
+   "ratePerTick": -2.75611,
+   "shrinking": true,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 303
+  },
+  "ebook|almanac": {
+   "distance": 464.325,
+   "ratePerTick": 1.05078,
+   "shrinking": false,
+   "transitTicksWarp1": 29,
+   "transitCostOrbitals": 279
+  },
+  "ebook|patternry": {
+   "distance": 359.31,
+   "ratePerTick": 1.59203,
+   "shrinking": false,
+   "transitTicksWarp1": 22,
+   "transitCostOrbitals": 216
+  },
+  "ebook|printforge": {
+   "distance": 323.224,
+   "ratePerTick": 1.15387,
+   "shrinking": false,
+   "transitTicksWarp1": 20,
+   "transitCostOrbitals": 194
+  },
+  "ebook|dropworld": {
+   "distance": 468.185,
+   "ratePerTick": -1.68796,
+   "shrinking": true,
+   "transitTicksWarp1": 29,
+   "transitCostOrbitals": 281
+  },
+  "rnd|pleasure": {
+   "distance": 145.722,
+   "ratePerTick": 1.64035,
+   "shrinking": false,
+   "transitTicksWarp1": 9,
+   "transitCostOrbitals": 87
+  },
+  "rnd|influencer": {
+   "distance": 283.695,
+   "ratePerTick": 0.20088,
+   "shrinking": false,
+   "transitTicksWarp1": 18,
+   "transitCostOrbitals": 170
+  },
+  "rnd|market": {
+   "distance": 344.828,
+   "ratePerTick": -2.43583,
+   "shrinking": true,
+   "transitTicksWarp1": 22,
+   "transitCostOrbitals": 207
+  },
+  "rnd|m2m": {
+   "distance": 235.088,
+   "ratePerTick": 1.60837,
+   "shrinking": false,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 141
+  },
+  "rnd|veil": {
+   "distance": 305.403,
+   "ratePerTick": 0.41171,
+   "shrinking": false,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 183
+  },
+  "rnd|farreach": {
+   "distance": 186.988,
+   "ratePerTick": -1.06751,
+   "shrinking": true,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 112
+  },
+  "rnd|hollow": {
+   "distance": 389.253,
+   "ratePerTick": 2.61857,
+   "shrinking": false,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 234
+  },
+  "rnd|assay": {
+   "distance": 530.341,
+   "ratePerTick": -1.76699,
+   "shrinking": true,
+   "transitTicksWarp1": 33,
+   "transitCostOrbitals": 318
+  },
+  "rnd|proving": {
+   "distance": 420.236,
+   "ratePerTick": 1.87515,
+   "shrinking": false,
+   "transitTicksWarp1": 26,
+   "transitCostOrbitals": 252
+  },
+  "rnd|almanac": {
+   "distance": 389.225,
+   "ratePerTick": -1.79286,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 234
+  },
+  "rnd|patternry": {
+   "distance": 509.848,
+   "ratePerTick": -0.73359,
+   "shrinking": true,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 306
+  },
+  "rnd|printforge": {
+   "distance": 477.913,
+   "ratePerTick": 0.08316,
+   "shrinking": false,
+   "transitTicksWarp1": 30,
+   "transitCostOrbitals": 287
+  },
+  "rnd|dropworld": {
+   "distance": 313.178,
+   "ratePerTick": -0.44462,
+   "shrinking": true,
+   "transitTicksWarp1": 20,
+   "transitCostOrbitals": 188
+  },
+  "pleasure|influencer": {
+   "distance": 414.585,
+   "ratePerTick": 2.15308,
+   "shrinking": false,
+   "transitTicksWarp1": 26,
+   "transitCostOrbitals": 249
+  },
+  "pleasure|market": {
+   "distance": 380.528,
+   "ratePerTick": -1.34006,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 228
+  },
+  "pleasure|m2m": {
+   "distance": 143.443,
+   "ratePerTick": -1.15363,
+   "shrinking": true,
+   "transitTicksWarp1": 9,
+   "transitCostOrbitals": 86
+  },
+  "pleasure|veil": {
+   "distance": 248.119,
+   "ratePerTick": 0.26442,
+   "shrinking": false,
+   "transitTicksWarp1": 16,
+   "transitCostOrbitals": 149
+  },
+  "pleasure|farreach": {
+   "distance": 324.792,
+   "ratePerTick": -0.04431,
+   "shrinking": true,
+   "transitTicksWarp1": 20,
+   "transitCostOrbitals": 195
+  },
+  "pleasure|hollow": {
+   "distance": 257.264,
+   "ratePerTick": 0.10295,
+   "shrinking": false,
+   "transitTicksWarp1": 16,
+   "transitCostOrbitals": 154
+  },
+  "pleasure|assay": {
+   "distance": 573.308,
+   "ratePerTick": 0.27398,
+   "shrinking": false,
+   "transitTicksWarp1": 36,
+   "transitCostOrbitals": 344
+  },
+  "pleasure|proving": {
+   "distance": 336.667,
+   "ratePerTick": -1.23684,
+   "shrinking": true,
+   "transitTicksWarp1": 21,
+   "transitCostOrbitals": 202
+  },
+  "pleasure|almanac": {
+   "distance": 534.858,
+   "ratePerTick": -0.09816,
+   "shrinking": true,
+   "transitTicksWarp1": 33,
+   "transitCostOrbitals": 321
+  },
+  "pleasure|patternry": {
+   "distance": 505.109,
+   "ratePerTick": 0.81019,
+   "shrinking": false,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 303
+  },
+  "pleasure|printforge": {
+   "distance": 436.627,
+   "ratePerTick": 1.10942,
+   "shrinking": false,
+   "transitTicksWarp1": 27,
+   "transitCostOrbitals": 262
+  },
+  "pleasure|dropworld": {
+   "distance": 395.238,
+   "ratePerTick": -1.55691,
+   "shrinking": true,
+   "transitTicksWarp1": 25,
+   "transitCostOrbitals": 237
+  },
+  "influencer|market": {
+   "distance": 297.142,
+   "ratePerTick": 0.32541,
+   "shrinking": false,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 178
+  },
+  "influencer|m2m": {
+   "distance": 518.564,
+   "ratePerTick": 1.84978,
+   "shrinking": false,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 311
+  },
+  "influencer|veil": {
+   "distance": 433.041,
+   "ratePerTick": 1.8792,
+   "shrinking": false,
+   "transitTicksWarp1": 27,
+   "transitCostOrbitals": 260
+  },
+  "influencer|farreach": {
+   "distance": 240.747,
+   "ratePerTick": 1.47839,
+   "shrinking": false,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 144
+  },
+  "influencer|hollow": {
+   "distance": 669.42,
+   "ratePerTick": 2.59865,
+   "shrinking": false,
+   "transitTicksWarp1": 42,
+   "transitCostOrbitals": 402
+  },
+  "influencer|assay": {
+   "distance": 401.985,
+   "ratePerTick": -2.00791,
+   "shrinking": true,
+   "transitTicksWarp1": 25,
+   "transitCostOrbitals": 241
+  },
+  "influencer|proving": {
+   "distance": 698.559,
+   "ratePerTick": 2.45705,
+   "shrinking": false,
+   "transitTicksWarp1": 44,
+   "transitCostOrbitals": 419
+  },
+  "influencer|almanac": {
+   "distance": 199.893,
+   "ratePerTick": 0.72422,
+   "shrinking": false,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 120
+  },
+  "influencer|patternry": {
+   "distance": 482.475,
+   "ratePerTick": -0.85297,
+   "shrinking": true,
+   "transitTicksWarp1": 30,
+   "transitCostOrbitals": 289
+  },
+  "influencer|printforge": {
+   "distance": 525.726,
+   "ratePerTick": 0.0529,
+   "shrinking": false,
+   "transitTicksWarp1": 33,
+   "transitCostOrbitals": 315
+  },
+  "influencer|dropworld": {
+   "distance": 451.21,
+   "ratePerTick": 2.34139,
+   "shrinking": false,
+   "transitTicksWarp1": 28,
+   "transitCostOrbitals": 271
+  },
+  "market|m2m": {
+   "distance": 523.327,
+   "ratePerTick": -2.41548,
+   "shrinking": true,
+   "transitTicksWarp1": 33,
+   "transitCostOrbitals": 314
+  },
+  "market|veil": {
+   "distance": 221.034,
+   "ratePerTick": -0.91778,
+   "shrinking": true,
+   "transitTicksWarp1": 14,
+   "transitCostOrbitals": 133
+  },
+  "market|farreach": {
+   "distance": 451.01,
+   "ratePerTick": -1.11234,
+   "shrinking": true,
+   "transitTicksWarp1": 28,
+   "transitCostOrbitals": 271
+  },
+  "market|hollow": {
+   "distance": 611.61,
+   "ratePerTick": -2.28568,
+   "shrinking": true,
+   "transitTicksWarp1": 38,
+   "transitCostOrbitals": 367
+  },
+  "market|assay": {
+   "distance": 192.915,
+   "ratePerTick": 1.54662,
+   "shrinking": false,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 116
+  },
+  "market|proving": {
+   "distance": 717.194,
+   "ratePerTick": -2.59339,
+   "shrinking": true,
+   "transitTicksWarp1": 45,
+   "transitCostOrbitals": 430
+  },
+  "market|almanac": {
+   "distance": 497.003,
+   "ratePerTick": 0.91745,
+   "shrinking": false,
+   "transitTicksWarp1": 31,
+   "transitCostOrbitals": 298
+  },
+  "market|patternry": {
+   "distance": 189.487,
+   "ratePerTick": -0.20693,
+   "shrinking": true,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 114
+  },
+  "market|printforge": {
+   "distance": 235.643,
+   "ratePerTick": -1.34501,
+   "shrinking": true,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 141
+  },
+  "market|dropworld": {
+   "distance": 640.527,
+   "ratePerTick": -1.36883,
+   "shrinking": true,
+   "transitTicksWarp1": 40,
+   "transitCostOrbitals": 384
+  },
+  "m2m|veil": {
+   "distance": 381.45,
+   "ratePerTick": -1.16195,
+   "shrinking": true,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 229
+  },
+  "m2m|farreach": {
+   "distance": 365.34,
+   "ratePerTick": 0.32649,
+   "shrinking": false,
+   "transitTicksWarp1": 23,
+   "transitCostOrbitals": 219
+  },
+  "m2m|hollow": {
+   "distance": 173.78,
+   "ratePerTick": 1.18584,
+   "shrinking": false,
+   "transitTicksWarp1": 11,
+   "transitCostOrbitals": 104
+  },
+  "m2m|assay": {
+   "distance": 716.225,
+   "ratePerTick": -0.85282,
+   "shrinking": true,
+   "transitTicksWarp1": 45,
+   "transitCostOrbitals": 430
+  },
+  "m2m|proving": {
+   "distance": 194.864,
+   "ratePerTick": 0.00843,
+   "shrinking": false,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 117
+  },
+  "m2m|almanac": {
+   "distance": 600.278,
+   "ratePerTick": -0.38857,
+   "shrinking": true,
+   "transitTicksWarp1": 38,
+   "transitCostOrbitals": 360
+  },
+  "m2m|patternry": {
+   "distance": 645.953,
+   "ratePerTick": -0.37319,
+   "shrinking": true,
+   "transitTicksWarp1": 40,
+   "transitCostOrbitals": 388
+  },
+  "m2m|printforge": {
+   "distance": 568.838,
+   "ratePerTick": -0.06903,
+   "shrinking": true,
+   "transitTicksWarp1": 36,
+   "transitCostOrbitals": 341
+  },
+  "m2m|dropworld": {
+   "distance": 352.321,
+   "ratePerTick": -1.0505,
+   "shrinking": true,
+   "transitTicksWarp1": 22,
+   "transitCostOrbitals": 211
+  },
+  "veil|farreach": {
+   "distance": 478.375,
+   "ratePerTick": 0.22698,
+   "shrinking": false,
+   "transitTicksWarp1": 30,
+   "transitCostOrbitals": 287
+  },
+  "veil|hollow": {
+   "distance": 421.279,
+   "ratePerTick": -1.51735,
+   "shrinking": true,
+   "transitTicksWarp1": 26,
+   "transitCostOrbitals": 253
+  },
+  "veil|assay": {
+   "distance": 387.992,
+   "ratePerTick": 1.15722,
+   "shrinking": false,
+   "transitTicksWarp1": 24,
+   "transitCostOrbitals": 233
+  },
+  "veil|proving": {
+   "distance": 560.292,
+   "ratePerTick": -1.89843,
+   "shrinking": true,
+   "transitTicksWarp1": 35,
+   "transitCostOrbitals": 336
+  },
+  "veil|almanac": {
+   "distance": 615.022,
+   "ratePerTick": 1.03961,
+   "shrinking": false,
+   "transitTicksWarp1": 38,
+   "transitCostOrbitals": 369
+  },
+  "veil|patternry": {
+   "distance": 272.553,
+   "ratePerTick": 1.22155,
+   "shrinking": false,
+   "transitTicksWarp1": 17,
+   "transitCostOrbitals": 164
+  },
+  "veil|printforge": {
+   "distance": 188.574,
+   "ratePerTick": 0.90425,
+   "shrinking": false,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 113
+  },
+  "veil|dropworld": {
+   "distance": 614.813,
+   "ratePerTick": -0.75438,
+   "shrinking": true,
+   "transitTicksWarp1": 38,
+   "transitCostOrbitals": 369
+  },
+  "farreach|hollow": {
+   "distance": 537.47,
+   "ratePerTick": 1.43757,
+   "shrinking": false,
+   "transitTicksWarp1": 34,
+   "transitCostOrbitals": 322
+  },
+  "farreach|assay": {
+   "distance": 607.63,
+   "ratePerTick": -1.28183,
+   "shrinking": true,
+   "transitTicksWarp1": 38,
+   "transitCostOrbitals": 365
+  },
+  "farreach|proving": {
+   "distance": 510.967,
+   "ratePerTick": 1.29664,
+   "shrinking": false,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 307
+  },
+  "farreach|almanac": {
+   "distance": 239.692,
+   "ratePerTick": -0.89895,
+   "shrinking": true,
+   "transitTicksWarp1": 15,
+   "transitCostOrbitals": 144
+  },
+  "farreach|patternry": {
+   "distance": 636.561,
+   "ratePerTick": -0.67322,
+   "shrinking": true,
+   "transitTicksWarp1": 40,
+   "transitCostOrbitals": 382
+  },
+  "farreach|printforge": {
+   "distance": 633.16,
+   "ratePerTick": -0.1764,
+   "shrinking": true,
+   "transitTicksWarp1": 40,
+   "transitCostOrbitals": 380
+  },
+  "farreach|dropworld": {
+   "distance": 211.015,
+   "ratePerTick": 0.81447,
+   "shrinking": false,
+   "transitTicksWarp1": 13,
+   "transitCostOrbitals": 127
+  },
+  "hollow|assay": {
+   "distance": 798.753,
+   "ratePerTick": -0.44048,
+   "shrinking": true,
+   "transitTicksWarp1": 50,
+   "transitCostOrbitals": 479
+  },
+  "hollow|proving": {
+   "distance": 186.816,
+   "ratePerTick": -0.40681,
+   "shrinking": true,
+   "transitTicksWarp1": 12,
+   "transitCostOrbitals": 112
+  },
+  "hollow|almanac": {
+   "distance": 769.197,
+   "ratePerTick": 0.72977,
+   "shrinking": false,
+   "transitTicksWarp1": 48,
+   "transitCostOrbitals": 462
+  },
+  "hollow|patternry": {
+   "distance": 692.893,
+   "ratePerTick": -0.23657,
+   "shrinking": true,
+   "transitTicksWarp1": 43,
+   "transitCostOrbitals": 416
+  },
+  "hollow|printforge": {
+   "distance": 589.455,
+   "ratePerTick": -0.1753,
+   "shrinking": true,
+   "transitTicksWarp1": 37,
+   "transitCostOrbitals": 354
+  },
+  "hollow|dropworld": {
+   "distance": 515.481,
+   "ratePerTick": 0.12537,
+   "shrinking": false,
+   "transitTicksWarp1": 32,
+   "transitCostOrbitals": 309
+  },
+  "assay|proving": {
+   "distance": 909.936,
+   "ratePerTick": -0.99103,
+   "shrinking": true,
+   "transitTicksWarp1": 57,
+   "transitCostOrbitals": 546
+  },
+  "assay|almanac": {
+   "distance": 588.435,
+   "ratePerTick": -0.21604,
+   "shrinking": true,
+   "transitTicksWarp1": 37,
+   "transitCostOrbitals": 353
+  },
+  "assay|patternry": {
+   "distance": 180.404,
+   "ratePerTick": -0.18705,
+   "shrinking": true,
+   "transitTicksWarp1": 11,
+   "transitCostOrbitals": 108
+  },
+  "assay|printforge": {
+   "distance": 305.727,
+   "ratePerTick": -0.17293,
+   "shrinking": true,
+   "transitTicksWarp1": 19,
+   "transitCostOrbitals": 183
+  },
+  "assay|dropworld": {
+   "distance": 809.957,
+   "ratePerTick": -0.86091,
+   "shrinking": true,
+   "transitTicksWarp1": 51,
+   "transitCostOrbitals": 486
+  },
+  "proving|almanac": {
+   "distance": 750.499,
+   "ratePerTick": 0.38534,
+   "shrinking": false,
+   "transitTicksWarp1": 47,
+   "transitCostOrbitals": 450
+  },
+  "proving|patternry": {
+   "distance": 830.755,
+   "ratePerTick": -0.79332,
+   "shrinking": true,
+   "transitTicksWarp1": 52,
+   "transitCostOrbitals": 498
+  },
+  "proving|printforge": {
+   "distance": 742.338,
+   "ratePerTick": -0.70418,
+   "shrinking": true,
+   "transitTicksWarp1": 46,
+   "transitCostOrbitals": 445
+  },
+  "proving|dropworld": {
+   "distance": 416.878,
+   "ratePerTick": 0.10792,
+   "shrinking": false,
+   "transitTicksWarp1": 26,
+   "transitCostOrbitals": 250
+  },
+  "almanac|patternry": {
+   "distance": 681.901,
+   "ratePerTick": 0.05409,
+   "shrinking": false,
+   "transitTicksWarp1": 43,
+   "transitCostOrbitals": 409
+  },
+  "almanac|printforge": {
+   "distance": 723.579,
+   "ratePerTick": 0.32289,
+   "shrinking": false,
+   "transitTicksWarp1": 45,
+   "transitCostOrbitals": 434
+  },
+  "almanac|dropworld": {
+   "distance": 400.265,
+   "ratePerTick": 0.16593,
+   "shrinking": false,
+   "transitTicksWarp1": 25,
+   "transitCostOrbitals": 240
+  },
+  "patternry|printforge": {
+   "distance": 132.454,
+   "ratePerTick": 0.00796,
+   "shrinking": false,
+   "transitTicksWarp1": 8,
+   "transitCostOrbitals": 79
+  },
+  "patternry|dropworld": {
+   "distance": 817.448,
+   "ratePerTick": -0.62332,
+   "shrinking": true,
+   "transitTicksWarp1": 51,
+   "transitCostOrbitals": 490
+  },
+  "printforge|dropworld": {
+   "distance": 791.048,
+   "ratePerTick": -0.42748,
+   "shrinking": true,
+   "transitTicksWarp1": 49,
+   "transitCostOrbitals": 475
+  }
+ },
+ "symmetryTick0": {
+  "tick": 0,
+  "toleranceRad": 0.1,
+  "lines": [
+   {
+    "pair": [
+     "social",
+     "proving"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.1,
+    "mirrorGapRad": 2.3832,
+    "distance": 639.64
+   },
+   {
+    "pair": [
+     "ebook",
+     "influencer"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.0832,
+    "mirrorGapRad": 1.1168,
+    "distance": 298.19
+   },
+   {
+    "pair": [
+     "influencer",
+     "assay"
+    ],
+    "kind": "x-axis mirror",
+    "angleGapRad": 1.9832,
+    "mirrorGapRad": 0.0168,
+    "distance": 401.98
+   },
+   {
+    "pair": [
+     "market",
+     "almanac"
+    ],
+    "kind": "x-axis mirror",
+    "angleGapRad": 2.4832,
+    "mirrorGapRad": 0.0832,
+    "distance": 497.0
+   },
+   {
+    "pair": [
+     "market",
+     "dropworld"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.0832,
+    "mirrorGapRad": 0.6832,
+    "distance": 640.53
+   },
+   {
+    "pair": [
+     "m2m",
+     "hollow"
+    ],
+    "kind": "x-axis mirror",
+    "angleGapRad": 0.5,
+    "mirrorGapRad": 0.0168,
+    "distance": 173.78
+   },
+   {
+    "pair": [
+     "veil",
+     "almanac"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.0832,
+    "mirrorGapRad": 0.5168,
+    "distance": 615.02
+   },
+   {
+    "pair": [
+     "veil",
+     "dropworld"
+    ],
+    "kind": "x-axis mirror",
+    "angleGapRad": 2.6,
+    "mirrorGapRad": 0.0832,
+    "distance": 614.81
+   },
+   {
+    "pair": [
+     "farreach",
+     "printforge"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.05,
+    "mirrorGapRad": 0.1332,
+    "distance": 633.16
+   },
+   {
+    "pair": [
+     "almanac",
+     "patternry"
+    ],
+    "kind": "x-axis mirror",
+    "angleGapRad": 2.6332,
+    "mirrorGapRad": 0.0668,
+    "distance": 681.9
+   },
+   {
+    "pair": [
+     "patternry",
+     "dropworld"
+    ],
+    "kind": "opposition/collinear",
+    "angleGapRad": 3.05,
+    "mirrorGapRad": 0.5332,
+    "distance": 817.45
+   }
+  ],
+  "speak": "Tick 0: 11 symmetry lines within 0.10 radians."
+ },
+ "pictureIndex": {
+  "pictures": [
+   {
+    "file": "factory/criteria_duck/duck-stage-1.png",
+    "sha256": "a1e5ead42326ae4c7dc789e323553db30f36b0d9b633f9e6b8ada19c811956b0",
+    "bytes": 5462,
+    "width": 600,
+    "height": 450,
+    "moment": null,
+    "sampledColors": [
+     "#e8e2d4",
+     "#f4c20d",
+     "#f7cf2a",
+     "#d9a404",
+     "#c9ced6",
+     "#f07d00",
+     "#b98200",
+     "#151515",
+     "#ffffff",
+     "#d9b382",
+     "#b85600",
+     "#e33d26"
+    ],
+    "planetCodesSeen": []
+   },
+   {
+    "file": "factory/criteria_duck/duck-stage-2.png",
+    "sha256": "af8f89e87ce2aec0bf22fff3d75122d9be215ea9928e4ab958ab7cabd991d0bb",
+    "bytes": 5944,
+    "width": 600,
+    "height": 450,
+    "moment": null,
+    "sampledColors": [
+     "#e8e2d4",
+     "#f4c20d",
+     "#f7cf2a",
+     "#d9a404",
+     "#27335f",
+     "#c9184a",
+     "#c9ced6",
+     "#f07d00",
+     "#b98200",
+     "#151515",
+     "#ffffff",
+     "#d9b382"
+    ],
+    "planetCodesSeen": []
+   },
+   {
+    "file": "factory/criteria_duck/duck-stage-3.png",
+    "sha256": "d553710bd1421734454da925fcdff68bffd2305ace7b5fb6ca6b46348e225dbb",
+    "bytes": 7563,
+    "width": 600,
+    "height": 450,
+    "moment": null,
+    "sampledColors": [
+     "#bfe3ef",
+     "#2787a8",
+     "#f4c20d",
+     "#d9a404",
+     "#f7cf2a",
+     "#27335f",
+     "#5fb3c9",
+     "#ffd166",
+     "#7fc8dc",
+     "#2d6a4f",
+     "#c9184a",
+     "#7f4f24"
+    ],
+    "planetCodesSeen": []
+   },
+   {
+    "file": "factory/criteria_duck/duck-stage-4.png",
+    "sha256": "d553710bd1421734454da925fcdff68bffd2305ace7b5fb6ca6b46348e225dbb",
+    "bytes": 7563,
+    "width": 600,
+    "height": 450,
+    "moment": null,
+    "sampledColors": [
+     "#bfe3ef",
+     "#2787a8",
+     "#f4c20d",
+     "#d9a404",
+     "#f7cf2a",
+     "#27335f",
+     "#5fb3c9",
+     "#ffd166",
+     "#7fc8dc",
+     "#2d6a4f",
+     "#c9184a",
+     "#7f4f24"
+    ],
+    "planetCodesSeen": []
+   },
+   {
+    "file": "factory/criteria_duck/duck-stages.png",
+    "sha256": "ffd0143ad1a3dfc05f9a3562d67931b178d441bca103187ba8c3494219404da3",
+    "bytes": 23324,
+    "width": 1200,
+    "height": 900,
+    "moment": null,
+    "sampledColors": [
+     "#e8e2d4",
+     "#bfe3ef",
+     "#2787a8",
+     "#f4c20d",
+     "#f7cf2a",
+     "#d9a404",
+     "#27335f",
+     "#5fb3c9",
+     "#ffd166",
+     "#c9184a",
+     "#7fc8dc",
+     "#c9ced6"
+    ],
+    "planetCodesSeen": []
+   },
+   {
+    "file": "factory/oc-alignment-moments.png",
+    "sha256": "6c94ed14949bdf7d7655a5040ed356bf19d2a38995a0cabeb5ee4ea7e2b645bb",
+    "bytes": 12913,
+    "width": 1600,
+    "height": 526,
+    "moment": null,
+    "sampledColors": [
+     "#05070f",
+     "#10182b",
+     "#00a651",
+     "#d90429",
+     "#9c27b0",
+     "#ef476f",
+     "#b0ff70",
+     "#00c8b0",
+     "#ff8c42",
+     "#ffb020",
+     "#ff5533",
+     "#c9a7ff"
+    ],
+    "planetCodesSeen": [
+     "P-BLU1-O1",
+     "P-BLU2-O1",
+     "P-CYN1-O1",
+     "P-CYN2-O1",
+     "P-GLD1-O1",
+     "P-GLD2-O1",
+     "P-GLD3-O1",
+     "P-GRN1-O1",
+     "P-LIM1-O1",
+     "P-ORG1-O1",
+     "P-PNK1-O1",
+     "P-PNK2-O1",
+     "P-PUR1-O1",
+     "P-PUR2-O1",
+     "P-PUR3-O1",
+     "P-RED1-O1",
+     "P-TEA1-O1"
+    ]
+   },
+   {
+    "file": "factory/oc-self-picture.png",
+    "sha256": "a93af17704d3f89c4341648360ffd06659f29eb44b4cc5843ebf990fd3431481",
+    "bytes": 29913,
+    "width": 1600,
+    "height": 1050,
+    "moment": null,
+    "sampledColors": [
+     "#05070f",
+     "#00a651",
+     "#7a3b2e",
+     "#5f4b8b",
+     "#d90429",
+     "#1b7f79",
+     "#3a0ca3",
+     "#7209b7",
+     "#175676",
+     "#ef476f",
+     "#00bbf9",
+     "#fb5607"
+    ],
+    "planetCodesSeen": [
+     "P-BLU1-O1",
+     "P-CYN1-O1",
+     "P-CYN2-O1",
+     "P-GLD1-O1",
+     "P-GLD2-O1",
+     "P-GLD3-O1",
+     "P-LIM1-O1",
+     "P-ORG1-O1",
+     "P-PNK1-O1",
+     "P-PNK2-O1",
+     "P-PUR1-O1",
+     "P-PUR2-O1",
+     "P-PUR3-O1",
+     "P-RED1-O1",
+     "P-TEA1-O1"
+    ]
+   }
+  ],
+  "recordedMoments": [
+   {
+    "id": "M001",
+    "kind": "factory-run",
+    "label": "factory run 5",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M002",
+    "kind": "factory-run",
+    "label": "factory run 6",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M003",
+    "kind": "factory-run",
+    "label": "factory run 7",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M004",
+    "kind": "factory-run",
+    "label": "factory run 8",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M005",
+    "kind": "factory-run",
+    "label": "factory run 9",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M006",
+    "kind": "factory-run",
+    "label": "factory run 10",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M007",
+    "kind": "factory-run",
+    "label": "factory run 11",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M008",
+    "kind": "factory-run",
+    "label": "factory run 12",
+    "at": null,
+    "pictureSha256": "524f381ee7e2a62715639c7adf3ac6e0b3a7e40ba269e38ac8d2153b9e785e32",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": null,
+    "packetColor": null
+   },
+   {
+    "id": "M009",
+    "kind": "tracking-hop",
+    "label": "hop 1 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388816+00:00",
+     "pst": "2026-12-16T00:00:04.388816-08:00"
+    },
+    "pictureSha256": "778ad0807f81334d041c9eec508709f52ac8540fbd62fd23a1fc373efb0cb7c9",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "command",
+     "social"
+    ],
+    "packetColor": "#f2b705"
+   },
+   {
+    "id": "M010",
+    "kind": "tracking-hop",
+    "label": "hop 2 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388860+00:00",
+     "pst": "2026-12-16T00:00:04.388860-08:00"
+    },
+    "pictureSha256": "017b476d8b6986cd8f79ae1e14336f674eff8f6efc53ed8a8aa77fc76f93ea2d",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "social",
+     "ebook"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M011",
+    "kind": "tracking-hop",
+    "label": "hop 3 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388870+00:00",
+     "pst": "2026-12-16T00:00:04.388870-08:00"
+    },
+    "pictureSha256": "8d4e14379107e0dd441b8c6d7bd2b0301168df7ae0478fe576595e68274a6db3",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "ebook",
+     "rnd"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M012",
+    "kind": "tracking-hop",
+    "label": "hop 4 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388877+00:00",
+     "pst": "2026-12-16T00:00:04.388877-08:00"
+    },
+    "pictureSha256": "39b86b35449215a35a0c5b2921fa6e4ef36be7789f91aa08341ccb7721176bee",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "rnd",
+     "influencer"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M013",
+    "kind": "tracking-hop",
+    "label": "hop 5 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388884+00:00",
+     "pst": "2026-12-16T00:00:04.388884-08:00"
+    },
+    "pictureSha256": "633e0cd6f7bf2bd23e1132a5a475b4781d43185f7072dafbb6a658eeea07c178",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "influencer",
+     "market"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M014",
+    "kind": "tracking-hop",
+    "label": "hop 6 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388890+00:00",
+     "pst": "2026-12-16T00:00:04.388890-08:00"
+    },
+    "pictureSha256": "e49b26ce04f4911d18318e2164ddbab721ae353139b912607846a2085ffbd7d0",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "market",
+     "pleasure"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M015",
+    "kind": "tracking-hop",
+    "label": "hop 7 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388897+00:00",
+     "pst": "2026-12-16T00:00:04.388897-08:00"
+    },
+    "pictureSha256": "dd6f6635b1750fc189b584f780abe68960a5a607cba5b1b9f1698192a87af85f",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "pleasure",
+     "veil"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M016",
+    "kind": "tracking-hop",
+    "label": "hop 8 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388903+00:00",
+     "pst": "2026-12-16T00:00:04.388903-08:00"
+    },
+    "pictureSha256": "a6860a72b1b45950e2263cbf4368d00d5944eb041d2e3ea1154ea71bc407dea6",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "veil",
+     "farreach"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M017",
+    "kind": "tracking-hop",
+    "label": "hop 9 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388909+00:00",
+     "pst": "2026-12-16T00:00:04.388909-08:00"
+    },
+    "pictureSha256": "77c7edfb155346123b86ee53731e58512513f32309ea2645f44e343edf492b25",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "farreach",
+     "m2m"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M018",
+    "kind": "tracking-hop",
+    "label": "hop 10 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388915+00:00",
+     "pst": "2026-12-16T00:00:04.388915-08:00"
+    },
+    "pictureSha256": "f36ed340e35011de598683801785459b08d3f36e3c989433691bba06778ad23d",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "m2m",
+     "almanac"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M019",
+    "kind": "tracking-hop",
+    "label": "hop 11 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388921+00:00",
+     "pst": "2026-12-16T00:00:04.388921-08:00"
+    },
+    "pictureSha256": "2786018321f5809e7f7222c71802e32dd66e701facca6899f94f60c9393a9a79",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "almanac",
+     "printforge"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M020",
+    "kind": "tracking-hop",
+    "label": "hop 12 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388928+00:00",
+     "pst": "2026-12-16T00:00:04.388928-08:00"
+    },
+    "pictureSha256": "2e2f182945509a855488c9c140ae96ec46db1fb2e62c1372e287012526328e5e",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "printforge",
+     "patternry"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M021",
+    "kind": "tracking-hop",
+    "label": "hop 13 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388935+00:00",
+     "pst": "2026-12-16T00:00:04.388935-08:00"
+    },
+    "pictureSha256": "3c1b63a558d93b66753f31065d8e56bda36acd5d16e202fa27efcd6a0b5a589a",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "patternry",
+     "assay"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M022",
+    "kind": "tracking-hop",
+    "label": "hop 14 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388959+00:00",
+     "pst": "2026-12-16T00:00:04.388959-08:00"
+    },
+    "pictureSha256": "6fee842d0ca38cc3be285179fa9232f48784817a780d4817c86c3d8b0e3e6184",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "assay",
+     "patternry"
+    ],
+    "packetColor": "#00bbf9"
+   },
+   {
+    "id": "M023",
+    "kind": "tracking-hop",
+    "label": "hop 15 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388965+00:00",
+     "pst": "2026-12-16T00:00:04.388965-08:00"
+    },
+    "pictureSha256": "cdf9e665be0a8695128a81b976846324e6953f1c4696aa394059fdd7493fb58a",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "patternry",
+     "market"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M024",
+    "kind": "tracking-hop",
+    "label": "hop 16 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388971+00:00",
+     "pst": "2026-12-16T00:00:04.388971-08:00"
+    },
+    "pictureSha256": "62c73c3e2bcd743b37ddbb8e720f2ccfbfc91c947252eb1c28cfcce278929e79",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "market",
+     "printforge"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M025",
+    "kind": "tracking-hop",
+    "label": "hop 17 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388977+00:00",
+     "pst": "2026-12-16T00:00:04.388977-08:00"
+    },
+    "pictureSha256": "e9e1e6edc942818b0b41e4f08a102645c9a75355ebadb9eee85a25d4628fa373",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "printforge",
+     "social"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M026",
+    "kind": "tracking-hop",
+    "label": "hop 18 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388983+00:00",
+     "pst": "2026-12-16T00:00:04.388983-08:00"
+    },
+    "pictureSha256": "51e57a2204a3cf7f225137764f5b598ba72a3c5a576896441b66af2b522afa82",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "social",
+     "command"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M027",
+    "kind": "tracking-hop",
+    "label": "hop 19 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388989+00:00",
+     "pst": "2026-12-16T00:00:04.388989-08:00"
+    },
+    "pictureSha256": "013ecfbd353ec230846d0939c74d341532135c5a6ad70d3df7bae7e4fd763db5",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "command",
+     "veil"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M028",
+    "kind": "tracking-hop",
+    "label": "hop 20 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.388994+00:00",
+     "pst": "2026-12-16T00:00:04.388994-08:00"
+    },
+    "pictureSha256": "622fcb5969c89f23907d9e2f4a03cd2813893b460ed94e81f14d06df81aa0896",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "veil",
+     "influencer"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M029",
+    "kind": "tracking-hop",
+    "label": "hop 21 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389000+00:00",
+     "pst": "2026-12-16T00:00:04.389000-08:00"
+    },
+    "pictureSha256": "18f8c244dc733ee0399d56b7b4c7297d30e6ab880bec66eaa8b10fc1501fb64a",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "influencer",
+     "ebook"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M030",
+    "kind": "tracking-hop",
+    "label": "hop 22 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389005+00:00",
+     "pst": "2026-12-16T00:00:04.389005-08:00"
+    },
+    "pictureSha256": "8d4e14379107e0dd441b8c6d7bd2b0301168df7ae0478fe576595e68274a6db3",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "ebook",
+     "rnd"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M031",
+    "kind": "tracking-hop",
+    "label": "hop 23 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389011+00:00",
+     "pst": "2026-12-16T00:00:04.389011-08:00"
+    },
+    "pictureSha256": "d9808e0d797fbbfd9e2f46fd7fac8bde2095dc28648fc826c1e5fac8d196ae42",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "rnd",
+     "pleasure"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M032",
+    "kind": "tracking-hop",
+    "label": "hop 24 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389016+00:00",
+     "pst": "2026-12-16T00:00:04.389016-08:00"
+    },
+    "pictureSha256": "dc9d037c52f26daf1df15b7b96bddb06f82ed8bbbb77ff6a262bc40dde425001",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "pleasure",
+     "almanac"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M033",
+    "kind": "tracking-hop",
+    "label": "hop 25 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389022+00:00",
+     "pst": "2026-12-16T00:00:04.389022-08:00"
+    },
+    "pictureSha256": "7fe757f9386720aca46daf0013696c7d83f06ec1e19e4d44e11024907fd7b8b4",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "almanac",
+     "farreach"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M034",
+    "kind": "tracking-hop",
+    "label": "hop 26 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389027+00:00",
+     "pst": "2026-12-16T00:00:04.389027-08:00"
+    },
+    "pictureSha256": "77c7edfb155346123b86ee53731e58512513f32309ea2645f44e343edf492b25",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "farreach",
+     "m2m"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M035",
+    "kind": "tracking-hop",
+    "label": "hop 27 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389034+00:00",
+     "pst": "2026-12-16T00:00:04.389034-08:00"
+    },
+    "pictureSha256": "d320bc93faa64b56ee3167297df467b0d7304f2382f8ff5fc982fc3263580142",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "m2m",
+     "hollow"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M036",
+    "kind": "tracking-hop",
+    "label": "hop 28 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389040+00:00",
+     "pst": "2026-12-16T00:00:04.389040-08:00"
+    },
+    "pictureSha256": "53b22854b3de061a4cf3963d84371531eafe58a07d769f71bf156cfff4ff341a",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "hollow",
+     "proving"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M037",
+    "kind": "tracking-hop",
+    "label": "hop 29 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389058+00:00",
+     "pst": "2026-12-16T00:00:04.389058-08:00"
+    },
+    "pictureSha256": "c75c5ccf782804194ef0469e91d8216490c983efc49e97b6b49e8363c9e3fbce",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "proving",
+     "hollow"
+    ],
+    "packetColor": "#00bbf9"
+   },
+   {
+    "id": "M038",
+    "kind": "tracking-hop",
+    "label": "hop 30 round1-nearest-color",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389065+00:00",
+     "pst": "2026-12-16T00:00:04.389065-08:00"
+    },
+    "pictureSha256": "bcb1238e2eda23f3cc0370f1eb4ea34671cb4f477781364f366357c9e46e43c8",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "hollow",
+     "m2m"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M039",
+    "kind": "tracking-hop",
+    "label": "hop 31 round2-learned-routes",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389169+00:00",
+     "pst": "2026-12-16T00:00:04.389169-08:00"
+    },
+    "pictureSha256": "6de1e4c119faa660797b6fc85eab24a5acaa3b22624dfdb733fabee6591912d7",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "command",
+     "assay"
+    ],
+    "packetColor": "#f2b705"
+   },
+   {
+    "id": "M040",
+    "kind": "tracking-hop",
+    "label": "hop 32 round2-learned-routes",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389184+00:00",
+     "pst": "2026-12-16T00:00:04.389184-08:00"
+    },
+    "pictureSha256": "45baa5ecbff5ad6c9b090821982a731032ce53e2e5c669f11eaa99ea93550f9c",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "assay",
+     "proving"
+    ],
+    "packetColor": "#00bbf9"
+   },
+   {
+    "id": "M041",
+    "kind": "tracking-hop",
+    "label": "hop 33 round2-learned-routes",
+    "at": {
+     "utc": "2026-12-16T08:00:04.389196+00:00",
+     "pst": "2026-12-16T00:00:04.389196-08:00"
+    },
+    "pictureSha256": "ab4238b998404838198aae4788195bddcdfabc19f3ba4be37b5a109d3d2edb44",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "proving",
+     "m2m"
+    ],
+    "packetColor": "#00bbf9"
+   },
+   {
+    "id": "M042",
+    "kind": "criteria-duck",
+    "label": "duck stage 1",
+    "at": null,
+    "pictureSha256": "8f7032eb2497d29f723b9bebefef90ae96b43ae3337b196bb60ed33cb4d8d14e",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "command",
+     "veil"
+    ],
+    "packetColor": "#8d99ae"
+   },
+   {
+    "id": "M043",
+    "kind": "criteria-duck",
+    "label": "duck stage 2",
+    "at": null,
+    "pictureSha256": "622fcb5969c89f23907d9e2f4a03cd2813893b460ed94e81f14d06df81aa0896",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "veil",
+     "influencer"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M044",
+    "kind": "criteria-duck",
+    "label": "duck stage 3",
+    "at": null,
+    "pictureSha256": "c17101ea6bfee59798d8ff037dbcfe35e3e8fa342efe41ea24a9291d7bc3d69e",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "influencer",
+     "farreach"
+    ],
+    "packetColor": "#ef476f"
+   },
+   {
+    "id": "M045",
+    "kind": "criteria-duck",
+    "label": "duck stage 4",
+    "at": null,
+    "pictureSha256": "a23ecbd00163d5ae458db5b58b82ad3b8c82e11d888a3c6dc3189f8f195a71d9",
+    "gates": {
+     "command": "open",
+     "social": "open",
+     "ebook": "open",
+     "rnd": "open",
+     "pleasure": "open",
+     "influencer": "open",
+     "market": "blocked",
+     "m2m": "open",
+     "veil": "open",
+     "farreach": "open",
+     "hollow": "open",
+     "assay": "open",
+     "proving": "open",
+     "almanac": "open",
+     "patternry": "blocked",
+     "printforge": "blocked",
+     "dropworld": "sealed"
+    },
+    "route": [
+     "farreach",
+     "assay"
+    ],
+    "packetColor": "#ef476f"
+   }
+  ]
+ },
+ "colorFiles": [
+  {
+   "file": "factory/color_index.json",
+   "exists": true,
+   "sha256": "386e5b353c3e5d35eb2261ed526a43afe9983f4a4a5bb231a929b4232867b782",
+   "bytes": 90071
+  },
+  {
+   "file": "factory/color_rehearsal.json",
+   "exists": true,
+   "sha256": "11ad274fc5bc5f75bad19fbd3226e8d7e2fec7ffb1d94b9ab05f254839a06051",
+   "bytes": 46689
+  },
+  {
+   "file": "factory/dynamic_tracking.json",
+   "exists": true,
+   "sha256": "2b458d5a60936f676e3830febbb9b8ba16883687614b962d08dc7e05bdadf7ef",
+   "bytes": 26490
+  },
+  {
+   "file": "factory/alignment_moments.json",
+   "exists": true,
+   "sha256": "aa72e023be7139827043233ea9829ed889eafeb48a74ed3ae8f9ac99a890e18a",
+   "bytes": 141681
+  },
+  {
+   "file": "factory/alignment_rehearsal.json",
+   "exists": true,
+   "sha256": "23156df446d1d8180c9d2472a72519f96de401a4c3081ca275e040ecc434bb43",
+   "bytes": 25339
+  },
+  {
+   "file": "factory/criteria_index.json",
+   "exists": true,
+   "sha256": "ab0c1618e3336cf860e59d024a4af42222848fce64012fbab178dcaf53f1ee51",
+   "bytes": 826905
+  },
+  {
+   "file": "factory/oc-self-picture.png",
+   "exists": true,
+   "sha256": "a93af17704d3f89c4341648360ffd06659f29eb44b4cc5843ebf990fd3431481",
+   "bytes": 29913
+  },
+  {
+   "file": "factory/oc-self-picture.svg",
+   "exists": true,
+   "sha256": "f9d6a9c0065964f28b3c11690e91de5164a1650b854a04a9b65c0f67ceb0ee86",
+   "bytes": 5268
+  },
+  {
+   "file": "factory/oc-alignment-moments.png",
+   "exists": true,
+   "sha256": "6c94ed14949bdf7d7655a5040ed356bf19d2a38995a0cabeb5ee4ea7e2b645bb",
+   "bytes": 12913
+  }
+ ],
+ "overlaysTick0": {
+  "command": {
+   "position": {
+    "x": 0.0,
+    "y": 0.0,
+    "angle": 0.0,
+    "phase": 0.0,
+    "radius": 0.0
+   },
+   "code": "P-CYN1-O1",
+   "hex": "#00e5ff",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 1,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-COMMAND-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "incident management",
+     "escalation",
+     "service-level agreement",
+     "decision table",
+     "NIST AI Risk Management Framework",
+     "OWASP Top 10 for LLM Applications"
+    ],
+    "warehouseDrafts": 4
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.0
+   },
+   "who": [
+    "command-monitor",
+    "command-planner",
+    "command-executor"
+   ],
+   "shelf": "shelf:command"
+  },
+  "social": {
+   "position": {
+    "x": 82.895,
+    "y": 19.276,
+    "angle": 0.4,
+    "phase": 0.063662,
+    "radius": 90.0
+   },
+   "code": "P-PNK1-O1",
+   "hex": "#ff4fd8",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-SOCIAL-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "structured data",
+     "schema.org",
+     "local business",
+     "web accessibility",
+     "Schema.org LocalBusiness",
+     "Google LocalBusiness structured data",
+     "llms.txt proposal"
+    ],
+    "warehouseDrafts": 4
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.063662
+   },
+   "who": [
+    "social-monitor",
+    "social-planner",
+    "social-executor"
+   ],
+   "shelf": "shelf:social"
+  },
+  "ebook": {
+   "position": {
+    "x": -70.678,
+    "y": 66.467,
+    "angle": 2.1,
+    "phase": 0.334225,
+    "radius": 140.0
+   },
+   "code": "P-BLU1-O1",
+   "hex": "#4f8dff",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-EBOOK-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "EPUB Accessibility 1.1",
+     "EPUB Accessibility EU Accessibility Act Mapping"
+    ],
+    "warehouseDrafts": 3
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.334225
+   },
+   "who": [
+    "ebook-monitor",
+    "ebook-planner",
+    "ebook-executor"
+   ],
+   "shelf": "shelf:ebook"
+  },
+  "rnd": {
+   "position": {
+    "x": -124.192,
+    "y": -79.086,
+    "angle": 4.0,
+    "phase": 0.63662,
+    "radius": 190.0
+   },
+   "code": "P-GLD1-O1",
+   "hex": "#ffb020",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-RND-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "NIST process modeling and design of experiments",
+     "NIST statistical education"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.63662
+   },
+   "who": [
+    "rnd-monitor",
+    "rnd-planner",
+    "rnd-executor"
+   ],
+   "shelf": "shelf:rnd"
+  },
+  "pleasure": {
+   "position": {
+    "x": -232.648,
+    "y": 18.24,
+    "angle": 3.0,
+    "phase": 0.477465,
+    "radius": 235.0
+   },
+   "code": "P-PUR1-O1",
+   "hex": "#9c27b0",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-PLEASURE-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "NIOSH sleep and work",
+     "NIOSH safe work practices long hours"
+    ],
+    "warehouseDrafts": 1
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.477465
+   },
+   "who": [
+    "pleasure-monitor",
+    "pleasure-planner",
+    "pleasure-executor"
+   ],
+   "shelf": "shelf:pleasure"
+  },
+  "influencer": {
+   "position": {
+    "x": 155.225,
+    "y": -128.169,
+    "angle": 5.3,
+    "phase": 0.843521,
+    "radius": 280.0
+   },
+   "code": "P-PUR2-O1",
+   "hex": "#b44fff",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-INFLUENCER-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "W3C making audio and video accessible",
+     "captions transcripts audio description WebVTT"
+    ],
+    "warehouseDrafts": 3
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.843521
+   },
+   "who": [
+    "influencer-monitor",
+    "influencer-planner",
+    "influencer-executor"
+   ],
+   "shelf": "shelf:influencer"
+  },
+  "market": {
+   "position": {
+    "x": 117.766,
+    "y": 166.602,
+    "angle": 1.2,
+    "phase": 0.190986,
+    "radius": 325.0
+   },
+   "code": "P-GRN1-O1",
+   "hex": "#22e58c",
+   "gates": "blocked",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-MARKET-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "SBA market research and competitive analysis",
+     "SBA market information"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.190986
+   },
+   "who": [
+    "market-monitor",
+    "market-planner",
+    "market-executor"
+   ],
+   "shelf": "shelf:market"
+  },
+  "m2m": {
+   "position": {
+    "x": -357.715,
+    "y": -52.003,
+    "angle": 3.4,
+    "phase": 0.541127,
+    "radius": 370.0
+   },
+   "code": "P-RED1-O1",
+   "hex": "#ff5533",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 4,
+    "successful": 2
+   },
+   "criteria": {
+    "packet": "CRIT-M2M-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "JSON Schema keywords and drafts",
+     "JSON Schema 2020-12 explained"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.5,
+   "time": {
+    "tick": 0,
+    "phase": 0.541127
+   },
+   "who": [
+    "m2m-monitor",
+    "m2m-planner",
+    "m2m-executor"
+   ],
+   "shelf": "shelf:m2m"
+  },
+  "veil": {
+   "position": {
+    "x": -95.425,
+    "y": 224.959,
+    "angle": 1.8,
+    "phase": 0.286479,
+    "radius": 420.0
+   },
+   "code": "P-BLU2-O1",
+   "hex": "#7a5cff",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-VEIL-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "Unicode 17 standard preface",
+     "Unicode symbols and pictographs chart"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.286479
+   },
+   "who": [
+    "veil-monitor",
+    "veil-planner",
+    "veil-executor"
+   ],
+   "shelf": "shelf:veil"
+  },
+  "farreach": {
+   "position": {
+    "x": -51.59,
+    "y": -251.404,
+    "angle": 4.6,
+    "phase": 0.732113,
+    "radius": 460.0
+   },
+   "code": "P-TEA1-O1",
+   "hex": "#00c8b0",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-FARREACH-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "FHWA convoy movement planning",
+     "FHWA convoy movement facts"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.732113
+   },
+   "who": [
+    "farreach-monitor",
+    "farreach-planner",
+    "farreach-executor"
+   ],
+   "shelf": "shelf:farreach"
+  },
+  "hollow": {
+   "position": {
+    "x": -485.479,
+    "y": 65.794,
+    "angle": 2.9,
+    "phase": 0.461549,
+    "radius": 500.0
+   },
+   "code": "P-PNK2-O1",
+   "hex": "#ff5c8a",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-HOLLOW-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "USGS karst groundwater pathway mapping",
+     "NPS cave environment monitoring protocol"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.461549
+   },
+   "who": [
+    "hollow-monitor",
+    "hollow-planner",
+    "hollow-executor"
+   ],
+   "shelf": "shelf:hollow"
+  },
+  "assay": {
+   "position": {
+    "x": 291.763,
+    "y": 249.917,
+    "angle": 1.0,
+    "phase": 0.159155,
+    "radius": 540.0
+   },
+   "code": "P-GLD2-O1",
+   "hex": "#ffd700",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 2
+   },
+   "criteria": {
+    "packet": "CRIT-ASSAY-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "provenance",
+     "audit trail",
+     "chain of custody",
+     "cryptographic hash function",
+     "W3C PROV-O",
+     "SPDX License List",
+     "SLSA Provenance"
+    ],
+    "warehouseDrafts": 3
+   },
+   "success": 1.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.159155
+   },
+   "who": [
+    "assay-monitor",
+    "assay-planner",
+    "assay-executor"
+   ],
+   "shelf": "shelf:assay"
+  },
+  "proving": {
+   "position": {
+    "x": -543.145,
+    "y": -111.9,
+    "angle": 3.5,
+    "phase": 0.557042,
+    "radius": 580.0
+   },
+   "code": "P-ORG1-O1",
+   "hex": "#ff8c42",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 2
+   },
+   "criteria": {
+    "packet": "CRIT-PROVING-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "NIST combinatorial testing for software",
+     "introduction to combinatorial testing"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 1.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.557042
+   },
+   "who": [
+    "proving-monitor",
+    "proving-planner",
+    "proving-executor"
+   ],
+   "shelf": "shelf:proving"
+  },
+  "almanac": {
+   "position": {
+    "x": 175.871,
+    "y": -326.993,
+    "angle": 5.0,
+    "phase": 0.795775,
+    "radius": 620.0
+   },
+   "code": "P-LIM1-O1",
+   "hex": "#b0ff70",
+   "gates": "open",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-ALMANAC-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "NOAA monthly forecast verification",
+     "NOAA seasonal forecast verification Heidke skill score"
+    ],
+    "warehouseDrafts": 2
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.795775
+   },
+   "who": [
+    "almanac-monitor",
+    "almanac-planner",
+    "almanac-executor"
+   ],
+   "shelf": "shelf:almanac"
+  },
+  "patternry": {
+   "position": {
+    "x": 144.544,
+    "y": 354.188,
+    "angle": 1.35,
+    "phase": 0.214859,
+    "radius": 660.0
+   },
+   "code": "P-GLD3-O1",
+   "hex": "#ffcf5c",
+   "gates": "blocked",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-PATTERNRY-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "sewing pattern",
+     "costume construction",
+     "EVA foam",
+     "CPSC Recalls and Safety"
+    ],
+    "warehouseDrafts": 0
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.214859
+   },
+   "who": [
+    "patternry-monitor",
+    "patternry-planner",
+    "patternry-executor"
+   ],
+   "shelf": "shelf:patternry"
+  },
+  "printforge": {
+   "position": {
+    "x": 14.307,
+    "y": 378.318,
+    "angle": 1.55,
+    "phase": 0.24669,
+    "radius": 688.0
+   },
+   "code": "P-CYN2-O1",
+   "hex": "#5cc8ff",
+   "gates": "blocked",
+   "routes": {
+    "hopsIn": 2,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-PRINTFORGE-v1",
+    "count": 18
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [
+     "3D printing",
+     "fused filament fabrication",
+     "3D printing materials",
+     "3MF Specification",
+     "CPSC Recalls and Safety"
+    ],
+    "warehouseDrafts": 0
+   },
+   "success": 0.0,
+   "time": {
+    "tick": 0,
+    "phase": 0.24669
+   },
+   "who": [
+    "printforge-monitor",
+    "printforge-planner",
+    "printforge-executor"
+   ],
+   "shelf": "shelf:printforge"
+  },
+  "dropworld": {
+   "position": {
+    "x": -221.28,
+    "y": -376.834,
+    "angle": 4.4,
+    "phase": 0.700282,
+    "radius": 720.0
+   },
+   "code": "P-PUR3-O1",
+   "hex": "#c9a7ff",
+   "gates": "sealed",
+   "routes": {
+    "hopsIn": 0,
+    "successful": 0
+   },
+   "criteria": {
+    "packet": "CRIT-DROPWORLD-v1",
+    "count": 17
+   },
+   "leases": "free in this program; live shared lease server UNKNOWN",
+   "packets": {
+    "topics": [],
+    "warehouseDrafts": 2
+   },
+   "success": null,
+   "time": {
+    "tick": 0,
+    "phase": 0.700282
+   },
+   "who": [
+    "dropworld-monitor",
+    "dropworld-planner",
+    "dropworld-executor"
+   ],
+   "shelf": "shelf:dropworld"
+  }
+ },
+ "overlapTick0": {
+  "tick": 0,
+  "nearUnits": 200,
+  "linedUp": [
+   {
+    "pair": [
+     "command",
+     "social"
+    ],
+    "distance": 85.107,
+    "ratePerTick": -0.662,
+    "shrinking": true,
+    "transitTicksWarp1": 5,
+    "transitCostOrbitals": 51,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "command",
+     "ebook"
+    ],
+    "distance": 97.022,
+    "ratePerTick": 1.25852,
+    "shrinking": false,
+    "transitTicksWarp1": 6,
+    "transitCostOrbitals": 58,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "command",
+     "rnd"
+    ],
+    "distance": 147.236,
+    "ratePerTick": -1.3734,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 88,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "social",
+     "ebook"
+    ],
+    "distance": 160.661,
+    "ratePerTick": 0.83004,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 96,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "social",
+     "influencer"
+    ],
+    "distance": 164.231,
+    "ratePerTick": 1.87722,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 99,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "ebook",
+     "rnd"
+    ],
+    "distance": 155.079,
+    "ratePerTick": -1.31458,
+    "shrinking": true,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 93,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "ebook",
+     "pleasure"
+    ],
+    "distance": 168.997,
+    "ratePerTick": -1.65033,
+    "shrinking": true,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 101,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "ebook",
+     "veil"
+    ],
+    "distance": 160.412,
+    "ratePerTick": 0.47668,
+    "shrinking": false,
+    "transitTicksWarp1": 10,
+    "transitCostOrbitals": 96,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "rnd",
+     "pleasure"
+    ],
+    "distance": 145.722,
+    "ratePerTick": 1.64035,
+    "shrinking": false,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 87,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "rnd",
+     "farreach"
+    ],
+    "distance": 186.988,
+    "ratePerTick": -1.06751,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 112,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "pleasure",
+     "m2m"
+    ],
+    "distance": 143.443,
+    "ratePerTick": -1.15363,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 86,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "influencer",
+     "almanac"
+    ],
+    "distance": 199.893,
+    "ratePerTick": 0.72422,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 120,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "m2m",
+     "hollow"
+    ],
+    "distance": 173.78,
+    "ratePerTick": 1.18584,
+    "shrinking": false,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 104,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "m2m",
+     "proving"
+    ],
+    "distance": 194.864,
+    "ratePerTick": 0.00843,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 117,
+    "why": "near, both gates open, criteria packets exist"
+   },
+   {
+    "pair": [
+     "hollow",
+     "proving"
+    ],
+    "distance": 186.816,
+    "ratePerTick": -0.40681,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 112,
+    "why": "near, both gates open, criteria packets exist"
+   }
+  ],
+  "congestion": [
+   {
+    "planet": "command",
+    "nearOpenNeighbors": 3
+   },
+   {
+    "planet": "social",
+    "nearOpenNeighbors": 3
+   },
+   {
+    "planet": "ebook",
+    "nearOpenNeighbors": 5
+   },
+   {
+    "planet": "rnd",
+    "nearOpenNeighbors": 4
+   },
+   {
+    "planet": "pleasure",
+    "nearOpenNeighbors": 3
+   },
+   {
+    "planet": "m2m",
+    "nearOpenNeighbors": 3
+   }
+  ],
+  "conflicts": [
+   {
+    "pair": [
+     "social",
+     "market"
+    ],
+    "distance": 151.396,
+    "ratePerTick": -1.02933,
+    "shrinking": true,
+    "transitTicksWarp1": 9,
+    "transitCostOrbitals": 91,
+    "why": "near but a recorded blocker stops the lane"
+   },
+   {
+    "pair": [
+     "market",
+     "assay"
+    ],
+    "distance": 192.915,
+    "ratePerTick": 1.54662,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 116,
+    "why": "near but a recorded blocker stops the lane"
+   },
+   {
+    "pair": [
+     "market",
+     "patternry"
+    ],
+    "distance": 189.487,
+    "ratePerTick": -0.20693,
+    "shrinking": true,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 114,
+    "why": "near but a recorded blocker stops the lane"
+   },
+   {
+    "pair": [
+     "veil",
+     "printforge"
+    ],
+    "distance": 188.574,
+    "ratePerTick": 0.90425,
+    "shrinking": false,
+    "transitTicksWarp1": 12,
+    "transitCostOrbitals": 113,
+    "why": "near but a recorded blocker stops the lane"
+   },
+   {
+    "pair": [
+     "assay",
+     "patternry"
+    ],
+    "distance": 180.404,
+    "ratePerTick": -0.18705,
+    "shrinking": true,
+    "transitTicksWarp1": 11,
+    "transitCostOrbitals": 108,
+    "why": "near but a recorded blocker stops the lane"
+   },
+   {
+    "pair": [
+     "patternry",
+     "printforge"
+    ],
+    "distance": 132.454,
+    "ratePerTick": 0.00796,
+    "shrinking": false,
+    "transitTicksWarp1": 8,
+    "transitCostOrbitals": 79,
+    "why": "near but a recorded blocker stops the lane"
+   }
+  ],
+  "sealed": "dropworld never lined up",
+  "speak": "Tick 0: 15 near open pairs, 6 congested, 6 blocked conflicts. Dropworld sealed."
+ }
+}

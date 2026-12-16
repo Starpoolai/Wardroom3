@@ -1,0 +1,6770 @@
+{
+ "at": "2026-12-16 09:46 PST",
+ "countermeasures": [
+  "HQ-only system heartbeat",
+  "size caps",
+  "hash per moment",
+  "append-only index",
+  "stops named with why",
+  "absence recorded",
+  "sealed has no node",
+  "local latency labelled"
+ ],
+ "description": "Only core HQ beats system-wide. Every planet, agent, natives, ship and agency can send a localized diagnostic pulse, bigger object bigger pulse, and see how far the signal went, where it stopped and why, how far it came back or did not, and where the bottleneck is. The moment is recorded and indexed. Not echolocation.",
+ "echoDescription": "The system searches itself in order: registry and libraries index first, cheap; only a miss or stale pointer sends a query pulse carrying a signature; matching nodes echo back hops, load and a proof pointer, nonmatching relay quietly; sensors and cargo pointers answer; no echo is a dark area. Diagnostic finds the bottleneck. Echo-search finds the thing.",
+ "echoSearch": [
+  {
+   "label": "index hit",
+   "mode": "index hit, no pulse sent",
+   "origin": "ATLAS",
+   "pointer": {
+    "id": "oc.retrieval_router",
+    "source": "factory/capability_registry.py",
+    "status": "GOT_LOCAL"
+   },
+   "pulses": 0,
+   "signature": {
+    "color": "UNKNOWN",
+    "kind": "capability",
+    "shape": "router",
+    "topic": "registry",
+    "want": "oc.retrieval_router"
+   },
+   "speak": "Echo search. Index already knew oc.retrieval_router. No pulse sent. Cheap first."
+  },
+  {
+   "budgets": {
+    "reachCap": 80,
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "darkAreas": [],
+   "dedupe": "query_id, each node once",
+   "echoCount": 3,
+   "echoes": [
+    {
+     "cluster": "assay",
+     "contents": "pointer only; private heads stay private",
+     "hops": 3,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.255,
+     "node": "Aya Archive",
+     "pointer": {
+      "ability": "hash check",
+      "checker": "GUARD-1",
+      "proof": "The Assay cheat sheet 1: hash check"
+     }
+    },
+    {
+     "cluster": "assay",
+     "contents": "pointer only; private heads stay private",
+     "hops": 3,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.274,
+     "node": "Mira Summit",
+     "pointer": {
+      "ability": "hash check",
+      "checker": "GUARD-1",
+      "proof": "The Assay cheat sheet 1: hash check"
+     }
+    },
+    {
+     "cluster": "assay",
+     "contents": "pointer only; private heads stay private",
+     "hops": 3,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.279,
+     "node": "SEAL-1",
+     "pointer": {
+      "ability": "hash check",
+      "checker": "GUARD-1",
+      "proof": "The Assay cheat sheet 1: hash check"
+     }
+    }
+   ],
+   "label": "find a capability",
+   "mode": "cluster echo after index miss or stale pointer",
+   "origin": "veil Heart",
+   "pulses": 1,
+   "query_id": "ECHO-fe24806ee9f9de",
+   "searched": 80,
+   "signature": {
+    "color": "gold",
+    "kind": "capability",
+    "shape": "seal",
+    "topic": "capability",
+    "want": "hash check"
+   },
+   "speak": "Echo search for hash check. Searched 80 nodes. 3 echoes came back, nearest Aya Archive at 3 hops. Dark areas: none. Pointers only, private heads stay private.",
+   "truthDeleted": 0
+  },
+  {
+   "budgets": {
+    "reachCap": 80,
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "darkAreas": [
+    "printforge"
+   ],
+   "dedupe": "query_id, each node once",
+   "echoCount": 3,
+   "echoes": [
+    {
+     "cluster": "assay",
+     "contents": "pointer only; private heads stay private",
+     "hops": 2,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.14,
+     "node": "SEAL-1",
+     "pointer": {
+      "proof": "factory/warehouse/OCF-8B292DA3/",
+      "rights": "UNKNOWN",
+      "scoreCapped": 79,
+      "state": "draft_needs_review"
+     }
+    },
+    {
+     "cluster": "command",
+     "contents": "pointer only; private heads stay private",
+     "hops": 2,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.17,
+     "node": "command Heart",
+     "pointer": {
+      "proof": "factory/warehouse/OCF-8B292DA3/",
+      "rights": "UNKNOWN",
+      "scoreCapped": 79,
+      "state": "draft_needs_review"
+     }
+    },
+    {
+     "cluster": "ebook",
+     "contents": "pointer only; private heads stay private",
+     "hops": 3,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.278,
+     "node": "QUILL",
+     "pointer": {
+      "proof": "factory/warehouse/OCF-8B292DA3/",
+      "rights": "UNKNOWN",
+      "scoreCapped": 79,
+      "state": "draft_needs_review"
+     }
+    }
+   ],
+   "label": "find cargo",
+   "mode": "cluster echo after index miss or stale pointer",
+   "origin": "hollow Heart",
+   "pulses": 1,
+   "query_id": "ECHO-c75ca63d7c507a",
+   "searched": 80,
+   "signature": {
+    "color": "UNKNOWN",
+    "kind": "cargo",
+    "shape": "crate",
+    "topic": "cargo",
+    "want": "OCF-8B292DA3"
+   },
+   "speak": "Echo search for OCF-8B292DA3. Searched 80 nodes. 3 echoes came back, nearest SEAL-1 at 2 hops. Dark areas: printforge. Pointers only, private heads stay private.",
+   "truthDeleted": 0
+  },
+  {
+   "budgets": {
+    "reachCap": 80,
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "darkAreas": [],
+   "dedupe": "query_id, each node once",
+   "echoCount": 1,
+   "echoes": [
+    {
+     "cluster": "assay",
+     "contents": "pointer only; private heads stay private",
+     "hops": 3,
+     "load": {
+      "memory": "UNKNOWN",
+      "queue": 0
+     },
+     "localMs": 0.233,
+     "node": "SEAL-1",
+     "pointer": {
+      "planet": "assay",
+      "proof": "factory/drone_ability.py catalog"
+     }
+    }
+   ],
+   "label": "find an agent",
+   "mode": "cluster echo after index miss or stale pointer",
+   "origin": "veil Heart",
+   "pulses": 1,
+   "query_id": "ECHO-310b944582bb97",
+   "searched": 80,
+   "signature": {
+    "color": "UNKNOWN",
+    "kind": "agent",
+    "shape": "agent",
+    "topic": "agent",
+    "want": "SEAL-1"
+   },
+   "speak": "Echo search for SEAL-1. Searched 80 nodes. 1 echoes came back, nearest SEAL-1 at 3 hops. Dark areas: none. Pointers only, private heads stay private.",
+   "truthDeleted": 0
+  },
+  {
+   "budgets": {
+    "reachCap": 80,
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "darkAreas": [
+    "market"
+   ],
+   "dedupe": "query_id, each node once",
+   "echoCount": 0,
+   "echoes": [],
+   "label": "dark drill (labelled)",
+   "mode": "cluster echo after index miss or stale pointer",
+   "origin": "assay Heart",
+   "pulses": 1,
+   "query_id": "ECHO-a7ea2a5a396997",
+   "searched": 80,
+   "signature": {
+    "color": "UNKNOWN",
+    "kind": "agent",
+    "shape": "agent",
+    "topic": "agent",
+    "want": "PACK-1"
+   },
+   "speak": "Echo search for PACK-1. Searched 80 nodes. 0 echoes came back. Dark areas: market. Pointers only, private heads stay private.",
+   "truthDeleted": 0
+  }
+ ],
+ "echoUserExact": "Hypothetically what happened if we put echo location in there How can we search our system? How can the system search itself?",
+ "feature": {
+  "api": {
+   "ask": "one entry: mode pulse|search|know, max 2 internal queries a task",
+   "know": "introspection(net) -> live registry, knowledge index, permissions",
+   "pulse": "trace(net, origin, topic) -> indexed moment",
+   "search": "echo_search(net, origin, signature) -> pointers or dark areas"
+  },
+  "centralFeatureRule": "When you added stuff make it a central feature don't destroy unless it's contradicting something else.",
+  "filter": "one PULSE DIAGNOSTIC card: moments, echoes, introspection together",
+  "id": "oc.pulse_sense",
+  "index": "one diagnostic_moments table plus this file's unified index; registry and libraries underneath",
+  "name": "OC Pulse Sense",
+  "oneFeature": "diagnostic pulse + echo search + 3-layer introspection, merged; not separate add-ons",
+  "onlyContradictionChanged": "cluster pulses from non-HQ origins no longer use system.heartbeat; they use diagnostic.pulse, because only core HQ beats system-wide. Nothing else removed.",
+  "preserved": "cluster channels, nervous system, rerouting, registry, libraries, sensors, resilience, filter and interface all kept",
+  "schema": "oc-pulse-sense-v1",
+  "userExact": "When you add it merge it Make it a system feature",
+  "wired": [
+   "capability registry oc.diagnostic_pulses",
+   "libraries and indexes",
+   "sensors and heartbeat status",
+   "rerouting missed-node rules",
+   "resilience scorecard lanes",
+   "Master Audit MA-2026-12-16-014",
+   "Creation Board via capabilityRegistry source",
+   "filter, cinematic, lore"
+  ]
+ },
+ "filterCard": {
+  "interface": "same interface otherwise; no rebuild",
+  "phone": "not phone-verified",
+  "shows": "each moment: origin, size, reached, farthest, stopped why, came back or not, bottleneck",
+  "tappableSpeakable": true,
+  "where": "existing filter panel, one PULSE DIAGNOSTIC button"
+ },
+ "honest": "local harness trace over recorded topology; not live network, not phone; 36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+ "index": {
+  "bottleneck": {
+   "command Heart": [
+    "DIAG-a3cdd21a8d396a"
+   ],
+   "influencer Heart": [
+    "DIAG-dcf7ff8b8986e7"
+   ],
+   "market Heart": [
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "market ship": [
+    "DIAG-2acf6e9fd614dc"
+   ],
+   "proving ship": [
+    "DIAG-122e4ffaa74566"
+   ],
+   "veil Heart": [
+    "DIAG-e3fa2364543e12",
+    "DIAG-f382b88d035b92"
+   ]
+  },
+  "echo": {
+   "dark drill (labelled)": [
+    "ECHO-a7ea2a5a396997"
+   ],
+   "find a capability": [
+    "ECHO-fe24806ee9f9de"
+   ],
+   "find an agent": [
+    "ECHO-310b944582bb97"
+   ],
+   "find cargo": [
+    "ECHO-c75ca63d7c507a"
+   ],
+   "index hit": [
+    "index hit"
+   ]
+  },
+  "origin": {
+   "ATLAS": [
+    "DIAG-a3cdd21a8d396a"
+   ],
+   "MARLO Outway": [
+    "DIAG-122e4ffaa74566"
+   ],
+   "SEAL-1": [
+    "DIAG-dcf7ff8b8986e7"
+   ],
+   "assay Heart": [
+    "DIAG-2acf6e9fd614dc",
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "rnd ship": [
+    "DIAG-f382b88d035b92"
+   ],
+   "veil natives": [
+    "DIAG-e3fa2364543e12"
+   ]
+  },
+  "planet": {
+   "assay": [
+    "DIAG-2acf6e9fd614dc",
+    "DIAG-dcf7ff8b8986e7",
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "command": [
+    "DIAG-a3cdd21a8d396a",
+    "DIAG-122e4ffaa74566"
+   ],
+   "rnd": [
+    "DIAG-f382b88d035b92"
+   ],
+   "veil": [
+    "DIAG-e3fa2364543e12"
+   ]
+  },
+  "size": {
+   "agency": [
+    "DIAG-122e4ffaa74566"
+   ],
+   "agent": [
+    "DIAG-dcf7ff8b8986e7"
+   ],
+   "heart": [
+    "DIAG-2acf6e9fd614dc",
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "hq": [
+    "DIAG-a3cdd21a8d396a"
+   ],
+   "natives": [
+    "DIAG-e3fa2364543e12"
+   ],
+   "ship": [
+    "DIAG-f382b88d035b92"
+   ]
+  },
+  "stoppedWhy": {
+   "TTL spent": [
+    "DIAG-dcf7ff8b8986e7",
+    "DIAG-e3fa2364543e12",
+    "DIAG-f382b88d035b92"
+   ],
+   "offline": [
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "queue full (backpressure)": [
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "reach cap": [
+    "DIAG-2acf6e9fd614dc",
+    "DIAG-dcf7ff8b8986e7",
+    "DIAG-122e4ffaa74566",
+    "DIAG-f382b88d035b92",
+    "DIAG-ab75dd7117f8b8"
+   ],
+   "sealed, no node": [
+    "DIAG-a3cdd21a8d396a",
+    "DIAG-2acf6e9fd614dc",
+    "DIAG-dcf7ff8b8986e7",
+    "DIAG-e3fa2364543e12",
+    "DIAG-122e4ffaa74566",
+    "DIAG-f382b88d035b92",
+    "DIAG-ab75dd7117f8b8"
+   ]
+  }
+ },
+ "introspection": {
+  "layers": {
+   "1_liveServiceRegistry": {
+    "awake": 106,
+    "nodes": 106,
+    "sample": [
+     {
+      "cluster": "almanac",
+      "id": "almanac Heart",
+      "kind": "heart",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "almanac",
+      "id": "almanac natives",
+      "kind": "natives",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "almanac",
+      "id": "almanac ship",
+      "kind": "ship",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "diagnostic.pulse",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "assay",
+      "id": "assay Heart",
+      "kind": "heart",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "assay",
+      "id": "assay natives",
+      "kind": "natives",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "assay",
+      "id": "assay ship",
+      "kind": "ship",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "diagnostic.pulse",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "command",
+      "id": "command Heart",
+      "kind": "heart",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     },
+     {
+      "cluster": "command",
+      "id": "command natives",
+      "kind": "natives",
+      "queue": 0,
+      "status": "awake",
+      "tags": [
+       "agent.status",
+       "cargo",
+       "color",
+       "diagnostic.pulse",
+       "rd.clean.specs",
+       "swarm.findings",
+       "system.heartbeat"
+      ]
+     }
+    ],
+    "source": "cluster nodes, sensors, heartbeat status"
+   },
+   "2_sharedKnowledgeIndex": {
+    "agents": 56,
+    "byStatus": {
+     "BLOCKED": 47,
+     "GOT_LOCAL": 582,
+     "PARTIAL": 600
+    },
+    "capabilities": 1229,
+    "cargoDrafts": 36,
+    "drills": 100,
+    "fields": "IDs, status, tags, pointers only; no raw code, no credentials, no private heads",
+    "templates": [
+     "factory/golden_examples.json",
+     "factory/judgment_templates.json",
+     "factory/criteria_fit_template.json"
+    ]
+   },
+   "3_scopedPermissions": {
+    "broadSearch": "Master Orchestrator and monitors (ATLAS, Echo, ROUTE-1) only",
+    "never": "no self-rewrite of prompts or routing; no credentials in discovery",
+    "smallWorkers": "narrow read-only: own cluster, own tags, max 2 queries a task",
+    "writeModify": "Master Orchestrator only, versioned, independent checker, owner gates"
+   }
+  },
+  "proof": {
+   "duplicate": {
+    "duplicateCheck": "oc.retrieval_router",
+    "exists": true,
+    "verdict": "reuse the recorded capability; R&D does not rebuild it"
+   },
+   "match": {
+    "capabilityMatch": "hash check",
+    "holders": [
+     "Aya Archive",
+     "Mira Summit",
+     "SEAL-1"
+    ],
+    "route": "nearest awake holder by echo hops, checker split held"
+   },
+   "monitorAudit": {
+    "blockedCapabilitiesActive": 0,
+    "checker": "Echo",
+    "offline": [],
+    "reading": "read-only audit; fixes go through versioned registry, never self-rewrite"
+   },
+   "thirdQueryRefused": {
+    "ok": false,
+    "why": "max 2 internal queries per task; do the work"
+   }
+  },
+  "risks": [
+   "infinite loops: 2 queries, TTL, dedupe, budgets",
+   "context bloat: metadata only",
+   "drift: read-only workers",
+   "stale index: echo on miss, suspicion not death"
+  ],
+  "speak": "Introspection. The system knows who is awake, what it already has, and who may search broadly. Duplicate work is reused, not rebuilt. Two questions a task, then work. Read only for workers. No self rewrite."
+ },
+ "lifecycle": {
+  "edge": "unauthorized system pulse, offline, full queue, gate, TTL, sealed, cut return",
+  "inputs": "origin, size, frequency, recorded topology and node state",
+  "maintenance": "bi-weekly Master Audit re-pulses and compares moments",
+  "recovery": "other lanes still traced; rerouting rules move work; moment kept",
+  "roles": "core HQ, Hearts, agencies, ships, agents, natives, Echo checker, sensors",
+  "scaling": "size caps and neighbor lanes; live brokers only with approvals and proof",
+  "workflow": "pulse -> trace spans -> name stops -> ACK return -> bottleneck -> index moment -> filter card"
+ },
+ "moments": [
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 0,
+    "busiestRelay": "command Heart",
+    "lane": null,
+    "node": "command Heart",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 16
+   },
+   "cameBack": 6,
+   "caps": {
+    "amplitude": 1.0,
+    "reachCap": 106,
+    "scope": "system-wide heartbeat, core HQ only",
+    "ttl": 8
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "ebook",
+    "farreach",
+    "hollow",
+    "influencer",
+    "m2m",
+    "market",
+    "patternry",
+    "pleasure",
+    "printforge",
+    "proving",
+    "rnd",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "Bran Garden",
+    "Bran Ledger",
+    "Juno Cargo",
+    "Kito Forge",
+    "LAYER-1",
+    "LEDGER",
+    "LEDGER-2",
+    "LEDGER-3",
+    "PACK-1",
+    "PACK-2",
+    "RADAR-1",
+    "SEAM-1",
+    "STAGE-1",
+    "Tamsin Ledger",
+    "market natives",
+    "market ship",
+    "patternry natives",
+    "patternry ship",
+    "printforge natives",
+    "printforge ship",
+    "proving natives",
+    "proving ship"
+   ],
+   "farthestHop": 5,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "command",
+    "shape": "pulse",
+    "topic": "system.heartbeat"
+   },
+   "hash": "2e7702dc95ff30edd676f724d9e6d1c4105cdc4d32982dfec93c38d0ec2994ab",
+   "label": "HQ system heartbeat",
+   "localMs": 0.622,
+   "ok": true,
+   "origin": "ATLAS",
+   "pulse_id": "DIAG-a3cdd21a8d396a",
+   "reached": 106,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "Bran Garden",
+     "hopsBack": 5,
+     "path": [
+      "Bran Garden",
+      "patternry Heart",
+      "rnd Heart",
+      "MARLO Outway",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Bran Ledger",
+     "hopsBack": 5,
+     "path": [
+      "Bran Ledger",
+      "printforge Heart",
+      "m2m Heart",
+      "ebook Heart",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Juno Cargo",
+     "hopsBack": 5,
+     "path": [
+      "Juno Cargo",
+      "market Heart",
+      "farreach Heart",
+      "ebook Heart",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Kito Forge",
+     "hopsBack": 5,
+     "path": [
+      "Kito Forge",
+      "market Heart",
+      "farreach Heart",
+      "ebook Heart",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "LAYER-1",
+     "hopsBack": 5,
+     "path": [
+      "LAYER-1",
+      "printforge Heart",
+      "m2m Heart",
+      "ebook Heart",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "LEDGER",
+     "hopsBack": 5,
+     "path": [
+      "LEDGER",
+      "market Heart",
+      "farreach Heart",
+      "ebook Heart",
+      "command Heart",
+      "ATLAS"
+     ],
+     "why": null
+    }
+   ],
+   "size": "hq",
+   "spans": [
+    {
+     "amplitude": 1.0,
+     "cluster": "command",
+     "hop": 0,
+     "layer": "agent",
+     "localMs": 0.044,
+     "node": "ATLAS",
+     "parent": null,
+     "span": "DIAG-a3cdd21a8d396a:ATLAS"
+    },
+    {
+     "amplitude": 0.82,
+     "cluster": "command",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.063,
+     "node": "command Heart",
+     "parent": "ATLAS",
+     "span": "DIAG-a3cdd21a8d396a:command Heart"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.09,
+     "node": "Echo",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:Echo"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.094,
+     "node": "GUARD-1",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:GUARD-1"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.097,
+     "node": "Iceman",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:Iceman"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.1,
+     "node": "KEY-1",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:KEY-1"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.103,
+     "node": "KEY-2",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:KEY-2"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "agencies",
+     "hop": 2,
+     "layer": "agency",
+     "localMs": 0.105,
+     "node": "MARLO Outway",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:MARLO Outway"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.111,
+     "node": "SHIP-1",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:SHIP-1"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.113,
+     "node": "SHIP-2",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:SHIP-2"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.116,
+     "node": "Sable Route",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:Sable Route"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.118,
+     "node": "Tova Meridian",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:Tova Meridian"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.12,
+     "node": "assay Heart",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:assay Heart"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.131,
+     "node": "command natives",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:command natives"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.134,
+     "node": "command ship",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:command ship"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "ebook",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.137,
+     "node": "ebook Heart",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:ebook Heart"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "influencer",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.145,
+     "node": "influencer Heart",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:influencer Heart"
+    },
+    {
+     "amplitude": 0.6724,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.155,
+     "node": "social Heart",
+     "parent": "command Heart",
+     "span": "DIAG-a3cdd21a8d396a:social Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "agencies",
+     "hop": 3,
+     "layer": "agency",
+     "localMs": 0.164,
+     "node": "VERA Threshold",
+     "parent": "MARLO Outway",
+     "span": "DIAG-a3cdd21a8d396a:VERA Threshold"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "rnd",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.167,
+     "node": "rnd Heart",
+     "parent": "MARLO Outway",
+     "span": "DIAG-a3cdd21a8d396a:rnd Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.176,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:Aya Archive"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.178,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:Mira Summit"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.18,
+     "node": "SEAL-1",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:SEAL-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.182,
+     "node": "almanac Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:almanac Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.189,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:assay natives"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.192,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:assay ship"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "hollow",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.194,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-a3cdd21a8d396a:hollow Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.2,
+     "node": "ebook ship",
+     "parent": "command ship",
+     "span": "DIAG-a3cdd21a8d396a:ebook ship"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.204,
+     "node": "Gaia Tide",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:Gaia Tide"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.207,
+     "node": "QUILL",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:QUILL"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.209,
+     "node": "SCRIBE-1",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:SCRIBE-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.211,
+     "node": "ebook natives",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:ebook natives"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.214,
+     "node": "farreach Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:farreach Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "m2m",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.22,
+     "node": "m2m Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:m2m Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.232,
+     "node": "veil Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-a3cdd21a8d396a:veil Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.24,
+     "node": "BEAT-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:BEAT-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.243,
+     "node": "Hollis Hollow",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:Hollis Hollow"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.248,
+     "node": "MUSE-9",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:MUSE-9"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.25,
+     "node": "WEAVE-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:WEAVE-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.252,
+     "node": "influencer natives",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:influencer natives"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.255,
+     "node": "influencer ship",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:influencer ship"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.258,
+     "node": "pleasure Heart",
+     "parent": "influencer Heart",
+     "span": "DIAG-a3cdd21a8d396a:pleasure Heart"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.265,
+     "node": "AEO-1",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:AEO-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.267,
+     "node": "CATCH-1",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:CATCH-1"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.27,
+     "node": "Nia Meadow",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:Nia Meadow"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.272,
+     "node": "VANTA",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:VANTA"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.275,
+     "node": "social natives",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:social natives"
+    },
+    {
+     "amplitude": 0.5514,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.278,
+     "node": "social ship",
+     "parent": "social Heart",
+     "span": "DIAG-a3cdd21a8d396a:social ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.282,
+     "node": "FORGE-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:FORGE-1"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.285,
+     "node": "Nia Compass",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:Nia Compass"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.287,
+     "node": "ORACLE-X",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:ORACLE-X"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.29,
+     "node": "SMITH-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:SMITH-1"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "patternry",
+     "hop": 4,
+     "layer": "heart",
+     "localMs": 0.293,
+     "node": "patternry Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:patternry Heart"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "proving",
+     "hop": 4,
+     "layer": "heart",
+     "localMs": 0.302,
+     "node": "proving Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:proving Heart"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.308,
+     "node": "rnd natives",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:rnd natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "rnd",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.311,
+     "node": "rnd ship",
+     "parent": "rnd Heart",
+     "span": "DIAG-a3cdd21a8d396a:rnd ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "almanac",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.315,
+     "node": "AUGER-1",
+     "parent": "almanac Heart",
+     "span": "DIAG-a3cdd21a8d396a:AUGER-1"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "almanac",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.318,
+     "node": "Ivo Route",
+     "parent": "almanac Heart",
+     "span": "DIAG-a3cdd21a8d396a:Ivo Route"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "almanac",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.321,
+     "node": "almanac natives",
+     "parent": "almanac Heart",
+     "span": "DIAG-a3cdd21a8d396a:almanac natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "almanac",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.323,
+     "node": "almanac ship",
+     "parent": "almanac Heart",
+     "span": "DIAG-a3cdd21a8d396a:almanac ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "hollow",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.327,
+     "node": "Ilsa Route",
+     "parent": "hollow Heart",
+     "span": "DIAG-a3cdd21a8d396a:Ilsa Route"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "hollow",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.33,
+     "node": "hollow natives",
+     "parent": "hollow Heart",
+     "span": "DIAG-a3cdd21a8d396a:hollow natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "hollow",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.332,
+     "node": "hollow ship",
+     "parent": "hollow Heart",
+     "span": "DIAG-a3cdd21a8d396a:hollow ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "farreach",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.335,
+     "node": "farreach ship",
+     "parent": "ebook ship",
+     "span": "DIAG-a3cdd21a8d396a:farreach ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "farreach",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.339,
+     "node": "Cleo Archive",
+     "parent": "farreach Heart",
+     "span": "DIAG-a3cdd21a8d396a:Cleo Archive"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "farreach",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.342,
+     "node": "farreach natives",
+     "parent": "farreach Heart",
+     "span": "DIAG-a3cdd21a8d396a:farreach natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "market",
+     "hop": 4,
+     "layer": "heart",
+     "localMs": 0.346,
+     "node": "market Heart",
+     "parent": "farreach Heart",
+     "span": "DIAG-a3cdd21a8d396a:market Heart"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.361,
+     "node": "CIPHER-X",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:CIPHER-X"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.364,
+     "node": "DEAL-1",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:DEAL-1"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.367,
+     "node": "MIDAS",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:MIDAS"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.37,
+     "node": "NOVA-7",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:NOVA-7"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.372,
+     "node": "ROUTE-1",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:ROUTE-1"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.375,
+     "node": "ROUTE-2",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:ROUTE-2"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.378,
+     "node": "Rook Willow",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:Rook Willow"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.381,
+     "node": "m2m natives",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:m2m natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "m2m",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.384,
+     "node": "m2m ship",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:m2m ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "printforge",
+     "hop": 4,
+     "layer": "heart",
+     "localMs": 0.388,
+     "node": "printforge Heart",
+     "parent": "m2m Heart",
+     "span": "DIAG-a3cdd21a8d396a:printforge Heart"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "veil",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.395,
+     "node": "Fenn Route",
+     "parent": "veil Heart",
+     "span": "DIAG-a3cdd21a8d396a:Fenn Route"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "veil",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.398,
+     "node": "veil natives",
+     "parent": "veil Heart",
+     "span": "DIAG-a3cdd21a8d396a:veil natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "veil",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.402,
+     "node": "veil ship",
+     "parent": "veil Heart",
+     "span": "DIAG-a3cdd21a8d396a:veil ship"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "pleasure",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.405,
+     "node": "AURA",
+     "parent": "pleasure Heart",
+     "span": "DIAG-a3cdd21a8d396a:AURA"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "pleasure",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.408,
+     "node": "Pema Archive",
+     "parent": "pleasure Heart",
+     "span": "DIAG-a3cdd21a8d396a:Pema Archive"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "pleasure",
+     "hop": 4,
+     "layer": "natives",
+     "localMs": 0.41,
+     "node": "pleasure natives",
+     "parent": "pleasure Heart",
+     "span": "DIAG-a3cdd21a8d396a:pleasure natives"
+    },
+    {
+     "amplitude": 0.4521,
+     "cluster": "pleasure",
+     "hop": 4,
+     "layer": "ship",
+     "localMs": 0.413,
+     "node": "pleasure ship",
+     "parent": "pleasure Heart",
+     "span": "DIAG-a3cdd21a8d396a:pleasure ship"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "patternry",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.418,
+     "node": "Bran Garden",
+     "parent": "patternry Heart",
+     "span": "DIAG-a3cdd21a8d396a:Bran Garden"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "patternry",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.421,
+     "node": "SEAM-1",
+     "parent": "patternry Heart",
+     "span": "DIAG-a3cdd21a8d396a:SEAM-1"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "patternry",
+     "hop": 5,
+     "layer": "natives",
+     "localMs": 0.424,
+     "node": "patternry natives",
+     "parent": "patternry Heart",
+     "span": "DIAG-a3cdd21a8d396a:patternry natives"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "patternry",
+     "hop": 5,
+     "layer": "ship",
+     "localMs": 0.427,
+     "node": "patternry ship",
+     "parent": "patternry Heart",
+     "span": "DIAG-a3cdd21a8d396a:patternry ship"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "proving",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.43,
+     "node": "STAGE-1",
+     "parent": "proving Heart",
+     "span": "DIAG-a3cdd21a8d396a:STAGE-1"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "proving",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.433,
+     "node": "Tamsin Ledger",
+     "parent": "proving Heart",
+     "span": "DIAG-a3cdd21a8d396a:Tamsin Ledger"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "proving",
+     "hop": 5,
+     "layer": "natives",
+     "localMs": 0.436,
+     "node": "proving natives",
+     "parent": "proving Heart",
+     "span": "DIAG-a3cdd21a8d396a:proving natives"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "proving",
+     "hop": 5,
+     "layer": "ship",
+     "localMs": 0.439,
+     "node": "proving ship",
+     "parent": "proving Heart",
+     "span": "DIAG-a3cdd21a8d396a:proving ship"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.442,
+     "node": "Juno Cargo",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:Juno Cargo"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.446,
+     "node": "Kito Forge",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:Kito Forge"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.449,
+     "node": "LEDGER",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:LEDGER"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.451,
+     "node": "LEDGER-2",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:LEDGER-2"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.455,
+     "node": "LEDGER-3",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:LEDGER-3"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.458,
+     "node": "PACK-1",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:PACK-1"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.461,
+     "node": "PACK-2",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:PACK-2"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.465,
+     "node": "RADAR-1",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:RADAR-1"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "natives",
+     "localMs": 0.468,
+     "node": "market natives",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:market natives"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "market",
+     "hop": 5,
+     "layer": "ship",
+     "localMs": 0.471,
+     "node": "market ship",
+     "parent": "market Heart",
+     "span": "DIAG-a3cdd21a8d396a:market ship"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "printforge",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.474,
+     "node": "Bran Ledger",
+     "parent": "printforge Heart",
+     "span": "DIAG-a3cdd21a8d396a:Bran Ledger"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "printforge",
+     "hop": 5,
+     "layer": "agent",
+     "localMs": 0.478,
+     "node": "LAYER-1",
+     "parent": "printforge Heart",
+     "span": "DIAG-a3cdd21a8d396a:LAYER-1"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "printforge",
+     "hop": 5,
+     "layer": "natives",
+     "localMs": 0.481,
+     "node": "printforge natives",
+     "parent": "printforge Heart",
+     "span": "DIAG-a3cdd21a8d396a:printforge natives"
+    },
+    {
+     "amplitude": 0.3707,
+     "cluster": "printforge",
+     "hop": 5,
+     "layer": "ship",
+     "localMs": 0.484,
+     "node": "printforge ship",
+     "parent": "printforge Heart",
+     "span": "DIAG-a3cdd21a8d396a:printforge ship"
+    }
+   ],
+   "speak": "Pulse diagnostic. ATLAS, hq size. Reached 106 nodes, 17 clusters, farthest 5 hops. Stopped: sealed, no node 1. Came back 6, did not come back 0. Bottleneck command Heart. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "system.heartbeat",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 2,
+    "busiestRelay": "command Heart",
+    "lane": [
+     "market Heart",
+     "Kito Forge"
+    ],
+    "node": "market ship",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 14
+   },
+   "cameBack": 1,
+   "caps": {
+    "amplitude": 0.8,
+    "reachCap": 80,
+    "scope": "planet and connecting layers",
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "ebook",
+    "farreach",
+    "hollow",
+    "influencer",
+    "m2m",
+    "market",
+    "patternry",
+    "pleasure",
+    "printforge",
+    "proving",
+    "rnd",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "Juno Cargo"
+   ],
+   "farthestHop": 4,
+   "frequency": {
+    "color": "gold",
+    "domain": "assay",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "3caf456af91559a08cf22c42b62dd8278d180b28350dc54b1c398530090410c6",
+   "label": "planet diagnostic",
+   "localMs": 0.417,
+   "ok": true,
+   "origin": "assay Heart",
+   "pulse_id": "DIAG-2acf6e9fd614dc",
+   "reached": 80,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "Juno Cargo",
+     "hopsBack": 4,
+     "path": [
+      "Juno Cargo",
+      "market Heart",
+      "farreach Heart",
+      "almanac Heart",
+      "assay Heart"
+     ],
+     "why": null
+    }
+   ],
+   "size": "heart",
+   "spans": [
+    {
+     "amplitude": 0.8,
+     "cluster": "assay",
+     "hop": 0,
+     "layer": "heart",
+     "localMs": 0.013,
+     "node": "assay Heart",
+     "parent": null,
+     "span": "DIAG-2acf6e9fd614dc:assay Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.034,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:Aya Archive"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.037,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:Mira Summit"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.039,
+     "node": "SEAL-1",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:SEAL-1"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "agencies",
+     "hop": 1,
+     "layer": "agency",
+     "localMs": 0.041,
+     "node": "VERA Threshold",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:VERA Threshold"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "almanac",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.045,
+     "node": "almanac Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:almanac Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "natives",
+     "localMs": 0.053,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:assay natives"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "ship",
+     "localMs": 0.055,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:assay ship"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "command",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.059,
+     "node": "command Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:command Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "hollow",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.074,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:hollow Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "rnd",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.08,
+     "node": "rnd Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-2acf6e9fd614dc:rnd Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "agencies",
+     "hop": 2,
+     "layer": "agency",
+     "localMs": 0.089,
+     "node": "MARLO Outway",
+     "parent": "VERA Threshold",
+     "span": "DIAG-2acf6e9fd614dc:MARLO Outway"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.092,
+     "node": "AUGER-1",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:AUGER-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.094,
+     "node": "Ivo Route",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:Ivo Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.096,
+     "node": "almanac natives",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:almanac natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.099,
+     "node": "almanac ship",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:almanac ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "farreach",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.102,
+     "node": "farreach Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:farreach Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "proving",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.108,
+     "node": "proving Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:proving Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "veil",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.114,
+     "node": "veil Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-2acf6e9fd614dc:veil Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.119,
+     "node": "command ship",
+     "parent": "assay ship",
+     "span": "DIAG-2acf6e9fd614dc:command ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.122,
+     "node": "ATLAS",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:ATLAS"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.125,
+     "node": "Echo",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:Echo"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.127,
+     "node": "GUARD-1",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:GUARD-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.13,
+     "node": "Iceman",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:Iceman"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.133,
+     "node": "KEY-1",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:KEY-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.135,
+     "node": "KEY-2",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:KEY-2"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.137,
+     "node": "SHIP-1",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:SHIP-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.14,
+     "node": "SHIP-2",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:SHIP-2"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.142,
+     "node": "Sable Route",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:Sable Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.144,
+     "node": "Tova Meridian",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:Tova Meridian"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.147,
+     "node": "command natives",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:command natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "ebook",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.149,
+     "node": "ebook Heart",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:ebook Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "influencer",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.156,
+     "node": "influencer Heart",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:influencer Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.164,
+     "node": "social Heart",
+     "parent": "command Heart",
+     "span": "DIAG-2acf6e9fd614dc:social Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.171,
+     "node": "Ilsa Route",
+     "parent": "hollow Heart",
+     "span": "DIAG-2acf6e9fd614dc:Ilsa Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.174,
+     "node": "hollow natives",
+     "parent": "hollow Heart",
+     "span": "DIAG-2acf6e9fd614dc:hollow natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.177,
+     "node": "hollow ship",
+     "parent": "hollow Heart",
+     "span": "DIAG-2acf6e9fd614dc:hollow ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "patternry",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.18,
+     "node": "patternry Heart",
+     "parent": "hollow Heart",
+     "span": "DIAG-2acf6e9fd614dc:patternry Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.186,
+     "node": "FORGE-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:FORGE-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.188,
+     "node": "Nia Compass",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:Nia Compass"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.191,
+     "node": "ORACLE-X",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:ORACLE-X"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.193,
+     "node": "SMITH-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:SMITH-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.195,
+     "node": "rnd natives",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:rnd natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.198,
+     "node": "rnd ship",
+     "parent": "rnd Heart",
+     "span": "DIAG-2acf6e9fd614dc:rnd ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.202,
+     "node": "veil ship",
+     "parent": "almanac ship",
+     "span": "DIAG-2acf6e9fd614dc:veil ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.205,
+     "node": "Cleo Archive",
+     "parent": "farreach Heart",
+     "span": "DIAG-2acf6e9fd614dc:Cleo Archive"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.208,
+     "node": "farreach natives",
+     "parent": "farreach Heart",
+     "span": "DIAG-2acf6e9fd614dc:farreach natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.211,
+     "node": "farreach ship",
+     "parent": "farreach Heart",
+     "span": "DIAG-2acf6e9fd614dc:farreach ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "market",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.214,
+     "node": "market Heart",
+     "parent": "farreach Heart",
+     "span": "DIAG-2acf6e9fd614dc:market Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.225,
+     "node": "STAGE-1",
+     "parent": "proving Heart",
+     "span": "DIAG-2acf6e9fd614dc:STAGE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.228,
+     "node": "Tamsin Ledger",
+     "parent": "proving Heart",
+     "span": "DIAG-2acf6e9fd614dc:Tamsin Ledger"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "printforge",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.231,
+     "node": "printforge Heart",
+     "parent": "proving Heart",
+     "span": "DIAG-2acf6e9fd614dc:printforge Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.237,
+     "node": "proving natives",
+     "parent": "proving Heart",
+     "span": "DIAG-2acf6e9fd614dc:proving natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.24,
+     "node": "proving ship",
+     "parent": "proving Heart",
+     "span": "DIAG-2acf6e9fd614dc:proving ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.244,
+     "node": "Fenn Route",
+     "parent": "veil Heart",
+     "span": "DIAG-2acf6e9fd614dc:Fenn Route"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.246,
+     "node": "veil natives",
+     "parent": "veil Heart",
+     "span": "DIAG-2acf6e9fd614dc:veil natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.249,
+     "node": "ebook ship",
+     "parent": "command ship",
+     "span": "DIAG-2acf6e9fd614dc:ebook ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.253,
+     "node": "Gaia Tide",
+     "parent": "ebook Heart",
+     "span": "DIAG-2acf6e9fd614dc:Gaia Tide"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.255,
+     "node": "QUILL",
+     "parent": "ebook Heart",
+     "span": "DIAG-2acf6e9fd614dc:QUILL"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.258,
+     "node": "SCRIBE-1",
+     "parent": "ebook Heart",
+     "span": "DIAG-2acf6e9fd614dc:SCRIBE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.261,
+     "node": "ebook natives",
+     "parent": "ebook Heart",
+     "span": "DIAG-2acf6e9fd614dc:ebook natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "m2m",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.264,
+     "node": "m2m Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-2acf6e9fd614dc:m2m Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.273,
+     "node": "BEAT-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:BEAT-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.276,
+     "node": "Hollis Hollow",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:Hollis Hollow"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.279,
+     "node": "MUSE-9",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:MUSE-9"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.282,
+     "node": "WEAVE-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:WEAVE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.284,
+     "node": "influencer natives",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:influencer natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.287,
+     "node": "influencer ship",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:influencer ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.291,
+     "node": "pleasure Heart",
+     "parent": "influencer Heart",
+     "span": "DIAG-2acf6e9fd614dc:pleasure Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.297,
+     "node": "AEO-1",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:AEO-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.3,
+     "node": "CATCH-1",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:CATCH-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.303,
+     "node": "Nia Meadow",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:Nia Meadow"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.306,
+     "node": "VANTA",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:VANTA"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.309,
+     "node": "social natives",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:social natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.312,
+     "node": "social ship",
+     "parent": "social Heart",
+     "span": "DIAG-2acf6e9fd614dc:social ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.315,
+     "node": "Bran Garden",
+     "parent": "patternry Heart",
+     "span": "DIAG-2acf6e9fd614dc:Bran Garden"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.319,
+     "node": "SEAM-1",
+     "parent": "patternry Heart",
+     "span": "DIAG-2acf6e9fd614dc:SEAM-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.322,
+     "node": "patternry natives",
+     "parent": "patternry Heart",
+     "span": "DIAG-2acf6e9fd614dc:patternry natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.325,
+     "node": "patternry ship",
+     "parent": "patternry Heart",
+     "span": "DIAG-2acf6e9fd614dc:patternry ship"
+    },
+    {
+     "amplitude": 0.3617,
+     "cluster": "market",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.331,
+     "node": "Juno Cargo",
+     "parent": "market Heart",
+     "span": "DIAG-2acf6e9fd614dc:Juno Cargo"
+    }
+   ],
+   "speak": "Pulse diagnostic. assay Heart, heart size. Reached 80 nodes, 17 clusters, farthest 4 hops. Stopped: reach cap 30, sealed, no node 1. Came back 1, did not come back 0. Bottleneck market ship. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "Kito Forge",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER-2",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER-3",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "PACK-1",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "PACK-2",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "RADAR-1",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market natives",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market ship",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Bran Ledger",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LAYER-1",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge natives",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge ship",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge ship",
+     "from": "proving ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "CIPHER-X",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "DEAL-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "MIDAS",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "NOVA-7",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-2",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Rook Willow",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m natives",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m ship",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m ship",
+     "from": "influencer ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "AURA",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Pema Archive",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure natives",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "reach cap": 30,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 2,
+    "busiestRelay": "command Heart",
+    "lane": [
+     "command Heart",
+     "influencer Heart"
+    ],
+    "node": "influencer Heart",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 12
+   },
+   "cameBack": 6,
+   "caps": {
+    "amplitude": 0.45,
+    "reachCap": 32,
+    "scope": "own cluster and next layer",
+    "ttl": 3
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "ebook",
+    "farreach",
+    "hollow",
+    "proving",
+    "rnd",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "ATLAS",
+    "AUGER-1",
+    "Echo",
+    "GUARD-1",
+    "Iceman",
+    "Ivo Route",
+    "KEY-1",
+    "KEY-2",
+    "MARLO Outway",
+    "SHIP-1",
+    "SHIP-2",
+    "Sable Route",
+    "Tova Meridian",
+    "almanac natives",
+    "almanac ship",
+    "command natives",
+    "command ship",
+    "ebook Heart",
+    "farreach Heart",
+    "proving Heart",
+    "veil Heart"
+   ],
+   "farthestHop": 3,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "assay",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "f48e395e9e6f60ac45daad2b947db65e0cced50e8971d4c94153acc8f7c14003",
+   "label": "agent diagnostic",
+   "localMs": 0.194,
+   "ok": true,
+   "origin": "SEAL-1",
+   "pulse_id": "DIAG-dcf7ff8b8986e7",
+   "reached": 32,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "ATLAS",
+     "hopsBack": 3,
+     "path": [
+      "ATLAS",
+      "command Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "AUGER-1",
+     "hopsBack": 3,
+     "path": [
+      "AUGER-1",
+      "almanac Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Echo",
+     "hopsBack": 3,
+     "path": [
+      "Echo",
+      "command Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "GUARD-1",
+     "hopsBack": 3,
+     "path": [
+      "GUARD-1",
+      "command Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Iceman",
+     "hopsBack": 3,
+     "path": [
+      "Iceman",
+      "command Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Ivo Route",
+     "hopsBack": 3,
+     "path": [
+      "Ivo Route",
+      "almanac Heart",
+      "assay Heart",
+      "SEAL-1"
+     ],
+     "why": null
+    }
+   ],
+   "size": "agent",
+   "spans": [
+    {
+     "amplitude": 0.45,
+     "cluster": "assay",
+     "hop": 0,
+     "layer": "agent",
+     "localMs": 0.01,
+     "node": "SEAL-1",
+     "parent": null,
+     "span": "DIAG-dcf7ff8b8986e7:SEAL-1"
+    },
+    {
+     "amplitude": 0.369,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.016,
+     "node": "assay Heart",
+     "parent": "SEAL-1",
+     "span": "DIAG-dcf7ff8b8986e7:assay Heart"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.027,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Aya Archive"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.029,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Mira Summit"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "agencies",
+     "hop": 2,
+     "layer": "agency",
+     "localMs": 0.032,
+     "node": "VERA Threshold",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:VERA Threshold"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.035,
+     "node": "almanac Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:almanac Heart"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.042,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:assay natives"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.044,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:assay ship"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.048,
+     "node": "command Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:command Heart"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.061,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:hollow Heart"
+    },
+    {
+     "amplitude": 0.3026,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.067,
+     "node": "rnd Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-dcf7ff8b8986e7:rnd Heart"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "agencies",
+     "hop": 3,
+     "layer": "agency",
+     "localMs": 0.074,
+     "node": "MARLO Outway",
+     "parent": "VERA Threshold",
+     "span": "DIAG-dcf7ff8b8986e7:MARLO Outway"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.077,
+     "node": "AUGER-1",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:AUGER-1"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.079,
+     "node": "Ivo Route",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Ivo Route"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.081,
+     "node": "almanac natives",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:almanac natives"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.083,
+     "node": "almanac ship",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:almanac ship"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.085,
+     "node": "farreach Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:farreach Heart"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.087,
+     "node": "proving Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:proving Heart"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.089,
+     "node": "veil Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-dcf7ff8b8986e7:veil Heart"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.091,
+     "node": "command ship",
+     "parent": "assay ship",
+     "span": "DIAG-dcf7ff8b8986e7:command ship"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.092,
+     "node": "ATLAS",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:ATLAS"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.094,
+     "node": "Echo",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Echo"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.096,
+     "node": "GUARD-1",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:GUARD-1"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.099,
+     "node": "Iceman",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Iceman"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.101,
+     "node": "KEY-1",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:KEY-1"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.104,
+     "node": "KEY-2",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:KEY-2"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.106,
+     "node": "SHIP-1",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:SHIP-1"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.108,
+     "node": "SHIP-2",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:SHIP-2"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.11,
+     "node": "Sable Route",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Sable Route"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.112,
+     "node": "Tova Meridian",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:Tova Meridian"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.114,
+     "node": "command natives",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:command natives"
+    },
+    {
+     "amplitude": 0.2481,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.116,
+     "node": "ebook Heart",
+     "parent": "command Heart",
+     "span": "DIAG-dcf7ff8b8986e7:ebook Heart"
+    }
+   ],
+   "speak": "Pulse diagnostic. SEAL-1, agent size. Reached 32 nodes, 10 clusters, farthest 3 hops. Stopped: TTL spent 21, reach cap 15, sealed, no node 1. Came back 6, did not come back 0. Bottleneck influencer Heart. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "influencer Heart",
+     "from": "command Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "social Heart",
+     "from": "command Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Ilsa Route",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "hollow natives",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "hollow ship",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "influencer Heart",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "patternry Heart",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "FORGE-1",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Nia Compass",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ORACLE-X",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "SMITH-1",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "patternry Heart",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "rnd natives",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "rnd ship",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "social Heart",
+     "from": "rnd Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "MARLO Outway",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "AUGER-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Ivo Route",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "almanac natives",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "almanac ship",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "farreach Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "proving Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "veil Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "command ship",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "ATLAS",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Echo",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "GUARD-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Iceman",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "KEY-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "KEY-2",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "SHIP-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "SHIP-2",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Sable Route",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Tova Meridian",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "command natives",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "ebook Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "TTL spent": 21,
+    "reach cap": 15,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 0,
+    "busiestRelay": "veil Heart",
+    "lane": null,
+    "node": "veil Heart",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 5
+   },
+   "cameBack": 6,
+   "caps": {
+    "amplitude": 0.35,
+    "reachCap": 20,
+    "scope": "home cluster and touching lanes",
+    "ttl": 2
+   },
+   "checker": "Echo",
+   "clusters": [
+    "almanac",
+    "ebook",
+    "printforge",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "Fenn Route",
+    "almanac Heart",
+    "almanac ship",
+    "ebook Heart",
+    "printforge Heart",
+    "social Heart",
+    "social ship"
+   ],
+   "farthestHop": 2,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "veil",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "e9e50272cc4589dddd6e184a6925441694deef2258ec38b6971db1718d411475",
+   "label": "natives diagnostic",
+   "localMs": 0.074,
+   "ok": true,
+   "origin": "veil natives",
+   "pulse_id": "DIAG-e3fa2364543e12",
+   "reached": 10,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "Fenn Route",
+     "hopsBack": 2,
+     "path": [
+      "Fenn Route",
+      "veil Heart",
+      "veil natives"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "almanac Heart",
+     "hopsBack": 2,
+     "path": [
+      "almanac Heart",
+      "veil Heart",
+      "veil natives"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "almanac ship",
+     "hopsBack": 2,
+     "path": [
+      "almanac ship",
+      "veil ship",
+      "veil natives"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "ebook Heart",
+     "hopsBack": 2,
+     "path": [
+      "ebook Heart",
+      "veil Heart",
+      "veil natives"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "printforge Heart",
+     "hopsBack": 2,
+     "path": [
+      "printforge Heart",
+      "veil Heart",
+      "veil natives"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "social Heart",
+     "hopsBack": 2,
+     "path": [
+      "social Heart",
+      "veil Heart",
+      "veil natives"
+     ],
+     "why": null
+    }
+   ],
+   "size": "natives",
+   "spans": [
+    {
+     "amplitude": 0.35,
+     "cluster": "veil",
+     "hop": 0,
+     "layer": "natives",
+     "localMs": 0.008,
+     "node": "veil natives",
+     "parent": null,
+     "span": "DIAG-e3fa2364543e12:veil natives"
+    },
+    {
+     "amplitude": 0.287,
+     "cluster": "veil",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.014,
+     "node": "veil Heart",
+     "parent": "veil natives",
+     "span": "DIAG-e3fa2364543e12:veil Heart"
+    },
+    {
+     "amplitude": 0.287,
+     "cluster": "veil",
+     "hop": 1,
+     "layer": "ship",
+     "localMs": 0.021,
+     "node": "veil ship",
+     "parent": "veil natives",
+     "span": "DIAG-e3fa2364543e12:veil ship"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "veil",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.025,
+     "node": "Fenn Route",
+     "parent": "veil Heart",
+     "span": "DIAG-e3fa2364543e12:Fenn Route"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.027,
+     "node": "almanac Heart",
+     "parent": "veil Heart",
+     "span": "DIAG-e3fa2364543e12:almanac Heart"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "ebook",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.029,
+     "node": "ebook Heart",
+     "parent": "veil Heart",
+     "span": "DIAG-e3fa2364543e12:ebook Heart"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "printforge",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.031,
+     "node": "printforge Heart",
+     "parent": "veil Heart",
+     "span": "DIAG-e3fa2364543e12:printforge Heart"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.033,
+     "node": "social Heart",
+     "parent": "veil Heart",
+     "span": "DIAG-e3fa2364543e12:social Heart"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.035,
+     "node": "almanac ship",
+     "parent": "veil ship",
+     "span": "DIAG-e3fa2364543e12:almanac ship"
+    },
+    {
+     "amplitude": 0.2353,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.037,
+     "node": "social ship",
+     "parent": "veil ship",
+     "span": "DIAG-e3fa2364543e12:social ship"
+    }
+   ],
+   "speak": "Pulse diagnostic. veil natives, natives size. Reached 10 nodes, 5 clusters, farthest 2 hops. Stopped: TTL spent 7, sealed, no node 1. Came back 6, did not come back 0. Bottleneck veil Heart. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "Fenn Route",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "almanac Heart",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "ebook Heart",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "printforge Heart",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "social Heart",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "almanac ship",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "social ship",
+     "hop": 2,
+     "why": "TTL spent"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "TTL spent": 7,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 2,
+    "busiestRelay": "command Heart",
+    "lane": [
+     "proving Heart",
+     "proving natives"
+    ],
+    "node": "proving ship",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 15
+   },
+   "cameBack": 6,
+   "caps": {
+    "amplitude": 0.7,
+    "reachCap": 64,
+    "scope": "agency lanes and neighbors",
+    "ttl": 4
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "ebook",
+    "farreach",
+    "hollow",
+    "influencer",
+    "m2m",
+    "market",
+    "patternry",
+    "pleasure",
+    "printforge",
+    "proving",
+    "rnd",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "AEO-1",
+    "Aya Archive",
+    "BEAT-1",
+    "Bran Garden",
+    "CATCH-1",
+    "Gaia Tide",
+    "Hollis Hollow",
+    "MUSE-9",
+    "Mira Summit",
+    "Nia Meadow",
+    "QUILL",
+    "SCRIBE-1",
+    "SEAL-1",
+    "SEAM-1",
+    "STAGE-1",
+    "Tamsin Ledger",
+    "VANTA",
+    "WEAVE-1",
+    "almanac Heart",
+    "assay natives",
+    "assay ship",
+    "ebook natives",
+    "ebook ship",
+    "farreach Heart",
+    "hollow Heart",
+    "influencer natives",
+    "influencer ship",
+    "m2m Heart",
+    "market Heart",
+    "patternry natives",
+    "patternry ship",
+    "pleasure Heart",
+    "printforge Heart",
+    "social natives",
+    "social ship",
+    "veil Heart"
+   ],
+   "farthestHop": 3,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "command",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "052d8016295fa5b73eead1ddffa2555a6aceb182f06de34cac6eda6ef8480cbd",
+   "label": "agency diagnostic",
+   "localMs": 0.348,
+   "ok": true,
+   "origin": "MARLO Outway",
+   "pulse_id": "DIAG-122e4ffaa74566",
+   "reached": 64,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "AEO-1",
+     "hopsBack": 3,
+     "path": [
+      "AEO-1",
+      "social Heart",
+      "command Heart",
+      "MARLO Outway"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Aya Archive",
+     "hopsBack": 3,
+     "path": [
+      "Aya Archive",
+      "assay Heart",
+      "VERA Threshold",
+      "MARLO Outway"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "BEAT-1",
+     "hopsBack": 3,
+     "path": [
+      "BEAT-1",
+      "influencer Heart",
+      "command Heart",
+      "MARLO Outway"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Bran Garden",
+     "hopsBack": 3,
+     "path": [
+      "Bran Garden",
+      "patternry Heart",
+      "rnd Heart",
+      "MARLO Outway"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "CATCH-1",
+     "hopsBack": 3,
+     "path": [
+      "CATCH-1",
+      "social Heart",
+      "command Heart",
+      "MARLO Outway"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Gaia Tide",
+     "hopsBack": 3,
+     "path": [
+      "Gaia Tide",
+      "ebook Heart",
+      "command Heart",
+      "MARLO Outway"
+     ],
+     "why": null
+    }
+   ],
+   "size": "agency",
+   "spans": [
+    {
+     "amplitude": 0.7,
+     "cluster": "agencies",
+     "hop": 0,
+     "layer": "agency",
+     "localMs": 0.008,
+     "node": "MARLO Outway",
+     "parent": null,
+     "span": "DIAG-122e4ffaa74566:MARLO Outway"
+    },
+    {
+     "amplitude": 0.574,
+     "cluster": "agencies",
+     "hop": 1,
+     "layer": "agency",
+     "localMs": 0.014,
+     "node": "VERA Threshold",
+     "parent": "MARLO Outway",
+     "span": "DIAG-122e4ffaa74566:VERA Threshold"
+    },
+    {
+     "amplitude": 0.574,
+     "cluster": "command",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.018,
+     "node": "command Heart",
+     "parent": "MARLO Outway",
+     "span": "DIAG-122e4ffaa74566:command Heart"
+    },
+    {
+     "amplitude": 0.574,
+     "cluster": "rnd",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.031,
+     "node": "rnd Heart",
+     "parent": "MARLO Outway",
+     "span": "DIAG-122e4ffaa74566:rnd Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.039,
+     "node": "assay Heart",
+     "parent": "VERA Threshold",
+     "span": "DIAG-122e4ffaa74566:assay Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.047,
+     "node": "ATLAS",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:ATLAS"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.049,
+     "node": "Echo",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:Echo"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.051,
+     "node": "GUARD-1",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:GUARD-1"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.054,
+     "node": "Iceman",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:Iceman"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.057,
+     "node": "KEY-1",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:KEY-1"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.059,
+     "node": "KEY-2",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:KEY-2"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.061,
+     "node": "SHIP-1",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:SHIP-1"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.063,
+     "node": "SHIP-2",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:SHIP-2"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.065,
+     "node": "Sable Route",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:Sable Route"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.067,
+     "node": "Tova Meridian",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:Tova Meridian"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.069,
+     "node": "command natives",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:command natives"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.072,
+     "node": "command ship",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:command ship"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "ebook",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.075,
+     "node": "ebook Heart",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:ebook Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "influencer",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.084,
+     "node": "influencer Heart",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:influencer Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.092,
+     "node": "social Heart",
+     "parent": "command Heart",
+     "span": "DIAG-122e4ffaa74566:social Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.099,
+     "node": "FORGE-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:FORGE-1"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.101,
+     "node": "Nia Compass",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:Nia Compass"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.103,
+     "node": "ORACLE-X",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:ORACLE-X"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.106,
+     "node": "SMITH-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:SMITH-1"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "patternry",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.108,
+     "node": "patternry Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:patternry Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "proving",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.114,
+     "node": "proving Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:proving Heart"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.12,
+     "node": "rnd natives",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:rnd natives"
+    },
+    {
+     "amplitude": 0.4707,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.123,
+     "node": "rnd ship",
+     "parent": "rnd Heart",
+     "span": "DIAG-122e4ffaa74566:rnd ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.128,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:Aya Archive"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.13,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:Mira Summit"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.132,
+     "node": "SEAL-1",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:SEAL-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.135,
+     "node": "almanac Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:almanac Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.141,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:assay natives"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.143,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:assay ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "hollow",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.147,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-122e4ffaa74566:hollow Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.151,
+     "node": "ebook ship",
+     "parent": "command ship",
+     "span": "DIAG-122e4ffaa74566:ebook ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.155,
+     "node": "Gaia Tide",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:Gaia Tide"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.157,
+     "node": "QUILL",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:QUILL"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.16,
+     "node": "SCRIBE-1",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:SCRIBE-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.162,
+     "node": "ebook natives",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:ebook natives"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.165,
+     "node": "farreach Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:farreach Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "m2m",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.17,
+     "node": "m2m Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:m2m Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.179,
+     "node": "veil Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-122e4ffaa74566:veil Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.184,
+     "node": "BEAT-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:BEAT-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.187,
+     "node": "Hollis Hollow",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:Hollis Hollow"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.189,
+     "node": "MUSE-9",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:MUSE-9"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.192,
+     "node": "WEAVE-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:WEAVE-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.194,
+     "node": "influencer natives",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:influencer natives"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.197,
+     "node": "influencer ship",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:influencer ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.201,
+     "node": "pleasure Heart",
+     "parent": "influencer Heart",
+     "span": "DIAG-122e4ffaa74566:pleasure Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.207,
+     "node": "AEO-1",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:AEO-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.219,
+     "node": "CATCH-1",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:CATCH-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.222,
+     "node": "Nia Meadow",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:Nia Meadow"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.225,
+     "node": "VANTA",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:VANTA"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.227,
+     "node": "social natives",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:social natives"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.23,
+     "node": "social ship",
+     "parent": "social Heart",
+     "span": "DIAG-122e4ffaa74566:social ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.235,
+     "node": "Bran Garden",
+     "parent": "patternry Heart",
+     "span": "DIAG-122e4ffaa74566:Bran Garden"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.237,
+     "node": "SEAM-1",
+     "parent": "patternry Heart",
+     "span": "DIAG-122e4ffaa74566:SEAM-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "market",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.24,
+     "node": "market Heart",
+     "parent": "patternry Heart",
+     "span": "DIAG-122e4ffaa74566:market Heart"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.249,
+     "node": "patternry natives",
+     "parent": "patternry Heart",
+     "span": "DIAG-122e4ffaa74566:patternry natives"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.252,
+     "node": "patternry ship",
+     "parent": "patternry Heart",
+     "span": "DIAG-122e4ffaa74566:patternry ship"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.257,
+     "node": "STAGE-1",
+     "parent": "proving Heart",
+     "span": "DIAG-122e4ffaa74566:STAGE-1"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.259,
+     "node": "Tamsin Ledger",
+     "parent": "proving Heart",
+     "span": "DIAG-122e4ffaa74566:Tamsin Ledger"
+    },
+    {
+     "amplitude": 0.386,
+     "cluster": "printforge",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.262,
+     "node": "printforge Heart",
+     "parent": "proving Heart",
+     "span": "DIAG-122e4ffaa74566:printforge Heart"
+    }
+   ],
+   "speak": "Pulse diagnostic. MARLO Outway, agency size. Reached 64 nodes, 17 clusters, farthest 3 hops. Stopped: reach cap 50, sealed, no node 1. Came back 6, did not come back 0. Bottleneck proving ship. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "proving natives",
+     "from": "proving Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "proving ship",
+     "from": "proving Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "proving ship",
+     "from": "rnd ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "AUGER-1",
+     "from": "almanac Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Ivo Route",
+     "from": "almanac Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "almanac natives",
+     "from": "almanac Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "almanac ship",
+     "from": "almanac Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "almanac ship",
+     "from": "assay ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "Ilsa Route",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "hollow natives",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "hollow ship",
+     "from": "hollow Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "farreach ship",
+     "from": "ebook ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "Cleo Archive",
+     "from": "farreach Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "farreach natives",
+     "from": "farreach Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "farreach ship",
+     "from": "farreach Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "CIPHER-X",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "DEAL-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "MIDAS",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "NOVA-7",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-2",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Rook Willow",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m natives",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m ship",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Fenn Route",
+     "from": "veil Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil natives",
+     "from": "veil Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil ship",
+     "from": "veil Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "hollow ship",
+     "from": "influencer ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m ship",
+     "from": "influencer ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "AURA",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Pema Archive",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure natives",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil ship",
+     "from": "social ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "Juno Cargo",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Kito Forge",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER-2",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LEDGER-3",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "PACK-1",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "PACK-2",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "RADAR-1",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market natives",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market ship",
+     "from": "market Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "Bran Ledger",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "LAYER-1",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge natives",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge ship",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "reach cap": 50,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 2,
+    "busiestRelay": "rnd Heart",
+    "lane": [
+     "social Heart",
+     "Nia Meadow"
+    ],
+    "node": "veil Heart",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 8
+   },
+   "cameBack": 6,
+   "caps": {
+    "amplitude": 0.55,
+    "reachCap": 40,
+    "scope": "route and nearby clusters",
+    "ttl": 3
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "hollow",
+    "market",
+    "patternry",
+    "pleasure",
+    "printforge",
+    "proving",
+    "rnd",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 0,
+   "farthest": [
+    "AEO-1",
+    "Aya Archive",
+    "Bran Garden",
+    "CATCH-1",
+    "Mira Summit",
+    "SEAL-1",
+    "SEAM-1",
+    "STAGE-1",
+    "Tamsin Ledger",
+    "VERA Threshold",
+    "almanac Heart",
+    "assay natives",
+    "assay ship",
+    "command Heart",
+    "hollow Heart",
+    "market Heart",
+    "patternry natives",
+    "patternry ship",
+    "pleasure Heart",
+    "pleasure ship",
+    "printforge Heart",
+    "printforge natives"
+   ],
+   "farthestHop": 3,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "rnd",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "4c39fc82370fe390b41245a7c4d98f8dc5caf453225c149d389429f00c17dcf2",
+   "label": "ship diagnostic",
+   "localMs": 0.179,
+   "ok": true,
+   "origin": "rnd ship",
+   "pulse_id": "DIAG-f382b88d035b92",
+   "reached": 40,
+   "returns": [
+    {
+     "cameBack": true,
+     "from": "AEO-1",
+     "hopsBack": 3,
+     "path": [
+      "AEO-1",
+      "social Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Aya Archive",
+     "hopsBack": 3,
+     "path": [
+      "Aya Archive",
+      "assay Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Bran Garden",
+     "hopsBack": 3,
+     "path": [
+      "Bran Garden",
+      "patternry Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "CATCH-1",
+     "hopsBack": 3,
+     "path": [
+      "CATCH-1",
+      "social Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "Mira Summit",
+     "hopsBack": 3,
+     "path": [
+      "Mira Summit",
+      "assay Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    },
+    {
+     "cameBack": true,
+     "from": "SEAL-1",
+     "hopsBack": 3,
+     "path": [
+      "SEAL-1",
+      "assay Heart",
+      "rnd Heart",
+      "rnd ship"
+     ],
+     "why": null
+    }
+   ],
+   "size": "ship",
+   "spans": [
+    {
+     "amplitude": 0.55,
+     "cluster": "rnd",
+     "hop": 0,
+     "layer": "ship",
+     "localMs": 0.008,
+     "node": "rnd ship",
+     "parent": null,
+     "span": "DIAG-f382b88d035b92:rnd ship"
+    },
+    {
+     "amplitude": 0.451,
+     "cluster": "proving",
+     "hop": 1,
+     "layer": "ship",
+     "localMs": 0.014,
+     "node": "proving ship",
+     "parent": "rnd ship",
+     "span": "DIAG-f382b88d035b92:proving ship"
+    },
+    {
+     "amplitude": 0.451,
+     "cluster": "rnd",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.019,
+     "node": "rnd Heart",
+     "parent": "rnd ship",
+     "span": "DIAG-f382b88d035b92:rnd Heart"
+    },
+    {
+     "amplitude": 0.451,
+     "cluster": "rnd",
+     "hop": 1,
+     "layer": "natives",
+     "localMs": 0.027,
+     "node": "rnd natives",
+     "parent": "rnd ship",
+     "span": "DIAG-f382b88d035b92:rnd natives"
+    },
+    {
+     "amplitude": 0.451,
+     "cluster": "social",
+     "hop": 1,
+     "layer": "ship",
+     "localMs": 0.03,
+     "node": "social ship",
+     "parent": "rnd ship",
+     "span": "DIAG-f382b88d035b92:social ship"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "printforge",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.034,
+     "node": "printforge ship",
+     "parent": "proving ship",
+     "span": "DIAG-f382b88d035b92:printforge ship"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "proving",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.038,
+     "node": "proving Heart",
+     "parent": "proving ship",
+     "span": "DIAG-f382b88d035b92:proving Heart"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "proving",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.044,
+     "node": "proving natives",
+     "parent": "proving ship",
+     "span": "DIAG-f382b88d035b92:proving natives"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.046,
+     "node": "FORGE-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:FORGE-1"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "agencies",
+     "hop": 2,
+     "layer": "agency",
+     "localMs": 0.049,
+     "node": "MARLO Outway",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:MARLO Outway"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.053,
+     "node": "Nia Compass",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:Nia Compass"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.056,
+     "node": "ORACLE-X",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:ORACLE-X"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.058,
+     "node": "SMITH-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:SMITH-1"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "assay",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.06,
+     "node": "assay Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:assay Heart"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "patternry",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.066,
+     "node": "patternry Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:patternry Heart"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.072,
+     "node": "social Heart",
+     "parent": "rnd Heart",
+     "span": "DIAG-f382b88d035b92:social Heart"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.078,
+     "node": "social natives",
+     "parent": "social ship",
+     "span": "DIAG-f382b88d035b92:social natives"
+    },
+    {
+     "amplitude": 0.3698,
+     "cluster": "veil",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.08,
+     "node": "veil ship",
+     "parent": "social ship",
+     "span": "DIAG-f382b88d035b92:veil ship"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.085,
+     "node": "pleasure ship",
+     "parent": "printforge ship",
+     "span": "DIAG-f382b88d035b92:pleasure ship"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "printforge",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.087,
+     "node": "printforge Heart",
+     "parent": "printforge ship",
+     "span": "DIAG-f382b88d035b92:printforge Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "printforge",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.089,
+     "node": "printforge natives",
+     "parent": "printforge ship",
+     "span": "DIAG-f382b88d035b92:printforge natives"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.091,
+     "node": "STAGE-1",
+     "parent": "proving Heart",
+     "span": "DIAG-f382b88d035b92:STAGE-1"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.093,
+     "node": "Tamsin Ledger",
+     "parent": "proving Heart",
+     "span": "DIAG-f382b88d035b92:Tamsin Ledger"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "almanac",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.094,
+     "node": "almanac Heart",
+     "parent": "proving Heart",
+     "span": "DIAG-f382b88d035b92:almanac Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "market",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.097,
+     "node": "market Heart",
+     "parent": "proving Heart",
+     "span": "DIAG-f382b88d035b92:market Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "agencies",
+     "hop": 3,
+     "layer": "agency",
+     "localMs": 0.099,
+     "node": "VERA Threshold",
+     "parent": "MARLO Outway",
+     "span": "DIAG-f382b88d035b92:VERA Threshold"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "command",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.101,
+     "node": "command Heart",
+     "parent": "MARLO Outway",
+     "span": "DIAG-f382b88d035b92:command Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.103,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:Aya Archive"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.105,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:Mira Summit"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.107,
+     "node": "SEAL-1",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:SEAL-1"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.109,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:assay natives"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "assay",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.111,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:assay ship"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "hollow",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.113,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-f382b88d035b92:hollow Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.115,
+     "node": "Bran Garden",
+     "parent": "patternry Heart",
+     "span": "DIAG-f382b88d035b92:Bran Garden"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.117,
+     "node": "SEAM-1",
+     "parent": "patternry Heart",
+     "span": "DIAG-f382b88d035b92:SEAM-1"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.119,
+     "node": "patternry natives",
+     "parent": "patternry Heart",
+     "span": "DIAG-f382b88d035b92:patternry natives"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.121,
+     "node": "patternry ship",
+     "parent": "patternry Heart",
+     "span": "DIAG-f382b88d035b92:patternry ship"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.123,
+     "node": "pleasure Heart",
+     "parent": "patternry Heart",
+     "span": "DIAG-f382b88d035b92:pleasure Heart"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.125,
+     "node": "AEO-1",
+     "parent": "social Heart",
+     "span": "DIAG-f382b88d035b92:AEO-1"
+    },
+    {
+     "amplitude": 0.3033,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.128,
+     "node": "CATCH-1",
+     "parent": "social Heart",
+     "span": "DIAG-f382b88d035b92:CATCH-1"
+    }
+   ],
+   "speak": "Pulse diagnostic. rnd ship, ship size. Reached 40 nodes, 13 clusters, farthest 3 hops. Stopped: TTL spent 22, reach cap 6, sealed, no node 1. Came back 6, did not come back 0. Bottleneck veil Heart. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "Nia Meadow",
+     "from": "social Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "VANTA",
+     "from": "social Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil Heart",
+     "from": "social Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "almanac ship",
+     "from": "veil ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil Heart",
+     "from": "veil ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "veil natives",
+     "from": "veil ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "printforge Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "printforge natives",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "STAGE-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Tamsin Ledger",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "almanac Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "market Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "VERA Threshold",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "command Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Aya Archive",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Mira Summit",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "SEAL-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "assay natives",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "assay ship",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "hollow Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "Bran Garden",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "SEAM-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "patternry natives",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "patternry ship",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "pleasure Heart",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "AEO-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "CATCH-1",
+     "hop": 3,
+     "why": "TTL spent"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "TTL spent": 22,
+    "reach cap": 6,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  },
+  {
+   "at": "2026-12-16T09:46:00-08:00",
+   "bottleneck": {
+    "blockedStops": 4,
+    "busiestRelay": "command Heart",
+    "lane": [
+     "farreach Heart",
+     "market Heart"
+    ],
+    "node": "market Heart",
+    "reading": "critical path plus queue/offline stops, not latency alone",
+    "relayChildren": 14
+   },
+   "cameBack": 1,
+   "caps": {
+    "amplitude": 0.8,
+    "reachCap": 80,
+    "scope": "planet and connecting layers",
+    "ttl": 5
+   },
+   "checker": "Echo",
+   "clusters": [
+    "agencies",
+    "almanac",
+    "assay",
+    "command",
+    "ebook",
+    "farreach",
+    "hollow",
+    "influencer",
+    "m2m",
+    "patternry",
+    "pleasure",
+    "printforge",
+    "proving",
+    "rnd",
+    "social",
+    "veil"
+   ],
+   "didNotComeBack": 1,
+   "farthest": [
+    "Bran Ledger",
+    "LAYER-1"
+   ],
+   "farthestHop": 4,
+   "frequency": {
+    "color": "UNKNOWN",
+    "domain": "assay",
+    "shape": "pulse",
+    "topic": "diagnostic.pulse"
+   },
+   "hash": "bb02acae05343dc924ba5d1809e91334d9aa90071d19b8184b656944446df86a",
+   "label": "blocked drill (labelled)",
+   "localMs": 0.423,
+   "ok": true,
+   "origin": "assay Heart",
+   "pulse_id": "DIAG-ab75dd7117f8b8",
+   "reached": 80,
+   "returns": [
+    {
+     "cameBack": false,
+     "from": "Bran Ledger",
+     "hopsBack": 0,
+     "path": [
+      "Bran Ledger"
+     ],
+     "why": "return lane blocked at Bran Ledger"
+    },
+    {
+     "cameBack": true,
+     "from": "LAYER-1",
+     "hopsBack": 4,
+     "path": [
+      "LAYER-1",
+      "printforge Heart",
+      "proving Heart",
+      "almanac Heart",
+      "assay Heart"
+     ],
+     "why": null
+    }
+   ],
+   "size": "heart",
+   "spans": [
+    {
+     "amplitude": 0.8,
+     "cluster": "assay",
+     "hop": 0,
+     "layer": "heart",
+     "localMs": 0.008,
+     "node": "assay Heart",
+     "parent": null,
+     "span": "DIAG-ab75dd7117f8b8:assay Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.018,
+     "node": "Aya Archive",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:Aya Archive"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.021,
+     "node": "Mira Summit",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:Mira Summit"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "agent",
+     "localMs": 0.023,
+     "node": "SEAL-1",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:SEAL-1"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "agencies",
+     "hop": 1,
+     "layer": "agency",
+     "localMs": 0.025,
+     "node": "VERA Threshold",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:VERA Threshold"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "almanac",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.028,
+     "node": "almanac Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:almanac Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "natives",
+     "localMs": 0.035,
+     "node": "assay natives",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:assay natives"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "assay",
+     "hop": 1,
+     "layer": "ship",
+     "localMs": 0.037,
+     "node": "assay ship",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:assay ship"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "command",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.041,
+     "node": "command Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:command Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "hollow",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.052,
+     "node": "hollow Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:hollow Heart"
+    },
+    {
+     "amplitude": 0.656,
+     "cluster": "rnd",
+     "hop": 1,
+     "layer": "heart",
+     "localMs": 0.057,
+     "node": "rnd Heart",
+     "parent": "assay Heart",
+     "span": "DIAG-ab75dd7117f8b8:rnd Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "agencies",
+     "hop": 2,
+     "layer": "agency",
+     "localMs": 0.065,
+     "node": "MARLO Outway",
+     "parent": "VERA Threshold",
+     "span": "DIAG-ab75dd7117f8b8:MARLO Outway"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.068,
+     "node": "AUGER-1",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:AUGER-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.07,
+     "node": "Ivo Route",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:Ivo Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.072,
+     "node": "almanac natives",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:almanac natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "almanac",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.074,
+     "node": "almanac ship",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:almanac ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "farreach",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.077,
+     "node": "farreach Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:farreach Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "proving",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.082,
+     "node": "proving Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:proving Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "veil",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.088,
+     "node": "veil Heart",
+     "parent": "almanac Heart",
+     "span": "DIAG-ab75dd7117f8b8:veil Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.092,
+     "node": "command ship",
+     "parent": "assay ship",
+     "span": "DIAG-ab75dd7117f8b8:command ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.095,
+     "node": "ATLAS",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:ATLAS"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.098,
+     "node": "Echo",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:Echo"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.1,
+     "node": "GUARD-1",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:GUARD-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.103,
+     "node": "Iceman",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:Iceman"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.105,
+     "node": "KEY-1",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:KEY-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.108,
+     "node": "KEY-2",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:KEY-2"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.11,
+     "node": "SHIP-1",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:SHIP-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.112,
+     "node": "SHIP-2",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:SHIP-2"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.114,
+     "node": "Sable Route",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:Sable Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.117,
+     "node": "Tova Meridian",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:Tova Meridian"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "command",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.119,
+     "node": "command natives",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:command natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "ebook",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.121,
+     "node": "ebook Heart",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:ebook Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "influencer",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.127,
+     "node": "influencer Heart",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:influencer Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "social",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.134,
+     "node": "social Heart",
+     "parent": "command Heart",
+     "span": "DIAG-ab75dd7117f8b8:social Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.14,
+     "node": "Ilsa Route",
+     "parent": "hollow Heart",
+     "span": "DIAG-ab75dd7117f8b8:Ilsa Route"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.142,
+     "node": "hollow natives",
+     "parent": "hollow Heart",
+     "span": "DIAG-ab75dd7117f8b8:hollow natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "hollow",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.145,
+     "node": "hollow ship",
+     "parent": "hollow Heart",
+     "span": "DIAG-ab75dd7117f8b8:hollow ship"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "patternry",
+     "hop": 2,
+     "layer": "heart",
+     "localMs": 0.148,
+     "node": "patternry Heart",
+     "parent": "hollow Heart",
+     "span": "DIAG-ab75dd7117f8b8:patternry Heart"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.153,
+     "node": "FORGE-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:FORGE-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.156,
+     "node": "Nia Compass",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:Nia Compass"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.158,
+     "node": "ORACLE-X",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:ORACLE-X"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "agent",
+     "localMs": 0.161,
+     "node": "SMITH-1",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:SMITH-1"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "natives",
+     "localMs": 0.163,
+     "node": "rnd natives",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:rnd natives"
+    },
+    {
+     "amplitude": 0.5379,
+     "cluster": "rnd",
+     "hop": 2,
+     "layer": "ship",
+     "localMs": 0.166,
+     "node": "rnd ship",
+     "parent": "rnd Heart",
+     "span": "DIAG-ab75dd7117f8b8:rnd ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.17,
+     "node": "veil ship",
+     "parent": "almanac ship",
+     "span": "DIAG-ab75dd7117f8b8:veil ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.173,
+     "node": "Cleo Archive",
+     "parent": "farreach Heart",
+     "span": "DIAG-ab75dd7117f8b8:Cleo Archive"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.175,
+     "node": "farreach natives",
+     "parent": "farreach Heart",
+     "span": "DIAG-ab75dd7117f8b8:farreach natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "farreach",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.178,
+     "node": "farreach ship",
+     "parent": "farreach Heart",
+     "span": "DIAG-ab75dd7117f8b8:farreach ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.181,
+     "node": "STAGE-1",
+     "parent": "proving Heart",
+     "span": "DIAG-ab75dd7117f8b8:STAGE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.183,
+     "node": "Tamsin Ledger",
+     "parent": "proving Heart",
+     "span": "DIAG-ab75dd7117f8b8:Tamsin Ledger"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "printforge",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.186,
+     "node": "printforge Heart",
+     "parent": "proving Heart",
+     "span": "DIAG-ab75dd7117f8b8:printforge Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.191,
+     "node": "proving natives",
+     "parent": "proving Heart",
+     "span": "DIAG-ab75dd7117f8b8:proving natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "proving",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.194,
+     "node": "proving ship",
+     "parent": "proving Heart",
+     "span": "DIAG-ab75dd7117f8b8:proving ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.198,
+     "node": "Fenn Route",
+     "parent": "veil Heart",
+     "span": "DIAG-ab75dd7117f8b8:Fenn Route"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "veil",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.2,
+     "node": "veil natives",
+     "parent": "veil Heart",
+     "span": "DIAG-ab75dd7117f8b8:veil natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.203,
+     "node": "ebook ship",
+     "parent": "command ship",
+     "span": "DIAG-ab75dd7117f8b8:ebook ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.206,
+     "node": "Gaia Tide",
+     "parent": "ebook Heart",
+     "span": "DIAG-ab75dd7117f8b8:Gaia Tide"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.209,
+     "node": "QUILL",
+     "parent": "ebook Heart",
+     "span": "DIAG-ab75dd7117f8b8:QUILL"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.211,
+     "node": "SCRIBE-1",
+     "parent": "ebook Heart",
+     "span": "DIAG-ab75dd7117f8b8:SCRIBE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "ebook",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.214,
+     "node": "ebook natives",
+     "parent": "ebook Heart",
+     "span": "DIAG-ab75dd7117f8b8:ebook natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "m2m",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.217,
+     "node": "m2m Heart",
+     "parent": "ebook Heart",
+     "span": "DIAG-ab75dd7117f8b8:m2m Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.225,
+     "node": "BEAT-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:BEAT-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.228,
+     "node": "Hollis Hollow",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:Hollis Hollow"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.23,
+     "node": "MUSE-9",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:MUSE-9"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.233,
+     "node": "WEAVE-1",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:WEAVE-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.236,
+     "node": "influencer natives",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:influencer natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "influencer",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.239,
+     "node": "influencer ship",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:influencer ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "pleasure",
+     "hop": 3,
+     "layer": "heart",
+     "localMs": 0.243,
+     "node": "pleasure Heart",
+     "parent": "influencer Heart",
+     "span": "DIAG-ab75dd7117f8b8:pleasure Heart"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.248,
+     "node": "AEO-1",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:AEO-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.251,
+     "node": "CATCH-1",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:CATCH-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.254,
+     "node": "Nia Meadow",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:Nia Meadow"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.256,
+     "node": "VANTA",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:VANTA"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.259,
+     "node": "social natives",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:social natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "social",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.262,
+     "node": "social ship",
+     "parent": "social Heart",
+     "span": "DIAG-ab75dd7117f8b8:social ship"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.266,
+     "node": "Bran Garden",
+     "parent": "patternry Heart",
+     "span": "DIAG-ab75dd7117f8b8:Bran Garden"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "agent",
+     "localMs": 0.345,
+     "node": "SEAM-1",
+     "parent": "patternry Heart",
+     "span": "DIAG-ab75dd7117f8b8:SEAM-1"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "natives",
+     "localMs": 0.349,
+     "node": "patternry natives",
+     "parent": "patternry Heart",
+     "span": "DIAG-ab75dd7117f8b8:patternry natives"
+    },
+    {
+     "amplitude": 0.4411,
+     "cluster": "patternry",
+     "hop": 3,
+     "layer": "ship",
+     "localMs": 0.352,
+     "node": "patternry ship",
+     "parent": "patternry Heart",
+     "span": "DIAG-ab75dd7117f8b8:patternry ship"
+    },
+    {
+     "amplitude": 0.3617,
+     "cluster": "printforge",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.358,
+     "node": "Bran Ledger",
+     "parent": "printforge Heart",
+     "span": "DIAG-ab75dd7117f8b8:Bran Ledger"
+    },
+    {
+     "amplitude": 0.3617,
+     "cluster": "printforge",
+     "hop": 4,
+     "layer": "agent",
+     "localMs": 0.361,
+     "node": "LAYER-1",
+     "parent": "printforge Heart",
+     "span": "DIAG-ab75dd7117f8b8:LAYER-1"
+    }
+   ],
+   "speak": "Pulse diagnostic. assay Heart, heart size. Reached 80 nodes, 16 clusters, farthest 4 hops. Stopped: offline 4, queue full (backpressure) 2, reach cap 17, sealed, no node 1. Came back 1, did not come back 1. Bottleneck market Heart. Not echolocation. Recorded and indexed.",
+   "stopped": [
+    {
+     "at": "market Heart",
+     "from": "farreach Heart",
+     "why": "offline"
+    },
+    {
+     "at": "market Heart",
+     "from": "proving Heart",
+     "why": "offline"
+    },
+    {
+     "at": "market Heart",
+     "from": "patternry Heart",
+     "why": "offline"
+    },
+    {
+     "at": "printforge natives",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge ship",
+     "from": "printforge Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "printforge ship",
+     "from": "proving ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "CIPHER-X",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "DEAL-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "MIDAS",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "NOVA-7",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-1",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "ROUTE-2",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Rook Willow",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m natives",
+     "from": "m2m Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "m2m ship",
+     "from": "m2m Heart",
+     "why": "queue full (backpressure)"
+    },
+    {
+     "at": "market Heart",
+     "from": "m2m Heart",
+     "why": "offline"
+    },
+    {
+     "at": "m2m ship",
+     "from": "influencer ship",
+     "why": "queue full (backpressure)"
+    },
+    {
+     "at": "AURA",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "Pema Archive",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure natives",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "pleasure Heart",
+     "why": "reach cap"
+    },
+    {
+     "at": "market ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "pleasure ship",
+     "from": "patternry ship",
+     "why": "reach cap"
+    },
+    {
+     "at": "dropworld",
+     "why": "sealed, no node"
+    }
+   ],
+   "stoppedBy": {
+    "offline": 4,
+    "queue full (backpressure)": 2,
+    "reach cap": 17,
+    "sealed, no node": 1
+   },
+   "taint": "recorded",
+   "topic": "diagnostic.pulse",
+   "truthDeleted": 0
+  }
+ ],
+ "nextProof": "phone-test the filter card; shared live clusters pulse for real",
+ "proofLadder": "integrated end to end locally; filter card built, not phone-verified",
+ "reading": "post = pulse, dynastic = diagnostic",
+ "redTeam": [
+  "a diagnostic pulse is not proof work happened; it traces lanes only",
+  "slow is not dead: offline here is recorded state or a labelled drill, suspicion rules stay",
+  "bigger pulse can become a storm: amplitude, TTL and reach caps by size",
+  "latency alone lies: bottleneck reads stops, queues and critical relay",
+  "no return is recorded as no return, never filled in"
+ ],
+ "refused": [
+  {
+   "ok": false,
+   "origin": "veil natives",
+   "why": "only core HQ does a system-wide heartbeat; use a localized diagnostic pulse"
+  },
+  {
+   "ok": false,
+   "origin": "SEAL-1",
+   "why": "only core HQ does a system-wide heartbeat; use a localized diagnostic pulse"
+  },
+  {
+   "ok": false,
+   "why": "unauthorized origin"
+  }
+ ],
+ "research": {
+  "checked": "2026-12-16 09:46 PST",
+  "rule": "ingredients only; localized diagnostic pulses and echo-search are the user's OC recipe",
+  "sources": [
+   {
+    "date": "updated 2026-10-24",
+    "ingredient": "heartbeat timeouts can falsely suspect slow nodes; indirect probes",
+    "name": "Gossip protocols and failure detection",
+    "url": "https://sysdesignprep.com/guides/gossip-and-failure-detection"
+   },
+   {
+    "date": "2026-10-18",
+    "ingredient": "suspicion before dead, digests and deltas over full views",
+    "name": "Gossip Protocols and Failure Detection",
+    "url": "https://adarshm.com/blog/gossip-protocols-and-failure-detection"
+   },
+   {
+    "date": "updated within 4 days at check",
+    "ingredient": "one trace id, spans with parents, bottleneck from the waterfall",
+    "name": "Distributed Tracing in Microservices, Practical Guide 2026",
+    "url": "https://encore.dev/articles/distributed-tracing-microservices"
+   },
+   {
+    "date": "2026-09-25",
+    "ingredient": "critical path plus queue state, not latency alone; conceptual, labelled",
+    "name": "OpenTelemetry bottleneck localization framework",
+    "url": "https://www.hillpublisher.com/ArticleDetails.aspx?type=PDF&cid=7208"
+   },
+   {
+    "date": "2026-10-18 / updated 2026-10-24",
+    "ingredient": "direct and indirect probes, suspicion, incarnation; a missed ping is not a dead node",
+    "name": "SWIM gossip discovery",
+    "url": "https://andreybleme.com/2026-10-18/swim-a-gossip-protocol-explained/"
+   },
+   {
+    "date": "2026-12-05",
+    "ingredient": "registry plus gossip presence; index cheap, echo on miss",
+    "name": "Gossip protocol glossary, service discovery",
+    "url": "https://www.systemdesign.academy/glossary/gossip-protocol"
+   }
+  ],
+  "timezone": "America/Los_Angeles"
+ },
+ "schema": "oc-pulse-sense-v1",
+ "settings": {
+  "decayPerHop": 0.82,
+  "fadeBelow": 0.08,
+  "filter": "one PULSE DIAGNOSTIC card in the existing filter panel; tap a moment to hear it",
+  "index": "append-only diagnostic_moments, hash per moment, truth deleted 0",
+  "latency": "local harness milliseconds only, never network or phone",
+  "localized": "planet/Heart, agency, ship, agent, natives within size caps",
+  "notEcholocation": "no distance by echo; hops, layers, stops and the bottleneck lane/node",
+  "queueCapPerNode": 16,
+  "return": "ACK walks the recorded parent path back; absence is recorded, never invented",
+  "sizes": {
+   "agency": {
+    "amplitude": 0.7,
+    "reachCap": 64,
+    "scope": "agency lanes and neighbors",
+    "ttl": 4
+   },
+   "agent": {
+    "amplitude": 0.45,
+    "reachCap": 32,
+    "scope": "own cluster and next layer",
+    "ttl": 3
+   },
+   "heart": {
+    "amplitude": 0.8,
+    "reachCap": 80,
+    "scope": "planet and connecting layers",
+    "ttl": 5
+   },
+   "hq": {
+    "amplitude": 1.0,
+    "reachCap": 106,
+    "scope": "system-wide heartbeat, core HQ only",
+    "ttl": 8
+   },
+   "natives": {
+    "amplitude": 0.35,
+    "reachCap": 20,
+    "scope": "home cluster and touching lanes",
+    "ttl": 2
+   },
+   "ship": {
+    "amplitude": 0.55,
+    "reachCap": 40,
+    "scope": "route and nearby clusters",
+    "ttl": 3
+   }
+  },
+  "stoppedWhy": [
+   "offline",
+   "queue full (backpressure)",
+   "frequency gate",
+   "TTL spent",
+   "amplitude faded",
+   "reach cap",
+   "sealed"
+  ],
+  "systemHeartbeat": "core HQ only: ATLAS, command Heart"
+ },
+ "userExact": "Oh to be in fact that the only the core command the headquarters could do a system post Pope like post like a heartbeat. But we could also do localized post like like you like you posting a heartbeat to see how far the signal go for dynastic reasons and for. whatever reasons to see where is it blocked at for example. a planet could post post and we could see how far the knowledge information it it went. um as well the agents could do it, the natives could do it. but the bigger the the bigger the object is the bigger the post to to see where is it connecting layer up to that where does it go. You understand what I'm saying. and and make that visible with the filter. when we do a post we can see a diagnostic where is the signal going where is it stopping. and and we can record that too. I want them to record that moment index that moment how far it went and how far it came back or didn't come back. It's not like echolocation. it's it's just to see where the bottleneck is going."
+}

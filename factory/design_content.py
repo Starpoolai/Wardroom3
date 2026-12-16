@@ -91,7 +91,7 @@ C = {
  "Four crew, medic named, food 5 days plus 1, water cached, turn back at half air or storm",
  ["Turn-back rule invented mid-storm","No reserve days","Roles assumed"]),
 "provenance_passport": ("Prove where a thing came from: entity, activity, agent",
- ["Name the entity and give it a stable id","Record the activity that made it and the agent responsible","Start and end times, not just a date","Source url with its checked_at","Input and output hashes, rights and rehearsal stated"],
+ ["Name the entity and give it a stable id","Record the activity that made it and the agent responsible","Start and end times, not just a date","Source url with its checked_at, or UNKNOWN if there is none","Hash each file with sha256 (any sha256 tool; paste the full 64 characters), rights and rehearsal stated, UNKNOWN never upgraded by hope","File the finished page with the thing it describes, where the next person will actually look"],
  "Entity draft OCF-6A68B9AA, activity factory run 9, agent QUILL checked SEAL-1, hashes recorded, rights UNKNOWN",
  ["Provenance as a vibe","Hashes of the wrong file","Rights silently assumed clear"]),
 "hash_ledger": ("Chain file hashes so edits cannot hide",

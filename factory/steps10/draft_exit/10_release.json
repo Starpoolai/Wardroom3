@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 10,
+ "id": "10_release",
+ "title": "Owner tap and release gate",
+ "gate": "every gate green plus the owner tap, else no release",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Read all nine prior step verdicts",
+   "owner": "Ace Echo",
+   "input": "exit record",
+   "output": "gate table",
+   "proof": "done/blocked per step",
+   "fail": "blocked step stops release"
+  },
+  {
+   "n": 2,
+   "do": "Confirm audit score gate",
+   "owner": "Ace Echo",
+   "input": "checker result",
+   "output": "score verdict",
+   "proof": "audit >= 80 required",
+   "fail": "79 capped = no release"
+  },
+  {
+   "n": 3,
+   "do": "Confirm rights CLEAR with evidence",
+   "owner": "Ace Echo",
+   "input": "rights packet",
+   "output": "rights verdict",
+   "proof": "evidence named",
+   "fail": "UNKNOWN = no release"
+  },
+  {
+   "n": 4,
+   "do": "Confirm human rehearsal record exists",
+   "owner": "Ace Echo",
+   "input": "rehearsal.json",
+   "output": "rehearsal verdict",
+   "proof": "file + hash match",
+   "fail": "not_done = no release"
+  },
+  {
+   "n": 5,
+   "do": "Confirm price came from dated market research",
+   "owner": "Ace",
+   "input": "research note",
+   "output": "price verdict",
+   "proof": "date + sources",
+   "fail": "no price = no listing"
+  },
+  {
+   "n": 6,
+   "do": "Confirm no active freeze on the lane",
+   "owner": "Iceman",
+   "input": "state freezes",
+   "output": "freeze verdict",
+   "proof": "freezes list empty for lane",
+   "fail": "frozen = no release"
+  },
+  {
+   "n": 7,
+   "do": "Show the Supreme Grand Architect the proof",
+   "owner": "Ace",
+   "input": "exit report",
+   "output": "owner summary",
+   "proof": "voice + text, honest",
+   "fail": "no summary, no tap asked"
+  },
+  {
+   "n": 8,
+   "do": "Ask for the allow/deny tap",
+   "owner": "Ace",
+   "input": "owner",
+   "output": "tap request",
+   "proof": "exact product + version named",
+   "fail": "silence is not yes"
+  },
+  {
+   "n": 9,
+   "do": "Record the tap, time, and version hash",
+   "owner": "ATLAS",
+   "input": "owner tap",
+   "output": "release record",
+   "proof": "hash = package hash",
+   "fail": "tap for other version refused"
+  },
+  {
+   "n": 10,
+   "do": "Release only if all green; else stay draft",
+   "owner": "ATLAS",
+   "input": "gate table + tap",
+   "output": "released or draft",
+   "proof": "state written once",
+   "fail": "draft stays draft, report why"
+  }
+ ]
+}

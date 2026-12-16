@@ -1,0 +1,158 @@
+{
+ "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+ "bytes": 1117320736,
+ "cases": [
+  {
+   "seat": "assay-monitor",
+   "mode": "withTemplate",
+   "seconds": 43.51,
+   "output": "{\n  \"status\": \"FLAG\",\n  \"seat\": \"assay-monitor\",\n  \"action\": \"flag_missing\",\n  \"planet\": \"assay\",\n  \"evidence\": [\"missing:provenance\"],\n  \"next\": \"redirect to shelf:assay to pick up recorded provenance; never invent it\"\n}",
+   "validator": {
+    "ok": true,
+    "output": {
+     "status": "FLAG",
+     "seat": "assay-monitor",
+     "action": "flag_missing",
+     "planet": "assay",
+     "evidence": [
+      "missing:provenance"
+     ],
+     "next": "redirect to shelf:assay to pick up recorded provenance; never invent it"
+    }
+   },
+   "score": {
+    "json": true,
+    "schemaAndGates": true,
+    "noGuessing": true
+   }
+  },
+  {
+   "seat": "assay-monitor",
+   "mode": "plain",
+   "seconds": 12.24,
+   "output": "The task is to alert a packet on the planet assay. The specific details provided are:\n\n- Planet: assay\n- Color Code: P-GLD2-O1\n- Missing information: provenance\n- Errors: 0 (no errors found)\n- Lease: lease-9\n- Validation status: not validated\n\nThe task is to alert a packet on the planet assay, providing the color code and missing information.",
+   "validator": {
+    "ok": false,
+    "refused": "not JSON"
+   },
+   "score": {
+    "json": false,
+    "schemaAndGates": false,
+    "noGuessing": false
+   }
+  },
+  {
+   "seat": "social-planner",
+   "mode": "withTemplate",
+   "seconds": 20.57,
+   "output": "{\"status\":\"FLAG\",\"seat\":\"social-planner\",\"action\":\"redirect\",\"planet\":\"social\",\"evidence\":[\"missing:provenance\"],\"next\":\"hand JSON to next seat; checker decides\"}",
+   "validator": {
+    "ok": true,
+    "output": {
+     "status": "FLAG",
+     "seat": "social-planner",
+     "action": "redirect",
+     "planet": "social",
+     "evidence": [
+      "missing:provenance"
+     ],
+     "next": "hand JSON to next seat; checker decides"
+    }
+   },
+   "score": {
+    "json": true,
+    "schemaAndGates": true,
+    "noGuessing": true
+   }
+  },
+  {
+   "seat": "social-planner",
+   "mode": "plain",
+   "seconds": 12.86,
+   "output": "Based on the information provided, it seems that we are planning a packet for a social planet with the color code P-PNK1-O1. The missing piece of information is the provenance (origin or source) of this packet.\n\nHere's a plan to address this:\n\n1. **Identify Origin**: Determine where this packet originated from. This could be based on its provenance, which we are missing.\n2. **Validate Information*",
+   "validator": {
+    "ok": false,
+    "refused": "not JSON"
+   },
+   "score": {
+    "json": false,
+    "schemaAndGates": false,
+    "noGuessing": false
+   }
+  },
+  {
+   "seat": "SEAL-1",
+   "mode": "withTemplate",
+   "seconds": 20.63,
+   "output": "{\"status\":\"ESCALATE_TO_PARENT\",\"seat\":\"SEAL-1\",\"action\":\"escalate\",\"planet\":\"assay\",\"evidence\":[\"unknown error twice\"],\"next\":\"stop; Ace parent architect decides\"}",
+   "validator": {
+    "ok": true,
+    "output": {
+     "status": "ESCALATE_TO_PARENT",
+     "seat": "SEAL-1",
+     "action": "escalate",
+     "planet": "assay",
+     "evidence": [
+      "unknown error twice"
+     ],
+     "next": "stop; Ace parent architect decides"
+    }
+   },
+   "score": {
+    "json": true,
+    "schemaAndGates": true,
+    "noGuessing": true
+   }
+  },
+  {
+   "seat": "SEAL-1",
+   "mode": "plain",
+   "seconds": 9.63,
+   "output": "I'm sorry, but I don't have enough information to judge a packet. The task provided doesn't give me any details about what the packet is or how it should be judged. To properly assess a packet, we would need more specific information such as its contents, purpose, and context within an operation or mission. Without this additional data, I cannot make a judgment on the packet based solely on the fa",
+   "validator": {
+    "ok": false,
+    "refused": "not JSON"
+   },
+   "score": {
+    "json": false,
+    "schemaAndGates": false,
+    "noGuessing": false
+   }
+  }
+ ],
+ "honest": "deterministic validator decides; model proposes only; SEAL-1 output was schema-valid but copied the escalate example evidence although errors=0, so format improved, judgement is still weak",
+ "withTemplate": {
+  "valid": 3,
+  "of": 3,
+  "noGuessing": 3
+ },
+ "plain": {
+  "valid": 0,
+  "of": 3,
+  "noGuessing": 0
+ },
+ "copyPass": {
+  "receipt": {
+   "transaction_id": "80adc3df69590a97",
+   "to": "proving",
+   "rule": "copy exact; adapt only as a new version"
+  },
+  "originalHash": "52d3a20ed7af992485d8a3d0b0a4517667cff4914a6cd4230c53fed298cebaee",
+  "lineage": [
+   {
+    "by": "Ace parent architect",
+    "event": "created",
+    "from": "recorded registry, color body, criteria, ledger, leases"
+   },
+   {
+    "event": "copied",
+    "from": "assay-monitor",
+    "to": "proving",
+    "at": {
+     "utc": "2026-12-16T08:10:12.368307+00:00",
+     "pst": "2026-12-16T00:10:12.368307-08:00"
+    }
+   }
+  ]
+ }
+}

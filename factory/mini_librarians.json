@@ -1,0 +1,370 @@
+{
+ "agents": [
+  "AEO-1",
+  "ATLAS",
+  "AUGER-1",
+  "AURA",
+  "Aya Archive",
+  "BEAT-1",
+  "Bran Garden",
+  "Bran Ledger",
+  "CATCH-1",
+  "CIPHER-X",
+  "Cleo Archive",
+  "DEAL-1",
+  "Echo",
+  "FORGE-1",
+  "Fenn Route",
+  "GUARD-1",
+  "Gaia Knot",
+  "Gaia Tide",
+  "Hollis Hollow",
+  "Iceman",
+  "Ilsa Route",
+  "Ivo Route",
+  "Juno Cargo",
+  "KEY-1",
+  "KEY-2",
+  "Kito Forge",
+  "LAYER-1",
+  "LEDGER",
+  "LEDGER-2",
+  "LEDGER-3",
+  "MIDAS",
+  "MUSE-9",
+  "Mira Summit",
+  "NOVA-7",
+  "Nia Compass",
+  "Nia Meadow",
+  "ORACLE-X",
+  "PACK-1",
+  "PACK-2",
+  "Pema Archive",
+  "QUILL",
+  "RADAR-1",
+  "ROUTE-1",
+  "ROUTE-2",
+  "Rook Willow",
+  "SCRIBE-1",
+  "SEAL-1",
+  "SEAM-1",
+  "SHIP-1",
+  "SHIP-2",
+  "SIFT",
+  "SMITH-1",
+  "STAGE-1",
+  "Sable Route",
+  "Tamsin Ledger",
+  "Tova Meridian",
+  "VANTA",
+  "WEAVE-1"
+ ],
+ "caps": {
+  "baby_planet": {
+   "bytes": 8388608,
+   "records": 2000
+  },
+  "main_central_hq": {
+   "bytes": 536870912,
+   "records": 100000
+  },
+  "mini_in_head": {
+   "bytes": 262144,
+   "records": 64
+  },
+  "species_cargo_pruning": {
+   "bytes": 67108864,
+   "records": 10000
+  }
+ },
+ "conflicts": [
+  "every agent vs correction: main named only; natives/locals/triads/drones excluded",
+  "drones: standing canon wins, no head librarian, fixed lookup/order only",
+  "private head vs HQ audit: HQ sees counts/hashes/receipts, not private contents",
+  "mini memory vs ledger: ledger and checker decide",
+  "overflow vs never delete: file up first, keep link+hash, rollback retrieves",
+  "Dropworld named agent: mini sealed, no read/write/leak"
+ ],
+ "contradictionCheck": {
+  "contradictions": 0,
+  "pairsChecked": 90
+ },
+ "count": 58,
+ "countermeasures": "ALWAYS have countermeasures: every pruning or optimization is refused unless all eight are present and proved",
+ "excluded": [
+  "natives",
+  "locals",
+  "51 native triad seats",
+  "drones",
+  "role-type templates",
+  "Porter/Klik/Tailor species teachers"
+ ],
+ "hierarchy": "mini in head -> baby planet (natives/authorized visit) -> species central brain -> HQ Main/Pruning/Cargo",
+ "honest": "mini is a private index/slice in the central SQLite file, not a separate mind; 0 sales",
+ "measured": {
+  "centralDbBytes": 15769600,
+  "miniMaxUsage": {
+   "bytes": 16252,
+   "records": 39
+  },
+  "pruningRecords": 1904
+ },
+ "overflow": "file up first, keep link+hash stub, never delete larger-library truth, rollback by link",
+ "proof": {
+  "agent": "QUILL",
+  "cheatRetrieved": "PRUNE-1263557e708118",
+  "droneRefused": {
+   "ok": false,
+   "refused": "no mini librarian: main named AI agents only; natives/locals/triads/drones excluded"
+  },
+  "filed": {
+   "cap": {
+    "bytes": 262144,
+    "records": 64
+   },
+   "hash": "f8f7ac766dd8e93b602fd2c505f5eb8a0db0cfead3a32a1c812462c295a6e576",
+   "ok": true,
+   "overflow": [],
+   "receipt": "MINI-RCPT-d3da80e591d662",
+   "record": "MINI-dc9c0be1306fe9",
+   "usage": {
+    "bytes": 5234,
+    "records": 16
+   }
+  },
+  "hashVerified": true,
+  "hqAudit": {
+   "agent": "QUILL",
+   "contents": "not shown to HQ audit",
+   "hashes": [
+    "04a8e8014cb6dbe2b80899cfbd2f184bf4f27a8adc30a0799895b33e7df05c81",
+    "15e5b09353e98276e985e07debaa1098c864dca97c648129be69cd690eeac066",
+    "1b7e309f5e1d01977c26bb2dde7ae0a153568899bd7353eef498514977c8e684",
+    "4bc00d0781e2ac17ed94707eed965c2e72453f932caa8a0c57001918fb67a7e4",
+    "51a424dea48f0b883d9ea9188faa301c60a1f506aa7eed5f7374b2ed7ff39665",
+    "599794161da79e84f4b94bb0c19c0f2d30b5a7b153ae3e49dc45abe7a18d6205",
+    "5cd2900e14d8f4c79dcba53d4eb1bcbe4a0ddc1bcff298317e56d39073cd02bd",
+    "5ceef62d5be5dd1354a98b94ef1e0c548f8e3e6d1817b2ff7ca76b4fef515477",
+    "65e0b6344545f9ab4f84d8c6dee6bcda9ab66f088cbd1dc8c2ceca2f6ab419b1",
+    "66d667429ab776294672863e59785f15454e1bc25aa59d70e7bd16d24bab2ea1",
+    "6b3324302f320c1ac0cd1d4757a6a2df37ccdc7932cf51a0c25dd935b90207e6",
+    "6e2f4654b3521c223d73aa7b468b8d1e379b514e21daffe5f2ae593a9030c014",
+    "bf59a7359f313c4e2efd3dbdf45a62b9394810a989c496356cf12745b57a9bc1",
+    "c18c103add70b9d1cb209a4c0e3925649acf4ab2a986443b9ad93e479ae86177",
+    "cf8aaa330364d00f3999f8f32dee391cd0d669189fc4c67409b51dccba7d4c21",
+    "f8f7ac766dd8e93b602fd2c505f5eb8a0db0cfead3a32a1c812462c295a6e576"
+   ],
+   "ok": true,
+   "sealed": false,
+   "usage": {
+    "bytes": 5234,
+    "records": 16
+   }
+  },
+  "input": {
+   "humanRehearsal": "not_done",
+   "planet": "command",
+   "rights": "UNKNOWN",
+   "score_capped": 79,
+   "sku": "OCF-327ED5EA"
+  },
+  "nativeRefused": {
+   "ok": false,
+   "refused": "no mini librarian: main named AI agents only; natives/locals/triads/drones excluded"
+  },
+  "otherAgentRefused": {
+   "ok": false,
+   "refused": "private mini librarian in that agent's head; no other agent contents"
+  },
+  "output": {
+   "evidence": [
+    "rights=UNKNOWN",
+    "rehearsal=not_done",
+    "score_capped=79",
+    "state.json warehouse"
+   ],
+   "sku": "OCF-327ED5EA",
+   "status": "OK",
+   "tag": "held_human_gate",
+   "task_id": "MINI-QUILL-1",
+   "worker": "QUILL"
+  },
+  "ownRecall": [
+   {
+    "agent": "QUILL",
+    "bytes": 487,
+    "content": {
+     "checker": "STAGE-1",
+     "run": 10,
+     "sku": "OCF-E637BCDF",
+     "student": "QUILL",
+     "taught": {
+      "design": "weekly_count",
+      "gates": [
+       "maker != checker",
+       "hashes match",
+       "79 capped",
+       "rehearsal+rights+owner owed"
+      ],
+      "job": "Count the same thing the same way every week",
+      "requiredSections": [
+       "## How to use it",
+       "## Limits",
+       "Provenance:",
+       "Not buyer-ready"
+      ],
+      "traps": [
+       "Definitions drifting weekly",
+       "Difference hidden",
+       "Counter grading own work"
+      ]
+     },
+     "teachBackPassed": true,
+     "teacher": "AUGER-1"
+    },
+    "created": 1797432600.0,
+    "expires": null,
+    "hash": "bf59a7359f313c4e2efd3dbdf45a62b9394810a989c496356cf12745b57a9bc1",
+    "id": "MINI-5ebe4e882f2be0",
+    "kind": "own_lesson",
+    "link": null,
+    "provenance": "state.json peerLessons, own work only",
+    "score": 0.365782,
+    "topic": "student OCF-E637BCDF"
+   },
+   {
+    "agent": "QUILL",
+    "bytes": 336,
+    "content": {
+     "checker": "STAGE-1",
+     "run": 4,
+     "sku": "OCF-FEA008D6",
+     "student": "QUILL",
+     "taught": {
+      "design": "shot_list",
+      "gates": [
+       "maker != checker",
+       "hashes match",
+       "79 capped",
+       "rehearsal+rights+owner owed"
+      ],
+      "requiredSections": [
+       "## How to use it",
+       "## Limits",
+       "Provenance:",
+       "Not buyer-ready"
+      ]
+     },
+     "teachBackPassed": true,
+     "teacher": "MUSE-9"
+    },
+    "created": 1797432600.0,
+    "expires": null,
+    "hash": "599794161da79e84f4b94bb0c19c0f2d30b5a7b153ae3e49dc45abe7a18d6205",
+    "id": "MINI-982a20e385a8e5",
+    "kind": "own_lesson",
+    "link": null,
+    "provenance": "state.json peerLessons, own work only",
+    "score": 0.327326,
+    "topic": "student OCF-FEA008D6"
+   },
+   {
+    "agent": "QUILL",
+    "bytes": 338,
+    "content": {
+     "checker": "SEAL-1",
+     "run": 9,
+     "sku": "OCF-6A68B9AA",
+     "student": "ATLAS",
+     "taught": {
+      "design": "handoff_cards",
+      "gates": [
+       "maker != checker",
+       "hashes match",
+       "79 capped",
+       "rehearsal+rights+owner owed"
+      ],
+      "requiredSections": [
+       "## How to use it",
+       "## Limits",
+       "Provenance:",
+       "Not buyer-ready"
+      ]
+     },
+     "teachBackPassed": true,
+     "teacher": "QUILL"
+    },
+    "created": 1797432600.0,
+    "expires": null,
+    "hash": "6e2f4654b3521c223d73aa7b468b8d1e379b514e21daffe5f2ae593a9030c014",
+    "id": "MINI-bb06500cad7fb3",
+    "kind": "own_lesson",
+    "link": null,
+    "provenance": "state.json peerLessons, own work only",
+    "score": 0.293568,
+    "topic": "teacher OCF-6A68B9AA"
+   }
+  ],
+  "searchedHeadFirst": true,
+  "synced": {
+   "baby": {
+    "ok": true,
+    "report": "RPT-80567bd6fbf9",
+    "rule": "worker reported; the Librarian summarizes and files",
+    "state": "pending_librarian"
+   },
+   "ok": true,
+   "privateContents": "stay in head; only this allowed summary synced",
+   "species": {
+    "ok": true,
+    "report": "RPT-80567bd6fbf9",
+    "rule": "worker reported; the Librarian summarizes and files",
+    "state": "pending_librarian"
+   }
+  },
+  "validator": {
+   "ok": true,
+   "output": {
+    "evidence": [
+     "rights=UNKNOWN",
+     "rehearsal=not_done",
+     "score_capped=79",
+     "state.json warehouse"
+    ],
+    "sku": "OCF-327ED5EA",
+    "status": "OK",
+    "tag": "held_human_gate",
+    "task_id": "MINI-QUILL-1",
+    "worker": "QUILL"
+   },
+   "validator": "deterministic OC schema + recorded truth"
+  },
+  "visit": {
+   "agent": "QUILL",
+   "ok": true,
+   "planet": "ebook",
+   "recorded": "existing lease",
+   "status": "active",
+   "visit": "VISIT-31a7daf648a3"
+  }
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "schema": "oc-mini-librarians/1",
+ "sealed": [
+  "Gaia Knot",
+  "SIFT"
+ ],
+ "sync": "down: cheat sheets/golden links; up: allowed summaries, receipts, overflow; private contents stay in head",
+ "tenParts": [
+  "1 main named AI agents only, recorded roster",
+  "2 private mini index in the head, own agent only",
+  "3 working slice: current task, recent lessons, own cheat sheets",
+  "4 links and hashes to larger libraries, never full archives",
+  "5 golden/pruning, bids, leases, consequences, receipts linked",
+  "6 smaller exact caps: mini < baby < species/Cargo/Pruning < HQ",
+  "7 overflow files up, keeps link+hash, never deletes truth",
+  "8 hierarchy and sync rules, private vs shared, no leakage",
+  "9 search before, file after, dedupe, versions, expiry, rollback",
+  "10 countermeasures, sealed Dropworld, real end-to-end proof"
+ ]
+}

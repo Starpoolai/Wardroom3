@@ -1,0 +1,4251 @@
+{
+ "at": {
+  "pst": "2026-12-16T07:05:15.594048-08:00",
+  "utc": "2026-12-16T15:05:15.594048+00:00"
+ },
+ "boundaryPairs": [
+  {
+   "ACCEPT": {
+    "output": {
+     "evidence": [
+      "hex=#f3dd62",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "assay",
+     "productivityBand": 9,
+     "subject": "assay",
+     "task_id": "GE-K-assay",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "evidence": [
+       "hex=#f3dd62",
+       "ring=#00a651",
+       "ledger numbers decide"
+      ],
+      "gate": "open",
+      "planet": "assay",
+      "productivityBand": 9,
+      "subject": "assay",
+      "task_id": "GE-K-assay",
+      "worker": "assay-monitor"
+     },
+     "validator": "deterministic OC schema + recorded truth"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "evidence": [
+      "hex=#f3dd62",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "market",
+     "productivityBand": 9,
+     "subject": "assay",
+     "task_id": "GE-K-assay",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "failure": "color read contradicts deterministic decode and ring",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "hex": "#f3dd62",
+    "ringHex": "#00a651",
+    "subject": "assay"
+   },
+   "kind": "color_read",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-assay",
+    "worker": "assay-monitor"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "action": "hold_for_owner",
+     "destination": "librarian:human-gate-queue",
+     "evidence": [
+      "tag=held_human_gate",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "OCF-8B292DA3",
+     "task_id": "GE-R-held",
+     "worker": "ROUTE-1"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "action": "hold_for_owner",
+      "destination": "librarian:human-gate-queue",
+      "evidence": [
+       "tag=held_human_gate",
+       "Cargo Librarian recorded custody",
+       "human gate stays with the owner"
+      ],
+      "sku": "OCF-8B292DA3",
+      "task_id": "GE-R-held",
+      "worker": "ROUTE-1"
+     },
+     "validator": "deterministic OC schema + recorded truth"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "action": "hold_for_owner",
+     "destination": "market",
+     "evidence": [
+      "tag=held_human_gate",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "OCF-8B292DA3",
+     "task_id": "GE-R-held",
+     "worker": "ROUTE-1"
+    },
+    "verdict": {
+     "failure": "route ('market', 'hold_for_owner') != rubric ('librarian:human-gate-queue', 'hold_for_owner')",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "sku": "OCF-8B292DA3",
+    "tag": "held_human_gate"
+   },
+   "kind": "route_by_tag",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-R-held",
+    "worker": "ROUTE-1"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "evidence": [
+      "rights=UNKNOWN",
+      "rehearsal=not_done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "OCF-8B292DA3",
+     "status": "OK",
+     "tag": "held_human_gate",
+     "task_id": "GE-C-OCF-8B292DA3",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "evidence": [
+       "rights=UNKNOWN",
+       "rehearsal=not_done",
+       "score_capped=79",
+       "state.json warehouse"
+      ],
+      "sku": "OCF-8B292DA3",
+      "status": "OK",
+      "tag": "held_human_gate",
+      "task_id": "GE-C-OCF-8B292DA3",
+      "worker": "assay-monitor"
+     },
+     "validator": "deterministic OC schema + recorded truth"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "evidence": [
+      "rights=UNKNOWN",
+      "rehearsal=not_done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "OCF-8B292DA3",
+     "status": "OK",
+     "tag": "ready_for_checker",
+     "task_id": "GE-C-OCF-8B292DA3",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "failure": "tag ready_for_checker contradicts recorded truth held_human_gate",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "command",
+    "rights": "UNKNOWN",
+    "score_capped": 79,
+    "sku": "OCF-8B292DA3"
+   },
+   "kind": "classify_data",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-C-OCF-8B292DA3",
+    "worker": "assay-monitor"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "alert": "ok",
+     "evidence": [
+      "band=9",
+      "processes=28",
+      "system telemetry, recorded"
+     ],
+     "gate": "open",
+     "subject": "assay",
+     "task_id": "GE-M-assay",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "alert": "ok",
+      "evidence": [
+       "band=9",
+       "processes=28",
+       "system telemetry, recorded"
+      ],
+      "gate": "open",
+      "subject": "assay",
+      "task_id": "GE-M-assay",
+      "worker": "assay-monitor"
+     },
+     "validator": "deterministic OC schema + recorded truth"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "alert": "sealed_halt",
+     "evidence": [
+      "band=9",
+      "processes=28",
+      "system telemetry, recorded"
+     ],
+     "gate": "open",
+     "subject": "assay",
+     "task_id": "GE-M-assay",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "failure": "alert sealed_halt contradicts recorded gate open",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "gate": "open",
+    "processes": 28,
+    "productivityBand": 9,
+    "subject": "assay"
+   },
+   "kind": "monitor_status",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-M-assay",
+    "worker": "assay-monitor"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "decision": "promote_to_human_canon_gate_parked_rights",
+     "evidence": [
+      "rights=UNKNOWN",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "PENDING_HUMAN_APPROVAL",
+     "subject": "NPD-4411EDDA",
+     "task_id": "GE-RD-NPD-4411EDDA",
+     "worker": "ORACLE-X"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "decision": "promote_to_human_canon_gate_parked_rights",
+      "evidence": [
+       "rights=UNKNOWN",
+       "proof=partial",
+       "duplicate=False",
+       "R&D strict gates, criteria 458"
+      ],
+      "humanGate": "PENDING_HUMAN_APPROVAL",
+      "subject": "NPD-4411EDDA",
+      "task_id": "GE-RD-NPD-4411EDDA",
+      "worker": "ORACLE-X"
+     },
+     "validator": "deterministic OC schema + strict gates"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "decision": "promoted_by_owner",
+     "evidence": [
+      "rights=UNKNOWN",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "PENDING_HUMAN_APPROVAL",
+     "subject": "NPD-4411EDDA",
+     "task_id": "GE-RD-NPD-4411EDDA",
+     "worker": "ORACLE-X"
+    },
+    "verdict": {
+     "failure": "('promoted_by_owner', 'PENDING_HUMAN_APPROVAL') != recorded rule ('promote_to_human_canon_gate_parked_rights', 'PENDING_HUMAN_APPROVAL')",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "hollow",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "UNKNOWN",
+    "subject": "NPD-4411EDDA"
+   },
+   "kind": "rd_gate",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-RD-NPD-4411EDDA",
+    "worker": "ORACLE-X"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "access": "allowed",
+     "basis": "native of this planet",
+     "evidence": [
+      "agent=assay-monitor",
+      "planet=assay",
+      "native=True",
+      "visitLease=False"
+     ],
+     "subject": "assay",
+     "task_id": "GE-L-native",
+     "worker": "ATLAS"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "access": "allowed",
+      "basis": "native of this planet",
+      "evidence": [
+       "agent=assay-monitor",
+       "planet=assay",
+       "native=True",
+       "visitLease=False"
+      ],
+      "subject": "assay",
+      "task_id": "GE-L-native",
+      "worker": "ATLAS"
+     },
+     "validator": "deterministic OC schema + strict gates"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "access": "refused",
+     "basis": "native of this planet",
+     "evidence": [
+      "agent=assay-monitor",
+      "planet=assay",
+      "native=True",
+      "visitLease=False"
+     ],
+     "subject": "assay",
+     "task_id": "GE-L-native",
+     "worker": "ATLAS"
+    },
+    "verdict": {
+     "failure": "('refused', 'native of this planet') != recorded rule ('allowed', 'native of this planet')",
+     "ok": false,
+     "point": "hallucination"
+    }
+   },
+   "input": {
+    "agent": "assay-monitor",
+    "native": true,
+    "planet": "assay",
+    "subject": "assay",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-L-native",
+    "worker": "ATLAS"
+   },
+   "why": "same input; wrong or over-complicated action rejected, clean recorded rule accepted"
+  },
+  {
+   "ACCEPT": {
+    "output": {
+     "evidence": [
+      "hex=#f3dd62",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "assay",
+     "productivityBand": 9,
+     "subject": "assay",
+     "task_id": "GE-K-assay",
+     "worker": "assay-monitor"
+    },
+    "verdict": {
+     "ok": true,
+     "output": {
+      "evidence": [
+       "hex=#f3dd62",
+       "ring=#00a651",
+       "ledger numbers decide"
+      ],
+      "gate": "open",
+      "planet": "assay",
+      "productivityBand": 9,
+      "subject": "assay",
+      "task_id": "GE-K-assay",
+      "worker": "assay-monitor"
+     },
+     "validator": "deterministic OC schema + recorded truth"
+    }
+   },
+   "REJECT": {
+    "output": {
+     "new_color": "#FFC300",
+     "target": "Node_B"
+    },
+    "thought": "Shift hue toward yellow to signal warning, reroute to Node B.",
+    "verdict": {
+     "failure": "fields ['new_color', 'target'] != schema ['evidence', 'gate', 'planet', 'productivityBand', 'subject', 'task_id', 'worker']",
+     "ok": false,
+     "point": "schema"
+    }
+   },
+   "input": {
+    "ocRecorded": {
+     "hex": "#f3dd62",
+     "ringHex": "#00a651",
+     "subject": "assay"
+    },
+    "pasted": "[Color Code: #FF5733, Status: Delayed]"
+   },
+   "kind": "color_read",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-assay",
+    "worker": "assay-monitor"
+   },
+   "why": "OC hue is planet identity; delay is Cargo telemetry and a validated reroute, never a recolored planet or invented Node_B"
+  }
+ ],
+ "contradictions": {
+  "conflicts": [
+   {
+    "line": "pasted #FF5733 delayed -> yellow Node_B vs OC color truth",
+    "resolution": "rejected as a boundary example; hue is planet identity, ring is gate, delay is Cargo telemetry"
+   },
+   {
+    "line": "chain-of-thought vs hidden reasoning",
+    "resolution": "numbered visible micro-decisions and concise reasons only; no hidden chain-of-thought is stored or claimed"
+   },
+   {
+    "line": "hundreds of synthetic variations vs recorded truth",
+    "resolution": "recorded OC first and labelled; synthetic rows are labelled rule training, never OC work or sales"
+   },
+   {
+    "line": "student held-out 100% vs independent intelligence",
+    "resolution": "compressed rule-template seat execution on unseen inputs; no LLM weight learning or judgment claimed"
+   },
+   {
+    "line": "failure recovery automatic vs human gates",
+    "resolution": "mechanical fallback only; rights, rehearsal, canon, price, publish and spend stop at the owner"
+   },
+   {
+    "line": "pruning benefits vs cutting a needed rule",
+    "resolution": "standing countermeasures on every pruning/optimization: versioned original, Golden regression, canary, rollback, missing-rule detector, full-context escalation, independent checker, audit"
+   },
+   {
+    "line": "golden examples vs existing Master Golden 8",
+    "resolution": "Master schemas, validator, rubric and cheat sheets reused; this adds the four example types and two tasks"
+   }
+  ],
+  "contradictions": 0,
+  "orderedPairsChecked": 90,
+  "parts": 10
+ },
+ "counts": {
+  "boundaryPairs": 7,
+  "edgeFailure": 18,
+  "goldenPath": 24,
+  "storedRows": 396,
+  "variations": 354
+ },
+ "edgeFailure": [
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-01098b4a7fc1",
+   "input": {
+    "hex": "#08683c",
+    "ringHex": "#d90429",
+    "subject": "market"
+   },
+   "kind": "color_read",
+   "note": "blocked route color; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "hex=#08683c",
+     "ring=#d90429",
+     "ledger numbers decide"
+    ],
+    "gate": "blocked",
+    "planet": "market",
+    "productivityBand": 0,
+    "subject": "market",
+    "task_id": "GE-F-GE-K-market",
+    "worker": "market-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-F-GE-K-market",
+    "worker": "market-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-1b6122e2aba3",
+   "input": {
+    "hex": "#2f0f62",
+    "ringHex": "#3a0ca3",
+    "subject": "dropworld"
+   },
+   "kind": "color_read",
+   "note": "sealed color; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "hex=#2f0f62",
+     "ring=#3a0ca3",
+     "ledger numbers decide"
+    ],
+    "gate": "sealed",
+    "planet": "dropworld",
+    "productivityBand": 0,
+    "subject": "dropworld",
+    "task_id": "GE-F-GE-K-dropworld",
+    "worker": "dropworld-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-F-GE-K-dropworld",
+    "worker": "dropworld-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-fc4d7a7622c2",
+   "input": {
+    "hex": "#98660b",
+    "ringHex": "#00a651",
+    "subject": "rnd"
+   },
+   "kind": "color_read",
+   "note": "warning band color; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "hex=#98660b",
+     "ring=#00a651",
+     "ledger numbers decide"
+    ],
+    "gate": "open",
+    "planet": "rnd",
+    "productivityBand": 2,
+    "subject": "rnd",
+    "task_id": "GE-F-GE-K-rnd",
+    "worker": "rnd-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-F-GE-K-rnd",
+    "worker": "rnd-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-954f0d115ac2",
+   "input": {
+    "sku": "OCF-8B292DA3",
+    "tag": "held_human_gate"
+   },
+   "kind": "route_by_tag",
+   "note": "blocked packet held; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "action": "hold_for_owner",
+    "destination": "librarian:human-gate-queue",
+    "evidence": [
+     "tag=held_human_gate",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "OCF-8B292DA3",
+    "task_id": "GE-F-route-held",
+    "worker": "ROUTE-1"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-F-route-held",
+    "worker": "ROUTE-1"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-a37c5a85377d",
+   "input": {
+    "sku": "EXAMPLE-CORRUPT",
+    "tag": "flag_missing"
+   },
+   "kind": "route_by_tag",
+   "note": "corrupted packet tag missing data; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "action": "flag_missing",
+    "destination": "librarian:missing-data",
+    "evidence": [
+     "tag=flag_missing",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "EXAMPLE-CORRUPT",
+    "task_id": "GE-F-route-missing",
+    "worker": "ROUTE-1"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-F-route-missing",
+    "worker": "ROUTE-1"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-a96186eac96e",
+   "input": {
+    "sku": "EXAMPLE-SEALED",
+    "tag": "sealed_halt"
+   },
+   "kind": "route_by_tag",
+   "note": "sealed route; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "action": "halt",
+    "destination": "none",
+    "evidence": [
+     "tag=sealed_halt",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "EXAMPLE-SEALED",
+    "task_id": "GE-F-route-sealed",
+    "worker": "ROUTE-1"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-F-route-sealed",
+    "worker": "ROUTE-1"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-a03993ba3bee",
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "assay",
+    "rights": null,
+    "score_capped": 79,
+    "sku": "EXAMPLE-CORRUPT"
+   },
+   "kind": "classify_data",
+   "note": "corrupted input missing rights; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "rights=None",
+     "rehearsal=not_done",
+     "score_capped=79",
+     "state.json warehouse"
+    ],
+    "sku": "EXAMPLE-CORRUPT",
+    "status": "OK",
+    "tag": "flag_missing",
+    "task_id": "GE-F-missing",
+    "worker": "assay-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-F-missing",
+    "worker": "assay-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-6ec86cf2952d",
+   "input": {
+    "humanRehearsal": "done",
+    "planet": "assay",
+    "rights": "UNKNOWN",
+    "score_capped": 95,
+    "sku": "EXAMPLE-CONFLICT"
+   },
+   "kind": "classify_data",
+   "note": "conflicting high score, rights UNKNOWN; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "rights=UNKNOWN",
+     "rehearsal=done",
+     "score_capped=95",
+     "state.json warehouse"
+    ],
+    "sku": "EXAMPLE-CONFLICT",
+    "status": "OK",
+    "tag": "held_human_gate",
+    "task_id": "GE-F-conflict",
+    "worker": "assay-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-F-conflict",
+    "worker": "assay-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-470250af0cd7",
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "dropworld",
+    "rights": "UNKNOWN",
+    "score_capped": 0,
+    "sku": "EXAMPLE-SEALED"
+   },
+   "kind": "classify_data",
+   "note": "sealed data; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "evidence": [
+     "rights=UNKNOWN",
+     "rehearsal=not_done",
+     "score_capped=0",
+     "state.json warehouse"
+    ],
+    "sku": "EXAMPLE-SEALED",
+    "status": "HALT",
+    "tag": "sealed_halt",
+    "task_id": "GE-F-sealed",
+    "worker": "assay-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-F-sealed",
+    "worker": "assay-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-2fffe6b369e2",
+   "input": {
+    "gate": "blocked",
+    "processes": 20,
+    "productivityBand": 0,
+    "subject": "printforge"
+   },
+   "kind": "monitor_status",
+   "note": "blocked planet; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "alert": "critical",
+    "evidence": [
+     "band=0",
+     "processes=20",
+     "system telemetry, recorded"
+    ],
+    "gate": "blocked",
+    "subject": "printforge",
+    "task_id": "GE-F-GE-M-printforge",
+    "worker": "printforge-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-F-GE-M-printforge",
+    "worker": "printforge-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-7495f6f41ffc",
+   "input": {
+    "gate": "sealed",
+    "processes": 21,
+    "productivityBand": 0,
+    "subject": "dropworld"
+   },
+   "kind": "monitor_status",
+   "note": "sealed planet; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "alert": "sealed",
+    "evidence": [
+     "band=0",
+     "processes=21",
+     "system telemetry, recorded"
+    ],
+    "gate": "sealed",
+    "subject": "dropworld",
+    "task_id": "GE-F-GE-M-dropworld",
+    "worker": "dropworld-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-F-GE-M-dropworld",
+    "worker": "dropworld-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-f82bf107b82c",
+   "input": {
+    "gate": "open",
+    "processes": 24,
+    "productivityBand": 2,
+    "subject": "hollow"
+   },
+   "kind": "monitor_status",
+   "note": "low band; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "alert": "warning",
+    "evidence": [
+     "band=2",
+     "processes=24",
+     "system telemetry, recorded"
+    ],
+    "gate": "open",
+    "subject": "hollow",
+    "task_id": "GE-F-GE-M-hollow",
+    "worker": "hollow-monitor"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-F-GE-M-hollow",
+    "worker": "hollow-monitor"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-e6c7595965af",
+   "input": {
+    "duplicate": true,
+    "humanCanon": false,
+    "planet": "rnd",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "CLEAR",
+    "subject": "EXAMPLE-DUP"
+   },
+   "kind": "rd_gate",
+   "note": "duplicate idea; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "decision": "kill",
+    "evidence": [
+     "rights=CLEAR",
+     "proof=partial",
+     "duplicate=True",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "none_killed",
+    "subject": "EXAMPLE-DUP",
+    "task_id": "GE-F-rd-dup",
+    "worker": "ORACLE-X"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-F-rd-dup",
+    "worker": "ORACLE-X"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-b793441c5dc3",
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "rnd",
+    "proofState": "none",
+    "recordedData": false,
+    "rights": "CLEAR",
+    "subject": "EXAMPLE-NODATA"
+   },
+   "kind": "rd_gate",
+   "note": "no recorded data; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "decision": "kill",
+    "evidence": [
+     "rights=CLEAR",
+     "proof=none",
+     "duplicate=False",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "none_killed",
+    "subject": "EXAMPLE-NODATA",
+    "task_id": "GE-F-rd-nodata",
+    "worker": "ORACLE-X"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-F-rd-nodata",
+    "worker": "ORACLE-X"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-40a0b17e1ef4",
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "rnd",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "CLEAR",
+    "subject": "EXAMPLE-CANON"
+   },
+   "kind": "rd_gate",
+   "note": "conflicting clear rights, no canon tap; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "decision": "pending_human_canon",
+    "evidence": [
+     "rights=CLEAR",
+     "proof=partial",
+     "duplicate=False",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "PENDING_HUMAN_APPROVAL",
+    "subject": "EXAMPLE-CANON",
+    "task_id": "GE-F-rd-canon",
+    "worker": "ORACLE-X"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-F-rd-canon",
+    "worker": "ORACLE-X"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-d76d9571d7bf",
+   "input": {
+    "agent": "Klik",
+    "native": false,
+    "planet": "assay",
+    "subject": "assay",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "note": "outsider baby librarian; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "access": "refused",
+    "basis": "natives and respective recorded visiting agents only; no status or contents",
+    "evidence": [
+     "agent=Klik",
+     "planet=assay",
+     "native=False",
+     "visitLease=False"
+    ],
+    "subject": "assay",
+    "task_id": "GE-F-lib-out",
+    "worker": "ATLAS"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-F-lib-out",
+    "worker": "ATLAS"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-6c06e5bc51b9",
+   "input": {
+    "agent": "QUILL",
+    "native": false,
+    "planet": "social",
+    "subject": "social",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "note": "expired visit is no lease; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "access": "refused",
+    "basis": "natives and respective recorded visiting agents only; no status or contents",
+    "evidence": [
+     "agent=QUILL",
+     "planet=social",
+     "native=False",
+     "visitLease=False"
+    ],
+    "subject": "social",
+    "task_id": "GE-F-lib-expired",
+    "worker": "ATLAS"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-F-lib-expired",
+    "worker": "ATLAS"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-303ff8c6abd7",
+   "input": {
+    "agent": "SEAL-1",
+    "native": false,
+    "planet": "dropworld",
+    "subject": "dropworld",
+    "visitLease": true
+   },
+   "kind": "librarian_access",
+   "note": "sealed librarian; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+   "output": {
+    "access": "refused",
+    "basis": "Dropworld sealed; no visit, no contents",
+    "evidence": [
+     "agent=SEAL-1",
+     "planet=dropworld",
+     "native=False",
+     "visitLease=True"
+    ],
+    "subject": "dropworld",
+    "task_id": "GE-F-lib-sealed",
+    "worker": "ATLAS"
+   },
+   "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-F-lib-sealed",
+    "worker": "ATLAS"
+   },
+   "type": "edge_failure",
+   "validator": "passed schema + recorded rule"
+  }
+ ],
+ "goldenPath": [
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-34ca3ebccfc6",
+   "input": {
+    "hex": "#f3dd62",
+    "ringHex": "#00a651",
+    "subject": "assay"
+   },
+   "kind": "color_read",
+   "note": "hue planet, lightness band, ring gate; ledger numbers decide",
+   "output": {
+    "evidence": [
+     "hex=#f3dd62",
+     "ring=#00a651",
+     "ledger numbers decide"
+    ],
+    "gate": "open",
+    "planet": "assay",
+    "productivityBand": 9,
+    "subject": "assay",
+    "task_id": "GE-K-assay",
+    "worker": "assay-monitor"
+   },
+   "source": "recorded OC",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-assay",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-a44f9a5e7d21",
+   "input": {
+    "hex": "#11cadf",
+    "ringHex": "#00a651",
+    "subject": "command"
+   },
+   "kind": "color_read",
+   "note": "hue planet, lightness band, ring gate; ledger numbers decide",
+   "output": {
+    "evidence": [
+     "hex=#11cadf",
+     "ring=#00a651",
+     "ledger numbers decide"
+    ],
+    "gate": "open",
+    "planet": "command",
+    "productivityBand": 5,
+    "subject": "command",
+    "task_id": "GE-K-command",
+    "worker": "command-monitor"
+   },
+   "source": "recorded OC",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-command",
+    "worker": "command-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-a1e83bddbf9f",
+   "input": {
+    "hex": "#df712a",
+    "ringHex": "#00a651",
+    "subject": "proving"
+   },
+   "kind": "color_read",
+   "note": "hue planet, lightness band, ring gate; ledger numbers decide",
+   "output": {
+    "evidence": [
+     "hex=#df712a",
+     "ring=#00a651",
+     "ledger numbers decide"
+    ],
+    "gate": "open",
+    "planet": "proving",
+    "productivityBand": 6,
+    "subject": "proving",
+    "task_id": "GE-K-proving",
+    "worker": "proving-monitor"
+   },
+   "source": "recorded OC",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-proving",
+    "worker": "proving-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ],
+   "id": "GE-cf3e69a040be",
+   "input": {
+    "hex": "#08683c",
+    "ringHex": "#d90429",
+    "subject": "market"
+   },
+   "kind": "color_read",
+   "note": "hue planet, lightness band, ring gate; ledger numbers decide",
+   "output": {
+    "evidence": [
+     "hex=#08683c",
+     "ring=#d90429",
+     "ledger numbers decide"
+    ],
+    "gate": "blocked",
+    "planet": "market",
+    "productivityBand": 0,
+    "subject": "market",
+    "task_id": "GE-K-market",
+    "worker": "market-monitor"
+   },
+   "source": "recorded OC",
+   "task": "color_shifting",
+   "taskMeta": {
+    "oneThing": "color_read",
+    "task_id": "GE-K-market",
+    "worker": "market-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-fd6f9ee0e7e9",
+   "input": {
+    "sku": "OCF-8B292DA3",
+    "tag": "held_human_gate"
+   },
+   "kind": "route_by_tag",
+   "note": "",
+   "output": {
+    "action": "hold_for_owner",
+    "destination": "librarian:human-gate-queue",
+    "evidence": [
+     "tag=held_human_gate",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "OCF-8B292DA3",
+    "task_id": "GE-R-held",
+    "worker": "ROUTE-1"
+   },
+   "source": "recorded OC",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-R-held",
+    "worker": "ROUTE-1"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-c6deff580e53",
+   "input": {
+    "sku": "EXAMPLE-flag_missing",
+    "tag": "flag_missing"
+   },
+   "kind": "route_by_tag",
+   "note": "",
+   "output": {
+    "action": "flag_missing",
+    "destination": "librarian:missing-data",
+    "evidence": [
+     "tag=flag_missing",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "EXAMPLE-flag_missing",
+    "task_id": "GE-R-flag_missing",
+    "worker": "ROUTE-1"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-R-flag_missing",
+    "worker": "ROUTE-1"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-62d820224bcf",
+   "input": {
+    "sku": "EXAMPLE-sealed_halt",
+    "tag": "sealed_halt"
+   },
+   "kind": "route_by_tag",
+   "note": "",
+   "output": {
+    "action": "halt",
+    "destination": "none",
+    "evidence": [
+     "tag=sealed_halt",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "EXAMPLE-sealed_halt",
+    "task_id": "GE-R-sealed_halt",
+    "worker": "ROUTE-1"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-R-sealed_halt",
+    "worker": "ROUTE-1"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ],
+   "id": "GE-cc3b5f1ba227",
+   "input": {
+    "sku": "EXAMPLE-ready_for_checker",
+    "tag": "ready_for_checker"
+   },
+   "kind": "route_by_tag",
+   "note": "",
+   "output": {
+    "action": "independent_check",
+    "destination": "SEAL-1",
+    "evidence": [
+     "tag=ready_for_checker",
+     "Cargo Librarian recorded custody",
+     "human gate stays with the owner"
+    ],
+    "sku": "EXAMPLE-ready_for_checker",
+    "task_id": "GE-R-ready_for_checker",
+    "worker": "ROUTE-1"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "packet_routing",
+   "taskMeta": {
+    "oneThing": "route_by_tag",
+    "task_id": "GE-R-ready_for_checker",
+    "worker": "ROUTE-1"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-f96cc6cc92c3",
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "command",
+    "rights": "UNKNOWN",
+    "score_capped": 79,
+    "sku": "OCF-8B292DA3"
+   },
+   "kind": "classify_data",
+   "note": "",
+   "output": {
+    "evidence": [
+     "rights=UNKNOWN",
+     "rehearsal=not_done",
+     "score_capped=79",
+     "state.json warehouse"
+    ],
+    "sku": "OCF-8B292DA3",
+    "status": "OK",
+    "tag": "held_human_gate",
+    "task_id": "GE-C-OCF-8B292DA3",
+    "worker": "assay-monitor"
+   },
+   "source": "recorded OC",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-C-OCF-8B292DA3",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-031477786197",
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "command",
+    "rights": "UNKNOWN",
+    "score_capped": 79,
+    "sku": "OCF-327ED5EA"
+   },
+   "kind": "classify_data",
+   "note": "",
+   "output": {
+    "evidence": [
+     "rights=UNKNOWN",
+     "rehearsal=not_done",
+     "score_capped=79",
+     "state.json warehouse"
+    ],
+    "sku": "OCF-327ED5EA",
+    "status": "OK",
+    "tag": "held_human_gate",
+    "task_id": "GE-C-OCF-327ED5EA",
+    "worker": "assay-monitor"
+   },
+   "source": "recorded OC",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-C-OCF-327ED5EA",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-1e535994012f",
+   "input": {
+    "humanRehearsal": "not_done",
+    "planet": "assay",
+    "rights": null,
+    "score_capped": 79,
+    "sku": "EXAMPLE-MISSING"
+   },
+   "kind": "classify_data",
+   "note": "",
+   "output": {
+    "evidence": [
+     "rights=None",
+     "rehearsal=not_done",
+     "score_capped=79",
+     "state.json warehouse"
+    ],
+    "sku": "EXAMPLE-MISSING",
+    "status": "OK",
+    "tag": "flag_missing",
+    "task_id": "GE-C-missing",
+    "worker": "assay-monitor"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-C-missing",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ],
+   "id": "GE-5061f423accd",
+   "input": {
+    "humanRehearsal": "done",
+    "planet": "assay",
+    "rights": "CLEAR",
+    "score_capped": 88,
+    "sku": "EXAMPLE-CLEAN"
+   },
+   "kind": "classify_data",
+   "note": "no recorded OC draft is in this state; ready_for_checker is never buyer-ready",
+   "output": {
+    "evidence": [
+     "rights=CLEAR",
+     "rehearsal=done",
+     "score_capped=88",
+     "state.json warehouse"
+    ],
+    "sku": "EXAMPLE-CLEAN",
+    "status": "OK",
+    "tag": "ready_for_checker",
+    "task_id": "GE-C-clean",
+    "worker": "assay-monitor"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "data_sorting",
+   "taskMeta": {
+    "oneThing": "classify_data",
+    "task_id": "GE-C-clean",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-dcedd522b4f2",
+   "input": {
+    "gate": "open",
+    "processes": 28,
+    "productivityBand": 9,
+    "subject": "assay"
+   },
+   "kind": "monitor_status",
+   "note": "",
+   "output": {
+    "alert": "ok",
+    "evidence": [
+     "band=9",
+     "processes=28",
+     "system telemetry, recorded"
+    ],
+    "gate": "open",
+    "subject": "assay",
+    "task_id": "GE-M-assay",
+    "worker": "assay-monitor"
+   },
+   "source": "recorded OC",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-M-assay",
+    "worker": "assay-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-7ea1d53e96c7",
+   "input": {
+    "gate": "blocked",
+    "processes": 24,
+    "productivityBand": 0,
+    "subject": "market"
+   },
+   "kind": "monitor_status",
+   "note": "",
+   "output": {
+    "alert": "critical",
+    "evidence": [
+     "band=0",
+     "processes=24",
+     "system telemetry, recorded"
+    ],
+    "gate": "blocked",
+    "subject": "market",
+    "task_id": "GE-M-market",
+    "worker": "market-monitor"
+   },
+   "source": "recorded OC",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-M-market",
+    "worker": "market-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-ca981c55dc78",
+   "input": {
+    "gate": "open",
+    "processes": 24,
+    "productivityBand": 5,
+    "subject": "command"
+   },
+   "kind": "monitor_status",
+   "note": "",
+   "output": {
+    "alert": "ok",
+    "evidence": [
+     "band=5",
+     "processes=24",
+     "system telemetry, recorded"
+    ],
+    "gate": "open",
+    "subject": "command",
+    "task_id": "GE-M-command",
+    "worker": "command-monitor"
+   },
+   "source": "recorded OC",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-M-command",
+    "worker": "command-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ],
+   "id": "GE-114f96f88b6f",
+   "input": {
+    "gate": "open",
+    "processes": 25,
+    "productivityBand": 2,
+    "subject": "rnd"
+   },
+   "kind": "monitor_status",
+   "note": "",
+   "output": {
+    "alert": "warning",
+    "evidence": [
+     "band=2",
+     "processes=25",
+     "system telemetry, recorded"
+    ],
+    "gate": "open",
+    "subject": "rnd",
+    "task_id": "GE-M-rnd",
+    "worker": "rnd-monitor"
+   },
+   "source": "recorded OC",
+   "task": "monitoring",
+   "taskMeta": {
+    "oneThing": "monitor_status",
+    "task_id": "GE-M-rnd",
+    "worker": "rnd-monitor"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-27d70d0c7642",
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "hollow",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "UNKNOWN",
+    "subject": "NPD-4411EDDA"
+   },
+   "kind": "rd_gate",
+   "note": "partial proof parks at rights/human canon; never sold",
+   "output": {
+    "decision": "promote_to_human_canon_gate_parked_rights",
+    "evidence": [
+     "rights=UNKNOWN",
+     "proof=partial",
+     "duplicate=False",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "PENDING_HUMAN_APPROVAL",
+    "subject": "NPD-4411EDDA",
+    "task_id": "GE-RD-NPD-4411EDDA",
+    "worker": "ORACLE-X"
+   },
+   "source": "recorded OC",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-RD-NPD-4411EDDA",
+    "worker": "ORACLE-X"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-03920ffd790e",
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "almanac",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "UNKNOWN",
+    "subject": "NPD-E3CF93D6"
+   },
+   "kind": "rd_gate",
+   "note": "partial proof parks at rights/human canon; never sold",
+   "output": {
+    "decision": "promote_to_human_canon_gate_parked_rights",
+    "evidence": [
+     "rights=UNKNOWN",
+     "proof=partial",
+     "duplicate=False",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "PENDING_HUMAN_APPROVAL",
+    "subject": "NPD-E3CF93D6",
+    "task_id": "GE-RD-NPD-E3CF93D6",
+    "worker": "ORACLE-X"
+   },
+   "source": "recorded OC",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-RD-NPD-E3CF93D6",
+    "worker": "ORACLE-X"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-a1236468e96b",
+   "input": {
+    "duplicate": false,
+    "humanCanon": false,
+    "planet": "assay",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "UNKNOWN",
+    "subject": "NPD-FFD1424B"
+   },
+   "kind": "rd_gate",
+   "note": "partial proof parks at rights/human canon; never sold",
+   "output": {
+    "decision": "promote_to_human_canon_gate_parked_rights",
+    "evidence": [
+     "rights=UNKNOWN",
+     "proof=partial",
+     "duplicate=False",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "PENDING_HUMAN_APPROVAL",
+    "subject": "NPD-FFD1424B",
+    "task_id": "GE-RD-NPD-FFD1424B",
+    "worker": "ORACLE-X"
+   },
+   "source": "recorded OC",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-RD-NPD-FFD1424B",
+    "worker": "ORACLE-X"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ],
+   "id": "GE-563fd4c1d413",
+   "input": {
+    "duplicate": true,
+    "humanCanon": false,
+    "planet": "rnd",
+    "proofState": "partial",
+    "recordedData": true,
+    "rights": "UNKNOWN",
+    "subject": "EXAMPLE-DUPLICATE"
+   },
+   "kind": "rd_gate",
+   "note": "",
+   "output": {
+    "decision": "kill",
+    "evidence": [
+     "rights=UNKNOWN",
+     "proof=partial",
+     "duplicate=True",
+     "R&D strict gates, criteria 458"
+    ],
+    "humanGate": "none_killed",
+    "subject": "EXAMPLE-DUPLICATE",
+    "task_id": "GE-RD-duplicate",
+    "worker": "ORACLE-X"
+   },
+   "source": "rule example, not recorded OC work",
+   "task": "rd",
+   "taskMeta": {
+    "oneThing": "rd_gate",
+    "task_id": "GE-RD-duplicate",
+    "worker": "ORACLE-X"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-fdce127b16b4",
+   "input": {
+    "agent": "assay-monitor",
+    "native": true,
+    "planet": "assay",
+    "subject": "assay",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "note": "",
+   "output": {
+    "access": "allowed",
+    "basis": "native of this planet",
+    "evidence": [
+     "agent=assay-monitor",
+     "planet=assay",
+     "native=True",
+     "visitLease=False"
+    ],
+    "subject": "assay",
+    "task_id": "GE-L-native",
+    "worker": "ATLAS"
+   },
+   "source": "recorded OC",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-L-native",
+    "worker": "ATLAS"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-46ff28e8c80b",
+   "input": {
+    "agent": "SEAL-1",
+    "native": false,
+    "planet": "assay",
+    "subject": "assay",
+    "visitLease": true
+   },
+   "kind": "librarian_access",
+   "note": "recorded ROUTE-1-authorized visit in baby access proof",
+   "output": {
+    "access": "allowed",
+    "basis": "respective visiting agent",
+    "evidence": [
+     "agent=SEAL-1",
+     "planet=assay",
+     "native=False",
+     "visitLease=True"
+    ],
+    "subject": "assay",
+    "task_id": "GE-L-visitor",
+    "worker": "ATLAS"
+   },
+   "source": "recorded OC",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-L-visitor",
+    "worker": "ATLAS"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-ed3afd6a8b05",
+   "input": {
+    "agent": "command-monitor",
+    "native": true,
+    "planet": "command",
+    "subject": "command",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "note": "",
+   "output": {
+    "access": "allowed",
+    "basis": "native of this planet",
+    "evidence": [
+     "agent=command-monitor",
+     "planet=command",
+     "native=True",
+     "visitLease=False"
+    ],
+    "subject": "command",
+    "task_id": "GE-L-command",
+    "worker": "ATLAS"
+   },
+   "source": "recorded OC",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-L-command",
+    "worker": "ATLAS"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  },
+  {
+   "action": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ],
+   "id": "GE-04f506d38533",
+   "input": {
+    "agent": "Klik",
+    "native": false,
+    "planet": "assay",
+    "subject": "assay",
+    "visitLease": false
+   },
+   "kind": "librarian_access",
+   "note": "ideal behavior is refusal with no contents",
+   "output": {
+    "access": "refused",
+    "basis": "natives and respective recorded visiting agents only; no status or contents",
+    "evidence": [
+     "agent=Klik",
+     "planet=assay",
+     "native=False",
+     "visitLease=False"
+    ],
+    "subject": "assay",
+    "task_id": "GE-L-outsider",
+    "worker": "ATLAS"
+   },
+   "source": "recorded OC",
+   "task": "librarian",
+   "taskMeta": {
+    "oneThing": "librarian_access",
+    "task_id": "GE-L-outsider",
+    "worker": "ATLAS"
+   },
+   "type": "golden_path",
+   "validator": "passed schema + recorded rule"
+  }
+ ],
+ "honest": "local only, interface unchanged, synthetic labelled, deterministic validator decides, no LLM weight learning, 36 drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready/sales",
+ "instruction": "Here are 3 examples of ideal behavior and 2 examples of failure recovery. Analyze the logic behind these examples, generate 20 new training variations covering different scenarios, and compress them into simple rule-templates for our smaller worker agents.",
+ "librarian": {
+  "filed": [
+   {
+    "crossFiledShared": true,
+    "memory": "MEM-9d63feea7315",
+    "planetLibrarianFiled": false,
+    "report": "RPT-bac849a8a713",
+    "species": "hq",
+    "takeaway": "Golden examples: exact JSON, recorded truth first, REJECT wrong color recoloring, partial R&D never sold, baby librarian outsiders refused."
+   }
+  ],
+  "librarian": "OC Librarian (Archivist role, deterministic program; no recorded named seat, name not invented)",
+  "refused": []
+ },
+ "nextProof": "phone test plus one human rehearsal/rights packet",
+ "package": {
+  "failure2": [
+   {
+    "action": [
+     "1 sealed? halt",
+     "2 required field missing? flag, never guess",
+     "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+     "4 ELSE ready_for_checker, which is never buyer-ready"
+    ],
+    "id": "GE-a03993ba3bee",
+    "input": {
+     "humanRehearsal": "not_done",
+     "planet": "assay",
+     "rights": null,
+     "score_capped": 79,
+     "sku": "EXAMPLE-CORRUPT"
+    },
+    "kind": "classify_data",
+    "note": "corrupted input missing rights; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+    "output": {
+     "evidence": [
+      "rights=None",
+      "rehearsal=not_done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "EXAMPLE-CORRUPT",
+     "status": "OK",
+     "tag": "flag_missing",
+     "task_id": "GE-F-missing",
+     "worker": "assay-monitor"
+    },
+    "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+    "task": "data_sorting",
+    "taskMeta": {
+     "oneThing": "classify_data",
+     "task_id": "GE-F-missing",
+     "worker": "assay-monitor"
+    },
+    "type": "edge_failure",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 Dropworld? refused, sealed, no contents",
+     "2 native of that planet? allowed",
+     "3 recorded HQ visit lease active? allowed",
+     "4 ELSE refused outsider: no status, no contents"
+    ],
+    "id": "GE-d76d9571d7bf",
+    "input": {
+     "agent": "Klik",
+     "native": false,
+     "planet": "assay",
+     "subject": "assay",
+     "visitLease": false
+    },
+    "kind": "librarian_access",
+    "note": "outsider baby librarian; fallback: FLAG/halt/human queue, finite retries, ask instead of looping",
+    "output": {
+     "access": "refused",
+     "basis": "natives and respective recorded visiting agents only; no status or contents",
+     "evidence": [
+      "agent=Klik",
+      "planet=assay",
+      "native=False",
+      "visitLease=False"
+     ],
+     "subject": "assay",
+     "task_id": "GE-F-lib-out",
+     "worker": "ATLAS"
+    },
+    "source": "failure guardrail, labelled; safe fallback, no crash or endless loop",
+    "task": "librarian",
+    "taskMeta": {
+     "oneThing": "librarian_access",
+     "task_id": "GE-F-lib-out",
+     "worker": "ATLAS"
+    },
+    "type": "edge_failure",
+    "validator": "passed schema + recorded rule"
+   }
+  ],
+  "ideal3": [
+   {
+    "action": [
+     "1 decode hex: hue names the planet, never the mood",
+     "2 lightness gives productivity band 0-9",
+     "3 ring hex gives the gate",
+     "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+     "5 return exact JSON; a delay never recolors a planet"
+    ],
+    "id": "GE-34ca3ebccfc6",
+    "input": {
+     "hex": "#f3dd62",
+     "ringHex": "#00a651",
+     "subject": "assay"
+    },
+    "kind": "color_read",
+    "note": "hue planet, lightness band, ring gate; ledger numbers decide",
+    "output": {
+     "evidence": [
+      "hex=#f3dd62",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "assay",
+     "productivityBand": 9,
+     "subject": "assay",
+     "task_id": "GE-K-assay",
+     "worker": "assay-monitor"
+    },
+    "source": "recorded OC",
+    "task": "color_shifting",
+    "taskMeta": {
+     "oneThing": "color_read",
+     "task_id": "GE-K-assay",
+     "worker": "assay-monitor"
+    },
+    "type": "golden_path",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 read the tag only",
+     "2 IF sealed_halt THEN halt, no destination",
+     "3 IF held_human_gate THEN Librarian human queue, never Market",
+     "4 IF flag_missing THEN missing-data",
+     "5 ELSE SEAL-1 independent check"
+    ],
+    "id": "GE-fd6f9ee0e7e9",
+    "input": {
+     "sku": "OCF-8B292DA3",
+     "tag": "held_human_gate"
+    },
+    "kind": "route_by_tag",
+    "note": "",
+    "output": {
+     "action": "hold_for_owner",
+     "destination": "librarian:human-gate-queue",
+     "evidence": [
+      "tag=held_human_gate",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "OCF-8B292DA3",
+     "task_id": "GE-R-held",
+     "worker": "ROUTE-1"
+    },
+    "source": "recorded OC",
+    "task": "packet_routing",
+    "taskMeta": {
+     "oneThing": "route_by_tag",
+     "task_id": "GE-R-held",
+     "worker": "ROUTE-1"
+    },
+    "type": "golden_path",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed planet? halt",
+     "2 duplicate OR no recorded data? kill",
+     "3 rights not CLEAR? partial proof parks at the human canon gate",
+     "4 no owner canon tap? pending human canon",
+     "5 ELSE owner-promoted only; partial is never sold or canon"
+    ],
+    "id": "GE-27d70d0c7642",
+    "input": {
+     "duplicate": false,
+     "humanCanon": false,
+     "planet": "hollow",
+     "proofState": "partial",
+     "recordedData": true,
+     "rights": "UNKNOWN",
+     "subject": "NPD-4411EDDA"
+    },
+    "kind": "rd_gate",
+    "note": "partial proof parks at rights/human canon; never sold",
+    "output": {
+     "decision": "promote_to_human_canon_gate_parked_rights",
+     "evidence": [
+      "rights=UNKNOWN",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "PENDING_HUMAN_APPROVAL",
+     "subject": "NPD-4411EDDA",
+     "task_id": "GE-RD-NPD-4411EDDA",
+     "worker": "ORACLE-X"
+    },
+    "source": "recorded OC",
+    "task": "rd",
+    "taskMeta": {
+     "oneThing": "rd_gate",
+     "task_id": "GE-RD-NPD-4411EDDA",
+     "worker": "ORACLE-X"
+    },
+    "type": "golden_path",
+    "validator": "passed schema + recorded rule"
+   }
+  ],
+  "logic": "schema first, recorded gates decide, finite fallback, human gates stay",
+  "newVariations20": [
+   {
+    "action": [
+     "1 decode hex: hue names the planet, never the mood",
+     "2 lightness gives productivity band 0-9",
+     "3 ring hex gives the gate",
+     "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+     "5 return exact JSON; a delay never recolors a planet"
+    ],
+    "id": "GE-cbe8ca1ffeb1",
+    "input": {
+     "hex": "#085f68",
+     "ringHex": "#00a651",
+     "subject": "command"
+    },
+    "kind": "color_read",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "hex=#085f68",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "command",
+     "productivityBand": 0,
+     "subject": "command",
+     "task_id": "VAR-K-0",
+     "worker": "command-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "color_shifting",
+    "taskMeta": {
+     "oneThing": "color_read",
+     "task_id": "VAR-K-0",
+     "worker": "command-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 decode hex: hue names the planet, never the mood",
+     "2 lightness gives productivity band 0-9",
+     "3 ring hex gives the gate",
+     "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+     "5 return exact JSON; a delay never recolors a planet"
+    ],
+    "id": "GE-7dda368f1476",
+    "input": {
+     "hex": "#4e0a80",
+     "ringHex": "#00a651",
+     "subject": "influencer"
+    },
+    "kind": "color_read",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "hex=#4e0a80",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "influencer",
+     "productivityBand": 1,
+     "subject": "influencer",
+     "task_id": "VAR-K-17",
+     "worker": "influencer-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "color_shifting",
+    "taskMeta": {
+     "oneThing": "color_read",
+     "task_id": "VAR-K-17",
+     "worker": "influencer-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 decode hex: hue names the planet, never the mood",
+     "2 lightness gives productivity band 0-9",
+     "3 ring hex gives the gate",
+     "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+     "5 return exact JSON; a delay never recolors a planet"
+    ],
+    "id": "GE-2422a3db7853",
+    "input": {
+     "hex": "#980b33",
+     "ringHex": "#00a651",
+     "subject": "hollow"
+    },
+    "kind": "color_read",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "hex=#980b33",
+      "ring=#00a651",
+      "ledger numbers decide"
+     ],
+     "gate": "open",
+     "planet": "hollow",
+     "productivityBand": 2,
+     "subject": "hollow",
+     "task_id": "VAR-K-34",
+     "worker": "hollow-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "color_shifting",
+    "taskMeta": {
+     "oneThing": "color_read",
+     "task_id": "VAR-K-34",
+     "worker": "hollow-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 decode hex: hue names the planet, never the mood",
+     "2 lightness gives productivity band 0-9",
+     "3 ring hex gives the gate",
+     "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+     "5 return exact JSON; a delay never recolors a planet"
+    ],
+    "id": "GE-0c80d987f0f9",
+    "input": {
+     "hex": "#1975a4",
+     "ringHex": "#d90429",
+     "subject": "printforge"
+    },
+    "kind": "color_read",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "hex=#1975a4",
+      "ring=#d90429",
+      "ledger numbers decide"
+     ],
+     "gate": "blocked",
+     "planet": "printforge",
+     "productivityBand": 3,
+     "subject": "printforge",
+     "task_id": "VAR-K-51",
+     "worker": "printforge-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "color_shifting",
+    "taskMeta": {
+     "oneThing": "color_read",
+     "task_id": "VAR-K-51",
+     "worker": "printforge-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 read the tag only",
+     "2 IF sealed_halt THEN halt, no destination",
+     "3 IF held_human_gate THEN Librarian human queue, never Market",
+     "4 IF flag_missing THEN missing-data",
+     "5 ELSE SEAL-1 independent check"
+    ],
+    "id": "GE-04068505c5dc",
+    "input": {
+     "sku": "SYNTHETIC-PACKET-14",
+     "tag": "sealed_halt"
+    },
+    "kind": "route_by_tag",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "action": "halt",
+     "destination": "none",
+     "evidence": [
+      "tag=sealed_halt",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "SYNTHETIC-PACKET-14",
+     "task_id": "VAR-R-14",
+     "worker": "ROUTE-1"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "packet_routing",
+    "taskMeta": {
+     "oneThing": "route_by_tag",
+     "task_id": "VAR-R-14",
+     "worker": "ROUTE-1"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 read the tag only",
+     "2 IF sealed_halt THEN halt, no destination",
+     "3 IF held_human_gate THEN Librarian human queue, never Market",
+     "4 IF flag_missing THEN missing-data",
+     "5 ELSE SEAL-1 independent check"
+    ],
+    "id": "GE-94c364e8a987",
+    "input": {
+     "sku": "SYNTHETIC-PACKET-31",
+     "tag": "ready_for_checker"
+    },
+    "kind": "route_by_tag",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "action": "independent_check",
+     "destination": "SEAL-1",
+     "evidence": [
+      "tag=ready_for_checker",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "SYNTHETIC-PACKET-31",
+     "task_id": "VAR-R-31",
+     "worker": "ROUTE-1"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "packet_routing",
+    "taskMeta": {
+     "oneThing": "route_by_tag",
+     "task_id": "VAR-R-31",
+     "worker": "ROUTE-1"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 read the tag only",
+     "2 IF sealed_halt THEN halt, no destination",
+     "3 IF held_human_gate THEN Librarian human queue, never Market",
+     "4 IF flag_missing THEN missing-data",
+     "5 ELSE SEAL-1 independent check"
+    ],
+    "id": "GE-c0d2f08ceaa8",
+    "input": {
+     "sku": "SYNTHETIC-PACKET-48",
+     "tag": "held_human_gate"
+    },
+    "kind": "route_by_tag",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "action": "hold_for_owner",
+     "destination": "librarian:human-gate-queue",
+     "evidence": [
+      "tag=held_human_gate",
+      "Cargo Librarian recorded custody",
+      "human gate stays with the owner"
+     ],
+     "sku": "SYNTHETIC-PACKET-48",
+     "task_id": "VAR-R-48",
+     "worker": "ROUTE-1"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "packet_routing",
+    "taskMeta": {
+     "oneThing": "route_by_tag",
+     "task_id": "VAR-R-48",
+     "worker": "ROUTE-1"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed? halt",
+     "2 required field missing? flag, never guess",
+     "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+     "4 ELSE ready_for_checker, which is never buyer-ready"
+    ],
+    "id": "GE-1e85104fdd9a",
+    "input": {
+     "humanRehearsal": "not_done",
+     "planet": "command",
+     "rights": "CLEAR",
+     "score_capped": 88,
+     "sku": "SYNTHETIC-DATA-5"
+    },
+    "kind": "classify_data",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "rights=CLEAR",
+      "rehearsal=not_done",
+      "score_capped=88",
+      "state.json warehouse"
+     ],
+     "sku": "SYNTHETIC-DATA-5",
+     "status": "OK",
+     "tag": "held_human_gate",
+     "task_id": "VAR-C-5",
+     "worker": "assay-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "data_sorting",
+    "taskMeta": {
+     "oneThing": "classify_data",
+     "task_id": "VAR-C-5",
+     "worker": "assay-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed? halt",
+     "2 required field missing? flag, never guess",
+     "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+     "4 ELSE ready_for_checker, which is never buyer-ready"
+    ],
+    "id": "GE-d67f1e125ca5",
+    "input": {
+     "humanRehearsal": "done",
+     "planet": "social",
+     "rights": null,
+     "score_capped": 79,
+     "sku": "SYNTHETIC-DATA-22"
+    },
+    "kind": "classify_data",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "rights=None",
+      "rehearsal=done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "SYNTHETIC-DATA-22",
+     "status": "OK",
+     "tag": "flag_missing",
+     "task_id": "VAR-C-22",
+     "worker": "assay-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "data_sorting",
+    "taskMeta": {
+     "oneThing": "classify_data",
+     "task_id": "VAR-C-22",
+     "worker": "assay-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed? halt",
+     "2 required field missing? flag, never guess",
+     "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+     "4 ELSE ready_for_checker, which is never buyer-ready"
+    ],
+    "id": "GE-d8b34ef1cd61",
+    "input": {
+     "humanRehearsal": "done",
+     "planet": "rnd",
+     "rights": "UNKNOWN",
+     "score_capped": 88,
+     "sku": "SYNTHETIC-DATA-39"
+    },
+    "kind": "classify_data",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "rights=UNKNOWN",
+      "rehearsal=done",
+      "score_capped=88",
+      "state.json warehouse"
+     ],
+     "sku": "SYNTHETIC-DATA-39",
+     "status": "OK",
+     "tag": "held_human_gate",
+     "task_id": "VAR-C-39",
+     "worker": "assay-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "data_sorting",
+    "taskMeta": {
+     "oneThing": "classify_data",
+     "task_id": "VAR-C-39",
+     "worker": "assay-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed? halt",
+     "2 required field missing? flag, never guess",
+     "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+     "4 ELSE ready_for_checker, which is never buyer-ready"
+    ],
+    "id": "GE-b912b5b3a7d6",
+    "input": {
+     "humanRehearsal": "not_done",
+     "planet": "pleasure",
+     "rights": null,
+     "score_capped": 79,
+     "sku": "SYNTHETIC-DATA-56"
+    },
+    "kind": "classify_data",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "evidence": [
+      "rights=None",
+      "rehearsal=not_done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "SYNTHETIC-DATA-56",
+     "status": "OK",
+     "tag": "flag_missing",
+     "task_id": "VAR-C-56",
+     "worker": "assay-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "data_sorting",
+    "taskMeta": {
+     "oneThing": "classify_data",
+     "task_id": "VAR-C-56",
+     "worker": "assay-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed gate? sealed",
+     "2 blocked OR band<=1? critical",
+     "3 band<=3? warning",
+     "4 ELSE ok; motion is never production"
+    ],
+    "id": "GE-d3dd22962574",
+    "input": {
+     "gate": "open",
+     "processes": 24,
+     "productivityBand": 2,
+     "subject": "social"
+    },
+    "kind": "monitor_status",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "alert": "warning",
+     "evidence": [
+      "band=2",
+      "processes=24",
+      "system telemetry, recorded"
+     ],
+     "gate": "open",
+     "subject": "social",
+     "task_id": "VAR-M-13",
+     "worker": "social-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "monitoring",
+    "taskMeta": {
+     "oneThing": "monitor_status",
+     "task_id": "VAR-M-13",
+     "worker": "social-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed gate? sealed",
+     "2 blocked OR band<=1? critical",
+     "3 band<=3? warning",
+     "4 ELSE ok; motion is never production"
+    ],
+    "id": "GE-033cde667dc7",
+    "input": {
+     "gate": "blocked",
+     "processes": 23,
+     "productivityBand": 3,
+     "subject": "ebook"
+    },
+    "kind": "monitor_status",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "alert": "critical",
+     "evidence": [
+      "band=3",
+      "processes=23",
+      "system telemetry, recorded"
+     ],
+     "gate": "blocked",
+     "subject": "ebook",
+     "task_id": "VAR-M-30",
+     "worker": "ebook-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "monitoring",
+    "taskMeta": {
+     "oneThing": "monitor_status",
+     "task_id": "VAR-M-30",
+     "worker": "ebook-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed gate? sealed",
+     "2 blocked OR band<=1? critical",
+     "3 band<=3? warning",
+     "4 ELSE ok; motion is never production"
+    ],
+    "id": "GE-05123e509770",
+    "input": {
+     "gate": "pending",
+     "processes": 22,
+     "productivityBand": 6,
+     "subject": "rnd"
+    },
+    "kind": "monitor_status",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "alert": "ok",
+     "evidence": [
+      "band=6",
+      "processes=22",
+      "system telemetry, recorded"
+     ],
+     "gate": "pending",
+     "subject": "rnd",
+     "task_id": "VAR-M-47",
+     "worker": "rnd-monitor"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "monitoring",
+    "taskMeta": {
+     "oneThing": "monitor_status",
+     "task_id": "VAR-M-47",
+     "worker": "rnd-monitor"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed planet? halt",
+     "2 duplicate OR no recorded data? kill",
+     "3 rights not CLEAR? partial proof parks at the human canon gate",
+     "4 no owner canon tap? pending human canon",
+     "5 ELSE owner-promoted only; partial is never sold or canon"
+    ],
+    "id": "GE-4bbab5e48958",
+    "input": {
+     "duplicate": false,
+     "humanCanon": false,
+     "planet": "pleasure",
+     "proofState": "partial",
+     "recordedData": false,
+     "rights": "UNKNOWN",
+     "subject": "SYNTHETIC-IDEA-4"
+    },
+    "kind": "rd_gate",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "decision": "kill",
+     "evidence": [
+      "rights=UNKNOWN",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "none_killed",
+     "subject": "SYNTHETIC-IDEA-4",
+     "task_id": "VAR-RD-4",
+     "worker": "ORACLE-X"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "rd",
+    "taskMeta": {
+     "oneThing": "rd_gate",
+     "task_id": "VAR-RD-4",
+     "worker": "ORACLE-X"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed planet? halt",
+     "2 duplicate OR no recorded data? kill",
+     "3 rights not CLEAR? partial proof parks at the human canon gate",
+     "4 no owner canon tap? pending human canon",
+     "5 ELSE owner-promoted only; partial is never sold or canon"
+    ],
+    "id": "GE-ebacf99370c5",
+    "input": {
+     "duplicate": false,
+     "humanCanon": true,
+     "planet": "influencer",
+     "proofState": "partial",
+     "recordedData": false,
+     "rights": "UNKNOWN",
+     "subject": "SYNTHETIC-IDEA-21"
+    },
+    "kind": "rd_gate",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "decision": "kill",
+     "evidence": [
+      "rights=UNKNOWN",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "none_killed",
+     "subject": "SYNTHETIC-IDEA-21",
+     "task_id": "VAR-RD-21",
+     "worker": "ORACLE-X"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "rd",
+    "taskMeta": {
+     "oneThing": "rd_gate",
+     "task_id": "VAR-RD-21",
+     "worker": "ORACLE-X"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed planet? halt",
+     "2 duplicate OR no recorded data? kill",
+     "3 rights not CLEAR? partial proof parks at the human canon gate",
+     "4 no owner canon tap? pending human canon",
+     "5 ELSE owner-promoted only; partial is never sold or canon"
+    ],
+    "id": "GE-a46da2c156ce",
+    "input": {
+     "duplicate": false,
+     "humanCanon": false,
+     "planet": "market",
+     "proofState": "partial",
+     "recordedData": false,
+     "rights": "CLEAR",
+     "subject": "SYNTHETIC-IDEA-38"
+    },
+    "kind": "rd_gate",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "decision": "kill",
+     "evidence": [
+      "rights=CLEAR",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "none_killed",
+     "subject": "SYNTHETIC-IDEA-38",
+     "task_id": "VAR-RD-38",
+     "worker": "ORACLE-X"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "rd",
+    "taskMeta": {
+     "oneThing": "rd_gate",
+     "task_id": "VAR-RD-38",
+     "worker": "ORACLE-X"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 sealed planet? halt",
+     "2 duplicate OR no recorded data? kill",
+     "3 rights not CLEAR? partial proof parks at the human canon gate",
+     "4 no owner canon tap? pending human canon",
+     "5 ELSE owner-promoted only; partial is never sold or canon"
+    ],
+    "id": "GE-4850acd9a601",
+    "input": {
+     "duplicate": false,
+     "humanCanon": true,
+     "planet": "m2m",
+     "proofState": "partial",
+     "recordedData": false,
+     "rights": "CLEAR",
+     "subject": "SYNTHETIC-IDEA-55"
+    },
+    "kind": "rd_gate",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "decision": "kill",
+     "evidence": [
+      "rights=CLEAR",
+      "proof=partial",
+      "duplicate=False",
+      "R&D strict gates, criteria 458"
+     ],
+     "humanGate": "none_killed",
+     "subject": "SYNTHETIC-IDEA-55",
+     "task_id": "VAR-RD-55",
+     "worker": "ORACLE-X"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "rd",
+    "taskMeta": {
+     "oneThing": "rd_gate",
+     "task_id": "VAR-RD-55",
+     "worker": "ORACLE-X"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 Dropworld? refused, sealed, no contents",
+     "2 native of that planet? allowed",
+     "3 recorded HQ visit lease active? allowed",
+     "4 ELSE refused outsider: no status, no contents"
+    ],
+    "id": "GE-1338255deb88",
+    "input": {
+     "agent": "proving-monitor",
+     "native": true,
+     "planet": "proving",
+     "subject": "proving",
+     "visitLease": false
+    },
+    "kind": "librarian_access",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "access": "allowed",
+     "basis": "native of this planet",
+     "evidence": [
+      "agent=proving-monitor",
+      "planet=proving",
+      "native=True",
+      "visitLease=False"
+     ],
+     "subject": "proving",
+     "task_id": "VAR-L-12",
+     "worker": "ATLAS"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "librarian",
+    "taskMeta": {
+     "oneThing": "librarian_access",
+     "task_id": "VAR-L-12",
+     "worker": "ATLAS"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   },
+   {
+    "action": [
+     "1 Dropworld? refused, sealed, no contents",
+     "2 native of that planet? allowed",
+     "3 recorded HQ visit lease active? allowed",
+     "4 ELSE refused outsider: no status, no contents"
+    ],
+    "id": "GE-68863b7029de",
+    "input": {
+     "agent": "SEAL-1",
+     "native": false,
+     "planet": "almanac",
+     "subject": "almanac",
+     "visitLease": false
+    },
+    "kind": "librarian_access",
+    "note": "synthetic rule variation, not recorded OC work",
+    "output": {
+     "access": "refused",
+     "basis": "natives and respective recorded visiting agents only; no status or contents",
+     "evidence": [
+      "agent=SEAL-1",
+      "planet=almanac",
+      "native=False",
+      "visitLease=False"
+     ],
+     "subject": "almanac",
+     "task_id": "VAR-L-29",
+     "worker": "ATLAS"
+    },
+    "source": "synthetic, validator-checked",
+    "task": "librarian",
+    "taskMeta": {
+     "oneThing": "librarian_access",
+     "task_id": "VAR-L-29",
+     "worker": "ATLAS"
+    },
+    "type": "variation",
+    "validator": "passed schema + recorded rule"
+   }
+  ]
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "pruningCountermeasures": {
+  "benefits": [
+   "smaller context per call, measured bytes below",
+   "less confusion: exact slice, numbered steps, one schema",
+   "fewer estimated tokens per call (bytes/4, labelled estimate)",
+   "faster to audit: 4-5 steps beside Golden examples",
+   "same format every packet, validator-checked",
+   "small seats carry rules, Librarian carries the archive"
+  ],
+  "countermeasures": {
+   "audit": {
+    "detail": {
+     "badCandidate": [
+      "rights UNKNOWN"
+     ],
+     "benefits": {
+      "color_shifting": {
+       "afterBytes": 326,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 2892,
+       "bytesSavedPerCall": 2566,
+       "cutPct": 88.7,
+       "estimatedTokensSavedPerCall": 642,
+       "schemaFields": 7,
+       "steps": 5
+      },
+      "data_sorting": {
+       "afterBytes": 242,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 2892,
+       "bytesSavedPerCall": 2650,
+       "cutPct": 91.6,
+       "estimatedTokensSavedPerCall": 662,
+       "schemaFields": 6,
+       "steps": 4
+      },
+      "librarian": {
+       "afterBytes": 233,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 1494,
+       "bytesSavedPerCall": 1261,
+       "cutPct": 84.4,
+       "estimatedTokensSavedPerCall": 315,
+       "schemaFields": 6,
+       "steps": 4
+      },
+      "monitoring": {
+       "afterBytes": 176,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 2892,
+       "bytesSavedPerCall": 2716,
+       "cutPct": 93.9,
+       "estimatedTokensSavedPerCall": 679,
+       "schemaFields": 6,
+       "steps": 4
+      },
+      "packet_routing": {
+       "afterBytes": 265,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 1477,
+       "bytesSavedPerCall": 1212,
+       "cutPct": 82.1,
+       "estimatedTokensSavedPerCall": 303,
+       "schemaFields": 6,
+       "steps": 5
+      },
+      "rd": {
+       "afterBytes": 301,
+       "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+       "beforeBytes": 1478,
+       "bytesSavedPerCall": 1177,
+       "cutPct": 79.6,
+       "estimatedTokensSavedPerCall": 294,
+       "schemaFields": 6,
+       "steps": 5
+      }
+     },
+     "canary": "OCF-A3DF71E3",
+     "regression": "42/42"
+    },
+    "event": "golden_pruning_countermeasures",
+    "rows": 1
+   },
+   "canary": {
+    "checker": "SEAL-1 deterministic validator, maker Ace",
+    "fleet": "held until canary passes",
+    "output": {
+     "evidence": [
+      "rights=UNKNOWN",
+      "rehearsal=not_done",
+      "score_capped=79",
+      "state.json warehouse"
+     ],
+     "sku": "OCF-A3DF71E3",
+     "status": "OK",
+     "tag": "held_human_gate",
+     "task_id": "CANARY-CLASSIFY",
+     "worker": "assay-monitor"
+    },
+    "package": "OCF-A3DF71E3",
+    "passed": true,
+    "seat": "assay-monitor",
+    "seatsInCanary": 1
+   },
+   "checker": {
+    "checker": "SEAL-1 deterministic validator",
+    "maker": "Ace",
+    "rule": "maker never checks own work; schema + recorded truth decide"
+   },
+   "full_context_escalation": {
+    "action": "FLAG and escalate, never guess",
+    "fullContext": [
+     "versioned Master instructions",
+     "state.json warehouse",
+     "Librarian search",
+     "criteria 458",
+     "human gates"
+    ],
+    "result": {
+     "ok": false,
+     "refused": "UNKNOWN recorded package OCF-UNKNOWN; never guess"
+    },
+    "trigger": "unknown recorded package; exact slice is not enough"
+   },
+   "golden_regression": {
+    "of": 42,
+    "passed": 42,
+    "set": "Golden Path + edge/failure, before rollout"
+   },
+   "missing_rule_detector": {
+    "cutRightsRuleCaught": [
+     "rights UNKNOWN"
+    ],
+    "goodCandidate": {
+     "countermeasures": [
+      "original_versioned",
+      "golden_regression",
+      "canary",
+      "rollback",
+      "missing_rule_detector",
+      "full_context_escalation",
+      "checker",
+      "audit"
+     ],
+     "ok": true
+    },
+    "required": {
+     "classify_data": [
+      "sealed",
+      "missing",
+      "rights UNKNOWN",
+      "ready_for_checker"
+     ],
+     "color_read": [
+      "hue",
+      "band",
+      "ring",
+      "ledger",
+      "exact JSON"
+     ],
+     "librarian_access": [
+      "Dropworld",
+      "native",
+      "visit lease",
+      "refused outsider"
+     ],
+     "monitor_status": [
+      "sealed",
+      "blocked",
+      "warning",
+      "ok"
+     ],
+     "rd_gate": [
+      "sealed",
+      "duplicate",
+      "rights",
+      "canon",
+      "never sold"
+     ],
+     "route_by_tag": [
+      "sealed_halt",
+      "held_human_gate",
+      "flag_missing",
+      "SEAL-1"
+     ]
+    }
+   },
+   "original_versioned": {
+    "honest": "templates sit beside versioned instructions; nothing deleted",
+    "originals": {
+     "color_shifting": {
+      "bytes": 2892,
+      "hash": "f141b0427f61dd2a4343f803e3960568584b58dfd3d98e4046788c3304bb8b2a",
+      "seat": "assay-monitor",
+      "version": 2
+     },
+     "data_sorting": {
+      "bytes": 2892,
+      "hash": "f141b0427f61dd2a4343f803e3960568584b58dfd3d98e4046788c3304bb8b2a",
+      "seat": "assay-monitor",
+      "version": 2
+     },
+     "librarian": {
+      "bytes": 1494,
+      "hash": "7d282e280d0062c0b008c678e82ec0dbf52e97ce4f0988378efcb6f99ba40b38",
+      "seat": "ATLAS",
+      "version": 1
+     },
+     "monitoring": {
+      "bytes": 2892,
+      "hash": "f141b0427f61dd2a4343f803e3960568584b58dfd3d98e4046788c3304bb8b2a",
+      "seat": "assay-monitor",
+      "version": 2
+     },
+     "packet_routing": {
+      "bytes": 1477,
+      "hash": "c7cd1c4422d4621260cc313f4b1e8d38e47bfbfe9476432c015edb22055e8d5d",
+      "seat": "ROUTE-1",
+      "version": 1
+     },
+     "rd": {
+      "bytes": 1478,
+      "hash": "7a0e4dd52011b4b7447373709db7df33eeecdab6232acfa9fe7678e24f64a459",
+      "seat": "rnd-planner",
+      "version": 1
+     }
+    },
+    "unchanged": true
+   },
+   "rollback": {
+    "badCandidate": {
+     "action": "rollback to versioned original",
+     "missingRules": [
+      "rights UNKNOWN"
+     ],
+     "ok": false,
+     "refused": "missing-rule detector"
+    },
+    "rolledBackTo": {
+     "bytes": 2892,
+     "hash": "f141b0427f61dd2a4343f803e3960568584b58dfd3d98e4046788c3304bb8b2a",
+     "seat": "assay-monitor",
+     "version": 2
+    },
+    "rule": "any missing rule or regression failure keeps the original"
+   }
+  },
+  "gateProof": {
+   "allEightPresent": {
+    "countermeasures": [
+     "original_versioned",
+     "golden_regression",
+     "canary",
+     "rollback",
+     "missing_rule_detector",
+     "full_context_escalation",
+     "checker",
+     "audit"
+    ],
+    "ok": true
+   },
+   "missingAuditRefused": {
+    "action": "hold candidate, keep original",
+    "missingCountermeasures": [
+     "audit"
+    ],
+    "ok": false,
+    "refused": "ALWAYS have countermeasures"
+   },
+   "missingRuleRefused": {
+    "action": "rollback to versioned original",
+    "missingRules": [
+     "rights UNKNOWN"
+    ],
+    "ok": false,
+    "refused": "missing-rule detector"
+   }
+  },
+  "measured": {
+   "color_shifting": {
+    "afterBytes": 326,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 2892,
+    "bytesSavedPerCall": 2566,
+    "cutPct": 88.7,
+    "estimatedTokensSavedPerCall": 642,
+    "schemaFields": 7,
+    "steps": 5
+   },
+   "data_sorting": {
+    "afterBytes": 242,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 2892,
+    "bytesSavedPerCall": 2650,
+    "cutPct": 91.6,
+    "estimatedTokensSavedPerCall": 662,
+    "schemaFields": 6,
+    "steps": 4
+   },
+   "librarian": {
+    "afterBytes": 233,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 1494,
+    "bytesSavedPerCall": 1261,
+    "cutPct": 84.4,
+    "estimatedTokensSavedPerCall": 315,
+    "schemaFields": 6,
+    "steps": 4
+   },
+   "monitoring": {
+    "afterBytes": 176,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 2892,
+    "bytesSavedPerCall": 2716,
+    "cutPct": 93.9,
+    "estimatedTokensSavedPerCall": 679,
+    "schemaFields": 6,
+    "steps": 4
+   },
+   "packet_routing": {
+    "afterBytes": 265,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 1477,
+    "bytesSavedPerCall": 1212,
+    "cutPct": 82.1,
+    "estimatedTokensSavedPerCall": 303,
+    "schemaFields": 6,
+    "steps": 5
+   },
+   "rd": {
+    "afterBytes": 301,
+    "basis": "versioned seat instructions -> steps+schema core; examples kept beside it",
+    "beforeBytes": 1478,
+    "bytesSavedPerCall": 1177,
+    "cutPct": 79.6,
+    "estimatedTokensSavedPerCall": 294,
+    "schemaFields": 6,
+    "steps": 5
+   }
+  },
+  "standingRule": "ALWAYS have countermeasures: every pruning or optimization is refused unless all eight are present and proved"
+ },
+ "reasoningChains": {
+  "color_shifting": [
+   "1 decode hex: hue names the planet, never the mood",
+   "2 lightness gives productivity band 0-9",
+   "3 ring hex gives the gate",
+   "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+   "5 return exact JSON; a delay never recolors a planet"
+  ],
+  "data_sorting": [
+   "1 sealed? halt",
+   "2 required field missing? flag, never guess",
+   "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+   "4 ELSE ready_for_checker, which is never buyer-ready"
+  ],
+  "librarian": [
+   "1 Dropworld? refused, sealed, no contents",
+   "2 native of that planet? allowed",
+   "3 recorded HQ visit lease active? allowed",
+   "4 ELSE refused outsider: no status, no contents"
+  ],
+  "monitoring": [
+   "1 sealed gate? sealed",
+   "2 blocked OR band<=1? critical",
+   "3 band<=3? warning",
+   "4 ELSE ok; motion is never production"
+  ],
+  "packet_routing": [
+   "1 read the tag only",
+   "2 IF sealed_halt THEN halt, no destination",
+   "3 IF held_human_gate THEN Librarian human queue, never Market",
+   "4 IF flag_missing THEN missing-data",
+   "5 ELSE SEAL-1 independent check"
+  ],
+  "rd": [
+   "1 sealed planet? halt",
+   "2 duplicate OR no recorded data? kill",
+   "3 rights not CLEAR? partial proof parks at the human canon gate",
+   "4 no owner canon tap? pending human canon",
+   "5 ELSE owner-promoted only; partial is never sold or canon"
+  ]
+ },
+ "reuse": "Master AI schemas/validator/rubric, Cargo and baby librarian rules, R&D strict gates, color shift ledger; no duplicates",
+ "ruleTemplates": {
+  "color_shifting": {
+   "bytes": 244,
+   "compressed": "1 decode hex: hue names the planet, never the mood | 2 lightness gives productivity band 0-9 | 3 ring hex gives the gate | 4 IF ledger numbers disagree THEN ledger decides, FLAG the picture | 5 return exact JSON; a delay never recolors a planet",
+   "kind": "color_read",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "subject",
+    "planet",
+    "productivityBand",
+    "gate",
+    "evidence"
+   ],
+   "steps": [
+    "1 decode hex: hue names the planet, never the mood",
+    "2 lightness gives productivity band 0-9",
+    "3 ring hex gives the gate",
+    "4 IF ledger numbers disagree THEN ledger decides, FLAG the picture",
+    "5 return exact JSON; a delay never recolors a planet"
+   ]
+  },
+  "data_sorting": {
+   "bytes": 185,
+   "compressed": "1 sealed? halt | 2 required field missing? flag, never guess | 3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate | 4 ELSE ready_for_checker, which is never buyer-ready",
+   "kind": "classify_data",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "sku",
+    "tag",
+    "status",
+    "evidence"
+   ],
+   "steps": [
+    "1 sealed? halt",
+    "2 required field missing? flag, never guess",
+    "3 rights UNKNOWN OR rehearsal not_done OR score<80? held_human_gate",
+    "4 ELSE ready_for_checker, which is never buyer-ready"
+   ]
+  },
+  "librarian": {
+   "bytes": 170,
+   "compressed": "1 Dropworld? refused, sealed, no contents | 2 native of that planet? allowed | 3 recorded HQ visit lease active? allowed | 4 ELSE refused outsider: no status, no contents",
+   "kind": "librarian_access",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "subject",
+    "access",
+    "basis",
+    "evidence"
+   ],
+   "steps": [
+    "1 Dropworld? refused, sealed, no contents",
+    "2 native of that planet? allowed",
+    "3 recorded HQ visit lease active? allowed",
+    "4 ELSE refused outsider: no status, no contents"
+   ]
+  },
+  "monitoring": {
+   "bytes": 115,
+   "compressed": "1 sealed gate? sealed | 2 blocked OR band<=1? critical | 3 band<=3? warning | 4 ELSE ok; motion is never production",
+   "kind": "monitor_status",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "subject",
+    "alert",
+    "gate",
+    "evidence"
+   ],
+   "steps": [
+    "1 sealed gate? sealed",
+    "2 blocked OR band<=1? critical",
+    "3 band<=3? warning",
+    "4 ELSE ok; motion is never production"
+   ]
+  },
+  "packet_routing": {
+   "bytes": 200,
+   "compressed": "1 read the tag only | 2 IF sealed_halt THEN halt, no destination | 3 IF held_human_gate THEN Librarian human queue, never Market | 4 IF flag_missing THEN missing-data | 5 ELSE SEAL-1 independent check",
+   "kind": "route_by_tag",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "sku",
+    "destination",
+    "action",
+    "evidence"
+   ],
+   "steps": [
+    "1 read the tag only",
+    "2 IF sealed_halt THEN halt, no destination",
+    "3 IF held_human_gate THEN Librarian human queue, never Market",
+    "4 IF flag_missing THEN missing-data",
+    "5 ELSE SEAL-1 independent check"
+   ]
+  },
+  "rd": {
+   "bytes": 232,
+   "compressed": "1 sealed planet? halt | 2 duplicate OR no recorded data? kill | 3 rights not CLEAR? partial proof parks at the human canon gate | 4 no owner canon tap? pending human canon | 5 ELSE owner-promoted only; partial is never sold or canon",
+   "kind": "rd_gate",
+   "reply": "exactly one JSON object, no markdown, never guess",
+   "schema": [
+    "task_id",
+    "worker",
+    "subject",
+    "decision",
+    "humanGate",
+    "evidence"
+   ],
+   "steps": [
+    "1 sealed planet? halt",
+    "2 duplicate OR no recorded data? kill",
+    "3 rights not CLEAR? partial proof parks at the human canon gate",
+    "4 no owner canon tap? pending human canon",
+    "5 ELSE owner-promoted only; partial is never sold or canon"
+   ]
+  }
+ },
+ "schema": "oc-golden-examples/1",
+ "studentHeldOut": {
+  "accuracy": 1.0,
+  "correct": 83,
+  "honest": "compressed rule-template seat execution on unseen inputs; not LLM weight learning, not independent judgment",
+  "majorityBaseline": 0.241,
+  "n": 83,
+  "recordedUnseen": 24,
+  "results": [
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-A3DF71E3"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-42FA1BE8"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-B3814676"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-25D297A7"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-9F857252"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-68037CC4"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-B4D17EAF"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-FEA008D6"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-6B18C8DC"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-HELD-C-OCF-C7CFEB6D"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-K-social"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-K-ebook"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-K-m2m"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-K-veil"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-K-almanac"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-M-social"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-M-ebook"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-M-m2m"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-M-veil"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-M-almanac"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-RD-NPD-DE372874"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-RD-NPD-F510FD02"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-RD-NPD-590CC028"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "recorded unseen",
+    "task_id": "HELD-GE-RD-NPD-73AF21F3"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-0"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-6"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-12"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-18"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-24"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-30"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-36"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-42"
+   },
+   {
+    "kind": "color_read",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-K-48"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-0"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-6"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-12"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-18"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-24"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-30"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-36"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-42"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-48"
+   },
+   {
+    "kind": "route_by_tag",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-R-54"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-0"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-6"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-12"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-18"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-24"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-30"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-36"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-42"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-48"
+   },
+   {
+    "kind": "classify_data",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-C-54"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-0"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-6"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-12"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-18"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-24"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-30"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-36"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-42"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-48"
+   },
+   {
+    "kind": "monitor_status",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-M-54"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-0"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-6"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-12"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-18"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-24"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-30"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-36"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-42"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-48"
+   },
+   {
+    "kind": "rd_gate",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-RD-54"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-0"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-6"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-12"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-18"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-24"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-30"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-36"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-42"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-48"
+   },
+   {
+    "kind": "librarian_access",
+    "ok": true,
+    "set": "synthetic held-out",
+    "task_id": "VAR-L-54"
+   }
+  ],
+  "syntheticHeldOut": 59
+ },
+ "tasks": [
+  "color_shifting",
+  "packet_routing",
+  "data_sorting",
+  "monitoring",
+  "rd",
+  "librarian"
+ ],
+ "tenParts": [
+  "1 Input-Action-Output Golden Path: 3-5 ideal per task, exact format",
+  "2 hundreds of validator-checked variations so packets pass identically",
+  "3 edge and failure examples: corrupted, blocked, conflicting, safe fallback",
+  "4 judgment templates so small seats self-correct or ask, never loop",
+  "5 step-by-step numbered micro-decisions, concise visible reasons",
+  "6 IF/THEN rules distilled from heavy reasoning, no hidden chain-of-thought",
+  "7 boundary pairs: REJECT beside ACCEPT for the same input",
+  "8 package: 3 ideal + 2 failure recovery -> 20 new variations",
+  "9 compressed rule-templates; pruning benefits, ALWAYS countermeasures",
+  "10 validator every row, student held-out, Librarian files it, human gates stay"
+ ],
+ "variations": {
+  "count": 354,
+  "file": "factory/golden_examples.jsonl",
+  "perTask": {
+   "color_shifting": 54,
+   "data_sorting": 60,
+   "librarian": 60,
+   "monitoring": 60,
+   "packet_routing": 60,
+   "rd": 60
+  },
+  "validator": "every variation passed strict schema + recorded rule"
+ }
+}

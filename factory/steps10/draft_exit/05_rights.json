@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 5,
+ "id": "05_rights",
+ "title": "Rights packet",
+ "gate": "rights CLEAR only with recorded evidence",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "List every ingredient link in the draft",
+   "owner": "locals:assay",
+   "input": "goods.md refs",
+   "output": "ingredient list",
+   "proof": "title + url per ref",
+   "fail": "blocked: unlisted source"
+  },
+  {
+   "n": 2,
+   "do": "Confirm links only, no copied wording claimed",
+   "owner": "SEAL-1",
+   "input": "goods.md provenance line",
+   "output": "originality note",
+   "proof": "'links only' + original procedural text",
+   "fail": "rewrite copied text"
+  },
+  {
+   "n": 3,
+   "do": "Record who made it and in which factory run",
+   "owner": "ATLAS",
+   "input": "warehouse record",
+   "output": "authorship block",
+   "proof": "maker, run, design",
+   "fail": "blocked: authorship unknown"
+  },
+  {
+   "n": 4,
+   "do": "Record climate/seed lineage",
+   "owner": "ATLAS",
+   "input": "record climate",
+   "output": "seed block",
+   "proof": "reproducible seed named",
+   "fail": "note missing, do not invent"
+  },
+  {
+   "n": 5,
+   "do": "Check for third-party images, fonts, data files",
+   "owner": "GUARD-1",
+   "input": "v2 file list",
+   "output": "asset verdict",
+   "proof": "only md/html/csv/json made in OC",
+   "fail": "list each asset licence"
+  },
+  {
+   "n": 6,
+   "do": "Check names and marks used in the text",
+   "owner": "SEAL-1",
+   "input": "goods.md",
+   "output": "marks list",
+   "proof": "no outside brand as product name",
+   "fail": "rename before release"
+  },
+  {
+   "n": 7,
+   "do": "Assemble the rights packet file",
+   "owner": "locals:assay",
+   "input": "blocks above",
+   "output": "rights-packet.json",
+   "proof": "packet hash recorded",
+   "fail": "blocked: packet incomplete"
+  },
+  {
+   "n": 8,
+   "do": "State what evidence is still missing",
+   "owner": "Ace Echo",
+   "input": "packet",
+   "output": "missing list",
+   "proof": "owner attestation / licence review named",
+   "fail": "never write CLEAR from hope"
+  },
+  {
+   "n": 9,
+   "do": "Keep rights UNKNOWN until evidence is recorded",
+   "owner": "Ace Echo",
+   "input": "state record",
+   "output": "UNKNOWN verdict",
+   "proof": "rights field unchanged",
+   "fail": "stop: rights assumed clear"
+  },
+  {
+   "n": 10,
+   "do": "Cue the Supreme Grand Architect for the rights call",
+   "owner": "Ace",
+   "input": "rights packet",
+   "output": "owner question",
+   "proof": "question in exit report",
+   "fail": "gate stays blocked"
+  }
+ ]
+}

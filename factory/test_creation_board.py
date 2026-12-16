@@ -1,0 +1,23 @@
+import pathlib, creation_board as C
+d=C.build(); c=[]
+def ck(n,x): c.append((n,bool(x)))
+p=d['proof']
+ck("6 blueprints",len(d['blueprints'])==6)
+ck("25 sources hashed",len(d["current"]["sources"])==25 and all(len(v['sha256'])==64 for v in d['current']['sources'].values()))
+ck("agent current",p['agent']['ok'] and p['agent']['currentAtSpawn'] and not p['agent']['redrawNeeded'])
+ck("agent mini sheets",p['agent']['miniLibrarian']['records']==64 and p['agent']['cheatSheets']==10 and p['agent']['schematics']==10)
+ck("planet current honest",p['planet']['ok'] and p['planet']['productionInvented']==0 and p['planet']['sheetSlots']['cheatSheets']==10)
+ck("drone no brain",p['drone']['ok'] and not p['drone']['brain'] and not p['drone']['miniLibrarian'] and not p['drone']['learning'])
+ck("native ship product",all(p[k]['ok'] for k in ('native','ship','product')))
+ck("product capped",not p['product']['buyerReady'] and p['product']['auditCap']==79)
+ck("old refused",not p['oldRefused']['ok'] and 'REFUSED_OLD' in p['oldRefused']['refused']['decision'])
+ck("old upgraded",p['oldUpgraded']['appendOnly'] and len(p['oldUpgraded']['addedSystems'])==24)
+ck("auto update",p['autoUpdate']['changed'] and not p['autoUpdate']['driftAfterChange']['current'])
+ck("spark canon",not p['inUniverseSparkRefused']['ok'])
+ck("dropworld",not p['dropworldRefused']['ok'])
+ck("filter lore",len(d['filterRows'])==6 and d['historyEntries'])
+html=(pathlib.Path(__file__).resolve().parent.parent/'index.html').read_text()
+ck("deck stamp", 'CD_CURRENT_BLUEPRINT' in html and 'currentAtSpawn:true' in html)
+ck("same deck", 'CREATION DECK — everything, one spot' in html)
+for n,x in c: print(("PASS " if x else "FAIL ")+n)
+print(f"{sum(x for _,x in c)}/{len(c)}"); raise SystemExit(0 if all(x for _,x in c) else 1)

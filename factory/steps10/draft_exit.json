@@ -1,0 +1,87 @@
+{
+ "schema": "oc-steps10/1",
+ "plan": "draft_exit",
+ "rule": "Programs load the ACTIVE step only: current step + its 10 substeps, never the whole universe. 10 steps x 10 = 100, seen 10 at a time.",
+ "steps": [
+  {
+   "n": 1,
+   "id": "01_freeze",
+   "title": "Freeze version and hash",
+   "gate": "recorded hashes match every file",
+   "file": "draft_exit/01_freeze.json",
+   "substeps": 10
+  },
+  {
+   "n": 2,
+   "id": "02_practice",
+   "title": "Program practice",
+   "gate": "practice ran finite rounds and recorded every failure",
+   "file": "draft_exit/02_practice.json",
+   "substeps": 10
+  },
+  {
+   "n": 3,
+   "id": "03_fix",
+   "title": "Fix failures as a new version",
+   "gate": "v2 exists, v1 untouched, failures retested",
+   "file": "draft_exit/03_fix.json",
+   "substeps": 10
+  },
+  {
+   "n": 4,
+   "id": "04_checker",
+   "title": "Independent checker",
+   "gate": "factory checker passes v2, maker never checks own work",
+   "file": "draft_exit/04_checker.json",
+   "substeps": 10
+  },
+  {
+   "n": 5,
+   "id": "05_rights",
+   "title": "Rights packet",
+   "gate": "rights CLEAR only with recorded evidence",
+   "file": "draft_exit/05_rights.json",
+   "substeps": 10
+  },
+  {
+   "n": 6,
+   "id": "06_buyer_test",
+   "title": "Buyer instructions test",
+   "gate": "a program buyer can follow the words start to finish",
+   "file": "draft_exit/06_buyer_test.json",
+   "substeps": 10
+  },
+  {
+   "n": 7,
+   "id": "07_package",
+   "title": "Package and manifest",
+   "gate": "candidate package hashes match its manifest",
+   "file": "draft_exit/07_package.json",
+   "substeps": 10
+  },
+  {
+   "n": 8,
+   "id": "08_listing",
+   "title": "Listing draft, no publish",
+   "gate": "listing words ready; price and publish need research + owner",
+   "file": "draft_exit/08_listing.json",
+   "substeps": 10
+  },
+  {
+   "n": 9,
+   "id": "09_human",
+   "title": "Human rehearsal record",
+   "gate": "a real human used it and the result is recorded",
+   "file": "draft_exit/09_human.json",
+   "substeps": 10
+  },
+  {
+   "n": 10,
+   "id": "10_release",
+   "title": "Owner tap and release gate",
+   "gate": "every gate green plus the owner tap, else no release",
+   "file": "draft_exit/10_release.json",
+   "substeps": 10
+  }
+ ]
+}

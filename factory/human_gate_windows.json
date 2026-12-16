@@ -1,0 +1,912 @@
+{
+ "at": "2026-12-16 07:40 PST",
+ "cinematicActions": [
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Rights Window. Optional. Open it to see what is happening.",
+   "text": "rights label, source, licence lineage"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Rehearsal Window. Optional. Open it to see what is happening.",
+   "text": "program rehearsal, human rehearsal label"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Owner Review Window. Optional. Open it to see what is happening.",
+   "text": "packet, contributions, checker, next step"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Promotion Window. Optional. Open it to see what is happening.",
+   "text": "stage, criteria, missing pieces"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Canon Window. Optional. Open it to see what is happening.",
+   "text": "R&D idea, proof, critic, tournament"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Cargo Window. Optional. Open it to see what is happening.",
+   "text": "ship, spot, checkpoint memory, custody"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 1 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 2 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 3 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 4 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "kind": "gate-window",
+   "label": "recorded",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 5 NPD-4411EDDA rights UNKNOWN"
+  }
+ ],
+ "contradictions": {
+  "contradictions": 0,
+  "named": [
+   [
+    "gates do not have to be there vs safety",
+    "human windows are optional for internal flow; deterministic safety gates still decide"
+   ],
+   [
+    "flow vs rights UNKNOWN",
+    "packet flows inside OC with rights UNKNOWN labelled; never buyer-ready, never sold"
+   ],
+   [
+    "approve vs truth",
+    "approve records his tap for an internal step; it cannot rewrite rights or rehearsal truth"
+   ],
+   [
+    "watch live vs recorded",
+    "recorded is labelled recorded; live only when a live source is actually connected"
+   ],
+   [
+    "hold vs whole system",
+    "hold pauses that lane only; Iceman system freeze is a different, named control"
+   ],
+   [
+    "optional windows vs real world",
+    "external spend/publish/send/sale always needs his explicit tap, every time"
+   ]
+  ],
+  "pairs": 90
+ },
+ "display": {
+  "bigPlainSpeakableTappable": true,
+  "buttons": [
+   "Flow",
+   "Watch",
+   "Hold",
+   "Approve"
+  ],
+  "indexHtmlChanged": false,
+  "motionIsProof": false,
+  "phoneTested": false,
+  "recordedVsLive": "labelled",
+  "sameInterface": true,
+  "where": "existing FILTER / Cinematic Display Filter / packet HUD data"
+ },
+ "filterRows": [
+  {
+   "id": "rights",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Rights Window",
+   "optional": true,
+   "speak": "Rights Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "rights label, source, licence lineage"
+  },
+  {
+   "id": "rehearsal",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Rehearsal Window",
+   "optional": true,
+   "speak": "Rehearsal Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "program rehearsal, human rehearsal label"
+  },
+  {
+   "id": "owner-review",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Owner Review Window",
+   "optional": true,
+   "speak": "Owner Review Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "packet, contributions, checker, next step"
+  },
+  {
+   "id": "promotion",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Promotion Window",
+   "optional": true,
+   "speak": "Promotion Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "stage, criteria, missing pieces"
+  },
+  {
+   "id": "canon",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Canon Window",
+   "optional": true,
+   "speak": "Canon Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "R&D idea, proof, critic, tournament"
+  },
+  {
+   "id": "cargo",
+   "kind": "human-gate-window",
+   "label": "recorded",
+   "modes": [
+    "flow",
+    "watch",
+    "hold",
+    "approve"
+   ],
+   "name": "Cargo Window",
+   "optional": true,
+   "speak": "Cargo Window. Optional. Open it to see what is happening.",
+   "tap": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "text": "ship, spot, checkpoint memory, custody"
+  },
+  {
+   "id": "GATE-98232bc0b047de",
+   "kind": "gate-event",
+   "label": "recorded",
+   "planet": "rnd",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 1 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "id": "GATE-7a7a60e334148f",
+   "kind": "gate-event",
+   "label": "recorded",
+   "planet": "hollow",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 2 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "id": "GATE-5d25ef40bd7bfa",
+   "kind": "gate-event",
+   "label": "recorded",
+   "planet": "assay",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 3 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "id": "GATE-2b4fd1ef18543c",
+   "kind": "gate-event",
+   "label": "recorded",
+   "planet": "almanac",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 4 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "id": "GATE-0517a2ea52d29c",
+   "kind": "gate-event",
+   "label": "recorded",
+   "planet": "command",
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "text": "Flow step 5 NPD-4411EDDA rights UNKNOWN"
+  },
+  {
+   "id": "EMAILPACKET-d507d52a3bbd04",
+   "kind": "close-final-email",
+   "label": "recorded",
+   "speak": "Close final draft. Handoff Cards \u2014 A Solo Owner Edition. Rights unknown. Human rehearsal not done. Open the window to see what is happening.",
+   "text": "Close final draft ready: Handoff Cards \u2014 A Solo Owner Edition (OCF-8B292DA3) NOT SENT"
+  }
+ ],
+ "historyEntries": [
+  {
+   "id": "LORE-d01da884926365",
+   "invented": 0,
+   "label": "recorded",
+   "private": 0,
+   "speak": "Gates became windows. Ideas kept flowing. Truth stayed.",
+   "text": "Human gates became windows he can choose to open. Internal ideas kept flowing, truth labels stayed, safety still decided."
+  }
+ ],
+ "honest": "36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+ "improvementWays": {
+  "way1": {
+   "buttons": [
+    "Flow",
+    "Watch",
+    "Hold",
+    "Approve"
+   ],
+   "complete": [
+    "recorded files and hashes",
+    "independent checker",
+    "cargo checkpoints in memory",
+    "filter/history/cinematic rows"
+   ],
+   "missing": [
+    "rights UNKNOWN",
+    "human rehearsal not done",
+    "his explicit tap for any sale"
+   ],
+   "name": "Email a close final draft to grab my attention",
+   "privateData": 0,
+   "product": {
+    "checker": "SEAL-1",
+    "files": {
+     "blank.csv": "afd8c854576c3b5604a1a6ab80964e50110846b81f35a3ea03001ae2a596ca24",
+     "goods.ai.json": "ce2e89b03c3624645b4dacfe199a77620df5f499c9fb20c124a28760bcfeb512",
+     "goods.html": "ed011ab85ca068331d1dbdc71e7ca17b9306a48b37d2bd811ce5ef1bae649a4e",
+     "goods.md": "64b355790063e48b1a06305421a6f0ef6f52af248e8b849f5d895c353ae7b04d"
+    },
+    "maker": "QUILL",
+    "planet": "command",
+    "score_capped": 79,
+    "sku": "OCF-8B292DA3",
+    "title": "Handoff Cards \u2014 A Solo Owner Edition"
+   },
+   "receipt": "EMAILPACKET-d507d52a3bbd04",
+   "recipientInOC": null,
+   "sendRule": "Ace sends only in real operation, exact product; recipient outside OC",
+   "sent": false,
+   "subject": "Close final draft ready: Handoff Cards \u2014 A Solo Owner Edition (OCF-8B292DA3)",
+   "trigger": "machine-complete / close-final: checker passed, criteria done, only human labels remain",
+   "truth": {
+    "buyerReady": false,
+    "humanRehearsal": "not_done",
+    "rights": "UNKNOWN"
+   },
+   "userExact": "This how I want the improvement to happen you do one of two ways you could email me a close final draft of the digital product to grab my attention",
+   "voiceReadout": {
+    "placeholder": "VOICE_READOUT_LINK_AT_SEND_TIME",
+    "script": "Close final draft. Handoff Cards \u2014 A Solo Owner Edition. Rights unknown. Human rehearsal not done. Open the window to see what is happening."
+   },
+   "way": 1,
+   "window": "owner-review"
+  },
+  "way2": {
+   "invented": 0,
+   "name": "Way 2",
+   "status": "pending his words",
+   "way": 2
+  }
+ },
+ "interpretation": "Humie = human. Gates stay as optional windows, not walls in internal flow.",
+ "modes": {
+  "approve": {
+   "blocksInternal": false,
+   "does": "his tap recorded for that internal step",
+   "label": "Approve",
+   "speak": "Approve. Your tap is recorded. Truth labels do not change."
+  },
+  "flow": {
+   "blocksInternal": false,
+   "does": "internal work keeps moving; gate records",
+   "label": "Flow",
+   "speak": "Flow. Work keeps moving. The window records."
+  },
+  "hold": {
+   "blocksInternal": "that lane only",
+   "does": "he pauses that lane only",
+   "label": "Hold",
+   "speak": "Hold. This lane pauses. The rest keeps working."
+  },
+  "watch": {
+   "blocksInternal": false,
+   "does": "window open; see what is happening, recorded or live labelled",
+   "label": "Watch",
+   "speak": "Watch. Window open. See what is happening."
+  }
+ },
+ "nextProof": "phone test the windows, then one human rehearsal/rights packet",
+ "proof": {
+  "approve": {
+   "action": "compile",
+   "decision": "FLOW_APPROVED_INTERNAL",
+   "label": "recorded",
+   "lane": "NPD-4411EDDA",
+   "mode": "approve",
+   "packet": "NPD-4411EDDA",
+   "safety": {
+    "ok": true,
+    "reason": "deterministic safety clear"
+   },
+   "speak": "Approved inside OC. Rights still unknown. Rehearsal still not done.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "his tap recorded for this internal step",
+   "window": "optional"
+  },
+  "badHash": {
+   "action": "relay",
+   "decision": "STOP",
+   "label": "recorded",
+   "lane": "NPD-4411EDDA",
+   "mode": "approve",
+   "packet": "NPD-4411EDDA",
+   "safety": {
+    "ok": false,
+    "reason": "hash mismatch"
+   },
+   "speak": "Stopped by safety. hash mismatch. No mode melts this.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "hash mismatch",
+   "window": "optional"
+  },
+  "buyerReady": false,
+  "externalWithTap": {
+   "action": "publish",
+   "decision": "EXTERNAL_TAP_RECORDED",
+   "executedHere": false,
+   "label": "recorded",
+   "lane": "NPD-4411EDDA",
+   "mode": "flow",
+   "packet": "NPD-4411EDDA",
+   "safety": {
+    "ok": true,
+    "reason": "deterministic safety clear"
+   },
+   "speak": "Your tap is recorded. Nothing external ran in this local build.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "explicit tap present; execution is outside this local build",
+   "window": "optional"
+  },
+  "externalWithoutTap": {
+   "publish": {
+    "action": "publish",
+    "decision": "NEEDS_EXPLICIT_TAP",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "packet": "NPD-4411EDDA",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Real world. This needs your explicit tap.",
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "real external action",
+    "window": "optional"
+   },
+   "sale": {
+    "action": "sale",
+    "decision": "NEEDS_EXPLICIT_TAP",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "packet": "NPD-4411EDDA",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Real world. This needs your explicit tap.",
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "real external action",
+    "window": "optional"
+   },
+   "send": {
+    "action": "send",
+    "decision": "NEEDS_EXPLICIT_TAP",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "packet": "NPD-4411EDDA",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Real world. This needs your explicit tap.",
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "real external action",
+    "window": "optional"
+   },
+   "spend": {
+    "action": "spend",
+    "decision": "NEEDS_EXPLICIT_TAP",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "packet": "NPD-4411EDDA",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Real world. This needs your explicit tap.",
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "real external action",
+    "window": "optional"
+   }
+  },
+  "flowMoved": 5,
+  "flowSteps": [
+   {
+    "action": "relay",
+    "decision": "FLOW",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "next_agent": "hollow domain agent",
+    "packet": "NPD-4411EDDA",
+    "planet": "rnd",
+    "receipt": "GATE-98232bc0b047de",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+    "step": 1,
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "internal work, gate records",
+    "window": "optional"
+   },
+   {
+    "action": "relay",
+    "decision": "FLOW",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "next_agent": "GUARD-1",
+    "packet": "NPD-4411EDDA",
+    "planet": "hollow",
+    "receipt": "GATE-7a7a60e334148f",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+    "step": 2,
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "internal work, gate records",
+    "window": "optional"
+   },
+   {
+    "action": "relay",
+    "decision": "FLOW",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "next_agent": "Echo",
+    "packet": "NPD-4411EDDA",
+    "planet": "assay",
+    "receipt": "GATE-5d25ef40bd7bfa",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+    "step": 3,
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "internal work, gate records",
+    "window": "optional"
+   },
+   {
+    "action": "relay",
+    "decision": "FLOW",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "next_agent": "HQ Librarian",
+    "packet": "NPD-4411EDDA",
+    "planet": "almanac",
+    "receipt": "GATE-2b4fd1ef18543c",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+    "step": 4,
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "internal work, gate records",
+    "window": "optional"
+   },
+   {
+    "action": "relay",
+    "decision": "FLOW",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "flow",
+    "next_agent": "STOP",
+    "packet": "NPD-4411EDDA",
+    "planet": "command",
+    "receipt": "GATE-0517a2ea52d29c",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+    "step": 5,
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "internal work, gate records",
+    "window": "optional"
+   }
+  ],
+  "hold": {
+   "action": "relay",
+   "decision": "HELD",
+   "label": "recorded",
+   "lane": "NPD-4411EDDA",
+   "mode": "hold",
+   "packet": "NPD-4411EDDA",
+   "restOfOC": "keeps working",
+   "safety": {
+    "ok": true,
+    "reason": "deterministic safety clear"
+   },
+   "speak": "Held. This lane pauses. The rest keeps working.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "he paused that lane",
+   "window": "optional"
+  },
+  "otherLaneStillFlows": {
+   "action": "cargo",
+   "decision": "FLOW",
+   "label": "recorded",
+   "lane": "OCF-8B292DA3",
+   "mode": "flow",
+   "packet": "OCF-8B292DA3",
+   "safety": {
+    "ok": true,
+    "reason": "deterministic safety clear"
+   },
+   "speak": "Flow. Internal work keeps moving. Gate recorded it.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "internal work, gate records",
+   "window": "optional"
+  },
+  "packet": "NPD-4411EDDA",
+  "sealed": {
+   "action": "relay",
+   "decision": "STOP",
+   "label": "recorded",
+   "lane": "NPD-4411EDDA",
+   "mode": "flow",
+   "packet": "NPD-4411EDDA",
+   "safety": {
+    "ok": false,
+    "reason": "sealed"
+   },
+   "speak": "Stopped by safety. sealed. No mode melts this.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "why": "sealed",
+   "window": "optional"
+  },
+  "truthDeleted": 0,
+  "watch": {
+   "contributions": [
+    {
+     "addition": "name missing pieces and criteria on rnd; independent checker passed; gates travel with packet",
+     "agent": "R&D Laboratory"
+    },
+    {
+     "addition": "add recorded domain piece on hollow; independent checker passed; gates travel with packet",
+     "agent": "hollow domain agent"
+    },
+    {
+     "addition": "recorded hash evidence added after one-step return; earlier entries untouched",
+     "agent": "hollow domain agent"
+    },
+    {
+     "addition": "hash, provenance and critic check on assay; independent checker passed; gates travel with packet",
+     "agent": "GUARD-1"
+    },
+    {
+     "addition": "archive, lineage and criteria index on almanac; independent checker passed; gates travel with packet",
+     "agent": "Echo"
+    },
+    {
+     "addition": "final compile and stop on command; independent checker passed; gates travel with packet",
+     "agent": "HQ Librarian"
+    }
+   ],
+   "current_step": 5,
+   "decision": {
+    "action": "relay",
+    "decision": "FLOW_WATCHING",
+    "label": "recorded",
+    "lane": "NPD-4411EDDA",
+    "mode": "watch",
+    "packet": "NPD-4411EDDA",
+    "safety": {
+     "ok": true,
+     "reason": "deterministic safety clear"
+    },
+    "speak": "Watching. Work keeps moving, you can see it.",
+    "truth": {
+     "buyerReady": false,
+     "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+     "humanRehearsal": "not done",
+     "rights": "UNKNOWN",
+     "sale": false
+    },
+    "why": "window open",
+    "window": "optional"
+   },
+   "hash": "7fc1f25c3b39a8ade2552838ddf7cc4f6249c8448fd4ca3e687c53d65600ba00",
+   "label": "recorded",
+   "live": false,
+   "next_agent": "STOP",
+   "original_idea": "Usgs Karst Groundwater Pathway Mapping Sheet Kit",
+   "packet": "NPD-4411EDDA",
+   "planet": "command",
+   "speak": "Watch window. Recorded packet. Usgs Karst Groundwater Pathway Mapping Sheet Kit. Rights unknown. Human rehearsal not done. Not buyer ready.",
+   "truth": {
+    "buyerReady": false,
+    "gatesText": "rights UNKNOWN; human rehearsal and owner tap still gate",
+    "humanRehearsal": "not done",
+    "rights": "UNKNOWN",
+    "sale": false
+   },
+   "window": "owner-review"
+  }
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "rules": {
+  "countermeasures": [
+   "original/versioned truth preserved",
+   "golden regression",
+   "canary or shadow first",
+   "rollback by hash",
+   "missing-rule/drift detector",
+   "full-context escalation",
+   "independent deterministic checker",
+   "audit receipt"
+  ],
+  "deterministicSafety": [
+   "sealed",
+   "schema",
+   "hash",
+   "truth never deleted",
+   "maker never checks own work"
+  ],
+  "externalExplicitTap": [
+   "file-legal",
+   "post",
+   "publish",
+   "sale",
+   "sell",
+   "send",
+   "signup",
+   "spend"
+  ],
+  "internal": [
+   "archive",
+   "canary",
+   "cargo",
+   "compile",
+   "filter",
+   "history",
+   "librarian",
+   "promote-stage",
+   "relay",
+   "rework",
+   "rnd",
+   "shadow",
+   "teach"
+  ],
+  "truthNeverFake": true
+ },
+ "schema": "oc-human-gate-windows-v1",
+ "tenParts": [
+  "1 gates stay, as windows he chooses to open, not walls in internal flow",
+  "2 Flow: internal work keeps moving, every gate records what happened",
+  "3 Watch: window open, recorded/live labelled, see packet, planet, agent, truth",
+  "4 Hold: he pauses that one lane only, rest of OC keeps working",
+  "5 Approve: his tap recorded for that internal step, truth labels unchanged",
+  "6 truth never fake: rights UNKNOWN and rehearsal not done stay labelled",
+  "7 deterministic safety gates still decide: sealed, hash, schema, maker/checker",
+  "8 real external spend/publish/send/sale still needs his explicit tap",
+  "9 speakable tappable filter, cinematic and history rows, same interface",
+  "10 idempotent receipts, countermeasures, rollback to recorded mode"
+ ],
+ "userExact": "Humie gates don't really have to be there they could stay and they could be an option to choose to see what's happening.",
+ "windows": [
+  {
+   "id": "rights",
+   "name": "Rights Window",
+   "shows": "rights label, source, licence lineage"
+  },
+  {
+   "id": "rehearsal",
+   "name": "Rehearsal Window",
+   "shows": "program rehearsal, human rehearsal label"
+  },
+  {
+   "id": "owner-review",
+   "name": "Owner Review Window",
+   "shows": "packet, contributions, checker, next step"
+  },
+  {
+   "id": "promotion",
+   "name": "Promotion Window",
+   "shows": "stage, criteria, missing pieces"
+  },
+  {
+   "id": "canon",
+   "name": "Canon Window",
+   "shows": "R&D idea, proof, critic, tournament"
+  },
+  {
+   "id": "cargo",
+   "name": "Cargo Window",
+   "shows": "ship, spot, checkpoint memory, custody"
+  }
+ ]
+}

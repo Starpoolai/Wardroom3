@@ -1,0 +1,26 @@
+const fs=require('fs'),W=require('./pipelines.js');
+let n=0,f=0;const t=(c,m)=>{n++;if(!c){f++;console.log('FAIL',m)}};
+const html=fs.readFileSync('index.html','utf8');
+const first=html.split('var PLANETS=[')[1].split('];')[0];
+const planets=[...first.matchAll(/\{id:'(\w+)',name:'([^']+)',color:'(#[0-9a-fA-F]{6})',orbit:([0-9.]+),speed:([0-9.]+),angle:([0-9.]+)/g)]
+ .map(m=>({id:m[1],name:m[2],color:m[3],orbit:+m[4],speed:+m[5],angle:+m[6]}));
+const data=JSON.parse(fs.readFileSync('factory/dynamic_map.json','utf8'));data.colorShift=JSON.parse(fs.readFileSync('factory/color_shift.json','utf8'));
+t(planets.length===17,'17 planets actual code');
+let r=W.overlapWindow(planets,'tick=0 distance<200',data);
+t(r.ok&&r.rows.length>0,'overlap rows '+r.rows.length);
+t(r.rows.every(x=>x.distance<=200),'distance filter');
+t(r.files.pictures.length===7&&r.files.moments===45,'file picture index');
+r=W.overlapWindow(planets,'tick=1000 distance<200 shrinking=true',data);
+t(r.ok&&r.rows.every(x=>x.shrinking&&x.tick===1000),'shrinking formula');
+r=W.overlapWindow(planets,'tick=8397 distance<100 planets=assay,proving',data);
+t(r.ok&&r.rows.length===1&&Math.abs(r.rows[0].distance-27.49)<.1,'closest window pinpoint '+(r.rows[0]&&r.rows[0].distance));
+t(r.rows[0].a.who.includes('assay-monitor'),'cross reference who');
+t(/UNKNOWN/.test(r.rows[0].whoAtExactTick),'unknown exact tick honest');
+t(!W.overlapWindow(planets,'tick=eval(1)',data).ok,'no eval junk refused');
+t(!W.overlapWindow(planets,'planets=nope,assay',data).ok,'unknown planet refused');
+t(!W.parseOverlapFormula('distance<99999').ok,'bounds');
+const js=fs.readFileSync('pipelines.js','utf8');
+t(js.includes('🪟 OVERLAP WINDOW')&&js.includes('▶ RUN FORMULA'),'one window UI');
+t(!html.includes('OVERLAP WINDOW'),'index unchanged');
+t(r.rows[0].a.colorShift.band===9&&r.rows[0].a.colorShift.processes===28,'color shift in window');
+console.log((n-f)+'/'+n);process.exit(f?1:0);

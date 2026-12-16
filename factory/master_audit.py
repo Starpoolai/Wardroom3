@@ -1,0 +1,675 @@
+#!/usr/bin/env python3
+"""OC Master Audit trail + index + HQ learning. Dec 16, 2026 8:57 AM PST.
+
+Supreme Grand Architect exact: "Leave a master audit trail and index and
+even let the system know the headquarters know the master audit in they
+can learn off the for your notes and for their notes. What change was
+fixed. What's new."
+
+Append-only, hash-chained entries in SQLite, exported JSON. Headquarters
+is notified through the recorded inbox (ATLAS, Tova Meridian, ROUTE-1,
+Echo); lessons file to the HQ master archive library as distilled
+rules/notes. That is the learning: rules, indexes and playbook records,
+never neural weight training. Ace notes are public-safe. HQ/system/agent
+notes are recorded OC evidence only, never invented. No private data,
+secrets, access codes or client data. AI never finally decides rights,
+price, publish, spend, certification or buyer-ready status.
+
+Red-team: a trail the audited agent can quietly edit is fragments, not
+evidence. So: one audit_id, hash chain, exact required fields, evidence
+hashes checked, stale commits labelled, duplicate-with-different-body
+refused, notification failure recorded with why and next step.
+"""
+import hashlib,json,re,sqlite3,subprocess,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import brain_dock as B, orchestrator_teacher as OT, quality_gate as QG
+import resilience_tiers as RT, security_boundary as SEC, swarm_memory as SM
+FAC,OUT=B.FAC,B.FAC/"master_audit.json"
+RESEARCH={"checked":"2026-12-16 08:59 PST","timezone":"America/Los_Angeles",
+ "sources":[
+  {"name":"Kurbos, NIST AI RMF 2.0 draft: what it means for AI agents","date":"2026-12-14",
+   "url":"https://kurbos.ai/blog/nist-ai-rmf-2-draft-ai-agents",
+   "ingredient":"scope constraints, traceable logging, permission controls, inventory, human oversight"},
+  {"name":"NexusOne, AI Audit Trail Checklist","date":"updated 2026-12-03",
+   "url":"https://www.nx1.io/blog/ai-audit-trail-checklist",
+   "ingredient":"one structured record, blocked with why, deterministic rules separate, append-only"},
+  {"name":"Oasis, Building Audit Trails for AI Agent Actions","date":"2026-09-26",
+   "url":"https://joinoasis.com/blog/ai-agent-audit-trails",
+   "ingredient":"shared trace id, authority, hash, redact before write, reconstruction test"}],
+ "rule":"ingredients for our own OC recipe, not copying"}
+REQUIRED=["audit_id","at","timezone","kind","scope","status","commit","state",
+ "evidence","changed","fixed","new","blockedPartial","tests","factoryState",
+ "aceNotes","hqNotes","systemNotes","lessons","nextProof","checker","authority"]
+SETTINGS={"cadence":"bi-weekly Master Audit / system audit appends through append_entry()",
+ "storage":"SQLite master_audit_trail/index/events in swarm_memory.db + exported JSON",
+ "appendOnly":"same id+same body idempotent; same id+different body refused; hash chain",
+ "hq":["ATLAS monitor","Tova Meridian planner","ROUTE-1 executor","Echo checker"],
+ "learning":"distilled rules/notes in hq-master-archive library + HQ inbox; no neural weights",
+ "notes":"Ace public-safe; HQ/system recorded evidence only; private/secret-looking refused",
+ "truthDeleted":0}
+SCHEMAS={"entry":{k:"required" for k in REQUIRED},
+ "change":{"area":"system/area","text":"what","status":"recorded|partial|blocked",
+   "planet":"optional recorded","agent":"optional recorded"},
+ "evidence":{"file":"factory/...","sha256":"hex","label":"what it proves"},
+ "index":"by audit_id, date, area, change type changed/fixed/new/blocked, status, planet, agent, commit",
+ "chain":{"prevHash":"previous entry hash or GENESIS","entryHash":"sha256(prev+body)"}}
+PRIVATE=re.compile(r"(password|api[_ -]?key|secret|token)\s*[:=]\s*\S+|\b\d{20}\b|"
+ r"[\w.+-]+@[\w-]+\.[\w.]+|\b\d{3}[- ]\d{3}[- ]\d{4}\b",re.I)
+def sha(x): return hashlib.sha256(json.dumps(x,sort_keys=True,default=str).encode()).hexdigest()
+def load(n): return json.loads((FAC/n).read_text())
+def ev(f,label): return {"file":"factory/"+f,"label":label,
+ "sha256":hashlib.sha256((FAC/f).read_bytes()).hexdigest()}
+def head():
+ try: return subprocess.check_output(["git","-C",str(FAC.parent),"rev-parse","--short","HEAD"],
+   text=True).strip()
+ except Exception: return "UNKNOWN"
+def verify_evidence(entry):
+ flags=[]
+ for e in entry.get("evidence",[]):
+  p=FAC.parent/e.get("file","")
+  if not p.exists(): flags.append({"file":e.get("file"),"flag":"broken link: missing"})
+  elif hashlib.sha256(p.read_bytes()).hexdigest()!=e.get("sha256"):
+   flags.append({"file":e.get("file"),"flag":"hash changed since audit; re-audit, never rewrite trail"})
+ return flags
+def validate(entry,current=None):
+ missing=[k for k in REQUIRED if k not in entry or entry[k] in (None,"",[])]
+ # fixed may honestly be a list with a none-recorded row; empty is refused
+ if missing: return {"ok":False,"why":"missing required fields","missing":missing}
+ if PRIVATE.search(json.dumps(entry,default=str)):
+  return {"ok":False,"why":"private/secret-looking material refused before write"}
+ if entry["checker"]==entry.get("maker"):
+  return {"ok":False,"why":"maker never checks own work"}
+ flags=verify_evidence(entry)
+ stale=bool(current and entry["commit"] not in (current,"UNKNOWN"))
+ return {"ok":not flags,"why":"broken evidence flagged" if flags else "",
+         "evidenceFlags":flags,"staleCommit":stale,
+         "freshness":"STALE: audited commit is not current HEAD" if stale else "current at check"}
+
+class Trail:
+ def __init__(self,path=None):
+  self.db=sqlite3.connect(path or FAC/"swarm_memory.db"); self.db.row_factory=sqlite3.Row
+  self.db.executescript("""
+  CREATE TABLE IF NOT EXISTS master_audit_trail(audit_id TEXT PRIMARY KEY,seq INTEGER UNIQUE,
+   at TEXT,body TEXT,prev_hash TEXT,entry_hash TEXT);
+  CREATE TABLE IF NOT EXISTS master_audit_index(kind TEXT,value TEXT,audit_id TEXT,
+   PRIMARY KEY(kind,value,audit_id));
+  CREATE TABLE IF NOT EXISTS master_audit_events(id TEXT PRIMARY KEY,kind TEXT,body TEXT);""")
+  # existing OC tables when a temp db is used in tests
+  self.db.executescript("""
+  CREATE TABLE IF NOT EXISTS inbox(id TEXT PRIMARY KEY,agent TEXT,species TEXT,kind TEXT,
+   topic TEXT,text TEXT,source TEXT,shareable INT,planet TEXT,state TEXT);
+  CREATE TABLE IF NOT EXISTS memories(id TEXT,namespace TEXT,layer TEXT,kind TEXT,topic TEXT,
+   text TEXT,author TEXT,source TEXT,visibility TEXT,planet TEXT,embedding TEXT,hash TEXT,
+   PRIMARY KEY(id,namespace));""")
+ def entries(self):
+  out=[]
+  for r in self.db.execute("SELECT * FROM master_audit_trail ORDER BY seq"):
+   e=json.loads(r["body"]); e.update(seq=r["seq"],prevHash=r["prev_hash"],entryHash=r["entry_hash"])
+   out.append(e)
+  return out
+ def _index(self,e):
+  pairs=[("audit_id",e["audit_id"]),("date",e["at"][:10]),("status",e["status"]),
+         ("commit",e["commit"]),("kind",e["kind"])]
+  for typ,key in (("changed","changed"),("fixed","fixed"),("new","new"),("blocked","blockedPartial")):
+   for c in e[key]:
+    pairs += [("changeType",typ),("area",c["area"]),("status",c.get("status","recorded"))]
+    if c.get("planet"): pairs.append(("planet",c["planet"]))
+    if c.get("agent"): pairs.append(("agent",c["agent"]))
+  for k,v in set(pairs): self.db.execute(
+   "INSERT OR IGNORE INTO master_audit_index VALUES(?,?,?)",(k,str(v),e["audit_id"]))
+ def notify(self,e,force_fail=False):
+  text=(f"Master Audit {e['audit_id']} ({e['kind']}, {e['status']}): "
+        f"{len(e['changed'])} changed, {len(e['fixed'])} fixed, {len(e['new'])} new, "
+        f"{len(e['blockedPartial'])} blocked/partial. Next proof: {e['nextProof']}")
+  try:
+   if force_fail: raise RuntimeError("labelled notification failure drill")
+   for agent in ("ATLAS","Tova Meridian","ROUTE-1","Echo"):
+    self.db.execute("INSERT OR IGNORE INTO inbox VALUES(?,?,?,?,?,?,?,?,?,?)",
+     ("MA-"+sha([e["audit_id"],agent])[:14],agent,"hq","master_audit",
+      "master audit trail index lessons",text,"factory/master_audit.json",1,"command","filed"))
+   for lesson in e["lessons"]:
+    h=sha([e["audit_id"],lesson])
+    self.db.execute("INSERT OR IGNORE INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+     ("MEM-"+h[:12],"hq-master-archive","playbook","master_audit_lesson",
+      "master audit "+e["audit_id"],lesson,"Echo","factory/master_audit.json",
+      "shared",None,json.dumps(SM.embed(lesson)),h))
+   self.db.commit()
+   return {"ok":True,"hq":["ATLAS","Tova Meridian","ROUTE-1","Echo"],
+           "lessonsFiled":len(e["lessons"]),"topic":"topic:master_audit",
+           "learning":"distilled rules/notes/playbook; no neural weight training"}
+  except Exception as x:
+   rec={"audit_id":e["audit_id"],"why":str(x),
+        "retrieval":"Echo re-runs notify from the trail entry; trail truth kept",
+        "nextStep":"HQ inbox + hq-master-archive, then verify rows"}
+   self.db.execute("INSERT OR IGNORE INTO master_audit_events VALUES(?,?,?)",
+    ("MAE-"+sha(rec)[:14],"notification_failure",json.dumps(rec,sort_keys=True)))
+   self.db.commit(); return {"ok":False,**rec}
+ def append(self,entry,notify=True,current=None):
+  v=validate(entry,current)
+  if not v["ok"]: return {"ok":False,**v}
+  body=json.dumps(entry,sort_keys=True,default=str)
+  old=self.db.execute("SELECT body,entry_hash FROM master_audit_trail WHERE audit_id=?",
+                      (entry["audit_id"],)).fetchone()
+  if old:
+   if old["body"]==body: return {"ok":True,"idempotent":True,"audit_id":entry["audit_id"],
+                                 "entryHash":old["entry_hash"],"notification":self.notify(entry) if notify else None}
+   return {"ok":False,"why":"append-only: audit_id exists with a different body; append a new entry"}
+  last=self.db.execute("SELECT seq,entry_hash FROM master_audit_trail ORDER BY seq DESC LIMIT 1").fetchone()
+  seq=(last["seq"]+1) if last else 1; prev=last["entry_hash"] if last else "GENESIS"
+  h=sha({"prev":prev,"body":entry})
+  self.db.execute("INSERT INTO master_audit_trail VALUES(?,?,?,?,?,?)",
+   (entry["audit_id"],seq,entry["at"],body,prev,h)); self._index(entry); self.db.commit()
+  return {"ok":True,"audit_id":entry["audit_id"],"seq":seq,"prevHash":prev,"entryHash":h,
+          "staleCommit":v["staleCommit"],"notification":self.notify(entry) if notify else None}
+ def query(self,kind,value):
+  return [r[0] for r in self.db.execute(
+   "SELECT audit_id FROM master_audit_index WHERE kind=? AND value=? ORDER BY audit_id",(kind,value))]
+ def verify_chain(self):
+  prev="GENESIS"; bad=[]
+  for e in self.entries():
+   body={k:v for k,v in e.items() if k not in ("seq","prevHash","entryHash")}
+   if e["prevHash"]!=prev or e["entryHash"]!=sha({"prev":prev,"body":body}): bad.append(e["audit_id"])
+   prev=e["entryHash"]
+  return {"ok":not bad,"bad":bad,"entries":len(self.entries())}
+ def close(self): self.db.close()
+def append_entry(entry,path=None):
+ t=Trail(path); r=t.append(entry); t.close(); return r
+
+def c(area,text,status="recorded",planet=None,agent=None):
+ d={"area":area,"text":text,"status":status}
+ if planet: d["planet"]=planet
+ if agent: d["agent"]=agent
+ return d
+FACTORY={"run":12,"drafts":36,"scoreCapped":79,"rights":"UNKNOWN",
+ "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+ "live":False,"phoneVerified":False}
+AUTH={"maker":"Ace","checker":"Echo","aiNeverDecides":["rights","price","publish","spend",
+ "certification","buyer-ready"],"external":"Supreme Grand Architect tap"}
+
+def baseline():
+ t,s=load("training_drills_100.json"),load("state.json")
+ assert len(s["warehouse"])==36 and t["counts"]["passed"]==100
+ return {"audit_id":"MA-2026-12-16-001","at":"2026-12-16T08:57:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"baseline",
+  "scope":"first recorded Master Audit trail baseline from local evidence; NOT a full bi-weekly system audit pass",
+  "status":"PARTIAL","commit":"df226ea","maker":"Ace",
+  "state":"local oc-push-ready, run 12, same interface, not live, not phone-verified",
+  "evidence":[ev("training_drills_100.json","100 drills, HQ grant, lore audit"),
+              ev("TRAINING-DRILLS-100.md","recorded build report"),
+              ev("state.json","36 drafts capped 79, rights UNKNOWN"),
+              ev("AUDIT.md","earlier recorded Echo run audit, labelled: post-run, runs 12, critical 0, warnings 1; not a Master Audit")],
+  "changed":[c("training","100 bounded drills Generate Execute Grade Distill, 100/100 synthetic/local, 89 GOT_LOCAL / 11 PARTIAL","recorded","command","Echo"),
+             c("hq-memory","HQ dynamically grants temporary task memory; shop queue bypassed, gates never","recorded","command","HQ")],
+  "fixed":[c("history-lore","36 recent steps audited: 18 already had lore, 18 filled idempotently, 0 missing","recorded","command","Echo")],
+  "new":[c("training","synthetic readiness gate over 99.5%; sandbox exit never automatic"),
+         c("hq-memory","SEAL-1 +64 records / +128 KiB / +2,048 context for 15 minutes, 4/4 files hash-exact, returned","recorded","assay","SEAL-1")],
+  "blockedPartial":[c("training","11 drills PARTIAL: bounded scale, synthetic leases, lexical vectors, JSONL without fine-tuning","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready/sales","blocked"),
+    c("live","not pushed, not live, not phone-verified; remote run reconciliation still owed","blocked")],
+  "tests":{"training-drills":"23/23","creation":"16/16","swarm-24":"22/22",
+           "rerouting":"22/22","memory-shop":"20/20","verified":"2026-12-16 local re-run"},
+  "factoryState":FACTORY,
+  "aceNotes":["Architecture proof is local and synthetic where labelled; one real product end to end proves more than more motion.",
+              "Drills and audit scores never clear rights, rehearsal or buyer-ready gates."],
+  "hqNotes":[{"note":"HQ task pool granted SEAL-1 temporary memory, Echo checked, gates bypassed: none",
+              "source":"factory/training_drills_100.json hqTaskMemory"},
+             {"note":"Echo run audit: runs 12, critical 0, warnings 1, sealed planet spec-only",
+              "source":"factory/AUDIT.md"}],
+  "systemNotes":[{"note":r,"source":"factory/training_drills_100.json distilled"}
+                 for r in t["distilled"]["rules"]+t["distilled"]["template"]],
+  "lessons":["IF a drill is synthetic THEN label it synthetic and keep live/phone/rights gates.",
+             "IF memory is granted for a task THEN timer, checker and return; permanent cap unchanged.",
+             "IF a step ships locally THEN history/lore and Master Audit name changed, fixed, new, blocked."],
+  "nextProof":"phone-test drill scorecard and HQ grant; then one real product end to end",
+  "checker":"Echo","authority":AUTH}
+
+def security_entry(sec):
+ return {"audit_id":"MA-2026-12-16-002","at":"2026-12-16T09:00:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"external security boundary upgrade on top of df226ea; local deterministic scope only",
+  "status":"PARTIAL","commit":"df226ea","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("security_boundary.json","controls, leases, drills, blocked attempts"),
+              ev("SECURITY-BOUNDARY.md","recorded build report")],
+  "changed":[c("security","protection moved outside agents/prompts into deterministic boundary code","recorded","command","GUARD-1"),
+             c("traffic","inter-agent/pub-sub packets untrusted: schema, provenance hash, filter, DLQ Echo","recorded","command","Echo")],
+  "fixed":[c("identity","agents can no longer authenticate themselves in the lease path; HQ/Echo/GUARD-1/ROUTE-1 issues"),
+           c("trifecta","private data + untrusted input + egress refused and split into reader/checker/owner tap")],
+  "new":[c("sandbox","disposable task leases with CPU/memory/file/network/timer caps"),
+         c("kill-switch","granular pause smallest scope first; swarm halt only recorded critical rule","recorded","command","Iceman"),
+         c("drills","8 adversarial drills; clean recorded work still flows","recorded","assay","SEAL-1")],
+  "blockedPartial":[c("containers","no real containers/microVMs; lease policy seam","partial"),
+    c("signing","hash-bound only; no keys/certificates","partial"),
+    c("network","no firewall/cloud/security product/production CI-CD","blocked"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"adversarialDrills":f"{sec['proof']['drillsPassed']}/8",
+           "controls":sec["counts"],"blockedAttempts":len(sec["proof"]["blockedAttempts"])},
+  "factoryState":FACTORY,
+  "aceNotes":["Guardrails in prompts are not a security boundary; deterministic leases and gates are.",
+              "Shared memory is a communication channel, so traffic stays untrusted until checked."],
+  "hqNotes":[{"note":"GUARD-1 issued SEAL-1 a scoped sandbox lease; network none",
+              "source":"factory/security_boundary.json proof.lease"},
+             {"note":"Echo, GUARD-1 and ATLAS quorum checked the recorded handoff; cap 79 kept",
+              "source":"factory/security_boundary.json proof.handoff"}],
+  "systemNotes":[{"note":e["summary"]+" | "+e["why"],"source":"factory/security_boundary.json blockedAttempts"}
+                 for e in sec["proof"]["blockedAttempts"]],
+  "lessons":["IF data carries instructions THEN data only; boundary inspects before execution.",
+             "IF a task wants private data, untrusted input and egress THEN split it.",
+             "IF an agent drifts or loops THEN pause the smallest scope and record why."],
+  "nextProof":"adversarial drills before the next upgrade; phone-test recorded boundary",
+  "checker":"Echo","authority":AUTH}
+
+def quality_entry(q):
+ return {"audit_id":"MA-2026-12-16-003","at":"2026-12-16T09:04:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"drafting-loop exit and two new agencies on top of df226ea; local deterministic scope",
+  "status":"PARTIAL","commit":"df226ea","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("quality_gate.json","agencies, verdicts, deliveries, visits"),
+              ev("QUALITY-GATE.md","recorded build report")],
+  "changed":[c("drafting","DRAFTING now exits through QUALITY_GATE state labels","recorded","command","VERA Threshold"),
+             c("drones","two agency drone desks deliver instructions to 16 active planets","recorded","command","MARLO Outway")],
+  "fixed":[c("loop","hard strike limit 3: exhaustion escalates, never passes or silently drops"),
+           c("confidence","confidence 8+ internal only when checklist passes")],
+  "new":[c("agencies","VERA Threshold Bouncer and MARLO Outway Escalation Supervisor, named Spark agents","recorded","command","VERA Threshold"),
+         c("gate","OCF-8B292DA3 internal PASS locked; OCF-C7CFEB6D strike 3 Human Review","recorded","market","MARLO Outway")],
+  "blockedPartial":[c("broker","recorded topics/SQLite router; no live broker or physical drones","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"controls":q["counts"],"deliveries":len(q["proof"]["deliveries"]),
+           "pass":q["proof"]["pass"]["status"],"strike3":q["proof"]["escalation"]["state"]},
+  "factoryState":FACTORY,
+  "aceNotes":["A Bouncer that rewrites is another drafter; VERA grades only.",
+              "Internal PASS helps work move; outer gates still decide release."],
+  "hqNotes":[{"note":"HQ inbox told: VERA grades, MARLO escalates, release blocked",
+              "source":"factory/quality_gate.json"}],
+  "systemNotes":[{"note":q["proof"]["pass"]["reason"],"source":"factory/quality_gate.json proof.pass"},
+                 {"note":q["proof"]["escalation"]["why"],"source":"factory/quality_gate.json proof.escalation"}],
+  "lessons":["IF attempt reaches 3 THEN stop drafting and escalate the best recorded version.",
+             "IF PASS locks a version THEN new work is a new version, never mutation.",
+             "IF confidence is high THEN checklist and outer gates still decide."],
+  "nextProof":"phone-test VERA/MARLO recorded gate; one real product through rights and rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+def teacher_entry(o):
+ return {"audit_id":"MA-2026-12-16-004","at":"2026-12-16T09:10:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"follow-through teacher and 100 Orchestrator packets; some prompts are for Ace",
+  "status":"PARTIAL","commit":"df226ea","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("orchestrator_teacher.json","contract, cards, 100 packets, runs"),
+              ev("ORCHESTRATOR-TEACHER.md","recorded build report")],
+  "changed":[c("teacher","existing Master Orchestrator upgraded: contract, examples, verification in one packet","recorded","command","Ace"),
+             c("packets","100 packets labelled ACE HQ AGENCY WORKER DRONE","recorded","command","Echo")],
+  "fixed":[c("unknowns","missing state UNKNOWN; fabricated IDs refused"),
+           c("bad-runs","quarantine three fields only; patch the example, not the whole system")],
+  "new":[c("registry","100 Orchestrator packets, 10 categories, deterministic engines"),
+         c("ace","ACE packets govern Ace routing, teaching, verification, unknowns, evolution","recorded","command","Ace")],
+  "blockedPartial":[c("live","no live broker, server, container or external API","partial"),
+    c("honeypot","external decoy BLOCKED; labelled internal drills only","blocked"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"packets":100,"contractsValid":o["completeness"]["contractsValid"],
+           "counts":o["counts"],"audiences":o["audiences"],"runs":len(o["representativeRuns"])},
+  "factoryState":FACTORY,
+  "aceNotes":["A prompt is a request, not a control; deterministic OC decides.",
+              "Some of these prompts are for Ace himself."],
+  "hqNotes":[{"note":"HQ inbox told: 100 packets, follow-through contract, gates decide",
+              "source":"factory/orchestrator_teacher.json"}],
+  "systemNotes":[{"note":o["followThrough"]["teachingCard"]["rule"],
+                  "source":"factory/orchestrator_teacher.json followThrough"}],
+  "lessons":["IF a handoff lacks unknowns or pass/fail THEN refuse it.",
+             "IF a run is bad THEN quarantine three fields and patch the example.",
+             "IF a packet says ACE THEN it governs Ace, not only workers."],
+  "nextProof":"one ACE packet on one real product end to end; phone-test registry",
+  "checker":"Echo","authority":AUTH}
+
+def resilience_entry(r):
+ ms=r["scorecard"]["metrics"]
+ return {"audit_id":"MA-2026-12-16-005","at":"2026-12-16T09:15:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"resilience scorecard and five tiers at micro level only; structure for formatting",
+  "status":"PARTIAL","commit":"df226ea","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("resilience_tiers.json","metrics, chaos, poison pill, micro deployments"),
+              ev("RESILIENCE-TIERS.md","recorded build report")],
+  "changed":[c("resilience","five metrics measured with denominators and honest brackets","recorded","command","Echo"),
+             c("tiers","five tiers filed as micro formatting structure; canon unchanged")],
+  "fixed":[c("claims","loop rate and tokens UNKNOWN where sample or records cannot prove them"),
+           c("hierarchy","no hierarchy rebuild, global seat remap or tier task proof")],
+  "new":[c("chaos","20 percent seats offline in drill state, detected and reassigned"),
+         c("micro","micro deployments in tasks, planets, agencies, registries, reports")],
+  "blockedPartial":[c("overhead","coordination bytes Fragile on one recorded task","partial"),
+    c("live","no live latency, server or phone proof","blocked"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"metrics":{k:v["bracket"] for k,v in ms.items()},
+           "micro":len(r["microDeployments"])},
+  "factoryState":FACTORY,
+  "aceNotes":["Synthetic brackets are never production-ready.",
+              "Tiers format small things; OC authority stays."],
+  "hqNotes":[{"note":"HQ inbox told: scorecard honest, tiers micro only",
+              "source":"factory/resilience_tiers.json"}],
+  "systemNotes":[{"note":ms["overhead"]["value"]+" | "+ms["overhead"]["denominator"],
+                  "source":"factory/resilience_tiers.json scorecard"}],
+  "lessons":["IF a metric has no denominator THEN it is not a metric.",
+             "IF a sample is tiny THEN rate stays UNKNOWN.",
+             "IF tiers are used THEN micro formatting only, canon stays."],
+  "nextProof":"1000 plus runs, one real product, live and phone latency",
+  "checker":"Echo","authority":AUTH}
+
+def capacity_entry(r):
+ e=resilience_entry(r); e.update({"audit_id":"MA-2026-12-16-006","at":"2026-12-16T09:17:00-08:00",
+  "scope":"drone and native micro structures separately; swarm capacity Levels 1-5 honest grade",
+  "changed":[c("drones","five-tier format inside drone levels and crews, bounded"),
+             c("natives","separate native structure each active planet, recorded jobs divided")],
+  "fixed":[c("capacity","counts alone never prove a level; census separated from running workflows"),
+           c("canon","natives are people never drones; regular drones no brain or Spark")],
+  "new":[c("capacity","Level 2 proven local; Level 3 mechanisms local/synthetic"),
+         c("blueprint","next level bottleneck, missing proof, sequence, countermeasures")],
+  "tests":{"nativePlanets":16,"jobsEach":10,"grade":r["capacity"]["grade"]["provenLocal"]},
+  "aceNotes":["Tool accumulation is not progress; recorded concurrency is.",
+              "Micro structure formats drones and natives separately; canon stays."],
+  "lessons":["IF counts are large THEN ask what actually ran concurrently.",
+             "IF natives are formatted THEN people first, never drones.",
+             "IF autonomy grows THEN gates and checkers grow with it."],
+  "nextProof":"25 plus concurrent recorded workflows, live pub-sub, 1000 plus runs"})
+ return e
+
+def registry_entry():
+ d=load("capability_registry.json"); cts=d["counts"]
+ return {"audit_id":"MA-2026-12-16-007","at":"2026-12-16T09:23:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"capability registry and broadcasts; needed additive pieces only, OC not restructured",
+  "status":"PARTIAL","commit":"ec4b2d0","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","entries, broadcasts, ACKs, ping, rollback"),
+              ev("CAPABILITY-REGISTRY.md","need versus discard report")],
+  "changed":[c("registry","one registry over recorded capabilities and systems","recorded","command","Echo"),
+             c("memory","episodic semantic procedural labels added beside existing records")],
+  "fixed":[c("claims","registry is not a vetting authority; sandbox ping and checker decide"),
+           c("source","older article ingredients only; stack, spawning and savings claims discarded")],
+  "new":[c("broadcasts","global and targeted events, scoped refresh, heartbeat ACKs"),
+         c("needed","alliances, retrieval router, past decision recall, cascade breaker, governor")],
+  "blockedPartial":[c("seams","Redis etcd Kafka NATS vector partial; lexical not neural","partial"),
+    c("live","no shared live room or phone proof","blocked"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"entries":cts["entries"],"active":cts["active"],"memoryLabels":cts["memoryLabels"]},
+  "factoryState":FACTORY,
+  "aceNotes":["Needed pieces additive only; nothing restructured.",
+              "Blocked capabilities are never activated by a broadcast."],
+  "hqNotes":[{"note":"HQ inbox told: registry, broadcasts, ACKs, rollback",
+              "source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":d["honest"],"source":"factory/capability_registry.json honest"}],
+  "lessons":["IF a version is new THEN sandbox ping before it routes.",
+             "IF a source is unverified THEN nothing downstream builds on it.",
+             "IF context refreshes THEN scoped slice only."],
+  "nextProof":"shared live room broadcast, phone test, one real product by intent discovery",
+  "checker":"Echo","authority":AUTH}
+
+def dream100_entry():
+ d=load("capability_registry.json"); cts=d["counts"]
+ return {"audit_id":"MA-2026-12-16-008","at":"2026-12-16T09:30:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"100 Dream-to-Product pipelines in Controlled Divergence; designs not finished products",
+  "status":"PARTIAL","commit":"c90cef6","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","100 pipelines, gates, representative proof"),
+              ev("dream_100.py","categories, prompts, hard gates")],
+  "changed":[c("registry","100 dream pipelines registered in 10 categories","recorded","rnd","Echo")],
+  "fixed":[c("gates","medical legal financial synthetic and expert review; fictional metrics labelled"),
+           c("safety","jailbreak and fuzzing defensive only; passwords local entropy, no storage")],
+  "new":[c("dream100","Dreamer Grounding Packager prompts, planet and format each"),
+         c("draft","Logic Puzzles representative draft with deterministic checks")],
+  "blockedPartial":[c("formats","specialized formats and tools partial without proof","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"entries":cts["entries"],"dream100":100},
+  "factoryState":FACTORY,
+  "aceNotes":["Designs and pipelines, never finished products."],
+  "hqNotes":[{"note":"HQ inbox told: capability registry and dream pipelines",
+              "source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":d["honest"],"source":"factory/capability_registry.json honest"}],
+  "lessons":["IF synthetic touches medicine law or money THEN expert review.",
+             "IF a case study is fictional THEN say fictional.",
+             "IF a format is unproved THEN partial."],
+  "nextProof":"human rehearsal of one dream draft; rights and owner tap",
+  "checker":"Echo","authority":AUTH}
+
+def escalation_entry():
+ d=load("capability_registry.json")
+ return {"audit_id":"MA-2026-12-16-009","at":"2026-12-16T09:31:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"local hallucination escalation route to R&D, studied at every stop",
+  "status":"PARTIAL","commit":"c90cef6","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","escalation route checkpoints custody taint"),
+              ev("CAPABILITY-REGISTRY.md","recorded report")],
+  "changed":[c("dream","hallucinations localized in sandbox cargo wherever they happen","recorded","veil","MARLO Outway")],
+  "fixed":[c("truth","taint travels; study notes append-only; no truth corruption")],
+  "new":[c("route","R&D notice first, local planet ship cargo study, bigger R&D sandboxes")],
+  "blockedPartial":[c("live","local harness route, no live ship or phone proof","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"stops":5,"rdNoticeFirst":True},"factoryState":FACTORY,
+  "aceNotes":["R&D mostly takes all hallucinations; groundbreaking first."],
+  "hqNotes":[{"note":"HQ and R&D notice in registry proof","source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":d["honest"],"source":"factory/capability_registry.json honest"}],
+  "lessons":["IF it hallucinates THEN localize and tell R&D first.",
+             "IF cargo moves THEN study notes travel with it.",
+             "IF possibly groundbreaking THEN bigger sandbox, same gates."],
+  "nextProof":"phone-test recorded route; one real R&D study outcome",
+  "checker":"Echo","authority":AUTH}
+
+def harvest_entry():
+ d=load("capability_registry.json"); h=d["proof"]["harvest"]
+ return {"audit_id":"MA-2026-12-16-010","at":"2026-12-16T09:33:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Harvest Method: Scrap Heap, Analyst extraction, VERA/Echo convergence; additive, OC not restructured",
+  "status":"PARTIAL","commit":"c967393","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","scrap heap, banks, candidate, route"),
+              ev("harvest_method.py","prompts, templates, stages, guardrails")],
+  "changed":[c("dream","weird sentences kept in taint-labelled Scrap Heap sandbox cargo","recorded","rnd","Echo")],
+  "fixed":[c("claims","hotter is not better: mutation cap 3, gibberish named, fake artifacts never sources")],
+  "new":[c("harvest","Analyst extraction, metaphor name pattern banks, 50 category templates"),
+         c("candidate","Bug Apothecary grounded draft, cap 79, rights UNKNOWN")],
+  "blockedPartial":[c("model","deterministic local divergence; model temperature UNKNOWN","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":h["measured"],"factoryState":FACTORY,
+  "aceNotes":["Raw brainstorming fuel, never finished facts."],
+  "hqNotes":[{"note":"R&D, VERA, MARLO and Echo inbox told: Scrap Heap harvest",
+              "source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":h["honest"],"source":"factory/capability_registry.json proof.harvest"}],
+  "lessons":["IF output goes weird THEN Scrap Heap it before regenerating.",
+             "IF a metaphor survives THEN extract the mechanic, drop the fake physics.",
+             "IF temperature rises THEN caps and critics rise with it."],
+  "nextProof":"human rehearsal of the Bug Apothecary draft; one real model dream run with recorded temperature",
+  "checker":"Echo","authority":AUTH}
+
+def harvest100_entry():
+ d=load("capability_registry.json"); h=d["proof"]["harvest"]
+ return {"audit_id":"MA-2026-12-16-011","at":"2026-12-16T09:35:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"100 R&D hallucination harvest techniques, 5 phases; additive",
+  "status":"PARTIAL","commit":"c967393","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","100 techniques and phase proofs"),
+              ev("harvest_method.py","phases, prompts, schemas, hard gates")],
+  "changed":[c("registry","100 harvest techniques registered in 5 phases","recorded","rnd","Echo")],
+  "fixed":[c("gates","TTL archives never purges; zero-day defensive own code; pricing needs dated research")],
+  "new":[c("phases","Trigger Extract Restructure Governance Applications, proof each phase")],
+  "blockedPartial":[c("proof","models containers multimodal market patent scale partial","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"techniques":100,"phases":5,"measured":h["measured"]},"factoryState":FACTORY,
+  "aceNotes":["Techniques and patterns, never finished products."],
+  "hqNotes":[{"note":"R&D and HQ told through registry and audit inbox","source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":h["honest"],"source":"factory/capability_registry.json proof.harvest"}],
+  "lessons":["IF TTL expires THEN archive, never purge truth.",
+             "IF a technique needs a model THEN partial until recorded.",
+             "IF prompts evolve THEN version, checker, canary, rollback."],
+  "nextProof":"one real model harvest run with recorded temperature; human rehearsal",
+  "checker":"Echo","authority":AUTH}
+
+def direction_entry():
+ d=load("capability_registry.json"); h=d["proof"]["harvest"]["direction"]
+ return {"audit_id":"MA-2026-12-16-012","at":"2026-12-16T09:36:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Harvest direction: R&D Laboratory Controlled Divergence, raw in, checked specs out",
+  "status":"PARTIAL","commit":"19f4a94","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","direction map and gate proof"),
+              ev("harvest_method.py","flow, topics, guardrails")],
+  "changed":[c("direction","Harvest and 100 techniques live in R&D Controlled Divergence","recorded","rnd","Echo")],
+  "fixed":[c("truth","not core production truth routing or judgment; raw entropy stays sandbox")],
+  "new":[c("flow","local Scrap Heap to R&D Miner Analyst Architect VERA Echo to rd.clean.specs")],
+  "blockedPartial":[c("live","local harness only, no live ship or phone proof","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"flowSteps":len(h["flow"]),"rawToBuilders":False},"factoryState":FACTORY,
+  "aceNotes":["Entropy flows in to R&D; only checked specs flow out."],
+  "hqNotes":[{"note":"HQ and R&D told through registry and audit inbox","source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":h["rule"],"source":"factory/capability_registry.json proof.harvest.direction"}],
+  "lessons":["IF it is raw entropy THEN sandbox only.",
+             "IF a spec goes to builders THEN VERA and Echo checked it first.",
+             "IF a system grows THEN name its right home and direction."],
+  "nextProof":"phone-test recorded direction; one checked spec built by the right planet",
+  "checker":"Echo","authority":AUTH}
+
+def cluster_entry():
+ d=load("capability_registry.json"); h=d["proof"]["clusterChannels"]
+ return {"audit_id":"MA-2026-12-16-013","at":"2026-12-16T09:42:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Cluster channels: resonance from any part, not dual channel, no single center",
+  "status":"PARTIAL","commit":"96b8282","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("capability_registry.json","cluster topology pulses benchmark gates"),
+              ev("cluster_channels.py","resonance decay amplification backpressure")],
+  "changed":[c("nervous","central heartbeat upgraded to cluster resonance","recorded","command","Echo")],
+  "fixed":[c("idea","not two central lanes; every cluster can strike the note")],
+  "new":[c("cluster","Hearts agents natives ships agencies pulse neighbor to neighbor"),
+         c("resilience","HQ quiet drill, indirect probes, missed node reroute")],
+  "blockedPartial":[c("live","local asyncio harness, eventual resonance, brokers partial","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"nodes":h["topology"]["nodes"],"lanes":h["topology"]["neighborLanes"],
+           "hqQuietReached":h["proof"]["hqQuiet"]["reached"]},"factoryState":FACTORY,
+  "aceNotes":[h["description"]],
+  "hqNotes":[{"note":"HQ, agencies and R&D told through registry and audit inbox","source":"factory/capability_registry.json"}],
+  "systemNotes":[{"note":h["honest"],"source":"factory/capability_registry.json proof.clusterChannels"}],
+  "lessons":["IF something happens THEN that cluster can strike the note.",
+             "IF a pulse is weak THEN let it fade; checked importance amplifies.",
+             "IF HQ is quiet THEN the network still lives."],
+  "nextProof":"shared live clusters and phone test; one real finding to a product",
+  "checker":"Echo","authority":AUTH}
+
+def diagnostic_entry():
+ d=load("capability_registry.json"); h=d["proof"]["diagnosticPulses"]
+ return {"audit_id":"MA-2026-12-16-014","at":"2026-12-16T09:48:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"Localized diagnostic pulses, echo-search, read-only introspection",
+  "status":"PARTIAL","commit":"b255511","maker":"Ace",
+  "state":"local upgrade before its commit; one filter card; not live, not phone-verified",
+  "evidence":[ev("diagnostic_pulses.json","moments echoes introspection"),
+              ev("diagnostic_pulses.py","size caps traces returns bottleneck")],
+  "changed":[c("heartbeat","only core HQ system-wide; localized pulses elsewhere","recorded","command","Echo")],
+  "fixed":[c("idea","diagnostic is not echolocation; echo-search is a separate mode"),
+         c("contradiction","only change to existing work: non-HQ cluster pulses moved from system.heartbeat to diagnostic.pulse, because only core HQ beats system-wide; central-feature rule, nothing else destroyed")],
+  "new":[c("diagnostic","traced hops stops return or no return bottleneck indexed moments"),
+         c("echo","index first, query pulse on miss, proof pointers, dark areas"),
+         c("introspection","live registry knowledge index scoped permissions read-only")],
+  "blockedPartial":[c("live","local harness, filter card not phone-tested","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"moments":len(h["moments"]),"echoes":len(h["echoSearch"])},"factoryState":FACTORY,
+  "aceNotes":[h["description"]],
+  "hqNotes":[{"note":"HQ told through registry and audit inbox","source":"factory/diagnostic_pulses.json"}],
+  "systemNotes":[{"note":h["honest"],"source":"factory/diagnostic_pulses.json"}],
+  "lessons":["IF system-wide THEN core HQ only.",
+             "IF a pulse stops THEN name where and why.",
+             "IF the index knows THEN no pulse; two queries a task, then work.",
+             "IF stuff is added THEN merge it as a central feature; do not destroy existing work unless it contradicts something else, and record why."],
+  "nextProof":"phone-test filter card; shared live clusters",
+  "checker":"Echo","authority":AUTH}
+
+
+def organizers_entry():
+ d=load("capability_registry.json"); h=d["proof"]["organizers"]
+ return {"audit_id":"MA-2026-12-16-015","at":"2026-12-16T09:54:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"OC Organizers species, information harvest, 25 features",
+  "status":"PARTIAL","commit":"2ca3761","maker":"Ace",
+  "state":"local upgrade before its commit; same interface; not live, not phone-verified",
+  "evidence":[ev("information_organizers.json","topics insights species features25"),
+              ev("information_organizers.py","schemas organizers libraries rollup")],
+  "changed":[c("collection","collection separate from synthesis; Organizers before rollup","recorded","command","Echo")],
+  "fixed":[c("contradictions","; ".join(h["feature"]["contradictionsOnly"]))],
+  "new":[c("species","32 Organizers, two per active planet, separate from libraries"),
+         c("harvest","strict topics dedupe quarantine compression dual layer rollup"),
+         c("hand-in-hand","checked handoffs and receipts both ways, separate namespaces")],
+  "blockedPartial":[c("live","local asyncio SQLite lexical-graph; brokers vector partial","partial"),
+    c("factory","36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"organizers":h["species"]["count"],"features":len(h["features25"]),
+           "insights":len(h["proof"]["insights"])},"factoryState":FACTORY,
+  "aceNotes":[h["description"]],
+  "hqNotes":[{"note":"HQ told through registry and audit inbox","source":"factory/information_organizers.json"}],
+  "systemNotes":[{"note":h["honest"],"source":"factory/information_organizers.json"}],
+  "lessons":["IF workers publish THEN strict schema and move on.",
+             "IF Organizers clean THEN libraries store; hand in hand, separate.",
+             "IF confidence is low THEN quarantine; confidence is never truth."],
+  "nextProof":"one live shared finding organized; phone test",
+  "checker":"Echo","authority":AUTH}
+
+
+def build(path=None,write=True):
+ sec=SEC.build(path,write=write); q=QG.build(path,write=write)
+ o=OT.build(path,write=write); r=RT.build(path,write=write)
+ t=Trail(path)
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None
+ entries=t.entries(); chain=t.verify_chain()
+ index={}
+ for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
+  index.setdefault(r["kind"],{}).setdefault(r["value"],[]).append(r["audit_id"])
+ hq=[dict(r) for r in t.db.execute(
+  "SELECT agent,kind,topic,text,state FROM inbox WHERE kind='master_audit' ORDER BY agent,text")]
+ lessons=t.db.execute("SELECT count(*) FROM memories WHERE namespace='hq-master-archive' "
+                      "AND kind='master_audit_lesson'").fetchone()[0]
+ hist=("Dec 16, 2026 OC got a Master Audit trail and index: append-only, hash-chained, "
+  "what changed, what was fixed, what is new, what stays blocked. Headquarters was told, "
+  "and the lessons filed where the system can learn from them. No private data inside.")
+ out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
+  "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15],"chain":chain,
+  "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
+      if k not in ("seq","prevHash","entryHash")},current=head()),
+      "auditedCommit":e["commit"],"currentHead":head()} for e in entries},
+  "hqKnow":{"inbox":hq,"roles":["ATLAS","Tova Meridian","ROUTE-1","Echo"],
+   "topic":"topic:master_audit","lessonsFiled":lessons,
+   "learning":"distilled rules/notes/playbook in hq-master-archive; no neural weight training"},
+  "future":"bi-weekly Master Audit calls append_entry(entry) with the same schema; HQ notified each time",
+  "lifecycle":{"inputs":"recorded commits, evidence files/hashes, tests, blocked attempts",
+   "roles":"Ace maker, Echo checker, ATLAS monitor, Tova planner, ROUTE-1 executor, HQ librarian",
+   "workflow":"audit -> validate -> hash chain -> index -> HQ inbox -> lessons library -> filter/cinematic/lore",
+   "edge":"duplicate, missing fields, private notes, stale commit, broken hash, notification failure",
+   "recovery":"refuse or flag with why; append correction as a new entry; truth never deleted",
+   "scaling":"one entry per audit, indexed; retention is the trail itself",
+   "maintenance":"bi-weekly system audit; verify chain and evidence each run"},
+  "countermeasures":["append-only hash chain","exact required fields","private screen before write",
+   "evidence hashes","stale labelled","notification failure recorded with retrieval",
+   "maker never checks own work","baseline never sold as full audit pass"],
+  "filterRows":[{"system":"master-audit","id":e["audit_id"],
+    "text":f"{e['audit_id']} {e['kind']} {e['status']}: "+"; ".join(
+      x["text"] for x in e["changed"]+e["fixed"]+e["new"]),
+    "status":e["status"],"who":"Echo","planet":"command","gate":"master audit",
+    "when":e["at"][:10],"visibility":"shared",
+    "speak":f"Master Audit {e['audit_id']}. {len(e['changed'])} changed, {len(e['fixed'])} fixed, {len(e['new'])} new, {len(e['blockedPartial'])} blocked or partial.",
+    "kind":e["kind"]} for e in entries],
+  "cinematicActions":[{"kind":"master-audit","label":"recorded","planet":"command",
+    "text":"Master Audit trail and index filed; HQ notified; lessons in the archive.",
+    "speak":"Master Audit trail filed. Headquarters knows."}],
+  "historyEntries":[{"id":"2026-12-16-master-audit","at":"2026-12-16","kind":"audit",
+    "text":hist,"speak":hist,"evidence":"factory/MASTER-AUDIT.md","hash":B.sha(hist)}],
+  "integration":"libraries (hq-master-archive), HQ inbox, topic:master_audit, filter, cinematic, lore, Creation Board, immune/rerouting/drills/security boundary",
+  "honest":"baseline + upgrade audit, not a full bi-weekly system audit pass; 36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+  "proofLadder":"integrated end to end locally; not live, not phone-verified",
+  "nextProof":"first full bi-weekly Master Audit appends here; phone-test recorded trail"}
+ if write and path is None:
+  OUT.write_text(json.dumps(out,indent=1,sort_keys=True,default=str)+"\n")
+  t.close(); import creation_board as CB, swarm_24_more as S24; CB.build(); S24.build()
+ else: t.close()
+ return out
+if __name__=="__main__":
+ d=build(); print(len(d["trail"]),d["chain"],d["hqKnow"]["lessonsFiled"],d["honest"])

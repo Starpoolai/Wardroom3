@@ -16991,6 +16991,22 @@ function cdExecute(d){
   return {ok:true,record:se.body,text:(se.readBack||dbStatusFacts('super-seed'))+' One only, Johntrail-only. Form cleared, ready for the next creation.'}}
  return cdFail('Unknown creation category. Draft kept.');
  }catch(err){return cdFail('Creation failed safely: '+String((err&&err.message)||err).slice(0,200)+'. Draft kept.')}}
+
+/* Creation Board current version (Dec 16 2026): every spawn is stamped with
+   the newest blueprint, never redrawn from the old system. Factory truth:
+   factory/creation_board.json, fingerprint from source system hashes. */
+var CD_CURRENT_BLUEPRINT={version:'oc-creation-v2-2026-12-16',
+ systems:['librarians','miniLibrarians','cheatSheetsSchematics','cargoEvents','colorPrediction','nervousSystem','gateWindows','failureRetrieval','criteria','templates','filterCinematicLore'],
+ speak:'Current blueprint: librarians, cheat sheets and schematics, cargo events, color prediction, nervous system, gate windows, failure retrieval, criteria, templates, filter, cinematic and lore. Drones still have no brain. No redraw, no old start.'};
+var _cdExecuteDec13=cdExecute;
+cdExecute=function(d){var r=_cdExecuteDec13(d);
+ if(r&&r.ok&&r.record&&typeof r.record==='object'){
+  r.record.creationBlueprint={version:CD_CURRENT_BLUEPRINT.version,
+   systems:CD_CURRENT_BLUEPRINT.systems.slice(),currentAtSpawn:true,redrawNeeded:false};
+  r.text+=' '+CD_CURRENT_BLUEPRINT.speak;
+  try{if(OC.saveState)OC.saveState()}catch(e){}
+  try{if(typeof d2Save==='function')d2Save()}catch(e){}}
+ return r};
 /* ── Ledger: derived counts and rows, no duplicate truth ── */
 function cdCounts(){
  var staff=(X.archiveCiv&&X.archiveCiv.staff)||[],agents=OC.state.agents||[];
@@ -17107,7 +17123,7 @@ function creationHTML(){
  var status=CD_STATUS||(window.OCForms?window.OCForms.value('cd:status'):'');
  return '<div class="sect" data-speak="'+esc(speak)+'">✦ CREATION DECK — everything, one spot</div>'+
  '<div class="card" data-speak="'+esc(speak)+'"><div style="font-size:11px"><b>Same flow every time:</b> choose type → fields → exact read-back → confirming tap → exact result → clean form.</div>'+
- '<div class="meta">ATLAS makes drones only. Sparks come from Johntrail or an identified upper AI. Officers, emergency fleets, blockades and big spending wait for Johntrail.</div></div>'+
+ '<div class="meta">ATLAS makes drones only. Sparks come from Johntrail or an identified upper AI. Officers, emergency fleets, blockades and big spending wait for Johntrail.</div>'+'<div class="meta" data-speak="'+esc(CD_CURRENT_BLUEPRINT.speak)+'"><b>Current blueprint '+CD_CURRENT_BLUEPRINT.version+':</b> librarians · sheets · cargo · color · nervous · gates · failure retrieval · crates. No redraw.</div></div>'+
  '<div class="sect" data-speak="Creation Ledger counts, derived from the recorded systems. Tap any count to hear it.">📒 CREATION LEDGER — how many</div>'+
  cards.map(function(c){return '<div class="card" data-cd-count="'+esc(c.label)+'" data-speak="'+esc(c.text)+'" style="margin:4px 0"><div style="font-size:11px"><b>'+esc(c.label)+'</b> · '+esc(c.text)+'</div></div>'}).join('')+
  '<div class="card" data-cd-just="1" data-speak="'+esc(led.justCreated?('Just created. '+cdRowText(led.justCreated)):'No recorded creation yet in this save. Legacy records are labelled unknown, never invented.')+'"><div style="font-size:11px"><b>🆕 JUST CREATED</b> · '+esc(led.justCreated?cdRowText(led.justCreated):'No recorded creation yet.')+'</div></div>'+
@@ -30629,5 +30645,6 @@ console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · m
 <script src="conversation.js"></script>
 <script src="trail-guards.js"></script>
 <script src="edge-run.js"></script>
+<script src="shell-presence.js"></script>
 </body>
 </html>

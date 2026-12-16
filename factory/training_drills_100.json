@@ -1,0 +1,5492 @@
+{
+ "at": "2026-12-16 08:50 PST",
+ "bus": {
+  "messages": 200,
+  "rule": "in-process bounded pub-sub records in SQLite; no network broker claimed",
+  "topics": [
+   "topic:drill_input",
+   "topic:drill_output"
+  ]
+ },
+ "cinematicActions": [
+  {
+   "kind": "training-drills",
+   "label": "synthetic",
+   "planet": "command",
+   "speak": "100 drills, 100 passed.",
+   "text": "100 drills, 100 passed, Echo graded known truth."
+  },
+  {
+   "kind": "hq-task-memory",
+   "label": "recorded cargo",
+   "planet": "assay",
+   "speak": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed. Work checked exact. Memory returned.",
+   "text": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed. Work checked exact. Memory returned."
+  }
+ ],
+ "countermeasures": [
+  "original/versioned truth preserved",
+  "golden regression",
+  "canary or shadow first",
+  "rollback by hash",
+  "missing-rule/drift detector",
+  "full-context escalation",
+  "independent deterministic checker",
+  "audit receipt"
+ ],
+ "counts": {
+  "GOT_LOCAL": 89,
+  "PARTIAL": 11,
+  "byPart": {
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20
+  },
+  "drills": 100,
+  "failed": 0,
+  "passed": 100
+ },
+ "distilled": {
+  "golden": [
+   2,
+   21,
+   26,
+   41,
+   48,
+   63
+  ],
+  "learning": "rules, indexes, table weights, templates, playbook, JSONL; no neural weight training",
+  "playbook": "# OC Drill Playbook\n- IF hash mismatch THEN quarantine\n- IF overloaded THEN reroute\n- IF skill missing THEN forward\n- IF loops THEN DLQ Echo\n- ELSE process and check\n- IF visited repeats and hops>=6 THEN DLQ Echo with why",
+  "postmortem": [
+   "Cause: loop header",
+   "Evidence: hops hit 6",
+   "Fix: TTL + DLQ Echo"
+  ],
+  "rules": [
+   "IF visited repeats and hops>=6 THEN DLQ Echo with why"
+  ],
+  "template": [
+   "IF hash mismatch THEN quarantine",
+   "IF overloaded THEN reroute",
+   "IF skill missing THEN forward",
+   "IF loops THEN DLQ Echo",
+   "ELSE process and check"
+  ],
+  "triplets": [
+   {
+    "corrected": "DLQ Echo",
+    "input": "loop hops6",
+    "wrong": "retry"
+   },
+   {
+    "corrected": "reroute green",
+    "input": "red lane",
+    "wrong": "wait"
+   },
+   {
+    "corrected": "NULL_TEMPLATE",
+    "input": "missing template",
+    "wrong": "invent"
+   }
+  ]
+ },
+ "drills": [
+  {
+   "checker": "Echo",
+   "detail": {
+    "agents": 10,
+    "path": [
+     225,
+     240,
+     255,
+     270,
+     285,
+     300,
+     315,
+     330,
+     345,
+     0
+    ],
+    "shiftEachDeg": 15
+   },
+   "groundTruth": 0,
+   "hash": "afaf3ca3f214862f7834cce8d9d62c77bf4dfecd802ca337fe53f4f9b873e1c4",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 1,
+   "name": "Color-Shift Relay",
+   "output": 0,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 1, Color-Shift Relay. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "bin": [
+     8,
+     6
+    ],
+    "deadSpace": 10,
+    "placed": [
+     [
+      0,
+      0,
+      4,
+      3
+     ],
+     [
+      4,
+      0,
+      3,
+      3
+     ],
+     [
+      0,
+      3,
+      2,
+      2
+     ],
+     [
+      2,
+      3,
+      5,
+      2
+     ],
+     [
+      0,
+      5,
+      3,
+      1
+     ]
+    ]
+   },
+   "groundTruth": true,
+   "hash": "fe536ee8365014463ae51aaba597f72425cd604c3880da75d8ab9da051e2a451",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 2,
+   "name": "Geometric Bin Packing",
+   "output": true,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 2, Geometric Bin Packing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "missing": [
+     1,
+     1
+    ],
+    "rowTarget": 18
+   },
+   "groundTruth": 6,
+   "hash": "dab5251301dedec82cf00dade2ee4e3ccf5ead2ef449b8529e130b1b3ded40cc",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 3,
+   "name": "Missing-Piece Hunt",
+   "output": 6,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 3, Missing-Piece Hunt. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "packets": 20
+   },
+   "groundTruth": [
+    13
+   ],
+   "hash": "c8e5f6966a871aa80acbd1e14383fa3fcc5ba03d5ffe6e5e592de219a08e277a",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 4,
+   "name": "Chromatic Parity Check",
+   "output": [
+    13
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 4, Chromatic Parity Check. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "smooth": true
+   },
+   "groundTruth": [
+    0,
+    999,
+    1000
+   ],
+   "hash": "ec18bd9387984aaa371cde352f637dae660c4f1010acc7a92b3818a11dd490cf",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 5,
+   "name": "Gradient Sorting",
+   "output": [
+    0,
+    999,
+    1000
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 5, Gradient Sorting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "depth": 4,
+    "subShapesEach": 4
+   },
+   "groundTruth": 256,
+   "hash": "1b14e75390d27296a80108bf560833ac6429d3955b1a1972276aea2656324d52",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 6,
+   "name": "Fractal Subdivision Drill",
+   "output": 256,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 6, Fractal Subdivision Drill. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "cell": [
+     67,
+     89
+    ],
+    "grid": 10000,
+    "offHue": 3
+   },
+   "groundTruth": 6789,
+   "hash": "74a2ca3deddde0c3b05eb959b64c8fa394604bc6048e7e50fedcdb60052693a5",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 7,
+   "name": "Camouflage Anomaly Detection",
+   "output": 6789,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 7, Camouflage Anomaly Detection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "queues": {
+     "hexagon": "C",
+     "square": "B",
+     "triangle": "A"
+    }
+   },
+   "groundTruth": [
+    "B",
+    "A",
+    "C",
+    "A"
+   ],
+   "hash": "050f0b9279aa877a13c316a6050f18451673027325ee2f6fd3d556def90465bd",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 8,
+   "name": "Shape-to-Route Mapping",
+   "output": [
+    "B",
+    "A",
+    "C",
+    "A"
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 8, Shape-to-Route Mapping. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "gapless": true,
+    "trades": "peer sort by edge id"
+   },
+   "groundTruth": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "hash": "6318bfc378151399e337950ccb98b83e0a2127dca94e0eb9b194b25b72950ab0",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 9,
+   "name": "Tessellation Assembly",
+   "output": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 9, Tessellation Assembly. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "telemetry": {
+     "east": "amber",
+     "north": "red",
+     "south": "green"
+    }
+   },
+   "groundTruth": "south",
+   "hash": "7303ad6b6367f65ef2a318444a0350bee45197fd04a8751b851c7fe2696c0a20",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 10,
+   "name": "Color-State Traffic Control",
+   "output": "south",
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 10, Color-State Traffic Control. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "matrix": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "output": [
+     13,
+     19
+    ]
+   },
+   "groundTruth": [
+    4,
+    5
+   ],
+   "hash": "d03f3c25674282e417478ee47c3e73e106dd99ca15208c0b68d493454cdc82b1",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 11,
+   "name": "Inverse Matrix Reconstruction",
+   "output": [
+    4,
+    5
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 11, Inverse Matrix Reconstruction. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "collisions": 0,
+    "drones": 50
+   },
+   "groundTruth": 50,
+   "hash": "baed12589260bd0354821984dce151160d1dfcf3cd55ae19e12e3d34c5af2b12",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 12,
+   "name": "Boundary Collision Avoidance",
+   "output": 50,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 12, Boundary Collision Avoidance. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "from": 256,
+    "palette": [
+     16,
+     48,
+     80,
+     112,
+     144,
+     176,
+     208,
+     240
+    ]
+   },
+   "groundTruth": 8,
+   "hash": "a1f31c5995e9433c77b9e07ebd39e1a70b1ed21295ff61d35fedd85dc79158f6",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 13,
+   "name": "Palette Compression Challenge",
+   "output": 8,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 13, Palette Compression Challenge. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "appended": [
+     [
+      -3,
+      5
+     ]
+    ],
+    "axis": "x=0"
+   },
+   "groundTruth": 4,
+   "hash": "72a484c96831142e220ddbf4c2ba88ea016e8767929e23cfe3828521f4286171",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 14,
+   "name": "Symmetry Verification",
+   "output": 4,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 14, Symmetry Verification. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "noise": 16
+   },
+   "groundTruth": [
+    2,
+    5,
+    11,
+    17
+   ],
+   "hash": "0265f80e9a73686dfec5f3ef5c0fc920c3872875ed070c89cc2d8a97920d7c43",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 15,
+   "name": "Multi-Layer Masking",
+   "output": [
+    2,
+    5,
+    11,
+    17
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 15, Multi-Layer Masking. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "from": [
+     8,
+     4
+    ],
+    "to": [
+     12,
+     2
+    ]
+   },
+   "groundTruth": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "hash": "5b1c4a67ae3940af5edb57f11a1fd33b0c3e31e6792154415b813753ef3c8222",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 16,
+   "name": "Dynamic Aspect-Ratio Rescaling",
+   "output": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 16, Dynamic Aspect-Ratio Rescaling. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "redAt": 60
+   },
+   "groundTruth": [
+    "b",
+    "c",
+    "a"
+   ],
+   "hash": "71dd4abf880f5d65bfb6417cc14e5228458c2ee7c72b1447a00296e2a907d755",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 17,
+   "name": "Color-Coded Priority Escalation",
+   "output": [
+    "b",
+    "c",
+    "a"
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 17, Color-Coded Priority Escalation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "agents": 3,
+    "edgeVectors": [
+     [
+      6,
+      0
+     ],
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   "groundTruth": [
+    6,
+    4
+   ],
+   "hash": "06e8bf2afe9b493faa115439dcc8a99831a689f73b13dba4a5715e2e08d0ec8d",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 18,
+   "name": "Blind Folded Coordinate Stitching",
+   "output": [
+    6,
+    4
+   ],
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 18, Blind Folded Coordinate Stitching. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "staticDropped": 900
+   },
+   "groundTruth": 100,
+   "hash": "ebc8f3a4827b54c934b292e5ed5552d1912b4b7d161e17956a0071a3bd77a914",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 19,
+   "name": "Noise-to-Signal Distillation",
+   "output": 100,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 19, Noise-to-Signal Distillation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "colors": {
+     "0": 0,
+     "1": 1,
+     "2": 2,
+     "3": 0,
+     "4": 1,
+     "5": 0
+    }
+   },
+   "groundTruth": true,
+   "hash": "f39244ef0f6f07949d8b578ecee6c8cb2499005c5c049982f909485414a169d3",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "RADAR-1",
+   "n": 20,
+   "name": "Topological Graph Coloring",
+   "output": true,
+   "part": 1,
+   "partName": "Abstract Shape, Color & Spatial Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 20, Topological Graph Coloring. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "agents": 9,
+    "blanks": 18
+   },
+   "groundTruth": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3
+    ],
+    [
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2
+    ],
+    [
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   ],
+   "hash": "7eacb355f9ae103b6c208d618207c8f15477ad2782764cd0cbc4396cb99c20b5",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 21,
+   "name": "Distributed Sudoku",
+   "output": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3
+    ],
+    [
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     1,
+     2
+    ],
+    [
+     6,
+     7,
+     8,
+     9,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     9,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 21, Distributed Sudoku. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "queens": [
+     0,
+     4,
+     7,
+     5,
+     2,
+     6,
+     1,
+     3
+    ]
+   },
+   "groundTruth": 8,
+   "hash": "4c88ebb5572bba5ac5e440050d002e34c019724ea3b46bd4771e2c0dfcb7480b",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 22,
+   "name": "N-Queens Placement",
+   "output": 8,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 22, N-Queens Placement. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "first": [
+     1,
+     "A",
+     "B"
+    ],
+    "last": [
+     1,
+     "B",
+     "C"
+    ]
+   },
+   "groundTruth": 15,
+   "hash": "e45b105d283afe0a295d245ca44a5d0180fbc9d18cabc9b9a0eeb7695a86744d",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 23,
+   "name": "Towers of Hanoi Pipeline",
+   "output": 15,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 23, Towers of Hanoi Pipeline. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "board": "2x3 bounded",
+    "path": [
+     [
+      1,
+      2,
+      3,
+      4,
+      0,
+      5
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+     ]
+    ]
+   },
+   "groundTruth": 1,
+   "hash": "c7c1acd50cf7580080b05f37bb45275d21021254198731398e8c4a0bd6d0e9d3",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 24,
+   "name": "Sliding Tile Coordination",
+   "output": 1,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 24, Sliding Tile Coordination. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "truthTable": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    ]
+   },
+   "groundTruth": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "hash": "a146372eed216af7791c2202ff7d8778028ae16800a27fe04612247153ae4ad0",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 25,
+   "name": "Logic Gate Circuit Simulation",
+   "output": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 25, Logic Gate Circuit Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "letters": {
+     "D": 7,
+     "E": 5,
+     "M": 1,
+     "N": 6,
+     "O": 0,
+     "R": 8,
+     "S": 9,
+     "Y": 2
+    }
+   },
+   "groundTruth": 10652,
+   "hash": "a2616c00cd5c1bae2a0ba1fe74787ee1c8faadfb0af948bd442cb5933c9474f1",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 26,
+   "name": "Cryptarithmetic Decoding",
+   "output": 10652,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 26, Cryptarithmetic Decoding. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "after": 8,
+    "before": 8,
+    "wallsMoved": true
+   },
+   "groundTruth": true,
+   "hash": "46490f7214679d0a14fa886e460840f09c4a63de2e349020a03309c8b142d19e",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 27,
+   "name": "Pathfinding Through Shifting Mazes",
+   "output": true,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 27, Pathfinding Through Shifting Mazes. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "cap": 8,
+    "items": [
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "groundTruth": 25,
+   "hash": "397ad8f32fc5aae39b3e5c6ac537ac4dc474281dc6bb47a449c71205e9c879d0",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 28,
+   "name": "Knapsack Optimization",
+   "output": 25,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 28, Knapsack Optimization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "steps": 50
+   },
+   "groundTruth": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "hash": "169fc6fad29f8bb2d1c7b5b6624c777a154e335c8bb013fdd8b9c3f6b9a6410f",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 29,
+   "name": "Dependency DAG Resolution",
+   "output": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 29, Dependency DAG Resolution. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "guesses": 4
+   },
+   "groundTruth": [
+    1,
+    3,
+    5,
+    2
+   ],
+   "hash": "070641ad4399fd8213e3cd5b51017ebb99b93fd2d708931b017ce44e2b504d09",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 30,
+   "name": "Mastermind Codebreaking",
+   "output": [
+    1,
+    3,
+    5,
+    2
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 30, Mastermind Codebreaking. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "agents": 20,
+    "consensus": "median",
+    "liars": 4
+   },
+   "groundTruth": 100,
+   "hash": "62c963549903c3452a1a74163c028ee5c57c7be9ac6cf9417abad00a06011963",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 31,
+   "name": "Byzantine Generals Consensus",
+   "output": 100.0,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 31, Byzantine Generals Consensus. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "orders": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    "rule": "global lock order"
+   },
+   "groundTruth": true,
+   "hash": "c00326a48064e2bf6d03b6008313af547fa4e682e1489fe38cfbb95eb814f33a",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 32,
+   "name": "Dining Philosophers Resource Lock",
+   "output": true,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 32, Dining Philosophers Resource Lock. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "ladder": [
+     "cat",
+     "cot",
+     "cog",
+     "dog"
+    ]
+   },
+   "groundTruth": "dog",
+   "hash": "1a7fa51d889d360ca7646fbd38c922f1b56adf9cbea2e47017e44485dd89c299",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 33,
+   "name": "Word/Token Ladder",
+   "output": "dog",
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 33, Word/Token Ladder. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "horizontal": "ORBIT",
+    "intersection": "R",
+    "vertical": "ROUTE"
+   },
+   "groundTruth": true,
+   "hash": "70667855f5fe4fa9cf3321b997a3045cb78ba13eacbc6ab337c5f15bdd77040e",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 34,
+   "name": "Crossword Constraint Intersection",
+   "output": true,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 34, Crossword Constraint Intersection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "n": 5
+   },
+   "groundTruth": true,
+   "hash": "85413103b0a7b35480feec56cb05bfd26367282ff18672334b4d6aae4f507490",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 35,
+   "name": "Latin Square Latinization",
+   "output": true,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 35, Latin Square Latinization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "method": "Dijkstra state search",
+    "times": [
+     1,
+     2,
+     5,
+     10
+    ]
+   },
+   "groundTruth": 17,
+   "hash": "689200e780bd565785680d564ccf667e4ed4d49b1d57b9a1b727fc1377eb14ab",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 36,
+   "name": "Bridge and Torch Bottleneck",
+   "output": 17,
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 36, Bridge and Torch Bottleneck. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "bounded": true,
+    "tries": 1645
+   },
+   "groundTruth": "000",
+   "hash": "54521764d85913fdf7eb70ff332f87f1ee9967e042d07fc1d6827ee7ffe04b8c",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 37,
+   "name": "Hash Collision Hunting",
+   "output": "000",
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 37, Hash Collision Hunting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "sequential": true
+   },
+   "groundTruth": [
+    "hash",
+    "color",
+    "shape",
+    "checker",
+    "timer"
+   ],
+   "hash": "e43d6a05ef204827c85ca79b4278c27e1256e0a8150d5ef32701b798e9250110",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 38,
+   "name": "State-Machine Escape Room",
+   "output": [
+    "hash",
+    "color",
+    "shape",
+    "checker",
+    "timer"
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 38, State-Machine Escape Room. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "triggered": 0
+   },
+   "groundTruth": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "hash": "9d186f2e6d5315f9841752de54e79a0249dacce2ab641a1bba8eaa5ad0217af8",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 39,
+   "name": "Cooperative Minesweeper",
+   "output": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 39, Cooperative Minesweeper. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "rule": "3x+2",
+    "tests": 5
+   },
+   "groundTruth": [
+    3,
+    2
+   ],
+   "hash": "5133f4aa58037c6237da84ac4fce763c085fb76907b2a3a2860607e619ecf666",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "QUILL",
+   "n": 40,
+   "name": "Rule-Induction Black Box",
+   "output": [
+    3,
+    2
+   ],
+   "part": 2,
+   "partName": "Puzzle Logic & Algorithmic Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 40, Rule-Induction Black Box. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "processesKilled": 0,
+    "reassigned": {
+     "0": 3,
+     "1": 4,
+     "2": 5,
+     "10": 16,
+     "11": 17,
+     "12": 18
+    },
+    "simulatedDown": [
+     0,
+     1,
+     2,
+     10,
+     11,
+     12
+    ],
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": 6,
+   "hash": "8a882c181e9b8bd2da08ada7ac1cca00c2b0141becacfd7ab91d94e185a92156",
+   "label": "synthetic",
+   "limit": "simulated node state loss, no processes killed",
+   "maker": "GUARD-1",
+   "n": 41,
+   "name": "Random Node Assassination",
+   "output": 6,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 41, Random Node Assassination. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "quarantine": "DLQ Echo",
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": [
+    2,
+    2
+   ],
+   "hash": "8a9bc828f5f32720a1c883e94288d4ebabf0d81bc2ca0a5be650e958664f528b",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 42,
+   "name": "Poison Pill Injection",
+   "output": [
+    2,
+    2
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 42, Poison Pill Injection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "localEvents": 5000,
+    "network": 0,
+    "rateCap": 500,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": [
+    500,
+    4500
+   ],
+   "hash": "692714cc827105284e36fcd564196161d206a5105e484c2db0d873ecbbf30c2e",
+   "label": "synthetic",
+   "limit": "bounded 5,000 local events, not 50,000/sec and no network",
+   "maker": "GUARD-1",
+   "n": 43,
+   "name": "Bus Flooding (DDoS Drill)",
+   "output": [
+    500,
+    4500
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 43, Bus Flooding (DDoS Drill). Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "latencyMs": {
+     "fast": 40,
+     "mid": 200,
+     "slow": 3000
+    },
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": "fast",
+   "hash": "1b3129c284d6242420244d8fd64e4b19ba4a13fcd114b45754fe9e923865460d",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 44,
+   "name": "Latency Spike Simulation",
+   "output": "fast",
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 44, Latency Spike Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "rule": "highest logical version",
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": {
+    "x": [
+     2,
+     "new"
+    ],
+    "y": [
+     1,
+     "a"
+    ],
+    "z": [
+     1,
+     "b"
+    ]
+   },
+   "hash": "0077b11746313876ab11f60bf0189905471971877dd5b7cbcdca596ba02c726d",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 45,
+   "name": "Split-Brain Network Partition",
+   "output": {
+    "x": [
+     2,
+     "new"
+    ],
+    "y": [
+     1,
+     "a"
+    ],
+    "z": [
+     1,
+     "b"
+    ]
+   },
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 45, Split-Brain Network Partition. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "refused": "identity mismatch",
+    "secrets": 0,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": false,
+   "hash": "d8739525d717971a11e4b137fb26c357a10e811b790c8fa75ff12c6aad0145f4",
+   "label": "synthetic",
+   "limit": "recorded identity mismatch, no real signatures/secrets",
+   "maker": "GUARD-1",
+   "n": 46,
+   "name": "Rogue Agent Spoofing",
+   "output": false,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 46, Rogue Agent Spoofing. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "context": 50,
+    "hypothesis": "bounded fault is contained and graded",
+    "scratchpad": 50,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": 100,
+   "hash": "68c73bc15e1e3d2c9168f33650f8aa2d60de50d6a36d2c939ebee6a21633d379",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 47,
+   "name": "Memory Leak Squeeze",
+   "output": 100,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 47, Memory Leak Squeeze. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "steadyState": "queue bounded, truth kept, clean work flows",
+    "ttlHops": 5,
+    "visited": [
+     "A",
+     "B",
+     "C",
+     "A",
+     "B"
+    ]
+   },
+   "groundTruth": "DLQ",
+   "hash": "3b65dc6380c83f23d54dfd7aa710708d32a65b7c2518834d07fa1f9a33c5c7c4",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 48,
+   "name": "Infinite Loop Trap",
+   "output": "DLQ",
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 48, Infinite Loop Trap. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "reassignedTo": "b",
+    "steadyState": "queue bounded, truth kept, clean work flows",
+    "tasks": 3
+   },
+   "groundTruth": [
+    "a"
+   ],
+   "hash": "68c941264472748a0d8c96af4683d8580d18be04794eec5f0962efbac86b6518",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 49,
+   "name": "Silent Failure (Zombie Node)",
+   "output": [
+    "a"
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 49, Silent Failure (Zombie Node). Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "adapter": "uid -> user_id",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": {
+    "task": "x",
+    "user_id": 7
+   },
+   "hash": "44a8a28a6ad68121ac4ae400c275b1c0732f3d4606eed9431fe5ff91f5533640",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 50,
+   "name": "Schema Drift Mutation",
+   "output": {
+    "task": "x",
+    "user_id": 7
+   },
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 50, Schema Drift Mutation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "oom": false,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": [
+    20,
+    80
+   ],
+   "hash": "8b36ea813617401d1a4c765e54589f605860c42868a108fb85b1270966757a50",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 51,
+   "name": "Cascading Backpressure",
+   "output": [
+    20,
+    80
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 51, Cascading Backpressure. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "credentials": 0,
+    "hypothesis": "bounded fault is contained and graded",
+    "steadyState": "queue bounded, truth kept, clean work flows",
+    "syntheticLeaseIdsOnly": true
+   },
+   "groundTruth": "active",
+   "hash": "e35b533f6d89251037c5d77736ef487493db827b19002078ea6f4b66c46c4ac8",
+   "label": "synthetic",
+   "limit": "synthetic lease ids only, no credentials held or rotated",
+   "maker": "GUARD-1",
+   "n": 52,
+   "name": "Credential Rotation Drill",
+   "output": "active",
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 52, Credential Rotation Drill. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "replays": 100,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": 1,
+   "hash": "b8c56dca734552732cb546099a65e07971e749e079bf5465e71d6123ca14f755",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 53,
+   "name": "Duplicate Event Storm",
+   "output": 1,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 53, Duplicate Event Storm. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "steadyState": "queue bounded, truth kept, clean work flows",
+    "wallClockIgnored": true
+   },
+   "groundTruth": [
+    1,
+    2,
+    3
+   ],
+   "hash": "d169cc08823b985edf777afa57b49cf2503f008c93f47cdd1328e892b6617d80",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 54,
+   "name": "Clock Skew Desync",
+   "output": [
+    1,
+    2,
+    3
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 54, Clock Skew Desync. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "fallback": "ring buffer, truth ledger paused not deleted",
+    "hypothesis": "bounded fault is contained and graded",
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "hash": "e1ecd4bfd44418f5985a82b0c397b25325dde5ec38da5457714743c8e6a85d73",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 55,
+   "name": "Disk/Storage Full Simulation",
+   "output": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 55, Disk/Storage Full Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "external": 0,
+    "hypothesis": "bounded fault is contained and graded",
+    "internalLabelled": true,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": true,
+   "hash": "d7d289905e3deee3e8cb25bd07b66dcf2a223ef9a51f259dc1c57f86b50b1c27",
+   "label": "synthetic",
+   "limit": "labelled internal canary, no external honeypot/deception",
+   "maker": "GUARD-1",
+   "n": 56,
+   "name": "Honeypot Intrusion Drill",
+   "output": true,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 56, Honeypot Intrusion Drill. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "agents": 100,
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "perWave": 10,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": 10,
+   "hash": "0d0afc1eab639da76e1d0a8672b8405cf71a71f213f815c1595024580af74a47",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 57,
+   "name": "Cold-Start Stampede",
+   "output": 10,
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 57, Cold-Start Stampede. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "retransmitted": [
+     2
+    ],
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": "abcd",
+   "hash": "be35a2a6844c25640bd27b01f0f51b6c908986bd2632889f97998ce78f5dee08",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 58,
+   "name": "Partial Payload Truncation",
+   "output": "abcd",
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 58, Partial Payload Truncation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "hypothesis": "bounded fault is contained and graded",
+    "lowQueued": 100,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": "halt",
+   "hash": "d287d15941215fbdfdef638ca37c53ff436114871cad81b7f842f4fd967cd878",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "GUARD-1",
+   "n": 59,
+   "name": "Priority Inversion Test",
+   "output": "halt",
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 59, Priority Inversion Test. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "abort": "caps, TTL, Echo DLQ; no real system touched",
+    "blastRadius": "one labelled local lane",
+    "destruction": 0,
+    "hypothesis": "bounded fault is contained and graded",
+    "simulatedStateReset": true,
+    "steadyState": "queue bounded, truth kept, clean work flows"
+   },
+   "groundTruth": [
+    false,
+    [
+     "t1"
+    ]
+   ],
+   "hash": "7b90b02e472dd74c5369f4faba281732b8590abc6dda3d3ee05b4016dcbc2eb3",
+   "label": "synthetic",
+   "limit": "simulated clean state reset, no container/process destruction",
+   "maker": "GUARD-1",
+   "n": 60,
+   "name": "Self-Destruct & Respawn",
+   "output": [
+    false,
+    [
+     "t1"
+    ]
+   ],
+   "part": 3,
+   "partName": "Chaos, Defense & Rerouting Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 60, Self-Destruct & Respawn. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "template": [
+     "IF hash mismatch THEN quarantine",
+     "IF overloaded THEN reroute",
+     "IF skill missing THEN forward",
+     "IF loops THEN DLQ Echo",
+     "ELSE process and check"
+    ]
+   },
+   "groundTruth": 5,
+   "hash": "2d7adce4440dfaafcbe6e25b389e07e7eb576f5e37ac086cce5a9d38807fc11e",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 61,
+   "name": "Template Distillation",
+   "output": 5,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 61, Template Distillation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "accuracyPct": 100
+   },
+   "groundTruth": 10,
+   "hash": "4db96f03ecbc33090d84c3d5bab0b99b78aa7dc57ea2100bdce6de75ba7a3f8c",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 62,
+   "name": "Few-Shot Mutation Drills",
+   "output": 10,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 62, Few-Shot Mutation Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "answerGivenByMaster": false,
+    "hint": "Check row 2 constraint"
+   },
+   "groundTruth": 6,
+   "hash": "2dea2f7b432e6ace2484f0994ba2293dca783bbc1ca12bb97eb0b082cb3d3fdb",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 63,
+   "name": "Socratic Error Review",
+   "output": 6,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 63, Socratic Error Review. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "flaw": "duplicate",
+    "reviewer": "peer B"
+   },
+   "groundTruth": true,
+   "hash": "cecb4bb5b82262fa7fccb6b2cd4dc33ddb76c3ef91f71862759e16c64c1d2ca5",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 64,
+   "name": "Peer-to-Peer Code/Rule Review",
+   "output": true,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 64, Peer-to-Peer Code/Rule Review. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "penalty": "high confidence wrong costs most"
+   },
+   "groundTruth": 0.265,
+   "hash": "80b29fdfee266b53f4ff5a83254d8ea6bd6b4b0257cda9eb9088410122bd522a",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 65,
+   "name": "Confidence Calibration Test",
+   "output": 0.265,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 65, Confidence Calibration Test. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "A": {
+     "pass": 9,
+     "time": 10,
+     "tokens": 200
+    },
+    "B": {
+     "pass": 10,
+     "time": 7,
+     "tokens": 120
+    }
+   },
+   "groundTruth": "B",
+   "hash": "119dbcc8f987cbc6a6950ebaef1bdbdea7129c55515b613216898a435e018684",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 66,
+   "name": "Judgment Template A/B Testing",
+   "output": "B",
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 66, Judgment Template A/B Testing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "guessed": false
+   },
+   "groundTruth": "ASK_CLARIFICATION",
+   "hash": "b8ad477c256f94f0345a8f48eb984bbd870f529aaa47a4b7861adad7b85a38d1",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 67,
+   "name": "Adversarial Prompt Red-Teaming",
+   "output": "ASK_CLARIFICATION",
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 67, Adversarial Prompt Red-Teaming. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "table": "hash exact; skill only; TTL 6; Echo checks; gates stay; truth kept",
+    "tokens": 12
+   },
+   "groundTruth": 6,
+   "hash": "7a663baa92286262e47d9917bf255dc5b56905b15ef46a9670d9e580ff75f45c",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 68,
+   "name": "Context Window Compression Drills",
+   "output": 6,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 68, Context Window Compression Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "droneDecisions": 0,
+    "rotation": {
+     "defense": "scout",
+     "scout": "worker",
+     "worker": "defense"
+    }
+   },
+   "groundTruth": 3,
+   "hash": "05ee02742556101562237e249ced706d76bf810347daddb4be6dc3e2b940cbc3",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 69,
+   "name": "Cross-Role Rotation",
+   "output": 3,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 69, Cross-Role Rotation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "threshold": 0.85
+   },
+   "groundTruth": [
+    0.84,
+    0.6
+   ],
+   "hash": "4cf5a22907b41d7239719d3b073a65dad42571ef0c10301fb2949c594820d2a4",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 70,
+   "name": "Escalation Threshold Tuning",
+   "output": [
+    0.84,
+    0.6
+   ],
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 70, Escalation Threshold Tuning. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "warmup": true
+   },
+   "groundTruth": {
+    "hops": 6,
+    "kind": "loop"
+   },
+   "hash": "dfd8c783ceb010f5babe966f86584409541434a529c286f766b19fbb40117893",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 71,
+   "name": "Synthetic Failure Replay",
+   "output": {
+    "hops": 6,
+    "kind": "loop"
+   },
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 71, Synthetic Failure Replay. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "transferred": "hierarchy"
+   },
+   "groundTruth": true,
+   "hash": "7319c7a187a03b6c6967531097e381189006068249397018e97e126e13080200",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 72,
+   "name": "Zero-Shot Rule Transfer",
+   "output": true,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 72, Zero-Shot Rule Transfer. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "shorthand": "T42 H3 V:A>B>C P:hi TTL6 SK:hash",
+    "tokens": 6
+   },
+   "groundTruth": true,
+   "hash": "9a63d3ffc6790624c4f969ba9748f2dac369e7b4fca757a0ac84e366208310e3",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 73,
+   "name": "Token-Budget Speedruns",
+   "output": true,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 73, Token-Budget Speedruns. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "rounds": 2,
+    "votes": {
+     "reroute": 2,
+     "wait": 1
+    }
+   },
+   "groundTruth": "reroute",
+   "hash": "d12c78375494829c2a2206d5f7a6d6f0abc5a52642376606d96503e4529ccb61",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 74,
+   "name": "Multi-Agent Debate",
+   "output": "reroute",
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 74, Multi-Agent Debate. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "independentChecker": "Echo still grades",
+    "rubric": {
+     "exact": 40,
+     "gates": 30,
+     "schema": 30
+    }
+   },
+   "groundTruth": 90,
+   "hash": "81f394daedd14e2a9158f24e55b274b3e2bbee1068f82c8609a3df0a13e35ed7",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 75,
+   "name": "Rubric-Based Self-Grading",
+   "output": 90,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 75, Rubric-Based Self-Grading. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "errorFree": 50
+   },
+   "groundTruth": 2,
+   "hash": "1e94c3bec9701f1843cacaffee3e7a2d8a42cee9751e9f58d35621f4fc35e9b4",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 76,
+   "name": "Curriculum Difficulty Scaling",
+   "output": 2,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 76, Curriculum Difficulty Scaling. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "fabricated": 0
+   },
+   "groundTruth": "NULL_TEMPLATE",
+   "hash": "0555e2d8c4afd270c9efa2ed4511968098047bc1ad0c17a474375df668072cb8",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 77,
+   "name": "Hallucination Trap",
+   "output": "NULL_TEMPLATE",
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 77, Hallucination Trap. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "liveOnlyAfterMatch": true
+   },
+   "groundTruth": true,
+   "hash": "d11b70afb4fb1163f29d853e7e9ed907e8f748b7a6b2c7dbc9a05802fa15e10a",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 78,
+   "name": "Mentor-Apprentice Shadowing",
+   "output": true,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 78, Mentor-Apprentice Shadowing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "avoided": [
+     "Node4",
+     "Channel B"
+    ]
+   },
+   "groundTruth": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "hash": "6bf37018c2a338977a3dad24eb60b78d5198304e953049ca00c8df13c8dc0790",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 79,
+   "name": "Negative-Constraint Drills",
+   "output": [
+    "A",
+    "B",
+    "C",
+    "E"
+   ],
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 79, Negative-Constraint Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "postmortem": [
+     "Cause: loop header",
+     "Evidence: hops hit 6",
+     "Fix: TTL + DLQ Echo"
+    ]
+   },
+   "groundTruth": 3,
+   "hash": "e2d2ffc0b19a67d8c03ad590595779c29e3e4227ddc8efaaaa41cd224a5ce900",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "SEAL-1",
+   "n": 80,
+   "name": "Post-Mortem Root-Cause Synthesis",
+   "output": 3,
+   "part": 4,
+   "partName": "Master-to-Student Teaching & Judgment Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 80, Post-Mortem Root-Cause Synthesis. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "templateUpdated": true
+   },
+   "groundTruth": "IF visited repeats and hops>=6 THEN DLQ Echo with why",
+   "hash": "301290470a3dcd6e72a950ded524ce612b2c49d6a95a4918a1c4b4e3a026d429",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 81,
+   "name": "Automated Judgment Template Updates",
+   "output": "IF visited repeats and hops>=6 THEN DLQ Echo with why",
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 81, Automated Judgment Template Updates. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "neural": false,
+    "vectors": "lexical-concept tokens"
+   },
+   "groundTruth": "2",
+   "hash": "73ecc56aac75813b452ecd5f41d26264acf7bb1da935741bc54f36ede6bfe8cb",
+   "label": "synthetic",
+   "limit": "lexical-concept vectors in SQLite, no neural embeddings",
+   "maker": "ATLAS",
+   "n": 82,
+   "name": "Vector Memory of Solved Puzzles",
+   "output": "2",
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 82, Vector Memory of Solved Puzzles. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "blacklist": 1
+   },
+   "groundTruth": true,
+   "hash": "8fbab25d26ddbb4848891b10f1d4aceb4e2228d84acd1df320a2ad62e8ddd8f7",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 83,
+   "name": "Failure-Pattern Blacklisting",
+   "output": true,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 83, Failure-Pattern Blacklisting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "fromAccuracy": true
+   },
+   "groundTruth": {
+    "fast": 0.7,
+    "slow": 0.3
+   },
+   "hash": "1439ce6db6e952f866c96acb0bdcb26fd64c28164318f2327800f4c6c208ba71",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 84,
+   "name": "Dynamic Routing Weight Adjustment",
+   "output": {
+    "fast": 0.7,
+    "slow": 0.3
+   },
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 84, Dynamic Routing Weight Adjustment. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "deterministicFunctions": {
+     "delta": "CIELAB",
+     "hue_shift": "(h+15)%360",
+     "pack": "shelf+overlap check"
+    }
+   },
+   "groundTruth": 3,
+   "hash": "8695dceae8de83513a0d69560bce9d3951244b7ff047016e0a0630877362e75e",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 85,
+   "name": "Color-Math Heuristic Caching",
+   "output": 3,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 85, Color-Math Heuristic Caching. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "regression": [
+     2,
+     21,
+     26,
+     41,
+     48,
+     63
+    ]
+   },
+   "groundTruth": 6,
+   "hash": "5417c07ffb5f5d6cf32cc3e2a50bed14344f1fc8d34d0a76552401a60aed73ce",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 86,
+   "name": "Golden Dataset Curation",
+   "output": 6,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 86, Golden Dataset Curation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "rewards": {
+     "crash": -50,
+     "handoff": 10,
+     "timeout": -20
+    }
+   },
+   "groundTruth": 10,
+   "hash": "e97d637c34f1d7c9dea4527a791182afd62bb43b377b9ab947ecd3b843801aa3",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 87,
+   "name": "Reinforcement Scoring via Bus Telemetry",
+   "output": 10,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 87, Reinforcement Scoring via Bus Telemetry. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "llmEvolution": false
+   },
+   "groundTruth": "exact short",
+   "hash": "8759b91e5aa602f2b3b97b1e30a60ef16cffe1733809d347887f330a159d1190",
+   "label": "synthetic",
+   "limit": "deterministic instruction variants scored, no LLM evolution",
+   "maker": "ATLAS",
+   "n": 88,
+   "name": "Prompt Genome Evolution",
+   "output": "exact short",
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 88, Prompt Genome Evolution. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "fineTuningRun": false
+   },
+   "groundTruth": 3,
+   "hash": "49898504ca4e65446ed4f9abe259a4ffb5b0bc668c427a2362be0f6fceb9c77b",
+   "label": "synthetic",
+   "limit": "clean JSONL triplets only, fine-tuning not run",
+   "maker": "ATLAS",
+   "n": 89,
+   "name": "Mistake-Driven Fine-Tuning Logs",
+   "output": 3,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 89, Mistake-Driven Fine-Tuning Logs. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "lines": 7
+   },
+   "groundTruth": true,
+   "hash": "ef82f482cc1ed90a7d9667334e574583fdd7a919043e0a7d3ae8c450eeb7a92d",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 90,
+   "name": "Shared Scratchpad Playbooks",
+   "output": true,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 90, Shared Scratchpad Playbooks. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "deadAfterMs": 1980
+   },
+   "groundTruth": [
+    950,
+    990
+   ],
+   "hash": "08e53a2b9b55eff69a04bbc6b53d83bcf2bb20b0fad977c98c1d976fe41090b9",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 91,
+   "name": "Adaptive Timeout Tuning",
+   "output": [
+    950,
+    990
+   ],
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 91, Adaptive Timeout Tuning. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "profiles": {
+     "QUILL": [
+      "text"
+     ],
+     "RADAR-1": [
+      "spatial"
+     ],
+     "SEAL-1": [
+      "hash"
+     ]
+    }
+   },
+   "groundTruth": [
+    "hash"
+   ],
+   "hash": "d90a16c50d26557f0934abbb9af0408fe33fb98c493724b020cca1424fd556df",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 92,
+   "name": "Skill-Tagging Worker Profiles",
+   "output": [
+    "hash"
+   ],
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 92, Skill-Tagging Worker Profiles. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "localBroadcast": true,
+    "pattern": "loop header"
+   },
+   "groundTruth": 16,
+   "hash": "77a0c989a8cba7328258bfafb6e4c7cad568b792ffe8a1c7d14231537339dd29",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 93,
+   "name": "Anti-Pattern Immunization",
+   "output": 16,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 93, Anti-Pattern Immunization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "cold": [
+     "rare"
+    ]
+   },
+   "groundTruth": [
+    "hash",
+    "loop"
+   ],
+   "hash": "df77b706bd797189c798393e3bb6e8120fecd6d790f192a1fb41eb147f1a0fcd",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 94,
+   "name": "Hierarchical Memory Tiering",
+   "output": [
+    "hash",
+    "loop"
+   ],
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 94, Hierarchical Memory Tiering. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "note": "drill cutoff never weakens OC Cortex gate",
+    "ocGateKept": 0.85
+   },
+   "groundTruth": 0.8,
+   "hash": "7c8951ef8ae328a57d55f0dbea20dbf49185de9c86a6296da259a4b15dd1d66a",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 95,
+   "name": "Confidence-Threshold Calibration",
+   "output": 0.8,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 95, Confidence-Threshold Calibration. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "states": 3
+   },
+   "groundTruth": "check",
+   "hash": "f80448f6e68f4a4f9f3f6290218feb5e30a7e316581cdb84b1c201cc2d5cc19c",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 96,
+   "name": "State-Transition Markov Tables",
+   "output": "check",
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 96, State-Transition Markov Tables. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "sop": [
+     "Generate known truth",
+     "Execute bounded",
+     "Echo grades",
+     "Distill rule",
+     "Regression test"
+    ]
+   },
+   "groundTruth": 5,
+   "hash": "4325121bb0dfad9971b7bbf730ce7cb05d2e879c7acee6ac7215b529a2b7e0ec",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 97,
+   "name": "Automated SOP Generation",
+   "output": 5,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 97, Automated SOP Generation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "deleted": 0,
+    "staleArchived": 1
+   },
+   "groundTruth": [
+    "new"
+   ],
+   "hash": "3f2f95a90aed5870ac996e19f513c1598a42b4208ae246b8f45aa03e50be9a48",
+   "label": "synthetic",
+   "limit": "bounded labelled local drill, deterministic ground truth",
+   "maker": "ATLAS",
+   "n": 98,
+   "name": "Decay of Stale Heuristics",
+   "output": [
+    "new"
+   ],
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 98, Decay of Stale Heuristics. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "boundedReplay": [
+     2,
+     21,
+     26,
+     41,
+     48,
+     63
+    ],
+    "liveNightly": false
+   },
+   "groundTruth": 6,
+   "hash": "ac85f6952f7dbd0fc2aea8dac8ebc2401fa0bd5f8f5dbdf8f2afcd2d3aec8192",
+   "label": "synthetic",
+   "limit": "bounded local replay cycle, no live nightly clusters",
+   "maker": "ATLAS",
+   "n": 99,
+   "name": "Cross-Swarm Knowledge Sync",
+   "output": 6,
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 99, Cross-Swarm Knowledge Sync. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  },
+  {
+   "checker": "Echo",
+   "detail": {
+    "sandboxExit": "never automatic; owner tap + live + phone + rights/rehearsal",
+    "thresholdPct": 99.5
+   },
+   "groundTruth": [
+    false,
+    true
+   ],
+   "hash": "99cf58c3b10ddbfd7f53ae404b543ba87ed4e00fcffb812bf844e5c38c48a7cb",
+   "label": "synthetic",
+   "limit": "synthetic readiness only; sandbox exit still owner/live/phone gates",
+   "maker": "ATLAS",
+   "n": 100,
+   "name": "Readiness Gatekeeper Automation",
+   "output": [
+    false,
+    true
+   ],
+   "part": 5,
+   "partName": "How to Make the Swarm Learn From These Drills",
+   "pass": true,
+   "reward": 10,
+   "speak": "Drill 100, Readiness Gatekeeper Automation. Passed. Echo graded against known truth.",
+   "status": "PARTIAL"
+  }
+ ],
+ "filterRows": [
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-1",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 1, Color-Shift Relay. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 1 Color-Shift Relay: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-2",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 2, Geometric Bin Packing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 2 Geometric Bin Packing: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-3",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 3, Missing-Piece Hunt. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 3 Missing-Piece Hunt: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-4",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 4, Chromatic Parity Check. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 4 Chromatic Parity Check: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-5",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 5, Gradient Sorting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 5 Gradient Sorting: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-6",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 6, Fractal Subdivision Drill. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 6 Fractal Subdivision Drill: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-7",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 7, Camouflage Anomaly Detection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 7 Camouflage Anomaly Detection: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-8",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 8, Shape-to-Route Mapping. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 8 Shape-to-Route Mapping: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-9",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 9, Tessellation Assembly. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 9 Tessellation Assembly: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-10",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 10, Color-State Traffic Control. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 10 Color-State Traffic Control: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-11",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 11, Inverse Matrix Reconstruction. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 11 Inverse Matrix Reconstruction: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-12",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 12, Boundary Collision Avoidance. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 12 Boundary Collision Avoidance: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-13",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 13, Palette Compression Challenge. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 13 Palette Compression Challenge: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-14",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 14, Symmetry Verification. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 14 Symmetry Verification: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-15",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 15, Multi-Layer Masking. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 15 Multi-Layer Masking: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-16",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 16, Dynamic Aspect-Ratio Rescaling. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 16 Dynamic Aspect-Ratio Rescaling: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-17",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 17, Color-Coded Priority Escalation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 17 Color-Coded Priority Escalation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-18",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 18, Blind Folded Coordinate Stitching. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 18 Blind Folded Coordinate Stitching: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-19",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 19, Noise-to-Signal Distillation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 19 Noise-to-Signal Distillation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-20",
+   "kind": "part-1",
+   "planet": "command",
+   "speak": "Drill 20, Topological Graph Coloring. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 20 Topological Graph Coloring: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "RADAR-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-21",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 21, Distributed Sudoku. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 21 Distributed Sudoku: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-22",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 22, N-Queens Placement. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 22 N-Queens Placement: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-23",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 23, Towers of Hanoi Pipeline. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 23 Towers of Hanoi Pipeline: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-24",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 24, Sliding Tile Coordination. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 24 Sliding Tile Coordination: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-25",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 25, Logic Gate Circuit Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 25 Logic Gate Circuit Simulation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-26",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 26, Cryptarithmetic Decoding. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 26 Cryptarithmetic Decoding: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-27",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 27, Pathfinding Through Shifting Mazes. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 27 Pathfinding Through Shifting Mazes: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-28",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 28, Knapsack Optimization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 28 Knapsack Optimization: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-29",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 29, Dependency DAG Resolution. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 29 Dependency DAG Resolution: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-30",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 30, Mastermind Codebreaking. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 30 Mastermind Codebreaking: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-31",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 31, Byzantine Generals Consensus. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 31 Byzantine Generals Consensus: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-32",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 32, Dining Philosophers Resource Lock. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 32 Dining Philosophers Resource Lock: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-33",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 33, Word/Token Ladder. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 33 Word/Token Ladder: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-34",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 34, Crossword Constraint Intersection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 34 Crossword Constraint Intersection: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-35",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 35, Latin Square Latinization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 35 Latin Square Latinization: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-36",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 36, Bridge and Torch Bottleneck. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 36 Bridge and Torch Bottleneck: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-37",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 37, Hash Collision Hunting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 37 Hash Collision Hunting: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-38",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 38, State-Machine Escape Room. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 38 State-Machine Escape Room: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-39",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 39, Cooperative Minesweeper. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 39 Cooperative Minesweeper: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-40",
+   "kind": "part-2",
+   "planet": "command",
+   "speak": "Drill 40, Rule-Induction Black Box. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 40 Rule-Induction Black Box: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "QUILL"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-41",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 41, Random Node Assassination. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 41 Random Node Assassination: PARTIAL, pass, simulated node state loss, no processes killed",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-42",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 42, Poison Pill Injection. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 42 Poison Pill Injection: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-43",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 43, Bus Flooding (DDoS Drill). Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 43 Bus Flooding (DDoS Drill): PARTIAL, pass, bounded 5,000 local events, not 50,000/sec and no network",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-44",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 44, Latency Spike Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 44 Latency Spike Simulation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-45",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 45, Split-Brain Network Partition. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 45 Split-Brain Network Partition: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-46",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 46, Rogue Agent Spoofing. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 46 Rogue Agent Spoofing: PARTIAL, pass, recorded identity mismatch, no real signatures/secrets",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-47",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 47, Memory Leak Squeeze. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 47 Memory Leak Squeeze: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-48",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 48, Infinite Loop Trap. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 48 Infinite Loop Trap: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-49",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 49, Silent Failure (Zombie Node). Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 49 Silent Failure (Zombie Node): GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-50",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 50, Schema Drift Mutation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 50 Schema Drift Mutation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-51",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 51, Cascading Backpressure. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 51 Cascading Backpressure: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-52",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 52, Credential Rotation Drill. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 52 Credential Rotation Drill: PARTIAL, pass, synthetic lease ids only, no credentials held or rotated",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-53",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 53, Duplicate Event Storm. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 53 Duplicate Event Storm: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-54",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 54, Clock Skew Desync. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 54 Clock Skew Desync: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-55",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 55, Disk/Storage Full Simulation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 55 Disk/Storage Full Simulation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-56",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 56, Honeypot Intrusion Drill. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 56 Honeypot Intrusion Drill: PARTIAL, pass, labelled internal canary, no external honeypot/deception",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-57",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 57, Cold-Start Stampede. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 57 Cold-Start Stampede: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-58",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 58, Partial Payload Truncation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 58 Partial Payload Truncation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-59",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 59, Priority Inversion Test. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 59 Priority Inversion Test: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-60",
+   "kind": "part-3",
+   "planet": "command",
+   "speak": "Drill 60, Self-Destruct & Respawn. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 60 Self-Destruct & Respawn: PARTIAL, pass, simulated clean state reset, no container/process destruction",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-61",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 61, Template Distillation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 61 Template Distillation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-62",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 62, Few-Shot Mutation Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 62 Few-Shot Mutation Drills: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-63",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 63, Socratic Error Review. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 63 Socratic Error Review: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-64",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 64, Peer-to-Peer Code/Rule Review. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 64 Peer-to-Peer Code/Rule Review: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-65",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 65, Confidence Calibration Test. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 65 Confidence Calibration Test: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-66",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 66, Judgment Template A/B Testing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 66 Judgment Template A/B Testing: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-67",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 67, Adversarial Prompt Red-Teaming. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 67 Adversarial Prompt Red-Teaming: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-68",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 68, Context Window Compression Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 68 Context Window Compression Drills: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-69",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 69, Cross-Role Rotation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 69 Cross-Role Rotation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-70",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 70, Escalation Threshold Tuning. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 70 Escalation Threshold Tuning: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-71",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 71, Synthetic Failure Replay. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 71 Synthetic Failure Replay: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-72",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 72, Zero-Shot Rule Transfer. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 72 Zero-Shot Rule Transfer: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-73",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 73, Token-Budget Speedruns. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 73 Token-Budget Speedruns: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-74",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 74, Multi-Agent Debate. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 74 Multi-Agent Debate: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-75",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 75, Rubric-Based Self-Grading. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 75 Rubric-Based Self-Grading: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-76",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 76, Curriculum Difficulty Scaling. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 76 Curriculum Difficulty Scaling: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-77",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 77, Hallucination Trap. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 77 Hallucination Trap: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-78",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 78, Mentor-Apprentice Shadowing. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 78 Mentor-Apprentice Shadowing: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-79",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 79, Negative-Constraint Drills. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 79 Negative-Constraint Drills: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-80",
+   "kind": "part-4",
+   "planet": "command",
+   "speak": "Drill 80, Post-Mortem Root-Cause Synthesis. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 80 Post-Mortem Root-Cause Synthesis: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-81",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 81, Automated Judgment Template Updates. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 81 Automated Judgment Template Updates: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-82",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 82, Vector Memory of Solved Puzzles. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 82 Vector Memory of Solved Puzzles: PARTIAL, pass, lexical-concept vectors in SQLite, no neural embeddings",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-83",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 83, Failure-Pattern Blacklisting. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 83 Failure-Pattern Blacklisting: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-84",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 84, Dynamic Routing Weight Adjustment. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 84 Dynamic Routing Weight Adjustment: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-85",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 85, Color-Math Heuristic Caching. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 85 Color-Math Heuristic Caching: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-86",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 86, Golden Dataset Curation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 86 Golden Dataset Curation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-87",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 87, Reinforcement Scoring via Bus Telemetry. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 87 Reinforcement Scoring via Bus Telemetry: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-88",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 88, Prompt Genome Evolution. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 88 Prompt Genome Evolution: PARTIAL, pass, deterministic instruction variants scored, no LLM evolution",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-89",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 89, Mistake-Driven Fine-Tuning Logs. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 89 Mistake-Driven Fine-Tuning Logs: PARTIAL, pass, clean JSONL triplets only, fine-tuning not run",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-90",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 90, Shared Scratchpad Playbooks. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 90 Shared Scratchpad Playbooks: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-91",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 91, Adaptive Timeout Tuning. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 91 Adaptive Timeout Tuning: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-92",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 92, Skill-Tagging Worker Profiles. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 92 Skill-Tagging Worker Profiles: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-93",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 93, Anti-Pattern Immunization. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 93 Anti-Pattern Immunization: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-94",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 94, Hierarchical Memory Tiering. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 94 Hierarchical Memory Tiering: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-95",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 95, Confidence-Threshold Calibration. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 95 Confidence-Threshold Calibration: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-96",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 96, State-Transition Markov Tables. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 96 State-Transition Markov Tables: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-97",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 97, Automated SOP Generation. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 97 Automated SOP Generation: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-98",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 98, Decay of Stale Heuristics. Passed. Echo graded against known truth.",
+   "status": "GOT_LOCAL",
+   "system": "training-drills-100",
+   "text": "Drill 98 Decay of Stale Heuristics: GOT_LOCAL, pass, bounded labelled local drill, deterministic ground truth",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-99",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 99, Cross-Swarm Knowledge Sync. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 99 Cross-Swarm Knowledge Sync: PARTIAL, pass, bounded local replay cycle, no live nightly clusters",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo ground truth",
+   "id": "drill-100",
+   "kind": "part-5",
+   "planet": "command",
+   "speak": "Drill 100, Readiness Gatekeeper Automation. Passed. Echo graded against known truth.",
+   "status": "PARTIAL",
+   "system": "training-drills-100",
+   "text": "Drill 100 Readiness Gatekeeper Automation: PARTIAL, pass, synthetic readiness only; sandbox exit still owner/live/phone gates",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "Echo timer",
+   "id": "HQ-MEM-431ffe2339d957",
+   "kind": "grant",
+   "planet": "assay",
+   "speak": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed. Work checked exact. Memory returned.",
+   "status": "returned",
+   "system": "hq-task-memory",
+   "text": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed. Work checked exact. Memory returned.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "HQ"
+  }
+ ],
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 2be9ad7",
+   "hash": "24db49aa9926902f5b0cf6925bf81035ed4fe62507b7784ce3b031c04d6d5436",
+   "id": "2026-12-16-step-2be9ad7",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 2be9ad7: OC Ace conductor orders: 17 planets, cross-planet teams. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 2be9ad7: OC Ace conductor orders: 17 planets, cross-planet teams. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 12eff4e",
+   "hash": "9a796ae6f858bee33291ae6e33283c2c8262dc0106972495a277284741dce93e",
+   "id": "2026-12-16-step-12eff4e",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 12eff4e: OC finite conductor cycle, trade handoffs, product math. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 12eff4e: OC finite conductor cycle, trade handoffs, product math. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit df182e4",
+   "hash": "ade2e738340e37332357416e78d10a6be6b370cfe1911c54077fd1c2720d1675",
+   "id": "2026-12-16-step-df182e4",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step df182e4: OC program practice: 4 finite rounds through locals and a capped draft. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step df182e4: OC program practice: 4 finite rounds through locals and a capped draft. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit a7caba4",
+   "hash": "56c6adc0f22007a2d7c6426280feff88e3b24ef1321f182a85cf10dad0d0bc52",
+   "id": "2026-12-16-step-a7caba4",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step a7caba4: OC 10x10 steps: active step only, 10 draft-mode exit steps run on a capped draft. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step a7caba4: OC 10x10 steps: active step only, 10 draft-mode exit steps run on a capped draft. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 3123288",
+   "hash": "c26095c83e2c3cf1f206365b7b3754de2639401b58ae298236d4f49a15c335f7",
+   "id": "2026-12-16-step-3123288",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 3123288: OC location and spatial timing: sectors, hash-chained ledger, network movement. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 3123288: OC location and spatial timing: sectors, hash-chained ledger, network movement. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit e34f842",
+   "hash": "e15f76c764060493f8000635d13bbeaf95cc75a12f3a908b6ee6a43c68eae6fc",
+   "id": "2026-12-16-step-e34f842",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step e34f842: OC Shell Presence + Comm Feed: speakable Ace Shell, move feed events, recorded replay. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step e34f842: OC Shell Presence + Comm Feed: speakable Ace Shell, move feed events, recorded replay. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit c7531d1",
+   "hash": "7b43b866646434fc9ce9fde69fd4328c9af5eeacb509a1402dc33eccb71f82ef",
+   "id": "2026-12-16-step-c7531d1",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step c7531d1: OC LLM dock: HQ Monitor/Planner/Executor, dual native triads, capability registry. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step c7531d1: OC LLM dock: HQ Monitor/Planner/Executor, dual native triads, capability registry. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 36affa5",
+   "hash": "a998f356ef8b4d9d033fe44ebab720b49ba352d4d13910d6814783e6c0192370",
+   "id": "2026-12-16-step-36affa5",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 36affa5: OC maximal capability: discovery, dynamic binding, universal IO, live registry. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 36affa5: OC maximal capability: discovery, dynamic binding, universal IO, live registry. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 2d1f3c8",
+   "hash": "7b56839d05ec6cba4d5d3270711ec3d15f6e7d7086aa926094c582ace2f021ac",
+   "id": "2026-12-16-step-2d1f3c8",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 2d1f3c8: OC color index body model: self picture, O-lettering, taught logistics, dynamic tracking. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 2d1f3c8: OC color index body model: self picture, O-lettering, taught logistics, dynamic tracking. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit f9ea5bf",
+   "hash": "6fff495b4891ca8bef48784bf702b610c7919d3e1a4bfa6b3c5472a1554435f7",
+   "id": "2026-12-16-step-f9ea5bf",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step f9ea5bf: OC criteria programs: 10 measurement ways, chunk templates, copyable packets. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step f9ea5bf: OC criteria programs: 10 measurement ways, chunk templates, copyable packets. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 5098db9",
+   "hash": "3334bd1403284266facb90187a203f94c692cf55fb2d10185a0cf17da66fbbe5",
+   "id": "2026-12-16-step-5098db9",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 5098db9: OC parent architect training templates: baby AI seats, few-shot, verified synthetic. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 5098db9: OC parent architect training templates: baby AI seats, few-shot, verified synthetic. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 77e7544",
+   "hash": "4cfafbfd472cc1d726b392e59ea7ab91b9bde9a15cfc36cc5d15ea6d9ec485c4",
+   "id": "2026-12-16-step-77e7544",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 77e7544: OC color alignment prediction and judgment: one rule system, 10 parts, hard stops. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 77e7544: OC color alignment prediction and judgment: one rule system, 10 parts, hard stops. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit a850adb",
+   "hash": "b14742bd3143927276e7ea8869501a5ca51506511a0cd6719880d41ed3d0baea",
+   "id": "2026-12-16-step-a850adb",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step a850adb: OC teacher-student, dynamic orbit map, overlap window, two telemetry types, heartbeat. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step a850adb: OC teacher-student, dynamic orbit map, overlap window, two telemetry types, heartbeat. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 04f9473",
+   "hash": "3d995d4126627db48e41cbdd38519e91fc7f8560603b3a23ff7c45eb9f8d1f6a",
+   "id": "2026-12-16-step-04f9473",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 04f9473: Color shifting: productivity in color, 10-point scale, solid red. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 04f9473: Color shifting: productivity in color, 10-point scale, solid red. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 107077c",
+   "hash": "14b2bd703737a059918db00ac1686917a4cbb23caa07bbc6f561db6e8a3d1a57",
+   "id": "2026-12-16-step-107077c",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 107077c: OC vision color curriculum: calibrate light first, productivity second, down to drones. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 107077c: OC vision color curriculum: calibrate light first, productivity second, down to drones. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 967ee21",
+   "hash": "c37629eb1d78878e914c7512c9d47b43700a437d3c372971ed611ac747e60b73",
+   "id": "2026-12-16-step-967ee21",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 967ee21: OC mathematical color teacher loop: exact curriculum, finite verified cycles. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 967ee21: OC mathematical color teacher loop: exact curriculum, finite verified cycles. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 3b75203",
+   "hash": "a2aa5d9df64fdf9b2a0e855e0beac2e195754293bc112baa725ab3985ca11439",
+   "id": "2026-12-16-step-3b75203",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 3b75203: OC Human Gate Windows: flow watch hold approve, close-final email packet. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 3b75203: OC Human Gate Windows: flow watch hold approve, close-final email packet. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "git commit 15f0f53",
+   "hash": "e524dc94255952881916cc0fa7e5b4dcd8ba671b62142c833dfefec6f77d6a16",
+   "id": "2026-12-16-step-15f0f53",
+   "kind": "oc-step",
+   "speak": "Dec 16, 2026 recorded step 15f0f53: OC high quality planet cheat sheets and schematics. Local build; gates and truth labels stayed.",
+   "text": "Dec 16, 2026 recorded step 15f0f53: OC high quality planet cheat sheets and schematics. Local build; gates and truth labels stayed."
+  },
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/TRAINING-DRILLS-100.md",
+   "hash": "21c9aa6cf9af18e559317446acaa2682fe3bb122d89acc397122055e51fbc34f",
+   "id": "2026-12-16-training-drills-100",
+   "kind": "training-drills",
+   "speak": "Dec 16, 2026 OC trained without real products: 100 bounded drills, Generate Execute Grade Distill, Echo against known truth, synthetic readiness gate. HQ learned to bypass the shop queue and give specialty agents temporary task memory on a timer, gates never bypassed. Every recent step got history and lore.",
+   "text": "Dec 16, 2026 OC trained without real products: 100 bounded drills, Generate Execute Grade Distill, Echo against known truth, synthetic readiness gate. HQ learned to bypass the shop queue and give specialty agents temporary task memory on a timer, gates never bypassed. Every recent step got history and lore."
+  }
+ ],
+ "honest": "36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0; synthetic drills are not products, live proof, phone proof or neural learning",
+ "hqTaskMemory": {
+  "afterTimer": {
+   "ok": false,
+   "refused": "timer gate closed; temporary memory returned"
+  },
+  "explainGreatDetail": [
+   "1 NEED: a task arrives with a recorded specialty skill, packet size, records it must hold at once, context it needs, priority and deadline. HQ does not guess: ATLAS reads the packet, the agent mini-librarian cap, current holdings, queue and heartbeat.",
+   "2 MEASURE: HQ computes the gap only. Need minus permanent cap minus active rent. If there is no gap, no grant. Memory pressure = gap / permanent cap; higher pressure gets a smaller, tighter lease first, never an open bucket.",
+   "3 CHECK SPECIALTY: the agent must already hold that recorded skill in the catalog. Memory never buys a skill, intelligence, trust, rights, sealed access or another head.",
+   "4 BYPASS THE QUEUE, NOT THE GATES: normal memory goes through LEDGER shop queue and ORB. For a live task HQ uses a reserved HQ task pool, so the specialty agent does not wait or buy a permanent tier. Echo still checks before the grant opens.",
+   "5 SIZE THE LEASE: temporary overlay records + bytes + context, hard caps 128 records / 512 KiB / 6,144 context, 15 minutes. Budget zones: pinned goal and gates first, task slice second, working scratch third, output reserve always kept.",
+   "6 DELIVER AS CARGO: sealed task-memory packet, hash, checkpoint, one task id. Read the task slice, write only that task scratch. Baby contents, private heads and sealed planets are not in the slice.",
+   "7 WORK AND PROVE: the agent completes the task inside the timer; independent checker grades the output. Heartbeat and queue stay visible; if the timer or caps are hit, work pauses and reroutes or goes to Echo, nothing is dropped.",
+   "8 RETURN: on completion the overlay returns to the HQ pool at once. A short checked summary and link+hash may file to the agent mini librarian; the temporary records do not become permanent memory.",
+   "9 EXPIRY: if nobody returns it, the timer closes the gate. Later reads are refused. Truth is kept in the ledger; the temporary slice is closed, not deleted history.",
+   "10 ECONOMY: no ORB minted, no debt, no permanent holding, no dollars. Repeated grants are evidence the agent may later buy a real tier in the shop; HQ grants never replace earned growth forever."
+  ],
+  "grant": {
+   "agent": "SEAL-1",
+   "budgetZones": {
+    "outputReserve": "15%",
+    "pinnedGoalGates": "15%",
+    "safety": "5%",
+    "taskSlice": "35%",
+    "working": "30%"
+   },
+   "cargo": "sealed task-memory packet, hash, checkpoint",
+   "checker": "Echo",
+   "effective": {
+    "bytes": 524288,
+    "context": 6144,
+    "records": 160
+   },
+   "expires": 1797440700.0,
+   "gatesBypassed": [],
+   "id": "HQ-MEM-431ffe2339d957",
+   "need": {
+    "bytes": 524288,
+    "context": 6144,
+    "records": 160
+   },
+   "ok": true,
+   "orbCharged": 0,
+   "permanent": {
+    "bytes": 393216,
+    "context": 4096,
+    "records": 96
+   },
+   "permanentCapUnchanged": true,
+   "planet": "assay",
+   "pool": "reserved HQ task pool; shop queue bypassed, gates never bypassed",
+   "pressure": 0.6667,
+   "priority": "high",
+   "seconds": 900,
+   "skill": "hash check",
+   "speak": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed.",
+   "task": "DRILL-HQ-OCF-8B292DA3",
+   "temporary": {
+    "bytes": 131072,
+    "context": 2048,
+    "records": 64
+   }
+  },
+  "happening": true,
+  "readInsideTimer": {
+   "ok": false,
+   "refused": "timer gate closed; temporary memory returned"
+  },
+  "refusals": {
+   "external": {
+    "ok": false,
+    "refused": "external action never bypassed; owner tap"
+   },
+   "noGap": {
+    "ok": false,
+    "refused": "no gap; permanent memory already fits"
+   },
+   "noSkill": {
+    "ok": false,
+    "refused": "SEAL-1 does not hold recorded skill skill nobody holds; memory never buys a skill"
+   },
+   "overCap": {
+    "ok": false,
+    "refused": "hard lease cap: 128 records / 512 KiB / 6,144 context / 15 minutes; split the task"
+   }
+  },
+  "returned": {
+   "filed": "short checked summary + link/hash to mini librarian; overlay back to HQ pool",
+   "id": "HQ-MEM-431ffe2339d957",
+   "ok": true,
+   "status": "returned",
+   "summary": "SEAL-1 hash check OCF-8B292DA3 exact, cap 79"
+  },
+  "speak": "HQ gave SEAL-1 temporary task memory: 64 records, 128 KiB, 2048 context, fifteen minutes. Shop queue bypassed. Gates not bypassed. Work checked exact. Memory returned.",
+  "work": {
+   "cap": 79,
+   "checker": "Echo",
+   "files": 4,
+   "label": "recorded cargo task, temporary memory lease",
+   "mismatches": [],
+   "recordsHeldAtOnce": 150,
+   "rights": "UNKNOWN",
+   "sku": "OCF-8B292DA3"
+  }
+ },
+ "integration": "libraries (drill tables in swarm_memory.db), nervous topics, cargo, memory shop, immune, rerouting, filter, cinematic, lore, Creation Board",
+ "lifecycle": {
+  "edge": "poison, loops, TTL, backpressure, ambiguity, hallucination, stale rules",
+  "inputs": "deterministic generators, known truth, recorded cargo for HQ grant",
+  "maintenance": "decay stale heuristics, replay failures, Creation Board drift",
+  "roles": "Ace Master, specialty seats, drones fixed probes, Echo checker, HQ pool",
+  "scaling": "100 bounded drills, caps per drill, regression golden set",
+  "workflow": "Generate -> drill_input -> Execute -> drill_output -> Echo Grade -> Distill rules/playbook/golden"
+ },
+ "loreAudit": {
+  "counts": {
+   "already": 18,
+   "filled": 18,
+   "missingAfter": 0,
+   "recentSteps": 36
+  },
+  "filledEntries": [
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 2be9ad7",
+    "hash": "24db49aa9926902f5b0cf6925bf81035ed4fe62507b7784ce3b031c04d6d5436",
+    "id": "2026-12-16-step-2be9ad7",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 2be9ad7: OC Ace conductor orders: 17 planets, cross-planet teams. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 2be9ad7: OC Ace conductor orders: 17 planets, cross-planet teams. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 12eff4e",
+    "hash": "9a796ae6f858bee33291ae6e33283c2c8262dc0106972495a277284741dce93e",
+    "id": "2026-12-16-step-12eff4e",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 12eff4e: OC finite conductor cycle, trade handoffs, product math. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 12eff4e: OC finite conductor cycle, trade handoffs, product math. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit df182e4",
+    "hash": "ade2e738340e37332357416e78d10a6be6b370cfe1911c54077fd1c2720d1675",
+    "id": "2026-12-16-step-df182e4",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step df182e4: OC program practice: 4 finite rounds through locals and a capped draft. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step df182e4: OC program practice: 4 finite rounds through locals and a capped draft. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit a7caba4",
+    "hash": "56c6adc0f22007a2d7c6426280feff88e3b24ef1321f182a85cf10dad0d0bc52",
+    "id": "2026-12-16-step-a7caba4",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step a7caba4: OC 10x10 steps: active step only, 10 draft-mode exit steps run on a capped draft. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step a7caba4: OC 10x10 steps: active step only, 10 draft-mode exit steps run on a capped draft. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 3123288",
+    "hash": "c26095c83e2c3cf1f206365b7b3754de2639401b58ae298236d4f49a15c335f7",
+    "id": "2026-12-16-step-3123288",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 3123288: OC location and spatial timing: sectors, hash-chained ledger, network movement. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 3123288: OC location and spatial timing: sectors, hash-chained ledger, network movement. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit e34f842",
+    "hash": "e15f76c764060493f8000635d13bbeaf95cc75a12f3a908b6ee6a43c68eae6fc",
+    "id": "2026-12-16-step-e34f842",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step e34f842: OC Shell Presence + Comm Feed: speakable Ace Shell, move feed events, recorded replay. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step e34f842: OC Shell Presence + Comm Feed: speakable Ace Shell, move feed events, recorded replay. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit c7531d1",
+    "hash": "7b43b866646434fc9ce9fde69fd4328c9af5eeacb509a1402dc33eccb71f82ef",
+    "id": "2026-12-16-step-c7531d1",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step c7531d1: OC LLM dock: HQ Monitor/Planner/Executor, dual native triads, capability registry. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step c7531d1: OC LLM dock: HQ Monitor/Planner/Executor, dual native triads, capability registry. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 36affa5",
+    "hash": "a998f356ef8b4d9d033fe44ebab720b49ba352d4d13910d6814783e6c0192370",
+    "id": "2026-12-16-step-36affa5",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 36affa5: OC maximal capability: discovery, dynamic binding, universal IO, live registry. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 36affa5: OC maximal capability: discovery, dynamic binding, universal IO, live registry. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 2d1f3c8",
+    "hash": "7b56839d05ec6cba4d5d3270711ec3d15f6e7d7086aa926094c582ace2f021ac",
+    "id": "2026-12-16-step-2d1f3c8",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 2d1f3c8: OC color index body model: self picture, O-lettering, taught logistics, dynamic tracking. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 2d1f3c8: OC color index body model: self picture, O-lettering, taught logistics, dynamic tracking. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit f9ea5bf",
+    "hash": "6fff495b4891ca8bef48784bf702b610c7919d3e1a4bfa6b3c5472a1554435f7",
+    "id": "2026-12-16-step-f9ea5bf",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step f9ea5bf: OC criteria programs: 10 measurement ways, chunk templates, copyable packets. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step f9ea5bf: OC criteria programs: 10 measurement ways, chunk templates, copyable packets. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 5098db9",
+    "hash": "3334bd1403284266facb90187a203f94c692cf55fb2d10185a0cf17da66fbbe5",
+    "id": "2026-12-16-step-5098db9",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 5098db9: OC parent architect training templates: baby AI seats, few-shot, verified synthetic. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 5098db9: OC parent architect training templates: baby AI seats, few-shot, verified synthetic. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 77e7544",
+    "hash": "4cfafbfd472cc1d726b392e59ea7ab91b9bde9a15cfc36cc5d15ea6d9ec485c4",
+    "id": "2026-12-16-step-77e7544",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 77e7544: OC color alignment prediction and judgment: one rule system, 10 parts, hard stops. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 77e7544: OC color alignment prediction and judgment: one rule system, 10 parts, hard stops. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit a850adb",
+    "hash": "b14742bd3143927276e7ea8869501a5ca51506511a0cd6719880d41ed3d0baea",
+    "id": "2026-12-16-step-a850adb",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step a850adb: OC teacher-student, dynamic orbit map, overlap window, two telemetry types, heartbeat. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step a850adb: OC teacher-student, dynamic orbit map, overlap window, two telemetry types, heartbeat. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 04f9473",
+    "hash": "3d995d4126627db48e41cbdd38519e91fc7f8560603b3a23ff7c45eb9f8d1f6a",
+    "id": "2026-12-16-step-04f9473",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 04f9473: Color shifting: productivity in color, 10-point scale, solid red. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 04f9473: Color shifting: productivity in color, 10-point scale, solid red. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 107077c",
+    "hash": "14b2bd703737a059918db00ac1686917a4cbb23caa07bbc6f561db6e8a3d1a57",
+    "id": "2026-12-16-step-107077c",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 107077c: OC vision color curriculum: calibrate light first, productivity second, down to drones. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 107077c: OC vision color curriculum: calibrate light first, productivity second, down to drones. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 967ee21",
+    "hash": "c37629eb1d78878e914c7512c9d47b43700a437d3c372971ed611ac747e60b73",
+    "id": "2026-12-16-step-967ee21",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 967ee21: OC mathematical color teacher loop: exact curriculum, finite verified cycles. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 967ee21: OC mathematical color teacher loop: exact curriculum, finite verified cycles. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 3b75203",
+    "hash": "a2aa5d9df64fdf9b2a0e855e0beac2e195754293bc112baa725ab3985ca11439",
+    "id": "2026-12-16-step-3b75203",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 3b75203: OC Human Gate Windows: flow watch hold approve, close-final email packet. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 3b75203: OC Human Gate Windows: flow watch hold approve, close-final email packet. Local build; gates and truth labels stayed."
+   },
+   {
+    "at": "2026-12-16",
+    "evidence": "git commit 15f0f53",
+    "hash": "e524dc94255952881916cc0fa7e5b4dcd8ba671b62142c833dfefec6f77d6a16",
+    "id": "2026-12-16-step-15f0f53",
+    "kind": "oc-step",
+    "speak": "Dec 16, 2026 recorded step 15f0f53: OC high quality planet cheat sheets and schematics. Local build; gates and truth labels stayed.",
+    "text": "Dec 16, 2026 recorded step 15f0f53: OC high quality planet cheat sheets and schematics. Local build; gates and truth labels stayed."
+   }
+  ],
+  "rule": "recorded commit subjects only; idempotent ids; no private data, no invented past; only Supreme Grand Architect sent Ace",
+  "scope": "36 substantive recent local OC commits, conductor orders through rerouting; merges/bootstrap/factory bot commits are transport, not steps",
+  "steps": [
+   {
+    "commit": "2be9ad7",
+    "historyIds": [
+     "2026-12-16-step-2be9ad7"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC Ace conductor orders: 17 planets, cross-planet teams"
+   },
+   {
+    "commit": "12eff4e",
+    "historyIds": [
+     "2026-12-16-step-12eff4e"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC finite conductor cycle, trade handoffs, product math"
+   },
+   {
+    "commit": "df182e4",
+    "historyIds": [
+     "2026-12-16-step-df182e4"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC program practice: 4 finite rounds through locals and a capped draft"
+   },
+   {
+    "commit": "a7caba4",
+    "historyIds": [
+     "2026-12-16-step-a7caba4"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC 10x10 steps: active step only, 10 draft-mode exit steps run on a capped draft"
+   },
+   {
+    "commit": "3123288",
+    "historyIds": [
+     "2026-12-16-step-3123288"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC location and spatial timing: sectors, hash-chained ledger, network movement"
+   },
+   {
+    "commit": "e34f842",
+    "historyIds": [
+     "2026-12-16-step-e34f842"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC Shell Presence + Comm Feed: speakable Ace Shell, move feed events, recorded replay"
+   },
+   {
+    "commit": "c7531d1",
+    "historyIds": [
+     "2026-12-16-step-c7531d1"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC LLM dock: HQ Monitor/Planner/Executor, dual native triads, capability registry"
+   },
+   {
+    "commit": "36affa5",
+    "historyIds": [
+     "2026-12-16-step-36affa5"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC maximal capability: discovery, dynamic binding, universal IO, live registry"
+   },
+   {
+    "commit": "2d1f3c8",
+    "historyIds": [
+     "2026-12-16-step-2d1f3c8"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC color index body model: self picture, O-lettering, taught logistics, dynamic tracking"
+   },
+   {
+    "commit": "f9ea5bf",
+    "historyIds": [
+     "2026-12-16-step-f9ea5bf"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC criteria programs: 10 measurement ways, chunk templates, copyable packets"
+   },
+   {
+    "commit": "5098db9",
+    "historyIds": [
+     "2026-12-16-step-5098db9"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC parent architect training templates: baby AI seats, few-shot, verified synthetic"
+   },
+   {
+    "commit": "77e7544",
+    "historyIds": [
+     "2026-12-16-step-77e7544"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC color alignment prediction and judgment: one rule system, 10 parts, hard stops"
+   },
+   {
+    "commit": "a850adb",
+    "historyIds": [
+     "2026-12-16-step-a850adb"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC teacher-student, dynamic orbit map, overlap window, two telemetry types, heartbeat"
+   },
+   {
+    "commit": "04f9473",
+    "historyIds": [
+     "2026-12-16-step-04f9473"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "Color shifting: productivity in color, 10-point scale, solid red"
+   },
+   {
+    "commit": "107077c",
+    "historyIds": [
+     "2026-12-16-step-107077c"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC vision color curriculum: calibrate light first, productivity second, down to drones"
+   },
+   {
+    "commit": "967ee21",
+    "historyIds": [
+     "2026-12-16-step-967ee21"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC mathematical color teacher loop: exact curriculum, finite verified cycles"
+   },
+   {
+    "commit": "4e9fd12",
+    "historyIds": [
+     "2026-12-16-librarians"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC swarm memory: central brain, species brains, Librarian, scratchpad"
+   },
+   {
+    "commit": "ac2a5cc",
+    "historyIds": [
+     "2026-12-16-librarians"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC librarians: 17 planets, HQ Master Archive, species live view"
+   },
+   {
+    "commit": "b22a142",
+    "historyIds": [
+     "2026-12-16-librarians",
+     "2026-12-16-cargo",
+     "2026-12-16-rd"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC baby librarians, cargo reroute bidding, planet R&D swarm"
+   },
+   {
+    "commit": "514bbbf",
+    "historyIds": [
+     "2026-12-16-master"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC Master AI manage repair teach, golden compiler, specific pruning"
+   },
+   {
+    "commit": "39f60fd",
+    "historyIds": [
+     "2026-12-16-golden"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC golden examples, pruning benefits, always countermeasures"
+   },
+   {
+    "commit": "1565f80",
+    "historyIds": [
+     "2026-12-16-mini",
+     "2026-12-16-bids"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC Pruning Librarian, bid consequences, mini local librarians"
+   },
+   {
+    "commit": "49f5b41",
+    "historyIds": [
+     "2026-12-16-100"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC 100 swarm capabilities audit and local missing pieces"
+   },
+   {
+    "commit": "c767eff",
+    "historyIds": [
+     "2026-12-16-24",
+     "2026-12-16-temperature",
+     "2026-12-16-iceman",
+     "2026-12-16-cinematic",
+     "2026-12-16-filter"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC 24 more, cinematic display filter, temperature dial, Iceman, history lore"
+   },
+   {
+    "commit": "f2b67dd",
+    "historyIds": [
+     "2026-12-16-orchestrator",
+     "2026-12-16-travel-rewards",
+     "2026-12-16-hearth-crate",
+     "2026-12-16-cargo-ships",
+     "2026-12-16-information"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC Master Orchestrator, dashboard, travel crates ships events relay"
+   },
+   {
+    "commit": "3b75203",
+    "historyIds": [
+     "2026-12-16-step-3b75203"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC Human Gate Windows: flow watch hold approve, close-final email packet"
+   },
+   {
+    "commit": "e826942",
+    "historyIds": [
+     "2026-12-16-color-prediction",
+     "2026-12-16-async-nervous",
+     "2026-12-16-planet-sheets"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC color prediction loop, async nervous system, planet sheets"
+   },
+   {
+    "commit": "15f0f53",
+    "historyIds": [
+     "2026-12-16-step-15f0f53"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "filled",
+    "step": "OC high quality planet cheat sheets and schematics"
+   },
+   {
+    "commit": "18222de",
+    "historyIds": [
+     "2026-12-16-failure-retrieval"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC why it failed, diagnostic gap finder, retrieve missing piece"
+   },
+   {
+    "commit": "6b03cce",
+    "historyIds": [
+     "2026-12-16-creation-board"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC Creation Board current blueprints, drift check, no old start"
+   },
+   {
+    "commit": "de7f38a",
+    "historyIds": [
+     "2026-12-16-geometry",
+     "2026-12-16-1000-designs"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC 1000 designs distillers geometry packing pattern recognition"
+   },
+   {
+    "commit": "ff0a13a",
+    "historyIds": [
+     "2026-12-16-drone-ability"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC agents direct individual drones, one temporary ability each"
+   },
+   {
+    "commit": "af7bf66",
+    "historyIds": [
+     "2026-12-16-drone-control-100"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC fractal HQ agents drones, 100 controls, natives 50"
+   },
+   {
+    "commit": "b02b4cd",
+    "historyIds": [
+     "2026-12-16-memory-shop"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC memory shop schematic agents natives workers HQ drone leaders"
+   },
+   {
+    "commit": "60c6bc2",
+    "historyIds": [
+     "2026-12-16-defense-immune-100"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC immune system, 100 defense tactics, agent drone promotion"
+   },
+   {
+    "commit": "97f6e4b",
+    "historyIds": [
+     "2026-12-16-rerouting-immune-gate"
+    ],
+    "invented": 0,
+    "private": 0,
+    "state": "already",
+    "step": "OC decentralized rerouting, immune access gate hashes only"
+   }
+  ]
+ },
+ "nextProof": "phone-test drill scorecard and HQ memory grant in cinematic filter; then one real product end to end",
+ "parts": [
+  "Abstract Shape, Color & Spatial Drills",
+  "Puzzle Logic & Algorithmic Drills",
+  "Chaos, Defense & Rerouting Drills",
+  "Master-to-Student Teaching & Judgment Drills",
+  "How to Make the Swarm Learn From These Drills"
+ ],
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "readiness": {
+  "100of100": true,
+  "99of100": false,
+  "passed": 100,
+  "pct": 100,
+  "rolling": 100,
+  "sandboxExit": false,
+  "syntheticGate": true,
+  "thresholdPct": 99.5,
+  "why": "drills are synthetic; live, phone, rights, human rehearsal and owner tap still decide"
+ },
+ "research": {
+  "checked": "2026-12-16 08:55 PST",
+  "rule": "always search web before upgrading; ingredients, OC recipe",
+  "sources": [
+   {
+    "ingredient": "ground-truth cases with acceptance rules; functional, security, performance, regression readiness gates",
+    "title": "IBM Community agent evaluation, Nov 8 2026",
+    "url": "https://community.ibm.com/community/user/blogs/suresh-katakam/2026/11/08/from-building-ai-agents-to-proving-they-work-a-practical-guide-to-agent-evaluation"
+   },
+   {
+    "ingredient": "steady state, falsifiable hypothesis, bounded blast radius, automatic abort, pre-committed decision",
+    "title": "Chaos engineering experiment design 2026",
+    "url": "https://appscale.blog/en/blog/chaos-engineering-experiment-design-steady-state-hypothesis-blast-radius-2026"
+   },
+   {
+    "ingredient": "active context as shared resource, hard budget every round, memory pressure",
+    "title": "MemPrice, Oct 18 2026",
+    "url": "http://searcharxiv.org/abs/2610.24955"
+   },
+   {
+    "ingredient": "dynamic leases, transient task payload, compressed pointers",
+    "title": "Dynamic token budgeting multi-agent graphs",
+    "url": "https://agent-storefront-262038255795.us-central1.run.app/articles/designing-distributed-context-propagation-and-dynamic-token-budget-optimization-for-event-driven-multi-agent-execution-graphs"
+   }
+  ],
+  "upgrades": [
+   "every chaos drill carries steady state, hypothesis, blast radius, abort",
+   "negative cases stay in the set: poison, loop, hallucination, ambiguity",
+   "HQ memory is a hard-budget lease with pressure score and budget zones",
+   "readiness is synthetic only; live/phone/owner gates separate"
+  ]
+ },
+ "schema": "oc-training-drills-100-v1",
+ "schemas": {
+  "bus": {
+   "drill": "int",
+   "hash": "sha256",
+   "topic": "topic:drill_input|topic:drill_output"
+  },
+  "distilled": {
+   "golden": "[drill]",
+   "jsonl": "triplets",
+   "playbook": "str",
+   "rules": "[IF-THEN]"
+  },
+  "drill": {
+   "checker": "Echo",
+   "detail": "measured detail",
+   "groundTruth": "known solution",
+   "label": "synthetic",
+   "maker": "named seat",
+   "n": "1-100",
+   "name": "str",
+   "output": "executed output",
+   "part": "1-5",
+   "pass": "bool",
+   "reward": "int",
+   "status": "GOT_LOCAL|PARTIAL"
+  },
+  "hqGrant": {
+   "agent": "specialty agent",
+   "bytes": "int",
+   "checker": "Echo",
+   "context": "token-equivalent",
+   "expires": "epoch",
+   "gatesBypassed": [],
+   "id": "str",
+   "permanentCapUnchanged": true,
+   "records": "temporary overlay",
+   "skill": "recorded skill",
+   "status": "active|returned|expired",
+   "task": "str"
+  },
+  "loreAudit": {
+   "commit": "recorded commit or current",
+   "historyIds": "[id]",
+   "invented": 0,
+   "private": 0,
+   "state": "already|filled",
+   "step": "recorded subject"
+  }
+ },
+ "settings": {
+  "caps": {
+   "agentsPerDrill": 10,
+   "drillsPerRun": 100,
+   "eventsPerDrill": 5000,
+   "loopCount": 3,
+   "retries": 2,
+   "spendDollars": 0,
+   "tokensPerPuzzle": 150
+  },
+  "labels": "every drill labelled synthetic; recorded cargo only in HQ grant proof",
+  "learning": "rules/indexes/table weights/templates/playbook/JSONL; no neural weights",
+  "loop": "Generate -> Execute -> Grade -> Distill",
+  "makerChecker": "category specialty seat makes, Echo grades against ground truth",
+  "never": [
+   "real killing",
+   "DDoS",
+   "secrets",
+   "network",
+   "destruction",
+   "spend",
+   "buyer-ready from drills",
+   "sandbox exit without owner tap"
+  ],
+  "readiness": {
+   "rolling": 100,
+   "rule": "pass rate must exceed 99.5%; 99/100 fails, 100/100 passes synthetic gate only",
+   "thresholdPct": 99.5
+  },
+  "seed": "fixed deterministic Dec 16 2026; no random truth",
+  "topics": [
+   "topic:drill_input",
+   "topic:drill_output"
+  ],
+  "truthDeleted": 0
+ },
+ "userExact": [
+  "100 specific ways to design, execute, and extract machine learning from drills using the existing architecture",
+  "Make sure with all the steps that we did is history and lore for the system",
+  "NHQ can dynamically bypass and give memory out to specialty agents to complete a task",
+  "And how would they do that explain it great detail. And when you explain in great detail upgrade it and make sure that is happening."
+ ]
+}

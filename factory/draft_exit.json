@@ -1,0 +1,184 @@
+{
+ "schema": "oc-draft-exit/1",
+ "at": "2026-12-15 11:13 PM PST",
+ "timezone": "America/Los_Angeles",
+ "sku": "OCF-D664499A",
+ "title": "Provenance Passport — A Two-Person Shop Edition",
+ "plan": {
+  "mainSteps": 10,
+  "substepsEach": 10,
+  "total": 100,
+  "seenAtOnce": 10,
+  "loading": "index titles + ONE active step file"
+ },
+ "activeStep": 5,
+ "steps": [
+  {
+   "n": 1,
+   "id": "01_freeze",
+   "title": "Freeze version and hash",
+   "gate": "recorded hashes match every file",
+   "substeps": 10,
+   "status": "done",
+   "detail": "v1 immutable, 4 files, hashes match recorded",
+   "proof": {
+    "freezeHash": "55f2b1f91b64110838509c7fdb62f87be4132505d35d7d85673c25664d6a6110",
+    "files": {
+     "goods.md": "fafbf2601ee364bbc62790f86b5d741026538b928cd211ddfa54318c9cb03d24",
+     "goods.html": "5f436f14ed17352f615090b8263a51605f7592299f8ba83801f152435d4501a0",
+     "blank.csv": "537ce875b687f324fdf2ed0dcc6f81f2d4fff163794656b0c6064c0e03374a77",
+     "goods.ai.json": "885dd0778498c017d1db48791c74a8f8258ea2637de409ef0c7a76a8fd0f14b4"
+    },
+    "maker": "SEAL-1",
+    "checker": "GUARD-1",
+    "score_capped": 79,
+    "humanRehearsal": "not_done",
+    "rights": "UNKNOWN"
+   }
+  },
+  {
+   "n": 2,
+   "id": "02_practice",
+   "title": "Program practice",
+   "gate": "practice ran finite rounds and recorded every failure",
+   "substeps": 10,
+   "status": "done_with_failures",
+   "detail": "4 finite rounds 40/42; failures routed to step 03: draft tells buyer HOW to make the hash (sha256); draft tells buyer where to file the finished page",
+   "proof": {
+    "totals": {
+     "passed": 40,
+     "total": 42
+    },
+    "remaining": [
+     "draft tells buyer HOW to make the hash (sha256)",
+     "draft tells buyer where to file the finished page"
+    ],
+    "at": "2026-12-15 11:06 PM PST"
+   }
+  },
+  {
+   "n": 3,
+   "id": "03_fix",
+   "title": "Fix failures as a new version",
+   "gate": "v2 exists, v1 untouched, failures retested",
+   "substeps": 10,
+   "status": "done",
+   "detail": "v2 candidate built from generator fix; both practice failures now pass; v1 untouched",
+   "proof": {
+    "probes": {
+     "sha256_howto": true,
+     "where_to_file": true,
+     "v1_untouched": true,
+     "csv_identical": true,
+     "gates_in_json": true
+    },
+    "v2Hashes": {
+     "goods.md": "7c971bbdabc2524be49c86c1bd74c8d9e77a1aa1ff391cf33ae940f44c5b0f70",
+     "goods.html": "6964da237e9edaf10eb8f2be144b4f96edf389f2c38dfc589d1f7634937280c1",
+     "blank.csv": "537ce875b687f324fdf2ed0dcc6f81f2d4fff163794656b0c6064c0e03374a77",
+     "goods.ai.json": "ae60964bb2304fcc3782be42fdecde55b4de2c5124e7b3a9226706d63ad09d0d"
+    },
+    "parentFreeze": "55f2b1f91b64110838509c7fdb62f87be4132505d35d7d85673c25664d6a6110"
+   }
+  },
+  {
+   "n": 4,
+   "id": "04_checker",
+   "title": "Independent checker",
+   "gate": "factory checker passes v2, maker never checks own work",
+   "substeps": 10,
+   "status": "done",
+   "detail": "GUARD-1 checked SEAL-1's work: fails=[], capped 79; Echo critical 0, freezes []",
+   "proof": {
+    "fails": [],
+    "score_capped": 79
+   }
+  },
+  {
+   "n": 5,
+   "id": "05_rights",
+   "title": "Rights packet",
+   "gate": "rights CLEAR only with recorded evidence",
+   "substeps": 10,
+   "status": "blocked",
+   "detail": "packet assembled (links only, OC-made files), but rights UNKNOWN: owner rights attestation; licence/mark review of ingredient links and names",
+   "proof": {
+    "packetHash": "cb7621da9d7c454c1df1906c3a4ebef92082f2c4f5cd0be0456dec1c23b4983a"
+   }
+  },
+  {
+   "n": 6,
+   "id": "06_buyer_test",
+   "title": "Buyer instructions test",
+   "gate": "a program buyer can follow the words start to finish",
+   "substeps": 10,
+   "status": "done",
+   "detail": "program buyer followed v2 words: fictional row, sha256 64 chars, UNKNOWN kept, filed and read back; validator fails=[]",
+   "proof": {
+    "fails": []
+   }
+  },
+  {
+   "n": 7,
+   "id": "07_package",
+   "title": "Package and manifest",
+   "gate": "candidate package hashes match its manifest",
+   "substeps": 10,
+   "status": "done",
+   "detail": "candidate zip 24102 bytes, 7 files, inner hashes = manifest; labelled DRAFT, NOT BUYER-READY",
+   "proof": {
+    "zip": "OCF-D664499A-v2-candidate.zip",
+    "zipHash": "05093b2fb1ffe0419ebcbee13b6babd506f0e6f3e190add4d7ec1a169dd672c8"
+   }
+  },
+  {
+   "n": 8,
+   "id": "08_listing",
+   "title": "Listing draft, no publish",
+   "gate": "listing words ready; price and publish need research + owner",
+   "substeps": 10,
+   "status": "blocked",
+   "detail": "listing words drafted with limits, no claims beyond proof; blocked: no dated market research price, no owner publish tap",
+   "proof": {
+    "listingHash": "7ba6877a494006c44aefa1e12276c57bafafda62b205cf98868894b08ef5ae45"
+   }
+  },
+  {
+   "n": 9,
+   "id": "09_human",
+   "title": "Human rehearsal record",
+   "gate": "a real human used it and the result is recorded",
+   "substeps": 10,
+   "status": "blocked",
+   "detail": "humanRehearsal=not_done; no rehearsal.json; program practice does not count",
+   "proof": {}
+  },
+  {
+   "n": 10,
+   "id": "10_release",
+   "title": "Owner tap and release gate",
+   "gate": "every gate green plus the owner tap, else no release",
+   "substeps": 10,
+   "status": "blocked",
+   "detail": "release stopped: 05_rights; 08_listing; 09_human; audit 79 capped < 80; rights UNKNOWN; no owner tap recorded",
+   "proof": {
+    "released": false,
+    "blockedSteps": [
+     "05_rights",
+     "08_listing",
+     "09_human"
+    ]
+   }
+  }
+ ],
+ "released": false,
+ "state": "draft_needs_review",
+ "score_capped": 79,
+ "humanRehearsal": "not_done",
+ "rights": "UNKNOWN",
+ "buyerReady": false,
+ "sales": 0,
+ "finite": true,
+ "infiniteLoop": false,
+ "honest": "Program steps done where programs can; rights, price/publish, human rehearsal and owner tap blocked on real missing evidence. Draft stays draft."
+}

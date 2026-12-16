@@ -1,0 +1,567 @@
+{
+ "recorded": "Dec 15 2026 11:27 PM PST, Supreme Grand Architect: natives of each planet, three of them, every team of three",
+ "names": "locals are unnamed in recorded state, so clear seat IDs, no invented lore",
+ "triads": {
+  "command": {
+   "planetName": "Command HQ",
+   "sector": "core",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "command-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "command-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "command-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "social": {
+   "planetName": "Social Media Hub",
+   "sector": "inner",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "social-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "social-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "social-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "ebook": {
+   "planetName": "E-Book Nexus",
+   "sector": "inner",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "ebook-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "ebook-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "ebook-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "rnd": {
+   "planetName": "R&D Laboratory",
+   "sector": "inner",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "rnd-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "rnd-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "rnd-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "pleasure": {
+   "planetName": "Pleasure Planet",
+   "sector": "inner",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "pleasure-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "pleasure-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "pleasure-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "influencer": {
+   "planetName": "AI Influencer World",
+   "sector": "middle",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "influencer-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "influencer-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "influencer-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "market": {
+   "planetName": "Consumer Market",
+   "sector": "middle",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "market-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "market-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "market-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "m2m": {
+   "planetName": "M2M Exchange",
+   "sector": "middle",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "m2m-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "m2m-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "m2m-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "veil": {
+   "planetName": "The Veil",
+   "sector": "remote",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "veil-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "veil-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "veil-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "farreach": {
+   "planetName": "Far Reach",
+   "sector": "remote",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "farreach-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "farreach-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "farreach-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "hollow": {
+   "planetName": "The Hollow",
+   "sector": "remote",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "hollow-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "hollow-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "hollow-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "assay": {
+   "planetName": "The Assay",
+   "sector": "outer",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "assay-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "assay-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "assay-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "proving": {
+   "planetName": "The Proving Ground",
+   "sector": "outer",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "proving-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "proving-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "proving-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "almanac": {
+   "planetName": "The Almanac",
+   "sector": "outer",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "almanac-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "almanac-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "almanac-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "patternry": {
+   "planetName": "The Patternry",
+   "sector": "outer",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "patternry-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "patternry-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "patternry-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "printforge": {
+   "planetName": "The Print Forge",
+   "sector": "outer",
+   "sealed": false,
+   "seats": [
+    {
+     "id": "printforge-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "printforge-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "printforge-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  },
+  "dropworld": {
+   "planetName": "Dropworld",
+   "sector": "outer",
+   "sealed": true,
+   "seats": [
+    {
+     "id": "dropworld-monitor",
+     "role": "Native Monitor",
+     "owns": [
+      "native_monitor"
+     ],
+     "rule": "read-only own planet shelves/queues"
+    },
+    {
+     "id": "dropworld-planner",
+     "role": "Native Planner",
+     "owns": [
+      "native_plan"
+     ],
+     "rule": "own-planet simulation only"
+    },
+    {
+     "id": "dropworld-executor",
+     "role": "Native Executor",
+     "owns": [
+      "native_execute"
+     ],
+     "rule": "validated own-planet filing/packets only"
+    }
+   ],
+   "escalate": "cross-planet, blocked, >50 units, critical SLA or UNKNOWN -> JSON to named manager/ATLAS",
+   "brain": "deterministic packets first; LLM dock only when called/escalated, budget capped"
+  }
+ }
+}

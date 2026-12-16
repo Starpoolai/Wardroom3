@@ -1,0 +1,3002 @@
+{
+ "schema": "oc-color-math-teacher/1",
+ "at": {
+  "utc": "2026-12-16T08:44:16.223766+00:00",
+  "pst": "2026-12-16T00:44:16.223766-08:00"
+ },
+ "tenParts": [
+  "1 Master Color Science Curriculum Architect teacher",
+  "2 reading color: RGB/HSV vectors, labels, semantic meaning",
+  "3 3x3 matrix transformations and hue rotation",
+  "4 Euclidean distance and CIELAB Delta-E",
+  "5 lerp dynamic transitions, Color(t)=A+t(B-A)",
+  "6 contrast, luminance and algorithmic shifting",
+  "7 before-after style pairs and prompt-based editing",
+  "8 temporal frames, optical flow, tracking, no flicker",
+  "9 finite automation: generate, verify code, JSONL/RAG, advance seed",
+  "10 student held-out proof, natives and drones, ledger gates"
+ ],
+ "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [INSERT LIST OF COMPLETED TOPICS]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+ "loop": {
+  "modules": [
+   {
+    "cycle": 1,
+    "conceptName": "Pixel 3D Vectors in RGB and HSV Color Spaces",
+    "mathematicalFormula": "v=(R,G,B); HSV=colorsys.rgb_to_hsv(R/255,G/255,B/255); Hue separates pure color from lighting/shadows Value",
+    "pythonVerificationFunction": "def solve(x):\n    import colorsys\n    r,g,b=[v/255 for v in x[\"rgb\"]]\n    h,s,v=colorsys.rgb_to_hsv(r,g,b)\n    return {\"rgbVector\":x[\"rgb\"],\"hsv\":[round(h*360,4),round(s,6),round(v,6)],\n            \"normalized\":[round(r,6),round(g,6),round(b,6)]}",
+    "practiceProblems": [
+     {
+      "planet": "command",
+      "other": "influencer",
+      "input": {
+       "rgb": [
+        17,
+        202,
+        223
+       ]
+      },
+      "answer": {
+       "rgbVector": [
+        17,
+        202,
+        223
+       ],
+       "hsv": [
+        186.1165,
+        0.923767,
+        0.87451
+       ],
+       "normalized": [
+        0.066667,
+        0.792157,
+        0.87451
+       ]
+      }
+     },
+     {
+      "planet": "rnd",
+      "other": "veil",
+      "input": {
+       "rgb": [
+        152,
+        102,
+        11
+       ]
+      },
+      "answer": {
+       "rgbVector": [
+        152,
+        102,
+        11
+       ],
+       "hsv": [
+        38.7234,
+        0.927632,
+        0.596078
+       ],
+       "normalized": [
+        0.596078,
+        0.4,
+        0.043137
+       ]
+      }
+     },
+     {
+      "planet": "market",
+      "other": "assay",
+      "input": {
+       "rgb": [
+        8,
+        104,
+        60
+       ]
+      },
+      "answer": {
+       "rgbVector": [
+        8,
+        104,
+        60
+       ],
+       "hsv": [
+        152.5,
+        0.923077,
+        0.407843
+       ],
+       "normalized": [
+        0.031373,
+        0.407843,
+        0.235294
+       ]
+      }
+     },
+     {
+      "planet": "farreach",
+      "other": "patternry",
+      "input": {
+       "rgb": [
+        11,
+        152,
+        135
+       ]
+      },
+      "answer": {
+       "rgbVector": [
+        11,
+        152,
+        135
+       ],
+       "hsv": [
+        172.766,
+        0.927632,
+        0.596078
+       ],
+       "normalized": [
+        0.043137,
+        0.596078,
+        0.529412
+       ]
+      }
+     },
+     {
+      "planet": "proving",
+      "other": "command",
+      "input": {
+       "rgb": [
+        223,
+        113,
+        42
+       ]
+      },
+      "answer": {
+       "rgbVector": [
+        223,
+        113,
+        42
+       ],
+       "hsv": [
+        23.5359,
+        0.811659,
+        0.87451
+       ],
+       "normalized": [
+        0.87451,
+        0.443137,
+        0.164706
+       ]
+      }
+     }
+    ],
+    "nextTopicSeed": "Euclidean Distance: Reading and Comparing Colors",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: []. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Pixel 3D Vectors in RGB and HSV Color Spaces",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "command",
+       "exact": true
+      },
+      {
+       "planet": "rnd",
+       "exact": true
+      },
+      {
+       "planet": "market",
+       "exact": true
+      },
+      {
+       "planet": "farreach",
+       "exact": true
+      },
+      {
+       "planet": "proving",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "4987d8012b81d2da3e3fe0cca884ea5104eef523e8297c101d86f28b708b9b3f"
+   },
+   {
+    "cycle": 2,
+    "conceptName": "Euclidean Distance: Reading and Comparing Colors",
+    "mathematicalFormula": "d(A,B)=sqrt((R1-R2)^2+(G1-G2)^2+(B1-B2)^2)",
+    "pythonVerificationFunction": "def solve(x):\n    import math\n    return {\"distance\":round(math.sqrt(sum((a-b)**2 for a,b in zip(x[\"a\"],x[\"b\"]))),6),\n            \"same\":x[\"a\"]==x[\"b\"]}",
+    "practiceProblems": [
+     {
+      "planet": "influencer",
+      "other": "hollow",
+      "input": {
+       "a": [
+        106,
+        13,
+        175
+       ],
+       "b": [
+        152,
+        11,
+        51
+       ]
+      },
+      "answer": {
+       "distance": 132.272446,
+       "same": false
+      }
+     },
+     {
+      "planet": "veil",
+      "other": "almanac",
+      "input": {
+       "a": [
+        37,
+        11,
+        152
+       ],
+       "b": [
+        75,
+        142,
+        21
+       ]
+      },
+      "answer": {
+       "distance": 189.11901,
+       "same": false
+      }
+     },
+     {
+      "planet": "assay",
+      "other": "dropworld",
+      "input": {
+       "a": [
+        243,
+        221,
+        98
+       ],
+       "b": [
+        47,
+        15,
+        98
+       ]
+      },
+      "answer": {
+       "distance": 284.344861,
+       "same": false
+      }
+     },
+     {
+      "planet": "patternry",
+      "other": "ebook",
+      "input": {
+       "a": [
+        98,
+        73,
+        15
+       ],
+       "b": [
+        13,
+        70,
+        175
+       ]
+      },
+      "answer": {
+       "distance": 181.201545,
+       "same": false
+      }
+     },
+     {
+      "planet": "command",
+      "other": "influencer",
+      "input": {
+       "a": [
+        17,
+        202,
+        223
+       ],
+       "b": [
+        106,
+        13,
+        175
+       ]
+      },
+      "answer": {
+       "distance": 214.350181,
+       "same": false
+      }
+     }
+    ],
+    "nextTopicSeed": "CIELAB Delta-E Color Difference",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Euclidean Distance: Reading and Comparing Colors",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "influencer",
+       "exact": true
+      },
+      {
+       "planet": "veil",
+       "exact": true
+      },
+      {
+       "planet": "assay",
+       "exact": true
+      },
+      {
+       "planet": "patternry",
+       "exact": true
+      },
+      {
+       "planet": "command",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "5fc07ee7f5d0eb80104d25ae3a4c77a8f51a3b3f3fe4c98969f335a96e65f6ec"
+   },
+   {
+    "cycle": 3,
+    "conceptName": "CIELAB Delta-E Color Difference",
+    "mathematicalFormula": "sRGB->linear->XYZ(D65)->Lab; DeltaE=sqrt((L1-L2)^2+(a1-a2)^2+(b1-b2)^2)",
+    "pythonVerificationFunction": "def solve(x):\n    import math\n    def lab(rgb):\n        c=[v/255 for v in rgb]\n        c=[v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4 for v in c]\n        X=c[0]*0.4124+c[1]*0.3576+c[2]*0.1805\n        Y=c[0]*0.2126+c[1]*0.7152+c[2]*0.0722\n        Z=c[0]*0.0193+c[1]*0.1192+c[2]*0.9505\n        f=lambda t:t**(1/3) if t>0.008856 else 7.787*t+16/116\n        fx,fy,fz=f(X/0.95047),f(Y),f(Z/1.08883)\n        return [116*fy-16,500*(fx-fy),200*(fy-fz)]\n    a,b=lab(x[\"a\"]),lab(x[\"b\"])\n    return {\"labA\":[round(v,4) for v in a],\"labB\":[round(v,4) for v in b],\n            \"deltaE\":round(math.sqrt(sum((p-q)**2 for p,q in zip(a,b))),6)}",
+    "practiceProblems": [
+     {
+      "planet": "hollow",
+      "other": "printforge",
+      "input": {
+       "a": [
+        152,
+        11,
+        51
+       ],
+       "b": [
+        15,
+        70,
+        98
+       ]
+      },
+      "answer": {
+       "labA": [
+        32.1544,
+        54.3801,
+        17.709
+       ],
+       "labB": [
+        27.7468,
+        -6.4609,
+        -21.3834
+       ],
+       "deltaE": 72.451848
+      }
+     },
+     {
+      "planet": "almanac",
+      "other": "social",
+      "input": {
+       "a": [
+        75,
+        142,
+        21
+       ],
+       "b": [
+        223,
+        17,
+        177
+       ]
+      },
+      "answer": {
+       "labA": [
+        52.8355,
+        -41.0193,
+        51.7944
+       ],
+       "labB": [
+        50.9937,
+        81.4015,
+        -31.5465
+       ],
+       "deltaE": 148.107969
+      }
+     },
+     {
+      "planet": "dropworld",
+      "other": "pleasure",
+      "input": {
+       "a": [
+        47,
+        15,
+        98
+       ],
+       "b": [
+        131,
+        11,
+        152
+       ]
+      },
+      "answer": {
+       "labA": [
+        14.5565,
+        35.39,
+        -42.4571
+       ],
+       "labB": [
+        32.5503,
+        61.8142,
+        -46.8993
+       ],
+       "deltaE": 32.276149
+      }
+     },
+     {
+      "planet": "ebook",
+      "other": "m2m",
+      "input": {
+       "a": [
+        13,
+        70,
+        175
+       ],
+       "b": [
+        223,
+        51,
+        17
+       ]
+      },
+      "answer": {
+       "labA": [
+        33.0514,
+        25.3514,
+        -60.4192
+       ],
+       "labB": [
+        49.6125,
+        63.9926,
+        57.4283
+       ],
+       "deltaE": 125.121654
+      }
+     },
+     {
+      "planet": "influencer",
+      "other": "hollow",
+      "input": {
+       "a": [
+        106,
+        13,
+        175
+       ],
+       "b": [
+        152,
+        11,
+        51
+       ]
+      },
+      "answer": {
+       "labA": [
+        30.5137,
+        62.4675,
+        -64.3133
+       ],
+       "labB": [
+        32.1544,
+        54.3801,
+        17.709
+       ],
+       "deltaE": 82.436459
+      }
+     }
+    ],
+    "nextTopicSeed": "3x3 Matrix Transformations: Uniform Color Shifting",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "CIELAB Delta-E Color Difference",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "hollow",
+       "exact": true
+      },
+      {
+       "planet": "almanac",
+       "exact": true
+      },
+      {
+       "planet": "dropworld",
+       "exact": true
+      },
+      {
+       "planet": "ebook",
+       "exact": true
+      },
+      {
+       "planet": "influencer",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "8fcf3dc0909170f0ac7b5a969e98b5f3a07108094fc827217f2f614ee557893c"
+   },
+   {
+    "cycle": 4,
+    "conceptName": "3x3 Matrix Transformations: Uniform Color Shifting",
+    "mathematicalFormula": "v' = M v, clipped to 0..255 (warming, cooling, colorblind simulation matrices)",
+    "pythonVerificationFunction": "def solve(x):\n    m,v=x[\"matrix\"],x[\"rgb\"]\n    return {\"rgb\":[max(0,min(255,round(sum(m[i][j]*v[j] for j in range(3))))) for i in range(3)]}",
+    "practiceProblems": [
+     {
+      "planet": "printforge",
+      "other": "rnd",
+      "input": {
+       "rgb": [
+        15,
+        70,
+        98
+       ],
+       "matrix": [
+        [
+         0.82,
+         0.02,
+         0.04
+        ],
+        [
+         0.02,
+         1.0,
+         0.04
+        ],
+        [
+         0.04,
+         0.06,
+         1.1
+        ]
+       ]
+      },
+      "answer": {
+       "rgb": [
+        18,
+        74,
+        113
+       ]
+      }
+     },
+     {
+      "planet": "social",
+      "other": "market",
+      "input": {
+       "rgb": [
+        223,
+        17,
+        177
+       ],
+       "matrix": [
+        [
+         1.08,
+         0.04,
+         0
+        ],
+        [
+         0.02,
+         1.0,
+         0.02
+        ],
+        [
+         0,
+         0.04,
+         0.82
+        ]
+       ]
+      },
+      "answer": {
+       "rgb": [
+        242,
+        25,
+        146
+       ]
+      }
+     },
+     {
+      "planet": "pleasure",
+      "other": "farreach",
+      "input": {
+       "rgb": [
+        131,
+        11,
+        152
+       ],
+       "matrix": [
+        [
+         0.82,
+         0.02,
+         0.04
+        ],
+        [
+         0.02,
+         1.0,
+         0.04
+        ],
+        [
+         0.04,
+         0.06,
+         1.1
+        ]
+       ]
+      },
+      "answer": {
+       "rgb": [
+        114,
+        20,
+        173
+       ]
+      }
+     },
+     {
+      "planet": "m2m",
+      "other": "proving",
+      "input": {
+       "rgb": [
+        223,
+        51,
+        17
+       ],
+       "matrix": [
+        [
+         1.08,
+         0.04,
+         0
+        ],
+        [
+         0.02,
+         1.0,
+         0.02
+        ],
+        [
+         0,
+         0.04,
+         0.82
+        ]
+       ]
+      },
+      "answer": {
+       "rgb": [
+        243,
+        56,
+        16
+       ]
+      }
+     },
+     {
+      "planet": "hollow",
+      "other": "printforge",
+      "input": {
+       "rgb": [
+        152,
+        11,
+        51
+       ],
+       "matrix": [
+        [
+         0.82,
+         0.02,
+         0.04
+        ],
+        [
+         0.02,
+         1.0,
+         0.04
+        ],
+        [
+         0.04,
+         0.06,
+         1.1
+        ]
+       ]
+      },
+      "answer": {
+       "rgb": [
+        127,
+        16,
+        63
+       ]
+      }
+     }
+    ],
+    "nextTopicSeed": "Affine Hue Rotation in HSV Space",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "3x3 Matrix Transformations: Uniform Color Shifting",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "printforge",
+       "exact": true
+      },
+      {
+       "planet": "social",
+       "exact": true
+      },
+      {
+       "planet": "pleasure",
+       "exact": true
+      },
+      {
+       "planet": "m2m",
+       "exact": true
+      },
+      {
+       "planet": "hollow",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "66ff47552a0ba5044473391eba197f4981a6da93146c72ac2d112f1dcfbb1fdc"
+   },
+   {
+    "cycle": 5,
+    "conceptName": "Affine Hue Rotation in HSV Space",
+    "mathematicalFormula": "H'=(H+degrees/360) mod 1; S,V unchanged; back to RGB",
+    "pythonVerificationFunction": "def solve(x):\n    import colorsys\n    h,s,v=colorsys.rgb_to_hsv(*[c/255 for c in x[\"rgb\"]])\n    h=(h+x[\"degrees\"]/360)%1.0\n    return {\"rgb\":[round(c*255) for c in colorsys.hsv_to_rgb(h,s,v)],\n            \"hueDegrees\":round(h*360,4)}",
+    "practiceProblems": [
+     {
+      "planet": "rnd",
+      "other": "veil",
+      "input": {
+       "rgb": [
+        152,
+        102,
+        11
+       ],
+       "degrees": 15
+      },
+      "answer": {
+       "rgb": [
+        152,
+        137,
+        11
+       ],
+       "hueDegrees": 53.7234
+      }
+     },
+     {
+      "planet": "market",
+      "other": "assay",
+      "input": {
+       "rgb": [
+        8,
+        104,
+        60
+       ],
+       "degrees": -20
+      },
+      "answer": {
+       "rgb": [
+        8,
+        104,
+        28
+       ],
+       "hueDegrees": 132.5
+      }
+     },
+     {
+      "planet": "farreach",
+      "other": "patternry",
+      "input": {
+       "rgb": [
+        11,
+        152,
+        135
+       ],
+       "degrees": 45
+      },
+      "answer": {
+       "rgb": [
+        11,
+        63,
+        152
+       ],
+       "hueDegrees": 217.766
+      }
+     },
+     {
+      "planet": "proving",
+      "other": "command",
+      "input": {
+       "rgb": [
+        223,
+        113,
+        42
+       ],
+       "degrees": 90
+      },
+      "answer": {
+       "rgb": [
+        62,
+        223,
+        42
+       ],
+       "hueDegrees": 113.5359
+      }
+     },
+     {
+      "planet": "printforge",
+      "other": "rnd",
+      "input": {
+       "rgb": [
+        15,
+        70,
+        98
+       ],
+       "degrees": 180
+      },
+      "answer": {
+       "rgb": [
+        98,
+        43,
+        15
+       ],
+       "hueDegrees": 20.241
+      }
+     }
+    ],
+    "nextTopicSeed": "Linear Interpolation: Dynamic Color Transitions",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Affine Hue Rotation in HSV Space",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "rnd",
+       "exact": true
+      },
+      {
+       "planet": "market",
+       "exact": true
+      },
+      {
+       "planet": "farreach",
+       "exact": true
+      },
+      {
+       "planet": "proving",
+       "exact": true
+      },
+      {
+       "planet": "printforge",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "c9edfa71aa3cbf8e1101a9fadec6b1831551a8ed4ff87e181730f9f4d5c1a9ed"
+   },
+   {
+    "cycle": 6,
+    "conceptName": "Linear Interpolation: Dynamic Color Transitions",
+    "mathematicalFormula": "Color(t) = A + t(B - A), t from 0 to 1",
+    "pythonVerificationFunction": "def solve(x):\n    return {\"rgb\":[round(a+x[\"t\"]*(b-a)) for a,b in zip(x[\"a\"],x[\"b\"])],\"t\":x[\"t\"]}",
+    "practiceProblems": [
+     {
+      "planet": "veil",
+      "other": "almanac",
+      "input": {
+       "a": [
+        37,
+        11,
+        152
+       ],
+       "b": [
+        217,
+        4,
+        41
+       ],
+       "t": 0
+      },
+      "answer": {
+       "rgb": [
+        37,
+        11,
+        152
+       ],
+       "t": 0
+      }
+     },
+     {
+      "planet": "assay",
+      "other": "dropworld",
+      "input": {
+       "a": [
+        243,
+        221,
+        98
+       ],
+       "b": [
+        217,
+        4,
+        41
+       ],
+       "t": 0.25
+      },
+      "answer": {
+       "rgb": [
+        236,
+        167,
+        84
+       ],
+       "t": 0.25
+      }
+     },
+     {
+      "planet": "patternry",
+      "other": "ebook",
+      "input": {
+       "a": [
+        98,
+        73,
+        15
+       ],
+       "b": [
+        217,
+        4,
+        41
+       ],
+       "t": 0.5
+      },
+      "answer": {
+       "rgb": [
+        158,
+        38,
+        28
+       ],
+       "t": 0.5
+      }
+     },
+     {
+      "planet": "command",
+      "other": "influencer",
+      "input": {
+       "a": [
+        17,
+        202,
+        223
+       ],
+       "b": [
+        217,
+        4,
+        41
+       ],
+       "t": 0.75
+      },
+      "answer": {
+       "rgb": [
+        167,
+        54,
+        86
+       ],
+       "t": 0.75
+      }
+     },
+     {
+      "planet": "rnd",
+      "other": "veil",
+      "input": {
+       "a": [
+        152,
+        102,
+        11
+       ],
+       "b": [
+        217,
+        4,
+        41
+       ],
+       "t": 1
+      },
+      "answer": {
+       "rgb": [
+        217,
+        4,
+        41
+       ],
+       "t": 1
+      }
+     }
+    ],
+    "nextTopicSeed": "Contrast and Luminance: Algorithmic Shifting",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\", \"Affine Hue Rotation in HSV Space\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Linear Interpolation: Dynamic Color Transitions",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "veil",
+       "exact": true
+      },
+      {
+       "planet": "assay",
+       "exact": true
+      },
+      {
+       "planet": "patternry",
+       "exact": true
+      },
+      {
+       "planet": "command",
+       "exact": true
+      },
+      {
+       "planet": "rnd",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "826d4f7d76d305af52682a3b2da17de6d4f390fb46b111f1502edca955ce3429"
+   },
+   {
+    "cycle": 7,
+    "conceptName": "Contrast and Luminance: Algorithmic Shifting",
+    "mathematicalFormula": "c'=128+(c-128)*f; luminance=0.2126R+0.7152G+0.0722B",
+    "pythonVerificationFunction": "def solve(x):\n    f=x[\"factor\"]\n    return {\"rgb\":[max(0,min(255,round(128+(c-128)*f))) for c in x[\"rgb\"]],\n            \"luminance\":round(0.2126*x[\"rgb\"][0]+0.7152*x[\"rgb\"][1]+0.0722*x[\"rgb\"][2],4)}",
+    "practiceProblems": [
+     {
+      "planet": "almanac",
+      "other": "social",
+      "input": {
+       "rgb": [
+        75,
+        142,
+        21
+       ],
+       "factor": 0.6
+      },
+      "answer": {
+       "rgb": [
+        96,
+        136,
+        64
+       ],
+       "luminance": 119.0196
+      }
+     },
+     {
+      "planet": "dropworld",
+      "other": "pleasure",
+      "input": {
+       "rgb": [
+        47,
+        15,
+        98
+       ],
+       "factor": 0.8
+      },
+      "answer": {
+       "rgb": [
+        63,
+        38,
+        104
+       ],
+       "luminance": 27.7958
+      }
+     },
+     {
+      "planet": "ebook",
+      "other": "m2m",
+      "input": {
+       "rgb": [
+        13,
+        70,
+        175
+       ],
+       "factor": 1.2
+      },
+      "answer": {
+       "rgb": [
+        0,
+        58,
+        184
+       ],
+       "luminance": 65.4628
+      }
+     },
+     {
+      "planet": "influencer",
+      "other": "hollow",
+      "input": {
+       "rgb": [
+        106,
+        13,
+        175
+       ],
+       "factor": 1.5
+      },
+      "answer": {
+       "rgb": [
+        95,
+        0,
+        198
+       ],
+       "luminance": 44.4682
+      }
+     },
+     {
+      "planet": "veil",
+      "other": "almanac",
+      "input": {
+       "rgb": [
+        37,
+        11,
+        152
+       ],
+       "factor": 2.0
+      },
+      "answer": {
+       "rgb": [
+        0,
+        0,
+        176
+       ],
+       "luminance": 26.7078
+      }
+     }
+    ],
+    "nextTopicSeed": "Classification and Detection from Labeled Examples",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\", \"Affine Hue Rotation in HSV Space\", \"Linear Interpolation: Dynamic Color Transitions\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Contrast and Luminance: Algorithmic Shifting",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "almanac",
+       "exact": true
+      },
+      {
+       "planet": "dropworld",
+       "exact": true
+      },
+      {
+       "planet": "ebook",
+       "exact": true
+      },
+      {
+       "planet": "influencer",
+       "exact": true
+      },
+      {
+       "planet": "veil",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "78a17bf5ac4068d92528ce7dd25b4a475ea0adc1d53f38588990e77adcaaaad0"
+   },
+   {
+    "cycle": 8,
+    "conceptName": "Classification and Detection from Labeled Examples",
+    "mathematicalFormula": "label=argmin_k Euclidean(pixel, labeled centroid k); semantic text paired after",
+    "pythonVerificationFunction": "def solve(x):\n    import math\n    d={k:math.sqrt(sum((a-b)**2 for a,b in zip(x[\"rgb\"],v))) for k,v in x[\"labels\"].items()}\n    k=min(d,key=d.get)\n    return {\"label\":k,\"distance\":round(d[k],6)}",
+    "practiceProblems": [
+     {
+      "planet": "social",
+      "other": "market",
+      "input": {
+       "rgb": [
+        229,
+        13,
+        180
+       ],
+       "labels": {
+        "command": [
+         17,
+         202,
+         223
+        ],
+        "social": [
+         223,
+         17,
+         177
+        ],
+        "ebook": [
+         13,
+         70,
+         175
+        ],
+        "rnd": [
+         152,
+         102,
+         11
+        ],
+        "pleasure": [
+         131,
+         11,
+         152
+        ],
+        "influencer": [
+         106,
+         13,
+         175
+        ],
+        "market": [
+         8,
+         104,
+         60
+        ],
+        "m2m": [
+         223,
+         51,
+         17
+        ],
+        "veil": [
+         37,
+         11,
+         152
+        ],
+        "farreach": [
+         11,
+         152,
+         135
+        ],
+        "hollow": [
+         152,
+         11,
+         51
+        ],
+        "assay": [
+         243,
+         221,
+         98
+        ],
+        "proving": [
+         223,
+         113,
+         42
+        ],
+        "almanac": [
+         75,
+         142,
+         21
+        ],
+        "patternry": [
+         98,
+         73,
+         15
+        ],
+        "printforge": [
+         15,
+         70,
+         98
+        ],
+        "dropworld": [
+         47,
+         15,
+         98
+        ]
+       }
+      },
+      "answer": {
+       "label": "social",
+       "distance": 7.81025
+      }
+     },
+     {
+      "planet": "pleasure",
+      "other": "farreach",
+      "input": {
+       "rgb": [
+        137,
+        7,
+        155
+       ],
+       "labels": {
+        "command": [
+         17,
+         202,
+         223
+        ],
+        "social": [
+         223,
+         17,
+         177
+        ],
+        "ebook": [
+         13,
+         70,
+         175
+        ],
+        "rnd": [
+         152,
+         102,
+         11
+        ],
+        "pleasure": [
+         131,
+         11,
+         152
+        ],
+        "influencer": [
+         106,
+         13,
+         175
+        ],
+        "market": [
+         8,
+         104,
+         60
+        ],
+        "m2m": [
+         223,
+         51,
+         17
+        ],
+        "veil": [
+         37,
+         11,
+         152
+        ],
+        "farreach": [
+         11,
+         152,
+         135
+        ],
+        "hollow": [
+         152,
+         11,
+         51
+        ],
+        "assay": [
+         243,
+         221,
+         98
+        ],
+        "proving": [
+         223,
+         113,
+         42
+        ],
+        "almanac": [
+         75,
+         142,
+         21
+        ],
+        "patternry": [
+         98,
+         73,
+         15
+        ],
+        "printforge": [
+         15,
+         70,
+         98
+        ],
+        "dropworld": [
+         47,
+         15,
+         98
+        ]
+       }
+      },
+      "answer": {
+       "label": "pleasure",
+       "distance": 7.81025
+      }
+     },
+     {
+      "planet": "m2m",
+      "other": "proving",
+      "input": {
+       "rgb": [
+        229,
+        47,
+        20
+       ],
+       "labels": {
+        "command": [
+         17,
+         202,
+         223
+        ],
+        "social": [
+         223,
+         17,
+         177
+        ],
+        "ebook": [
+         13,
+         70,
+         175
+        ],
+        "rnd": [
+         152,
+         102,
+         11
+        ],
+        "pleasure": [
+         131,
+         11,
+         152
+        ],
+        "influencer": [
+         106,
+         13,
+         175
+        ],
+        "market": [
+         8,
+         104,
+         60
+        ],
+        "m2m": [
+         223,
+         51,
+         17
+        ],
+        "veil": [
+         37,
+         11,
+         152
+        ],
+        "farreach": [
+         11,
+         152,
+         135
+        ],
+        "hollow": [
+         152,
+         11,
+         51
+        ],
+        "assay": [
+         243,
+         221,
+         98
+        ],
+        "proving": [
+         223,
+         113,
+         42
+        ],
+        "almanac": [
+         75,
+         142,
+         21
+        ],
+        "patternry": [
+         98,
+         73,
+         15
+        ],
+        "printforge": [
+         15,
+         70,
+         98
+        ],
+        "dropworld": [
+         47,
+         15,
+         98
+        ]
+       }
+      },
+      "answer": {
+       "label": "m2m",
+       "distance": 7.81025
+      }
+     },
+     {
+      "planet": "hollow",
+      "other": "printforge",
+      "input": {
+       "rgb": [
+        158,
+        7,
+        54
+       ],
+       "labels": {
+        "command": [
+         17,
+         202,
+         223
+        ],
+        "social": [
+         223,
+         17,
+         177
+        ],
+        "ebook": [
+         13,
+         70,
+         175
+        ],
+        "rnd": [
+         152,
+         102,
+         11
+        ],
+        "pleasure": [
+         131,
+         11,
+         152
+        ],
+        "influencer": [
+         106,
+         13,
+         175
+        ],
+        "market": [
+         8,
+         104,
+         60
+        ],
+        "m2m": [
+         223,
+         51,
+         17
+        ],
+        "veil": [
+         37,
+         11,
+         152
+        ],
+        "farreach": [
+         11,
+         152,
+         135
+        ],
+        "hollow": [
+         152,
+         11,
+         51
+        ],
+        "assay": [
+         243,
+         221,
+         98
+        ],
+        "proving": [
+         223,
+         113,
+         42
+        ],
+        "almanac": [
+         75,
+         142,
+         21
+        ],
+        "patternry": [
+         98,
+         73,
+         15
+        ],
+        "printforge": [
+         15,
+         70,
+         98
+        ],
+        "dropworld": [
+         47,
+         15,
+         98
+        ]
+       }
+      },
+      "answer": {
+       "label": "hollow",
+       "distance": 7.81025
+      }
+     },
+     {
+      "planet": "almanac",
+      "other": "social",
+      "input": {
+       "rgb": [
+        81,
+        138,
+        24
+       ],
+       "labels": {
+        "command": [
+         17,
+         202,
+         223
+        ],
+        "social": [
+         223,
+         17,
+         177
+        ],
+        "ebook": [
+         13,
+         70,
+         175
+        ],
+        "rnd": [
+         152,
+         102,
+         11
+        ],
+        "pleasure": [
+         131,
+         11,
+         152
+        ],
+        "influencer": [
+         106,
+         13,
+         175
+        ],
+        "market": [
+         8,
+         104,
+         60
+        ],
+        "m2m": [
+         223,
+         51,
+         17
+        ],
+        "veil": [
+         37,
+         11,
+         152
+        ],
+        "farreach": [
+         11,
+         152,
+         135
+        ],
+        "hollow": [
+         152,
+         11,
+         51
+        ],
+        "assay": [
+         243,
+         221,
+         98
+        ],
+        "proving": [
+         223,
+         113,
+         42
+        ],
+        "almanac": [
+         75,
+         142,
+         21
+        ],
+        "patternry": [
+         98,
+         73,
+         15
+        ],
+        "printforge": [
+         15,
+         70,
+         98
+        ],
+        "dropworld": [
+         47,
+         15,
+         98
+        ]
+       }
+      },
+      "answer": {
+       "label": "almanac",
+       "distance": 7.81025
+      }
+     }
+    ],
+    "nextTopicSeed": "Before-and-After Style Pairs and Prompt-Based Editing",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\", \"Affine Hue Rotation in HSV Space\", \"Linear Interpolation: Dynamic Color Transitions\", \"Contrast and Luminance: Algorithmic Shifting\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Classification and Detection from Labeled Examples",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "social",
+       "exact": true
+      },
+      {
+       "planet": "pleasure",
+       "exact": true
+      },
+      {
+       "planet": "m2m",
+       "exact": true
+      },
+      {
+       "planet": "hollow",
+       "exact": true
+      },
+      {
+       "planet": "almanac",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "a309f088ec62ce5ee36f50014ff4ae0552bf7407956e4d5f1cb86b77fd45cf4b"
+   },
+   {
+    "cycle": 9,
+    "conceptName": "Before-and-After Style Pairs and Prompt-Based Editing",
+    "mathematicalFormula": "g_i=after_i/before_i from neutral pair; diagonal 3x3 M; v'=M v",
+    "pythonVerificationFunction": "def solve(x):\n    # diagonal 3x3 fitted from a before/after neutral pair, then applied\n    g=[x[\"after\"][i]/x[\"before\"][i] if x[\"before\"][i] else 1.0 for i in range(3)]\n    return {\"matrix\":[[round(g[i],6) if i==j else 0 for j in range(3)] for i in range(3)],\n            \"rgb\":[max(0,min(255,round(x[\"rgb\"][i]*g[i]))) for i in range(3)]}",
+    "practiceProblems": [
+     {
+      "planet": "market",
+      "other": "assay",
+      "input": {
+       "rgb": [
+        8,
+        104,
+        60
+       ],
+       "before": [
+        128,
+        128,
+        128
+       ],
+       "after": [
+        140,
+        126,
+        105
+       ]
+      },
+      "answer": {
+       "matrix": [
+        [
+         1.09375,
+         0,
+         0
+        ],
+        [
+         0,
+         0.984375,
+         0
+        ],
+        [
+         0,
+         0,
+         0.820312
+        ]
+       ],
+       "rgb": [
+        9,
+        102,
+        49
+       ]
+      }
+     },
+     {
+      "planet": "farreach",
+      "other": "patternry",
+      "input": {
+       "rgb": [
+        11,
+        152,
+        135
+       ],
+       "before": [
+        128,
+        128,
+        128
+       ],
+       "after": [
+        105,
+        122,
+        145
+       ]
+      },
+      "answer": {
+       "matrix": [
+        [
+         0.820312,
+         0,
+         0
+        ],
+        [
+         0,
+         0.953125,
+         0
+        ],
+        [
+         0,
+         0,
+         1.132812
+        ]
+       ],
+       "rgb": [
+        9,
+        145,
+        153
+       ]
+      }
+     },
+     {
+      "planet": "proving",
+      "other": "command",
+      "input": {
+       "rgb": [
+        223,
+        113,
+        42
+       ],
+       "before": [
+        128,
+        128,
+        128
+       ],
+       "after": [
+        128,
+        128,
+        128
+       ]
+      },
+      "answer": {
+       "matrix": [
+        [
+         1.0,
+         0,
+         0
+        ],
+        [
+         0,
+         1.0,
+         0
+        ],
+        [
+         0,
+         0,
+         1.0
+        ]
+       ],
+       "rgb": [
+        223,
+        113,
+        42
+       ]
+      }
+     },
+     {
+      "planet": "printforge",
+      "other": "rnd",
+      "input": {
+       "rgb": [
+        15,
+        70,
+        98
+       ],
+       "before": [
+        128,
+        128,
+        128
+       ],
+       "after": [
+        150,
+        130,
+        100
+       ]
+      },
+      "answer": {
+       "matrix": [
+        [
+         1.171875,
+         0,
+         0
+        ],
+        [
+         0,
+         1.015625,
+         0
+        ],
+        [
+         0,
+         0,
+         0.78125
+        ]
+       ],
+       "rgb": [
+        18,
+        71,
+        77
+       ]
+      }
+     },
+     {
+      "planet": "social",
+      "other": "market",
+      "input": {
+       "rgb": [
+        223,
+        17,
+        177
+       ],
+       "before": [
+        128,
+        128,
+        128
+       ],
+       "after": [
+        100,
+        120,
+        150
+       ]
+      },
+      "answer": {
+       "matrix": [
+        [
+         0.78125,
+         0,
+         0
+        ],
+        [
+         0,
+         0.9375,
+         0
+        ],
+        [
+         0,
+         0,
+         1.171875
+        ]
+       ],
+       "rgb": [
+        174,
+        16,
+        207
+       ]
+      }
+     }
+    ],
+    "nextTopicSeed": "Temporal Optical Flow and HSV Tracking",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\", \"Affine Hue Rotation in HSV Space\", \"Linear Interpolation: Dynamic Color Transitions\", \"Contrast and Luminance: Algorithmic Shifting\", \"Classification and Detection from Labeled Examples\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Before-and-After Style Pairs and Prompt-Based Editing",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "market",
+       "exact": true
+      },
+      {
+       "planet": "farreach",
+       "exact": true
+      },
+      {
+       "planet": "proving",
+       "exact": true
+      },
+      {
+       "planet": "printforge",
+       "exact": true
+      },
+      {
+       "planet": "social",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "f1d6b9a659ecf2fbad9c31652c147c7e7de634af78110b724cf79a2516033a3a"
+   },
+   {
+    "cycle": 10,
+    "conceptName": "Temporal Optical Flow and HSV Tracking",
+    "mathematicalFormula": "velocity=(p1-p0)/dt; predicted=p1+velocity*dt; HSV delta frame to frame",
+    "pythonVerificationFunction": "def solve(x):\n    (x0,y0),(x1,y1)=x[\"from\"],x[\"to\"]\n    vx,vy=(x1-x0)/x[\"dt\"],(y1-y0)/x[\"dt\"]\n    return {\"velocity\":[round(vx,6),round(vy,6)],\n            \"predictedNext\":[round(x1+vx*x[\"dt\"],4),round(y1+vy*x[\"dt\"],4)],\n            \"hsvDelta\":[round(b-a,6) for a,b in zip(x[\"hsvFrom\"],x[\"hsvTo\"])]}",
+    "practiceProblems": [
+     {
+      "planet": "assay",
+      "other": "dropworld",
+      "input": {
+       "from": [
+        291.7632,
+        249.9169
+       ],
+       "to": [
+        175.39,
+        280.8978
+       ],
+       "dt": 100,
+       "hsvFrom": [
+        50.8966,
+        0.596708,
+        0.952941
+       ],
+       "hsvTo": [
+        50.8966,
+        0.596708,
+        0.952941
+       ]
+      },
+      "answer": {
+       "velocity": [
+        -1.163732,
+        0.309809
+       ],
+       "predictedNext": [
+        59.0168,
+        311.8787
+       ],
+       "hsvDelta": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "planet": "patternry",
+      "other": "ebook",
+      "input": {
+       "from": [
+        38.7832,
+        362.3727
+       ],
+       "to": [
+        -67.9936,
+        361.0686
+       ],
+       "dt": 100,
+       "hsvFrom": [
+        41.9277,
+        0.846939,
+        0.384314
+       ],
+       "hsvTo": [
+        41.9277,
+        0.846939,
+        0.384314
+       ]
+      },
+      "answer": {
+       "velocity": [
+        -1.067768,
+        -0.013041
+       ],
+       "predictedNext": [
+        -174.7704,
+        359.7645
+       ],
+       "hsvDelta": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "planet": "command",
+      "other": "influencer",
+      "input": {
+       "from": [
+        0.0,
+        0.0
+       ],
+       "to": [
+        0.0,
+        0.0
+       ],
+       "dt": 100,
+       "hsvFrom": [
+        186.1165,
+        0.923767,
+        0.87451
+       ],
+       "hsvTo": [
+        186.1165,
+        0.923767,
+        0.87451
+       ]
+      },
+      "answer": {
+       "velocity": [
+        0.0,
+        0.0
+       ],
+       "predictedNext": [
+        0.0,
+        0.0
+       ],
+       "hsvDelta": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "planet": "rnd",
+      "other": "veil",
+      "input": {
+       "from": [
+        169.7092,
+        -46.9882
+       ],
+       "to": [
+        76.9827,
+        95.5381
+       ],
+       "dt": 100,
+       "hsvFrom": [
+        38.7234,
+        0.927632,
+        0.596078
+       ],
+       "hsvTo": [
+        38.7234,
+        0.927632,
+        0.596078
+       ]
+      },
+      "answer": {
+       "velocity": [
+        -0.927265,
+        1.425263
+       ],
+       "predictedNext": [
+        -15.7438,
+        238.0644
+       ],
+       "hsvDelta": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "planet": "market",
+      "other": "assay",
+      "input": {
+       "from": [
+        -63.1572,
+        -175.3424
+       ],
+       "to": [
+        224.9398,
+        -129.0182
+       ],
+       "dt": 100,
+       "hsvFrom": [
+        152.5,
+        0.923077,
+        0.407843
+       ],
+       "hsvTo": [
+        152.5,
+        0.923077,
+        0.407843
+       ]
+      },
+      "answer": {
+       "velocity": [
+        2.88097,
+        0.463242
+       ],
+       "predictedNext": [
+        513.0368,
+        -82.694
+       ],
+       "hsvDelta": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    ],
+    "nextTopicSeed": "CIEDE2000 and gamma-correct temporal gradients (resumable seed)",
+    "ocTailoring": "recorded planet shifted colors, 10-point productivity, gates, orbit/heartbeat frames; ledger decides",
+    "teacherPrompt": "Role: You are a Master Computer Vision & Color Science Curriculum Architect. Your job is to train smaller, lightweight AI models to read, calculate, and shift colors using pure mathematics. Task: Generate one self-contained training module on a specific mathematical color technique. Do not repeat previous topics: [\"Pixel 3D Vectors in RGB and HSV Color Spaces\", \"Euclidean Distance: Reading and Comparing Colors\", \"CIELAB Delta-E Color Difference\", \"3x3 Matrix Transformations: Uniform Color Shifting\", \"Affine Hue Rotation in HSV Space\", \"Linear Interpolation: Dynamic Color Transitions\", \"Contrast and Luminance: Algorithmic Shifting\", \"Classification and Detection from Labeled Examples\", \"Before-and-After Style Pairs and Prompt-Based Editing\"]. Required Output Format (JSON): Concept Name; Mathematical Formula; Python Verification Function; 5 Practice Problems & Answers; Next Topic Seed.",
+    "verification": {
+     "concept": "Temporal Optical Flow and HSV Tracking",
+     "checked": 5,
+     "exact": 5,
+     "rows": [
+      {
+       "planet": "assay",
+       "exact": true
+      },
+      {
+       "planet": "patternry",
+       "exact": true
+      },
+      {
+       "planet": "command",
+       "exact": true
+      },
+      {
+       "planet": "rnd",
+       "exact": true
+      },
+      {
+       "planet": "market",
+       "exact": true
+      }
+     ],
+     "rule": "script runs the Python function; unchecked lessons never feed students"
+    },
+    "hash": "b442a7bbacbb2ff5858e38eb65b61bdeb473053f57d6de6c3fbe7756de0e6899"
+   }
+  ],
+  "completedTopics": [
+   "Pixel 3D Vectors in RGB and HSV Color Spaces",
+   "Euclidean Distance: Reading and Comparing Colors",
+   "CIELAB Delta-E Color Difference",
+   "3x3 Matrix Transformations: Uniform Color Shifting",
+   "Affine Hue Rotation in HSV Space",
+   "Linear Interpolation: Dynamic Color Transitions",
+   "Contrast and Luminance: Algorithmic Shifting",
+   "Classification and Detection from Labeled Examples",
+   "Before-and-After Style Pairs and Prompt-Based Editing",
+   "Temporal Optical Flow and HSV Tracking"
+  ],
+  "log": [
+   {
+    "cycle": 1,
+    "concept": "Pixel 3D Vectors in RGB and HSV Color Spaces",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Euclidean Distance: Reading and Comparing Colors"
+   },
+   {
+    "cycle": 2,
+    "concept": "Euclidean Distance: Reading and Comparing Colors",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "CIELAB Delta-E Color Difference"
+   },
+   {
+    "cycle": 3,
+    "concept": "CIELAB Delta-E Color Difference",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "3x3 Matrix Transformations: Uniform Color Shifting"
+   },
+   {
+    "cycle": 4,
+    "concept": "3x3 Matrix Transformations: Uniform Color Shifting",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Affine Hue Rotation in HSV Space"
+   },
+   {
+    "cycle": 5,
+    "concept": "Affine Hue Rotation in HSV Space",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Linear Interpolation: Dynamic Color Transitions"
+   },
+   {
+    "cycle": 6,
+    "concept": "Linear Interpolation: Dynamic Color Transitions",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Contrast and Luminance: Algorithmic Shifting"
+   },
+   {
+    "cycle": 7,
+    "concept": "Contrast and Luminance: Algorithmic Shifting",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Classification and Detection from Labeled Examples"
+   },
+   {
+    "cycle": 8,
+    "concept": "Classification and Detection from Labeled Examples",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Before-and-After Style Pairs and Prompt-Based Editing"
+   },
+   {
+    "cycle": 9,
+    "concept": "Before-and-After Style Pairs and Prompt-Based Editing",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "Temporal Optical Flow and HSV Tracking"
+   },
+   {
+    "cycle": 10,
+    "concept": "Temporal Optical Flow and HSV Tracking",
+    "verifiedExact": "5/5",
+    "nextTopicSeed": "CIEDE2000 and gamma-correct temporal gradients (resumable seed)"
+   }
+  ],
+  "cap": 12,
+  "killed": false,
+  "resumableSeed": "CIEDE2000 and gamma-correct temporal gradients (resumable seed)",
+  "honest": "finite capped cycles, resumable; never infinite"
+ },
+ "semantic": {
+  "taughtText": {
+   "red": "stop / alert",
+   "warm colors": "energetic",
+   "amber": "caution / transition",
+   "green/blue": "normal / active",
+   "purple": "sealed in OC"
+  },
+  "ocLookup": {
+   "alert_stop": {
+    "colors": [
+     "#d90429 solid red",
+     "red/orange ring",
+     "#ef476f held"
+    ],
+    "oc": "blocked gate or band 0 or held packet",
+    "action": "HALT that lane, redirect to a recorded open holder"
+   },
+   "caution_transition": {
+    "colors": [
+     "#f2b705 amber pending",
+     "#ffd166 escalated",
+     "warning levels 3/2/1"
+    ],
+    "oc": "pending human gate, escalation, or productivity nearing red",
+    "action": "FLAG maintenance, watch next heartbeat"
+   },
+   "normal_active": {
+    "colors": [
+     "#00a651 green open",
+     "#06d6a0 receipted",
+     "#00bbf9 blue moving"
+    ],
+    "oc": "open gate, receipted work, packet moving",
+    "action": "proceed only through judgment and leases"
+   },
+   "sealed": {
+    "colors": [
+     "#3a0ca3 purple"
+    ],
+    "oc": "Dropworld sealed",
+    "action": "never enter, never route in"
+   },
+   "checker": {
+    "colors": [
+     "#ffffff white"
+    ],
+    "oc": "checker / calibration white",
+    "action": "independent check"
+   },
+   "thermal_reading": {
+    "colors": [
+     "lightness 22 to 67"
+    ],
+    "oc": "not temperature: recorded productivity intensity 0-9",
+    "action": "read as work heat only, ledger numbers decide"
+   },
+   "planet_identity": {
+    "colors": "recorded base hue per planet, O-lettering codes",
+    "oc": "who it is, never how it is doing",
+    "action": "resolve code in color index"
+   }
+  },
+  "rule": "image data paired with text; action reads ring + band + ledger, hue alone never status"
+ },
+ "student": {
+  "model": "deterministic CART student, stdlib",
+  "labeledExamples": 680,
+  "train": 510,
+  "heldOut": 170,
+  "trainAccuracy": 0.998,
+  "heldOutAccuracy": 1.0,
+  "baselineMajority": "ALERT",
+  "baselineHeldOut": 0.3294,
+  "honest": "labels from recorded OC rules with synthetic pixel noise; proves rule learning, not CNN vision or independent judgment"
+ },
+ "temporal": {
+  "frames": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200,
+   210,
+   220,
+   230,
+   240,
+   250,
+   260,
+   270,
+   280,
+   290,
+   300,
+   310,
+   320,
+   330,
+   340,
+   350,
+   360,
+   370,
+   380,
+   390,
+   400,
+   410,
+   420,
+   430,
+   440,
+   450,
+   460,
+   470,
+   480,
+   490,
+   500,
+   510,
+   520,
+   530,
+   540,
+   550,
+   560,
+   570,
+   580,
+   590,
+   600,
+   610,
+   620,
+   630,
+   640,
+   650,
+   660,
+   670,
+   680,
+   690,
+   700,
+   710,
+   720,
+   730,
+   740,
+   750,
+   760,
+   770,
+   780,
+   790,
+   800,
+   810,
+   820,
+   830,
+   840,
+   850,
+   860,
+   870,
+   880,
+   890,
+   900,
+   910,
+   920,
+   930,
+   940,
+   950,
+   960,
+   970,
+   980,
+   990,
+   1000,
+   1010,
+   1020,
+   1030,
+   1040,
+   1050,
+   1060,
+   1070,
+   1080,
+   1090,
+   1100,
+   1110,
+   1120,
+   1130,
+   1140,
+   1150,
+   1160,
+   1170,
+   1180,
+   1190,
+   1200,
+   1210,
+   1220,
+   1230,
+   1240,
+   1250,
+   1260,
+   1270,
+   1280,
+   1290,
+   1300,
+   1310,
+   1320,
+   1330,
+   1340,
+   1350,
+   1360,
+   1370,
+   1380,
+   1390,
+   1400,
+   1410,
+   1420,
+   1430,
+   1440,
+   1450,
+   1460,
+   1470,
+   1480,
+   1490,
+   1500,
+   1510,
+   1520,
+   1530,
+   1540,
+   1550,
+   1560,
+   1570,
+   1580,
+   1590,
+   1600,
+   1610,
+   1620,
+   1630,
+   1640,
+   1650,
+   1660,
+   1670,
+   1680,
+   1690,
+   1700,
+   1710,
+   1720,
+   1730,
+   1740,
+   1750,
+   1760,
+   1770,
+   1780,
+   1790,
+   1800,
+   1810,
+   1820,
+   1830,
+   1840,
+   1850,
+   1860,
+   1870,
+   1880,
+   1890,
+   1900,
+   1910,
+   1920,
+   1930,
+   1940,
+   1950,
+   1960,
+   1970,
+   1980,
+   1990,
+   2000
+  ],
+  "heartbeatTicksIncluded": [
+   0,
+   100,
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "tracked": 3400,
+  "of": 3400,
+  "meanPredictionErrorUnits": 1.6185,
+  "flowsSample": [
+   {
+    "tick": 100,
+    "planet": "command",
+    "from": [
+     0.0,
+     0.0
+    ],
+    "to": [
+     0.0,
+     0.0
+    ],
+    "velocityPerTick": [
+     0.0,
+     0.0
+    ],
+    "hsv": [
+     186.12,
+     0.9238,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 100,
+    "planet": "assay",
+    "from": [
+     187.6,
+     278.5
+    ],
+    "to": [
+     175.39,
+     280.9
+    ],
+    "velocityPerTick": [
+     -1.220567,
+     0.239582
+    ],
+    "hsv": [
+     50.9,
+     0.5967,
+     0.9529
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 100,
+    "planet": "proving",
+    "from": [
+     -495.25,
+     -166.03
+    ],
+    "to": [
+     -488.8,
+     -171.71
+    ],
+    "velocityPerTick": [
+     0.644812,
+     -0.568309
+    ],
+    "hsv": [
+     23.54,
+     0.8117,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 1000,
+    "planet": "command",
+    "from": [
+     0.0,
+     0.0
+    ],
+    "to": [
+     0.0,
+     0.0
+    ],
+    "velocityPerTick": [
+     0.0,
+     0.0
+    ],
+    "hsv": [
+     186.12,
+     0.9238,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 1000,
+    "planet": "assay",
+    "from": [
+     -525.23,
+     -68.98
+    ],
+    "to": [
+     -522.07,
+     -75.9
+    ],
+    "velocityPerTick": [
+     0.316115,
+     -0.691253
+    ],
+    "hsv": [
+     50.9,
+     0.5967,
+     0.9529
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 1000,
+    "planet": "proving",
+    "from": [
+     442.04,
+     -206.52
+    ],
+    "to": [
+     449.83,
+     -201.37
+    ],
+    "velocityPerTick": [
+     0.778745,
+     0.515073
+    ],
+    "hsv": [
+     23.54,
+     0.8117,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 2000,
+    "planet": "command",
+    "from": [
+     0.0,
+     0.0
+    ],
+    "to": [
+     0.0,
+     0.0
+    ],
+    "velocityPerTick": [
+     0.0,
+     0.0
+    ],
+    "hsv": [
+     186.12,
+     0.9238,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 2000,
+    "planet": "assay",
+    "from": [
+     472.02,
+     -144.26
+    ],
+    "to": [
+     478.18,
+     -137.99
+    ],
+    "velocityPerTick": [
+     0.615838,
+     0.627164
+    ],
+    "hsv": [
+     50.9,
+     0.5967,
+     0.9529
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   },
+   {
+    "tick": 2000,
+    "planet": "proving",
+    "from": [
+     100.97,
+     314.13
+    ],
+    "to": [
+     88.96,
+     315.23
+    ],
+    "velocityPerTick": [
+     -1.201539,
+     0.109688
+    ],
+    "hsv": [
+     23.54,
+     0.8117,
+     0.8745
+    ],
+    "hsvDelta": [
+     0,
+     0,
+     0
+    ],
+    "note": "recorded state unchanged across frames"
+   }
+  ],
+  "smoothGradientMathTest": {
+   "from": "rnd recorded shifted",
+   "to": "solid red #d90429",
+   "frames": 21,
+   "maxStepRgb": 6.7082,
+   "flicker": "none: monotonic lerp, bounded step",
+   "label": "math test, not a recorded fall"
+  },
+  "honest": "real orbit math frames, recorded colors unchanged; deterministic tracking, no 3D CNN/ViT"
+ },
+ "promptEditProof": {
+  "status": "OK",
+  "template": "shift the lighting in this room from cool fluorescent to warm sunset tones",
+  "matrix": [
+   [
+    1.08,
+    0.04,
+    0
+   ],
+   [
+    0.02,
+    1.0,
+    0.02
+   ],
+   [
+    0,
+    0.04,
+    0.82
+   ]
+  ],
+  "result": {
+   "rgb": [
+    255,
+    228,
+    89
+   ]
+  }
+ },
+ "jsonl": {
+  "file": "factory/color_math_lessons.jsonl",
+  "lines": 50
+ },
+ "ragProof": [
+  {
+   "concept": "CIELAB Delta-E Color Difference",
+   "formula": "sRGB->linear->XYZ(D65)->Lab; DeltaE=sqrt((L1-L2)^2+(a1-a2)^2+(b1-b2)^2)",
+   "hash": "8fcf3dc0909170f0ac7b5a969e98b5f3a07108094fc827217f2f614ee557893c"
+  },
+  {
+   "concept": "Euclidean Distance: Reading and Comparing Colors",
+   "formula": "d(A,B)=sqrt((R1-R2)^2+(G1-G2)^2+(B1-B2)^2)",
+   "hash": "5fc07ee7f5d0eb80104d25ae3a4c77a8f51a3b3f3fe4c98969f335a96e65f6ec"
+  }
+ ],
+ "killSwitchProof": {
+  "modules": [],
+  "completedTopics": [],
+  "log": [
+   {
+    "stopped": "kill switch",
+    "atCycle": 1
+   }
+  ],
+  "cap": 12,
+  "killed": true,
+  "resumableSeed": "Pixel 3D Vectors in RGB and HSV Color Spaces",
+  "honest": "finite capped cycles, resumable; never infinite"
+ },
+ "sizes": {
+  "hqBytes": 3579,
+  "nativeOwnPlanetBytes": 2287,
+  "localCardBytes": 384,
+  "droneTableBytes": 963,
+  "droneReaderBytes": 1095,
+  "mathCardBytes": 485,
+  "rule": "natives learn modules own-planet; drones fixed lookup/rules only, no brain or learning"
+ },
+ "contradictionCheck": {
+  "parts": [
+   "1 Master Color Science Curriculum Architect teacher",
+   "2 reading color: RGB/HSV vectors, labels, semantic meaning",
+   "3 3x3 matrix transformations and hue rotation",
+   "4 Euclidean distance and CIELAB Delta-E",
+   "5 lerp dynamic transitions, Color(t)=A+t(B-A)",
+   "6 contrast, luminance and algorithmic shifting",
+   "7 before-after style pairs and prompt-based editing",
+   "8 temporal frames, optical flow, tracking, no flicker",
+   "9 finite automation: generate, verify code, JSONL/RAG, advance seed",
+   "10 student held-out proof, natives and drones, ledger gates"
+  ],
+  "pairsChecked": 90,
+  "contradictions": 0,
+  "conflictsNamed": [
+   {
+    "line": "loop indefinitely / on and on vs OC finite cycles",
+    "resolution": "finite capped cycles (cap 12), kill switch, resumable Next Topic Seed and completed-topic log. The loop can always resume; it never runs infinite."
+   },
+   {
+    "line": "CNN / Vision-Language Model classification vs OC present tools",
+    "resolution": "PARTIAL plain: no CNN or VLM present or downloaded. Labeled recorded examples train a deterministic CART student and nearest-centroid detector; no fake neural."
+   },
+   {
+    "line": "GAN/diffusion style transfer vs OC present tools",
+    "resolution": "PARTIAL plain: exact before-and-after pairs and fitted 3x3 matrices do the shifting; generative neural style transfer specified, not present."
+   },
+   {
+    "line": "3D CNN / Vision Transformer temporal models vs OC",
+    "resolution": "PARTIAL plain: deterministic temporal tracking and optical flow over real orbit/heartbeat frames; no 3D CNN or ViT claimed."
+   },
+   {
+    "line": "thousands of tagged images vs recorded OC truth",
+    "resolution": "every labeled example derives from recorded planet colors, bands, gates and lighting; generated variants labelled synthetic, never sales or rights."
+   },
+   {
+    "line": "prompt-based editing vs small text students",
+    "resolution": "Ace templates map natural-language edit phrases to verified matrices; deterministic code executes, the model never free-hands pixels."
+   },
+   {
+    "line": "warm colors feel energetic vs recorded productivity",
+    "resolution": "semantic text is taught, then OC action reads gate ring plus 10-point band; motion or warmth alone is never production."
+   },
+   {
+    "line": "fine-tune weights vs quantized student",
+    "resolution": "lessons feed JSONL and RAG now; weight fine-tuning remains the teacher_student specified-not-run pipeline."
+   },
+   {
+    "line": "teacher generates verification code vs unchecked AI code",
+    "resolution": "verification functions are pure stdlib math, run in a restricted namespace, every practice answer checked exact before feeding students."
+   },
+   {
+    "line": "new curriculum vs interface",
+    "resolution": "internal for them; same interface, index.html unchanged."
+   }
+  ],
+  "oneRuleSystem": "vision calibration first, productivity second; judgment/human gates; finite cycles; ledger decides"
+ },
+ "partials": [
+  "CNN/VLM not present",
+  "GAN/diffusion style transfer not present",
+  "3D CNN/ViT not present",
+  "weight fine-tuning specified not run"
+ ],
+ "speak": "Color is numbers. Vectors, matrices, Delta E, lerp, tracking. Every lesson verified by code before students eat it.",
+ "limits": "local only, not pushed, phone untested; finite cycles; deterministic math, no fake neural; human gates pending, 0 sales; interface unchanged"
+}

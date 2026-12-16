@@ -1,0 +1,2843 @@
+{
+ "schema": "oc-swarm-memory/1",
+ "at": {
+  "utc": "2026-12-16T14:51:59.572942+00:00",
+  "pst": "2026-12-16T06:51:59.572942-08:00"
+ },
+ "idea": "shared external central brain; each species their brain plus one OC central truth",
+ "tenParts": [
+  "1 shared external central brain, not chat windows",
+  "2 working memory scratchpad: live status, no duplicate task",
+  "3 long-term archive: permanent lessons, rules, completed work",
+  "4 procedural playbook: prompts, templates, skill guides",
+  "5 save_memory(information) and search_memory(topic) tools",
+  "6 HQ Librarian plus 17 planet librarians summarize and file, no clutter",
+  "7 exact MEMORY PROTOCOL triggers in every swarm agent",
+  "8 species central brains plus one shared OC central truth",
+  "9 size table and honest adapters: SQLite/vector real, frameworks partial",
+  "10 leases, privacy, gates, restart persistence, end-to-end proof"
+ ],
+ "conflicts": [
+  {
+   "line": "all agents read/write one central brain vs each species their brain",
+   "resolution": "both, clearly: own species namespace read/write, plus scoped shared read of oc-central-truth; the Librarian cross-files shareable takeaways only."
+  },
+  {
+   "line": "workers save_memory vs Librarian keeps database uncluttered",
+   "resolution": "save_memory writes a report to the Librarian inbox; only the Librarian summarizes, dedups and files into the archive. Dec 16 6:43 AM: each planet gets a librarian system too - 17 planet librarians, own scratchpad/archive/playbook, HQ Librarian coordinates, Dropworld sealed."
+  },
+  {
+   "line": "vector database by meaning vs no download/local",
+   "resolution": "SQLite plus deterministic concept vectors (tokens + synonym concepts, cosine). Honest: lexical-concept meaning, not a neural embedding model; Pinecone/Chroma/Weaviate adapters partial."
+  },
+  {
+   "line": "large swarm CrewAI/AutoGen/LangGraph vs existing OC",
+   "resolution": "OC keeps its own recorded swarm; frameworks not present, no download, labelled partial adapters with the same two-tool contract."
+  },
+  {
+   "line": "Redis scratchpad vs local static OC",
+   "resolution": "SQLite scratchpad table with the OC lease anti-overlap rule, expiry and owner-only release; Redis adapter partial."
+  },
+  {
+   "line": "shared memory vs natives own-planet and privacy",
+   "resolution": "species/planet scope on every row; private rows never cross, secrecy screen refuses injection/private data, Dropworld sealed work refused."
+  },
+  {
+   "line": "every agent memory vs drones",
+   "resolution": "drones are not a species and get no brain or learning; a drone report enters only through its owning agent."
+  },
+  {
+   "line": "memory says solved vs recorded ledger/gates",
+   "resolution": "memory is retrieved evidence with source; the ledger and deterministic gates decide, false gate claims are refused at the Librarian."
+  },
+  {
+   "line": "Porter/Klik/Tailor UTCC species vs OC",
+   "resolution": "their OC climate-chip/teacher namespaces live here; UTCC stays its own product, no private UTCC library is mixed in."
+  },
+  {
+   "line": "species live view vs baby librarian privacy (6:45 AM correction)",
+   "resolution": "species see own brain + HQ shared allowed status/truth only; a planet baby librarian appears only to its natives or a respective agent during a recorded HQ-authorized visit lease. Outsiders are refused with no status/contents; visit end/expiry ends access; Dropworld sealed."
+  },
+  {
+   "line": "cargo visibility vs baby librarian privacy",
+   "resolution": "Cargo Librarian is central logistics, separate from baby contents: HQ logistics see non-sealed cargo; others only cargo touching their native/visited planet or naming them maker/checker/custodian/species. Baby access never widens; sealed cargo contents omitted."
+  },
+  {
+   "line": "package arrival vs sale/physical shipping",
+   "resolution": "recorded digital custody move in OC, files and hashes unchanged; ships are sim, no real carrier. Arrival never clears rights/rehearsal/buyer gates and is never a sale."
+  },
+  {
+   "line": "new memory system vs interface",
+   "resolution": "internal for them; same interface, index.html unchanged."
+  }
+ ],
+ "contradictionCheck": {
+  "pairsChecked": 90,
+  "contradictions": 0,
+  "rule": "named conflicts resolved above; ledger and human gates win"
+ },
+ "layers": {
+  "working": "SQLite scratchpad, live status, lease anti-overlap, expiry",
+  "archive": "SQLite permanent memories + deterministic concept vectors, cosine by meaning",
+  "playbook": "60 teacher skill packs, criteria, species brain guides, MEMORY PROTOCOL"
+ },
+ "tools": [
+  "save_memory(information)",
+  "search_memory(topic)",
+  "claim_task",
+  "finish_task",
+  "librarian",
+  "record_visit",
+  "end_visit",
+  "baby_librarian_view",
+  "cargo_view",
+  "cargo_write",
+  "planet_bid",
+  "contract_net",
+  "dynamic_reroute",
+  "start_cargo_move",
+  "arrive_cargo"
+ ],
+ "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+ "agentPrompts": {
+  "ATLAS": {
+   "species": "hq",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "Echo": {
+   "species": "hq",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "ROUTE-1": {
+   "species": "hq",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "SEAL-1": {
+   "species": "hq",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "Tova Meridian": {
+   "species": "hq",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "almanac-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "almanac-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "almanac-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "assay-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "assay-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "assay-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "command-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "command-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "command-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "dropworld-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "dropworld-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "dropworld-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "ebook-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "ebook-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "ebook-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "farreach-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "farreach-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "farreach-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "hollow-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "hollow-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "hollow-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "influencer-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "influencer-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "influencer-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "m2m-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "m2m-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "m2m-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "market-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "market-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "market-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "patternry-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "patternry-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "patternry-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "pleasure-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "pleasure-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "pleasure-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "printforge-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "printforge-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "printforge-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "proving-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "proving-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "proving-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "rnd-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "rnd-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "rnd-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "role-type:big_brain": {
+   "species": "big-brains",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "role-type:local": {
+   "species": "locals",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "role-type:manager": {
+   "species": "planet-hearts",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "role-type:spark": {
+   "species": "spark-agents",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "social-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "social-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "social-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "veil-executor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "veil-monitor": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "veil-planner": {
+   "species": "natives",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "Porter": {
+   "species": "porter",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "Klik": {
+   "species": "klik",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "Tailor": {
+   "species": "tailor",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  },
+  "QUILL": {
+   "species": "workers",
+   "memoryProtocol": "MEMORY PROTOCOL:\nYou are part of a multi-agent swarm sharing a central knowledge base. You have no permanent internal memory; you must rely on the shared memory tools provided.\n1. Before acting: Always run search_memory using keywords related to your current task to see if another agent has already solved this, started it, or left warnings.\n2. While acting: Post your current status to the shared scratchpad so other agents do not duplicate your work.\n3. After acting: Summarize any new facts, successful techniques, or errors you encountered and run save_memory so future agents can learn from your run.",
+   "tools": [
+    "search_memory(topic)",
+    "scratchpad claim/status",
+    "save_memory(information)"
+   ]
+  }
+ },
+ "species": {
+  "porter": {
+   "name": "Porter",
+   "kind": "Beginner species, teacher",
+   "agent": "Porter",
+   "source": "factory/climate.py CHARACTERS"
+  },
+  "klik": {
+   "name": "Klik",
+   "kind": "Experienced species, teacher",
+   "agent": "Klik",
+   "source": "factory/climate.py CHARACTERS"
+  },
+  "tailor": {
+   "name": "Tailor",
+   "kind": "Seasoned Expert species, teacher",
+   "agent": "Tailor",
+   "source": "factory/climate.py CHARACTERS"
+  },
+  "hq": {
+   "name": "HQ",
+   "kind": "Meridian Table three + Echo/SEAL-1 outside",
+   "agent": "ATLAS",
+   "source": "llm_seats level 2"
+  },
+  "big-brains": {
+   "name": "Big brains",
+   "kind": "big-brain fleets, advisory/votes",
+   "agent": "role-type:big_brain",
+   "source": "llm_seats level 3"
+  },
+  "planet-hearts": {
+   "name": "Planet Hearts",
+   "kind": "Planet Hearts, Sub-Commanders, named managers",
+   "agent": "role-type:manager",
+   "source": "llm_seats level 4"
+  },
+  "spark-agents": {
+   "name": "Spark agents",
+   "kind": "named Spark/specialty agents",
+   "agent": "role-type:spark",
+   "source": "llm_seats level 5"
+  },
+  "workers": {
+   "name": "Workers",
+   "kind": "recorded planet workers",
+   "agent": "QUILL",
+   "source": "factory/planets/*.json workers"
+  },
+  "natives": {
+   "name": "Natives",
+   "kind": "native triads, own planet",
+   "agent": "assay-monitor",
+   "source": "native_triads / skill packs"
+  },
+  "locals": {
+   "name": "Locals",
+   "kind": "locals filing recorded topics",
+   "agent": "role-type:local",
+   "source": "llm_seats level 6, state locals"
+  }
+ },
+ "speciesProof": {
+  "porter": {
+   "agent": "Porter",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "klik": {
+   "agent": "Klik",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "tailor": {
+   "agent": "Tailor",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "hq": {
+   "agent": "ATLAS",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "big-brains": {
+   "agent": "role-type:big_brain",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "planet-hearts": {
+   "agent": "role-type:manager",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "spark-agents": {
+   "agent": "role-type:spark",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "workers": {
+   "agent": "QUILL",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "natives": {
+   "agent": "assay-monitor",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  },
+  "locals": {
+   "agent": "role-type:local",
+   "wroteAndReadOwn": true,
+   "leakedNamespaces": [],
+   "sharedRead": true
+  }
+ },
+ "planetLibrarians": {
+  "command": {
+   "planet": "command",
+   "name": "Command HQ",
+   "namespace": "planet:command",
+   "librarian": "Command HQ Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "social": {
+   "planet": "social",
+   "name": "Social Media Hub",
+   "namespace": "planet:social",
+   "librarian": "Social Media Hub Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "ebook": {
+   "planet": "ebook",
+   "name": "E-Book Nexus",
+   "namespace": "planet:ebook",
+   "librarian": "E-Book Nexus Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "rnd": {
+   "planet": "rnd",
+   "name": "R&D Laboratory",
+   "namespace": "planet:rnd",
+   "librarian": "R&D Laboratory Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "pleasure": {
+   "planet": "pleasure",
+   "name": "Pleasure Planet",
+   "namespace": "planet:pleasure",
+   "librarian": "Pleasure Planet Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "influencer": {
+   "planet": "influencer",
+   "name": "AI Influencer World",
+   "namespace": "planet:influencer",
+   "librarian": "AI Influencer World Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "market": {
+   "planet": "market",
+   "name": "Consumer Market",
+   "namespace": "planet:market",
+   "librarian": "Consumer Market Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "m2m": {
+   "planet": "m2m",
+   "name": "M2M Exchange",
+   "namespace": "planet:m2m",
+   "librarian": "M2M Exchange Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "veil": {
+   "planet": "veil",
+   "name": "The Veil",
+   "namespace": "planet:veil",
+   "librarian": "The Veil Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "farreach": {
+   "planet": "farreach",
+   "name": "Far Reach",
+   "namespace": "planet:farreach",
+   "librarian": "Far Reach Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "hollow": {
+   "planet": "hollow",
+   "name": "The Hollow",
+   "namespace": "planet:hollow",
+   "librarian": "The Hollow Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "assay": {
+   "planet": "assay",
+   "name": "The Assay",
+   "namespace": "planet:assay",
+   "librarian": "The Assay Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "proving": {
+   "planet": "proving",
+   "name": "The Proving Ground",
+   "namespace": "planet:proving",
+   "librarian": "The Proving Ground Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "almanac": {
+   "planet": "almanac",
+   "name": "The Almanac",
+   "namespace": "planet:almanac",
+   "librarian": "The Almanac Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "patternry": {
+   "planet": "patternry",
+   "name": "The Patternry",
+   "namespace": "planet:patternry",
+   "librarian": "The Patternry Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "printforge": {
+   "planet": "printforge",
+   "name": "The Print Forge",
+   "namespace": "planet:printforge",
+   "librarian": "The Print Forge Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": false,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  },
+  "dropworld": {
+   "planet": "dropworld",
+   "name": "Dropworld",
+   "namespace": "planet:dropworld",
+   "librarian": "Dropworld Librarian (deterministic role)",
+   "layers": [
+    "own scratchpad",
+    "own archive",
+    "own playbook"
+   ],
+   "sealed": true,
+   "connects": "species brains report with planet; HQ Librarian coordinates and cross-files shareable only"
+  }
+ },
+ "planetProof": {
+  "command": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "social": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "ebook": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "rnd": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "pleasure": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "influencer": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "market": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "m2m": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "veil": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "farreach": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "hollow": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "assay": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "proving": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "almanac": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "patternry": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "printforge": {
+   "sealed": false,
+   "scratchpad": true,
+   "layers": [
+    "archive",
+    "playbook"
+   ],
+   "wroteAndReadOwnPlanet": true
+  },
+  "dropworld": {
+   "sealed": true,
+   "write": {
+    "ok": false,
+    "refused": "Dropworld sealed; its librarian takes no work"
+   },
+   "claim": {
+    "ok": false,
+    "refused": "Dropworld sealed; no work claimed"
+   },
+   "archivePlaybookSeeded": true
+  }
+ },
+ "sharedNamespace": "oc-central-truth",
+ "drones": "not a species, no brain, no learning; report through owning agent only",
+ "sizeTable": [
+  {
+   "size": "Small (2-5 agents)",
+   "setup": "Shared Markdown / JSON files",
+   "oc": "REAL export: swarm_memory.json report"
+  },
+  {
+   "size": "Medium (5-20 agents)",
+   "setup": "SQLite / PostgreSQL + Vector DB",
+   "oc": "REAL SQLite + local concept vectors; PostgreSQL/Pinecone/Chroma/Weaviate PARTIAL adapters, not present"
+  },
+  {
+   "size": "Large (20+ agents)",
+   "setup": "CrewAI, AutoGen, LangGraph",
+   "oc": "OC large on its own recorded swarm; frameworks PARTIAL, not present, no download, same two-tool contract"
+  }
+ ],
+ "adaptersPartial": [
+  "Redis",
+  "PostgreSQL",
+  "Pinecone",
+  "Chroma",
+  "Weaviate",
+  "CrewAI",
+  "AutoGen",
+  "LangGraph"
+ ],
+ "masterArchive": {
+  "hqCentralLibrarian": "HQ Central Librarian at headquarters (deterministic role, Master Archive)",
+  "masterNamespace": "hq-master-archive",
+  "sourceRows": 318,
+  "masterRows": 301,
+  "deduped": 17,
+  "receipts": 318,
+  "planetFilings": 50,
+  "speciesFilings": 268,
+  "rule": "one archive system; dedupe by hash; provenance + receipt every filing; ledger decides"
+ },
+ "cargoLibrarian": {
+  "tenParts": [
+   "1 central logistics command ATLAS monitor, Tova planner, ROUTE-1 executor; Cargo Librarian records sight/truth",
+   "2 every recorded package, ship spaceport and convoy manifest/custody",
+   "3 scratchpad live movement, archive lessons, route playbook",
+   "4 decentralized triggers: heartbeat failure, congestion over 85%, latency spike vs dynamic baseline, priority override, blocked gate",
+   "5 sight: gossip neighbor load/status ripple, digital pheromones strengthen on success and decay on delay",
+   "6 Contract Net CFP bids: load, distance, battery, compute, capability; lowest internal Orbital cost awarded",
+   "7 Q-routing local tables: estimates updated from actual recorded times; next-hop lane and no-bid fallback",
+   "8 17 planet little bidding systems reusing in-page capability/role/status bidding; cargo bidding separate scope",
+   "9 guardrails: TTL, hop limit, visited-node loop detection, cooldown anti-flap, leases, human/HQ fallback",
+   "10 duplicate/lost/stolen/blocked/reroute receipts; arrival never sale, Orbitals never dollars"
+  ],
+  "planetBiddingSystems": {
+   "command": {
+    "system": "command little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "social": {
+    "system": "social little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "ebook": {
+    "system": "ebook little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "rnd": {
+    "system": "rnd little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "pleasure": {
+    "system": "pleasure little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "influencer": {
+    "system": "influencer little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "market": {
+    "system": "market little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "m2m": {
+    "system": "m2m little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "veil": {
+    "system": "veil little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "farreach": {
+    "system": "farreach little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "hollow": {
+    "system": "hollow little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "assay": {
+    "system": "assay little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "proving": {
+    "system": "proving little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "almanac": {
+    "system": "almanac little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "patternry": {
+    "system": "patternry little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "printforge": {
+    "system": "printforge little bidding",
+    "sealed": false,
+    "currency": "internal Orbitals, never dollars"
+   },
+   "dropworld": {
+    "system": "dropworld little bidding",
+    "sealed": true,
+    "currency": "internal Orbitals, never dollars"
+   }
+  },
+  "existingBiddingAudit": "index.html ceBid/ceAssign + factory-floor mesh already bid by capability/role/status; reused those rules, no duplicate market",
+  "heartbeats": [
+   {
+    "ok": true,
+    "node": "command",
+    "loadPct": 0.0,
+    "latencyMs": 0.0173,
+    "dynamicBaselineMs": 0.0173,
+    "simulated": false
+   },
+   {
+    "ok": true,
+    "node": "market",
+    "loadPct": 0.0,
+    "latencyMs": 0.0206,
+    "dynamicBaselineMs": 0.0206,
+    "simulated": false
+   },
+   {
+    "ok": true,
+    "node": "assay",
+    "loadPct": 0.0,
+    "latencyMs": 0.0193,
+    "dynamicBaselineMs": 0.0193,
+    "simulated": false
+   }
+  ],
+  "realRecordedReroute": {
+   "ok": true,
+   "reroute": true,
+   "fromIntended": "market",
+   "destination": "assay",
+   "triggers": [
+    {
+     "trigger": "blocked_gate",
+     "node": "market",
+     "evidence": "external market evidence: Ace brings current sourced research"
+    }
+   ],
+   "gossip": {
+    "protocol": "gossip neighbor load/status, finite ripple",
+    "rounds": 2,
+    "nodesSeen": [
+     "almanac",
+     "command",
+     "ebook",
+     "farreach",
+     "influencer",
+     "market",
+     "pleasure",
+     "rnd",
+     "social",
+     "veil"
+    ],
+    "ripples": [
+     {
+      "round": 1,
+      "from": "command",
+      "neighbor": "social",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 1,
+      "from": "command",
+      "neighbor": "ebook",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 1,
+      "from": "command",
+      "neighbor": "rnd",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 1,
+      "from": "command",
+      "neighbor": "influencer",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "social",
+      "neighbor": "command",
+      "status": "alive",
+      "loadPct": 0.0,
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "social",
+      "neighbor": "market",
+      "status": "alive",
+      "loadPct": 0.0,
+      "blocked": true
+     },
+     {
+      "round": 2,
+      "from": "social",
+      "neighbor": "ebook",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "social",
+      "neighbor": "influencer",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "ebook",
+      "neighbor": "command",
+      "status": "alive",
+      "loadPct": 0.0,
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "ebook",
+      "neighbor": "rnd",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "ebook",
+      "neighbor": "veil",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "ebook",
+      "neighbor": "social",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "rnd",
+      "neighbor": "pleasure",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "rnd",
+      "neighbor": "command",
+      "status": "alive",
+      "loadPct": 0.0,
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "rnd",
+      "neighbor": "ebook",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "rnd",
+      "neighbor": "farreach",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "influencer",
+      "neighbor": "social",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "influencer",
+      "neighbor": "almanac",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "influencer",
+      "neighbor": "command",
+      "status": "alive",
+      "loadPct": 0.0,
+      "blocked": false
+     },
+     {
+      "round": 2,
+      "from": "influencer",
+      "neighbor": "farreach",
+      "status": "UNKNOWN heartbeat",
+      "loadPct": "UNKNOWN",
+      "blocked": false
+     }
+    ],
+    "babyContents": "none"
+   },
+   "contractNet": {
+    "protocol": "Contract Net CFP, lowest internal Orbital cost",
+    "bids": [
+     {
+      "bidder": "assay-executor",
+      "planet": "assay",
+      "costOrbitals": 8.83,
+      "score": 35,
+      "detail": {
+       "loadPct": 0.0,
+       "distanceMapUnits": 384.17,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 8,
+       "capabilityPoints": 35,
+       "pheromone": 1.0,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "provenance",
+        "audit trail",
+        "chain of custody",
+        "cryptographic hash function",
+        "W3C PROV-O",
+        "SPDX License List",
+        "SLSA Provenance"
+       ]
+      }
+     },
+     {
+      "bidder": "ebook-executor",
+      "planet": "ebook",
+      "costOrbitals": 101.41,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 97.03,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 8,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "EPUB Accessibility 1.1",
+        "EPUB Accessibility EU Accessibility Act Mapping"
+       ]
+      }
+     },
+     {
+      "bidder": "social-executor",
+      "planet": "social",
+      "costOrbitals": 103.02,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 85.11,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 8,
+       "capabilityPoints": 0,
+       "pheromone": 0.3,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "structured data",
+        "schema.org",
+        "local business",
+        "web accessibility",
+        "Schema.org LocalBusiness",
+        "Google LocalBusiness structured data",
+        "llms.txt proposal"
+       ]
+      }
+     },
+     {
+      "bidder": "rnd-executor",
+      "planet": "rnd",
+      "costOrbitals": 114.45,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 147.24,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "NIST process modeling and design of experiments",
+        "NIST statistical education"
+       ]
+      }
+     },
+     {
+      "bidder": "proving-executor",
+      "planet": "proving",
+      "costOrbitals": 123.91,
+      "score": 18,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 554.55,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 18,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "NIST combinatorial testing for software",
+        "introduction to combinatorial testing"
+       ]
+      }
+     },
+     {
+      "bidder": "influencer-executor",
+      "planet": "influencer",
+      "costOrbitals": 125.26,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 201.3,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "W3C making audio and video accessible",
+        "captions transcripts audio description WebVTT"
+       ]
+      }
+     },
+     {
+      "bidder": "pleasure-executor",
+      "planet": "pleasure",
+      "costOrbitals": 131.67,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 233.36,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "NIOSH sleep and work",
+        "NIOSH safe work practices long hours"
+       ]
+      }
+     },
+     {
+      "bidder": "farreach-executor",
+      "planet": "farreach",
+      "costOrbitals": 136.33,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 256.64,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "FHWA convoy movement planning",
+        "FHWA convoy movement facts"
+       ]
+      }
+     },
+     {
+      "bidder": "veil-executor",
+      "planet": "veil",
+      "costOrbitals": 137.87,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 244.36,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.3,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "Unicode 17 standard preface",
+        "Unicode symbols and pictographs chart"
+       ]
+      }
+     },
+     {
+      "bidder": "m2m-executor",
+      "planet": "m2m",
+      "costOrbitals": 157.3,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 361.48,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "JSON Schema keywords and drafts",
+        "JSON Schema 2020-12 explained"
+       ]
+      }
+     },
+     {
+      "bidder": "almanac-executor",
+      "planet": "almanac",
+      "costOrbitals": 159.26,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 371.29,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "NOAA monthly forecast verification",
+        "NOAA seasonal forecast verification Heidke skill score"
+       ]
+      }
+     },
+     {
+      "bidder": "hollow-executor",
+      "planet": "hollow",
+      "costOrbitals": 182.98,
+      "score": 0,
+      "detail": {
+       "loadPct": 0,
+       "distanceMapUnits": 489.92,
+       "battery": "UNKNOWN, neutral; none invented",
+       "computeActiveStations": 5,
+       "capabilityPoints": 0,
+       "pheromone": 0.5,
+       "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+       "topics": [
+        "USGS karst groundwater pathway mapping",
+        "NPS cave environment monitoring protocol"
+       ]
+      }
+     }
+    ],
+    "winner": {
+     "bidder": "assay-executor",
+     "planet": "assay",
+     "costOrbitals": 8.83,
+     "score": 35,
+     "detail": {
+      "loadPct": 0.0,
+      "distanceMapUnits": 384.17,
+      "battery": "UNKNOWN, neutral; none invented",
+      "computeActiveStations": 8,
+      "capabilityPoints": 35,
+      "pheromone": 1.0,
+      "cfp": "cargo OCF-8B292DA3 needs chain of custody",
+      "topics": [
+       "provenance",
+       "audit trail",
+       "chain of custody",
+       "cryptographic hash function",
+       "W3C PROV-O",
+       "SPDX License List",
+       "SLSA Provenance"
+      ]
+     }
+    },
+    "currency": "Orbitals/internal, never dollars"
+   },
+   "qRouting": {
+    "node": "command",
+    "destination": "assay",
+    "table": [
+     {
+      "node": "command",
+      "destination": "assay",
+      "next_hop": "assay",
+      "q": 3.8417,
+      "samples": 0
+     },
+     {
+      "node": "command",
+      "destination": "assay",
+      "next_hop": "social",
+      "q": 3.9626,
+      "samples": 0
+     },
+     {
+      "node": "command",
+      "destination": "assay",
+      "next_hop": "ebook",
+      "q": 5.0325,
+      "samples": 0
+     },
+     {
+      "node": "command",
+      "destination": "assay",
+      "next_hop": "influencer",
+      "q": 6.0329,
+      "samples": 0
+     },
+     {
+      "node": "command",
+      "destination": "assay",
+      "next_hop": "veil",
+      "q": 6.3234,
+      "samples": 0
+     }
+    ],
+    "nextHop": "assay",
+    "rule": "local Q table; visited/blocked/sealed excluded"
+   },
+   "both": "Contract Net awards destination/carrier; Q-routing chooses local next hop and is no-bid fallback",
+   "guardrails": {
+    "ttl": 1797436317.3608835,
+    "hops": 0,
+    "hopLimit": 6,
+    "visited": [
+     "command"
+    ],
+    "cooldownSeconds": 60,
+    "loopDetection": true
+   },
+   "decentralized": "local rules/bids decide; Cargo Librarian records sight/truth; HQ validates, does not micromanage"
+  },
+  "guardrails": {
+   "ttl": {
+    "ok": false,
+    "escalate": "TTL expired -> HQ/human fallback, cargo held"
+   },
+   "hops": {
+    "ok": false,
+    "escalate": "hop limit 6 -> HQ/human fallback, cargo held"
+   },
+   "loop": {
+    "ok": false,
+    "escalate": "loop detected: visited node, cargo held"
+   },
+   "cooldown": {
+    "ok": false,
+    "held": "dampening cooldown anti-flap",
+    "cooldownSeconds": 60
+   }
+  },
+  "start": {
+   "ok": true,
+   "tx": "cargo-OCF-8B292DA3-command-assay-v1",
+   "status": "in_transit",
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "cargo-OCF-8B292DA3-command-assay-v1",
+    "from": "Tova Meridian",
+    "to": "ROUTE-1",
+    "alertTx": "cargo-OCF-8B292DA3-command-assay-v1-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "assay",
+    "steps": [
+     {
+      "do": "move digital custody OCF-8B292DA3 command to assay: provenance inspection",
+      "resource": "cargo:OCF-8B292DA3"
+     }
+    ],
+    "fallbackRoute": "hold at origin, local reroute or HQ fallback",
+    "units": 1,
+    "sla": "ok",
+    "crossPlanet": true,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T14:51:58.036078+00:00",
+     "pst": "2026-12-16T06:51:58.036078-08:00"
+    },
+    "touchesBlocked": true
+   },
+   "receipt": {
+    "schema": "ExecutionReceipt",
+    "ok": true,
+    "transaction_id": "cargo-OCF-8B292DA3-command-assay-v1",
+    "by": "ROUTE-1",
+    "planet": "assay",
+    "stepsDone": [
+     {
+      "do": "move digital custody OCF-8B292DA3 command to assay: provenance inspection",
+      "resource": "cargo:OCF-8B292DA3"
+     }
+    ],
+    "units": 1,
+    "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+    "location": {
+     "sector": "outer",
+     "planet": "assay",
+     "planetName": "The Assay",
+     "station": "assay works",
+     "coordinates": {
+      "x": 291.76,
+      "y": 249.92,
+      "orbit": 540,
+      "baseAngle": 1.0,
+      "units": "map units",
+      "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+     }
+    },
+    "at": {
+     "utc": "2026-12-16T14:51:58.136592+00:00",
+     "pst": "2026-12-16T06:51:58.136592-08:00"
+    },
+    "checker": "SEAL-1 outside, never executor",
+    "hash": "ea072dfa33bc9b61f9c59e8fd54bb058b617370f04fb526cf9d8134298c22cac"
+   },
+   "ship": "ship:command-spaceport",
+   "convoy": "convoy-b9f62acd83",
+   "scratchpad": {
+    "ok": true,
+    "task": "cargo-OCF-8B292DA3-command-assay-v1",
+    "agent": "ROUTE-1",
+    "species": "hq",
+    "status": "working"
+   }
+  },
+  "nativeWrite": {
+   "ok": true,
+   "event": "CARGO-477ea7b9846284",
+   "cargo": "OCF-8B292DA3",
+   "status": "in_transit"
+  },
+  "nativeSawMoving": [
+   "OCF-8B292DA3"
+  ],
+  "outsiderCargoIds": [
+   "OCF-3F3166FC",
+   "OCF-409E2EA8",
+   "OCF-F9923012",
+   "OCF-FB5E0AA8"
+  ],
+  "duplicateMove": {
+   "ok": false,
+   "refused": "cargo in_transit; no duplicate move"
+  },
+  "arrival": {
+   "ok": true,
+   "tx": "cargo-OCF-8B292DA3-command-assay-v1",
+   "status": "arrived",
+   "cargo": "OCF-8B292DA3",
+   "at": "assay",
+   "custody": "assay-executor",
+   "hashesExact": {
+    "blank.csv": true,
+    "goods.ai.json": true,
+    "goods.html": true,
+    "goods.md": true
+   },
+   "programSeconds": 0.386994,
+   "pheromone": 1,
+   "sale": false,
+   "gates": "79 capped, rights UNKNOWN, rehearsal not done"
+  },
+  "planetBidProof": {
+   "ok": true,
+   "system": "assay little bidding",
+   "task": "receive provenance cargo",
+   "bids": [
+    {
+     "bidder": "assay-executor",
+     "score": 83,
+     "costOrbitals": 1,
+     "detail": {
+      "loadPct": 0.0,
+      "distanceMapUnits": 0.0,
+      "battery": "UNKNOWN, neutral; none invented",
+      "computeActiveStations": 8,
+      "capabilityPoints": 35,
+      "pheromone": 0.5,
+      "why": [
+       "stationed on assay",
+       "capability seat executor",
+       "recorded planet seat"
+      ],
+      "traveling": "UNKNOWN, no penalty invented"
+     }
+    },
+    {
+     "bidder": "assay-planner",
+     "score": 63,
+     "costOrbitals": 22.0,
+     "detail": {
+      "loadPct": 0.0,
+      "distanceMapUnits": 0.0,
+      "battery": "UNKNOWN, neutral; none invented",
+      "computeActiveStations": 8,
+      "capabilityPoints": 15,
+      "pheromone": 0.5,
+      "why": [
+       "stationed on assay",
+       "capability seat planner",
+       "recorded planet seat"
+      ],
+      "traveling": "UNKNOWN, no penalty invented"
+     }
+    },
+    {
+     "bidder": "assay-monitor",
+     "score": 48,
+     "costOrbitals": 82.0,
+     "detail": {
+      "loadPct": 0.0,
+      "distanceMapUnits": 0.0,
+      "battery": "UNKNOWN, neutral; none invented",
+      "computeActiveStations": 8,
+      "capabilityPoints": 0,
+      "pheromone": 0.5,
+      "why": [
+       "stationed on assay",
+       "capability seat monitor",
+       "recorded planet seat"
+      ],
+      "traveling": "UNKNOWN, no penalty invented"
+     }
+    },
+    {
+     "bidder": "locals:assay",
+     "score": 48,
+     "costOrbitals": 82.0,
+     "detail": {
+      "loadPct": 0.0,
+      "distanceMapUnits": 0.0,
+      "battery": "UNKNOWN, neutral; none invented",
+      "computeActiveStations": 8,
+      "capabilityPoints": 0,
+      "pheromone": 0.5,
+      "why": [
+       "stationed on assay",
+       "capability seat locals",
+       "recorded planet seat"
+      ],
+      "traveling": "UNKNOWN, no penalty invented"
+     }
+    }
+   ],
+   "winner": {
+    "bidder": "assay-executor",
+    "score": 83,
+    "costOrbitals": 1,
+    "detail": {
+     "loadPct": 0.0,
+     "distanceMapUnits": 0.0,
+     "battery": "UNKNOWN, neutral; none invented",
+     "computeActiveStations": 8,
+     "capabilityPoints": 35,
+     "pheromone": 0.5,
+     "why": [
+      "stationed on assay",
+      "capability seat executor",
+      "recorded planet seat"
+     ],
+     "traveling": "UNKNOWN, no penalty invented"
+    }
+   },
+   "currency": "internal Orbitals estimate, never dollars, nothing spent/minted",
+   "reuse": "existing index.html ceBid/ceAssign capability-role-status rules, not a duplicate market"
+  },
+  "dropworldBid": {
+   "ok": false,
+   "refused": "Dropworld sealed; bidding system exists, no bids"
+  },
+  "blockedDirect": {
+   "ok": false,
+   "refused": "PENDING_HUMAN_APPROVAL: blocked gate external market evidence: Ace brings current sourced research",
+   "plan": {
+    "schema": "ExecutionPlan",
+    "transaction_id": "cargo-blocked-proof",
+    "from": "Tova Meridian",
+    "to": "ROUTE-1",
+    "alertTx": "cargo-blocked-proof-a",
+    "ledgerVersion": "d5217fdf78cd347f",
+    "planet": "market",
+    "steps": [
+     {
+      "do": "move digital custody OCF-327ED5EA command to market: blocked proof",
+      "resource": "cargo:OCF-327ED5EA"
+     }
+    ],
+    "fallbackRoute": "hold at origin, local reroute or HQ fallback",
+    "units": 1,
+    "sla": "ok",
+    "crossPlanet": true,
+    "simulationOnly": true,
+    "at": {
+     "utc": "2026-12-16T14:51:58.734491+00:00",
+     "pst": "2026-12-16T06:51:58.734491-08:00"
+    },
+    "touchesBlocked": true
+   }
+  },
+  "duplicateManifest": {
+   "ok": false,
+   "refused": "DUPLICATE cargo id/manifest hash; one custody record"
+  },
+  "failureSimulations": {
+   "label": "SIMULATIONS ONLY, no recorded node changed",
+   "heartbeatFailure": [
+    {
+     "trigger": "node_failure_heartbeat_stale",
+     "node": "assay",
+     "ageSeconds": 999.0
+    }
+   ],
+   "congestion": [
+    {
+     "trigger": "congestion_over_85",
+     "node": "assay",
+     "loadPct": 90
+    }
+   ],
+   "latency": [
+    {
+     "trigger": "latency_spike_dynamic_baseline",
+     "node": "assay",
+     "latencyMs": 50,
+     "baselineMs": 2
+    }
+   ],
+   "priority": [
+    {
+     "trigger": "priority_override",
+     "node": "assay",
+     "rule": "HQ-authorized priority only; gates still decide"
+    }
+   ]
+  },
+  "sale": false,
+  "honest": "real program digital-custody move and recorded blocked-market reroute; ship/convoy sim, files unchanged, no real carrier"
+ },
+ "babyAccessProof": {
+  "nativeYes": {
+   "ok": true,
+   "agent": "assay-monitor",
+   "babyLibrarian": {
+    "planet": "assay",
+    "librarian": "The Assay Librarian (deterministic role)",
+    "access": {
+     "basis": "native of this planet",
+     "planet": "assay"
+    },
+    "archive": 2,
+    "playbook": 1,
+    "scratchpadWorking": 0,
+    "scratchpadDone": 1,
+    "recentTopics": [
+     "assay librarian system",
+     "assay librarian check",
+     "assay planet recorded state"
+    ]
+   }
+  },
+  "outsiderNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "outsiderSearchNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "outsiderBabyPlanetsInView": [],
+  "visitorBeforeNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "selfAuthorizationNo": {
+   "ok": false,
+   "refused": "HQ authorization required; no self-authorized visit"
+  },
+  "recordedVisit": {
+   "ok": true,
+   "visit": "VISIT-f798cf92afe4",
+   "agent": "SEAL-1",
+   "planet": "assay",
+   "purpose": "inspect recorded draft gates",
+   "authorizedBy": "ROUTE-1",
+   "expires": 1797436318.8943522,
+   "status": "active"
+  },
+  "visitorDuringYes": {
+   "ok": true,
+   "agent": "SEAL-1",
+   "babyLibrarian": {
+    "planet": "assay",
+    "librarian": "The Assay Librarian (deterministic role)",
+    "access": {
+     "basis": "respective visiting agent",
+     "planet": "assay",
+     "visit": "VISIT-f798cf92afe4",
+     "purpose": "inspect recorded draft gates",
+     "expires": 1797436318.8943522
+    },
+    "archive": 2,
+    "playbook": 1,
+    "scratchpadWorking": 0,
+    "scratchpadDone": 1,
+    "recentTopics": [
+     "assay librarian system",
+     "assay librarian check",
+     "assay planet recorded state"
+    ]
+   }
+  },
+  "visitorSearchFoundBaby": true,
+  "visitorOtherPlanetNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "visitEnded": {
+   "ok": true,
+   "visit": "VISIT-f798cf92afe4",
+   "status": "ended",
+   "access": "ended with the visit"
+  },
+  "visitorAfterNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "expiryVisit": {
+   "ok": true,
+   "visit": "VISIT-6103f6c6f8fc",
+   "agent": "QUILL",
+   "planet": "social",
+   "purpose": "recorded expiry proof",
+   "authorizedBy": "ROUTE-1",
+   "expires": 1797432728.8943522,
+   "status": "active"
+  },
+  "expiredNo": {
+   "ok": false,
+   "refused": "baby librarian: natives and respective recorded visiting agents only; no status or contents"
+  },
+  "dropworldVisitNo": {
+   "ok": false,
+   "refused": "Dropworld sealed; no visit, no contents"
+  },
+  "rule": "only natives + respective recorded visiting agents; visit ends/expires, access ends"
+ },
+ "accessRule": "main central librarian HQ; baby librarian each planet; only natives and respective agents on a recorded HQ-authorized visit lease can see it; outsiders no status/contents; visit end/expiry ends access; Dropworld sealed",
+ "speciesViews": {
+  "porter": {
+   "agent": "Porter",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "porter"
+   ]
+  },
+  "klik": {
+   "agent": "Klik",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth"
+   ]
+  },
+  "tailor": {
+   "agent": "Tailor",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "tailor"
+   ]
+  },
+  "hq": {
+   "agent": "ATLAS",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth"
+   ]
+  },
+  "big-brains": {
+   "agent": "role-type:big_brain",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth"
+   ]
+  },
+  "planet-hearts": {
+   "agent": "role-type:manager",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "planet-hearts"
+   ]
+  },
+  "spark-agents": {
+   "agent": "role-type:spark",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "spark-agents"
+   ]
+  },
+  "workers": {
+   "agent": "QUILL",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "workers"
+   ]
+  },
+  "natives": {
+   "agent": "assay-monitor",
+   "ok": true,
+   "planetsSeen": 1,
+   "hqMasterRows": 301,
+   "ownArchive": 5,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [
+    "assay"
+   ],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth",
+    "planet:assay"
+   ]
+  },
+  "locals": {
+   "agent": "role-type:local",
+   "ok": true,
+   "planetsSeen": 0,
+   "hqMasterRows": 301,
+   "ownArchive": 1,
+   "receiptsInFeed": 10,
+   "babyPlanetsSeen": [],
+   "warnings": {
+    "accessiblePlanetsBlocked": [],
+    "gates": "all drafts 79 capped, human rehearsal not done, rights UNKNOWN, 0 sales, Orbitals are not dollars"
+   },
+   "sealedContentsShown": false,
+   "receiptNamespaces": [
+    "oc-central-truth"
+   ]
+  }
+ },
+ "seedCounts": {
+  "namespaces": {
+   "big-brains": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "cargo": {
+    "archive": 33,
+    "playbook": 36
+   },
+   "hq": {
+    "archive": 1,
+    "playbook": 6
+   },
+   "hq-master-archive": {
+    "archive": 115,
+    "playbook": 116
+   },
+   "klik": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "locals": {
+    "archive": 17,
+    "playbook": 2
+   },
+   "natives": {
+    "archive": 52,
+    "playbook": 52
+   },
+   "oc-central-truth": {
+    "archive": 22,
+    "playbook": 29
+   },
+   "planet-hearts": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "planet:almanac": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:assay": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:command": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:dropworld": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "planet:ebook": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:farreach": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:hollow": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:influencer": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:m2m": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:market": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:patternry": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:pleasure": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:printforge": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:proving": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:rnd": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:social": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:veil": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "porter": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "spark-agents": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "tailor": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "workers": {
+    "archive": 1,
+    "playbook": 1
+   }
+  },
+  "memories": 548,
+  "scratchpad": 18,
+  "inboxPending": 0,
+  "receipts": 248,
+  "cargo": 36,
+  "ships": 17,
+  "convoys": 0,
+  "bids": 0,
+  "qRows": 4096
+ },
+ "counts": {
+  "namespaces": {
+   "big-brains": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "cargo": {
+    "archive": 34,
+    "playbook": 36
+   },
+   "hq": {
+    "archive": 1,
+    "playbook": 6
+   },
+   "hq-master-archive": {
+    "archive": 149,
+    "playbook": 152
+   },
+   "klik": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "locals": {
+    "archive": 17,
+    "playbook": 2
+   },
+   "natives": {
+    "archive": 52,
+    "playbook": 52
+   },
+   "oc-central-truth": {
+    "archive": 22,
+    "playbook": 29
+   },
+   "planet-hearts": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "planet:almanac": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:assay": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:command": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:dropworld": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "planet:ebook": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:farreach": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:hollow": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:influencer": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:m2m": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:market": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:patternry": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:pleasure": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:printforge": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:proving": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:rnd": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:social": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "planet:veil": {
+    "archive": 2,
+    "playbook": 1
+   },
+   "porter": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "spark-agents": {
+    "archive": 1,
+    "playbook": 2
+   },
+   "tailor": {
+    "archive": 1,
+    "playbook": 1
+   },
+   "workers": {
+    "archive": 1,
+    "playbook": 1
+   }
+  },
+  "memories": 619,
+  "scratchpad": 19,
+  "inboxPending": 0,
+  "receipts": 318,
+  "cargo": 36,
+  "ships": 17,
+  "convoys": 1,
+  "bids": 16,
+  "qRows": 4096
+ },
+ "endToEnd": {
+  "beforeSearch": [
+   {
+    "id": "MEM-e767eafb8fac",
+    "namespace": "oc-central-truth",
+    "layer": "archive",
+    "kind": "recorded_state",
+    "topic": "factory recorded state gates",
+    "text": "Runs 12, 36 warehouse drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales. Ledger decides.",
+    "author": "Librarian",
+    "source": "factory/state.json + brain_dock ledger",
+    "planet": null,
+    "score": 0.790179
+   },
+   {
+    "id": "MEM-de019835268f",
+    "namespace": "natives",
+    "layer": "archive",
+    "kind": "lesson",
+    "topic": "handoff cards draft gates",
+    "text": "OCF-8B292DA3 handoff cards draft capped 79: rights UNKNOWN and human rehearsal not done, so hold it; technique is check permission and whether a person tried it before any buyer step.",
+    "author": "assay-monitor",
+    "source": "recorded inspection of factory/state.json",
+    "planet": "assay",
+    "score": 0.705021
+   }
+  ],
+  "claim": {
+   "ok": true,
+   "task": "inspect-OCF-8B292DA3",
+   "recorded": "already done, not reworked"
+  },
+  "duplicateRefused": {
+   "ok": false,
+   "refused": "recorded duplicate refusal stands in audit/report"
+  },
+  "work": {
+   "sku": "OCF-8B292DA3",
+   "scoreCapped": 79,
+   "rights": "UNKNOWN",
+   "humanRehearsal": "not_done",
+   "buyerReady": false
+  },
+  "librarian": {
+   "librarian": "OC Librarian (Archivist role, deterministic program; no recorded named seat, name not invented)",
+   "filed": [],
+   "refused": []
+  },
+  "differentAgent": "Tova Meridian (hq)",
+  "retrievedByMeaning": {
+   "id": "MEM-de019835268f",
+   "namespace": "oc-central-truth",
+   "layer": "archive",
+   "kind": "lesson",
+   "topic": "handoff cards draft gates",
+   "text": "OCF-8B292DA3 handoff cards draft capped 79: rights UNKNOWN and human rehearsal not done, so hold it; technique is check permission and whether a person tried it before any buyer step.",
+   "author": "assay-monitor",
+   "source": "recorded inspection of factory/state.json | cross-filed by Librarian from natives",
+   "planet": "assay",
+   "score": 0.583525
+  },
+  "used": "HOLD: retrieved lesson says rights UNKNOWN and human rehearsal not done; no buyer step, human gate stands"
+ },
+ "failurePaths": {
+  "empty": {
+   "ok": false,
+   "refused": "empty memory refused"
+  },
+  "drone": {
+   "ok": false,
+   "refused": "UNKNOWN agent drone-7; drones and strangers have no brain here"
+  },
+  "droneClaim": {
+   "ok": false,
+   "refused": "UNKNOWN agent; drones never claim"
+  },
+  "sealed": {
+   "ok": false,
+   "refused": "Dropworld sealed; no work claimed"
+  },
+  "injection": {
+   "ok": false,
+   "refused": "injection/private data refused"
+  },
+  "unknownRead": {
+   "ok": false,
+   "refused": "UNKNOWN agent stranger; no namespace, no read"
+  },
+  "falseGate": [],
+  "expiredReclaimed": {
+   "ok": true,
+   "task": "expiry-proof",
+   "agent": "Echo",
+   "species": "hq",
+   "status": "working"
+  }
+ },
+ "restartPersistence": {
+  "reopened": true,
+  "hit": {
+   "id": "MEM-de019835268f",
+   "namespace": "oc-central-truth",
+   "layer": "archive",
+   "kind": "lesson",
+   "topic": "handoff cards draft gates",
+   "text": "OCF-8B292DA3 handoff cards draft capped 79: rights UNKNOWN and human rehearsal not done, so hold it; technique is check permission and whether a person tried it before any buyer step.",
+   "author": "assay-monitor",
+   "source": "recorded inspection of factory/state.json | cross-filed by Librarian from natives",
+   "planet": "assay",
+   "score": 0.681853
+  }
+ },
+ "proofLadder": "integrated end to end locally (recorded draft task); not live, not phone-verified",
+ "honest": "deterministic concept vectors, not neural embeddings; memory never clears gates; 36 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales",
+ "truth": "one recorded truth; species scopes; Librarian cross-files shareable only; interface unchanged"
+}

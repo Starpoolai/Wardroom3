@@ -20,7 +20,8 @@ from creative_math import run_creative
 from creation_council import council as creation_council
 from social_moon import moon as social_moon
 from design_content import C as DESIGN_CONTENT, AUDIENCE
-from ace_orders import ordered_combos, conductor, PRIORITY
+from ace_orders import ordered_combos, conductor, cycle as conductor_cycle, PRIORITY
+import location as LOC
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC = ROOT / "factory"; WARE = FAC / "warehouse"; STATE = FAC / "state.json"
@@ -283,19 +284,34 @@ def main():
         if combo in deferred: deferred.remove(combo)
         if combo in state["retryCombos"]: state["retryCombos"].remove(combo)
         attempts += 1; refs = topics.get(d["planet"], [])[:3]
+        loc = LOC.Recorder(sku, "factory draft package", run=state["runs"])
+        loc.event("locals_filing", "locals:"+d["planet"], "locals", d["planet"],
+                  d["planet"]+" locals desk", route="planet data pipeline")
         title, out, files = make(sku, d, aud, refs)
+        loc.event("make", maker, "maker", d["planet"], d["planet"]+" works", route="checked draft lane")
         fails, score = check(out, files, maker, checker)
+        loc.event("check", checker, "checker", "assay", "assay works", route="verification pipeline")
         if fails:
             f={"sku":sku,"combo":combo,"design":d["designId"],"fails":fails,"run":state["runs"]}; state["lessons"].append(f); failures.append(f)
             if combo not in state["retryCombos"]: state["retryCombos"].append(combo)  # failed, never lost
             state.setdefault("climateLessons",[]).append({"run":state["runs"],"lane":d["designId"],"failed":fails,"seed":clim["seed"]})
             shutil.rmtree(out, ignore_errors=True); continue
+        loc.event("package_warehouse", "PACK-1", "packager", d["planet"],
+                  d["planet"]+" warehouse", route="packaging pipeline")
+        prior = [t for e in LOC.load_ledger()["entries"] for t in e["record"]["transitions"]]
+        loc_record = loc.record(files, prior)
+        assert not LOC.verify_record(loc_record), LOC.verify_record(loc_record)
+        (out/"location.json").write_text(json.dumps(loc_record, indent=2) + "\n")
         manifest = {"sku":sku,"combo":combo,"title":title,"planet":d["planet"],"design":d["designId"],
                     "maker":maker,"checker":checker,"locals":"locals:"+d["planet"],"score_capped":score,
                     "state":"draft_needs_review","buyerReady":False,"humanRehearsal":"not_done",
                     "rights":"UNKNOWN","files":files,"run":state["runs"],
+                    "location":{"recordHash":loc_record["recordHash"],"file":"location.json",
+                                "events":len(loc_record["events"]),"transitions":len(loc_record["transitions"])},
+                    "tradeNext":conductor_cycle(state,[{"sku":sku,"planet":d["planet"]}])["trades"][0],
                     "climate":climate_generate(state["runs"],[d],topics,state,sku)}
         (out/"manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        LOC.append_ledger(loc_record)
         done.add(combo); state["warehouse"].append(manifest); made.append(sku); made_manifests.append(manifest)
     planets = (state.get("planetWork") or {}) if af.is_frozen(state, "lane", "planets") \
         else run_planets(state, all_designs, topics, FAC, WARE, sha, combos)
@@ -328,6 +344,7 @@ def main():
     state["creationCouncil"]=creation_council(state, made_manifests)
     state["socialMoon"]=social_moon(state, ROOT)
     state["aceConductor"]=conductor(state, made_manifests)
+    state["networkMovement"]=LOC.load_ledger().get("movement")
     phys=physical_receipts(state, all_designs, topics, made_manifests, planets)
     state["physicalStations"]=phys
     (FAC/"physical.json").write_text(json.dumps({"run":state["runs"],"receipts":phys,

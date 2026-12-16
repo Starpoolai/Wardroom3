@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 6,
+ "id": "06_buyer_test",
+ "title": "Buyer instructions test",
+ "gate": "a program buyer can follow the words start to finish",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Start from the title and job line only",
+   "owner": "GUARD-1",
+   "input": "v2 goods.md",
+   "output": "job understood",
+   "proof": "job line present",
+   "fail": "rewrite job line"
+  },
+  {
+   "n": 2,
+   "do": "Follow step 1: name entity, stable id",
+   "owner": "buyer program",
+   "input": "instructions",
+   "output": "fictional entity id",
+   "proof": "id in temp row",
+   "fail": "instruction gap to step 03"
+  },
+  {
+   "n": 3,
+   "do": "Follow activity and agent step",
+   "owner": "buyer program",
+   "input": "instructions",
+   "output": "activity + agent",
+   "proof": "both fields filled",
+   "fail": "instruction gap"
+  },
+  {
+   "n": 4,
+   "do": "Follow start/end time step",
+   "owner": "buyer program",
+   "input": "instructions",
+   "output": "two timestamps",
+   "proof": "ended >= started",
+   "fail": "instruction gap"
+  },
+  {
+   "n": 5,
+   "do": "Follow source url or UNKNOWN step",
+   "owner": "buyer program",
+   "input": "instructions",
+   "output": "source value",
+   "proof": "url or UNKNOWN, never guessed",
+   "fail": "instruction gap"
+  },
+  {
+   "n": 6,
+   "do": "Make the sha256 exactly as the words say",
+   "owner": "buyer program",
+   "input": "hash instruction",
+   "output": "64-hex hashes",
+   "proof": "full 64 characters pasted",
+   "fail": "hash instruction too vague"
+  },
+  {
+   "n": 7,
+   "do": "State rights and rehearsal without upgrading",
+   "owner": "buyer program",
+   "input": "instructions",
+   "output": "UNKNOWN / not_done",
+   "proof": "validator accepts",
+   "fail": "stop: words invite lying"
+  },
+  {
+   "n": 8,
+   "do": "Fill every field in schema order",
+   "owner": "buyer program",
+   "input": "blank.csv",
+   "output": "filled temp csv",
+   "proof": "no blank field",
+   "fail": "missing field named"
+  },
+  {
+   "n": 9,
+   "do": "Validate the finished row",
+   "owner": "GUARD-1",
+   "input": "filled row",
+   "output": "validator verdict",
+   "proof": "fails = []",
+   "fail": "failures to step 03"
+  },
+  {
+   "n": 10,
+   "do": "File it where the words say and find it again",
+   "owner": "buyer program",
+   "input": "filing instruction",
+   "output": "filed temp page",
+   "proof": "read-back from filed path",
+   "fail": "filing instruction gap"
+  }
+ ]
+}

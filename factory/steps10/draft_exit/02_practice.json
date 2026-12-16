@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 2,
+ "id": "02_practice",
+ "title": "Program practice",
+ "gate": "practice ran finite rounds and recorded every failure",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Load practice.py, do not rewrite a second tester",
+   "owner": "Ace",
+   "input": "factory/practice.py",
+   "output": "practice program",
+   "proof": "import succeeds",
+   "fail": "blocked: practice program broken"
+  },
+  {
+   "n": 2,
+   "do": "Route locals packets to named agents",
+   "owner": "locals",
+   "input": "recorded locals filing",
+   "output": "packets + sorts",
+   "proof": "receipt per packet",
+   "fail": "record refusal, never invent topic"
+  },
+  {
+   "n": 3,
+   "do": "Return a receipt to locals for every packet",
+   "owner": "named agents",
+   "input": "sorted packets",
+   "output": "receipts",
+   "proof": "receipt count = packet count",
+   "fail": "blocked: lost receipt"
+  },
+  {
+   "n": 4,
+   "do": "Run ugly cases: empty shelf, unknown, malformed",
+   "owner": "GUARD-1",
+   "input": "labelled bad cases",
+   "output": "refusals",
+   "proof": "each refusal reason recorded",
+   "fail": "fix checker before continuing"
+  },
+  {
+   "n": 5,
+   "do": "Open the frozen draft files as a buyer program would",
+   "owner": "GUARD-1",
+   "input": "v1 files",
+   "output": "opened goods/csv/json",
+   "proof": "hashes still match",
+   "fail": "blocked: draft unreadable"
+  },
+  {
+   "n": 6,
+   "do": "Fill fields with labelled fictional data in a temp copy",
+   "owner": "GUARD-1",
+   "input": "blank.csv + FICTIONAL row",
+   "output": "filled temp csv",
+   "proof": "FICTIONAL label present",
+   "fail": "never fill the original"
+  },
+  {
+   "n": 7,
+   "do": "Validate the filled row against the design schema",
+   "owner": "GUARD-1",
+   "input": "filled row + schema",
+   "output": "pass or fail list",
+   "proof": "fails listed by field",
+   "fail": "send failures to step 03"
+  },
+  {
+   "n": 8,
+   "do": "Probe instructions: how to hash, where to file",
+   "owner": "GUARD-1",
+   "input": "goods.md",
+   "output": "probe results",
+   "proof": "sha256 and filing found or missing",
+   "fail": "missing probes become fix list"
+  },
+  {
+   "n": 9,
+   "do": "Tamper a temp copy and confirm the hash catches it",
+   "owner": "Ace Echo",
+   "input": "temp copy",
+   "output": "tamper verdict",
+   "proof": "hash:<file> failure raised",
+   "fail": "blocked: checker blind"
+  },
+  {
+   "n": 10,
+   "do": "Stop after the planned finite rounds and report score",
+   "owner": "ATLAS",
+   "input": "round results",
+   "output": "practice.json totals",
+   "proof": "passed/total + failures",
+   "fail": "no extra rounds without a new cue"
+  }
+ ]
+}

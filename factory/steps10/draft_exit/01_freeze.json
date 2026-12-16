@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 1,
+ "id": "01_freeze",
+ "title": "Freeze version and hash",
+ "gate": "recorded hashes match every file",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Read the SKU from recorded factory state, never from a filename guess",
+   "owner": "ATLAS",
+   "input": "factory/state.json",
+   "output": "one warehouse record",
+   "proof": "sku, run, maker, checker copied into exit record",
+   "fail": "stop: unknown SKU"
+  },
+  {
+   "n": 2,
+   "do": "List every recorded file for the SKU",
+   "owner": "locals:assay",
+   "input": "warehouse record files map",
+   "output": "expected file list",
+   "proof": "file names in freeze record",
+   "fail": "stop: no files recorded"
+  },
+  {
+   "n": 3,
+   "do": "Open each file and confirm it is non-empty",
+   "owner": "GUARD-1",
+   "input": "warehouse/<sku>/",
+   "output": "byte counts",
+   "proof": "size per file > 0",
+   "fail": "blocked: missing or empty file"
+  },
+  {
+   "n": 4,
+   "do": "Recompute sha256 of each file",
+   "owner": "GUARD-1",
+   "input": "file bytes",
+   "output": "fresh hashes",
+   "proof": "64-hex hash per file",
+   "fail": "blocked: unreadable file"
+  },
+  {
+   "n": 5,
+   "do": "Compare fresh hashes to recorded hashes",
+   "owner": "GUARD-1",
+   "input": "fresh + recorded hashes",
+   "output": "match list",
+   "proof": "every file match=true",
+   "fail": "freeze refused: tamper or drift, Echo audit"
+  },
+  {
+   "n": 6,
+   "do": "Record maker, checker, planet, design, run",
+   "owner": "ATLAS",
+   "input": "warehouse record",
+   "output": "lineage block",
+   "proof": "maker != checker shown",
+   "fail": "blocked: maker is checker"
+  },
+  {
+   "n": 7,
+   "do": "Record capped score and gate states as-is",
+   "owner": "Ace Echo",
+   "input": "warehouse record",
+   "output": "79 / not_done / UNKNOWN snapshot",
+   "proof": "values copied, none upgraded",
+   "fail": "stop: gate state missing"
+  },
+  {
+   "n": 8,
+   "do": "Name the frozen version v1 and mark it immutable",
+   "owner": "ATLAS",
+   "input": "SKU + hashes",
+   "output": "v1 freeze id",
+   "proof": "hash of the hash map",
+   "fail": "stop: no version id"
+  },
+  {
+   "n": 9,
+   "do": "Write the freeze record beside the exit report",
+   "owner": "locals:assay",
+   "input": "freeze block",
+   "output": "draft_exit.json freeze section",
+   "proof": "read-back equals written",
+   "fail": "retry once, then blocked"
+  },
+  {
+   "n": 10,
+   "do": "Hand the frozen v1 to practice, originals read-only",
+   "owner": "ATLAS",
+   "input": "v1 freeze id",
+   "output": "practice cue",
+   "proof": "cue names SKU and freeze hash",
+   "fail": "stop: practice gets nothing"
+  }
+ ]
+}

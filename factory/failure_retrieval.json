@@ -1,0 +1,1084 @@
+{
+ "at": "2026-12-16 07:54 PST",
+ "cinematicActions": [
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "assay",
+   "speak": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it. It lives at Cargo Librarian + warehouse. Retrieval cargo going to get it.",
+   "text": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "market",
+   "speak": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "text": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "rnd",
+   "speak": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it. It lives at that baby librarian. Retrieval cargo going to get it.",
+   "text": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "almanac",
+   "speak": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it. It lives at Color Memory Bank. Retrieval cargo going to get it.",
+   "text": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "almanac",
+   "speak": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it. Three tries. Circuit breaker. R and D review.",
+   "text": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "assay",
+   "speak": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "text": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it."
+  },
+  {
+   "kind": "failure-retrieval",
+   "label": "recorded",
+   "planet": "printforge",
+   "speak": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "text": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it."
+  }
+ ],
+ "contradictions": {
+  "contradictions": 0,
+  "named": [
+   [
+    "retrieve vs human",
+    "internal retrieved; rights/human/physical gate window"
+   ],
+   [
+    "retry vs loop",
+    "hard loop_count 3"
+   ],
+   [
+    "fix vs truth",
+    "append-only, original never deleted"
+   ]
+  ],
+  "pairs": 90
+ },
+ "countermeasures": [
+  "original/versioned truth preserved",
+  "golden regression",
+  "canary or shadow first",
+  "rollback by hash",
+  "missing-rule/drift detector",
+  "full-context escalation",
+  "independent deterministic checker",
+  "audit receipt"
+ ],
+ "diagnosticLoop": {
+  "at": "2026-12-16 07:55 PST",
+  "cap": {
+   "attempt": 3,
+   "diagnosticLead": "Echo",
+   "diffing": {
+    "actual": 7.1,
+    "expected": "<=5.0",
+    "onlyDifference": "stable correction",
+    "symptom": "target has stable correction; failed output does not"
+   },
+   "neverRegenerateWhole": true,
+   "output": {
+    "1_MISSING_PIECE": "stable correction is the single missing piece.",
+    "2_LOCATION": "Color Memory Bank",
+    "3_PATCH_ONLY": {
+     "rule": "none"
+    }
+   },
+   "protocol": "Orchestrator Failure Recovery Protocol",
+   "reconcile": "attempt 1 Gap-Finder; fail twice Master/different specialist; hard loop_count 3 circuit breaker",
+   "route": "CIRCUIT_BREAKER_EXIT: loop_count 3, R&D review",
+   "scoping": {
+    "brokenSectionOnly": {
+     "deltaE": 7.1
+    },
+    "goal": "color",
+    "step": "Delta-E",
+    "stripped": "rest of packet stripped; only error context, boundaries, inputs/outputs"
+   },
+   "template": "ROLE: Diagnostic & Recovery Worker\nCONTEXT: goal=color; step=Delta-E\nFAILURE: Expected=<=5.0; Actual=7.1; Relevant ONLY broken section inputs/outputs={'deltaE': 7.1}\nTASK: return the single missing piece only. Do not regenerate the whole.\nOUTPUT: 1 MISSING PIECE (1 sentence) 2 LOCATION (exact) 3 PATCH (only)"
+  },
+  "failsTwice": {
+   "attempt": 2,
+   "diagnosticLead": "Echo",
+   "diffing": {
+    "actual": 7.1,
+    "expected": "<=5.0",
+    "onlyDifference": "stable correction",
+    "symptom": "target has stable correction; failed output does not"
+   },
+   "neverRegenerateWhole": true,
+   "output": {
+    "1_MISSING_PIECE": "stable correction is the single missing piece.",
+    "2_LOCATION": "Color Memory Bank",
+    "3_PATCH_ONLY": {
+     "rule": "Master rule"
+    }
+   },
+   "protocol": "Orchestrator Failure Recovery Protocol",
+   "reconcile": "attempt 1 Gap-Finder; fail twice Master/different specialist; hard loop_count 3 circuit breaker",
+   "route": "fails twice: Master takes over or a different specialist",
+   "scoping": {
+    "brokenSectionOnly": {
+     "deltaE": 7.1
+    },
+    "goal": "color",
+    "step": "Delta-E",
+    "stripped": "rest of packet stripped; only error context, boundaries, inputs/outputs"
+   },
+   "template": "ROLE: Diagnostic & Recovery Worker\nCONTEXT: goal=color; step=Delta-E\nFAILURE: Expected=<=5.0; Actual=7.1; Relevant ONLY broken section inputs/outputs={'deltaE': 7.1}\nTASK: return the single missing piece only. Do not regenerate the whole.\nOUTPUT: 1 MISSING PIECE (1 sentence) 2 LOCATION (exact) 3 PATCH (only)"
+  },
+  "name": "Diagnostic & Gap-Finding Loop",
+  "proof": {
+   "attempt": 1,
+   "diagnosticLead": "Echo",
+   "diffing": {
+    "actual": [
+     "goods.md",
+     "goods.html",
+     "blank.csv",
+     "goods.ai.json"
+    ],
+    "expected": [
+     "goods.md",
+     "goods.html",
+     "blank.csv",
+     "goods.ai.json",
+     "manifest.json"
+    ],
+    "onlyDifference": "manifest.json",
+    "symptom": "target has manifest.json; failed output does not"
+   },
+   "neverRegenerateWhole": true,
+   "output": {
+    "1_MISSING_PIECE": "manifest.json is the single missing piece.",
+    "2_LOCATION": "command warehouse / Cargo Librarian / ROUTE-1",
+    "3_PATCH_ONLY": {
+     "append": "manifest.json",
+     "sha256": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc"
+    }
+   },
+   "protocol": "Orchestrator Failure Recovery Protocol",
+   "reconcile": "attempt 1 Gap-Finder; fail twice Master/different specialist; hard loop_count 3 circuit breaker",
+   "route": "focused Gap-Finder",
+   "scoping": {
+    "brokenSectionOnly": {
+     "inputs": [
+      "goods.md",
+      "goods.html",
+      "blank.csv",
+      "goods.ai.json"
+     ],
+     "outputs": "hash check cannot start"
+    },
+    "goal": "Assay hash check OCF-8B292DA3",
+    "step": "manifest present",
+    "stripped": "rest of packet stripped; only error context, boundaries, inputs/outputs"
+   },
+   "template": "ROLE: Diagnostic & Recovery Worker\nCONTEXT: goal=Assay hash check OCF-8B292DA3; step=manifest present\nFAILURE: Expected=['goods.md', 'goods.html', 'blank.csv', 'goods.ai.json', 'manifest.json']; Actual=['goods.md', 'goods.html', 'blank.csv', 'goods.ai.json']; Relevant ONLY broken section inputs/outputs={'inputs': ['goods.md', 'goods.html', 'blank.csv', 'goods.ai.json'], 'outputs': 'hash check cannot start'}\nTASK: return the single missing piece only. Do not regenerate the whole.\nOUTPUT: 1 MISSING PIECE (1 sentence) 2 LOCATION (exact) 3 PATCH (only)",
+   "verification": {
+    "allExact": true,
+    "injected": true,
+    "rerun": "SEAL-1 hash check",
+    "result": "PASS internal",
+    "wholeRegenerated": false
+   }
+  },
+  "protocol": "do not regenerate whole; Diagnostic Lead compares Target Spec vs Failed Output symptom; focused Gap-Finder gets only error context/boundaries and returns missing logic/file/connection",
+  "steps": [
+   "Diffing",
+   "Scoping: strip rest",
+   "Patching: patch only",
+   "Verification: inject + rerun"
+  ],
+  "template": "ROLE: Diagnostic & Recovery Worker\nCONTEXT: goal={goal}; step={step}\nFAILURE: Expected={expected}; Actual={actual}; Relevant ONLY broken section inputs/outputs={section}\nTASK: return the single missing piece only. Do not regenerate the whole.\nOUTPUT: 1 MISSING PIECE (1 sentence) 2 LOCATION (exact) 3 PATCH (only)"
+ },
+ "display": {
+  "indexHtmlChanged": false,
+  "phoneTested": false,
+  "sameInterface": true,
+  "where": "existing FILTER / cinematic HUD / gate windows"
+ },
+ "examples": [
+  {
+   "canRetrieveInternally": true,
+   "cap": 3,
+   "checker": "SEAL-1",
+   "criterion": "Assay hash check: sealed manifest present and every file hash exact",
+   "decision": "RETRIEVE",
+   "evidence": {
+    "cap": 79,
+    "manifestInSlice": false,
+    "rights": "UNKNOWN",
+    "sliceFiles": [
+     "goods.md",
+     "goods.html",
+     "blank.csv",
+     "goods.ai.json"
+    ]
+   },
+   "failed": true,
+   "id": "WHY-6982a7d468871f",
+   "invented": 0,
+   "kind": "manifest",
+   "loop_count": 0,
+   "missingPiece": "manifest.json",
+   "next": "bid -> ROUTE-1 travels by Lesson Courier -> checkpoint -> bring back -> append-only -> SEAL-1 rechecks",
+   "packet": "OCF-8B292DA3",
+   "planet": "assay",
+   "speak": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it. It lives at Cargo Librarian + warehouse. Retrieval cargo going to get it.",
+   "system": "cheat-sheet/schematic",
+   "truthDeleted": 0,
+   "whereItLives": {
+    "agent": "ROUTE-1",
+    "library": "Cargo Librarian + warehouse",
+    "planet": "command",
+    "ship": "Lesson Courier"
+   },
+   "whyPlain": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": false,
+   "cap": 3,
+   "checker": "SEAL-1",
+   "criterion": "Market needs current sourced evidence",
+   "decision": "GATE_WINDOW",
+   "emailPacket": {
+    "missing": "current sourced price/demand evidence",
+    "prepared": true,
+    "sent": false,
+    "why": "current sourced market evidence is outside OC"
+   },
+   "evidence": {
+    "blocked": "external market evidence: Ace brings current sourced research"
+   },
+   "failed": true,
+   "id": "WHY-fe8422e0d4aa90",
+   "invented": 0,
+   "kind": "market-evidence",
+   "loop_count": 0,
+   "missingPiece": "current sourced price/demand evidence",
+   "next": "optional human gate window + close-final email packet; internal flow may continue labelled",
+   "packet": "OCF-8B292DA3",
+   "planet": "market",
+   "speak": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "system": "cargo",
+   "truthDeleted": 0,
+   "whereItLives": "outside OC: current sourced market evidence is outside OC",
+   "whyPlain": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": true,
+   "cap": 3,
+   "checker": "SEAL-1",
+   "criterion": "next planet piece present before compile",
+   "decision": "RETRIEVE",
+   "evidence": {
+    "missing": [
+     "5 rights/source",
+     "10 human canon gate: kill/park/promote"
+    ]
+   },
+   "failed": true,
+   "id": "WHY-b06319ba2b83a0",
+   "invented": 0,
+   "kind": "domain-piece",
+   "loop_count": 0,
+   "missingPiece": "domain piece",
+   "next": "bid -> domain agent travels by Cargo Hauler -> checkpoint -> bring back -> append-only -> SEAL-1 rechecks",
+   "packet": "NPD-4411EDDA",
+   "planet": "rnd",
+   "speak": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it. It lives at that baby librarian. Retrieval cargo going to get it.",
+   "system": "relay",
+   "truthDeleted": 0,
+   "whereItLives": {
+    "agent": "domain agent",
+    "library": "that baby librarian",
+    "planet": "planet that produces it",
+    "ship": "Cargo Hauler"
+   },
+   "whyPlain": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": true,
+   "cap": 3,
+   "checker": "Echo",
+   "criterion": "Delta-E <= 5.0",
+   "decision": "RETRIEVE",
+   "evidence": {
+    "deltaE": 7.86498
+   },
+   "failed": true,
+   "id": "WHY-c61631b30e7f16",
+   "invented": 0,
+   "kind": "correction-rule",
+   "loop_count": 1,
+   "missingPiece": "one-sentence correction rule",
+   "next": "bid -> Master Orchestrator travels by event bus -> checkpoint -> bring back -> append-only -> Echo rechecks",
+   "packet": "COLORPKG-simulation-gates",
+   "planet": "almanac",
+   "speak": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it. It lives at Color Memory Bank. Retrieval cargo going to get it.",
+   "system": "color",
+   "truthDeleted": 0,
+   "whereItLives": {
+    "agent": "Master Orchestrator",
+    "library": "Color Memory Bank",
+    "planet": "command",
+    "ship": "event bus"
+   },
+   "whyPlain": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": true,
+   "cap": 3,
+   "checker": "Echo",
+   "criterion": "Delta-E <= 5.0",
+   "decision": "CIRCUIT_BREAKER_EXIT",
+   "evidence": {
+    "deltaE": 7.1
+   },
+   "failed": true,
+   "id": "WHY-728cecae260dcb",
+   "invented": 0,
+   "kind": "correction-rule",
+   "loop_count": 3,
+   "missingPiece": "stable color state",
+   "next": "R&D review + Master; safe fallback",
+   "packet": "COLORPKG-simulation-gates",
+   "planet": "almanac",
+   "speak": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it. Three tries. Circuit breaker. R and D review.",
+   "system": "color",
+   "truthDeleted": 0,
+   "whereItLives": {
+    "agent": "Master Orchestrator",
+    "library": "Color Memory Bank",
+    "planet": "command",
+    "ship": "event bus"
+   },
+   "whyPlain": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": false,
+   "cap": 3,
+   "checker": "SEAL-1",
+   "criterion": "buyer-ready: rights CLEAR + human rehearsal + audit >=80",
+   "decision": "GATE_WINDOW",
+   "emailPacket": {
+    "existingReceipt": "EMAILPACKET-d507d52a3bbd04",
+    "missing": "rights clearance and human rehearsal",
+    "prepared": true,
+    "sent": false,
+    "why": "rights/source clearance does not exist inside OC yet",
+    "window": "rights + rehearsal + owner-review"
+   },
+   "evidence": {
+    "cap": 79,
+    "humanRehearsal": "not_done",
+    "rights": "UNKNOWN"
+   },
+   "failed": true,
+   "id": "WHY-8a40edbbf7464b",
+   "invented": 0,
+   "kind": "rights",
+   "loop_count": 1,
+   "missingPiece": "rights clearance and human rehearsal",
+   "next": "optional human gate window + close-final email packet; internal flow may continue labelled",
+   "packet": "OCF-8B292DA3",
+   "planet": "assay",
+   "speak": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "system": "cargo/relay",
+   "truthDeleted": 0,
+   "whereItLives": "outside OC: rights/source clearance does not exist inside OC yet",
+   "whyPlain": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it."
+  },
+  {
+   "canRetrieveInternally": false,
+   "cap": 3,
+   "checker": "GUARD-1",
+   "criterion": "test print measured and photographed",
+   "decision": "GATE_WINDOW",
+   "emailPacket": {
+    "missing": "real printer, filament and test print",
+    "prepared": true,
+    "sent": false,
+    "why": "real printer, filament and test print are physical"
+   },
+   "evidence": {
+    "blocked": "printer, filament and a test print: Ace/owner packet"
+   },
+   "failed": true,
+   "id": "WHY-28c1a0cac1c63b",
+   "invented": 0,
+   "kind": "printer",
+   "loop_count": 0,
+   "missingPiece": "real printer, filament and test print",
+   "next": "optional human gate window + close-final email packet; internal flow may continue labelled",
+   "packet": "printforge readiness",
+   "planet": "printforge",
+   "speak": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "system": "schematic",
+   "truthDeleted": 0,
+   "whereItLives": "outside OC: real printer, filament and test print are physical",
+   "whyPlain": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it."
+  }
+ ],
+ "external": {
+  "human-rehearsal": "a human has not tried it yet",
+  "market-evidence": "current sourced market evidence is outside OC",
+  "measurements": "real measurements and a sewn test are physical",
+  "owner-tap": "only the Supreme Grand Architect can tap",
+  "printer": "real printer, filament and test print are physical",
+  "rights": "rights/source clearance does not exist inside OC yet"
+ },
+ "filterRows": [
+  {
+   "gate": "RETRIEVE",
+   "id": "WHY-6982a7d468871f",
+   "kind": "manifest",
+   "planet": "assay",
+   "speak": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it. It lives at Cargo Librarian + warehouse. Retrieval cargo going to get it.",
+   "status": "RETRIEVE",
+   "system": "failure-retrieval",
+   "text": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it. bid -> ROUTE-1 travels by Lesson Courier -> checkpoint -> bring back -> append-only -> SEAL-1 rechecks",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "GATE_WINDOW",
+   "id": "WHY-fe8422e0d4aa90",
+   "kind": "market-evidence",
+   "planet": "market",
+   "speak": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "status": "GATE_WINDOW",
+   "system": "failure-retrieval",
+   "text": "It failed because current sourced price/demand evidence is missing. Market needs current sourced evidence cannot pass without it. optional human gate window + close-final email packet; internal flow may continue labelled",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "WHY-b06319ba2b83a0",
+   "kind": "domain-piece",
+   "planet": "rnd",
+   "speak": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it. It lives at that baby librarian. Retrieval cargo going to get it.",
+   "status": "RETRIEVE",
+   "system": "failure-retrieval",
+   "text": "It failed because domain piece is missing. next planet piece present before compile cannot pass without it. bid -> domain agent travels by Cargo Hauler -> checkpoint -> bring back -> append-only -> SEAL-1 rechecks",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "WHY-c61631b30e7f16",
+   "kind": "correction-rule",
+   "planet": "almanac",
+   "speak": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it. It lives at Color Memory Bank. Retrieval cargo going to get it.",
+   "status": "RETRIEVE",
+   "system": "failure-retrieval",
+   "text": "It failed because one-sentence correction rule is missing. Delta-E <= 5.0 cannot pass without it. bid -> Master Orchestrator travels by event bus -> checkpoint -> bring back -> append-only -> Echo rechecks",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "CIRCUIT_BREAKER_EXIT",
+   "id": "WHY-728cecae260dcb",
+   "kind": "correction-rule",
+   "planet": "almanac",
+   "speak": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it. Three tries. Circuit breaker. R and D review.",
+   "status": "CIRCUIT_BREAKER_EXIT",
+   "system": "failure-retrieval",
+   "text": "It failed because stable color state is missing. Delta-E <= 5.0 cannot pass without it. R&D review + Master; safe fallback",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "GATE_WINDOW",
+   "id": "WHY-8a40edbbf7464b",
+   "kind": "rights",
+   "planet": "assay",
+   "speak": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "status": "GATE_WINDOW",
+   "system": "failure-retrieval",
+   "text": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it. optional human gate window + close-final email packet; internal flow may continue labelled",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "SEAL-1"
+  },
+  {
+   "gate": "GATE_WINDOW",
+   "id": "WHY-28c1a0cac1c63b",
+   "kind": "printer",
+   "planet": "printforge",
+   "speak": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+   "status": "GATE_WINDOW",
+   "system": "failure-retrieval",
+   "text": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it. optional human gate window + close-final email packet; internal flow may continue labelled",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "GUARD-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-f1f4ce0de09be4",
+   "kind": "failed",
+   "planet": "assay",
+   "speak": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it.",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "failed It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-331c6b22b111af",
+   "kind": "bid",
+   "planet": "assay",
+   "speak": "ROUTE-1 won retrieval bid, promise recorded",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "bid ROUTE-1 won retrieval bid, promise recorded",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-51846033bbc96b",
+   "kind": "departed",
+   "planet": "assay",
+   "speak": "Lesson Courier, native courier aboard",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "departed Lesson Courier, native courier aboard",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-578a7e255bc2c9",
+   "kind": "checkpoint",
+   "planet": "assay",
+   "speak": "Cargo Librarian located manifest.json",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "checkpoint Cargo Librarian located manifest.json",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-62cb6785571fda",
+   "kind": "retrieved",
+   "planet": "assay",
+   "speak": "manifest sealed by hash, original stays",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "retrieved manifest sealed by hash, original stays",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-48d2d5d826d56c",
+   "kind": "arrived",
+   "planet": "assay",
+   "speak": "piece brought back, checkpoint memory",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "arrived piece brought back, checkpoint memory",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-767c31e80e3034",
+   "kind": "reworked",
+   "planet": "assay",
+   "speak": "append-only packet v2",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "reworked append-only packet v2",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "RETRIEVE",
+   "id": "RETRIEVE-aa0a87dd7086d4",
+   "kind": "rechecked",
+   "planet": "assay",
+   "speak": "SEAL-1 independent recheck",
+   "status": "recorded",
+   "system": "retrieval-event",
+   "text": "rechecked SEAL-1 independent recheck",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  }
+ ],
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/FAILURE-RETRIEVAL.md",
+   "hash": "f03f06a8bd95279052d22aded0a55af7eba9c55ccec7b53bfdaec5ccb29bfd21",
+   "id": "2026-12-16-failure-retrieval",
+   "kind": "failure-retrieval",
+   "speak": "Dec 16, 2026 failure learned to speak: why it failed, what piece is missing, where it lives, and retrieval cargo to bring it back. Human and physical pieces open a gate window, never invented.",
+   "text": "Dec 16, 2026 failure learned to speak: why it failed, what piece is missing, where it lives, and retrieval cargo to bring it back. Human and physical pieces open a gate window, never invented."
+  }
+ ],
+ "honest": "36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+ "humanProof": {
+  "canRetrieveInternally": false,
+  "cap": 3,
+  "checker": "SEAL-1",
+  "criterion": "buyer-ready: rights CLEAR + human rehearsal + audit >=80",
+  "decision": "GATE_WINDOW",
+  "emailPacket": {
+   "existingReceipt": "EMAILPACKET-d507d52a3bbd04",
+   "missing": "rights clearance and human rehearsal",
+   "prepared": true,
+   "sent": false,
+   "why": "rights/source clearance does not exist inside OC yet",
+   "window": "rights + rehearsal + owner-review"
+  },
+  "evidence": {
+   "cap": 79,
+   "humanRehearsal": "not_done",
+   "rights": "UNKNOWN"
+  },
+  "failed": true,
+  "id": "WHY-8a40edbbf7464b",
+  "invented": 0,
+  "kind": "rights",
+  "loop_count": 1,
+  "missingPiece": "rights clearance and human rehearsal",
+  "next": "optional human gate window + close-final email packet; internal flow may continue labelled",
+  "packet": "OCF-8B292DA3",
+  "planet": "assay",
+  "speak": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+  "system": "cargo/relay",
+  "truthDeleted": 0,
+  "whereItLives": "outside OC: rights/source clearance does not exist inside OC yet",
+  "whyPlain": "It failed because rights clearance and human rehearsal is missing. buyer-ready: rights CLEAR + human rehearsal + audit >=80 cannot pass without it."
+ },
+ "memory": {
+  "baby": "assay scoped",
+  "cargoLibrarian": [
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it.",
+    "event": "failed",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-f1f4ce0de09be4",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 1,
+    "spot": "assay dock"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "ROUTE-1 won retrieval bid, promise recorded",
+    "event": "bid",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-331c6b22b111af",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 2,
+    "spot": "assay"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "Lesson Courier, native courier aboard",
+    "event": "departed",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-51846033bbc96b",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 3,
+    "spot": "assay spaceport"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "Cargo Librarian located manifest.json",
+    "event": "checkpoint",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-578a7e255bc2c9",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 4,
+    "spot": "command warehouse"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "manifest sealed by hash, original stays",
+    "event": "retrieved",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-62cb6785571fda",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 5,
+    "spot": "command warehouse"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "piece brought back, checkpoint memory",
+    "event": "arrived",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-48d2d5d826d56c",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 6,
+    "spot": "assay dock"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "append-only packet v2",
+    "event": "reworked",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-767c31e80e3034",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 7,
+    "spot": "assay baby librarian"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "SEAL-1 independent recheck",
+    "event": "rechecked",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-aa0a87dd7086d4",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 8,
+    "spot": "assay"
+   }
+  ],
+  "history": "Dec 16, 2026 failure learned to speak: why it failed, what piece is missing, where it lives, and retrieval cargo to bring it back. Human and physical pieces open a gate window, never invented.",
+  "miniLibrarians": [
+   "ROUTE-1",
+   "SEAL-1"
+  ]
+ },
+ "nextProof": "phone test one failure window; human rehearsal/rights",
+ "physicalProof": {
+  "canRetrieveInternally": false,
+  "cap": 3,
+  "checker": "GUARD-1",
+  "criterion": "test print measured and photographed",
+  "decision": "GATE_WINDOW",
+  "emailPacket": {
+   "missing": "real printer, filament and test print",
+   "prepared": true,
+   "sent": false,
+   "why": "real printer, filament and test print are physical"
+  },
+  "evidence": {
+   "blocked": "printer, filament and a test print: Ace/owner packet"
+  },
+  "failed": true,
+  "id": "WHY-28c1a0cac1c63b",
+  "invented": 0,
+  "kind": "printer",
+  "loop_count": 0,
+  "missingPiece": "real printer, filament and test print",
+  "next": "optional human gate window + close-final email packet; internal flow may continue labelled",
+  "packet": "printforge readiness",
+  "planet": "printforge",
+  "speak": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it. That piece cannot be made inside OC. Gate window open. Nothing invented.",
+  "system": "schematic",
+  "truthDeleted": 0,
+  "whereItLives": "outside OC: real printer, filament and test print are physical",
+  "whyPlain": "It failed because real printer, filament and test print is missing. test print measured and photographed cannot pass without it."
+ },
+ "planetSheetsUpdated": {
+  "dropworld": 0,
+  "sheetsAndSchematics": 320,
+  "withRetrieval": 320
+ },
+ "process": [
+  "fail",
+  "plain why",
+  "criterion + evidence",
+  "missing piece",
+  "where it lives",
+  "bid",
+  "retrieval cargo + agent travel",
+  "checkpoint memory",
+  "bring back",
+  "append-only version",
+  "independent recheck",
+  "cap 3 or gate window"
+ ],
+ "proof": {
+  "appendOnly": {
+   "truthDeleted": 0,
+   "v1": [
+    "goods.md",
+    "goods.html",
+    "blank.csv",
+    "goods.ai.json"
+   ],
+   "v2": [
+    "goods.md",
+    "goods.html",
+    "blank.csv",
+    "goods.ai.json",
+    "manifest.json"
+   ]
+  },
+  "diagnosis": {
+   "canRetrieveInternally": true,
+   "cap": 3,
+   "checker": "SEAL-1",
+   "criterion": "Assay hash check: sealed manifest present and every file hash exact",
+   "decision": "RETRIEVE",
+   "evidence": {
+    "cap": 79,
+    "manifestInSlice": false,
+    "rights": "UNKNOWN",
+    "sliceFiles": [
+     "goods.md",
+     "goods.html",
+     "blank.csv",
+     "goods.ai.json"
+    ]
+   },
+   "failed": true,
+   "id": "WHY-6982a7d468871f",
+   "invented": 0,
+   "kind": "manifest",
+   "loop_count": 0,
+   "missingPiece": "manifest.json",
+   "next": "bid -> ROUTE-1 travels by Lesson Courier -> checkpoint -> bring back -> append-only -> SEAL-1 rechecks",
+   "packet": "OCF-8B292DA3",
+   "planet": "assay",
+   "speak": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it. It lives at Cargo Librarian + warehouse. Retrieval cargo going to get it.",
+   "system": "cheat-sheet/schematic",
+   "truthDeleted": 0,
+   "whereItLives": {
+    "agent": "ROUTE-1",
+    "library": "Cargo Librarian + warehouse",
+    "planet": "command",
+    "ship": "Lesson Courier"
+   },
+   "whyPlain": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it."
+  },
+  "events": [
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "It failed because manifest.json is missing. Assay hash check: sealed manifest present and every file hash exact cannot pass without it.",
+    "event": "failed",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-f1f4ce0de09be4",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 1,
+    "spot": "assay dock"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "ROUTE-1 won retrieval bid, promise recorded",
+    "event": "bid",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-331c6b22b111af",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 2,
+    "spot": "assay"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "Lesson Courier, native courier aboard",
+    "event": "departed",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-51846033bbc96b",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 3,
+    "spot": "assay spaceport"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "Cargo Librarian located manifest.json",
+    "event": "checkpoint",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-578a7e255bc2c9",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 4,
+    "spot": "command warehouse"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "manifest sealed by hash, original stays",
+    "event": "retrieved",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-62cb6785571fda",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 5,
+    "spot": "command warehouse"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "piece brought back, checkpoint memory",
+    "event": "arrived",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-48d2d5d826d56c",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 6,
+    "spot": "assay dock"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "append-only packet v2",
+    "event": "reworked",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-767c31e80e3034",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 7,
+    "spot": "assay baby librarian"
+   },
+   {
+    "cargo": "OCF-8B292DA3",
+    "detail": "SEAL-1 independent recheck",
+    "event": "rechecked",
+    "hash": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc",
+    "id": "RETRIEVE-aa0a87dd7086d4",
+    "label": "recorded packet; retrieval route in OC simulation",
+    "loop_count": 1,
+    "n": 8,
+    "spot": "assay"
+   }
+  ],
+  "loop_count": 1,
+  "recheck": {
+   "allExact": true,
+   "auditCap": 79,
+   "buyerReady": false,
+   "checker": "SEAL-1",
+   "criterionNow": "PASS internal",
+   "hashChecks": {
+    "blank.csv": true,
+    "goods.ai.json": true,
+    "goods.html": true,
+    "goods.md": true
+   },
+   "maker": "QUILL"
+  },
+  "retrieved": {
+   "by": "ROUTE-1 Lesson Courier",
+   "bytes": 756,
+   "from": "command warehouse / Cargo Librarian",
+   "manifestKeys": [
+    "buyerReady",
+    "checker",
+    "combo",
+    "design",
+    "files",
+    "humanRehearsal",
+    "locals",
+    "maker",
+    "planet",
+    "rights",
+    "run",
+    "score_capped"
+   ],
+   "originalDeleted": false,
+   "piece": "manifest.json",
+   "sha256": "1792009029a04ab33cf4f9d6e13201c31c9d262b6f29b9fd240bdb09a8fc92bc"
+  }
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "schema": "oc-failure-retrieval-v1",
+ "sources": {
+  "cheat-sheet": {
+   "agent": "planet worker",
+   "library": "baby librarian",
+   "planet": "home planet",
+   "ship": "Data Skiff"
+  },
+  "checkpoint": {
+   "agent": "ROUTE-1",
+   "library": "Cargo Librarian",
+   "planet": "command",
+   "ship": "Data Skiff"
+  },
+  "correction-rule": {
+   "agent": "Master Orchestrator",
+   "library": "Color Memory Bank",
+   "planet": "command",
+   "ship": "event bus"
+  },
+  "criteria": {
+   "agent": "Echo",
+   "library": "HQ criteria 458",
+   "planet": "almanac",
+   "ship": "Lesson Courier"
+  },
+  "domain-piece": {
+   "agent": "domain agent",
+   "library": "that baby librarian",
+   "planet": "planet that produces it",
+   "ship": "Cargo Hauler"
+  },
+  "experiment": {
+   "agent": "Nia Compass",
+   "library": "big R&D",
+   "planet": "rnd",
+   "ship": "Cargo Hauler"
+  },
+  "hash": {
+   "agent": "assay-monitor",
+   "library": "assay baby librarian",
+   "planet": "assay",
+   "ship": "Data Skiff"
+  },
+  "manifest": {
+   "agent": "ROUTE-1",
+   "library": "Cargo Librarian + warehouse",
+   "planet": "command",
+   "ship": "Lesson Courier"
+  }
+ },
+ "tenParts": [
+  "1 plain why",
+  "2 exact criterion and evidence",
+  "3 missing piece named",
+  "4 where it lives",
+  "5 bid and retrieval cargo",
+  "6 agent travel and checkpoints",
+  "7 append-only version",
+  "8 independent recheck cap 3",
+  "9 human physical honest",
+  "10 filter cinematic lore memory"
+ ],
+ "userExact": "Wait a minute. Um even if it failed it should say why did it fail and go retrieve that missing piece. We need to design that part inside this process."
+}

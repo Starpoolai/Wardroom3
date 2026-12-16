@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 8,
+ "id": "08_listing",
+ "title": "Listing draft, no publish",
+ "gate": "listing words ready; price and publish need research + owner",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Write the listing title from the recorded title",
+   "owner": "VANTA",
+   "input": "warehouse record",
+   "output": "listing title",
+   "proof": "title matches record",
+   "fail": "no new claims in title"
+  },
+  {
+   "n": 2,
+   "do": "Write what it does in plain buyer words",
+   "owner": "VANTA",
+   "input": "job line",
+   "output": "description",
+   "proof": "job, not universe, described",
+   "fail": "rewrite hype"
+  },
+  {
+   "n": 3,
+   "do": "List exactly what is in the package",
+   "owner": "PACK-1",
+   "input": "manifest",
+   "output": "contents list",
+   "proof": "files named",
+   "fail": "blocked: contents unknown"
+  },
+  {
+   "n": 4,
+   "do": "Say who it is for: the recorded audience",
+   "owner": "VANTA",
+   "input": "combo record",
+   "output": "audience line",
+   "proof": "two-person shop",
+   "fail": "no wider audience claimed"
+  },
+  {
+   "n": 5,
+   "do": "Say limits plainly",
+   "owner": "SEAL-1",
+   "input": "goods.md limits",
+   "output": "limits line",
+   "proof": "records work, decides nothing legal/medical",
+   "fail": "stop: limits hidden"
+  },
+  {
+   "n": 6,
+   "do": "No price without current market research",
+   "owner": "Ace",
+   "input": "market rule",
+   "output": "price = NOT SET",
+   "proof": "no number invented",
+   "fail": "research first, dated"
+  },
+  {
+   "n": 7,
+   "do": "No storefront publish without owner tap",
+   "owner": "Ace",
+   "input": "owner gate",
+   "output": "publish = NO",
+   "proof": "draft file only",
+   "fail": "stop: silent publish"
+  },
+  {
+   "n": 8,
+   "do": "Check listing against checker claims",
+   "owner": "GUARD-1",
+   "input": "listing + checker",
+   "output": "claims verdict",
+   "proof": "nothing beyond proof",
+   "fail": "cut unproved claim"
+  },
+  {
+   "n": 9,
+   "do": "Save listing draft beside the package",
+   "owner": "locals:social",
+   "input": "listing text",
+   "output": "listing-draft.md",
+   "proof": "hash recorded",
+   "fail": "blocked: listing lost"
+  },
+  {
+   "n": 10,
+   "do": "Cue price research + owner decision",
+   "owner": "Ace",
+   "input": "listing draft",
+   "output": "open question",
+   "proof": "question in report",
+   "fail": "gate stays blocked"
+  }
+ ]
+}

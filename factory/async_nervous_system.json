@@ -1,0 +1,526 @@
+{
+ "agents": {
+  "cortex": "Ace Master Orchestrator, idle until escalation",
+  "decider": "deterministic OC",
+  "motor": [
+   "ROUTE-1",
+   "PACK-1",
+   "SEAL-1"
+  ],
+  "sensory": [
+   "ATLAS",
+   "RADAR-1",
+   "Echo"
+  ]
+ },
+ "at": "2026-12-16 07:47 PST",
+ "bus": {
+  "idempotent": true,
+  "kind": "asyncio.Queue per topic",
+  "maxsize": 64,
+  "microPayloadBytes": 1024,
+  "nats": "PARTIAL adapter seam only; not installed/downloaded",
+  "redis": "PARTIAL adapter seam only; not installed/downloaded",
+  "topics": [
+   "sensor_input",
+   "state_shift",
+   "escalation",
+   "cargo",
+   "color"
+  ]
+ },
+ "cinematicActions": [
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system cargo SIG-cargo-normal: REFLEX_EXECUTED_INTERNAL.",
+   "text": "Nervous system cargo SIG-cargo-normal: REFLEX_EXECUTED_INTERNAL."
+  },
+  {
+   "kind": "async-signal",
+   "label": "simulation",
+   "speak": "Nervous system color SIG-color-anomaly: CORTEX_ESCALATION.",
+   "text": "Nervous system color SIG-color-anomaly: CORTEX_ESCALATION."
+  },
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system color SIG-color-normal: REFLEX_EXECUTED_INTERNAL.",
+   "text": "Nervous system color SIG-color-normal: REFLEX_EXECUTED_INTERNAL."
+  },
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system escalation SIG-external: NEEDS_EXPLICIT_TAP.",
+   "text": "Nervous system escalation SIG-external: NEEDS_EXPLICIT_TAP."
+  },
+  {
+   "kind": "async-signal",
+   "label": "simulation",
+   "speak": "Nervous system state_shift SIG-low-confidence: CORTEX_ESCALATION.",
+   "text": "Nervous system state_shift SIG-low-confidence: CORTEX_ESCALATION."
+  },
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system sensor_input SIG-sealed: STOP_SEALED.",
+   "text": "Nervous system sensor_input SIG-sealed: STOP_SEALED."
+  },
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system sensor_input SIG-sensor-normal: REFLEX_EXECUTED_INTERNAL.",
+   "text": "Nervous system sensor_input SIG-sensor-normal: REFLEX_EXECUTED_INTERNAL."
+  },
+  {
+   "kind": "async-signal",
+   "label": "recorded",
+   "speak": "Nervous system state_shift SIG-stale: REFLEX_EXECUTED_INTERNAL.",
+   "text": "Nervous system state_shift SIG-stale: REFLEX_EXECUTED_INTERNAL."
+  },
+  {
+   "kind": "async-signal",
+   "label": "simulation",
+   "speak": "Nervous system cargo SIG-ttl: DROP_TO_RD.",
+   "text": "Nervous system cargo SIG-ttl: DROP_TO_RD."
+  }
+ ],
+ "contradictions": {
+  "contradictions": 0,
+  "named": [
+   [
+    "non-blocking vs infinite daemon",
+    "finite supervised listeners with sentinels in proof"
+   ],
+   [
+    "confidence execute vs gates",
+    "sealed/external/ttl rails checked before confidence"
+   ],
+   [
+    "prune stale vs truth",
+    "stale blackboard archived, truthDeleted 0"
+   ]
+  ],
+  "pairs": 90
+ },
+ "countermeasures": [
+  "original/versioned truth preserved",
+  "golden regression",
+  "canary or shadow first",
+  "rollback by hash",
+  "missing-rule/drift detector",
+  "full-context escalation",
+  "independent deterministic checker",
+  "audit receipt"
+ ],
+ "display": {
+  "indexHtmlChanged": false,
+  "motionIsProof": false,
+  "phoneTested": false,
+  "sameInterface": true,
+  "where": "existing FILTER / Cinematic Display Filter / HUD data"
+ },
+ "filterRows": [
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-cargo-normal",
+   "kind": "cargo",
+   "planet": "command",
+   "speak": "Nervous system cargo SIG-cargo-normal: REFLEX_EXECUTED_INTERNAL.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system cargo SIG-cargo-normal: REFLEX_EXECUTED_INTERNAL.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-color-anomaly",
+   "kind": "color",
+   "planet": "command",
+   "speak": "Nervous system color SIG-color-anomaly: CORTEX_ESCALATION.",
+   "status": "simulation",
+   "system": "async-nervous",
+   "text": "Nervous system color SIG-color-anomaly: CORTEX_ESCALATION.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-color-normal",
+   "kind": "color",
+   "planet": "command",
+   "speak": "Nervous system color SIG-color-normal: REFLEX_EXECUTED_INTERNAL.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system color SIG-color-normal: REFLEX_EXECUTED_INTERNAL.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-external",
+   "kind": "escalation",
+   "planet": "command",
+   "speak": "Nervous system escalation SIG-external: NEEDS_EXPLICIT_TAP.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system escalation SIG-external: NEEDS_EXPLICIT_TAP.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-low-confidence",
+   "kind": "state_shift",
+   "planet": "command",
+   "speak": "Nervous system state_shift SIG-low-confidence: CORTEX_ESCALATION.",
+   "status": "simulation",
+   "system": "async-nervous",
+   "text": "Nervous system state_shift SIG-low-confidence: CORTEX_ESCALATION.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-sealed",
+   "kind": "sensor_input",
+   "planet": "command",
+   "speak": "Nervous system sensor_input SIG-sealed: STOP_SEALED.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system sensor_input SIG-sealed: STOP_SEALED.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-sensor-normal",
+   "kind": "sensor_input",
+   "planet": "command",
+   "speak": "Nervous system sensor_input SIG-sensor-normal: REFLEX_EXECUTED_INTERNAL.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system sensor_input SIG-sensor-normal: REFLEX_EXECUTED_INTERNAL.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-stale",
+   "kind": "state_shift",
+   "planet": "command",
+   "speak": "Nervous system state_shift SIG-stale: REFLEX_EXECUTED_INTERNAL.",
+   "status": "recorded",
+   "system": "async-nervous",
+   "text": "Nervous system state_shift SIG-stale: REFLEX_EXECUTED_INTERNAL.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  },
+  {
+   "gate": "UNKNOWN",
+   "id": "SIG-ttl",
+   "kind": "cargo",
+   "planet": "command",
+   "speak": "Nervous system cargo SIG-ttl: DROP_TO_RD.",
+   "status": "simulation",
+   "system": "async-nervous",
+   "text": "Nervous system cargo SIG-ttl: DROP_TO_RD.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ATLAS"
+  }
+ ],
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/COLOR-PREDICTION.md",
+   "hash": "be43fbc1b898dea710d83eab4f3dea1947aeeb3d2ccd2e6d33fd264163dbe8bb",
+   "id": "2026-12-16-async-nervous",
+   "kind": "async-nervous",
+   "speak": "Dec 16, 2026 OC got an async nervous system: event-bus spinal cord, blackboard, reflex agents, and a Cortex that wakes only for low confidence or anomaly. Finite and supervised; gates still decided.",
+   "text": "Dec 16, 2026 OC got an async nervous system: event-bus spinal cord, blackboard, reflex agents, and a Cortex that wakes only for low confidence or anomaly. Finite and supervised; gates still decided."
+  }
+ ],
+ "honest": "36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+ "miniLibrarianEntries": [
+  {
+   "agent": "ATLAS",
+   "kind": "async-nervous",
+   "label": "recorded+simulation",
+   "text": "Event bus, blackboard, reflex, Cortex escalation, ttl."
+  },
+  {
+   "agent": "RADAR-1",
+   "kind": "async-nervous",
+   "label": "recorded+simulation",
+   "text": "Event bus, blackboard, reflex, Cortex escalation, ttl."
+  },
+  {
+   "agent": "Echo",
+   "kind": "async-nervous",
+   "label": "recorded+simulation",
+   "text": "Event bus, blackboard, reflex, Cortex escalation, ttl."
+  },
+  {
+   "agent": "ROUTE-1",
+   "kind": "async-nervous",
+   "label": "recorded+simulation",
+   "text": "Event bus, blackboard, reflex, Cortex escalation, ttl."
+  },
+  {
+   "agent": "SEAL-1",
+   "kind": "async-nervous",
+   "label": "recorded+simulation",
+   "text": "Event bus, blackboard, reflex, Cortex escalation, ttl."
+  }
+ ],
+ "nextProof": "shared live state and phone test; Redis/NATS only if he approves",
+ "proof": {
+  "blackboardArchive": [
+   {
+    "archivedAtCycle": 10,
+    "cycle": 1,
+    "key": "SIG-stale",
+    "source": "ATLAS",
+    "truthDeleted": 0,
+    "value": {
+     "action": "record",
+     "confidence": 0.91,
+     "cycle": 1,
+     "hop": 0,
+     "id": "SIG-stale",
+     "label": "recorded",
+     "payload": {
+      "text": "old short-term state"
+     },
+     "planet": "command",
+     "source": "ATLAS",
+     "topic": "state_shift",
+     "ttl": 5
+    }
+   }
+  ],
+  "blackboardLive": [
+   "SIG-cargo-normal",
+   "SIG-color-anomaly",
+   "SIG-color-normal",
+   "SIG-external",
+   "SIG-low-confidence",
+   "SIG-sealed",
+   "SIG-sensor-normal",
+   "SIG-ttl"
+  ],
+  "concurrentSignals": 9,
+  "cortex": {
+   "decisions": [
+    {
+     "actionPaused": false,
+     "cortex": "Ace Master Orchestrator proposes; deterministic OC decides",
+     "decision": "CORTEX_ESCALATION",
+     "label": "simulation",
+     "signal": "SIG-low-confidence",
+     "why": "confidence <0.85"
+    },
+    {
+     "actionPaused": true,
+     "cortex": "Ace Master Orchestrator proposes; deterministic OC decides",
+     "decision": "CORTEX_ESCALATION",
+     "label": "simulation",
+     "signal": "SIG-color-anomaly",
+     "why": "anomaly Delta-E >5"
+    }
+   ],
+   "state": "idle",
+   "wakes": 2
+  },
+  "daemon": false,
+  "duplicate": {
+   "duplicate": true,
+   "id": "SIG-color-normal"
+  },
+  "finite": true,
+  "published": [
+   {
+    "id": "SIG-color-normal",
+    "queued": true,
+    "topic": "color"
+   },
+   {
+    "id": "SIG-sensor-normal",
+    "queued": true,
+    "topic": "sensor_input"
+   },
+   {
+    "id": "SIG-cargo-normal",
+    "queued": true,
+    "topic": "cargo"
+   },
+   {
+    "id": "SIG-color-anomaly",
+    "queued": true,
+    "topic": "color"
+   },
+   {
+    "id": "SIG-low-confidence",
+    "queued": true,
+    "topic": "state_shift"
+   },
+   {
+    "id": "SIG-ttl",
+    "queued": true,
+    "topic": "cargo"
+   },
+   {
+    "id": "SIG-external",
+    "queued": true,
+    "topic": "escalation"
+   },
+   {
+    "id": "SIG-sealed",
+    "queued": true,
+    "topic": "sensor_input"
+   },
+   {
+    "id": "SIG-stale",
+    "queued": true,
+    "topic": "state_shift"
+   }
+  ],
+  "rdLog": [
+   {
+    "decision": "DROP_TO_RD",
+    "hop": 6,
+    "label": "simulation",
+    "signal": "SIG-ttl",
+    "signalData": {
+     "action": "file",
+     "confidence": 0.95,
+     "cycle": 10,
+     "hop": 6,
+     "id": "SIG-ttl",
+     "label": "simulation",
+     "payload": {
+      "sku": "OCF-8B292DA3"
+     },
+     "planet": "command",
+     "source": "ROUTE-1",
+     "topic": "cargo",
+     "ttl": 5
+    },
+    "truthDeleted": 0,
+    "why": "hop >5 or ttl spent"
+   }
+  ],
+  "receipts": [
+   {
+    "action": "file",
+    "confidence": 0.9,
+    "decision": "REFLEX_EXECUTED_INTERNAL",
+    "label": "recorded",
+    "signal": "SIG-cargo-normal",
+    "topic": "cargo"
+   },
+   {
+    "actionPaused": true,
+    "cortex": "Ace Master Orchestrator proposes; deterministic OC decides",
+    "decision": "CORTEX_ESCALATION",
+    "label": "simulation",
+    "signal": "SIG-color-anomaly",
+    "topic": "color",
+    "why": "anomaly Delta-E >5"
+   },
+   {
+    "action": "predict",
+    "confidence": 0.94,
+    "decision": "REFLEX_EXECUTED_INTERNAL",
+    "label": "recorded",
+    "signal": "SIG-color-normal",
+    "topic": "color"
+   },
+   {
+    "decision": "NEEDS_EXPLICIT_TAP",
+    "executed": false,
+    "signal": "SIG-external",
+    "topic": "escalation",
+    "why": "real external action"
+   },
+   {
+    "actionPaused": false,
+    "cortex": "Ace Master Orchestrator proposes; deterministic OC decides",
+    "decision": "CORTEX_ESCALATION",
+    "label": "simulation",
+    "signal": "SIG-low-confidence",
+    "topic": "state_shift",
+    "why": "confidence <0.85"
+   },
+   {
+    "decision": "STOP_SEALED",
+    "signal": "SIG-sealed",
+    "topic": "sensor_input",
+    "why": "sealed"
+   },
+   {
+    "action": "record",
+    "confidence": 0.92,
+    "decision": "REFLEX_EXECUTED_INTERNAL",
+    "label": "recorded",
+    "signal": "SIG-sensor-normal",
+    "topic": "sensor_input"
+   },
+   {
+    "action": "record",
+    "confidence": 0.91,
+    "decision": "REFLEX_EXECUTED_INTERNAL",
+    "label": "recorded",
+    "signal": "SIG-stale",
+    "topic": "state_shift"
+   },
+   {
+    "decision": "DROP_TO_RD",
+    "hop": 6,
+    "label": "simulation",
+    "signal": "SIG-ttl",
+    "topic": "cargo",
+    "why": "hop >5 or ttl spent"
+   }
+  ],
+  "staleArchived": [
+   "SIG-stale"
+  ],
+  "truthDeleted": 0
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "schema": "oc-async-nervous-system-v1",
+ "tenParts": [
+  "1 Event Bus spinal cord, asyncio.Queue per topic",
+  "2 strict micro-payload dataclasses, size and schema caps",
+  "3 pub/sub sensor_input state_shift escalation cargo color",
+  "4 Blackboard short-term, heartbeat stale to archive",
+  "5 sensory Reflex Agents detect without blocking",
+  "6 motor Reflex Agents execute internal at confidence >=0.85",
+  "7 Cortex idle until confidence <0.85 or anomaly",
+  "8 signal ttl and hop >5 to R&D/log",
+  "9 deterministic rails, gates, external explicit tap",
+  "10 finite supervised listeners, filter cinematic lore"
+ ],
+ "thresholds": {
+  "cortex": "confidence <0.85 or Delta-E >5 anomaly",
+  "hop": ">5 drop to R&D/log",
+  "reflexInternal": "confidence >=0.85",
+  "stale": "heartbeat archive"
+ },
+ "tokenStreaming": {
+  "modelConnected": false,
+  "status": "PARTIAL seam only",
+  "tokensClaimed": 0
+ }
+}

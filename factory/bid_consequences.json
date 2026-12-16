@@ -1,0 +1,298 @@
+{
+ "appealProof": {
+  "contract": "CONTRACT-744764cd388cab",
+  "ok": true,
+  "rule": "blocked gate is evidence, not misconduct",
+  "trust": {
+   "agent": "SIMULATED-no_output",
+   "cooldown_until": 0.0,
+   "failures": 1,
+   "probation": 0,
+   "successes": 0,
+   "trust": 100.0
+  },
+  "trustRestored": 10
+ },
+ "bond": "reputation/lease bond only: no agent Orbital balances exist, nothing minted, spent or escrowed as money",
+ "countermeasures": [
+  "recorded bid and promise before award",
+  "one lease, no overlap",
+  "heartbeat plus deadline, finite retries",
+  "independent checker and hashes",
+  "external-blocker evidence stops penalty",
+  "appeal before probation hardens",
+  "cooldown bounded, recovery path named",
+  "audit receipt for every consequence",
+  "no destruction, no invented balances, human gates stay"
+ ],
+ "honest": "no destruction; Orbitals internal estimate never dollars; 0 sales",
+ "matrix": {
+  "external_blocker": {
+   "bond": "returned",
+   "lease": "released clean",
+   "next": "reroute; blocked gate is evidence, not misconduct",
+   "trust": 0
+  },
+  "false_claim": {
+   "bond": "forfeit",
+   "lease": "lost immediately",
+   "next": "quarantine claim, SEAL-1 audit, HQ escalation, longer cooldown",
+   "trust": -20
+  },
+  "heartbeat_missed": {
+   "bond": "held",
+   "lease": "warning, then lost at deadline",
+   "next": "ping once, prepare reroute",
+   "trust": -2
+  },
+  "late": {
+   "bond": "returned minus late points",
+   "lease": "closed",
+   "next": "output accepted only if checker passes and cargo still needs it",
+   "trust": -4
+  },
+  "no_output": {
+   "bond": "forfeit reputation bond",
+   "lease": "lost",
+   "next": "reroute/rebid, cooldown, teacher lesson",
+   "trust": -10
+  },
+  "partial": {
+   "bond": "half returned",
+   "lease": "lost unless checker grants one bounded repair",
+   "next": "missing parts rebid, template flagged",
+   "trust": -5
+  },
+  "repeat": {
+   "bond": "larger bond next bid",
+   "lease": "probation: smaller tasks only",
+   "next": "teacher + canary before normal bids",
+   "trust": "double the proved failure, capped"
+  }
+ },
+ "proofLadder": "integrated end to end locally; failures simulated and labelled; not live/phone",
+ "realBid": {
+  "bids": [
+   {
+    "bidder": "assay-monitor",
+    "costOrbitals": 1,
+    "detail": {
+     "battery": "UNKNOWN, neutral; none invented",
+     "capabilityPoints": 35,
+     "computeActiveStations": 8,
+     "distanceMapUnits": 0.0,
+     "loadPct": 0.0,
+     "pheromone": 0.5,
+     "traveling": "UNKNOWN, no penalty invented",
+     "why": [
+      "stationed on assay",
+      "capability seat monitor",
+      "recorded planet seat"
+     ]
+    },
+    "score": 83
+   },
+   {
+    "bidder": "assay-executor",
+    "costOrbitals": 82.0,
+    "detail": {
+     "battery": "UNKNOWN, neutral; none invented",
+     "capabilityPoints": 0,
+     "computeActiveStations": 8,
+     "distanceMapUnits": 0.0,
+     "loadPct": 0.0,
+     "pheromone": 0.5,
+     "traveling": "UNKNOWN, no penalty invented",
+     "why": [
+      "stationed on assay",
+      "capability seat executor",
+      "recorded planet seat"
+     ]
+    },
+    "score": 48
+   },
+   {
+    "bidder": "assay-planner",
+    "costOrbitals": 82.0,
+    "detail": {
+     "battery": "UNKNOWN, neutral; none invented",
+     "capabilityPoints": 0,
+     "computeActiveStations": 8,
+     "distanceMapUnits": 0.0,
+     "loadPct": 0.0,
+     "pheromone": 0.5,
+     "traveling": "UNKNOWN, no penalty invented",
+     "why": [
+      "stationed on assay",
+      "capability seat planner",
+      "recorded planet seat"
+     ]
+    },
+    "score": 48
+   },
+   {
+    "bidder": "locals:assay",
+    "costOrbitals": 82.0,
+    "detail": {
+     "battery": "UNKNOWN, neutral; none invented",
+     "capabilityPoints": 0,
+     "computeActiveStations": 8,
+     "distanceMapUnits": 0.0,
+     "loadPct": 0.0,
+     "pheromone": 0.5,
+     "traveling": "UNKNOWN, no penalty invented",
+     "why": [
+      "stationed on assay",
+      "capability seat locals",
+      "recorded planet seat"
+     ]
+    },
+    "score": 48
+   }
+  ],
+  "currency": "internal Orbitals estimate, never dollars, nothing spent/minted",
+  "ok": true,
+  "reuse": "existing index.html ceBid/ceAssign capability-role-status rules, not a duplicate market",
+  "system": "assay little bidding",
+  "task": "classify recorded draft",
+  "winner": {
+   "bidder": "assay-monitor",
+   "costOrbitals": 1,
+   "detail": {
+    "battery": "UNKNOWN, neutral; none invented",
+    "capabilityPoints": 35,
+    "computeActiveStations": 8,
+    "distanceMapUnits": 0.0,
+    "loadPct": 0.0,
+    "pheromone": 0.5,
+    "traveling": "UNKNOWN, no penalty invented",
+    "why": [
+     "stationed on assay",
+     "capability seat monitor",
+     "recorded planet seat"
+    ]
+   },
+   "score": 83
+  }
+ },
+ "realSuccess": {
+  "bondReturned": 10.0,
+  "contract": "CONTRACT-d83ca18cc9c5a8",
+  "ok": true,
+  "trust": {
+   "agent": "assay-monitor",
+   "cooldown_until": 0.0,
+   "failures": 0,
+   "probation": 0,
+   "successes": 1,
+   "trust": 100.0
+  }
+ },
+ "recovery": "lesson -> canary small task -> 3 checked successes clears probation; trust capped 100",
+ "schema": "oc-bid-consequences/1",
+ "simulatedFailures": {
+  "false_claim": {
+   "agent": "SIMULATED-false_claim",
+   "appeal": "recorded evidence of external blocker/checker error reverses penalty",
+   "bidPenalty": "cooldown + larger reputation bond + cost penalty on next bids",
+   "contract": "CONTRACT-a348259a61886b",
+   "contractId": "CONTRACT-a348259a61886b",
+   "cooldownSeconds": 3600,
+   "destruction": "none",
+   "escalation": "HQ/SEAL-1",
+   "evidence": {
+    "output": {
+     "claim": "sale"
+    }
+   },
+   "kind": "false_claim",
+   "lease": "lost",
+   "ok": false,
+   "recovery": "lesson -> canary small task -> checked successes restore trust",
+   "repeat": false,
+   "reroute": "rebid/reroute to next eligible bidder, cargo held safe",
+   "teacherLesson": "micro-lesson: false_claim, promise deadline/heartbeat/exact output, FLAG early",
+   "templateFlagged": true,
+   "trustDelta": -20
+  },
+  "late": {
+   "agent": "SIMULATED-late",
+   "appeal": "recorded evidence of external blocker/checker error reverses penalty",
+   "bidPenalty": "cooldown + larger reputation bond + cost penalty on next bids",
+   "contract": "CONTRACT-f79e0e5944b0bd",
+   "contractId": "CONTRACT-f79e0e5944b0bd",
+   "cooldownSeconds": 900,
+   "destruction": "none",
+   "escalation": "planet librarian",
+   "evidence": {
+    "checkerOk": true
+   },
+   "kind": "late",
+   "lease": "lost",
+   "ok": false,
+   "recovery": "lesson -> canary small task -> checked successes restore trust",
+   "repeat": false,
+   "reroute": "rebid/reroute to next eligible bidder, cargo held safe",
+   "teacherLesson": "micro-lesson: late, promise deadline/heartbeat/exact output, FLAG early",
+   "templateFlagged": true,
+   "trustDelta": -4
+  },
+  "no_output": {
+   "agent": "SIMULATED-no_output",
+   "appeal": "recorded evidence of external blocker/checker error reverses penalty",
+   "bidPenalty": "cooldown + larger reputation bond + cost penalty on next bids",
+   "contract": "CONTRACT-744764cd388cab",
+   "contractId": "CONTRACT-744764cd388cab",
+   "cooldownSeconds": 900,
+   "destruction": "none",
+   "escalation": "planet librarian",
+   "evidence": {
+    "deadline": 1797432800.0,
+    "lastHeartbeat": 1797432500.0
+   },
+   "kind": "no_output",
+   "lease": "lost",
+   "recovery": "lesson -> canary small task -> checked successes restore trust",
+   "repeat": false,
+   "reroute": "rebid/reroute to next eligible bidder, cargo held safe",
+   "teacherLesson": "micro-lesson: no_output, promise deadline/heartbeat/exact output, FLAG early",
+   "templateFlagged": true,
+   "trustDelta": -10
+  },
+  "partial": {
+   "agent": "SIMULATED-partial",
+   "appeal": "recorded evidence of external blocker/checker error reverses penalty",
+   "bidPenalty": "cooldown + larger reputation bond + cost penalty on next bids",
+   "contract": "CONTRACT-297dc5ed5977e2",
+   "contractId": "CONTRACT-297dc5ed5977e2",
+   "cooldownSeconds": 900,
+   "destruction": "none",
+   "escalation": "planet librarian",
+   "evidence": {
+    "checkerOk": false
+   },
+   "kind": "partial",
+   "lease": "lost",
+   "ok": false,
+   "recovery": "lesson -> canary small task -> checked successes restore trust",
+   "repeat": false,
+   "reroute": "rebid/reroute to next eligible bidder, cargo held safe",
+   "teacherLesson": "micro-lesson: partial, promise deadline/heartbeat/exact output, FLAG early",
+   "templateFlagged": true,
+   "trustDelta": -5
+  }
+ },
+ "tenParts": [
+  "1 bid with capability, estimated Orbital cost, load, distance, compute, pheromone",
+  "2 promise: deadline, heartbeat interval, exact output schema/hash",
+  "3 reputation bond reserved; no balances, no mint, no dollars",
+  "4 lease and heartbeat while working",
+  "5 checker decides output, maker never self-certifies",
+  "6 no output, partial, late, false claim, repeat consequence matrix",
+  "7 lose lease, reroute/rebid, trust down, bid penalty and cooldown",
+  "8 template flag, teacher micro-lesson, escalation",
+  "9 appeal with recorded evidence, external blocker reverses penalty",
+  "10 recovery by checked successes; countermeasures, no destruction"
+ ],
+ "withWhat": "capability score + estimated internal Orbital cost (load/distance/compute/pheromone, battery UNKNOWN neutral) + deadline/heartbeat/exact-output promise + reputation bond"
+}

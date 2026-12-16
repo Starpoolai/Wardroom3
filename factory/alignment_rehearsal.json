@@ -1,0 +1,994 @@
+{
+ "schema": "oc-alignment-rehearsal/1",
+ "at": {
+  "utc": "2026-12-16T08:16:12.294022+00:00",
+  "pst": "2026-12-16T00:16:12.294022-08:00"
+ },
+ "counts": {
+  "real": 45,
+  "simulated": 0,
+  "factory-run": 8,
+  "tracking-hop": 33,
+  "criteria-duck": 4
+ },
+ "backtest": {
+  "method": "expanding window: train only on earlier hops, predict the next before its outcome",
+  "hops": 33,
+  "called": 20,
+  "unknown": 13,
+  "correct": 18,
+  "accuracy": 0.9,
+  "baselinePastMajorityCorrect": 15,
+  "baselineAccuracy": 0.75,
+  "duck": {
+   "moments": 4,
+   "prediction": "UNKNOWN",
+   "why": "4 stages is under the evidence floor; no accuracy claimed"
+  },
+  "honest": "dataInPlace is a real pre-hop ledger fact, so aligned hops are nearly determined; this proves timing on recorded truth, not foresight about the outside world",
+  "rows": [
+   {
+    "moment": "M009",
+    "label": "hop 1 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 0,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": null
+   },
+   {
+    "moment": "M010",
+    "label": "hop 2 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 1,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M011",
+    "label": "hop 3 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 2,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M012",
+    "label": "hop 4 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 3,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M013",
+    "label": "hop 5 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 4,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M014",
+    "label": "hop 6 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 5,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M015",
+    "label": "hop 7 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 6,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M016",
+    "label": "hop 8 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 7,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M017",
+    "label": "hop 9 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 8,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M018",
+    "label": "hop 10 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 9,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M019",
+    "label": "hop 11 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 10,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M020",
+    "label": "hop 12 round1-nearest-color",
+    "actual": false,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 11,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M021",
+    "label": "hop 13 round1-nearest-color",
+    "actual": true,
+    "prediction": "UNKNOWN",
+    "confidence": null,
+    "evidence": 12,
+    "why": "under 5 labelled moments or only one outcome seen; never guess",
+    "baselinePastMajority": false
+   },
+   {
+    "moment": "M022",
+    "label": "hop 14 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.068,
+    "confidence": 0.932,
+    "evidence": 13,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M023",
+    "label": "hop 15 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.064,
+    "confidence": 0.936,
+    "evidence": 14,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M024",
+    "label": "hop 16 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.039,
+    "confidence": 0.961,
+    "evidence": 15,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M025",
+    "label": "hop 17 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.021,
+    "confidence": 0.979,
+    "evidence": 16,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M026",
+    "label": "hop 18 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.008,
+    "confidence": 0.992,
+    "evidence": 17,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M027",
+    "label": "hop 19 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.007,
+    "confidence": 0.993,
+    "evidence": 18,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M028",
+    "label": "hop 20 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.003,
+    "confidence": 0.997,
+    "evidence": 19,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M029",
+    "label": "hop 21 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.003,
+    "confidence": 0.997,
+    "evidence": 20,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M030",
+    "label": "hop 22 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.005,
+    "confidence": 0.995,
+    "evidence": 21,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M031",
+    "label": "hop 23 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.004,
+    "confidence": 0.996,
+    "evidence": 22,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M032",
+    "label": "hop 24 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.002,
+    "confidence": 0.998,
+    "evidence": 23,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M033",
+    "label": "hop 25 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.004,
+    "confidence": 0.996,
+    "evidence": 24,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M034",
+    "label": "hop 26 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.002,
+    "confidence": 0.998,
+    "evidence": 25,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M035",
+    "label": "hop 27 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.003,
+    "confidence": 0.997,
+    "evidence": 26,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M036",
+    "label": "hop 28 round1-nearest-color",
+    "actual": true,
+    "prediction": "fail",
+    "probabilitySuccess": 0.133,
+    "confidence": 0.867,
+    "evidence": 27,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": false
+   },
+   {
+    "moment": "M037",
+    "label": "hop 29 round1-nearest-color",
+    "actual": false,
+    "prediction": "fail",
+    "probabilitySuccess": 0.041,
+    "confidence": 0.959,
+    "evidence": 28,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M038",
+    "label": "hop 30 round1-nearest-color",
+    "actual": true,
+    "prediction": "fail",
+    "probabilitySuccess": 0.436,
+    "confidence": 0.564,
+    "evidence": 29,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": false
+   },
+   {
+    "moment": "M039",
+    "label": "hop 31 round2-learned-routes",
+    "actual": true,
+    "prediction": "success",
+    "probabilitySuccess": 0.807,
+    "confidence": 0.807,
+    "evidence": 30,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M040",
+    "label": "hop 32 round2-learned-routes",
+    "actual": true,
+    "prediction": "success",
+    "probabilitySuccess": 0.972,
+    "confidence": 0.972,
+    "evidence": 31,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   },
+   {
+    "moment": "M041",
+    "label": "hop 33 round2-learned-routes",
+    "actual": true,
+    "prediction": "success",
+    "probabilitySuccess": 0.993,
+    "confidence": 0.993,
+    "evidence": 32,
+    "model": "Laplace Naive Bayes, pre-outcome features",
+    "featuresUsed": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "packetHeld",
+     "near",
+     "criteriaReady",
+     "checkerReady",
+     "priorSuccess"
+    ],
+    "advisory": true,
+    "baselinePastMajority": false,
+    "correct": true
+   }
+  ]
+ },
+ "now": {
+  "planet": "assay",
+  "topic": "chain of custody",
+  "packet": "OCF-8B292DA3",
+  "candidates": {
+   "route": {
+    "action": "route",
+    "score": 1.0,
+    "linedUp": true,
+    "have": [
+     "dataInPlace",
+     "destOpen",
+     "sourceOpen",
+     "leaseFree",
+     "criteriaPacket"
+    ],
+    "missing": [],
+    "hardMissing": [],
+    "threshold": 0.75,
+    "speak": "Route lines up when the destination shelf holds the recorded data, both gates are open green, the lease is free and a criteria packet exists.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "success",
+     "probabilitySuccess": 0.995,
+     "confidence": 0.995,
+     "evidence": 33,
+     "model": "Laplace Naive Bayes, pre-outcome features",
+     "featuresUsed": [
+      "dataInPlace",
+      "destOpen",
+      "sourceOpen",
+      "packetHeld",
+      "near",
+      "criteriaReady",
+      "checkerReady",
+      "priorSuccess"
+     ],
+     "advisory": true
+    }
+   },
+   "redirect": {
+    "action": "redirect",
+    "score": 1.0,
+    "linedUp": true,
+    "have": [
+     "packetHeld",
+     "dataInPlace",
+     "destOpen",
+     "leaseFree",
+     "criteriaPacket"
+    ],
+    "missing": [],
+    "hardMissing": [],
+    "threshold": 0.75,
+    "speak": "Redirect lines up when the packet is held red or pending gold and an open holder of the missing recorded data is known.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "success",
+     "probabilitySuccess": 0.995,
+     "confidence": 0.995,
+     "evidence": 33,
+     "model": "Laplace Naive Bayes, pre-outcome features",
+     "featuresUsed": [
+      "dataInPlace",
+      "destOpen",
+      "sourceOpen",
+      "packetHeld",
+      "near",
+      "criteriaReady",
+      "checkerReady",
+      "priorSuccess"
+     ],
+     "advisory": true
+    }
+   },
+   "check": {
+    "action": "check",
+    "score": 1.0,
+    "linedUp": true,
+    "have": [
+     "criteriaReady",
+     "checkerReady",
+     "destOpen",
+     "leaseFree",
+     "criteriaPacket"
+    ],
+    "missing": [],
+    "hardMissing": [],
+    "threshold": 0.75,
+    "speak": "Check lines up when evidence chunks are ready and an independent white checker, never the maker, is free.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "UNKNOWN",
+     "evidence": 0,
+     "why": "no labelled recorded moments for this action yet"
+    }
+   },
+   "package": {
+    "action": "package",
+    "score": 0.8,
+    "linedUp": false,
+    "have": [
+     "criteriaReady",
+     "checkerReady",
+     "dataInPlace",
+     "leaseFree"
+    ],
+    "missing": [
+     "humanGatesClear"
+    ],
+    "hardMissing": [
+     "humanGatesClear"
+    ],
+    "threshold": 0.75,
+    "speak": "Package for sale lines up only with machine done teal, independent checker, rights clear, human rehearsal and owner tap. Human gates never auto-pass.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "UNKNOWN",
+     "evidence": 0,
+     "why": "no labelled recorded moments for this action yet"
+    }
+   },
+   "teach": {
+    "action": "teach",
+    "score": 1.0,
+    "linedUp": true,
+    "have": [
+     "lessonRecorded",
+     "templateExists",
+     "destOpen",
+     "leaseFree"
+    ],
+    "missing": [],
+    "hardMissing": [],
+    "threshold": 0.75,
+    "speak": "Teach lines up when a checked lesson and the active baby template exist and the student planet is open.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "UNKNOWN",
+     "evidence": 0,
+     "why": "no labelled recorded moments for this action yet"
+    }
+   },
+   "rest": {
+    "action": "rest",
+    "score": 1.0,
+    "linedUp": true,
+    "have": [
+     "blockedOrSealedOrHumanGate"
+    ],
+    "missing": [],
+    "hardMissing": [],
+    "threshold": 0.75,
+    "speak": "Rest lines up when a gate is blocked red, sealed purple, or waiting on a human. Waiting is the correct move.",
+    "features": {
+     "dataInPlace": true,
+     "destOpen": true,
+     "sourceOpen": true,
+     "packetHeld": true,
+     "near": false,
+     "criteriaReady": true,
+     "checkerReady": true,
+     "leaseFree": true,
+     "criteriaPacket": true,
+     "priorSuccess": true,
+     "lessonRecorded": true,
+     "templateExists": true,
+     "humanGatesClear": false,
+     "blockedOrSealedOrHumanGate": true
+    },
+    "prediction": {
+     "prediction": "UNKNOWN",
+     "evidence": 0,
+     "why": "no labelled recorded moments for this action yet"
+    }
+   }
+  },
+  "doNow": "redirect",
+  "judgment": {
+   "ok": true,
+   "judgment": {
+    "reasoning": "Alignment hard needs present; recorded holder, open gate, criteria packet, lease free in this program.",
+    "confidence_score": 0.995,
+    "confidence": 0.995,
+    "selected_action": "execute_validated",
+    "fallback_plan": "wait and re-watch next moment",
+    "status": "OK",
+    "risk_level": "low",
+    "seat": "ROUTE-1",
+    "rubric_score": 5,
+    "evidence": [
+     "ledger",
+     "color alignment",
+     "criteria"
+    ]
+   },
+   "validator": {
+    "ok": true,
+    "status": "OK",
+    "threshold": 0.85
+   },
+   "trainingOutput": {
+    "status": "OK",
+    "seat": "ROUTE-1",
+    "action": "execute_validated",
+    "planet": "command",
+    "evidence": [
+     "ledger",
+     "color alignment",
+     "criteria"
+    ],
+    "next": "wait and re-watch next moment"
+   },
+   "canonicalStatus": "OK"
+  },
+  "receipt": {
+   "schema": "ExecutionReceipt",
+   "ok": true,
+   "transaction_id": "ALIGN-0001-P",
+   "by": "ROUTE-1",
+   "planet": "assay",
+   "stepsDone": [
+    {
+     "do": "file recorded topic packet chain of custody for OCF-8B292DA3",
+     "resource": "OCF-8B292DA3",
+     "from": "command",
+     "to": "assay"
+    }
+   ],
+   "units": 1,
+   "kind": "recorded OC command only (sim/digital; no real carrier, API, warehouse or money)",
+   "location": {
+    "sector": "outer",
+    "planet": "assay",
+    "planetName": "The Assay",
+    "station": "assay works",
+    "coordinates": {
+     "x": 291.76,
+     "y": 249.92,
+     "orbit": 540,
+     "baseAngle": 1.0,
+     "units": "map units",
+     "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+    }
+   },
+   "at": {
+    "utc": "2026-12-16T08:16:12.215816+00:00",
+    "pst": "2026-12-16T00:16:12.215816-08:00"
+   },
+   "checker": "SEAL-1 outside, never executor",
+   "hash": "ff8e425edacc12d959e04a9f3a5c286a0500b05885a680dd68550346d1daed53"
+  },
+  "waitFor": [
+   "rights attestation",
+   "human rehearsal",
+   "owner tap before any sale",
+   "Market, Patternry and Print Forge recorded blockers",
+   "more labelled moments before check/package/teach prediction"
+  ],
+  "nextWindow": "act on aligned internal routing now; re-watch after the next recorded run, hop or criteria stage",
+  "finite": "one current moment, one validated command at most, then stop",
+  "speak": "Now: redirect is lined up. assay holds chain of custody, gate open, lease free in this program. Package is not lined up: rights, human rehearsal and owner tap are missing. Blocked and sealed planets rest."
+ },
+ "picture": {
+  "png": "factory/oc-alignment-moments.png",
+  "panels": [
+   "factory run 5",
+   "factory run 12",
+   "hop 1 round1-nearest-color",
+   "hop 13 round1-nearest-color",
+   "hop 30 round1-nearest-color",
+   "hop 33 round2-learned-routes",
+   "duck stage 4"
+  ],
+  "speak": [
+   "factory run 5. 13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "factory run 12. 13 open, blocked market, patternry, printforge, Dropworld sealed.",
+   "hop 1 round1-nearest-color. Route command to social. Need provenance; data not there; outcome fail.",
+   "hop 13 round1-nearest-color. Route patternry to assay. Need provenance; data in place; outcome success.",
+   "hop 30 round1-nearest-color. Route hollow to m2m. Need machine schema; data in place; outcome success.",
+   "hop 33 round2-learned-routes. Route proving to m2m. Need machine schema; data in place; outcome success.",
+   "duck stage 4. Route farreach to assay. added licence/provenance note, alt text and export proof; machine 100, done; sale gates still human."
+  ],
+  "sha256": "6c94ed14949bdf7d7655a5040ed356bf19d2a38995a0cabeb5ee4ea7e2b645bb"
+ },
+ "integration": {
+  "criteria": "criteria packet and chunks are alignment features",
+  "templates": "active baby template existence gates teach; alignment line enters dock prompts",
+  "hq": "ATLAS alert, Tova plan, ROUTE-1 validated executor, lease"
+ },
+ "limits": [
+  "local, not pushed, phone untested",
+  "37 labelled moments, mostly one packet's hops",
+  "historical lease state UNKNOWN",
+  "no live shared lease server",
+  "Naive Bayes advisory, not weight training or outside-world foresight"
+ ]
+}

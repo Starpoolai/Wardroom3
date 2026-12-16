@@ -2257,7 +2257,119 @@ function moveTinyBrain(planets,st,id,pid,opts,now){
  st.feed.push(line);
  return {ok:true,brain:b,coverage:tinyBrainCoverage(planets,st),speech:line}}
 
-var api={socialMoon:SOCIAL,corporate:CORP,naturalExplorers:NATEXP,climateChip:CHIP,TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
+/* ── OVERLAP WINDOW, Dec 16 2026 12:25 AM PST ──
+ One filter window for US too, inside the existing FILTER panel; same
+ interface and layout. Type numbers into a formula, put overlapping
+ things together, cross-reference who was doing what and what was doing
+ what at that time. Safe parser only: known keys, numbers and names,
+ never eval. Orbit math is the engine's own: angle += speed*60 per
+ 1-second tick, y squashed 0.55. Recorded files decide gates, packets
+ and criteria; anything not recorded says UNKNOWN. */
+function parseOverlapFormula(text){
+ var f={tick:0,distance:200,angle:null,planets:null,layers:['gates','routes','criteria','packets','success','time'],shrinking:null};
+ var toks=String(text||'').trim().split(/\s+/).filter(Boolean);
+ for(var i=0;i<toks.length;i++){var m=toks[i].match(/^([a-z]+)(=|<|<=)([A-Za-z0-9,.\-]+)$/);
+  if(!m)return {ok:false,why:'I do not understand "'+toks[i]+'". Example: tick=1000 distance<200 shrinking=true'};
+  var k=m[1],v=m[3];
+  if(k==='tick'||k==='time'||k==='seconds'){f.tick=+v;if(!isFinite(f.tick)||f.tick<-100000||f.tick>1000000)return {ok:false,why:'tick must be a number'}}
+  else if(k==='distance'){f.distance=+v;if(!isFinite(f.distance)||f.distance<0||f.distance>3000)return {ok:false,why:'distance must be 0 to 3000'}}
+  else if(k==='angle'){f.angle=+v;if(!isFinite(f.angle)||f.angle<0||f.angle>3.2)return {ok:false,why:'angle must be 0 to 3.2 radians'}}
+  else if(k==='planets')f.planets=v.toLowerCase().split(',');
+  else if(k==='layers')f.layers=v.toLowerCase().split(',');
+  else if(k==='shrinking')f.shrinking=(v==='true'?true:v==='false'?false:null);
+  else return {ok:false,why:'Unknown formula word "'+k+'". Use tick, distance, angle, planets, layers, shrinking.'}}
+ return {ok:true,formula:f}}
+function overlapWindow(planets,text,data){
+ var p=parseOverlapFormula(text);if(!p.ok)return p;var f=p.formula;
+ data=data||{};var lay=data.overlaysTick0||{},moments=((data.pictureIndex||{}).recordedMoments)||[];
+ function ang(x,t){return x.angle+x.speed*60*t}
+ function pos(x,t){if(!x.orbit)return {x:0,y:0};var a=ang(x,t);
+  return {x:Math.cos(a)*x.orbit,y:Math.sin(a)*x.orbit*0.55}}
+ function dist(a,b,t){var u=pos(a,t),v=pos(b,t);return Math.hypot(v.x-u.x,v.y-u.y)}
+ var list=planets.filter(function(x){return !f.planets||f.planets.indexOf(x.id)>-1});
+ if(f.planets&&list.length!==f.planets.length)return {ok:false,why:'Unknown planet in formula. Nothing invented.'};
+ var rows=[];
+ for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+  var a=list[i],b=list[j],d=dist(a,b,f.tick),rate=dist(a,b,f.tick+1)-d;
+  var gap=Math.abs(((ang(a,f.tick)-ang(b,f.tick)+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI);
+  if(d>f.distance||(f.angle!==null&&gap>f.angle)||(f.shrinking!==null&&(rate<0)!==f.shrinking))continue;
+  function side(x){var o=lay[x.id]||{},out={planet:x.id,name:x.name,code:o.code||'UNKNOWN',
+    angle:+(ang(x,f.tick)%(2*Math.PI)).toFixed(4),who:o.who||'UNKNOWN',
+    colorShift:((data.colorShift||{}).planets||{})[x.id]?{shiftedHex:data.colorShift.planets[x.id].shiftedHex,band:data.colorShift.planets[x.id].productivityBand,processes:data.colorShift.planets[x.id].numbers.processes,words:data.colorShift.planets[x.id].words}:'UNKNOWN'};
+   f.layers.forEach(function(k){out[k]=o[k]===undefined?'UNKNOWN':o[k]});return out}
+  var seen=moments.filter(function(m){return m.route&&m.route.indexOf(a.id)>-1&&m.route.indexOf(b.id)>-1})
+   .map(function(m){return {id:m.id,label:m.label,at:m.at||'UNKNOWN',route:m.route,packetColor:m.packetColor}});
+  rows.push({pair:[a.id,b.id],names:[a.name,b.name],tick:f.tick,distance:+d.toFixed(2),
+   ratePerTick:+rate.toFixed(5),shrinking:rate<0,angleGap:+gap.toFixed(4),
+   transitTicks:Math.max(2,Math.round(d/16)),a:side(a),b:side(b),
+   recordedMomentsTogether:seen,
+   whoAtExactTick:'UNKNOWN unless a recorded moment names it; triads and packets above are the recorded file',
+   speech:a.name+' and '+b.name+'. Distance '+Math.round(d)+' units at tick '+f.tick+', '+
+    (rate<0?'shrinking':'growing')+'. Gates '+((lay[a.id]||{}).gates||'UNKNOWN')+' and '+
+    ((lay[b.id]||{}).gates||'UNKNOWN')+'. '+seen.length+' recorded moments together.'})}
+ rows.sort(function(x,y){return x.distance-y.distance});
+ return {ok:true,formula:f,rows:rows,
+  files:{pictures:((data.pictureIndex||{}).pictures)||[],colorFiles:data.colorFiles||[],
+   moments:moments.length},
+  speech:'Overlap window. Tick '+f.tick+', distance under '+f.distance+'. '+rows.length+
+   ' overlapping pairs. Tap any pair to hear who, gates, packets and recorded moments. UNKNOWN stays UNKNOWN.'}}
+
+
+/* ── CINEMATIC DISPLAY FILTER + universal filter, Dec 16 2026 7:24-7:25 AM PST ──
+   Selectable inside the existing FILTER system. Off = normal display, same
+   interface. On = recorded actions woven cinematic. Safe parser, never eval.
+   Recorded vs live honest; motion is never production proof. */
+var UNIVERSAL_KEYS=['system','status','who','planet','gate','n','score','uncertainty','distance','tick','when','kind','text','sku'];
+function parseUniversalFilter(text){
+ var terms=[],toks=String(text||'').trim().split(/\s+/).filter(Boolean);
+ for(var i=0;i<toks.length;i++){var m=toks[i].match(/^([a-z]+)(<=|>=|!=|=|<|>|~)([A-Za-z0-9_.,:\-]+)$/);
+  if(!m)return {ok:false,why:'I do not understand "'+toks[i]+'". Example: system=cargo planet=assay'};
+  if(UNIVERSAL_KEYS.indexOf(m[1])<0)return {ok:false,why:'Unknown filter word '+m[1]+'. Use '+UNIVERSAL_KEYS.join(', ')+'.'};
+  terms.push({key:m[1],op:m[2],value:m[3]})}
+ return {ok:true,terms:terms,eval:false}}
+function universalFilter(rows,text){
+ var p=parseUniversalFilter(text);if(!p.ok)return p;
+ function match(r){if(r.planet==='dropworld')return false;
+  return p.terms.every(function(t){var raw=r[t.key]===undefined?'UNKNOWN':r[t.key];
+   if(t.op==='~')return String(raw).toLowerCase().indexOf(t.value.toLowerCase())>=0||
+     String(r.text||'').toLowerCase().indexOf(t.value.toLowerCase())>=0;
+   var a=parseFloat(raw),b=parseFloat(t.value),num=isFinite(a)&&isFinite(b)&&String(raw).trim()!==''&&/^-?\d/.test(String(raw));
+   if(!num){a=String(raw).toLowerCase();b=t.value.toLowerCase()}
+   if(t.op==='=')return a===b;if(t.op==='!=')return a!==b;
+   if(!num)return false;
+   return t.op==='<'?a<b:t.op==='<='?a<=b:t.op==='>'?a>b:a>=b})}
+ var out=(rows||[]).filter(match);
+ return {ok:true,formula:text,count:out.length,rows:out.slice(0,50),eval:false,
+  speech:'Filter '+text+'. '+out.length+' recorded results. UNKNOWN stays UNKNOWN. Sealed and private contents omitted.'}}
+function cinematicActions(data,local){
+ var a=((data&&data.actions)||[]).concat(local||[]);
+ return a.filter(function(x){return x.planet!=='dropworld'}).map(function(x){
+  return {id:x.id,kind:x.kind,planet:x.planet||'command',text:x.text,label:x.label||'recorded',
+   icon:{iceman:'🧊',temperature:'🌡',cargo:'📦',bid:'🤝',librarian:'📚',rd:'🔬',teacher:'🎓',gate:'🚦',filter:'🎬',history:'📜'}[x.kind]||'✦',
+   speech:(x.label||'recorded')+'. '+x.text+' Motion is display only, never production proof.'}})}
+
+/* Sleek swarm dashboard, Dec 16 2026 7:29-7:33 AM PST. Inside Cinematic
+   Display Filter ON only. Planet hue/lightness/gate ring never change;
+   agent state is outer glow and label only. Recorded, motion is not proof. */
+var AGENT_STATE_COLORS={idle:'#22d3ee',active:'#10b981',rerouting:'#f59e0b',error:'#e11d48'};
+function dashboardGraph(data,filter){
+ var d=(data&&data.dashboard)||{},f=filter||{};
+ function on(n){return (!f.status||n.state===f.status)&&(!f.role||String(n.role).toLowerCase().indexOf(f.role.toLowerCase())>=0)&&
+  (!f.task||String(n.task).toLowerCase().indexOf(String(f.task).toLowerCase())>=0)&&(!f.agent||n.id.toLowerCase()===String(f.agent).toLowerCase())}
+ return {nodes:(d.nodes||[]).slice(0,24).map(function(n){return Object.assign({},n,
+   {spotlight:on(n),opacity:on(n)?1:.15,stateColor:AGENT_STATE_COLORS[n.state]||'#22d3ee'})}),
+  edges:(d.edges||[]).slice(0,40),ships:(d.ships||[]).filter(function(x){return !x.sealed}),
+  checkpoints:d.checkpoints||[],crate:d.crate,caps:d.caps,
+  speech:'Swarm dashboard. Central orchestrator, orbiting agents, recorded packets, cargo ships and Hearth Crate. Motion is never production proof.'}}
+function commandPalette(text){
+ var f={},bad=null;String(text||'').trim().split(/\s+/).filter(Boolean).forEach(function(t){
+  var m=t.match(/^(status|agent|role|task|ship|crate):([A-Za-z0-9_\-:]+)$/);
+  if(!m)bad=t;else f[m[1]]=m[2]});
+ return bad?{ok:false,why:'Use status:active agent:QUILL ship:assay crate:hearth'}:{ok:true,filter:f,eval:false}}
+function temperatureWord(v){return v==='auto'?'Auto':v<=48?'Cold and exact':v>=68?'Hot and creative':'Balanced'}
+
+
+var api={dashboardGraph:dashboardGraph,commandPalette:commandPalette,AGENT_STATE_COLORS:AGENT_STATE_COLORS,parseUniversalFilter:parseUniversalFilter,universalFilter:universalFilter,cinematicActions:cinematicActions,temperatureWord:temperatureWord,parseOverlapFormula:parseOverlapFormula,overlapWindow:overlapWindow,socialMoon:SOCIAL,corporate:CORP,naturalExplorers:NATEXP,climateChip:CHIP,TRAIL:TRAIL,trailCheckedDraft:trailCheckedDraft,trailDeposits:trailDeposits,trailStrength:trailStrength,trailWeather:trailWeather,senseTrail:senseTrail,trailBehaviors:trailBehaviors,trailTraitCross:trailTraitCross,trailStormDrills:trailStormDrills,trailSignature:trailSignature,trailSignatures:trailSignatures,trailTranslators:trailTranslators,readTrail:readTrail,stoneTrails:stoneTrails,trailExplorers:trailExplorers,wordOfMouth:wordOfMouth,trailMath:trailMath,trailAnnouncement:trailAnnouncement,purposeLedger:purposeLedger,ENERGY:ENERGY,orbitalEnergy:orbitalEnergy,transferEnergy:transferEnergy,healthyCompetition:healthyCompetition,ECONOMY:ECONOMY,economyKeepers:economyKeepers,TB_LORE:TB_LORE,createTinyBrainState:createTinyBrainState,tinyBrainNeeds:tinyBrainNeeds,tinyBrainCoverage:tinyBrainCoverage,deployTinyBrain:deployTinyBrain,moveTinyBrain:moveTinyBrain,PLANET_GOV:PLANET_GOV,PLANET_SPECIALTIES:PLANET_SPECIALTIES,planetGovernment:planetGovernment,planetSpecialties:planetSpecialties,miniPlanet:miniPlanet,miniPlanets:miniPlanets,FILTER_LAYERS:FILTER_LAYERS,FILTER_PRESETS:FILTER_PRESETS,applyFilter:applyFilter,trackedPeople:trackedPeople,filterIndex:filterIndex,searchFilters:searchFilters,TRADE:TRADE,economyTrade:economyTrade,COUNCIL:COUNCIL,TREASURY:TREASURY,brainKnowledge:brainKnowledge,createCouncilState:createCouncilState,ensureTreasury:ensureTreasury,opsPerRun:opsPerRun,treasuryView:treasuryView,injectResources:injectResources,architectShell:architectShell,shellEffect:shellEffect,resolveDeadlock:resolveDeadlock,atlasOrder:atlasOrder,brainCouncil:brainCouncil,councilSpeech:councilSpeech,CIV_LAYERS:CIV_LAYERS,civilizationIndex:civilizationIndex,BRAINS:BRAINS,BRAIN_CFG:BRAIN_CFG,brainStop:brainStop,brainTour:brainTour,brainJobs:brainJobs,createBrainState:createBrainState,brainFleets:brainFleets,brainSpeech:brainSpeech,CAP:CAP,droneCensus:droneCensus,DRONE_CFG:DRONE_CFG,droneStations:droneStations,createDroneState:createDroneState,taskDrones:taskDrones,finishDroneTask:finishDroneTask,dronesBusy:dronesBusy,NATIVE_DRONES:NATIVE_DRONES,HEART:HEART,planetHearts:planetHearts,heartPlan:heartPlan,askHeart:askHeart,heartFeed:heartFeed,nodes:nodes,lanes:lanes,jobsFromFactory:jobsFromFactory,
  createState:createState,advance:advance,ships:ships,status:status,planetPipelines:planetPipelines,feedback:feedback};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 
@@ -2308,6 +2420,18 @@ function boot(){
  var planets=root.OC.planets,N=nodes(planets),L=lanes(planets),byId={};
  N.forEach(function(n){byId[n.id]=n});
  var LAY=applyFilter('all').layers,FILTER=applyFilter('all'),HL=null,filterQuery='',filterCache=null,miniPid=null;
+ var overlapOpen=false,overlapFormula='tick=0 distance<200',overlapData=null;
+ var cinematicOn=false,diagOpen=false,diagData=null,moreData=null,orchData=null,dashFilter={},dashZoom=1,systemTemp='auto',icemanLocal=[];
+ try{cinematicOn=localStorage.getItem('OC7_CINEMATIC_FILTER')==='on';
+  systemTemp=JSON.parse(localStorage.getItem('OC7_SYSTEM_TEMPERATURE')||'"auto"');
+  icemanLocal=JSON.parse(localStorage.getItem('OC7_ICEMAN_ACTIONS')||'[]')}catch(e){}
+ function loadMore(done){if(moreData)return done(moreData);
+  fetch('factory/swarm_24_more.json',{cache:'no-store'}).then(function(r){return r.json()})
+   .then(function(d){moreData=d;done(d)}).catch(function(){done(null)})}
+ function loadOrch(done){if(orchData)return done(orchData);
+  fetch('factory/master_orchestrator.json',{cache:'no-store'}).then(function(r){return r.json()})
+   .then(function(d){orchData=d;done(d)}).catch(function(){done(null)})}
+ if(cinematicOn){loadMore(function(){});loadOrch(function(){})}
  var jobs=[],factory={},st=createState(),dst=createDroneState(),bst=createBrainState(),cst=createCouncilState(),tst=createTinyBrainState();
  try{var traw=localStorage.getItem('OC7_TINY_BRAINS');if(traw)tst=JSON.parse(traw)}catch(e){}
  function saveTB(){try{localStorage.setItem('OC7_TINY_BRAINS',JSON.stringify(tst))}catch(e){}}
@@ -2438,6 +2562,22 @@ function boot(){
    g.fillStyle='#3cffb0';g.font='bold '+(8*scale)+'px monospace';
    g.fillText(v?('TREASURY '+v.runwayDays+'d'):'TREASURY',tx,ty+22*scale);
    hits.push({x:tx,y:ty,r:24*scale,text:v?v.speech+' Owner or Ace can inject more resources, recorded.':'Orbital Treasury loading recorded state.'})})();
+
+  /* Cinematic Display Filter ON only: recorded action pulses, capped for phone. */
+  if(cinematicOn&&moreData){cinematicActions(moreData,icemanLocal).slice(0,24).forEach(function(a,i){
+    var pp=planets.filter(function(x){return x.id===a.planet})[0]||planets.filter(function(x){return x.id==='command'})[0];
+    if(!pp)return;var b=root.OC.planetPos(pp),ang=i*2.4+now/7000;
+    var x=b.x+Math.cos(ang)*(34+(i%3)*10)*scale,y=b.y+Math.sin(ang)*(24+(i%3)*7)*scale;
+    var pulse=1+.16*Math.sin(now/320+i);
+    g.strokeStyle=a.kind==='iceman'?'#8be9ff':a.kind==='temperature'?'#ff8a3c':a.kind==='gate'?'#ffd700':'#3cffb0';
+    g.lineWidth=2;g.beginPath();g.arc(x,y,13*scale*pulse,0,7);g.stroke();g.lineWidth=1;
+    g.font='bold '+(14*scale)+'px monospace';g.textAlign='center';g.fillText(a.icon,x,y+5*scale);
+    if(a.kind==='iceman')for(var di=0;di<8;di++){var da=di/8*6.283+now/4000;g.fillStyle='#c88cff';
+     g.beginPath();g.arc(x+Math.cos(da)*19*scale,y+Math.sin(da)*19*scale,2.2*scale,0,7);g.fill()}
+    hits.push({x:x,y:y,r:24*scale,text:a.speech})});
+   g.fillStyle='rgba(3,10,24,.72)';g.fillRect(0,0,cv.width,24*scale);
+   g.fillStyle='#ffe9a8';g.font='bold '+(10*scale)+'px monospace';g.textAlign='center';
+   g.fillText('🎬 CINEMATIC · RECORDED ACTIONS · '+(systemTemp==='auto'?'🌡 AUTO':'🌡 '+systemTemp+'°')+' · MOTION IS NOT PROOF',cv.width/2,16*scale)}
   drawTracked(g,scale,now);
   if(jobs.length&&(!draw._t||now-draw._t>2000)){draw._t=now;save();saveBrains();
    var s=status(planets,st,jobs,now);
@@ -2607,6 +2747,239 @@ function boot(){
   reset.style.cssText='margin:2px 0 8px;padding:9px 12px;border-radius:8px;background:#13294a;color:#d8f2ff;border:1px solid #7fd4ff;font:bold 12px monospace';
   reset.onclick=function(){HL=null;miniPid=null;filterQuery='';setFilter('all',true);renderFilter()};
   filterPanel.appendChild(reset);
+
+  /* PULSE DIAGNOSTIC + ECHO SEARCH, Dec 16 2026 9:46-9:48 AM PST: one card
+     in this filter panel, same interface otherwise. Recorded moments only;
+     only core HQ beats system-wide. Not echolocation; echo-search separate. */
+  var dgBtn=document.createElement('button');
+  dgBtn.textContent='💓 OC PULSE SENSE '+(diagOpen?'✕':'· where it went, where it stopped');
+  dgBtn.style.cssText='display:block;width:100%;margin:6px 0;padding:13px;border-radius:10px;background:#7fd4ff;color:#081226;font:bold 15px monospace';
+  dgBtn.onclick=function(){diagOpen=!diagOpen;renderFilter();
+   if(diagOpen)speak('Pulse diagnostic. Only core headquarters beats system wide. Planets, agents and natives send localized pulses. Tap a moment to hear how far it went, where it stopped, and the bottleneck.')};
+  filterPanel.appendChild(dgBtn);
+  if(diagOpen){var dg=document.createElement('div');
+   dg.style.cssText='border:2px solid #7fd4ff;border-radius:10px;padding:10px;margin:6px 0;background:#071426';
+   dg.textContent='Loading recorded pulse moments…';filterPanel.appendChild(dg);
+   var showDiag=function(d){if(!d){dg.textContent='Recorded diagnostic file not reachable. Nothing invented.';return}
+    dg.innerHTML='';
+    var h=document.createElement('div');h.textContent='💓 RECORDED MOMENTS · tap to hear · not echolocation';
+    h.style.cssText='color:#ffe9a8;font:bold 14px monospace;margin:4px 0';dg.appendChild(h);
+    (d.moments||[]).forEach(function(m){var b=document.createElement('button');
+     b.textContent='● '+m.label+' · '+m.origin+' → '+m.reached+' nodes · farthest '+m.farthestHop+
+      ' hops · back '+m.cameBack+' / not '+m.didNotComeBack+' · bottleneck '+m.bottleneck.node;
+     b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border-radius:8px;background:#0a1a33;color:#d8f2ff;border:1px solid #7fd4ff;font:bold 13px monospace';
+     b.onclick=function(){speak(m.speak)};dg.appendChild(b);
+     var t=document.createElement('div');
+     t.textContent='going: '+(m.spans||[]).slice(0,14).map(function(x){return x.node+' ('+x.hop+')'}).join(' → ')+
+      '\nstopping: '+Object.keys(m.stoppedBy||{}).map(function(k){return k+' '+m.stoppedBy[k]}).join(' · ');
+     t.style.cssText='white-space:pre-wrap;margin:2px 4px 8px;color:#a8ffe0;font:11px monospace';dg.appendChild(t)});
+    var eh=document.createElement('div');eh.textContent='🔊 ECHO SEARCH · index first · who has the thing';
+    eh.style.cssText='color:#a8ffe0;font:bold 14px monospace;margin:10px 0 4px';dg.appendChild(eh);
+    (d.echoSearch||[]).forEach(function(e){var b=document.createElement('button');
+     b.textContent='◉ '+e.label+' · '+e.mode;b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border-radius:8px;background:#071a14;color:#d8f2ff;border:1px solid #06d6a0;font:bold 13px monospace';
+     b.onclick=function(){speak(e.speak)};dg.appendChild(b)});
+    if(d.introspection){var ib=document.createElement('button');
+     ib.textContent='🪞 INTROSPECTION · who is awake · what we already have · read only';
+     ib.style.cssText='display:block;width:100%;text-align:left;margin:8px 0 4px;padding:11px;border-radius:8px;background:#17102a;color:#fff;border:1px solid #a86bd8;font:bold 13px monospace';
+     ib.onclick=function(){speak(d.introspection.speak)};dg.appendChild(ib)}};
+   if(diagData)showDiag(diagData);
+   else fetch('factory/diagnostic_pulses.json',{cache:'no-store'}).then(function(r){return r.json()})
+    .then(function(d){diagData=d;showDiag(d)}).catch(function(){showDiag(null)})}
+
+  /* ONE overlap window, Dec 16 2026 12:25 AM PST: same interface,
+     inside this filter panel. Big, plain, speakable, tappable. */
+  var ovBtn=document.createElement('button');
+  ovBtn.textContent='🪟 OVERLAP WINDOW '+(overlapOpen?'✕':'· numbers + files');
+  ovBtn.style.cssText='display:block;width:100%;margin:6px 0;padding:13px;border-radius:10px;background:#06d6a0;color:#081226;font:bold 15px monospace';
+  ovBtn.onclick=function(){overlapOpen=!overlapOpen;renderFilter();
+   if(overlapOpen)speak('Overlap window. Type numbers in the formula. Tick is ticks from now, one tick one second. Distance, angle, planets, layers, shrinking. Then tap Run formula.')};
+  filterPanel.appendChild(ovBtn);
+  if(overlapOpen){
+   var ov=document.createElement('div');
+   ov.style.cssText='border:2px solid #06d6a0;border-radius:10px;padding:10px;margin:6px 0;background:#071522';
+   var oh=document.createElement('div');
+   oh.textContent='FORMULA — tick = ticks from now · example: tick=1000 distance<200 shrinking=true · planets=assay,proving · angle<0.5';
+   oh.style.cssText='color:#a8ffe0;font:bold 13px monospace;margin-bottom:6px';ov.appendChild(oh);
+   var inp=document.createElement('input');inp.value=overlapFormula;
+   inp.setAttribute('aria-label','Overlap formula');
+   inp.style.cssText='width:100%;box-sizing:border-box;padding:14px;border-radius:9px;background:#fff;color:#081226;font:bold 16px monospace';
+   ov.appendChild(inp);
+   var out=document.createElement('div');out.style.cssText='margin-top:8px;color:#d8f2ff;font:13px monospace';
+   function runOverlap(){
+    overlapFormula=inp.value;out.innerHTML='Reading recorded file index…';
+    function go(data){var r=overlapWindow(planets,overlapFormula,data);out.innerHTML='';
+     if(!r.ok){out.textContent=r.why;speak(r.why);return}
+     var h=document.createElement('div');h.textContent=r.speech;
+     h.style.cssText='color:#ffe9a8;font-weight:bold;margin:6px 0';out.appendChild(h);speak(r.speech);
+     r.rows.slice(0,40).forEach(function(x){var b=document.createElement('button');
+      b.textContent=(x.shrinking?'↘ ':'↗ ')+x.names.join(' + ')+' · '+Math.round(x.distance)+' units · tick '+x.tick;
+      b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border-radius:8px;background:#0a1a33;color:#d8f2ff;border:1px solid #2a7a5f;font:bold 13px monospace';
+      b.onclick=function(){speak(x.speech+' Who: '+(x.a.who||[]).join(', ')+' and '+(x.b.who||[]).join(', ')+
+       '. Packets: '+JSON.stringify(x.a.packets)+' '+JSON.stringify(x.b.packets)+
+       '. Color shift: '+JSON.stringify(x.a.colorShift)+' '+JSON.stringify(x.b.colorShift)+'. Criteria: '+JSON.stringify(x.a.criteria)+' '+JSON.stringify(x.b.criteria)+'. '+x.whoAtExactTick)};
+      out.appendChild(b);
+      var d=document.createElement('div');d.style.cssText='margin:2px 0 8px;white-space:pre-wrap';
+      d.textContent=x.speech+'\nWho: '+(x.a.who||[]).join(', ')+' | '+(x.b.who||[]).join(', ')+
+       '\nMoments together: '+(x.recordedMomentsTogether.map(function(m){return m.id+' '+m.label}).join('; ')||'none recorded')+
+       '\nExact tick who: UNKNOWN unless recorded.';out.appendChild(d)});
+     var fi=document.createElement('button');
+     fi.textContent='🗂 FILE + PICTURE INDEX · '+r.files.pictures.length+' pictures · '+r.files.moments+' moments';
+     fi.style.cssText='display:block;width:100%;margin:8px 0;padding:12px;border-radius:9px;background:#13294a;color:#d8f2ff;border:1px solid #7fd4ff;font:bold 13px monospace';
+     fi.onclick=function(){var t=r.files.pictures.map(function(x){return x.file+' '+(x.planetCodesSeen||[]).join(' ')}).join('\n')+
+       '\n'+r.files.colorFiles.map(function(x){return x.file}).join('\n');
+      var d=document.createElement('div');d.style.cssText='white-space:pre-wrap;margin:6px 0';d.textContent=t;out.appendChild(d);
+      speak('File and picture index. '+r.files.pictures.length+' pictures, '+r.files.moments+' recorded moments, '+r.files.colorFiles.length+' color files.')};
+     out.appendChild(fi)}
+    if(overlapData)go(overlapData);
+    else Promise.all([fetch('factory/dynamic_map.json',{cache:'no-store'}).then(function(r){return r.json()}),
+      fetch('factory/color_shift.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null})])
+     .then(function(a){overlapData=a[0];overlapData.colorShift=a[1];go(overlapData)})
+     .catch(function(){out.textContent='Recorded dynamic map file not reachable. Nothing invented.'})}
+   var run=document.createElement('button');run.textContent='▶ RUN FORMULA';
+   run.style.cssText='display:block;width:100%;margin:8px 0;padding:14px;border-radius:10px;background:#ffd700;color:#081226;font:bold 16px monospace';
+   run.onclick=runOverlap;ov.appendChild(run);ov.appendChild(out);filterPanel.appendChild(ov)}
+
+  /* CINEMATIC DISPLAY FILTER: selectable, saved, off = normal display. */
+  var cinBtn=document.createElement('button');
+  cinBtn.textContent='🎬 CINEMATIC DISPLAY FILTER · '+(cinematicOn?'ON ✕':'OFF');
+  cinBtn.style.cssText='display:block;width:100%;margin:6px 0;padding:14px;border-radius:10px;background:'+(cinematicOn?'#ffd700':'#13294a')+';color:'+(cinematicOn?'#081226':'#d8f2ff')+';border:2px solid #ffd700;font:bold 15px monospace';
+  cinBtn.onclick=function(){cinematicOn=!cinematicOn;
+   try{localStorage.setItem('OC7_CINEMATIC_FILTER',cinematicOn?'on':'off')}catch(e){}
+   if(cinematicOn)loadMore(function(){renderFilter()});else renderFilter();
+   speak(cinematicOn?'Cinematic Display Filter on. Recorded actions on the map and here. Motion is never production proof.':'Cinematic Display Filter off. Normal display, same interface.')};
+  filterPanel.appendChild(cinBtn);
+  if(cinematicOn){var cin=document.createElement('div');
+   cin.style.cssText='border:2px solid #ffd700;border-radius:10px;padding:10px;margin:6px 0;background:#100b18';
+   var th=document.createElement('div');
+   th.textContent='🌡 WHOLE SYSTEM TEMPERATURE · '+(systemTemp==='auto'?'AUTO':systemTemp+'° · '+temperatureWord(systemTemp))+' · gates never melt';
+   th.style.cssText='color:#ffe9a8;font:bold 14px monospace;margin:6px 0';cin.appendChild(th);
+   var dial=document.createElement('input');dial.type='range';dial.min=30;dial.max=99;
+   dial.value=systemTemp==='auto'?58:systemTemp;dial.setAttribute('aria-label','Whole system temperature 30 to 99');
+   dial.style.cssText='width:100%;height:38px';cin.appendChild(dial);
+   function saveTemp(v){systemTemp=v;try{localStorage.setItem('OC7_SYSTEM_TEMPERATURE',JSON.stringify(v))}catch(e){}
+    var t='Whole system temperature '+(v==='auto'?'Auto':v+' degrees, '+temperatureWord(v))+'. Climate influences. Truth, money, rights and human gates never melt.';
+    try{root.OC.feed('sys','🌡 '+t)}catch(e){}speak(t);renderFilter()}
+   dial.onchange=function(){saveTemp(+dial.value)};
+   [['❄ COLD 36',36],['⚖ BALANCED 58',58],['🔥 HOT 82',82],['AUTO','auto']].forEach(function(x){
+    var b=document.createElement('button');b.textContent=x[0];
+    b.style.cssText='margin:3px;padding:11px;border-radius:9px;background:#13294a;color:#fff;border:1px solid #ffd700;font:bold 13px monospace';
+    b.onclick=function(){saveTemp(x[1])};cin.appendChild(b)});
+   var ih=document.createElement('div');ih.textContent='🧊 ICEMAN · drone army, fixed orders, no brain, no destruction';
+   ih.style.cssText='color:#8be9ff;font:bold 14px monospace;margin:10px 0 6px';cin.appendChild(ih);
+   var scope=document.createElement('select');scope.setAttribute('aria-label','Iceman area');
+   scope.style.cssText='width:100%;padding:12px;border-radius:9px;font:bold 14px monospace';
+   [['lane:cinematic-drill','Lane · cinematic drill'],['planet:assay','Planet · Assay'],['agent:QUILL','Agent · QUILL'],['job:OCF-8B292DA3','Job · OCF-8B292DA3'],['system:cargo','System · cargo']].forEach(function(x){
+    var o=document.createElement('option');o.value=x[0];o.textContent=x[1];scope.appendChild(o)});cin.appendChild(scope);
+   function icemanDo(act){var parts=scope.value.split(':'),text='Iceman '+act+' '+parts[0]+' '+parts.slice(1).join(':')+
+     '. Drone army on fixed orders, no brain, no destruction. '+(act==='thaw'?'Owner direction; clean audit still required in OC ledger.':'Recorded local control.');
+    icemanLocal.push({id:'local-'+Date.now(),kind:'iceman',planet:parts[0]==='planet'?parts[1]:'command',text:text,label:'local recorded'});
+    try{localStorage.setItem('OC7_ICEMAN_ACTIONS',JSON.stringify(icemanLocal.slice(-40)));root.OC.feed('sys','🧊 '+text)}catch(e){}
+    speak(text);renderFilter()}
+   [['🧊 FREEZE AREA','freeze'],['☀ THAW AREA','thaw']].forEach(function(x){var b=document.createElement('button');
+    b.textContent=x[0];b.style.cssText='margin:4px;padding:13px;border-radius:9px;background:#8be9ff;color:#081226;border:0;font:bold 14px monospace';
+    b.onclick=function(){icemanDo(x[1])};cin.appendChild(b)});
+
+   /* SLEEK SWARM DASHBOARD · cinematic ON only */
+   var dh=document.createElement('div');dh.textContent='◉ SWARM DASHBOARD · recorded · tap a node or ship';
+   dh.style.cssText='color:#a8ffe0;font:bold 15px monospace;margin:12px 0 6px';cin.appendChild(dh);
+   var bar=document.createElement('div');
+   bar.style.cssText='position:sticky;top:4px;z-index:3;padding:8px;border-radius:16px;background:rgba(16,28,52,.62);backdrop-filter:blur(10px);border:1px solid rgba(127,212,255,.55)';
+   var pal=document.createElement('input');pal.placeholder='status:active  agent:QUILL  ship:assay  crate:hearth';
+   pal.setAttribute('aria-label','Swarm command palette');
+   pal.style.cssText='width:100%;box-sizing:border-box;padding:12px;border-radius:999px;background:rgba(255,255,255,.94);color:#081226;font:bold 13px monospace';bar.appendChild(pal);
+   [['ALL',{}],['● ACTIVE',{status:'active'}],['● IDLE',{status:'idle'}],['● REROUTING',{status:'rerouting'}],
+    ['CHECKERS',{role:'checker'}],['CARGO',{task:'OCF-8B292DA3'}]].forEach(function(x){
+    var b=document.createElement('button');b.textContent=x[0];
+    b.style.cssText='margin:4px 2px;padding:9px 12px;border-radius:999px;background:#0a1a33;color:#d8f2ff;border:1px solid #22d3ee;box-shadow:0 0 10px rgba(34,211,238,.45);font:bold 11px monospace';
+    b.onclick=function(){dashFilter=x[1];speak('Dashboard filter '+x[0]+'. Others dim to fifteen percent, never hidden.');renderFilter()};bar.appendChild(b)});
+   [['− ZOOM',.8],['+ ZOOM',1.25],['FOCUS QUILL',0]].forEach(function(x){var b=document.createElement('button');
+    b.textContent=x[0];b.style.cssText='margin:4px 2px;padding:9px 12px;border-radius:999px;background:#17102a;color:#ffe9a8;border:1px solid #ffd700;font:bold 11px monospace';
+    b.onclick=function(){if(x[1])dashZoom=Math.max(.7,Math.min(1.8,dashZoom*x[1]));else{dashFilter={agent:'QUILL'};dashZoom=1.3}renderFilter()};bar.appendChild(b)});
+   cin.appendChild(bar);
+   var dcv=document.createElement('canvas');dcv.width=720;dcv.height=560;
+   dcv.setAttribute('aria-label','Dark node and edge swarm graph with cargo ships');
+   dcv.style.cssText='width:100%;height:auto;display:block;border-radius:16px;background:#040816;border:1px solid #24507a';cin.appendChild(dcv);
+   var hud=document.createElement('div');hud.textContent='Tap an agent, ship or crate for its micro HUD.';
+   hud.style.cssText='white-space:pre-wrap;padding:11px;margin:6px 0;border-radius:12px;background:rgba(16,28,52,.72);color:#fff;font:bold 13px monospace';cin.appendChild(hud);
+   pal.onchange=function(){var r=commandPalette(pal.value);if(!r.ok){hud.textContent=r.why;speak(r.why);return}
+    dashFilter=r.filter;if(r.filter.agent)dashZoom=1.3;speak('Command palette. '+pal.value);renderFilter()};
+   function drawDash(data){
+    if(!data){hud.textContent='Recorded orchestrator file not reachable. Nothing invented.';return}
+    var graph=dashboardGraph(data,dashFilter),g=dcv.getContext('2d'),hits2=[],start=Date.now();
+    function frame(){
+     if(!document.body.contains(dcv)||!cinematicOn)return;
+     var now=Date.now();if(frame._t&&now-frame._t<50){requestAnimationFrame(frame);return}frame._t=now;
+     g.clearRect(0,0,720,560);g.fillStyle='#040816';g.fillRect(0,0,720,560);hits2=[];
+     for(var i=0;i<70;i++){g.fillStyle='rgba(180,220,255,.35)';g.fillRect((i*97)%720,(i*61)%560,1.5,1.5)}
+     var cx=360,cy=245,pos={};
+     graph.nodes.forEach(function(n,i){if(n.id==='Ace'){pos[n.id]={x:cx,y:cy};return}
+      var a=i/9*6.283+now/30000,r=(i%2?205:150)*dashZoom;
+      pos[n.id]={x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.72}});
+     graph.edges.forEach(function(e,i){var a=pos[e.from],b=pos[e.to];if(!a||!b)return;
+      g.globalAlpha=.55;g.strokeStyle=e.kind.indexOf('error')>=0?'#e11d48':'#24507a';g.lineWidth=2;
+      g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+      for(var j=0;j<3;j++){var t=((now/1400+i*.13+j*.08)%1);
+       g.globalAlpha=1-j*.25;g.fillStyle=e.kind.indexOf('error')>=0?'#e11d48':'#7fd4ff';
+       g.beginPath();g.arc(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,4-j,0,7);g.fill()}g.globalAlpha=1});
+     graph.nodes.forEach(function(n){var q=pos[n.id];g.globalAlpha=n.opacity;
+      g.shadowColor=n.stateColor;g.shadowBlur=18;g.strokeStyle=n.stateColor;g.lineWidth=3;
+      g.beginPath();g.arc(q.x,q.y,n.id==='Ace'?34:24,0,7);g.stroke();g.shadowBlur=0;
+      g.fillStyle=n.planetColor;g.beginPath();g.arc(q.x,q.y,n.id==='Ace'?27:18,0,7);g.fill();
+      g.strokeStyle=n.gateRing;g.lineWidth=3;g.beginPath();g.arc(q.x,q.y,n.id==='Ace'?29:20,0,7);g.stroke();
+      g.fillStyle='#fff';g.font='bold 10px monospace';g.textAlign='center';
+      g.fillText(n.id,q.x,q.y+42);g.fillStyle=n.stateColor;g.fillText(n.state.toUpperCase(),q.x,q.y+54);
+      hits2.push({x:q.x,y:q.y,r:34,text:n.speak+'\\nTask: '+n.task+'\\nMemory: '+n.memory+'\\nConfidence: '+n.confidence});
+      g.globalAlpha=1});
+     var ships=[];graph.ships.forEach(function(f){(f.ships||[]).slice(0,2).forEach(function(s){ships.push(s)})});
+     ships.slice(0,32).forEach(function(s,i){var x=35+(i%8)*92,y=475+Math.floor(i/8)*22;
+      g.fillStyle=s.planetColor;g.beginPath();g.moveTo(x+16,y);g.lineTo(x-12,y-7);g.lineTo(x-7,y);g.lineTo(x-12,y+7);g.closePath();g.fill();
+      g.fillStyle='#7fd4ff';for(var j=1;j<4;j++){g.globalAlpha=1-j*.22;g.beginPath();g.arc(x-14-j*7,y,2,0,7);g.fill()}g.globalAlpha=1;
+      hits2.push({x:x,y:y,r:20,text:s.id+'. '+s.type+' at '+s.planet+' spaceport.\\nCargo: '+s.cargo+
+       '\\nCrew: '+s.crew+'\\nCharge: '+s.chargeCells+' cells. Capacity '+s.capacityPackets+
+       ' packets. Destination: recorded plan only. Time: distance window.'})});
+     g.fillStyle='#f59e0b';g.fillRect(650,28,42,34);g.strokeStyle='#ffe9a8';g.strokeRect(650,28,42,34);
+     g.fillStyle='#081226';g.font='bold 18px monospace';g.fillText('▦',671,52);
+     hits2.push({x:671,y:45,r:30,text:(graph.crate||{}).speak||'Hearth Crate'});
+     for(var ci=0;ci<8;ci++){var qx=45+ci*92;g.strokeStyle='#f59e0b';g.lineWidth=3;
+      g.beginPath();g.moveTo(qx,455);g.lineTo(qx,425);g.lineTo(qx+34,425);g.lineTo(qx+34,442);g.stroke();
+      g.fillStyle='#a8ffe0';for(var ni=0;ni<3;ni++){g.beginPath();g.arc(qx+8+ni*10,458,3,0,7);g.fill()}}
+     hits2.push({x:360,y:440,r:42,text:'Native loading crew. Lift frames, mag sleds, dock cranes, sealers and hash scanners. Some natives travel with the ship and return home. Only recorded things move.'});
+     g.fillStyle='#ffe9a8';g.font='bold 11px monospace';g.textAlign='center';
+     g.fillText('THIS IS HOW IDEAS FLOW AROUND · SHIPS + PACKETS · MOTION IS NOT PROOF',360,20);
+     dcv._hits=hits2;requestAnimationFrame(frame)}
+    frame()}
+   dcv.onclick=function(e){var r=dcv.getBoundingClientRect(),x=(e.clientX-r.left)*(720/r.width),
+     y=(e.clientY-r.top)*(560/r.height),hs=dcv._hits||[];
+    for(var i=hs.length-1;i>=0;i--)if(Math.hypot(x-hs[i].x,y-hs[i].y)<hs[i].r){
+     hud.textContent=hs[i].text;speak(hs[i].text);return}};
+   loadOrch(drawDash);
+   var fh=document.createElement('div');fh.textContent='🔎 EVERYTHING FILTER · example: system=cargo planet=assay';
+   fh.style.cssText='color:#a8ffe0;font:bold 14px monospace;margin:10px 0 6px';cin.appendChild(fh);
+   var fin=document.createElement('input');fin.value='system=action';fin.setAttribute('aria-label','Universal filter formula');
+   fin.style.cssText='width:100%;box-sizing:border-box;padding:13px;border-radius:9px;background:#fff;color:#081226;font:bold 15px monospace';cin.appendChild(fin);
+   var fout=document.createElement('div');fout.style.cssText='margin-top:8px';
+   function showRows(rows){fout.innerHTML='';rows.slice(0,30).forEach(function(r){var b=document.createElement('button');
+     b.textContent='✦ '+(r.system||r.kind)+' · '+r.text;
+     b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border-radius:8px;background:#0a1a33;color:#d8f2ff;border:1px solid #2a7a5f;font:bold 13px monospace';
+     b.onclick=function(){speak(r.speak||r.text)};fout.appendChild(b)})}
+   var frun=document.createElement('button');frun.textContent='▶ RUN EVERYTHING FILTER';
+   frun.style.cssText='display:block;width:100%;margin:8px 0;padding:14px;border-radius:10px;background:#06d6a0;color:#081226;font:bold 15px monospace';
+   frun.onclick=function(){loadMore(function(d){if(!d){fout.textContent='Recorded filter file not reachable. Nothing invented.';return}
+     var r=universalFilter(d.filter.publicIndex,fin.value);
+     if(!r.ok){fout.textContent=r.why;speak(r.why);return}speak(r.speech);showRows(r.rows)})};
+   cin.appendChild(frun);
+   ['system=action','system=cargo planet=assay','system=rights gate=held_human_gate','system=history','system=capability status=PARTIAL'].forEach(function(q){
+    var b=document.createElement('button');b.textContent=q;
+    b.style.cssText='margin:3px;padding:9px;border-radius:999px;background:#13294a;color:#d8f2ff;border:1px solid #06d6a0;font:bold 11px monospace';
+    b.onclick=function(){fin.value=q;frun.onclick()};cin.appendChild(b)});
+   cin.appendChild(fout);
+   if(moreData){var ah=document.createElement('div');ah.textContent='🎬 RECORDED ACTIONS · tap to hear';
+    ah.style.cssText='color:#ffe9a8;font:bold 14px monospace;margin:10px 0 6px';cin.appendChild(ah);
+    cinematicActions(moreData,icemanLocal).forEach(function(a){var b=document.createElement('button');
+     b.textContent=a.icon+' '+a.label.toUpperCase()+' · '+a.text;
+     b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;padding:11px;border-radius:8px;background:#17102a;color:#fff;border:1px solid #a86bd8;font:bold 13px monospace';
+     b.onclick=function(){speak(a.speech)};cin.appendChild(b)})}
+   filterPanel.appendChild(cin)}
   idx.presets.forEach(function(p){var b=document.createElement('button');
    b.textContent=p.icon+' '+p.label+' · '+p.count.toLocaleString();
    b.style.cssText='margin:3px;padding:9px 10px;border-radius:999px;font:bold 12px monospace;'+

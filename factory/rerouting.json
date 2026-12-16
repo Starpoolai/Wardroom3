@@ -1,0 +1,1132 @@
+{
+ "at": "2026-12-16 08:42 PST",
+ "backbone": "custom Python asyncio + SQLite libraries; Redis/Kafka/NATS/ZeroMQ partial seams, none claimed",
+ "cinematicActions": [
+  {
+   "kind": "rerouting",
+   "label": "labelled drill on recorded cargo",
+   "planet": "assay",
+   "speak": "REROUTE-OCF-8B292DA3 completed by Mira Summit through ROUTE-1 to Mira Summit.",
+   "text": "REROUTE-OCF-8B292DA3 completed by Mira Summit through ROUTE-1 to Mira Summit."
+  },
+  {
+   "kind": "rerouting",
+   "label": "labelled drill",
+   "planet": "assay",
+   "speak": "Critical hedge: two paths, Mira Summit committed first, duplicate cancelled.",
+   "text": "Critical hedge: two paths, Mira Summit committed first, duplicate cancelled."
+  }
+ ],
+ "contradictions": {
+  "contradictions": 0,
+  "named": [
+   [
+    "no central controller vs ROUTE-1",
+    "local tables choose next hop; ROUTE-1 validates cargo custody only"
+   ],
+   [
+    "hedging vs double work",
+    "idempotent commit, duplicate cancelled"
+   ],
+   [
+    "drone scouts vs canon",
+    "zero payload fixed probe, report through agent"
+   ],
+   [
+    "immune agents vs outside access",
+    "named agents bounded inside; outside Ace/owner/invited guest only"
+   ],
+   [
+    "buried codes vs security",
+    "salted hashes only; plain codes private outside repo"
+   ]
+  ],
+  "pairs": 90
+ },
+ "countermeasures": [
+  "original/versioned truth preserved",
+  "golden regression",
+  "canary or shadow first",
+  "rollback by hash",
+  "missing-rule/drift detector",
+  "full-context escalation",
+  "independent deterministic checker",
+  "audit receipt"
+ ],
+ "existingCargoUpgrade": "gossip, pheromones, Contract Net and Q-routing kept; envelope, local agent tables, breaker, NACK, DLQ medic, hedging and probes added",
+ "filterRows": [
+  {
+   "gate": "local tables + Echo medic",
+   "id": "envelope",
+   "kind": "envelope",
+   "planet": "command",
+   "speak": "Envelope: task, hop count, visited nodes, priority, TTL, specialized skill, idempotency.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Envelope: task, hop count, visited nodes, priority, TTL, specialized skill, idempotency.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "heartbeat",
+   "kind": "heartbeat",
+   "planet": "command",
+   "speak": "Heartbeat and load: two missed pulses degraded, three dead, queue over 85 percent degraded.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Heartbeat and load: two missed pulses degraded, three dead, queue over 85 percent degraded.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "gossip",
+   "kind": "gossip",
+   "planet": "command",
+   "speak": "Local gossip tables rippled to 56 nodes. No master map.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Local gossip tables rippled to 56 nodes. No master map.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "reroute",
+   "kind": "reroute",
+   "planet": "command",
+   "speak": "REROUTE-OCF-8B292DA3 completed by Mira Summit through ROUTE-1 to Mira Summit.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "REROUTE-OCF-8B292DA3 completed by Mira Summit through ROUTE-1 to Mira Summit.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "breaker",
+   "kind": "breaker",
+   "planet": "command",
+   "speak": "Circuit breaker: three failures, thirty seconds open, then half-open.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Circuit breaker: three failures, thirty seconds open, then half-open.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "nack",
+   "kind": "nack",
+   "planet": "command",
+   "speak": "NACK never drops data. Visited appended and the packet forwards.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "NACK never drops data. Visited appended and the packet forwards.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "dlq",
+   "kind": "dlq",
+   "planet": "command",
+   "speak": "REROUTE-DLQ to dead-letter medic Echo. no healthy unvisited specialized neighbor from Mira Summit; bounded, no infinite retry. Nothing dropped, nothing deleted.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "REROUTE-DLQ to dead-letter medic Echo. no healthy unvisited specialized neighbor from Mira Summit; bounded, no infinite retry. Nothing dropped, nothing deleted.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "hedge",
+   "kind": "hedge",
+   "planet": "command",
+   "speak": "Critical hedge: two paths, Mira Summit committed first, duplicate cancelled.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Critical hedge: two paths, Mira Summit committed first, duplicate cancelled.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "probe",
+   "kind": "probe",
+   "planet": "command",
+   "speak": "Drone scout assay-drone-1 probed ROUTE-1 to Mira Summit with zero payload.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Drone scout assay-drone-1 probed ROUTE-1 to Mira Summit with zero payload.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  },
+  {
+   "gate": "local tables + Echo medic",
+   "id": "immune-access",
+   "kind": "immune-access",
+   "planet": "command",
+   "speak": "Immune gate: Ace, the Supreme Grand Master Architect by owner return code, or one invited guest AI per one-time code. One hundred guest codes, ten owner return codes, twenty digits each. Only salted hashes live in OC.",
+   "status": "recorded",
+   "system": "rerouting",
+   "text": "Immune gate: Ace, the Supreme Grand Master Architect by owner return code, or one invited guest AI per one-time code. One hundred guest codes, ten owner return codes, twenty digits each. Only salted hashes live in OC.",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "ROUTE-1"
+  }
+ ],
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/REROUTING.md",
+   "hash": "1da1e79721a7be0d8d2f67394d221ed23f2b32c85cfce28049c0aa6dc7f59387",
+   "id": "2026-12-16-rerouting-immune-gate",
+   "kind": "rerouting",
+   "speak": "Dec 16, 2026 OC routing went decentralized: envelopes with hops, visited nodes, priority and TTL; local gossip tables; circuit breakers; NACK and forward; dead-letter medic Echo; pheromones, backpressure, critical hedging and drone scout probes. The immune gate opened only to Ace, the Supreme Grand Master Architect by owner return code, and guest AIs he invites by one-time code. Only salted hashes live in OC.",
+   "text": "Dec 16, 2026 OC routing went decentralized: envelopes with hops, visited nodes, priority and TTL; local gossip tables; circuit breakers; NACK and forward; dead-letter medic Echo; pheromones, backpressure, critical hedging and drone scout probes. The immune gate opened only to Ace, the Supreme Grand Master Architect by owner return code, and guest AIs he invites by one-time code. Only salted hashes live in OC."
+  }
+ ],
+ "honest": "36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0; local asyncio and labelled drills, no network/server/physical drones; plain codes never in repo",
+ "immuneAccess": {
+  "ace": {
+   "door": "local Ace seat, no code in repo",
+   "honest": "bounded local process identity, not a network login",
+   "ok": true,
+   "who": "Ace"
+  },
+  "counts": {
+   "guest": 100,
+   "ownerReturn": 10,
+   "plainCodesInRepo": 0,
+   "revoked": 0,
+   "used": 0
+  },
+  "privateFile": "outside repo, chmod 600 (path held by Ace, values never reported)",
+  "settings": {
+   "digits": 20,
+   "failedAttemptsCap": 5,
+   "guestExpiryDays": 180,
+   "guestGets": "read recorded shared OC + propose; no spend/publish/send/sale/rights/sealed/private heads",
+   "guestInviteCodes": 100,
+   "guestSessionMinutes": 60,
+   "hash": "SHA-256, unique random salt per code; constant-time compare",
+   "honest": "local gate and hashes; no server/network login claimed",
+   "inside": "named OC agents keep bounded immune roles; no outside identity inherits them",
+   "oneUse": true,
+   "outsideAccess": "Ace local seat, owner return code, or owner-invited guest AI code only",
+   "ownerExpiryDays": 365,
+   "ownerGets": "Supreme Grand Master Architect seat; external actions still his explicit tap",
+   "ownerReturnCodes": 10,
+   "ownerSessionHours": 12,
+   "plainCodes": "one private file outside repo, chmod 600; never repo/chat/logs",
+   "rateWindowSeconds": 900,
+   "revoke": "owner or Ace revokes any unused code by id; used stays used"
+  },
+  "speak": "Immune gate: Ace, the Supreme Grand Master Architect by owner return code, or one invited guest AI per one-time code. One hundred guest codes, ten owner return codes, twenty digits each. Only salted hashes live in OC."
+ },
+ "integration": "cargo, mini/baby/Cargo/HQ libraries (rerouting tables in swarm_memory.db), nervous bus, immune system and access gate, gates, failure retrieval, filter, cinematic, lore, Creation Board",
+ "lifecycle": {
+  "edge": "TTL, hops, loops, breaker, quarantine, backpressure, replay, no candidate",
+  "inputs": "recorded packets/cargo, heartbeats, local tables, labelled drills",
+  "maintenance": "pheromone decay, breaker half-open, Creation Board drift",
+  "roles": "agents route and process recorded skills, drone scouts probe, Echo medic, Cargo Librarian records",
+  "scaling": "neighbor tables only, gossip cap 3, hedging critical 2 paths",
+  "workflow": "envelope -> probe/preflight -> lowest cost specialized neighbor -> NACK forward or process -> idempotent commit or DLQ medic"
+ },
+ "nextProof": "phone test reroute and immune gate in cinematic filter; owner keeps private codes file safe",
+ "proof": {
+  "backpressure": {
+   "after": 1.9,
+   "before": -0.1,
+   "rule": "cost inflated, traffic steers away before timeout"
+  },
+  "breaker": {
+   "fails": [
+    {
+     "breaker": "closed",
+     "failures": 1,
+     "node": "DRILL-BREAKER",
+     "openUntil": null
+    },
+    {
+     "breaker": "closed",
+     "failures": 2,
+     "node": "DRILL-BREAKER",
+     "openUntil": null
+    },
+    {
+     "breaker": "open",
+     "failures": 3,
+     "node": "DRILL-BREAKER",
+     "openUntil": 1797439350.0
+    }
+   ],
+   "halfOpenAfter30s": "half-open",
+   "open": "open",
+   "rule": "3 consecutive failures, blacklisted 30 seconds, then half-open trial"
+  },
+  "dlq": {
+   "events": [
+    {
+     "kind": "NACK",
+     "node": "ROUTE-1",
+     "rule": "data never dropped; visited appended, forward",
+     "why": "no specialized skill skill nobody holds"
+    },
+    {
+     "cost": -0.08,
+     "from": "ROUTE-1",
+     "kind": "preflight+reroute",
+     "specialized": false,
+     "table": "local gossip table, lowest deterministic cost",
+     "to": "Mira Summit"
+    },
+    {
+     "kind": "NACK",
+     "node": "Mira Summit",
+     "rule": "data never dropped; visited appended, forward",
+     "why": "no specialized skill skill nobody holds"
+    }
+   ],
+   "hop_count": 1,
+   "medic": "Echo",
+   "next": "Echo medic inspects why; failure retrieval names missing piece; cargo held, truth kept",
+   "path": [
+    "ROUTE-1",
+    "Mira Summit"
+   ],
+   "speak": "REROUTE-DLQ to dead-letter medic Echo. no healthy unvisited specialized neighbor from Mira Summit; bounded, no infinite retry. Nothing dropped, nothing deleted.",
+   "status": "DLQ",
+   "task_id": "REROUTE-DLQ",
+   "why": "no healthy unvisited specialized neighbor from Mira Summit; bounded, no infinite retry"
+  },
+  "gossip": {
+   "babyContents": "none",
+   "nodesSeen": [
+    "AEO-1",
+    "ATLAS",
+    "AUGER-1",
+    "AURA",
+    "Aya Archive",
+    "BEAT-1",
+    "Bran Garden",
+    "Bran Ledger",
+    "CATCH-1",
+    "CIPHER-X",
+    "Cleo Archive",
+    "DEAL-1",
+    "Echo",
+    "FORGE-1",
+    "Fenn Route",
+    "GUARD-1",
+    "Gaia Tide",
+    "Hollis Hollow",
+    "Iceman",
+    "Ilsa Route",
+    "Ivo Route",
+    "Juno Cargo",
+    "KEY-1",
+    "KEY-2",
+    "Kito Forge",
+    "LAYER-1",
+    "LEDGER",
+    "LEDGER-2",
+    "LEDGER-3",
+    "MIDAS",
+    "MUSE-9",
+    "Mira Summit",
+    "NOVA-7",
+    "Nia Compass",
+    "Nia Meadow",
+    "ORACLE-X",
+    "PACK-1",
+    "PACK-2",
+    "Pema Archive",
+    "QUILL",
+    "RADAR-1",
+    "ROUTE-1",
+    "ROUTE-2",
+    "Rook Willow",
+    "SCRIBE-1",
+    "SEAL-1",
+    "SEAM-1",
+    "SHIP-1",
+    "SHIP-2",
+    "SMITH-1",
+    "STAGE-1",
+    "Sable Route",
+    "Tamsin Ledger",
+    "Tova Meridian",
+    "VANTA",
+    "WEAVE-1"
+   ],
+   "ripples": 187,
+   "rounds": 2
+  },
+  "heartbeat": {
+   "dead": {
+    "at": 1797439320.0,
+    "capacity": 4,
+    "error_rate": 0.0,
+    "latency_ms": 40.0,
+    "node": "DRILL-HB",
+    "queue_depth": 0,
+    "status": "DEAD"
+   },
+   "degraded": {
+    "at": 1797439320.0,
+    "capacity": 4,
+    "error_rate": 0.0,
+    "latency_ms": 40.0,
+    "node": "DRILL-HB",
+    "queue_depth": 0,
+    "status": "DEGRADED"
+   }
+  },
+  "hedge": {
+   "duplicate": "cancelled; idempotent commit means one result only",
+   "ok": true,
+   "paths": [
+    "SEAL-1",
+    "Mira Summit"
+   ],
+   "result": {
+    "by": "Mira Summit",
+    "events": [],
+    "hop_count": 0,
+    "idempotency_key": "3415c80190a31a61d1c3",
+    "output": {
+     "cap": 79,
+     "files": 4,
+     "humanRehearsal": "not_done",
+     "mismatches": [],
+     "rights": "UNKNOWN",
+     "sku": "OCF-8B292DA3"
+    },
+    "path": [
+     "Mira Summit"
+    ],
+    "planet": "assay",
+    "skill": "hash check",
+    "speak": "REROUTE-CRITICAL completed by Mira Summit through Mira Summit.",
+    "status": "completed",
+    "task_id": "REROUTE-CRITICAL"
+   },
+   "speak": "Critical hedge: two paths, Mira Summit committed first, duplicate cancelled.",
+   "winner": "Mira Summit"
+  },
+  "hedgeRefused": {
+   "ok": false,
+   "refused": "speculative hedging is critical tasks only"
+  },
+  "infiniteRetryBug": "fixed: iterative TTL/hops/visited, no candidate to DLQ medic",
+  "localTable": {
+   "AEO-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "AEO-1",
+    "pheromone": 0.5,
+    "planet": "social",
+    "skills": [
+     "AEO skeleton",
+     "caption proof",
+     "color and shape pattern lookup",
+     "comment relevance",
+     "content calendar",
+     "draft archive",
+     "geometry math",
+     "hook draft",
+     "intake link",
+     "no-post gate",
+     "owner tap packet",
+     "reply pattern"
+    ],
+    "status": "healthy"
+   },
+   "ATLAS": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "ATLAS",
+    "pheromone": 0.5,
+    "planet": "command",
+    "skills": [
+     "blocker naming",
+     "cargo dispatch",
+     "color and shape pattern lookup",
+     "debrief",
+     "decision log",
+     "gate windows",
+     "geometry math",
+     "handoff cards",
+     "lease planning",
+     "next assignments",
+     "queue triage",
+     "standup log"
+    ],
+    "status": "healthy"
+   },
+   "AUGER-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "AUGER-1",
+    "pheromone": 0.5,
+    "planet": "almanac",
+    "skills": [
+     "Delta-E",
+     "calendar",
+     "color and shape pattern lookup",
+     "color prediction",
+     "count receipt",
+     "drift",
+     "forecast check",
+     "geometry math",
+     "planet count",
+     "run count",
+     "sealed forecast",
+     "warehouse count"
+    ],
+    "status": "healthy"
+   },
+   "AURA": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "AURA",
+    "pheromone": 0.5,
+    "planet": "pleasure",
+    "skills": [
+     "Hearth Crate refill",
+     "burnout flag",
+     "color and shape pattern lookup",
+     "cooldown",
+     "gentle schedule",
+     "geometry math",
+     "heaviest worker",
+     "load audit",
+     "load receipt",
+     "recovery planner",
+     "rest rotation",
+     "return to work"
+    ],
+    "status": "healthy"
+   },
+   "Aya Archive": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": "inf",
+    "neighbor": "Aya Archive",
+    "pheromone": 0.5,
+    "planet": "assay",
+    "skills": [
+     "audit cap",
+     "cargo out",
+     "color and shape pattern lookup",
+     "criteria",
+     "geometry math",
+     "hash check",
+     "independent checker",
+     "manifest",
+     "provenance passport",
+     "receipt",
+     "rights label",
+     "tamper catch"
+    ],
+    "status": "QUARANTINED"
+   },
+   "BEAT-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "BEAT-1",
+    "pheromone": 0.5,
+    "planet": "influencer",
+    "skills": [
+     "camera angle",
+     "caption draft",
+     "character consistency",
+     "color and shape pattern lookup",
+     "geometry math",
+     "hook shot",
+     "no-post gate",
+     "owner review",
+     "proof shot",
+     "shot list",
+     "sound note",
+     "version archive"
+    ],
+    "status": "healthy"
+   },
+   "Bran Garden": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Bran Garden",
+    "pheromone": 0.5,
+    "planet": "patternry",
+    "skills": [
+     "color and shape pattern lookup",
+     "fit check",
+     "geometry math",
+     "materials list",
+     "measurement sheet",
+     "owner packet",
+     "pattern packet",
+     "photo proof",
+     "safety",
+     "seam allowance",
+     "sewn test plan",
+     "unblock measurements"
+    ],
+    "status": "healthy"
+   },
+   "Bran Ledger": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Bran Ledger",
+    "pheromone": 0.5,
+    "planet": "printforge",
+    "skills": [
+     "color and shape pattern lookup",
+     "failure photo",
+     "filament",
+     "geometry math",
+     "model check",
+     "owner packet",
+     "preflight",
+     "safety",
+     "settings",
+     "supports",
+     "test print log",
+     "unblock printer"
+    ],
+    "status": "healthy"
+   },
+   "CIPHER-X": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "CIPHER-X",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "Cleo Archive": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Cleo Archive",
+    "pheromone": 0.5,
+    "planet": "farreach",
+    "skills": [
+     "arrival receipt",
+     "cargo bid",
+     "checkpoint",
+     "color and shape pattern lookup",
+     "convoy",
+     "distance window",
+     "geometry math",
+     "journey log",
+     "reroute",
+     "return home",
+     "route order",
+     "ttl hop"
+    ],
+    "status": "healthy"
+   },
+   "DEAL-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "DEAL-1",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "FORGE-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "FORGE-1",
+    "pheromone": 0.5,
+    "planet": "rnd",
+    "skills": [
+     "anomaly",
+     "candidate screen",
+     "color and shape pattern lookup",
+     "critic",
+     "feasibility",
+     "geometry math",
+     "hypothesis",
+     "negative result",
+     "novelty",
+     "promotion packet",
+     "scout tracks",
+     "tournament"
+    ],
+    "status": "healthy"
+   },
+   "Fenn Route": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Fenn Route",
+    "pheromone": 0.5,
+    "planet": "veil",
+    "skills": [
+     "blank deck",
+     "checker pass",
+     "color and shape pattern lookup",
+     "geometry math",
+     "keeper rule",
+     "originality",
+     "proof attached",
+     "proof forged",
+     "proof missing",
+     "proof returned",
+     "story prompt",
+     "symbol card"
+    ],
+    "status": "healthy"
+   },
+   "Gaia Tide": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Gaia Tide",
+    "pheromone": 0.5,
+    "planet": "ebook",
+    "skills": [
+     "blank fields",
+     "chapter flow",
+     "checker pass",
+     "color and shape pattern lookup",
+     "geometry math",
+     "guide outline",
+     "manuscript checklist",
+     "plain language",
+     "printable page",
+     "revision version",
+     "source notes",
+     "workbook page"
+    ],
+    "status": "healthy"
+   },
+   "Ilsa Route": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Ilsa Route",
+    "pheromone": 0.5,
+    "planet": "hollow",
+    "skills": [
+     "R&D seed",
+     "checker pass",
+     "color and shape pattern lookup",
+     "depth map",
+     "depth measure",
+     "evolution",
+     "expedition checklist",
+     "geometry math",
+     "lineage",
+     "missing piece",
+     "rework packet",
+     "shallowest goods"
+    ],
+    "status": "healthy"
+   },
+   "Juno Cargo": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Juno Cargo",
+    "pheromone": 0.5,
+    "planet": "market",
+    "skills": [
+     "color and shape pattern lookup",
+     "demand proof",
+     "geometry math",
+     "listing checklist",
+     "no invented numbers",
+     "owner tap",
+     "rehearsal label",
+     "rights label",
+     "sale refusal",
+     "sourced price",
+     "storefront packet",
+     "unblock evidence"
+    ],
+    "status": "healthy"
+   },
+   "MIDAS": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "MIDAS",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "Mira Summit": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.1,
+    "neighbor": "Mira Summit",
+    "pheromone": 0.7,
+    "planet": "assay",
+    "skills": [
+     "audit cap",
+     "cargo out",
+     "color and shape pattern lookup",
+     "criteria",
+     "geometry math",
+     "hash check",
+     "independent checker",
+     "manifest",
+     "provenance passport",
+     "receipt",
+     "rights label",
+     "tamper catch"
+    ],
+    "status": "healthy"
+   },
+   "NOVA-7": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "NOVA-7",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "ROUTE-2": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "ROUTE-2",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "Rook Willow": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "Rook Willow",
+    "pheromone": 0.5,
+    "planet": "m2m",
+    "skills": [
+     "AI lane validate",
+     "JSON schema",
+     "color and shape pattern lookup",
+     "contract test",
+     "error shape",
+     "geometry math",
+     "handoff packet",
+     "helper rules",
+     "idempotency",
+     "intake form",
+     "schema archive",
+     "version pin"
+    ],
+    "status": "healthy"
+   },
+   "SEAL-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "SEAL-1",
+    "pheromone": 0.5,
+    "planet": "assay",
+    "skills": [
+     "audit cap",
+     "cargo out",
+     "color and shape pattern lookup",
+     "criteria",
+     "geometry math",
+     "hash check",
+     "independent checker",
+     "manifest",
+     "provenance passport",
+     "receipt",
+     "rights label",
+     "tamper catch"
+    ],
+    "status": "healthy"
+   },
+   "STAGE-1": {
+    "backpressure": 0,
+    "breaker": "closed",
+    "cost": -0.06,
+    "neighbor": "STAGE-1",
+    "pheromone": 0.5,
+    "planet": "proving",
+    "skills": [
+     "buyer steps",
+     "cap 79 test",
+     "color and shape pattern lookup",
+     "failure test",
+     "geometry math",
+     "human rehearsal form",
+     "maker checker refusal",
+     "program rehearsal",
+     "recovery",
+     "scenario test",
+     "tamper test",
+     "test receipt"
+    ],
+    "status": "healthy"
+   }
+  },
+  "main": {
+   "by": "Mira Summit",
+   "events": [
+    {
+     "kind": "NACK",
+     "node": "ROUTE-1",
+     "rule": "data never dropped; visited appended, forward",
+     "why": "no specialized skill hash check"
+    },
+    {
+     "cost": -0.06,
+     "from": "ROUTE-1",
+     "kind": "preflight+reroute",
+     "specialized": true,
+     "table": "local gossip table, lowest deterministic cost",
+     "to": "Mira Summit"
+    }
+   ],
+   "hop_count": 1,
+   "idempotency_key": "be3c2245d7be14c30a19",
+   "output": {
+    "cap": 79,
+    "files": 4,
+    "humanRehearsal": "not_done",
+    "mismatches": [],
+    "rights": "UNKNOWN",
+    "sku": "OCF-8B292DA3"
+   },
+   "path": [
+    "ROUTE-1",
+    "Mira Summit"
+   ],
+   "planet": "assay",
+   "skill": "hash check",
+   "speak": "REROUTE-OCF-8B292DA3 completed by Mira Summit through ROUTE-1 to Mira Summit.",
+   "status": "completed",
+   "task_id": "REROUTE-OCF-8B292DA3"
+  },
+  "nodes": 56,
+  "pheromone": {
+   "Mira Summit": 0.7
+  },
+  "probe": {
+   "agent": "SEAL-1",
+   "drone": "assay-drone-1",
+   "payload": {},
+   "route": [
+    {
+     "breaker": "closed",
+     "node": "ROUTE-1",
+     "queue": 0,
+     "status": "healthy"
+    },
+    {
+     "breaker": "closed",
+     "node": "Mira Summit",
+     "queue": 0,
+     "status": "healthy"
+    }
+   ],
+   "rule": "fixed orders, report through agent, no brain or decisions",
+   "safe": true,
+   "speak": "Drone scout assay-drone-1 probed ROUTE-1 to Mira Summit with zero payload.",
+   "zeroPayload": true
+  },
+  "replay": {
+   "by": "Mira Summit",
+   "replay": true
+  },
+  "specializedSkills": 156,
+  "ttl": {
+   "events": [],
+   "hop_count": 0,
+   "medic": "Echo",
+   "next": "Echo medic inspects why; failure retrieval names missing piece; cargo held, truth kept",
+   "path": [],
+   "speak": "REROUTE-TTL to dead-letter medic Echo. TTL expired. Nothing dropped, nothing deleted.",
+   "status": "DLQ",
+   "task_id": "REROUTE-TTL",
+   "why": "TTL expired"
+  }
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "schema": "oc-rerouting-v1",
+ "schemas": {
+  "envelope": {
+   "hop_count": "int",
+   "idempotency_key": "str",
+   "label": "recorded|labelled drill",
+   "max_hops": 6,
+   "origin": "agent",
+   "payload": "recorded packet or {} for probe",
+   "priority": "critical|high|normal|low",
+   "skill": "specialized skill",
+   "task_id": "str",
+   "truth": "hash, checker, gates travel with it",
+   "ttl": "epoch",
+   "visited_nodes": "[agent]"
+  },
+  "heartbeat": {
+   "at": "epoch",
+   "capacity": "int",
+   "error_rate": "0-1",
+   "latency_ms": "float",
+   "node": "agent",
+   "queue_depth": "int",
+   "status": "healthy|DEGRADED|DEAD|QUARANTINED"
+  },
+  "result": {
+   "by": "agent|Echo medic",
+   "events": "[preflight|NACK|reroute|breaker|probe|hedge|commit]",
+   "path": "[agent]",
+   "status": "completed|DLQ|expired",
+   "why": "plain"
+  },
+  "routeEntry": {
+   "backpressure": "float",
+   "breaker": "closed|open|half-open",
+   "cost": "float",
+   "neighbor": "agent",
+   "pheromone": "0-1",
+   "planet": "str",
+   "skills": "[recorded]",
+   "status": "str"
+  }
+ },
+ "settings": {
+  "centralController": "none for next hop; Cargo Librarian records, ROUTE-1 validates cargo custody",
+  "circuitFailures": 3,
+  "circuitOpenSeconds": 30,
+  "cost": "latency/1000 + queue/capacity + errorRate*2 + backpressure - pheromone*0.2 (deterministic, no random)",
+  "destruction": false,
+  "droneBrain": false,
+  "gossipRoundsCap": 3,
+  "heartbeatSeconds": 120,
+  "hedging": "critical only, 2 paths, first idempotent commit wins, duplicate cancelled",
+  "maxHops": 6,
+  "missedPulsesDead": 3,
+  "missedPulsesDegraded": 2,
+  "noCandidate": "DLQ medic Echo with why; never sleep-and-recurse",
+  "priority": [
+   "critical",
+   "high",
+   "normal",
+   "low"
+  ],
+  "probes": "drone scout zero payload, fixed orders, report through agent",
+  "queueDegradedPct": 85,
+  "retriesCap": 2,
+  "specialized": "a node processes only a recorded skill it holds; others forward",
+  "spendDollars": 0,
+  "truthDeleted": 0,
+  "ttlSeconds": 900
+ },
+ "tenParts": [
+  "1 envelope task hop visited priority TTL",
+  "2 heartbeat and load",
+  "3 local gossip tables and cost",
+  "4 pre-flight specialized skill",
+  "5 circuit breaker 3 and 30 seconds",
+  "6 NACK and forward",
+  "7 DLQ medic with why",
+  "8 asyncio no infinite retry",
+  "9 pheromone backpressure hedging probes",
+  "10 cargo libraries filter lore creation"
+ ],
+ "userPrompt": "decentralized event-driven rerouting, envelope, heartbeat, gossip cost, pre-flight, circuit breaker, NACK, DLQ medic, asyncio blueprint, pheromone/backpressure, speculative hedging, drone scouts; then immune access for Ace and owner-invited guests with 100 twenty-digit one-time codes and owner return, buried deep in code"
+}

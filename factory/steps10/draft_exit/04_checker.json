@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 4,
+ "id": "04_checker",
+ "title": "Independent checker",
+ "gate": "factory checker passes v2, maker never checks own work",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Confirm checker is not the maker",
+   "owner": "Ace Echo",
+   "input": "maker + checker names",
+   "output": "independence verdict",
+   "proof": "SEAL-1 != GUARD-1",
+   "fail": "refused: maker_is_checker"
+  },
+  {
+   "n": 2,
+   "do": "Run run_factory.check on v2",
+   "owner": "GUARD-1",
+   "input": "v2 folder + hash map",
+   "output": "fails + capped score",
+   "proof": "fails list recorded",
+   "fail": "failures back to step 03"
+  },
+  {
+   "n": 3,
+   "do": "Check required sections present",
+   "owner": "GUARD-1",
+   "input": "goods.md",
+   "output": "section verdict",
+   "proof": "How to use/Limits/Provenance/Not buyer-ready",
+   "fail": "blocked: missing section"
+  },
+  {
+   "n": 4,
+   "do": "Check depth, not a shallow template",
+   "owner": "GUARD-1",
+   "input": "goods.md",
+   "output": "depth verdict",
+   "proof": "length + traps section",
+   "fail": "back to maker"
+  },
+  {
+   "n": 5,
+   "do": "Scan for private data patterns",
+   "owner": "GUARD-1",
+   "input": "goods.md",
+   "output": "privacy verdict",
+   "proof": "no phone/password pattern",
+   "fail": "freeze lane, Echo audit"
+  },
+  {
+   "n": 6,
+   "do": "Match AI JSON fields to design schema",
+   "owner": "GUARD-1",
+   "input": "goods.ai.json + schemas",
+   "output": "schema verdict",
+   "proof": "fields equal",
+   "fail": "back to step 03"
+  },
+  {
+   "n": 7,
+   "do": "Match CSV header to design schema",
+   "owner": "GUARD-1",
+   "input": "blank.csv",
+   "output": "csv verdict",
+   "proof": "header equal",
+   "fail": "back to step 03"
+  },
+  {
+   "n": 8,
+   "do": "Similarity check against sibling designs",
+   "owner": "GUARD-1",
+   "input": "warehouse siblings",
+   "output": "similarity verdict",
+   "proof": "not >0.65 vs other designs",
+   "fail": "rewrite, do not lower gate"
+  },
+  {
+   "n": 9,
+   "do": "Confirm Echo audit critical count and freezes",
+   "owner": "Ace Echo",
+   "input": "state audits + freezes",
+   "output": "audit snapshot",
+   "proof": "critical and freeze list",
+   "fail": "blocked while freeze active"
+  },
+  {
+   "n": 10,
+   "do": "Record capped score honestly, 79 stays 79",
+   "owner": "ATLAS",
+   "input": "checker result",
+   "output": "score in exit record",
+   "proof": "score_capped unchanged",
+   "fail": "stop: score invented above cap"
+  }
+ ]
+}

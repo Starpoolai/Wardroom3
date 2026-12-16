@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 9,
+ "id": "09_human",
+ "title": "Human rehearsal record",
+ "gate": "a real human used it and the result is recorded",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "Name the one job the human will do",
+   "owner": "Ace",
+   "input": "draft job",
+   "output": "rehearsal job",
+   "proof": "one real handoff/provenance row",
+   "fail": "too vague, narrow it"
+  },
+  {
+   "n": 2,
+   "do": "Pick a human who is not the maker",
+   "owner": "Supreme Grand Architect",
+   "input": "people available",
+   "output": "tester named",
+   "proof": "tester != maker",
+   "fail": "blocked: no tester"
+  },
+  {
+   "n": 3,
+   "do": "Give only the package, no extra coaching",
+   "owner": "Ace",
+   "input": "candidate zip",
+   "output": "handoff",
+   "proof": "package hash given",
+   "fail": "coaching voids the test"
+  },
+  {
+   "n": 4,
+   "do": "Record start time",
+   "owner": "tester",
+   "input": "clock",
+   "output": "started_at",
+   "proof": "timestamp with timezone",
+   "fail": "restart timing"
+  },
+  {
+   "n": 5,
+   "do": "Watch where they hesitate or get stuck",
+   "owner": "Ace",
+   "input": "observation",
+   "output": "stuck points",
+   "proof": "each stuck point quoted",
+   "fail": "do not rescue silently"
+  },
+  {
+   "n": 6,
+   "do": "Record errors exactly as made",
+   "owner": "GUARD-1",
+   "input": "filled page",
+   "output": "error list",
+   "proof": "validator fails kept",
+   "fail": "never clean it up first"
+  },
+  {
+   "n": 7,
+   "do": "Record finish time and completion",
+   "owner": "tester",
+   "input": "clock",
+   "output": "ended_at + done/not",
+   "proof": "duration computed",
+   "fail": "incomplete stays incomplete"
+  },
+  {
+   "n": 8,
+   "do": "Ask what confused them, in their words",
+   "owner": "Ace",
+   "input": "tester",
+   "output": "quotes",
+   "proof": "verbatim notes",
+   "fail": "no paraphrase into praise"
+  },
+  {
+   "n": 9,
+   "do": "File the rehearsal record with package hash",
+   "owner": "locals:assay",
+   "input": "record",
+   "output": "rehearsal.json",
+   "proof": "hash matches tested zip",
+   "fail": "blocked: wrong version tested"
+  },
+  {
+   "n": 10,
+   "do": "Only then may humanRehearsal change",
+   "owner": "Ace Echo",
+   "input": "rehearsal.json",
+   "output": "gate verdict",
+   "proof": "evidence file exists",
+   "fail": "program practice never counts"
+  }
+ ]
+}

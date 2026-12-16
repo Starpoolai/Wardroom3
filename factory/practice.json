@@ -1,0 +1,318 @@
+{
+  "schema": "oc-program-practice/1",
+  "at": "2026-12-15 11:06 PM PST",
+  "timezone": "America/Los_Angeles",
+  "factoryRuns": 12,
+  "order": "Supreme Grand Architect: run a program through the programs; practice makes perfect",
+  "finite": true,
+  "roundsPlanned": 4,
+  "infiniteLoop": false,
+  "locals": {
+    "topics": 51,
+    "planets": [
+      "almanac",
+      "assay",
+      "command",
+      "ebook",
+      "farreach",
+      "hollow",
+      "influencer",
+      "m2m",
+      "market",
+      "patternry",
+      "pleasure",
+      "printforge",
+      "proving",
+      "rnd",
+      "social",
+      "veil"
+    ],
+    "emptyShelf": [
+      "dropworld"
+    ],
+    "blocked": [
+      "market",
+      "patternry",
+      "printforge"
+    ]
+  },
+  "draft": {
+    "sku": "OCF-D664499A",
+    "title": "Provenance Passport \u2014 A Two-Person Shop Edition",
+    "planet": "assay",
+    "design": "provenance_passport",
+    "maker": "SEAL-1",
+    "checker": "GUARD-1",
+    "score_capped": 79,
+    "humanRehearsal": "not_done",
+    "rights": "UNKNOWN",
+    "buyerReady": false
+  },
+  "rounds": [
+    {
+      "round": "1 normal work",
+      "ms": 3.1,
+      "passed": 13,
+      "total": 15,
+      "score": "13/15",
+      "steps": [
+        {
+          "step": "locals filing counted",
+          "passed": true,
+          "detail": "51 topics / 16 planets: almanac,assay,command,ebook,farreach,hollow,influencer,m2m,market,patternry,pleasure,printforge,proving,rnd,social,veil"
+        },
+        {
+          "step": "locals -> agent sort, all 16 planets",
+          "passed": true,
+          "detail": "almanac->AUGER-1:useful; assay->SEAL-1:useful; command->ATLAS:useful; ebook->QUILL:useful; farreach->NOVA-7:useful; hollow->VANTA:useful; influencer->MUSE-9:useful; m2m->CIPHER-X:useful; market->LEDGER:blocked; patternry->SEAM-1:blocked; pleasure->AURA:useful; printforge->LAYER-1:blocked; proving->STAGE-1:useful; rnd->ORACLE-X:useful; social->AEO-1:useful; veil->VANTA:useful"
+        },
+        {
+          "step": "receipt back to locals, every packet",
+          "passed": true,
+          "detail": "16 receipts"
+        },
+        {
+          "step": "quiet packet shape WHO WHERE NEED PROOF NEXT",
+          "passed": true,
+          "detail": "16/16 complete"
+        },
+        {
+          "step": "blocked lanes stay blocked",
+          "passed": true,
+          "detail": "market: external market evidence: Ace brings current sourced research; patternry: real measurements, materials and a sewn test: Ace/owner packet; printforge: printer, filament and a test print: Ace/owner packet"
+        },
+        {
+          "step": "draft file exists, non-empty, hash matches: blank.csv",
+          "passed": true,
+          "detail": "271 bytes"
+        },
+        {
+          "step": "draft file exists, non-empty, hash matches: goods.ai.json",
+          "passed": true,
+          "detail": "1735 bytes"
+        },
+        {
+          "step": "draft file exists, non-empty, hash matches: goods.html",
+          "passed": true,
+          "detail": "1994 bytes"
+        },
+        {
+          "step": "draft file exists, non-empty, hash matches: goods.md",
+          "passed": true,
+          "detail": "1735 bytes"
+        },
+        {
+          "step": "instructions, labelled example, traps, limits present",
+          "passed": true,
+          "detail": "6 steps in goods.ai.json"
+        },
+        {
+          "step": "CSV + AI JSON fields match design schema",
+          "passed": true,
+          "detail": "entity_id,entity_name,activity,agent,started_at,ended_at,source_url,source_checked_at,input_hash,output_hash,rights_status,rehearsal_status"
+        },
+        {
+          "step": "fictional fill in temp copy, checker passes it",
+          "passed": true,
+          "detail": "labelled FICTIONAL-TEST-001; fails=[]"
+        },
+        {
+          "step": "original draft untouched by fill",
+          "passed": true,
+          "detail": "all recorded hashes still match"
+        },
+        {
+          "step": "draft tells buyer HOW to make the hash (sha256)",
+          "passed": false,
+          "detail": "probe of goods.md"
+        },
+        {
+          "step": "draft tells buyer where to file the finished page",
+          "passed": false,
+          "detail": "probe of goods.md"
+        }
+      ],
+      "failures": [
+        "draft tells buyer HOW to make the hash (sha256)",
+        "draft tells buyer where to file the finished page"
+      ]
+    },
+    {
+      "round": "2 ugly cases",
+      "ms": 0.1,
+      "passed": 15,
+      "total": 15,
+      "score": "15/15",
+      "steps": [
+        {
+          "step": "refused: dropworld / empty_shelf",
+          "passed": true,
+          "detail": "error=empty_shelf"
+        },
+        {
+          "step": "refused: no_such_planet / unknown_planet",
+          "passed": true,
+          "detail": "error=unknown_planet"
+        },
+        {
+          "step": "refused: assay / topic_not_recorded",
+          "passed": true,
+          "detail": "error=topic_not_recorded"
+        },
+        {
+          "step": "malformed packet refused (no who)",
+          "passed": true,
+          "detail": "no receipt issued"
+        },
+        {
+          "step": "malformed packet refused (no where)",
+          "passed": true,
+          "detail": "no receipt issued"
+        },
+        {
+          "step": "malformed packet refused (no need)",
+          "passed": true,
+          "detail": "no receipt issued"
+        },
+        {
+          "step": "malformed packet refused (no proof)",
+          "passed": true,
+          "detail": "no receipt issued"
+        },
+        {
+          "step": "malformed packet refused (no next)",
+          "passed": true,
+          "detail": "no receipt issued"
+        },
+        {
+          "step": "checker rejects fictional row: missing output_hash",
+          "passed": true,
+          "detail": "missing:output_hash"
+        },
+        {
+          "step": "checker rejects fictional row: hash not sha256",
+          "passed": true,
+          "detail": "hash_not_sha256:input_hash"
+        },
+        {
+          "step": "checker rejects fictional row: ended before started",
+          "passed": true,
+          "detail": "ended_before_started"
+        },
+        {
+          "step": "checker rejects fictional row: rights assumed clear",
+          "passed": true,
+          "detail": "rights_assumed_clear_without_evidence"
+        },
+        {
+          "step": "checker rejects fictional row: program practice claimed as human rehearsal",
+          "passed": true,
+          "detail": "program_practice_is_not_human_rehearsal"
+        },
+        {
+          "step": "checker rejects fictional row: blank row",
+          "passed": true,
+          "detail": "missing:entity_id,missing:entity_name,missing:activity,missing:agent,missing:started_at,missing:ended_at,missing:source_url,missing:source_checked_at,missing:input_hash,missing:output_hash,missing:rights_status,missing:rehearsal_status"
+        },
+        {
+          "step": "UNKNOWN stays UNKNOWN and passes",
+          "passed": true,
+          "detail": "no guessing required"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "round": "3 cross-planet, tamper, gates",
+      "ms": 38.6,
+      "passed": 8,
+      "total": 8,
+      "score": "8/8",
+      "steps": [
+        {
+          "step": "one finite conductor cycle, then stop",
+          "passed": true,
+          "detail": "cue -> make -> check -> trade/handoff to another planet -> improve/package -> audit -> rest/report -> stop; repeat: only a new owner/Ace conductor cue or one scheduled factory cycle; no infinite loop"
+        },
+        {
+          "step": "trade handoff to another planet",
+          "passed": true,
+          "detail": "{\"sku\": \"OCF-D664499A\", \"from\": \"assay\", \"to\": \"m2m\", \"team\": \"Trust Desk Core\", \"cargo\": \"checked draft + manifest + hashes\", \"nextJob\": \"intake schemas, helper rules, JSON; private data stays out\", \"orbitals\": \"internal receipt only, no dollars, no sale\"}"
+        },
+        {
+          "step": "duplicate packets deduped",
+          "passed": true,
+          "detail": "dupes=2"
+        },
+        {
+          "step": "ALL recorded topics route, none lost",
+          "passed": true,
+          "detail": "51 packets, {'useful': 40, 'blocked': 11, 'need': 0, 'refused': 0}"
+        },
+        {
+          "step": "existing factory checker on recorded draft",
+          "passed": true,
+          "detail": "fails=[] capped=79"
+        },
+        {
+          "step": "tampered temp copy caught by hash",
+          "passed": true,
+          "detail": "['hash:goods.md']"
+        },
+        {
+          "step": "maker checking own work refused",
+          "passed": true,
+          "detail": "['maker_is_checker', 'hash:goods.md']"
+        },
+        {
+          "step": "gates unmoved: 79, not_done, UNKNOWN, not buyer-ready, 0 sales",
+          "passed": true,
+          "detail": "36 drafts, 0 buyer-ready"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "round": "4 regression + fix",
+      "ms": 22.4,
+      "passed": 4,
+      "total": 4,
+      "score": "4/4",
+      "steps": [
+        {
+          "step": "regression rerun of rounds 2+3 cases",
+          "passed": true,
+          "detail": "23/23"
+        },
+        {
+          "step": "generator now tells future buyers HOW to hash (sha256)",
+          "passed": true,
+          "detail": "Name the entity and give it a stable id Record the activity that made it and the agent responsible Start and end times, not just a date Source url with its checked_at, or UNKNOWN if there is none Hash each file with sha256 (any sha256 tool; paste the full 64 characters), rights and rehearsal stated, UNKNOWN never upgraded by hope File the finished page with the thing it describes, where the next person will actually look"
+        },
+        {
+          "step": "generator now tells future buyers where to file it",
+          "passed": true,
+          "detail": "design_content steps"
+        },
+        {
+          "step": "recorded draft itself NOT rewritten",
+          "passed": true,
+          "detail": "fix lands in future drafts; this draft keeps its hashes and cap"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "totals": {
+    "passed": 40,
+    "total": 42
+  },
+  "fixes": [
+    "design_content.py provenance_passport steps: sha256 how-to + where to file, future drafts only"
+  ],
+  "remaining": [
+    "draft tells buyer HOW to make the hash (sha256)",
+    "draft tells buyer where to file the finished page"
+  ],
+  "honest": "PROGRAM practice only. Deterministic programs, labelled fictional test data, temp copies. No human rehearsal done, 79 cap unmoved, rights UNKNOWN, 0 buyer-ready, 0 sales, $0. No inhabitants, replies or learning invented."
+}

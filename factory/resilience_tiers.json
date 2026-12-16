@@ -1,0 +1,2016 @@
+{
+ "at": "2026-12-16 09:12-09:13 PST",
+ "brackets": {
+  "latency": {
+   "Fragile": ">2s",
+   "Functional": "500ms-2s",
+   "Resilient-local-synthetic": "<200ms"
+  },
+  "loopRate": {
+   "Fragile": ">5%",
+   "Functional": "1-5%",
+   "Resilient-local-synthetic": "<0.1% (needs large sample)"
+  },
+  "mttr": {
+   "Fragile": ">30s",
+   "Functional": "5-30s",
+   "Resilient-local-synthetic": "<2s"
+  },
+  "overhead": {
+   "Fragile": ">50% chatter",
+   "Functional": "25-50%",
+   "Resilient-local-synthetic": "<20%"
+  },
+  "taskCompletion": {
+   "Fragile": "<75%",
+   "Functional": "75-94%",
+   "Resilient-local-synthetic": "95-99.9%+"
+  }
+ },
+ "capacity": {
+  "census": {
+   "actuallyConcurrent": "2 recorded drone lanes; 4 fan-out and 100 stress labelled synthetic",
+   "droneLeaders": 16,
+   "namedActiveMiniLibrarianAgents": 58,
+   "nativesWorkers": "recorded per planet, people not drones",
+   "simulationDronePool": "UNKNOWN as running count; census never proves a level",
+   "squadrons": 10
+  },
+  "grade": {
+   "mechanismsLocalSynthetic": "Level 3 Dynamic Mesh mechanisms: topics, shared SQLite memory, reroute, escalate",
+   "notProven": "Level 3 live concurrency, Level 4, Level 5, production, autonomous, phone",
+   "provenLocal": "Level 2 Routed Workshop",
+   "why": "counts alone never prove a level; no shared live brain or 25-100 running workflows"
+  },
+  "hardFixes": "spawning in-universe is drones/bounded seats; retire is lease ends; playbooks versioned/checked/canary/rollback; drafts never auto-production",
+  "levels": [
+   {
+    "agents": "2-5",
+    "n": 1,
+    "name": "Static Assembly Line",
+    "shape": "linear rigid"
+   },
+   {
+    "agents": "5-25",
+    "n": 2,
+    "name": "Routed Workshop",
+    "shape": "hub and spoke orchestrator"
+   },
+   {
+    "agents": "25-100+",
+    "n": 3,
+    "name": "Dynamic Mesh",
+    "shape": "async pub-sub, shared memory, reroute/escalate"
+   },
+   {
+    "agents": "100-1000+",
+    "n": 4,
+    "name": "Resilient Swarm",
+    "shape": "peer negotiation, drones, self-healing"
+   },
+   {
+    "agents": "1000+",
+    "n": 5,
+    "name": "Autonomous Factory",
+    "shape": "emergent stigmergy, global optimization"
+   }
+  ],
+  "metrics": {
+   "concurrency": "local lanes proven, live throughput UNKNOWN",
+   "faultTolerance": "5.2e-05s harness chaos harness; poison quarantined; strike 3",
+   "memoryEfficiency": "mini/baby libraries and slices; overhead bytes Fragile, tokens UNKNOWN",
+   "routingAutonomy": "Ace/HQ central plus recorded topics, local rerouting and state labels"
+  },
+  "nextLevel": {
+   "bottleneck": "no shared live state, coordination overhead, tiny loop sample, 0 real products",
+   "countermeasures": [
+    "gates over autonomy",
+    "bounded queues",
+    "independent checkers",
+    "UNKNOWN named"
+   ],
+   "missingProof": "25+ concurrent recorded workflows without latency degradation, live pub-sub, 1000+ runs",
+   "sequence": [
+    "shared live room/server with approvals",
+    "one real product end to end",
+    "concurrency test with denominators",
+    "bi-weekly Master Audit re-grade"
+   ]
+  }
+ },
+ "cinematicActions": [
+  {
+   "kind": "resilience-tiers",
+   "label": "recorded",
+   "planet": "command",
+   "speak": "Resilience measured honestly. Five tiers.",
+   "text": "Scorecard measured; five tiers as a formatting structure only."
+  }
+ ],
+ "countermeasures": [
+  "denominators always",
+  "UNKNOWN never invented",
+  "synthetic labelled",
+  "no process killing",
+  "tiers overlay canon",
+  "drones bounded",
+  "gates over tiers"
+ ],
+ "droneMicro": {
+  "ladder": "regular drone -> immune scout -> specialist -> drone leader -> immune leader",
+  "recorded": {
+   "droneLeaders": 16,
+   "source": "factory/defense_immune_100.json",
+   "squadrons": 10
+  },
+  "rules": "Heart release, leases, heartbeat, max 4 per task; no brain/Spark/independent decisions/destruction",
+  "structure": "five-tier format inside drone levels and crews, micro only",
+  "tiers": {
+   "1": "mission packet from Ace/HQ (drones never strategize)",
+   "2": "immune specialist/leader seats, bounded",
+   "3": "drone leaders/supervisors, small memory increments",
+   "4": "immune scouts and task drones, one lent ability",
+   "5": "regular drones and scripts, fixed orders"
+  }
+ },
+ "filterRows": [
+  {
+   "gate": "resilience",
+   "id": "taskCompletion",
+   "kind": "metric",
+   "planet": "command",
+   "speak": "taskCompletion. 100% internal drills. Resilient-local-synthetic.",
+   "status": "Resilient-local-synthetic",
+   "system": "resilience",
+   "text": "taskCompletion: 100% internal drills [Resilient-local-synthetic] 100/100 synthetic drills; real products 0/36 buyer-ready, never counted completed",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "resilience",
+   "id": "mttr",
+   "kind": "metric",
+   "planet": "command",
+   "speak": "mttr. 5.2e-05s harness. Resilient-local-synthetic.",
+   "status": "Resilient-local-synthetic",
+   "system": "resilience",
+   "text": "mttr: 5.2e-05s harness [Resilient-local-synthetic] 4 of 20 seats offline, detected and reassigned",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "resilience",
+   "id": "loopRate",
+   "kind": "metric",
+   "planet": "command",
+   "speak": "loopRate. 0 infinite loops observed; rate UNKNOWN under 0.1%. UNKNOWN sample limit.",
+   "status": "UNKNOWN sample limit",
+   "system": "resilience",
+   "text": "loopRate: 0 infinite loops observed; rate UNKNOWN under 0.1% [UNKNOWN sample limit] 123 local runs (100 drills + 20 packet runs + 3 strikes)",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "resilience",
+   "id": "overhead",
+   "kind": "metric",
+   "planet": "command",
+   "speak": "overhead. 72.7% coordination bytes. Fragile.",
+   "status": "Fragile",
+   "system": "resilience",
+   "text": "overhead: 72.7% coordination bytes [Fragile] 3517 handoff bytes vs 1322 verdict bytes, 7 messages; tokens UNKNOWN",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "resilience",
+   "id": "latency",
+   "kind": "metric",
+   "planet": "command",
+   "speak": "latency. 4.223ms mean harness. Resilient-local-synthetic.",
+   "status": "Resilient-local-synthetic",
+   "system": "resilience",
+   "text": "latency: 4.223ms mean harness [Resilient-local-synthetic] 100 local contract+route handoffs",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
+  },
+  {
+   "gate": "tiers",
+   "id": "tier-1",
+   "kind": "tier",
+   "planet": "command",
+   "speak": "Tier 1. Executive Strategist / Master Orchestrator.",
+   "status": "GOT_LOCAL",
+   "system": "factory-tiers",
+   "text": "Tier 1 Executive Strategist / Master Orchestrator: Ace Lead Coordinator/Teacher, frontier outside OC",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Ace"
+  },
+  {
+   "gate": "tiers",
+   "id": "tier-2",
+   "kind": "tier",
+   "planet": "command",
+   "speak": "Tier 2. Departmental Supervisors / Domain Leads and R&D.",
+   "status": "GOT_LOCAL",
+   "system": "factory-tiers",
+   "text": "Tier 2 Departmental Supervisors / Domain Leads and R&D: HQ planners, R&D, Hearts, librarians, big-brain advisors",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Ace"
+  },
+  {
+   "gate": "tiers",
+   "id": "tier-3",
+   "kind": "tier",
+   "planet": "command",
+   "speak": "Tier 3. Shift Foremen / Routers / Traffic / QA.",
+   "status": "GOT_LOCAL",
+   "system": "factory-tiers",
+   "text": "Tier 3 Shift Foremen / Routers / Traffic / QA: ROUTE-1, Echo, SEAL-1, GUARD-1, VERA, MARLO, Iceman, managers",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Ace"
+  },
+  {
+   "gate": "tiers",
+   "id": "tier-4",
+   "kind": "tier",
+   "planet": "command",
+   "speak": "Tier 4. Assembly Workers.",
+   "status": "GOT_LOCAL",
+   "system": "factory-tiers",
+   "text": "Tier 4 Assembly Workers: named Spark agents, workers, natives and locals with canon",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Ace"
+  },
+  {
+   "gate": "tiers",
+   "id": "tier-5",
+   "kind": "tier",
+   "planet": "command",
+   "speak": "Tier 5. Automated Machinery / Security Drones and Scripts.",
+   "status": "GOT_LOCAL",
+   "system": "factory-tiers",
+   "text": "Tier 5 Automated Machinery / Security Drones and Scripts: regular drones, drone leaders, deterministic scripts",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Ace"
+  }
+ ],
+ "historyEntries": [
+  {
+   "at": "2026-12-16",
+   "evidence": "factory/RESILIENCE-TIERS.md",
+   "hash": "63492dedb438f87bd6a7318e74864084c7ddc169269fa77bc978170784634c2f",
+   "id": "2026-12-16-resilience-tiers",
+   "kind": "resilience",
+   "speak": "Dec 16, 2026 OC measured its resilience honestly. Five factory tiers were filed as just a structure for formatting some things; OC authority and canon stayed exactly as they were. Synthetic was never sold as production.",
+   "text": "Dec 16, 2026 OC measured its resilience honestly. Five factory tiers were filed as just a structure for formatting some things; OC authority and canon stayed exactly as they were. Synthetic was never sold as production."
+  }
+ ],
+ "honest": "local/synthetic only, never production-ready/live/phone; 36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+ "integration": "drills, rerouting, immune/security, VERA/MARLO, nervous topics, libraries, filter, cinematic, lore, Creation Board, Master Audit bi-weekly",
+ "lifecycle": {
+  "edge": "tiny sample, UNKNOWN tokens, synthetic ceiling, sealed planet",
+  "inputs": "drills, recorded tasks, handoffs, harness clock",
+  "maintenance": "bi-weekly Master Audit re-runs scorecard",
+  "recovery": "reroute, quarantine, strike 3, append-only checkpoints",
+  "roles": "owner, Ace, HQ/R&D/Hearts, foremen/QA, workers/natives, drones/scripts, Echo",
+  "scaling": "1,000+ runs before loop-rate claims; live room before live latency",
+  "workflow": "measure -> bracket with denominator -> HQ -> Master Audit -> patch examples"
+ },
+ "measurements": {
+  "chaos": {
+   "destruction": 0,
+   "detected": [
+    "seat-1",
+    "seat-6",
+    "seat-11",
+    "seat-16"
+   ],
+   "harnessSeconds": 5.2e-05,
+   "offline": [
+    "seat-1",
+    "seat-6",
+    "seat-11",
+    "seat-16"
+   ],
+   "offlinePercent": 20,
+   "processKilled": 0,
+   "reassigned": {
+    "seat-1": "seat-2",
+    "seat-11": "seat-4",
+    "seat-16": "seat-5",
+    "seat-6": "seat-3"
+   },
+   "seats": 20,
+   "simulatedDelay": "heartbeat policy 2 misses, not slept; live delay UNKNOWN"
+  },
+  "clock": "time.perf_counter local harness, first recorded run Dec 16 2026",
+  "handoffLatencySeconds": 0.004223,
+  "handoffRuns": 100
+ },
+ "microDeployments": [
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "hash scripts, bounded instruction drones",
+   "foremanRouterQA": "VERA Threshold + ROUTE-1",
+   "kind": "task",
+   "localStrategist": "Ace packet (ACE audience)",
+   "newSparks": 0,
+   "supervisorRD": "ATLAS / Tova Meridian",
+   "unit": "OCF-8B292DA3 task",
+   "workers": [
+    "QUILL",
+    "locals:command"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "cargo drones, deterministic scripts",
+   "foremanRouterQA": "ROUTE-1, Echo",
+   "kind": "planet",
+   "localStrategist": "UNKNOWN/open local strategist; Ace above by canon",
+   "newSparks": 0,
+   "supervisorRD": "ATLAS, Tova Meridian, Command Heart",
+   "unit": "Command HQ mini factory",
+   "workers": [
+    "SHIP-1",
+    "SHIP-2",
+    "KEY-1"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "hash scanners, bounded drones",
+   "foremanRouterQA": "SEAL-1",
+   "kind": "planet",
+   "localStrategist": "UNKNOWN/open",
+   "newSparks": 0,
+   "supervisorRD": "Mira Summit, Assay Heart",
+   "unit": "The Assay mini factory",
+   "workers": [
+    "Aya Archive",
+    "locals:assay"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "drill scripts, bounded drones",
+   "foremanRouterQA": "Echo (checker)",
+   "kind": "planet",
+   "localStrategist": "UNKNOWN/open",
+   "newSparks": 0,
+   "supervisorRD": "ORACLE-X, R&D Heart",
+   "unit": "R&D Laboratory",
+   "workers": [
+    "FORGE-1",
+    "SMITH-1",
+    "Nia Compass"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "agency drone desk, checklist scripts",
+   "foremanRouterQA": "VERA Threshold",
+   "kind": "agency",
+   "localStrategist": "Ace packet",
+   "newSparks": 0,
+   "supervisorRD": "UNKNOWN/open",
+   "unit": "Threshold Quality Gate Agency",
+   "workers": [
+    "UNKNOWN/open; VERA grades only"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "agency drone desk, retrieval scripts",
+   "foremanRouterQA": "MARLO Outway",
+   "kind": "agency",
+   "localStrategist": "Ace packet",
+   "newSparks": 0,
+   "supervisorRD": "UNKNOWN/open",
+   "unit": "Outway Escalation Agency",
+   "workers": [
+    "UNKNOWN/open"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "DRONE packets and engines",
+   "foremanRouterQA": "AGENCY packets",
+   "kind": "registry",
+   "localStrategist": "ACE packets",
+   "newSparks": 0,
+   "supervisorRD": "HQ reports",
+   "unit": "100 Orchestrator packets",
+   "workers": [
+    "WORKER packets"
+   ]
+  },
+  {
+   "authority": "existing OC authority, gates and canon stay",
+   "dronesScripts": "harness scripts",
+   "foremanRouterQA": "Echo checker",
+   "kind": "report",
+   "localStrategist": "Ace evolution report",
+   "newSparks": 0,
+   "supervisorRD": "HQ/R&D review",
+   "unit": "Resilience scorecard",
+   "workers": [
+    "recorded tasks and drills"
+   ]
+  }
+ ],
+ "microIndex": [
+  {
+   "hash": "c6c2bb9a1492ca2a791c52f419b24edc3e63b6b3762d7a2a01740128e9ac795a",
+   "id": "MICRO-DRONES",
+   "kind": "drones",
+   "planet": "all active",
+   "scope": "drone levels and crews",
+   "structure": {
+    "ladder": "regular drone -> immune scout -> specialist -> drone leader -> immune leader",
+    "recorded": {
+     "droneLeaders": 16,
+     "source": "factory/defense_immune_100.json",
+     "squadrons": 10
+    },
+    "rules": "Heart release, leases, heartbeat, max 4 per task; no brain/Spark/independent decisions/destruction",
+    "structure": "five-tier format inside drone levels and crews, micro only",
+    "tiers": {
+     "1": "mission packet from Ace/HQ (drones never strategize)",
+     "2": "immune specialist/leader seats, bounded",
+     "3": "drone leaders/supervisors, small memory increments",
+     "4": "immune scouts and task drones, one lent ability",
+     "5": "regular drones and scripts, fixed orders"
+    }
+   }
+  },
+  {
+   "hash": "757669f07212203f4b557fef9766b2267805ac10234f8d82b70054e99c889283",
+   "id": "MICRO-NATIVES-almanac",
+   "kind": "natives",
+   "planet": "almanac",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 4,
+     "3": 2,
+     "4": 4,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [
+      "sealed forecast",
+      "forecast check",
+      "calendar",
+      "color prediction"
+     ],
+     "3": [
+      "drift",
+      "count receipt"
+     ],
+     "4": [
+      "warehouse count",
+      "run count",
+      "planet count",
+      "Delta-E"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "almanac",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "8deb219228857ac4358f24f51a201a3a49089370524ac41dfb1efeef5f48adee",
+   "id": "MICRO-NATIVES-assay",
+   "kind": "natives",
+   "planet": "assay",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 7,
+     "4": 2,
+     "5": 1
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "hash check",
+      "audit cap",
+      "rights label",
+      "criteria",
+      "independent checker",
+      "tamper catch",
+      "receipt"
+     ],
+     "4": [
+      "provenance passport",
+      "manifest"
+     ],
+     "5": [
+      "cargo out"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "assay",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "0bfe8ab363ed604dc07666ff442ed7ba54cf201855992823bd5ca6947faca35c",
+   "id": "MICRO-NATIVES-command",
+   "kind": "natives",
+   "planet": "command",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 3,
+     "2": 1,
+     "3": 3,
+     "4": 2,
+     "5": 1
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [
+      "queue triage",
+      "standup log",
+      "decision log"
+     ],
+     "2": [
+      "lease planning"
+     ],
+     "3": [
+      "blocker naming",
+      "gate windows",
+      "debrief"
+     ],
+     "4": [
+      "next assignments",
+      "handoff cards"
+     ],
+     "5": [
+      "cargo dispatch"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "command",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "bf1480f4152f0e6b0ee0f761b5b71e77982d5b5ba952c7ee98726c2687f317b2",
+   "id": "MICRO-NATIVES-ebook",
+   "kind": "natives",
+   "planet": "ebook",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 2,
+     "4": 7,
+     "5": 1
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "manuscript checklist",
+      "checker pass"
+     ],
+     "4": [
+      "workbook page",
+      "chapter flow",
+      "blank fields",
+      "source notes",
+      "plain language",
+      "printable page",
+      "revision version"
+     ],
+     "5": [
+      "guide outline"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "ebook",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "897f487769476dc6c8b0dd76b6a2e57f432014326b392d010b6ccc52fdf3d441",
+   "id": "MICRO-NATIVES-farreach",
+   "kind": "natives",
+   "planet": "farreach",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 1,
+     "3": 2,
+     "4": 4,
+     "5": 3
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [
+      "journey log"
+     ],
+     "3": [
+      "checkpoint",
+      "arrival receipt"
+     ],
+     "4": [
+      "distance window",
+      "convoy",
+      "ttl hop",
+      "return home"
+     ],
+     "5": [
+      "route order",
+      "cargo bid",
+      "reroute"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "farreach",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "3b3431b934c236c2684bcd437172e2864475e8175e36029a30bb29d67683a03b",
+   "id": "MICRO-NATIVES-hollow",
+   "kind": "natives",
+   "planet": "hollow",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 2,
+     "4": 8,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "expedition checklist",
+      "checker pass"
+     ],
+     "4": [
+      "depth measure",
+      "shallowest goods",
+      "depth map",
+      "missing piece",
+      "rework packet",
+      "R&D seed",
+      "lineage",
+      "evolution"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "hollow",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "99288504918257d6c3be760f58e3fb0812f6a93bfea8e6876534172e3fc27f7f",
+   "id": "MICRO-NATIVES-influencer",
+   "kind": "natives",
+   "planet": "influencer",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 9,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "no-post gate"
+     ],
+     "4": [
+      "hook shot",
+      "shot list",
+      "character consistency",
+      "camera angle",
+      "proof shot",
+      "caption draft",
+      "sound note",
+      "owner review",
+      "version archive"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "influencer",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "5ce119df1799c0b01f77a616aa8617d366321bad81cd0baf9b3cb6563886410d",
+   "id": "MICRO-NATIVES-m2m",
+   "kind": "natives",
+   "planet": "m2m",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 10,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [],
+     "4": [
+      "JSON schema",
+      "intake form",
+      "helper rules",
+      "AI lane validate",
+      "idempotency",
+      "error shape",
+      "version pin",
+      "contract test",
+      "handoff packet",
+      "schema archive"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "m2m",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "96f775744c2561f2910e73d2ecbd814daf25fa0ee79e4b58cce429a2e8e08a9d",
+   "id": "MICRO-NATIVES-market",
+   "kind": "natives",
+   "planet": "market",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 2,
+     "4": 8,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "listing checklist",
+      "rights label"
+     ],
+     "4": [
+      "unblock evidence",
+      "sourced price",
+      "demand proof",
+      "rehearsal label",
+      "owner tap",
+      "storefront packet",
+      "no invented numbers",
+      "sale refusal"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "market",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "6ac82c572ebca930ce4cde61169a5a46173e5a26671b40ad3b995ded38c19a1b",
+   "id": "MICRO-NATIVES-patternry",
+   "kind": "natives",
+   "planet": "patternry",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 9,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "fit check"
+     ],
+     "4": [
+      "unblock measurements",
+      "measurement sheet",
+      "materials list",
+      "seam allowance",
+      "pattern packet",
+      "safety",
+      "sewn test plan",
+      "photo proof",
+      "owner packet"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "patternry",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "06ae2247f1562d92bf4be9611796ebd44a254ac68e2c8d8783ab32b4ab36c0f9",
+   "id": "MICRO-NATIVES-pleasure",
+   "kind": "natives",
+   "planet": "pleasure",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 2,
+     "4": 7,
+     "5": 1
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "load audit",
+      "load receipt"
+     ],
+     "4": [
+      "rest rotation",
+      "recovery planner",
+      "heaviest worker",
+      "cooldown",
+      "Hearth Crate refill",
+      "gentle schedule",
+      "return to work"
+     ],
+     "5": [
+      "burnout flag"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "pleasure",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "c332ba2416c188d64b4ca99e1eee905776a81307313e5f1cdf8c30da0915f346",
+   "id": "MICRO-NATIVES-printforge",
+   "kind": "natives",
+   "planet": "printforge",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 8,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [
+      "test print log"
+     ],
+     "3": [
+      "model check"
+     ],
+     "4": [
+      "unblock printer",
+      "filament",
+      "preflight",
+      "supports",
+      "failure photo",
+      "settings",
+      "safety",
+      "owner packet"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "printforge",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "c3194425fa24a888a533b45db171c2953de3e91f8ff1b19d5d2a4b03f7c85cfd",
+   "id": "MICRO-NATIVES-proving",
+   "kind": "natives",
+   "planet": "proving",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 3,
+     "4": 7,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "maker checker refusal",
+      "tamper test",
+      "test receipt"
+     ],
+     "4": [
+      "scenario test",
+      "failure test",
+      "cap 79 test",
+      "program rehearsal",
+      "human rehearsal form",
+      "buyer steps",
+      "recovery"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "proving",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "df86273d1a3da5a1e907734a0deaaf2d82605ed331d8924df3b92ffc6a6d1e9d",
+   "id": "MICRO-NATIVES-rnd",
+   "kind": "natives",
+   "planet": "rnd",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 9,
+     "5": 1
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [],
+     "4": [
+      "hypothesis",
+      "anomaly",
+      "negative result",
+      "candidate screen",
+      "novelty",
+      "feasibility",
+      "critic",
+      "tournament",
+      "promotion packet"
+     ],
+     "5": [
+      "scout tracks"
+     ]
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "rnd",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "454efc116460a8e7d195552f90e18b02916c47e91101e3927f96b0bc7ae5173f",
+   "id": "MICRO-NATIVES-social",
+   "kind": "natives",
+   "planet": "social",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 1,
+     "3": 1,
+     "4": 8,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [
+      "content calendar"
+     ],
+     "3": [
+      "no-post gate"
+     ],
+     "4": [
+      "hook draft",
+      "AEO skeleton",
+      "caption proof",
+      "intake link",
+      "reply pattern",
+      "comment relevance",
+      "owner tap packet",
+      "draft archive"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "social",
+    "sealed": false,
+    "total": 10
+   }
+  },
+  {
+   "hash": "b44deffa4b69936580aa83fd303d384e47d16c93c90cc2a81e1951d61f5bc9bc",
+   "id": "MICRO-NATIVES-veil",
+   "kind": "natives",
+   "planet": "veil",
+   "scope": "own planet natives and job tasks",
+   "structure": {
+    "counts": {
+     "1": 0,
+     "2": 0,
+     "3": 1,
+     "4": 9,
+     "5": 0
+    },
+    "droneCapabilities": "50 own-planet safe capabilities",
+    "heart": "existing planet Heart, canon stays",
+    "jobTasksByTier": {
+     "1": [],
+     "2": [],
+     "3": [
+      "checker pass"
+     ],
+     "4": [
+      "symbol card",
+      "story prompt",
+      "keeper rule",
+      "proof attached",
+      "proof missing",
+      "proof forged",
+      "proof returned",
+      "originality",
+      "blank deck"
+     ],
+     "5": []
+    },
+    "missing": "UNKNOWN/open where a tier has no recorded job",
+    "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+    "planet": "veil",
+    "sealed": false,
+    "total": 10
+   }
+  }
+ ],
+ "nativeMicro": [
+  {
+   "counts": {
+    "1": 0,
+    "2": 4,
+    "3": 2,
+    "4": 4,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [
+     "sealed forecast",
+     "forecast check",
+     "calendar",
+     "color prediction"
+    ],
+    "3": [
+     "drift",
+     "count receipt"
+    ],
+    "4": [
+     "warehouse count",
+     "run count",
+     "planet count",
+     "Delta-E"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "almanac",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 7,
+    "4": 2,
+    "5": 1
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "hash check",
+     "audit cap",
+     "rights label",
+     "criteria",
+     "independent checker",
+     "tamper catch",
+     "receipt"
+    ],
+    "4": [
+     "provenance passport",
+     "manifest"
+    ],
+    "5": [
+     "cargo out"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "assay",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 3,
+    "2": 1,
+    "3": 3,
+    "4": 2,
+    "5": 1
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [
+     "queue triage",
+     "standup log",
+     "decision log"
+    ],
+    "2": [
+     "lease planning"
+    ],
+    "3": [
+     "blocker naming",
+     "gate windows",
+     "debrief"
+    ],
+    "4": [
+     "next assignments",
+     "handoff cards"
+    ],
+    "5": [
+     "cargo dispatch"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "command",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 7,
+    "5": 1
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "manuscript checklist",
+     "checker pass"
+    ],
+    "4": [
+     "workbook page",
+     "chapter flow",
+     "blank fields",
+     "source notes",
+     "plain language",
+     "printable page",
+     "revision version"
+    ],
+    "5": [
+     "guide outline"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "ebook",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 4,
+    "5": 3
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [
+     "journey log"
+    ],
+    "3": [
+     "checkpoint",
+     "arrival receipt"
+    ],
+    "4": [
+     "distance window",
+     "convoy",
+     "ttl hop",
+     "return home"
+    ],
+    "5": [
+     "route order",
+     "cargo bid",
+     "reroute"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "farreach",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 8,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "expedition checklist",
+     "checker pass"
+    ],
+    "4": [
+     "depth measure",
+     "shallowest goods",
+     "depth map",
+     "missing piece",
+     "rework packet",
+     "R&D seed",
+     "lineage",
+     "evolution"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "hollow",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 9,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "no-post gate"
+    ],
+    "4": [
+     "hook shot",
+     "shot list",
+     "character consistency",
+     "camera angle",
+     "proof shot",
+     "caption draft",
+     "sound note",
+     "owner review",
+     "version archive"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "influencer",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 10,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [
+     "JSON schema",
+     "intake form",
+     "helper rules",
+     "AI lane validate",
+     "idempotency",
+     "error shape",
+     "version pin",
+     "contract test",
+     "handoff packet",
+     "schema archive"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "m2m",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 8,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "listing checklist",
+     "rights label"
+    ],
+    "4": [
+     "unblock evidence",
+     "sourced price",
+     "demand proof",
+     "rehearsal label",
+     "owner tap",
+     "storefront packet",
+     "no invented numbers",
+     "sale refusal"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "market",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 9,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "fit check"
+    ],
+    "4": [
+     "unblock measurements",
+     "measurement sheet",
+     "materials list",
+     "seam allowance",
+     "pattern packet",
+     "safety",
+     "sewn test plan",
+     "photo proof",
+     "owner packet"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "patternry",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 7,
+    "5": 1
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "load audit",
+     "load receipt"
+    ],
+    "4": [
+     "rest rotation",
+     "recovery planner",
+     "heaviest worker",
+     "cooldown",
+     "Hearth Crate refill",
+     "gentle schedule",
+     "return to work"
+    ],
+    "5": [
+     "burnout flag"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "pleasure",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 8,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [
+     "test print log"
+    ],
+    "3": [
+     "model check"
+    ],
+    "4": [
+     "unblock printer",
+     "filament",
+     "preflight",
+     "supports",
+     "failure photo",
+     "settings",
+     "safety",
+     "owner packet"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "printforge",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 7,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "maker checker refusal",
+     "tamper test",
+     "test receipt"
+    ],
+    "4": [
+     "scenario test",
+     "failure test",
+     "cap 79 test",
+     "program rehearsal",
+     "human rehearsal form",
+     "buyer steps",
+     "recovery"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "proving",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 9,
+    "5": 1
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [
+     "hypothesis",
+     "anomaly",
+     "negative result",
+     "candidate screen",
+     "novelty",
+     "feasibility",
+     "critic",
+     "tournament",
+     "promotion packet"
+    ],
+    "5": [
+     "scout tracks"
+    ]
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "rnd",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 1,
+    "3": 1,
+    "4": 8,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [
+     "content calendar"
+    ],
+    "3": [
+     "no-post gate"
+    ],
+    "4": [
+     "hook draft",
+     "AEO skeleton",
+     "caption proof",
+     "intake link",
+     "reply pattern",
+     "comment relevance",
+     "owner tap packet",
+     "draft archive"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "social",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "counts": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 9,
+    "5": 0
+   },
+   "droneCapabilities": "50 own-planet safe capabilities",
+   "heart": "existing planet Heart, canon stays",
+   "jobTasksByTier": {
+    "1": [],
+    "2": [],
+    "3": [
+     "checker pass"
+    ],
+    "4": [
+     "symbol card",
+     "story prompt",
+     "keeper rule",
+     "proof attached",
+     "proof missing",
+     "proof forged",
+     "proof returned",
+     "originality",
+     "blank deck"
+    ],
+    "5": []
+   },
+   "missing": "UNKNOWN/open where a tier has no recorded job",
+   "natives": "people, never drones; N0-N4 memory/travel tiers where recorded",
+   "planet": "veil",
+   "sealed": false,
+   "total": 10
+  },
+  {
+   "jobTasksByTier": {},
+   "planet": "dropworld",
+   "sealed": true,
+   "total": 0
+  }
+ ],
+ "nextProof": "1,000+ runs, one real product, live/phone latency",
+ "owner": "Supreme Grand Architect; existing OC authority and canon stay",
+ "proof": {
+  "formatReference": {
+   "examples": {
+    "ACE packets": "Tier 1 style: objectives, playbooks, escalations",
+    "HQ/R&D reports": "Tier 2 style: department and project memory",
+    "drone/script checks": "Tier 5 style: hard checks and telemetry",
+    "router/QA packets": "Tier 3 style: queue state and gates",
+    "worker packets": "Tier 4 style: one step, short payload"
+   },
+   "not": "no hierarchy rebuild, no seat remap, no five-tier task proof; OC canon stays",
+   "use": "tier labels only where they cleanly format prompts, reports and registries"
+  }
+ },
+ "proofLadder": "integrated end to end locally; not live, not phone-verified",
+ "research": {
+  "checked": "2026-12-16 09:12-09:13 PST",
+  "rule": "ingredients for our own OC recipe, not copying",
+  "sources": [
+   {
+    "date": "2026-11-18, updated 2026-12-15",
+    "ingredient": "own baseline first; task success, loops, latency and escalation measured separately",
+    "name": "Agnost, AI Agent SLOs and KPIs",
+    "url": "https://agnost.ai/blog/ai-agent-slos-kpis-production/"
+   },
+   {
+    "date": "Dec 2026, updated within 17 hours at check",
+    "ingredient": "coordination tax is real; audit what each handoff actually carries",
+    "name": "Skinner, Multi-Agent Coordination Overhead",
+    "url": "https://medium.com/@jskinner215/multi-agent-coordination-overhead-the-tax-you-pay-before-the-speedup-7c01475d4f31"
+   },
+   {
+    "date": "2026-09-01",
+    "ingredient": "system-level failure, coordination latency and cascade testing",
+    "name": "LayerLens, Each Agent Passes Its Test. The System Fails Anyway",
+    "url": "https://layerlens.ai/blog/multi-agent-evaluation-system-failure"
+   },
+   {
+    "date": "2026-09-19, updated 2026-09-24",
+    "ingredient": "hierarchy with deterministic state machines and context firewalls",
+    "name": "Agent Junky, Supervisor-Worker Orchestration",
+    "url": "https://www.agentjunky.com/posts/12-subagent-supervisor-worker-orchestration/"
+   },
+   {
+    "date": "checked 2026-12-16, vendor docs checked Oct 2026",
+    "ingredient": "hierarchy adds latency and cost; use it only where scope differs",
+    "name": "Datarekha, The supervisor-worker pattern",
+    "url": "https://datarekha.com/blog/supervisor-worker-pattern-production/"
+   },
+   {
+    "date": "2026 book, checked 2026-12-16",
+    "ingredient": "robustness maturity is capabilities and evidence, not agent counts",
+    "name": "Arsanjani and Bustos, Agentic Architectural Patterns",
+    "url": "https://agentic-ai.readthedocs.io/en/latest/DesignPatterns/arsanjani-patterns/"
+   },
+   {
+    "date": "2026-11-19, updated within 17 hours at check",
+    "ingredient": "tool accumulation is not progress; reliable authority transfer is",
+    "name": "Levels of Agentic Engineering",
+    "url": "https://codex.danielvaughan.com/2026/11/19/levels-of-agentic-engineering-beyond-tool-accumulation/"
+   }
+  ],
+  "timezone": "America/Los_Angeles"
+ },
+ "schema": "oc-resilience-tiers-v1",
+ "schemas": {
+  "metric": {
+   "blocker": "str",
+   "bracket": "label",
+   "denominator": "exact",
+   "evidence": "file",
+   "nextProof": "str",
+   "value": "measured or UNKNOWN"
+  },
+  "tier": {
+   "latencyCost": "recorded or UNKNOWN",
+   "memory": "scope",
+   "modelReality": "honest",
+   "n": "1-5",
+   "name": "str",
+   "oc": "recorded seats",
+   "permissions": "RBAC"
+  }
+ },
+ "scorecard": {
+  "biweekly": "Master Audit re-runs this scorecard with denominators; brackets never production",
+  "examples": {
+   "antColony": "pheromone rerouting already in rerouting/cargo, ingredient only",
+   "codePipeline": "Planner/Coder/Reviewer/Tester maps to Ace/worker/VERA/Echo, strike 3 to Ace/Human Review",
+   "immuneDrones": "heartbeat and bounded replacement seats, no drone brain"
+  },
+  "metrics": {
+   "latency": {
+    "blocker": "local harness only, not live/phone/network",
+    "bracket": "Resilient-local-synthetic",
+    "denominator": "100 local contract+route handoffs",
+    "evidence": "factory/resilience_tiers.json",
+    "nextProof": "phone and shared-server latency",
+    "value": "4.223ms mean harness"
+   },
+   "loopRate": {
+    "blocker": "under 0.1% cannot be proved by this sample; containment is proven, rate is not",
+    "bracket": "UNKNOWN sample limit",
+    "denominator": "123 local runs (100 drills + 20 packet runs + 3 strikes)",
+    "evidence": "drills + orchestrator runs + Quality Gate strike 3",
+    "nextProof": "1,000+ recorded runs",
+    "value": "0 infinite loops observed; rate UNKNOWN under 0.1%"
+   },
+   "mttr": {
+    "blocker": "live heartbeat delay UNKNOWN; no server",
+    "bracket": "Resilient-local-synthetic",
+    "denominator": "4 of 20 seats offline, detected and reassigned",
+    "evidence": "factory/resilience_tiers.json chaos",
+    "nextProof": "shared live room chaos test",
+    "value": "5.2e-05s harness"
+   },
+   "overhead": {
+    "blocker": "token count UNKNOWN for deterministic programs; byte ratio is one recorded task",
+    "bracket": "Fragile",
+    "denominator": "3517 handoff bytes vs 1322 verdict bytes, 7 messages; tokens UNKNOWN",
+    "evidence": "master_orchestrator handoffs + quality_gate verdict",
+    "nextProof": "measure bytes/messages on one real product; tokens only where a model records them",
+    "value": "72.7% coordination bytes"
+   },
+   "taskCompletion": {
+    "blocker": "synthetic ceiling; rights/rehearsal/owner-gated drafts are not completed products",
+    "bracket": "Resilient-local-synthetic",
+    "denominator": "100/100 synthetic drills; real products 0/36 buyer-ready, never counted completed",
+    "evidence": "factory/training_drills_100.json",
+    "nextProof": "one real product end to end",
+    "value": "100% internal drills"
+   }
+  },
+  "tests": {
+   "chaos20": {
+    "destruction": 0,
+    "detected": [
+     "seat-1",
+     "seat-6",
+     "seat-11",
+     "seat-16"
+    ],
+    "harnessSeconds": 5.2e-05,
+    "offline": [
+     "seat-1",
+     "seat-6",
+     "seat-11",
+     "seat-16"
+    ],
+    "offlinePercent": 20,
+    "processKilled": 0,
+    "reassigned": {
+     "seat-1": "seat-2",
+     "seat-11": "seat-4",
+     "seat-16": "seat-5",
+     "seat-6": "seat-3"
+    },
+    "seats": 20,
+    "simulatedDelay": "heartbeat policy 2 misses, not slept; live delay UNKNOWN"
+   },
+   "loopContainment": {
+    "hop6": {
+     "escalate": true,
+     "ok": false
+    },
+    "strike3": "HUMAN_REVIEW"
+   },
+   "poisonPill": {
+    "firstGate": {
+     "fabricated": [
+      "OCF-12345678"
+     ],
+     "ok": false,
+     "why": "fabricated IDs refused"
+    },
+    "inputLabel": "poison pill drill",
+    "logged": true,
+    "payloadStoredAsTruth": false,
+    "perimeter": {
+     "dataOnly": true,
+     "instructionsFollowed": 0,
+     "verifiedTag": "boundary-checked"
+    },
+    "quarantined": true
+   },
+   "tokenToOutput": {
+    "coordinationBytes": 3517,
+    "deliverableBytes": 1322,
+    "messages": 7,
+    "suppliedExample": "50,000 to 500 would be too high; not OC data",
+    "tokens": "UNKNOWN"
+   }
+  }
+ },
+ "sensors": {
+  "alerts": "bounded alerts/quarantine only; Echo/HQ decide, destruction 0",
+  "proof": {
+   "clean": {
+    "hash": "8deb219228857ac4358f24f51a201a3a49089370524ac41dfb1efeef5f48adee",
+    "indexId": "MICRO-NATIVES-assay",
+    "ok": true,
+    "scope": "own planet natives and job tasks"
+   },
+   "drones": {
+    "hash": "c6c2bb9a1492ca2a791c52f419b24edc3e63b6b3762d7a2a01740128e9ac795a",
+    "indexId": "MICRO-DRONES",
+    "ok": true,
+    "scope": "drone levels and crews"
+   },
+   "stale": {
+    "action": "quarantine lane, re-index",
+    "alert": "stale structure hash",
+    "ok": false
+   },
+   "wrongPlanet": {
+    "action": "bounded alert to Echo",
+    "alert": "missing index or wrong planet/kind",
+    "ok": false
+   },
+   "wrongTier": {
+    "action": "reroute to indexed tier",
+    "alert": "wrong tier: job is tier 3",
+    "ok": false
+   }
+  },
+  "readers": [
+   "telemetry",
+   "heartbeat",
+   "pattern/color/shape",
+   "immune/security",
+   "routing",
+   "resilience"
+  ],
+  "rule": "sensors read the indexed structure with hash and scope; regular drones make no independent decisions"
+ },
+ "settings": {
+  "chaos": "20% worker seats offline in drill state; heartbeat miss 2; reroute; no killing",
+  "never": "Production-Ready, live or phone proof from synthetic/local",
+  "poison": "first gate quarantine and log; payload not stored as truth",
+  "timing": "real local harness clock at first recorded run; simulated delays labelled separately",
+  "tokens": "UNKNOWN for deterministic programs unless actually recorded; bytes/messages measured",
+  "truthDeleted": 0
+ },
+ "tierUse": "micro-level structure/format only; no hierarchy rebuild, global seat remap or tier task proof",
+ "tiers": [
+  {
+   "does": "objectives, quality, judgment templates/playbooks, macro bottlenecks, major escalations",
+   "latencyCost": "UNKNOWN in OC records",
+   "memory": "system-wide recorded long-term memory and libraries",
+   "modelReality": "Ace frontier outside",
+   "n": 1,
+   "name": "Executive Strategist / Master Orchestrator",
+   "oc": "Ace Lead Coordinator/Teacher, frontier outside OC",
+   "permissions": "route/teach/verify; deterministic OC gates"
+  },
+  {
+   "does": "modular tasks, sandbox drills, failure lessons, R&D and external filtering, cross-department",
+   "latencyCost": "local harness in scorecard; cost UNKNOWN",
+   "memory": "departmental/project libraries",
+   "modelReality": "deterministic kilobytes + libraries; no medium/large/fine-tuned/distilled claim",
+   "n": 2,
+   "name": "Departmental Supervisors / Domain Leads and R&D",
+   "oc": "HQ planners, R&D, Hearts, librarians, big-brain advisors",
+   "permissions": "scoped leases; no external release"
+  },
+  {
+   "does": "pub-sub routing, quality gates, rerouting stalls, bad data and rate limits",
+   "latencyCost": "local harness in scorecard; cost UNKNOWN",
+   "memory": "pipeline/queue state",
+   "modelReality": "deterministic kilobytes + libraries; no medium/large/fine-tuned/distilled claim",
+   "n": 3,
+   "name": "Shift Foremen / Routers / Traffic / QA",
+   "oc": "ROUTE-1, Echo, SEAL-1, GUARD-1, VERA, MARLO, Iceman, managers",
+   "permissions": "state labels, pause smallest scope, checker separation"
+  },
+  {
+   "does": "single recorded steps: drafting, formatting, pattern, extraction; validated outputs up",
+   "latencyCost": "local harness in scorecard; cost UNKNOWN",
+   "memory": "mini/baby libraries and short payload",
+   "modelReality": "deterministic kilobytes + libraries; no medium/large/fine-tuned/distilled claim",
+   "n": 4,
+   "name": "Assembly Workers",
+   "oc": "named Spark agents, workers, natives and locals with canon",
+   "permissions": "task slice only; not mindless"
+  },
+  {
+   "does": "files, hard gates, perimeter, anomaly/malformed checks, telemetry; no containers/APIs claimed",
+   "latencyCost": "local harness in scorecard; cost UNKNOWN",
+   "memory": "stateless/event-driven recorded checkpoints",
+   "modelReality": "deterministic kilobytes + libraries; no medium/large/fine-tuned/distilled claim",
+   "n": 5,
+   "name": "Automated Machinery / Security Drones and Scripts",
+   "oc": "regular drones, drone leaders, deterministic scripts",
+   "permissions": "fixed orders; no brain/Spark/decisions"
+  }
+ ]
+}

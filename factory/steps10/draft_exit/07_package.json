@@ -1,0 +1,100 @@
+{
+ "schema": "oc-steps10-step/1",
+ "plan": "draft_exit",
+ "n": 7,
+ "id": "07_package",
+ "title": "Package and manifest",
+ "gate": "candidate package hashes match its manifest",
+ "substeps": [
+  {
+   "n": 1,
+   "do": "List package contents: md, html, csv, ai json",
+   "owner": "PACK-1",
+   "input": "v2 folder",
+   "output": "contents list",
+   "proof": "4 goods files",
+   "fail": "blocked: file missing"
+  },
+  {
+   "n": 2,
+   "do": "Add rights packet and exit report copy",
+   "owner": "PACK-1",
+   "input": "rights-packet.json",
+   "output": "package set",
+   "proof": "packet inside",
+   "fail": "blocked: no rights packet"
+  },
+  {
+   "n": 3,
+   "do": "Write manifest with sku, version, parent freeze",
+   "owner": "PACK-1",
+   "input": "v2 hashes",
+   "output": "manifest.json",
+   "proof": "parent v1 named",
+   "fail": "blocked: orphan package"
+  },
+  {
+   "n": 4,
+   "do": "Put gate states in the manifest as-is",
+   "owner": "Ace Echo",
+   "input": "state record",
+   "output": "manifest gates",
+   "proof": "79/not_done/UNKNOWN/false",
+   "fail": "stop: manifest oversells"
+  },
+  {
+   "n": 5,
+   "do": "Hash every packaged file",
+   "owner": "GUARD-1",
+   "input": "package files",
+   "output": "hash map",
+   "proof": "sha256 per file",
+   "fail": "blocked: unreadable"
+  },
+  {
+   "n": 6,
+   "do": "Build the zip with fixed timestamps",
+   "owner": "PACK-1",
+   "input": "package set",
+   "output": "candidate zip",
+   "proof": "zip bytes + hash",
+   "fail": "retry once"
+  },
+  {
+   "n": 7,
+   "do": "Reopen the zip and list it",
+   "owner": "GUARD-1",
+   "input": "candidate zip",
+   "output": "zip listing",
+   "proof": "names match manifest",
+   "fail": "rebuild zip"
+  },
+  {
+   "n": 8,
+   "do": "Recompute hashes inside the zip",
+   "owner": "GUARD-1",
+   "input": "zip members",
+   "output": "inner hashes",
+   "proof": "inner = manifest",
+   "fail": "blocked: package drift"
+  },
+  {
+   "n": 9,
+   "do": "Label it CANDIDATE, not buyer-ready",
+   "owner": "ATLAS",
+   "input": "zip name + manifest",
+   "output": "candidate label",
+   "proof": "label in manifest",
+   "fail": "rename before anyone sees it"
+  },
+  {
+   "n": 10,
+   "do": "Record package hash in the exit report",
+   "owner": "locals:assay",
+   "input": "zip hash",
+   "output": "exit record",
+   "proof": "hash read back",
+   "fail": "blocked: unrecorded package"
+  }
+ ]
+}
