@@ -41,3 +41,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-A22CCAEB · m2m · Intake Form and JSON Kit — A Two-Person Shop Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-CDD68DBB · m2m · Helper Rules Template — A Two-Person Shop Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-DC231766 · proving · Agent Scenario Test Pack — A Two-Person Shop Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-D5E17FEA · market · Listing Readiness Checklist — A Two-Person Shop Edition · PACK-1 → SEAL-1 79/100 capped
+- OCF-A10986BE · proving · Human Rehearsal Report Form — A Two-Person Shop Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-A9F781DB · market · Local Evidence Dossier (Blank Rows) — A Two-Person Shop Edition · LEDGER → SEAL-1 79/100 capped

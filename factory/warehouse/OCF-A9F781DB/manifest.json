@@ -1,0 +1,113 @@
+{
+  "sku": "OCF-A9F781DB",
+  "combo": "evidence_dossier|a two-person shop",
+  "title": "Local Evidence Dossier (Blank Rows) \u2014 A Two-Person Shop Edition",
+  "planet": "market",
+  "design": "evidence_dossier",
+  "maker": "LEDGER",
+  "checker": "SEAL-1",
+  "locals": "locals:market",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "a8bf978076f93bf9330c13205a284c4897c34fd353def9bb4c5c2561219a06d0",
+    "goods.html": "9571a9b06d2b3d621474e25e6395b57b0eb72e35d7c4d516e7c3ce0c7d45b4ec",
+    "blank.csv": "81bba267e158ce485ac6b6d797888591a34c9b5f1ba902fc12054293465b7781",
+    "goods.ai.json": "31274fb9b54667b314466eebbf3de45e06b0063d7e4b431373aa5910833ed6b2"
+  },
+  "run": 14,
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "14:OCF-A9F781DB",
+    "seedHash": "7be3365a",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Tailor",
+      "level": "Seasoned Expert"
+    },
+    "skin": "Chef",
+    "tone": "Playful",
+    "voice": "Whisper",
+    "temperature": 38,
+    "task": "produce checked drafts",
+    "tools": [
+      "ingredients",
+      "recipe",
+      "shelf"
+    ],
+    "planet": "market",
+    "lane": "evidence_dossier",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "market specialty factory",
+        "lane": "evidence_dossier",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [],
+        "publicFound": [],
+        "receipt": {
+          "recorded": 0,
+          "public": 0,
+          "honest": "nothing retrieved; none invented"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {},
+        "cues": {
+          "persona": "Tailor Seasoned Expert, Chef, Playful",
+          "timing": "check first, move exact",
+          "trails": "0 recorded topics on market trails",
+          "tools": [
+            "ingredients",
+            "recipe",
+            "shelf"
+          ]
+        },
+        "receipt": {
+          "indexed": 0,
+          "terms": 0
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "optimization",
+        "name": "Optimization",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "entropy",
+        "name": "Information Entropy",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}
