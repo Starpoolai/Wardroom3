@@ -2715,6 +2715,8 @@ function boot(){
     else pickItem(x)};return b}
  function renderFilter(){
   var idx=liveFilter();filterPanel.innerHTML='';
+  filterPanel._ocClose=miniPid?function(){miniPid=null;renderFilter()}:null;
+  filterPanel.dataset.ocWindowId=miniPid?'mini-planet':'filterPanel';
   if(miniPid){var m=miniPlanet(planets,factory,{index:idx,council:cst,core:fullCore(),dst:dst},miniPid);
    var mh=document.createElement('div');mh.textContent='🪐 '+m.name.toUpperCase()+' — native-controlled mini planet\n'+m.speech;
    mh.style.cssText='font-weight:bold;color:#ffe9a8;white-space:pre-wrap;margin-bottom:6px';filterPanel.appendChild(mh);
@@ -2758,6 +2760,8 @@ function boot(){
    if(diagOpen)speak('Pulse diagnostic. Only core headquarters beats system wide. Planets, agents and natives send localized pulses. Tap a moment to hear how far it went, where it stopped, and the bottleneck.')};
   filterPanel.appendChild(dgBtn);
   if(diagOpen){var dg=document.createElement('div');
+   dg.dataset.ocWindow='Pulse Sense window';dg.dataset.ocWindowId='pulse-sense';
+   dg._ocClose=function(){diagOpen=false;renderFilter()};
    dg.style.cssText='border:2px solid #7fd4ff;border-radius:10px;padding:10px;margin:6px 0;background:#071426';
    dg.textContent='Loading recorded pulse moments…';filterPanel.appendChild(dg);
    var showDiag=function(d){if(!d){dg.textContent='Recorded diagnostic file not reachable. Nothing invented.';return}
@@ -2796,6 +2800,8 @@ function boot(){
   filterPanel.appendChild(ovBtn);
   if(overlapOpen){
    var ov=document.createElement('div');
+   ov.dataset.ocWindow='overlap window';ov.dataset.ocWindowId='overlap';
+   ov._ocClose=function(){overlapOpen=false;renderFilter()};
    ov.style.cssText='border:2px solid #06d6a0;border-radius:10px;padding:10px;margin:6px 0;background:#071522';
    var oh=document.createElement('div');
    oh.textContent='FORMULA — tick = ticks from now · example: tick=1000 distance<200 shrinking=true · planets=assay,proving · angle<0.5';
@@ -2849,6 +2855,9 @@ function boot(){
    speak(cinematicOn?'Cinematic Display Filter on. Recorded actions on the map and here. Motion is never production proof.':'Cinematic Display Filter off. Normal display, same interface.')};
   filterPanel.appendChild(cinBtn);
   if(cinematicOn){var cin=document.createElement('div');
+   cin.dataset.ocWindow='cinematic filter window';cin.dataset.ocWindowId='cinematic';
+   cin._ocClose=function(){cinematicOn=false;
+    try{localStorage.setItem('OC7_CINEMATIC_FILTER','off')}catch(e){}renderFilter()};
    cin.style.cssText='border:2px solid #ffd700;border-radius:10px;padding:10px;margin:6px 0;background:#100b18';
    var th=document.createElement('div');
    th.textContent='🌡 WHOLE SYSTEM TEMPERATURE · '+(systemTemp==='auto'?'AUTO':systemTemp+'° · '+temperatureWord(systemTemp))+' · gates never melt';

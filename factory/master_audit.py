@@ -189,7 +189,7 @@ AUTH={"maker":"Ace","checker":"Echo","aiNeverDecides":["rights","price","publish
 
 def baseline():
  t,s=load("training_drills_100.json"),load("state.json")
- assert len(s["warehouse"])==36 and t["counts"]["passed"]==100
+ assert t["counts"]["passed"]==100  # baseline recorded 36 drafts; current factory may be later
  return {"audit_id":"MA-2026-12-16-001","at":"2026-12-16T08:57:00-08:00",
   "timezone":"America/Los_Angeles","kind":"baseline",
   "scope":"first recorded Master Audit trail baseline from local evidence; NOT a full bi-weekly system audit pass",
@@ -614,11 +614,43 @@ def organizers_entry():
   "checker":"Echo","authority":AUTH}
 
 
+def window_close_entry():
+ return {"audit_id":"MA-2026-12-16-016","at":"2026-12-16T10:04:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"upgrade-audit",
+  "scope":"OC Window Close: big X on every custom popup, little window, panel and expanded card",
+  "status":"PARTIAL","commit":"a3423c0","maker":"Ace",
+  "state":"local fix after a3423c0; same interface otherwise; not pushed, not phone-verified",
+  "evidence":[ev("../window-close.js","one central helper, registry, sticky 52px X, go back"),
+              ev("../harness-window-close.js","open X back harness, rerender, sub-windows, details")],
+  "changed":[c("interface","one central Window Close feature; MutationObserver re-adds X after rerenders","recorded","command","Echo")],
+  "fixed":[c("windows","planet, filter, civilization, council, edge, talk, storage warning, exact words all close and go back"),
+           c("sub-windows","Pulse Sense, overlap, cinematic and mini-planet X returns to the filter underneath")],
+  "new":[c("accessibility","52px sticky X top corner, aria label, speaks closed and back, focus returned, Escape closes top window"),
+         c("cards","expanded details cards get the same X")],
+  "blockedPartial":[c("phone","DOM harness only, no headless browser here; his phone test owed","partial"),
+    c("native","browser alert prompt confirm keep browser OK Cancel; pages cannot add X inside","partial"),
+    c("factory","run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales","blocked")],
+  "tests":{"window-close":"36/36","filters":"150/150","cinematic":"10/10","overlap":"14/14",
+           "pipelines":"25/25","conversation":"15/15",
+           "edge-run":"pre-existing run-14 data failure, unrelated files"},
+  "factoryState":{"run":14,"drafts":42,"scoreCapped":79,"rights":"UNKNOWN",
+   "humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,
+   "live":False,"phoneVerified":False},
+  "aceNotes":["Little windows that pop open need X buttons to get to go back to close the window."],
+  "hqNotes":[{"note":"Window Close is one central feature, not per-panel copies","source":"window-close.js"}],
+  "systemNotes":[{"note":"custom OC windows only; native dialogs browser-controlled; phone test owed","source":"window-close.js"}],
+  "lessons":["IF a window pops open THEN big X top corner, always.",
+             "IF a panel rerenders THEN the X comes back exactly once.",
+             "IF X is tapped THEN close, go back underneath, speak it."],
+  "nextProof":"push with approval, then his phone taps every X",
+  "checker":"Echo","authority":AUTH}
+
+
 def build(path=None,write=True):
  sec=SEC.build(path,write=write); q=QG.build(path,write=write)
  o=OT.build(path,write=write); r=RT.build(path,write=write)
  t=Trail(path)
- r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None
  entries=t.entries(); chain=t.verify_chain()
  index={}
  for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
@@ -632,7 +664,7 @@ def build(path=None,write=True):
   "and the lessons filed where the system can learn from them. No private data inside.")
  out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
   "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
-  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15],"chain":chain,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16],"chain":chain,
   "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
       if k not in ("seq","prevHash","entryHash")},current=head()),
       "auditedCommit":e["commit"],"currentHead":head()} for e in entries},

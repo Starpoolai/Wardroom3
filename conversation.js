@@ -261,7 +261,7 @@ function boot(){
  try{st=JSON.parse(localStorage.getItem('OC7_CONVERSATION')||'{}')}catch(e){}
  var btn=document.createElement('button');btn.textContent='💬 TALK TO AGENTS';
  btn.style.cssText='position:fixed;right:10px;bottom:74px;z-index:60;background:#07162e;color:#cfe9ff;border:1px solid #2b6aa5;border-radius:12px;padding:10px 12px;font:12px monospace';
- var panel=document.createElement('div');
+ var panel=document.createElement('div');panel.id='ocTalkPanel';
  panel.style.cssText='display:none;position:fixed;right:10px;bottom:122px;z-index:61;width:min(360px,92vw);max-height:62vh;overflow:auto;background:rgba(4,10,24,.97);color:#d9ecff;border:1px solid #2b6aa5;border-radius:14px;padding:12px;font:13px sans-serif';
  document.body.appendChild(btn);document.body.appendChild(panel);
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

@@ -1,22 +1,8 @@
 {
  "appendResults": [
   {
-   "audit_id": "MA-2026-12-16-001",
-   "entryHash": "ecc91c7d71c574d790dc0e48abf33c181af51b47b473f056c57d6a291f6ac44b",
-   "idempotent": true,
-   "notification": {
-    "hq": [
-     "ATLAS",
-     "Tova Meridian",
-     "ROUTE-1",
-     "Echo"
-    ],
-    "learning": "distilled rules/notes/playbook; no neural weight training",
-    "lessonsFiled": 3,
-    "ok": true,
-    "topic": "topic:master_audit"
-   },
-   "ok": true
+   "ok": false,
+   "why": "append-only: audit_id exists with a different body; append a new entry"
   },
   {
    "audit_id": "MA-2026-12-16-002",
@@ -129,12 +115,30 @@
   {
    "ok": false,
    "why": "append-only: audit_id exists with a different body; append a new entry"
+  },
+  {
+   "audit_id": "MA-2026-12-16-016",
+   "entryHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
+   "idempotent": true,
+   "notification": {
+    "hq": [
+     "ATLAS",
+     "Tova Meridian",
+     "ROUTE-1",
+     "Echo"
+    ],
+    "learning": "distilled rules/notes/playbook; no neural weight training",
+    "lessonsFiled": 3,
+    "ok": true,
+    "topic": "topic:master_audit"
+   },
+   "ok": true
   }
  ],
  "at": "2026-12-16 08:57 PST",
  "chain": {
   "bad": [],
-  "entries": 15,
+  "entries": 16,
   "ok": true
  },
  "cinematicActions": [
@@ -351,6 +355,19 @@
    "visibility": "shared",
    "when": "2026-12-16",
    "who": "Echo"
+  },
+  {
+   "gate": "master audit",
+   "id": "MA-2026-12-16-016",
+   "kind": "upgrade-audit",
+   "planet": "command",
+   "speak": "Master Audit MA-2026-12-16-016. 1 changed, 2 fixed, 2 new, 3 blocked or partial.",
+   "status": "PARTIAL",
+   "system": "master-audit",
+   "text": "MA-2026-12-16-016 upgrade-audit PARTIAL: one central Window Close feature; MutationObserver re-adds X after rerenders; planet, filter, civilization, council, edge, talk, storage warning, exact words all close and go back; Pulse Sense, overlap, cinematic and mini-planet X returns to the filter underneath; 52px sticky X top corner, aria label, speaks closed and back, focus returned, Escape closes top window; expanded details cards get the same X",
+   "visibility": "shared",
+   "when": "2026-12-16",
+   "who": "Echo"
   }
  ],
  "future": "bi-weekly Master Audit calls append_entry(entry) with the same schema; HQ notified each time",
@@ -474,6 +491,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ATLAS",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-016 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone taps every X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Echo",
     "kind": "master_audit",
     "state": "filed",
@@ -579,6 +603,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "Echo",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-016 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone taps every X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "ROUTE-1",
     "kind": "master_audit",
     "state": "filed",
@@ -684,6 +715,13 @@
     "topic": "master audit trail index lessons"
    },
    {
+    "agent": "ROUTE-1",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-016 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone taps every X",
+    "topic": "master audit trail index lessons"
+   },
+   {
     "agent": "Tova Meridian",
     "kind": "master_audit",
     "state": "filed",
@@ -786,11 +824,18 @@
     "kind": "master_audit",
     "state": "filed",
     "text": "Master Audit MA-2026-12-16-015 (upgrade-audit, PARTIAL): 1 changed, 1 fixed, 3 new, 2 blocked/partial. Next proof: one live shared finding organized; phone test",
+    "topic": "master audit trail index lessons"
+   },
+   {
+    "agent": "Tova Meridian",
+    "kind": "master_audit",
+    "state": "filed",
+    "text": "Master Audit MA-2026-12-16-016 (upgrade-audit, PARTIAL): 1 changed, 2 fixed, 2 new, 3 blocked/partial. Next proof: push with approval, then his phone taps every X",
     "topic": "master audit trail index lessons"
    }
   ],
   "learning": "distilled rules/notes/playbook in hq-master-archive; no neural weight training",
-  "lessonsFiled": 45,
+  "lessonsFiled": 48,
   "roles": [
    "ATLAS",
    "Tova Meridian",
@@ -816,7 +861,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "GUARD-1": [
     "MA-2026-12-16-002"
@@ -840,6 +886,9 @@
    ]
   },
   "area": {
+   "accessibility": [
+    "MA-2026-12-16-016"
+   ],
    "ace": [
     "MA-2026-12-16-004"
    ],
@@ -866,6 +915,9 @@
    ],
    "capacity": [
     "MA-2026-12-16-006"
+   ],
+   "cards": [
+    "MA-2026-12-16-016"
    ],
    "chaos": [
     "MA-2026-12-16-005"
@@ -934,7 +986,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "flow": [
     "MA-2026-12-16-012"
@@ -978,6 +1031,9 @@
    "identity": [
     "MA-2026-12-16-002"
    ],
+   "interface": [
+    "MA-2026-12-16-016"
+   ],
    "introspection": [
     "MA-2026-12-16-014"
    ],
@@ -1008,6 +1064,9 @@
    "model": [
     "MA-2026-12-16-010"
    ],
+   "native": [
+    "MA-2026-12-16-016"
+   ],
    "natives": [
     "MA-2026-12-16-006"
    ],
@@ -1029,6 +1088,9 @@
    ],
    "phases": [
     "MA-2026-12-16-011"
+   ],
+   "phone": [
+    "MA-2026-12-16-016"
    ],
    "proof": [
     "MA-2026-12-16-011"
@@ -1067,6 +1129,9 @@
    "species": [
     "MA-2026-12-16-015"
    ],
+   "sub-windows": [
+    "MA-2026-12-16-016"
+   ],
    "teacher": [
     "MA-2026-12-16-004"
    ],
@@ -1088,6 +1153,9 @@
    ],
    "unknowns": [
     "MA-2026-12-16-004"
+   ],
+   "windows": [
+    "MA-2026-12-16-016"
    ]
   },
   "audit_id": {
@@ -1135,6 +1203,9 @@
    ],
    "MA-2026-12-16-015": [
     "MA-2026-12-16-015"
+   ],
+   "MA-2026-12-16-016": [
+    "MA-2026-12-16-016"
    ]
   },
   "changeType": {
@@ -1153,7 +1224,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "changed": [
     "MA-2026-12-16-001",
@@ -1170,7 +1242,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "fixed": [
     "MA-2026-12-16-001",
@@ -1187,7 +1260,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "new": [
     "MA-2026-12-16-001",
@@ -1204,7 +1278,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ]
   },
   "commit": {
@@ -1216,6 +1291,9 @@
    ],
    "96b8282": [
     "MA-2026-12-16-013"
+   ],
+   "a3423c0": [
+    "MA-2026-12-16-016"
    ],
    "b255511": [
     "MA-2026-12-16-014"
@@ -1256,7 +1334,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ]
   },
   "kind": {
@@ -1277,7 +1356,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ]
   },
   "planet": {
@@ -1294,7 +1374,8 @@
     "MA-2026-12-16-007",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "market": [
     "MA-2026-12-16-003"
@@ -1325,7 +1406,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "blocked": [
     "MA-2026-12-16-001",
@@ -1342,7 +1424,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "partial": [
     "MA-2026-12-16-001",
@@ -1359,7 +1442,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ],
    "recorded": [
     "MA-2026-12-16-001",
@@ -1376,7 +1460,8 @@
     "MA-2026-12-16-012",
     "MA-2026-12-16-013",
     "MA-2026-12-16-014",
-    "MA-2026-12-16-015"
+    "MA-2026-12-16-015",
+    "MA-2026-12-16-016"
    ]
   }
  },
@@ -3474,21 +3559,162 @@
     "organizers": 32
    },
    "timezone": "America/Los_Angeles"
+  },
+  {
+   "aceNotes": [
+    "Little windows that pop open need X buttons to get to go back to close the window."
+   ],
+   "at": "2026-12-16T10:04:00-08:00",
+   "audit_id": "MA-2026-12-16-016",
+   "authority": {
+    "aiNeverDecides": [
+     "rights",
+     "price",
+     "publish",
+     "spend",
+     "certification",
+     "buyer-ready"
+    ],
+    "checker": "Echo",
+    "external": "Supreme Grand Architect tap",
+    "maker": "Ace"
+   },
+   "blockedPartial": [
+    {
+     "area": "phone",
+     "status": "partial",
+     "text": "DOM harness only, no headless browser here; his phone test owed"
+    },
+    {
+     "area": "native",
+     "status": "partial",
+     "text": "browser alert prompt confirm keep browser OK Cancel; pages cannot add X inside"
+    },
+    {
+     "area": "factory",
+     "status": "blocked",
+     "text": "run 14, 42 drafts capped 79, rights UNKNOWN, rehearsal not done, 0 sales"
+    }
+   ],
+   "changed": [
+    {
+     "agent": "Echo",
+     "area": "interface",
+     "planet": "command",
+     "status": "recorded",
+     "text": "one central Window Close feature; MutationObserver re-adds X after rerenders"
+    }
+   ],
+   "checker": "Echo",
+   "commit": "a3423c0",
+   "entryHash": "bbe57d8cfb5a74f20f166a53cfd039d523928de4c172b5a13ab25fa971ebfaec",
+   "evidence": [
+    {
+     "file": "factory/../window-close.js",
+     "label": "one central helper, registry, sticky 52px X, go back",
+     "sha256": "58aa0dccd477eaf9a38524a71d84c6f01d505aa9f6622907a0b8f200a3555f44"
+    },
+    {
+     "file": "factory/../harness-window-close.js",
+     "label": "open X back harness, rerender, sub-windows, details",
+     "sha256": "9ab87f46a0019c9fc26c2fb4a352dbc0a60910ea43a6883821604c8eb90c1022"
+    }
+   ],
+   "factoryState": {
+    "buyerReady": 0,
+    "dollars": 0,
+    "drafts": 42,
+    "humanRehearsal": "not done",
+    "live": false,
+    "phoneVerified": false,
+    "rights": "UNKNOWN",
+    "run": 14,
+    "sales": 0,
+    "scoreCapped": 79
+   },
+   "fixed": [
+    {
+     "area": "windows",
+     "status": "recorded",
+     "text": "planet, filter, civilization, council, edge, talk, storage warning, exact words all close and go back"
+    },
+    {
+     "area": "sub-windows",
+     "status": "recorded",
+     "text": "Pulse Sense, overlap, cinematic and mini-planet X returns to the filter underneath"
+    }
+   ],
+   "hqNotes": [
+    {
+     "note": "Window Close is one central feature, not per-panel copies",
+     "source": "window-close.js"
+    }
+   ],
+   "kind": "upgrade-audit",
+   "lessons": [
+    "IF a window pops open THEN big X top corner, always.",
+    "IF a panel rerenders THEN the X comes back exactly once.",
+    "IF X is tapped THEN close, go back underneath, speak it."
+   ],
+   "maker": "Ace",
+   "new": [
+    {
+     "area": "accessibility",
+     "status": "recorded",
+     "text": "52px sticky X top corner, aria label, speaks closed and back, focus returned, Escape closes top window"
+    },
+    {
+     "area": "cards",
+     "status": "recorded",
+     "text": "expanded details cards get the same X"
+    }
+   ],
+   "nextProof": "push with approval, then his phone taps every X",
+   "prevHash": "d0b9432622c9336d85fcb3bcac78248506d91d297fbd9cb54b0a5e9f17a28443",
+   "scope": "OC Window Close: big X on every custom popup, little window, panel and expanded card",
+   "seq": 16,
+   "state": "local fix after a3423c0; same interface otherwise; not pushed, not phone-verified",
+   "status": "PARTIAL",
+   "systemNotes": [
+    {
+     "note": "custom OC windows only; native dialogs browser-controlled; phone test owed",
+     "source": "window-close.js"
+    }
+   ],
+   "tests": {
+    "cinematic": "10/10",
+    "conversation": "15/15",
+    "edge-run": "pre-existing run-14 data failure, unrelated files",
+    "filters": "150/150",
+    "overlap": "14/14",
+    "pipelines": "25/25",
+    "window-close": "36/36"
+   },
+   "timezone": "America/Los_Angeles"
   }
  ],
  "verification": {
   "MA-2026-12-16-001": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
-   "evidenceFlags": [],
+   "currentHead": "a3423c0",
+   "evidenceFlags": [
+    {
+     "file": "factory/state.json",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    },
+    {
+     "file": "factory/AUDIT.md",
+     "flag": "hash changed since audit; re-audit, never rewrite trail"
+    }
+   ],
    "freshness": "STALE: audited commit is not current HEAD",
-   "ok": true,
+   "ok": false,
    "staleCommit": true,
-   "why": ""
+   "why": "broken evidence flagged"
   },
   "MA-2026-12-16-002": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3497,7 +3723,7 @@
   },
   "MA-2026-12-16-003": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/quality_gate.json",
@@ -3511,7 +3737,7 @@
   },
   "MA-2026-12-16-004": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3520,7 +3746,7 @@
   },
   "MA-2026-12-16-005": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3529,7 +3755,7 @@
   },
   "MA-2026-12-16-006": {
    "auditedCommit": "df226ea",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [],
    "freshness": "STALE: audited commit is not current HEAD",
    "ok": true,
@@ -3538,7 +3764,7 @@
   },
   "MA-2026-12-16-007": {
    "auditedCommit": "ec4b2d0",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3556,7 +3782,7 @@
   },
   "MA-2026-12-16-008": {
    "auditedCommit": "c90cef6",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3570,7 +3796,7 @@
   },
   "MA-2026-12-16-009": {
    "auditedCommit": "c90cef6",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3588,7 +3814,7 @@
   },
   "MA-2026-12-16-010": {
    "auditedCommit": "c967393",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3606,7 +3832,7 @@
   },
   "MA-2026-12-16-011": {
    "auditedCommit": "c967393",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3624,7 +3850,7 @@
   },
   "MA-2026-12-16-012": {
    "auditedCommit": "19f4a94",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3638,7 +3864,7 @@
   },
   "MA-2026-12-16-013": {
    "auditedCommit": "96b8282",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/capability_registry.json",
@@ -3656,7 +3882,7 @@
   },
   "MA-2026-12-16-014": {
    "auditedCommit": "b255511",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/diagnostic_pulses.json",
@@ -3674,17 +3900,26 @@
   },
   "MA-2026-12-16-015": {
    "auditedCommit": "2ca3761",
-   "currentHead": "2ca3761",
+   "currentHead": "a3423c0",
    "evidenceFlags": [
     {
      "file": "factory/information_organizers.json",
      "flag": "hash changed since audit; re-audit, never rewrite trail"
     }
    ],
-   "freshness": "current at check",
+   "freshness": "STALE: audited commit is not current HEAD",
    "ok": false,
-   "staleCommit": false,
+   "staleCommit": true,
    "why": "broken evidence flagged"
+  },
+  "MA-2026-12-16-016": {
+   "auditedCommit": "a3423c0",
+   "currentHead": "a3423c0",
+   "evidenceFlags": [],
+   "freshness": "current at check",
+   "ok": true,
+   "staleCommit": false,
+   "why": ""
   }
  }
 }

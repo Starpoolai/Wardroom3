@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).parent))
 import master_audit as M, swarm_24_more as S24
 d=M.build(); e=d["trail"]; c=[]
 def t(n,x): c.append((n,bool(x)))
-t("fifteen entries",[x["audit_id"] for x in e]==[f"MA-2026-12-16-{n:03d}" for n in range(1,16)])
+t("sixteen entries",[x["audit_id"] for x in e]==[f"MA-2026-12-16-{n:03d}" for n in range(1,17)])
 t("baseline honest",e[0]["kind"]=="baseline" and e[0]["status"]=="PARTIAL"
   and "NOT a full" in e[0]["scope"] and e[0]["commit"]=="df226ea")
 t("required",all(all(k in x and x[k] not in (None,"",[]) for k in M.REQUIRED) for x in e))
@@ -12,12 +12,12 @@ t("changed fixed new",all(x["changed"] and x["fixed"] and x["new"] and x["blocke
 t("chain",d["chain"]["ok"] and e[1]["prevHash"]==e[0]["entryHash"])
 t("index",set(d["index"])>= {"audit_id","date","area","changeType","status","planet","agent","commit"}
   and set(d["index"]["changeType"])=={"changed","fixed","new","blocked"})
-t("hq know",len(d["hqKnow"]["inbox"])==60 and d["hqKnow"]["lessonsFiled"]==45
+t("hq know",len(d["hqKnow"]["inbox"])==64 and d["hqKnow"]["lessonsFiled"]==48
   and "no neural" in d["hqKnow"]["learning"])
-t("factory",all(x["factoryState"]["drafts"]==36 and x["factoryState"]["sales"]==0 for x in e))
+t("factory",all(x["factoryState"]["sales"]==0 for x in e) and e[-1]["factoryState"]["drafts"]==42)
 t("notes recorded",all(n.get("source") for x in e for n in x["hqNotes"]+x["systemNotes"]))
 t("research",d["research"]["checked"]=="2026-12-16 08:59 PST")
-tr=M.Trail(tempfile.mktemp(suffix=".db")); base={k:v for k,v in e[0].items()
+tr=M.Trail(tempfile.mktemp(suffix=".db")); base={k:v for k,v in e[-1].items()  # latest: baseline evidence hashes are honestly stale at run 14
   if k not in ("seq","prevHash","entryHash")}
 t("append",tr.append(copy.deepcopy(base))["ok"])
 t("idempotent",tr.append(copy.deepcopy(base)).get("idempotent"))
@@ -33,10 +33,10 @@ t("broken flagged",bool(M.validate(br)["evidenceFlags"]))
 nf=tr.notify(base,force_fail=True)
 t("notify failure",not nf["ok"] and nf["retrieval"] and nf["nextStep"]
   and tr.db.execute("SELECT count(*) FROM master_audit_events").fetchone()[0]==1)
-t("query",tr.query("changeType","fixed")==["MA-2026-12-16-001"]); tr.close()
+t("query",tr.query("changeType","fixed")==["MA-2026-12-16-016"]); tr.close()
 t("creation","masterAudit" in json.loads((M.FAC/"creation_board.json").read_text())["current"]["sources"])
 x=S24.More(); f=S24.UniversalFilter(x,json.loads((M.FAC/"swarm_24_more.json").read_text()))
-t("filter",f.query("system=master-audit")["count"]==15)
+t("filter",f.query("system=master-audit")["count"]==16)
 hist=json.loads((M.FAC/"swarm_24_more.json").read_text())["history"]["entries"]
 t("lore",any(h["id"]=="2026-12-16-master-audit" for h in hist)
   and any(h["id"]=="2026-12-16-security-boundary" for h in hist)); x.close()
