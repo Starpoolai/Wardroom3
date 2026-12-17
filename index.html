@@ -8460,6 +8460,7 @@ function truthReadiness(p){
    /^(h|hash|placeholder|sample|todo|tbd|0+|x+)$/i.test(String(f.hash||'').trim())}))
   files.push('real package files with real hashes (placeholder files refused)');
  if(!truth.packageHash||/^(h|hash|placeholder|sample|todo|tbd|0+|x+)$/i.test(String(truth.packageHash).trim()))files.push('package hash');
+ else if(truth.files&&truth.files.length&&truth.packageHash!==hash310(body+'|'+truth.files.map(function(f){return f.name+':'+f.hash}).sort().join('|')))files.push('package hash recomputed from body and exact file hashes (fabricated hash refused)');
  var _maker=String(truth.maker||truth.makerAgentId||p.agentId||'').trim();
  var _agents=(typeof OC!=='undefined'&&OC.state&&OC.state.agents)||[];
  var passed=(truth.tests||[]).filter(function(t){
@@ -8484,7 +8485,7 @@ function truthReadiness(p){
  else state='buyer_ready';
  if(state==='ready_for_review')missing.push('owner approval record naming Johntrail and bound to the exact package hash');
  return {state:state,missing:Array.from(new Set(missing)),packageHash:truth.packageHash||null,files:truth.files||[],tests:passed.length,buyerReady:state==='buyer_ready'}}
-function productDisplayState(p){var r=truthReadiness(p);if(r.state!=='buyer_ready')return r.state;if(p&&p.status==='listed')return 'listed';if(p&&p.status==='sold')return 'sold';return 'buyer_ready'}
+function productDisplayState(p){var r=truthReadiness(p);if(r.state!=='buyer_ready')return r.state;return 'buyer_ready'} /* static local: listed/sold need server/provider receipt, edited status never stands */
 function cargoProductLabel(c){var p=(X.products||[]).filter(function(x){return x.id===c.id})[0];if(!p||truthReadiness(p).state!=='buyer_ready')return 'draft record '+(c.name||c.id)+' — '+(p?truthReadiness(p).state:'unverified')+', not finished or sellable';return 'buyer-ready package '+p.title+', target '+fmt(p.price||0)}
 function truthPreview(p){
  var d=DUAL_PRODUCTS.filter(function(x){return x.id===p.type})[0],r=truthReadiness(p),files=[];
@@ -25044,7 +25045,7 @@ function deckMode(){var s=uhState();
  return s.killed?'killed':s.paused?'paused':'running'}
 function deckSignature(){var s=uhState();
  return deckMode()+'|'+(s.orders?s.orders.hash:'no-orders')}
-function deckSales(){return (uhState().feedback||[]).filter(function(x){return x.kind==='sale'}).length}
+function deckSales(){return 0} /* static local cannot verify payment; sale feedback is unverified, real sales need server/provider receipt */
 function deckText(){
  var m=deckMode(),shelf=uhShelf().length,active=productionActive(),
   blocked=active.filter(function(t){return t.state==='blocked'||t.state==='paused'});
@@ -30662,6 +30663,8 @@ console.log('%c[OC6] V6 expansion online — 10 tabs · keyring · director · m
 <script src="edge-run.js"></script>
 <script src="shell-presence.js"></script>
 <script src="super-seed-operator.js"></script>
+<script src="spatial-3d.js"></script>
+<script src="self-running-panel.js"></script>
 <script src="window-close.js"></script>
 </body>
 </html>

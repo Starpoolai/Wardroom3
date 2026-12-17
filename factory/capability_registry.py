@@ -289,6 +289,18 @@ def inventory():
   "Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.",
   "factory/observability.py",inputs=io(order="object"),outputs=io(record="object"),
   tags=("oc","observability")))
+ out.append(entry("oc.agent_brains","Own 10M agent brains, native baby brains, bigger desk, dynamic orbital flow","system","PARTIAL",
+  "97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.",
+  "factory/agent_brains.py",inputs=io(order="object"),outputs=io(record="object"),tags=("oc","agent-brains")))
+ out.append(entry("oc.spatial_3d","3D universe both, solar spatial geometry formula, comets meteors treasury","system","PARTIAL",
+  "HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.",
+  "factory/spatial_3d.py",inputs=io(order="object"),outputs=io(record="object"),tags=("oc","spatial-3d")))
+ out.append(entry("oc.money_holes","Money holes fixed local, hash bound gates","system","PARTIAL",
+  "Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.",
+  "factory/money_holes.py",inputs=io(order="object"),outputs=io(record="object"),tags=("oc","money-holes")))
+ out.append(entry("oc.planet_topics","Ten filed topics per active planet","system","PARTIAL",
+  "Ten filed locals topics per active planet, 160 total: 51 recorded web topics kept word for word, the rest from recorded ingredient specs with ID, hash, taint, rights and agent sort receipts. Dropworld sealed none; blocked planets stay blocked; factory harvest refiles, never wipes. Local only.",
+  "factory/planet_topics.py",inputs=io(order="object"),outputs=io(record="object"),tags=("oc","planet-topics")))
  out.append(entry("oc.capability_registry","Capability registry and broadcasts","system","GOT_LOCAL",
   "structured schemas, intent search, targeted and global broadcasts, ACKs, sandbox ping, rollback",
   "factory/capability_registry.py",inputs=io(query="string"),outputs=io(results="array")))

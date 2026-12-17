@@ -95,7 +95,7 @@ function planetPipelines(planets,f){
   out.push({id:p.id+'-goods',planet:p.id,kind:'cargo',name:p.name+' Goods Pipeline',
    route:['port:'+p.id,'warehouse','dock:proving'],lore:lore,
    travelGoal:'checked draft to warehouse, then Proving Ground waiting on human rehearsal',
-   status:drafts?'working':(work.status||'waiting'),recorded:drafts,workers:work.workers||[]});
+   status:/blocked/.test(work.status||'')?work.status:(drafts?'working':(work.status||'waiting')),recorded:drafts,workers:work.workers||[]});
   out.push({id:p.id+'-learning',planet:p.id,kind:'teaching',name:p.name+' Learning and Audit Pipeline',
    route:['dock:'+p.id,'dock:rnd','station:assay'],lore:lore,
    travelGoal:'debrief and peer teaching to R&D, independent audit at the Assay, lesson back home',
@@ -1232,7 +1232,7 @@ function trailExplorers(planets,f,signatures,trails){
 /* WORD OF MOUTH: related information rolls slowly, planet to planet. */
 function wordOfMouth(planets,f,trails){
  f=f||{};var order=planets.map(function(p){return p.id}),sources=[];
- (f.warehouse||[]).filter(trailCheckedDraft).slice(-3).forEach(function(w){
+ (f.warehouse||[]).filter(trailCheckedDraft).slice().sort(function(a,b){return ((f.peerLessons||[]).some(function(x){return x.sku===b.sku})?1:0)-((f.peerLessons||[]).some(function(x){return x.sku===a.sku})?1:0)||(b.run||0)-(a.run||0)}).slice(0,3).forEach(function(w){
   sources.push({origin:w.planet,run:w.run,text:w.sku+' '+w.title+' checked draft, 79 capped, not buyer-ready',
    related:(f.peerLessons||[]).filter(function(x){return x.sku===w.sku})
     .map(function(x){return x.teacher+' taught '+x.student+' on it'})})});
@@ -1586,14 +1586,15 @@ function economyKeepers(planets,f,ctx,parts){
    .reduce(function(a,e){return a+e.amount},0);
  /* Debit the recorded Treasury once per run, idempotent. No minting. */
  var charged=false;
- if(treasury&&treasuryDue<=allocation){
+ var treasuryPaid=treasury?Math.min(treasuryDue,allocation):0;
+ if(treasury&&treasuryPaid>0){
   treasury.economyKeepersCharged=treasury.economyKeepersCharged||{};
   if(!treasury.economyKeepersCharged[f.runs||0]){
-   treasury.economyKeepersCharged[f.runs||0]=treasuryDue;
-   treasury.balance-=treasuryDue;charged=true;
+   treasury.economyKeepersCharged[f.runs||0]=treasuryPaid;
+   treasury.balance-=treasuryPaid;charged=true;
    treasury.transactions=treasury.transactions||[];
    treasury.transactions.push({at:null,kind:'economy_keepers_run_'+(f.runs||0),
-    orbitals:-treasuryDue,why:'paid useful jobs, teaching, repair, recycling, prizes, rescue and rest; allocation only, no silent minting, sales 0'})}}
+    orbitals:-treasuryPaid,why:'paid useful jobs, teaching, repair, recycling, prizes, rescue and rest; allocation only, no silent minting, sales 0'})}}
  var demand=planets.map(function(p){
    var drafts=(f.warehouse||[]).filter(function(w){return w.planet===p.id}),
     loc=(f.locals||{})[p.id]||{filed:0};
@@ -1613,7 +1614,7 @@ function economyKeepers(planets,f,ctx,parts){
      ', budget ◉120, floor ◉10, reputation '+(c?c.total:0)+
      ' from recorded quality, speed and helping.'}}),
   feeder=f.dataFeeder||null;
- return {entries:entries,total:total,treasuryDue:treasuryDue,allocation:allocation,
+ return {entries:entries,total:total,treasuryDue:treasuryDue,treasuryPaid:treasuryPaid,unpaidQueued:treasuryDue-treasuryPaid,allocation:allocation,
   funded:funded,charged:charged,queued:!treasury,
   tradeTreaties:(cst.trades||[]).concat(cst.treaties||[]),
   energySharing:energy.receipts||[],

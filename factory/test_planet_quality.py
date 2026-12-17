@@ -8,7 +8,7 @@ ck("no duplicates",d["quality"]["new"]["duplicates"]==0)
 ck("none below",d["quality"]["new"]["belowThreshold"]==0)
 ck("bigger",d["quality"]["new"]["avgBytes"]>2500)
 a=d["planets"]["assay"]["cheatSheets"][0]
-ck("assay recorded",a["recorded"]["currentOutput"]["filesHashVerified"]==144)
+ck("assay recorded",a["recorded"]["currentOutput"]["filesHashVerified"]==356)
 ck("steps",len(a["steps"])==6); ck("examples",a["examples"]["good"] and a["examples"]["bad"])
 ck("schematic interfaces",d["planets"]["rnd"]["schematics"][0]["interfaces"]["handoff"])
 ck("blocked", "printer" in str(d["planets"]["printforge"]["cheatSheets"][0]))

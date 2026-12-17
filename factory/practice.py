@@ -104,7 +104,7 @@ def round1(state, schemas):
     """Normal work: every planet with filing routes; draft opened and used."""
     s, d = [], draft(state); locals_ = state["locals"]
     total = sum(v["filed"] for v in locals_.values())
-    s.append(step("locals filing counted", total == 51 and len(locals_) == 16,
+    s.append(step("locals filing counted", total == 160 and len(locals_) == 16 and all(v["filed"] == 10 for v in locals_.values()),
                   f"{total} topics / {len(locals_)} planets: " + ",".join(sorted(locals_))))
     pairs = [(p, v["topics"][0]) for p, v in sorted(locals_.items())]
     out, dupes = route_batch(state, pairs)
@@ -200,8 +200,8 @@ def round3(state, schemas):
     all_pairs = [(p, t) for p, v in sorted(state["locals"].items()) for t in v["topics"]]
     out, dupes = route_batch(state, all_pairs)
     s.append(step("ALL recorded topics route, none lost",
-                  len([o for o in out if "packet" in o]) == 51 and dupes == 0,
-                  "51 packets, " + str({c: sum(1 for o in out if o.get('sort', {}).get('sorted') == c)
+                  len([o for o in out if "packet" in o]) == 160 and dupes == 0,
+                  "160 packets, " + str({c: sum(1 for o in out if o.get('sort', {}).get('sorted') == c)
                                         for c in ("useful", "blocked", "need", "refused")})))
     out_dir = FAC / "warehouse" / SKU
     fails, score = run_factory.check(out_dir, d["files"], d["maker"], d["checker"])

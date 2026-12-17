@@ -31,6 +31,15 @@ def canon(x): return json.dumps(x, sort_keys=True, separators=(",", ":"))
 def sha(x): return hashlib.sha256(x.encode() if isinstance(x, str) else x).hexdigest()
 def packet_hash(p): return sha(canon({k: v for k, v in p.items() if k != "hash"}))
 def read(name): return json.loads((FAC / name).read_text())
+def _substantive(x):
+    x = json.loads(json.dumps(x))  # tuples -> lists, same as recorded JSON
+    # timestamps and hashes derived from them; all content fields still compared
+    if isinstance(x, dict):
+        return {k: _substantive(v) for k, v in x.items()
+                if k not in ("at", "madeAt", "judgedAt", "hash", "adaptedHash", "parentHash",
+                             "originalHash", "packetHash", "transactionId")}
+    if isinstance(x, list): return [_substantive(v) for v in x]
+    return x
 
 def states(idx=None):
     idx = idx or CI.load_index()
@@ -537,9 +546,13 @@ def build():
            "fitTemplates":{k:v["fitTemplate"] for k,v in packets.items()},
            "tools":["criteria.index","criteria.packet","criteria.judge","criteria.copy","criteria.fork","criteria.pass","criteria.measure10","criteria.template","criteria.propose"],
            "truth":"local programs and evidence; LLM taste advisory only; human gates and owner sale tap never auto-passed"}
-    INDEX.write_text(json.dumps(index,indent=1)+"\n")
     rehearsal={"schema":"oc.criteria.rehearsal.v1","at":now(),"duck":duck,"copyPass":proof,
                "counts":index["counts"]}
+    if INDEX.exists() and REHEARSAL.exists():
+        old_i, old_r = json.loads(INDEX.read_text()), json.loads(REHEARSAL.read_text())
+        if _substantive(index) == _substantive(old_i) and _substantive(rehearsal) == _substantive(old_r):
+            return old_i, old_r  # idempotent: no timestamp-only drift downstream
+    INDEX.write_text(json.dumps(index,indent=1)+"\n")
     Path(FAC/"criteria_fit_template.json").write_text(json.dumps({"schema":"oc.criteria.fit-templates.v1","at":now(),"measures":MEASURE_SOURCES,"tenWays":TEN_WAYS,"templates":index["fitTemplates"]},indent=1)+"\n")
     REHEARSAL.write_text(json.dumps(rehearsal,indent=1)+"\n")
     return index,rehearsal

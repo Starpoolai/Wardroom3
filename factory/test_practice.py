@@ -14,7 +14,7 @@ r = practice.run(write=False); state = json.loads((practice.FAC / "state.json").
 ok(r["finite"] and r["roundsPlanned"] == 4 and not r["infiniteLoop"], "finite")
 ok([x["score"] for x in r["rounds"]] == ["13/15", "15/15", "8/8", "4/4"], "scores")
 ok(r["totals"] == {"passed": 40, "total": 42}, "totals")
-ok(r["locals"]["topics"] == 51 and len(r["locals"]["planets"]) == 16, "locals")
+ok(r["locals"]["topics"] == 160 and len(r["locals"]["planets"]) == 16, "locals")
 ok(r["locals"]["emptyShelf"] == ["dropworld"], "empty shelf")
 ok(r["draft"]["sku"] == "OCF-D664499A" and r["draft"]["score_capped"] == 79, "draft")
 ok(r["draft"]["humanRehearsal"] == "not_done" and r["draft"]["rights"] == "UNKNOWN"

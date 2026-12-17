@@ -1,8 +1,8 @@
 {
  "schema": "oc-rd-swarm/1",
  "at": {
-  "utc": "2026-12-16T14:55:06.622098+00:00",
-  "pst": "2026-12-16T06:55:06.622098-08:00"
+  "utc": "2026-12-17T02:35:43.945621+00:00",
+  "pst": "2026-12-16T18:35:43.945621-08:00"
  },
  "tenParts": [
   "1 Lead/Planner independent tracks, tried list, bounded branches",
@@ -69,13 +69,19 @@
       "service-level agreement",
       "decision table",
       "NIST AI Risk Management Framework",
-      "OWASP Top 10 for LLM Applications"
+      "OWASP Top 10 for LLM Applications",
+      "queues, assignments, handoff cards and decision logs",
+      "queue triage",
+      "Foreman's Writ: Bounded Mandate Prompt Pack",
+      "Color-Math Priority Algebra"
      ],
      "drafts": [
       "OCF-8B292DA3",
       "OCF-327ED5EA",
       "OCF-6A68B9AA",
-      "OCF-FB5E0AA8"
+      "OCF-FB5E0AA8",
+      "OCF-B1E1BE00",
+      "OCF-EF306A12"
      ],
      "planet": {
       "planet": "command",
@@ -84,11 +90,11 @@
        "ATLAS",
        "QUILL"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 6,
-      "warehouseDrafts": 4,
+      "warehouseDrafts": 6,
       "output": {
        "nextAssignments": [
         "manuscript_checklist | a two-person shop",
@@ -98,7 +104,7 @@
        "planetsWithoutRecordedData": [
         "dropworld"
        ],
-       "warehouse": 36
+       "warehouse": 71
       }
      }
     },
@@ -111,7 +117,7 @@
        "title": "Incident management",
        "url": "https://en.wikipedia.org/wiki/Incident_management",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-2d4e52ce3a",
@@ -119,7 +125,7 @@
        "title": "Escalation",
        "url": "https://en.wikipedia.org/wiki/Escalation",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-9361590697",
@@ -127,7 +133,7 @@
        "title": "Service-level agreement",
        "url": "https://en.wikipedia.org/wiki/Service-level_agreement",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-474a76b223",
@@ -135,7 +141,7 @@
        "title": "Decision table",
        "url": "https://en.wikipedia.org/wiki/Decision_table",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-54dbc15413",
@@ -143,7 +149,7 @@
        "title": "SI Risk Management Framework | NIST",
        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-1c17a7f3d0",
@@ -151,7 +157,7 @@
        "title": "OWASP Top 10 for Large Language Model Applications | OWASP Foundation",
        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       }
      ],
      "honest": "not re-fetched; no pasted-prompt citation used"
@@ -160,17 +166,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "agent_promotion.py",
       "alignment.py",
+      "async_nervous_system.py",
       "brain_dock.py",
+      "brain_runtime.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
-      "color_index.py",
-      "color_math_teacher.py",
-      "color_shift.py",
-      "creative_math.py",
-      "criteria.py",
-      "design_content.py",
-      "dynamic_map.py",
-      "explorers.py"
+      "cluster_channels.py",
+      "color_index.py"
      ]
     },
     "datasets": {
@@ -282,6 +288,18 @@
        "status": "held_draft",
        "current_planet": "command",
        "destination": null
+      },
+      {
+       "id": "OCF-B1E1BE00",
+       "status": "held_draft",
+       "current_planet": "command",
+       "destination": null
+      },
+      {
+       "id": "OCF-EF306A12",
+       "status": "held_draft",
+       "current_planet": "command",
+       "destination": null
       }
      ]
     }
@@ -301,7 +319,7 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 6,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
@@ -319,8 +337,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 4,
-      "filesExact": 16,
+      "drafts": 6,
+      "filesExact": 30,
       "bad": []
      },
      "result": "held"
@@ -387,10 +405,10 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:00.773547+00:00",
-     "pst": "2026-12-16T06:55:00.773547-08:00"
+     "utc": "2026-12-17T02:35:40.967045+00:00",
+     "pst": "2026-12-16T18:35:40.967045-08:00"
     },
     "sourceIds": [
      "SRC-b5b954b3eb",
@@ -403,7 +421,7 @@
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-f793a3aa8ef0",
+    "id": "RCPT-a731e2c3ca71",
     "memory": "MEM-b67492f7b77f",
     "via": "Cargo/Librarian"
    }
@@ -436,13 +454,18 @@
       "web accessibility",
       "Schema.org LocalBusiness",
       "Google LocalBusiness structured data",
-      "llms.txt proposal"
+      "llms.txt proposal",
+      "social drafts, AEO skeletons and content calendars, never posts",
+      "hook draft",
+      "Consent-Aware Engagement Event Schemas"
      ],
      "drafts": [
       "OCF-A3DF71E3",
       "OCF-42FA1BE8",
       "OCF-7B188577",
-      "OCF-409E2EA8"
+      "OCF-409E2EA8",
+      "OCF-5BDEAE74",
+      "OCF-1C9F553D"
      ],
      "planet": {
       "planet": "social",
@@ -451,14 +474,14 @@
        "AEO-1",
        "VANTA"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 7,
-      "warehouseDrafts": 4,
+      "warehouseDrafts": 6,
       "output": {
        "draftOnlyNoPosting": true,
-       "post": "Stop losing the next step. New OC draft in the warehouse: Short Guide Workbook (Blank) \u2014 A Two-Person Shop Edition. Checked draft, not for sale yet."
+       "post": "Stop losing the next step. New OC draft in the warehouse: Agent Scenario Test Pack \u2014 A Busy Dispatcher Edition. Checked draft, not for sale yet."
       }
      }
     },
@@ -471,7 +494,7 @@
        "title": "Data model",
        "url": "https://en.wikipedia.org/wiki/Data_model",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-c94f579e87",
@@ -479,7 +502,7 @@
        "title": "Schema.org",
        "url": "https://en.wikipedia.org/wiki/Schema.org",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-9d95ab2967",
@@ -487,7 +510,7 @@
        "title": "Local Business",
        "url": "https://en.wikipedia.org/wiki/Local_Business",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-c84d90e4f5",
@@ -495,7 +518,7 @@
        "title": "Web accessibility",
        "url": "https://en.wikipedia.org/wiki/Web_accessibility",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-1cee06f32b",
@@ -503,15 +526,15 @@
        "title": "LocalBusiness - Schema.org Type",
        "url": "https://schema.org/LocalBusiness",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-d1f9ce42bc",
        "topic": "Google LocalBusiness structured data",
-       "title": "Local Business (LocalBusiness) Structured Data | Google Search Central &nbsp;|&nbsp; Documentation &nbsp;|&nbsp; Google for Developers",
+       "title": "\u672c\u5730\u5546\u5bb6 (LocalBusiness) \u7ed3\u6784\u5316\u6570\u636e | Google \u641c\u7d22\u4e2d\u5fc3 &nbsp;|&nbsp; Documentation &nbsp;|&nbsp; Google for Developers",
        "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-6e6f293d07",
@@ -519,7 +542,7 @@
        "title": "The /llms.txt file, v2.1 - llms-txt",
        "url": "https://llmstxt.org/",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       }
      ],
      "honest": "not re-fetched; no pasted-prompt citation used"
@@ -528,17 +551,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "brain_dock.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "dream_100.py",
       "dynamic_map.py",
-      "location.py",
-      "physical.py",
-      "planet_work.py",
-      "run_factory.py",
-      "social_moon.py"
+      "gated_validation.py",
+      "golden_examples.py",
+      "harvest_method.py"
      ]
     },
     "datasets": {
@@ -650,6 +673,18 @@
        "status": "held_draft",
        "current_planet": "social",
        "destination": null
+      },
+      {
+       "id": "OCF-5BDEAE74",
+       "status": "held_draft",
+       "current_planet": "social",
+       "destination": null
+      },
+      {
+       "id": "OCF-1C9F553D",
+       "status": "held_draft",
+       "current_planet": "social",
+       "destination": null
       }
      ]
     }
@@ -669,7 +704,7 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 7,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
@@ -687,8 +722,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 4,
-      "filesExact": 16,
+      "drafts": 6,
+      "filesExact": 30,
       "bad": []
      },
      "result": "held"
@@ -755,10 +790,10 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:01.088034+00:00",
-     "pst": "2026-12-16T06:55:01.088034-08:00"
+     "utc": "2026-12-17T02:35:41.148467+00:00",
+     "pst": "2026-12-16T18:35:41.148467-08:00"
     },
     "sourceIds": [
      "SRC-b9e3394933",
@@ -772,7 +807,7 @@
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-b7b8ab8be13c",
+    "id": "RCPT-03a6adca2878",
     "memory": "MEM-818b913808aa",
     "via": "Cargo/Librarian"
    }
@@ -800,12 +835,21 @@
      "tool": "local state/planet records",
      "topics": [
       "EPUB Accessibility 1.1",
-      "EPUB Accessibility EU Accessibility Act Mapping"
+      "EPUB Accessibility EU Accessibility Act Mapping",
+      "niche brainstorming and validation questions",
+      "accessibility checklist: structure, alt text, manual review",
+      "current preview and platform changes before packaging",
+      "guides, workbooks and manuscript checklists",
+      "guide outline",
+      "Publishing Pipeline Self-Heal",
+      "Synthetic Reader Feedback Panels",
+      "Short Guide Workbook (Blank) \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-B3814676",
       "OCF-25D297A7",
-      "OCF-F9923012"
+      "OCF-F9923012",
+      "OCF-79ADB333"
      ],
      "planet": {
       "planet": "ebook",
@@ -814,11 +858,11 @@
        "QUILL",
        "SCRIBE-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 3,
+      "warehouseDrafts": 4,
       "output": {
        "draftOutline": [
         "The problem",
@@ -827,7 +871,7 @@
         "The blocker",
         "Close the day"
        ],
-       "sourceSku": "OCF-F9923012",
+       "sourceSku": "OCF-1DED9D11",
        "sections": 5
       }
      }
@@ -835,22 +879,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-ff84a0bdd3",
-       "topic": "EPUB Accessibility 1.1",
-       "title": "EPUB Accessibility 1.1",
-       "url": "https://www.w3.org/TR/2021/WD-epub-a11y-11-20210917/",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-3d529a9fa8",
-       "topic": "EPUB Accessibility EU Accessibility Act Mapping",
-       "title": "EPUB Accessibility - EU Accessibility Act Mapping",
-       "url": "https://www.w3.org/TR/2022/NOTE-epub-a11y-eaa-mapping-20220310/",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-ff84a0bdd3",
        "topic": "EPUB Accessibility 1.1",
@@ -874,14 +902,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "brain_runtime.py",
+      "brain_system.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "dream_100.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "test_criteria.py"
+      "gated_validation.py",
+      "golden_examples.py"
      ]
     },
     "datasets": {
@@ -982,6 +1013,12 @@
        "status": "held_draft",
        "current_planet": "ebook",
        "destination": null
+      },
+      {
+       "id": "OCF-79ADB333",
+       "status": "held_draft",
+       "current_planet": "ebook",
+       "destination": null
       }
      ]
     }
@@ -1001,12 +1038,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -1019,8 +1056,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 3,
-      "filesExact": 12,
+      "drafts": 4,
+      "filesExact": 18,
       "bad": []
      },
      "result": "held"
@@ -1087,21 +1124,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:01.400539+00:00",
-     "pst": "2026-12-16T06:55:01.400539-08:00"
+     "utc": "2026-12-17T02:35:41.331962+00:00",
+     "pst": "2026-12-16T18:35:41.331962-08:00"
     },
     "sourceIds": [
-     "SRC-ff84a0bdd3",
-     "SRC-3d529a9fa8",
      "SRC-ff84a0bdd3",
      "SRC-3d529a9fa8"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-a03eedd525c2",
+    "id": "RCPT-60b0a466af64",
     "memory": "MEM-7ab3ac09196e",
     "via": "Cargo/Librarian"
    }
@@ -1129,11 +1164,21 @@
      "tool": "local state/planet records",
      "topics": [
       "NIST process modeling and design of experiments",
-      "NIST statistical education"
+      "NIST statistical education",
+      "experiment roles that propose, critique, redirect, record",
+      "experiment history separate from curated reusable lessons",
+      "bounded autoresearch, independent verification status",
+      "experiments, candidates and partial-proof packets",
+      "hypothesis",
+      "Red-Team Before Build Prompt Trio",
+      "Experiment Phase Colour Encoder",
+      "Experiment Log \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-9F857252",
-      "OCF-68037CC4"
+      "OCF-68037CC4",
+      "OCF-09104D4F",
+      "OCF-49FE96DB"
      ],
      "planet": {
       "planet": "rnd",
@@ -1143,43 +1188,40 @@
        "Nia Compass",
        "Granite Seat"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 4,
       "output": {
        "experiment": {
-        "id": "EXP-0012",
-        "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
+        "id": "EXP-0017",
+        "hypothesis": "every warehouse draft clears depth and limits sections",
         "measurement": {
-         "pairsChecked": 630,
-         "maxJaccard": 0.75,
-         "closest": [
-          "OCF-25D297A7",
-          "OCF-0A8EBD6C"
-         ]
+         "checked": 71,
+         "passed": 71,
+         "minChars": 1218
         },
         "result": "held",
         "verdict": "keep"
        },
        "newCandidate": {
-        "id": "NPD-4411EDDA",
-        "planet": "hollow",
-        "planetName": "The Hollow",
-        "name": "Usgs Karst Groundwater Pathway Mapping Sheet Kit",
-        "fromDesign": "depth_map_sheet",
-        "angle": "USGS karst groundwater pathway mapping",
+        "id": "NPD-7F20869C",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "name": "Captions Transcripts Audio Description Webvtt Workbook Kit",
+        "fromDesign": "character_sheet",
+        "angle": "captions transcripts audio description WebVTT",
         "refs": [
          {
-          "topic": "USGS karst groundwater pathway mapping",
-          "title": "Groundwater tracing used to delineate recharge areas and map karst groundwater pathways for subterranean streams at Oregon Caves National Monument and Preserve",
-          "url": "https://pubs.usgs.gov/publication/sir20255084"
+          "topic": "W3C making audio and video accessible",
+          "title": "Making Audio and Video Media Accessible",
+          "url": "https://www.w3.org/WAI/media/av/"
          },
          {
-          "topic": "NPS cave environment monitoring protocol",
-          "title": "Integrated monitoring protocol for cave entrance\u2026 \u2014 NPS DataStore",
-          "url": "https://irma.nps.gov/DataStore/Reference/Profile/2239126"
+          "topic": "captions transcripts audio description WebVTT",
+          "title": "Captions, Transcripts and Audio Description with WebVTT",
+          "url": "https://www.urhoba.net/en/post/web-mobile-accessibility-accessible-media-captions-and-transcripts"
          }
         ],
         "group": {
@@ -1202,12 +1244,12 @@
          "rehearsal+rights+owner owed",
          "no price, demand or sales claim"
         ],
-        "run": 12,
-        "specHash": "b484188cdbb60190ef6702239d6330789054098ceb7b72688746204d9e41e2b0"
+        "run": 17,
+        "specHash": "2c4dffae11df7d57829866915f948b3a3b4f768b279933f39c1535993da790ae"
        },
-       "advancedToPrototype": "NPD-DE372874",
+       "advancedToPrototype": "NPD-9061017F",
        "pipeline": {
-        "prototype_draft": 7,
+        "prototype_draft": 12,
         "spec_ready": 1
        },
        "graniteSeat": {
@@ -1220,22 +1262,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-36a4ceb6ec",
-       "topic": "NIST process modeling and design of experiments",
-       "title": "4. Process Modeling",
-       "url": "https://www.itl.nist.gov/div898//handbook/toolaids/pff/pmd.pdf",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-11751fadb9",
-       "topic": "NIST statistical education",
-       "title": "Statistical Education Project",
-       "url": "https://www.nist.gov/programs-projects/statistical-education-project",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-36a4ceb6ec",
        "topic": "NIST process modeling and design of experiments",
@@ -1259,17 +1285,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "async_nervous_system.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "color_math_teacher.py",
+      "creation_board.py",
       "creative_math.py",
-      "criteria.py",
-      "location.py",
-      "planet_work.py",
-      "rd_swarm.py",
-      "run_factory.py",
-      "test_audit_freeze.py",
-      "test_planets.py"
+      "criteria.py"
      ]
     },
     "datasets": {
@@ -1364,6 +1390,18 @@
        "status": "held_draft",
        "current_planet": "rnd",
        "destination": null
+      },
+      {
+       "id": "OCF-09104D4F",
+       "status": "held_draft",
+       "current_planet": "rnd",
+       "destination": null
+      },
+      {
+       "id": "OCF-49FE96DB",
+       "status": "held_draft",
+       "current_planet": "rnd",
+       "destination": null
       }
      ]
     }
@@ -1383,12 +1421,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -1401,8 +1439,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 4,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -1469,21 +1507,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:01.630245+00:00",
-     "pst": "2026-12-16T06:55:01.630245-08:00"
+     "utc": "2026-12-17T02:35:41.389268+00:00",
+     "pst": "2026-12-16T18:35:41.389268-08:00"
     },
     "sourceIds": [
-     "SRC-36a4ceb6ec",
-     "SRC-11751fadb9",
      "SRC-36a4ceb6ec",
      "SRC-11751fadb9"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-d4f3ab735f72",
+    "id": "RCPT-cafb22c1d9a1",
     "memory": "MEM-61cdabfb28a0",
     "via": "Cargo/Librarian"
    }
@@ -1511,10 +1547,19 @@
      "tool": "local state/planet records",
      "topics": [
       "NIOSH sleep and work",
-      "NIOSH safe work practices long hours"
+      "NIOSH safe work practices long hours",
+      "prior-day load in scheduling; no medical claim",
+      "off-duty boundaries and handoffs; no medical claim",
+      "concurrent-task caps and rotation; no medical claim",
+      "recovery plans and worker-load audits",
+      "load audit",
+      "Accessibility Escalation Companion",
+      "Voice-First Telemetry Briefing Filters",
+      "Recovery Day Planner \u2014 A Solo Owner Edition"
      ],
      "drafts": [
-      "OCF-B4D17EAF"
+      "OCF-B4D17EAF",
+      "OCF-1763EC5A"
      ],
      "planet": {
       "planet": "pleasure",
@@ -1523,24 +1568,24 @@
        "AURA",
        "BEAT-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 1,
+      "warehouseDrafts": 2,
       "output": {
        "heaviestLoad": [
         [
-         15,
+         19,
          "STAGE-1"
         ],
         [
-         12,
+         18,
          "SEAL-1"
         ],
         [
-         4,
-         "MUSE-9"
+         5,
+         "GUARD-1"
         ]
        ],
        "restRule": "heaviest workers rest first next rotation",
@@ -1551,22 +1596,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-795858f1a9",
-       "topic": "NIOSH sleep and work",
-       "title": "Sleep and Work",
-       "url": "https://www.cdc.gov/niosh/bulletin/2012/sleep-and-work.html",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-945257d568",
-       "topic": "NIOSH safe work practices long hours",
-       "title": "Safe Work Practices for Managers and Workers",
-       "url": "https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/safework.html",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-795858f1a9",
        "topic": "NIOSH sleep and work",
@@ -1590,12 +1619,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "dream_100.py",
+      "information_organizers.py",
+      "ingredient_specs.py",
       "location.py",
-      "planet_work.py"
+      "planet_quality_data.py",
+      "planet_sheets.py"
      ]
     },
     "datasets": {
@@ -1684,6 +1718,12 @@
        "status": "held_draft",
        "current_planet": "pleasure",
        "destination": null
+      },
+      {
+       "id": "OCF-1763EC5A",
+       "status": "held_draft",
+       "current_planet": "pleasure",
+       "destination": null
       }
      ]
     }
@@ -1703,12 +1743,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -1721,8 +1761,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 1,
-      "filesExact": 4,
+      "drafts": 2,
+      "filesExact": 10,
       "bad": []
      },
      "result": "held"
@@ -1789,21 +1829,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:01.923368+00:00",
-     "pst": "2026-12-16T06:55:01.923368-08:00"
+     "utc": "2026-12-17T02:35:41.577740+00:00",
+     "pst": "2026-12-16T18:35:41.577740-08:00"
     },
     "sourceIds": [
-     "SRC-795858f1a9",
-     "SRC-945257d568",
      "SRC-795858f1a9",
      "SRC-945257d568"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-402d2479e4e3",
+    "id": "RCPT-786117f167d8",
     "memory": "MEM-6ae8bcd26d5a",
     "via": "Cargo/Librarian"
    }
@@ -1831,12 +1869,21 @@
      "tool": "local state/planet records",
      "topics": [
       "W3C making audio and video accessible",
-      "captions transcripts audio description WebVTT"
+      "captions transcripts audio description WebVTT",
+      "reference limits, saved characters, clip length sheet",
+      "reference sheet, frame chaining, drift rejection",
+      "versioned character assets, anchor frames, drift checks",
+      "short-video shot lists and consistency sheets, never posts",
+      "hook shot",
+      "Creator Catchphrase Boundary Book",
+      "Creator Comment Mood and Safety Monitor",
+      "Short-Video Shot List \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-FEA008D6",
       "OCF-6B18C8DC",
-      "OCF-3F3166FC"
+      "OCF-3F3166FC",
+      "OCF-66102AFA"
      ],
      "planet": {
       "planet": "influencer",
@@ -1845,11 +1892,11 @@
        "MUSE-9",
        "WEAVE-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 3,
+      "warehouseDrafts": 4,
       "output": {
        "draftOnlyNoPosting": true,
        "shots": [
@@ -1858,29 +1905,13 @@
         "proof attached",
         "next person picks it up"
        ],
-       "sourceSku": "OCF-F9923012"
+       "sourceSku": "OCF-1DED9D11"
       }
      }
     },
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-a8e5d7777f",
-       "topic": "W3C making audio and video accessible",
-       "title": "Making Audio and Video Media Accessible",
-       "url": "https://www.w3.org/WAI/media/av/",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-4c4c45749c",
-       "topic": "captions transcripts audio description WebVTT",
-       "title": "Captions, Transcripts and Audio Description with WebVTT",
-       "url": "https://www.urhoba.net/en/post/web-mobile-accessibility-accessible-media-captions-and-transcripts",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-a8e5d7777f",
        "topic": "W3C making audio and video accessible",
@@ -1904,13 +1935,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "information_organizers.py",
+      "ingredient_specs.py",
       "location.py",
-      "planet_work.py",
-      "test_planets.py"
+      "orbital_cycle_learning.py",
+      "planet_quality_data.py",
+      "planet_sheets.py"
      ]
     },
     "datasets": {
@@ -2011,6 +2046,12 @@
        "status": "held_draft",
        "current_planet": "influencer",
        "destination": null
+      },
+      {
+       "id": "OCF-66102AFA",
+       "status": "held_draft",
+       "current_planet": "influencer",
+       "destination": null
       }
      ]
     }
@@ -2030,12 +2071,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -2048,8 +2089,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 3,
-      "filesExact": 12,
+      "drafts": 4,
+      "filesExact": 18,
       "bad": []
      },
      "result": "held"
@@ -2116,21 +2157,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:02.223850+00:00",
-     "pst": "2026-12-16T06:55:02.223850-08:00"
+     "utc": "2026-12-17T02:35:41.764719+00:00",
+     "pst": "2026-12-16T18:35:41.764719-08:00"
     },
     "sourceIds": [
-     "SRC-a8e5d7777f",
-     "SRC-4c4c45749c",
      "SRC-a8e5d7777f",
      "SRC-4c4c45749c"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-93168bd17ba8",
+    "id": "RCPT-75ef2c9480eb",
     "memory": "MEM-2c0a071f1024",
     "via": "Cargo/Librarian"
    }
@@ -2163,11 +2202,22 @@
      "tool": "local state/planet records",
      "topics": [
       "SBA market research and competitive analysis",
-      "SBA market information"
+      "SBA market information",
+      "public data, competitor review, interviews, demand tests",
+      "cheapest-first evidence sequence",
+      "demand, competitor, customer-voice outputs",
+      "evidence dossiers and listing-readiness audits, no invented numbers",
+      "unblock evidence",
+      "Price Signal Pub-Sub Schemas",
+      "Portfolio Heat Colour System",
+      "Local Evidence Dossier (Blank Rows) \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-C7CFEB6D",
-      "OCF-0A8EBD6C"
+      "OCF-0A8EBD6C",
+      "OCF-D5E17FEA",
+      "OCF-A9F781DB",
+      "OCF-D90154CD"
      ],
      "planet": {
       "planet": "market",
@@ -2176,14 +2226,14 @@
        "LEDGER",
        "PACK-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working_internal_audit",
       "blocked": "external market evidence: Ace brings current sourced research",
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 5,
       "output": {
        "externalPricesOrDemand": "none recorded - none invented",
-       "draftsBlockedFromListing": 36,
+       "draftsBlockedFromListing": 71,
        "why": "rehearsal, rights, owner approval owed"
       }
      }
@@ -2191,22 +2241,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-cd1a6dd8d8",
-       "topic": "SBA market research and competitive analysis",
-       "title": "Market research and competitive analysis",
-       "url": "https://legacy.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-18d2edd000",
-       "topic": "SBA market information",
-       "title": "Conclusion - Market Information - Small Business Administration",
-       "url": "https://preview.sba.gov/?p=24516",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-cd1a6dd8d8",
        "topic": "SBA market research and competitive analysis",
@@ -2230,17 +2264,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "async_nervous_system.py",
       "brain_dock.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
-      "design_content.py",
-      "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "practice.py",
-      "run_factory.py"
+      "design_content.py"
      ]
     },
     "datasets": {
@@ -2334,6 +2368,24 @@
        "status": "held_draft",
        "current_planet": "market",
        "destination": null
+      },
+      {
+       "id": "OCF-D5E17FEA",
+       "status": "held_draft",
+       "current_planet": "market",
+       "destination": null
+      },
+      {
+       "id": "OCF-A9F781DB",
+       "status": "held_draft",
+       "current_planet": "market",
+       "destination": null
+      },
+      {
+       "id": "OCF-D90154CD",
+       "status": "held_draft",
+       "current_planet": "market",
+       "destination": null
       }
      ]
     }
@@ -2353,12 +2405,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -2371,8 +2423,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 5,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -2444,21 +2496,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:02.583753+00:00",
-     "pst": "2026-12-16T06:55:02.583753-08:00"
+     "utc": "2026-12-17T02:35:41.991608+00:00",
+     "pst": "2026-12-16T18:35:41.991608-08:00"
     },
     "sourceIds": [
-     "SRC-cd1a6dd8d8",
-     "SRC-18d2edd000",
      "SRC-cd1a6dd8d8",
      "SRC-18d2edd000"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-57751ce180f4",
+    "id": "RCPT-4c3612100172",
     "memory": "MEM-b65a521e6fc0",
     "via": "Cargo/Librarian"
    }
@@ -2486,11 +2536,25 @@
      "tool": "local state/planet records",
      "topics": [
       "JSON Schema keywords and drafts",
-      "JSON Schema 2020-12 explained"
+      "JSON Schema 2020-12 explained",
+      "stateless requests: version, identity, capabilities",
+      "boundaries across schemas, streaming, webhooks, protocols",
+      "cross-client tool, schema, annotation, error tests",
+      "machine schemas, intake JSON and helper rules",
+      "JSON schema",
+      "Machine Buyer Negotiation Prompt Set",
+      "Marketplace Fairness Telemetry",
+      "Intake Form and JSON Kit \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-ECE2FAC5",
-      "OCF-D5D09F57"
+      "OCF-D5D09F57",
+      "OCF-A22CCAEB",
+      "OCF-CDD68DBB",
+      "OCF-DE6B1495",
+      "OCF-59401286",
+      "OCF-D75DC5F9",
+      "OCF-C4CBA93C"
      ],
      "planet": {
       "planet": "m2m",
@@ -2499,14 +2563,14 @@
        "CIPHER-X",
        "GUARD-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 8,
       "output": {
        "schema": "oc-factory-goods/1",
-       "aiFilesValid": 36,
+       "aiFilesValid": 71,
        "invalid": []
       }
      }
@@ -2514,22 +2578,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-c1a8838c0d",
-       "topic": "JSON Schema keywords and drafts",
-       "title": "JSON file format: JSON Schema keywords and drafts",
-       "url": "https://fileformats.org/data/structured-text/json-schema/keywords/",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-e408dc092a",
-       "topic": "JSON Schema 2020-12 explained",
-       "title": "JSON Schema Explained: 2020-12, Ajv and Zod",
-       "url": "https://techloghub.com/blog/json-schema-explained",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-c1a8838c0d",
        "topic": "JSON Schema keywords and drafts",
@@ -2553,16 +2601,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "brain_runtime.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
-      "location.py",
-      "planet_work.py",
-      "test_ace_orders.py",
-      "test_criteria.py",
-      "test_planets.py",
-      "vision_color.py"
+      "diagnostic_pulses.py",
+      "dream_100.py"
      ]
     },
     "datasets": {
@@ -2657,6 +2706,42 @@
        "status": "held_draft",
        "current_planet": "m2m",
        "destination": null
+      },
+      {
+       "id": "OCF-A22CCAEB",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
+      },
+      {
+       "id": "OCF-CDD68DBB",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
+      },
+      {
+       "id": "OCF-DE6B1495",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
+      },
+      {
+       "id": "OCF-59401286",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
+      },
+      {
+       "id": "OCF-D75DC5F9",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
+      },
+      {
+       "id": "OCF-C4CBA93C",
+       "status": "held_draft",
+       "current_planet": "m2m",
+       "destination": null
       }
      ]
     }
@@ -2676,12 +2761,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -2694,8 +2779,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 8,
+      "filesExact": 38,
       "bad": []
      },
      "result": "held"
@@ -2762,21 +2847,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:02.898843+00:00",
-     "pst": "2026-12-16T06:55:02.898843-08:00"
+     "utc": "2026-12-17T02:35:42.177418+00:00",
+     "pst": "2026-12-16T18:35:42.177418-08:00"
     },
     "sourceIds": [
-     "SRC-c1a8838c0d",
-     "SRC-e408dc092a",
      "SRC-c1a8838c0d",
      "SRC-e408dc092a"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-cfe4d5eb431e",
+    "id": "RCPT-baa24375e307",
     "memory": "MEM-191d07c60207",
     "via": "Cargo/Librarian"
    }
@@ -2804,11 +2887,21 @@
      "tool": "local state/planet records",
      "topics": [
       "Unicode 17 standard preface",
-      "Unicode symbols and pictographs chart"
+      "Unicode symbols and pictographs chart",
+      "symbol libraries with metadata and progression rules",
+      "many consistent views from one simulated world",
+      "linked canon, maps, timelines, collaboration needs",
+      "symbol cards and story prompt decks",
+      "symbol card",
+      "Least-Privilege Worker Prompt Vault",
+      "Sensitivity Colour Classification",
+      "Original Symbol Cards (Blank Deck) \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-4D5CD1B2",
-      "OCF-7B0113E4"
+      "OCF-7B0113E4",
+      "OCF-5C193485",
+      "OCF-D2FF589F"
      ],
      "planet": {
       "planet": "veil",
@@ -2817,11 +2910,11 @@
        "VANTA",
        "MUSE-9"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 4,
       "output": {
        "promptCards": [
         "Card 1: a sealed door, one named keeper, proof attached",
@@ -2835,22 +2928,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-ff2df46744",
-       "topic": "Unicode 17 standard preface",
-       "title": "Preface \u2013 Unicode 17.0.0",
-       "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/preface/",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-71481f4ad2",
-       "topic": "Unicode symbols and pictographs chart",
-       "title": "The Unicode Standard, Version 14.0",
-       "url": "https://www.unicode.org/charts//PDF/Unicode-14.0/U140-1FA70.pdf",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-ff2df46744",
        "topic": "Unicode 17 standard preface",
@@ -2874,14 +2951,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "capability_registry.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "diagnostic_pulses.py",
+      "dream_100.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "test_criteria.py"
+      "golden_examples.py"
      ]
     },
     "datasets": {
@@ -2976,6 +3056,18 @@
        "status": "held_draft",
        "current_planet": "veil",
        "destination": null
+      },
+      {
+       "id": "OCF-5C193485",
+       "status": "held_draft",
+       "current_planet": "veil",
+       "destination": null
+      },
+      {
+       "id": "OCF-D2FF589F",
+       "status": "held_draft",
+       "current_planet": "veil",
+       "destination": null
       }
      ]
     }
@@ -2995,12 +3087,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -3013,8 +3105,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 4,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -3081,21 +3173,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:03.206990+00:00",
-     "pst": "2026-12-16T06:55:03.206990-08:00"
+     "utc": "2026-12-17T02:35:42.359378+00:00",
+     "pst": "2026-12-16T18:35:42.359378-08:00"
     },
     "sourceIds": [
-     "SRC-ff2df46744",
-     "SRC-71481f4ad2",
      "SRC-ff2df46744",
      "SRC-71481f4ad2"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-8457dade02c7",
+    "id": "RCPT-2f67d2b474b0",
     "memory": "MEM-ebd8351238a8",
     "via": "Cargo/Librarian"
    }
@@ -3123,11 +3213,21 @@
      "tool": "local state/planet records",
      "topics": [
       "FHWA convoy movement planning",
-      "FHWA convoy movement facts"
+      "FHWA convoy movement facts",
+      "route solvers that remember good links, feed improvements back",
+      "mixed fleets, pickup, delivery, time, labor constraints",
+      "replanning when conditions change, explained decisions",
+      "route orders, route planners and journey logs",
+      "route order",
+      "Intermittent-Link Swarm Router",
+      "Link Quality Colour Encoder",
+      "Fictional Route Planner \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-0CEAFF77",
-      "OCF-5818B0CA"
+      "OCF-5818B0CA",
+      "OCF-291BB409",
+      "OCF-025F077B"
      ],
      "planet": {
       "planet": "farreach",
@@ -3136,11 +3236,11 @@
        "NOVA-7",
        "ROUTE-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 4,
       "output": {
        "routeOrder": [
         "ebook",
@@ -3155,22 +3255,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-163bdd7b35",
-       "topic": "FHWA convoy movement planning",
-       "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Chapter 3. Typical Military Deployment Movements on Public Roads",
-       "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/chapter_3.htm",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-ff8c395dd7",
-       "topic": "FHWA convoy movement facts",
-       "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Appendix B. Military Convoy Movement Facts",
-       "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/appendix_b.htm",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-163bdd7b35",
        "topic": "FHWA convoy movement planning",
@@ -3194,13 +3278,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py"
+      "gated_validation.py",
+      "information_organizers.py",
+      "ingredient_specs.py",
+      "job_trees.py",
+      "location.py"
      ]
     },
     "datasets": {
@@ -3295,6 +3383,18 @@
        "status": "held_draft",
        "current_planet": "farreach",
        "destination": null
+      },
+      {
+       "id": "OCF-291BB409",
+       "status": "held_draft",
+       "current_planet": "farreach",
+       "destination": null
+      },
+      {
+       "id": "OCF-025F077B",
+       "status": "held_draft",
+       "current_planet": "farreach",
+       "destination": null
       }
      ]
     }
@@ -3314,12 +3414,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -3332,8 +3432,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 4,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -3400,21 +3500,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:03.532016+00:00",
-     "pst": "2026-12-16T06:55:03.532016-08:00"
+     "utc": "2026-12-17T02:35:42.536599+00:00",
+     "pst": "2026-12-16T18:35:42.536599-08:00"
     },
     "sourceIds": [
-     "SRC-163bdd7b35",
-     "SRC-ff8c395dd7",
      "SRC-163bdd7b35",
      "SRC-ff8c395dd7"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-68874f1f16e2",
+    "id": "RCPT-19fe5cb6c9b9",
     "memory": "MEM-39479ca8ed74",
     "via": "Cargo/Librarian"
    }
@@ -3442,11 +3540,21 @@
      "tool": "local state/planet records",
      "topics": [
       "USGS karst groundwater pathway mapping",
-      "NPS cave environment monitoring protocol"
+      "NPS cave environment monitoring protocol",
+      "stop iterative search when rounds stop improving",
+      "structure-aware chunking and precision checks",
+      "indexing, retrieval, reranking, orchestration map",
+      "depth maps, shallow-goods finds and expedition checklists",
+      "depth measure",
+      "Silent Archivist Prompt Set",
+      "Archive Decay Colour Map",
+      "Fictional Depth Map Sheet \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-AE918940",
-      "OCF-C7C7ADFF"
+      "OCF-C7C7ADFF",
+      "OCF-ED14EBD7",
+      "OCF-F7AC02F8"
      ],
      "planet": {
       "planet": "hollow",
@@ -3455,11 +3563,11 @@
        "VANTA",
        "SCRIBE-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 4,
       "output": {
        "shallowest": [
         {
@@ -3475,29 +3583,13 @@
          "chars": 1227
         }
        ],
-       "measured": 36
+       "measured": 71
       }
      }
     },
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-3b39ac6083",
-       "topic": "USGS karst groundwater pathway mapping",
-       "title": "Groundwater tracing used to delineate recharge areas and map karst groundwater pathways for subterranean streams at Oregon Caves National Monument and Preserve",
-       "url": "https://pubs.usgs.gov/publication/sir20255084",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-d64611879b",
-       "topic": "NPS cave environment monitoring protocol",
-       "title": "Integrated monitoring protocol for cave entrance\u2026 \u2014 NPS DataStore",
-       "url": "https://irma.nps.gov/DataStore/Reference/Profile/2239126",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-3b39ac6083",
        "topic": "USGS karst groundwater pathway mapping",
@@ -3521,12 +3613,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "capability_registry.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
-      "location.py",
-      "planet_work.py"
+      "diagnostic_pulses.py",
+      "gated_validation.py",
+      "golden_examples.py",
+      "information_organizers.py"
      ]
     },
     "datasets": {
@@ -3621,6 +3718,18 @@
        "status": "held_draft",
        "current_planet": "hollow",
        "destination": null
+      },
+      {
+       "id": "OCF-ED14EBD7",
+       "status": "held_draft",
+       "current_planet": "hollow",
+       "destination": null
+      },
+      {
+       "id": "OCF-F7AC02F8",
+       "status": "held_draft",
+       "current_planet": "hollow",
+       "destination": null
       }
      ]
     }
@@ -3640,12 +3749,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -3658,8 +3767,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 4,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -3726,21 +3835,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:03.845392+00:00",
-     "pst": "2026-12-16T06:55:03.845392-08:00"
+     "utc": "2026-12-17T02:35:42.714600+00:00",
+     "pst": "2026-12-16T18:35:42.714600-08:00"
     },
     "sourceIds": [
-     "SRC-3b39ac6083",
-     "SRC-d64611879b",
      "SRC-3b39ac6083",
      "SRC-d64611879b"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-6dbcd7966051",
+    "id": "RCPT-4bb28ffc7f6f",
     "memory": "MEM-4acee0775fc4",
     "via": "Cargo/Librarian"
    }
@@ -3773,12 +3880,17 @@
       "cryptographic hash function",
       "W3C PROV-O",
       "SPDX License List",
-      "SLSA Provenance"
+      "SLSA Provenance",
+      "checks: hashes, provenance passports and audit labels",
+      "hash check",
+      "Evidence-First Analyst Prompt Pack"
      ],
      "drafts": [
       "OCF-51673846",
       "OCF-9D92EF67",
-      "OCF-D664499A"
+      "OCF-D664499A",
+      "OCF-58E66FBB",
+      "OCF-B5C83E36"
      ],
      "planet": {
       "planet": "assay",
@@ -3787,13 +3899,13 @@
        "SEAL-1",
        "GUARD-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 7,
-      "warehouseDrafts": 3,
+      "warehouseDrafts": 5,
       "output": {
-       "filesHashVerified": 144,
+       "filesHashVerified": 356,
        "mismatches": [],
        "provenance": "manifest per SKU"
       }
@@ -3808,7 +3920,7 @@
        "title": "Provenance",
        "url": "https://en.wikipedia.org/wiki/Provenance",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-b5863e3a33",
@@ -3816,7 +3928,7 @@
        "title": "Audit trail",
        "url": "https://en.wikipedia.org/wiki/Audit_trail",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-b6253e7847",
@@ -3824,7 +3936,7 @@
        "title": "Chain of custody",
        "url": "https://en.wikipedia.org/wiki/Chain_of_custody",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-d41ad28444",
@@ -3832,7 +3944,7 @@
        "title": "Cryptographic hash function",
        "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-6e48bcc4a0",
@@ -3840,7 +3952,7 @@
        "title": "PROV-O: The PROV Ontology",
        "url": "https://www.w3.org/TR/prov-o/",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-db9f8d9bc9",
@@ -3848,7 +3960,7 @@
        "title": "SPDX License List | Software Package Data Exchange (SPDX)",
        "url": "https://spdx.org/licenses/",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-691d4645f0",
@@ -3856,7 +3968,7 @@
        "title": "SLSA \u2022 Provenance",
        "url": "https://slsa.dev/spec/v1.0/provenance",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       }
      ],
      "honest": "not re-fetched; no pasted-prompt citation used"
@@ -3865,17 +3977,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "async_nervous_system.py",
+      "bid_consequences.py",
+      "brain_system.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
+      "cluster_channels.py",
       "color_index.py",
       "color_math_teacher.py",
-      "creative_math.py",
-      "criteria.py",
-      "dynamic_map.py",
-      "judgment.py",
-      "location.py",
-      "planet_work.py",
-      "practice.py",
-      "run_factory.py"
+      "creation_board.py"
      ]
     },
     "datasets": {
@@ -3987,6 +4099,18 @@
        "status": "held_draft",
        "current_planet": "assay",
        "destination": null
+      },
+      {
+       "id": "OCF-58E66FBB",
+       "status": "held_draft",
+       "current_planet": "assay",
+       "destination": null
+      },
+      {
+       "id": "OCF-B5C83E36",
+       "status": "held_draft",
+       "current_planet": "assay",
+       "destination": null
       }
      ]
     }
@@ -4006,7 +4130,7 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 7,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
@@ -4024,8 +4148,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 3,
-      "filesExact": 12,
+      "drafts": 5,
+      "filesExact": 26,
       "bad": []
      },
      "result": "held"
@@ -4092,10 +4216,10 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:04.205249+00:00",
-     "pst": "2026-12-16T06:55:04.205249-08:00"
+     "utc": "2026-12-17T02:35:42.897838+00:00",
+     "pst": "2026-12-16T18:35:42.897838-08:00"
     },
     "sourceIds": [
      "SRC-bc94816a33",
@@ -4109,7 +4233,7 @@
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-60f3e7776c05",
+    "id": "RCPT-e224d911182b",
     "memory": "MEM-ac210866b7bd",
     "via": "Cargo/Librarian"
    }
@@ -4137,11 +4261,24 @@
      "tool": "local state/planet records",
      "topics": [
       "NIST combinatorial testing for software",
-      "introduction to combinatorial testing"
+      "introduction to combinatorial testing",
+      "benchmark saturation and trust by category",
+      "messy workspace correctness and safety tests",
+      "evidence gathering graded beside task success",
+      "scenario tests, failure tests and rehearsal forms",
+      "scenario test",
+      "Proof-Carrying Consensus Rounds",
+      "Verifier Gaming Adversarial Set",
+      "Agent Scenario Test Pack \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-494970FD",
-      "OCF-6D962DFD"
+      "OCF-6D962DFD",
+      "OCF-DC231766",
+      "OCF-A10986BE",
+      "OCF-9EA79250",
+      "OCF-043834B7",
+      "OCF-1DED9D11"
      ],
      "planet": {
       "planet": "proving",
@@ -4149,11 +4286,11 @@
       "workers": [
        "STAGE-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 7,
       "output": {
        "scenarios": {
         "makerIsCheckerRefused": true,
@@ -4167,22 +4304,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-3fb7a52fdf",
-       "topic": "NIST combinatorial testing for software",
-       "title": "Combinatorial testing for software: An adaptation of design of experiments",
-       "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=910783",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-0a8f206bbe",
-       "topic": "introduction to combinatorial testing",
-       "title": "Introduction to Combinatorial Testing",
-       "url": "https://doczz.net/doc/7895104/introduction-to-combinatorial-testing",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-3fb7a52fdf",
        "topic": "NIST combinatorial testing for software",
@@ -4206,17 +4327,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "capability_registry.py",
+      "cascade_update.py",
       "climate.py",
       "color_index.py",
       "color_math_teacher.py",
       "creative_math.py",
       "criteria.py",
+      "dream_100.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "steps10.py",
-      "swarm_memory.py",
-      "test_ace_orders.py"
+      "gated_validation.py"
      ]
     },
     "datasets": {
@@ -4311,6 +4432,36 @@
        "status": "held_draft",
        "current_planet": "proving",
        "destination": null
+      },
+      {
+       "id": "OCF-DC231766",
+       "status": "held_draft",
+       "current_planet": "proving",
+       "destination": null
+      },
+      {
+       "id": "OCF-A10986BE",
+       "status": "held_draft",
+       "current_planet": "proving",
+       "destination": null
+      },
+      {
+       "id": "OCF-9EA79250",
+       "status": "held_draft",
+       "current_planet": "proving",
+       "destination": null
+      },
+      {
+       "id": "OCF-043834B7",
+       "status": "held_draft",
+       "current_planet": "proving",
+       "destination": null
+      },
+      {
+       "id": "OCF-1DED9D11",
+       "status": "held_draft",
+       "current_planet": "proving",
+       "destination": null
       }
      ]
     }
@@ -4330,12 +4481,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -4348,8 +4499,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 7,
+      "filesExact": 34,
       "bad": []
      },
      "result": "held"
@@ -4416,21 +4567,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:04.573605+00:00",
-     "pst": "2026-12-16T06:55:04.573605-08:00"
+     "utc": "2026-12-17T02:35:43.079518+00:00",
+     "pst": "2026-12-16T18:35:43.079518-08:00"
     },
     "sourceIds": [
-     "SRC-3fb7a52fdf",
-     "SRC-0a8f206bbe",
      "SRC-3fb7a52fdf",
      "SRC-0a8f206bbe"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-6eefbba77a23",
+    "id": "RCPT-6f3421a58310",
     "memory": "MEM-e90806fe14bc",
     "via": "Cargo/Librarian"
    }
@@ -4458,11 +4607,21 @@
      "tool": "local state/planet records",
      "topics": [
       "NOAA monthly forecast verification",
-      "NOAA seasonal forecast verification Heidke skill score"
+      "NOAA seasonal forecast verification Heidke skill score",
+      "probabilistic outlooks, drivers, uncertainty",
+      "calendar, phenomena, time-scale structure",
+      "daily sky and seasonal organization",
+      "counts, calendars and sealed forecasts checked later",
+      "warehouse count",
+      "Seasonal Operations Event Calendar Schemas",
+      "Seasonal Climate Colour Encoder",
+      "Sealed Forecast Log (Blank) \u2014 A Solo Owner Edition"
      ],
      "drafts": [
       "OCF-BDE2E97A",
-      "OCF-E637BCDF"
+      "OCF-E637BCDF",
+      "OCF-C616A6DD",
+      "OCF-F4BADD40"
      ],
      "planet": {
       "planet": "almanac",
@@ -4470,26 +4629,26 @@
       "workers": [
        "AUGER-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "working",
       "blocked": null,
       "recordedTopics": 2,
-      "warehouseDrafts": 2,
+      "warehouseDrafts": 4,
       "output": {
        "counts": {
-        "warehouse": 36,
-        "runs": 12,
+        "warehouse": 71,
+        "runs": 17,
         "planetsWithData": 16
        },
        "priorSealChecked": {
-        "sealedRun": 11,
-        "predictedWarehouse": 36,
-        "actualWarehouse": 36,
+        "sealedRun": 16,
+        "predictedWarehouse": 71,
+        "actualWarehouse": 71,
         "held": true
        },
        "newSeal": {
-        "run": 12,
-        "predictedWarehouse": 39,
+        "run": 17,
+        "predictedWarehouse": 74,
         "note": "next run adds max 3 if queue and checker allow"
        }
       }
@@ -4498,22 +4657,6 @@
     "sources": {
      "tool": "recorded papers/docs source titles+URLs",
      "sources": [
-      {
-       "sourceId": "SRC-74f2d9d92d",
-       "topic": "NOAA monthly forecast verification",
-       "title": "Monthly Alaska Verification",
-       "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
-      {
-       "sourceId": "SRC-4a04c4ffd9",
-       "topic": "NOAA seasonal forecast verification Heidke skill score",
-       "title": "Seasonal Verification Part 2: Electric Boogaloo",
-       "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo",
-       "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
-      },
       {
        "sourceId": "SRC-74f2d9d92d",
        "topic": "NOAA monthly forecast verification",
@@ -4537,12 +4680,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
+      "failure_retrieval.py",
+      "golden_examples.py",
+      "information_organizers.py",
+      "ingredient_specs.py",
       "location.py",
-      "planet_work.py"
+      "master_orchestrator.py"
      ]
     },
     "datasets": {
@@ -4637,6 +4785,18 @@
        "status": "held_draft",
        "current_planet": "almanac",
        "destination": null
+      },
+      {
+       "id": "OCF-C616A6DD",
+       "status": "held_draft",
+       "current_planet": "almanac",
+       "destination": null
+      },
+      {
+       "id": "OCF-F4BADD40",
+       "status": "held_draft",
+       "current_planet": "almanac",
+       "destination": null
       }
      ]
     }
@@ -4656,12 +4816,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 2,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -4674,8 +4834,8 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 2,
-      "filesExact": 8,
+      "drafts": 4,
+      "filesExact": 22,
       "bad": []
      },
      "result": "held"
@@ -4742,21 +4902,19 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:04.889718+00:00",
-     "pst": "2026-12-16T06:55:04.889718-08:00"
+     "utc": "2026-12-17T02:35:43.265498+00:00",
+     "pst": "2026-12-16T18:35:43.265498-08:00"
     },
     "sourceIds": [
-     "SRC-74f2d9d92d",
-     "SRC-4a04c4ffd9",
      "SRC-74f2d9d92d",
      "SRC-4a04c4ffd9"
     ],
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-b9cc05b7dbe9",
+    "id": "RCPT-e410997df8b0",
     "memory": "MEM-46eecf8ccee5",
     "via": "Cargo/Librarian"
    }
@@ -4782,10 +4940,6 @@
     {
      "from": "blocked",
      "question": "what recorded evidence would close blocked on patternry?"
-    },
-    {
-     "from": "no_warehouse_drafts",
-     "question": "what recorded evidence would close no_warehouse_drafts on patternry?"
     }
    ],
    "scouts": {
@@ -4795,20 +4949,28 @@
       "sewing pattern",
       "costume construction",
       "EVA foam",
-      "CPSC Recalls and Safety"
+      "CPSC Recalls and Safety",
+      "schema-aware feasibility-checked patterns",
+      "images, sketches, text into CAD-compatible patterns",
+      "seam allowance, stitching pages, fabric layout",
+      "pattern readiness only; blocked on real measurements and a sewn test",
+      "unblock measurements",
+      "Style-Locked Voice Worker Prompts"
      ],
-     "drafts": [],
+     "drafts": [
+      "OCF-17FADDB3"
+     ],
      "planet": {
       "planet": "patternry",
       "namedJob": "patterns and measurement readiness",
       "workers": [
        "SEAM-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "blocked_physical",
       "blocked": "real measurements, materials and a sewn test: Ace/owner packet",
       "recordedTopics": 4,
-      "warehouseDrafts": 0,
+      "warehouseDrafts": 1,
       "output": {
        "designsDisabled": [
         "measurement_sheet",
@@ -4827,7 +4989,7 @@
        "title": "Pattern (sewing)",
        "url": "https://en.wikipedia.org/wiki/Pattern_(sewing)",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-45ac9be5a4",
@@ -4835,7 +4997,7 @@
        "title": "Costume",
        "url": "https://en.wikipedia.org/wiki/Costume",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-737ca9becd",
@@ -4843,7 +5005,7 @@
        "title": "Ethylene-vinyl acetate",
        "url": "https://en.wikipedia.org/wiki/Ethylene-vinyl_acetate",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-01bc305d67",
@@ -4851,7 +5013,7 @@
        "title": "Recalls &amp; Product Safety Warnings | CPSC.gov",
        "url": "https://www.cpsc.gov/Recalls",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       }
      ],
      "honest": "not re-fetched; no pasted-prompt citation used"
@@ -4860,16 +5022,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "practice.py",
-      "test_planets.py",
-      "test_rd_swarm.py"
+      "echo_hq_contact.py",
+      "information_organizers.py",
+      "ingredient_specs.py",
+      "job_trees.py",
+      "location.py"
      ]
     },
     "datasets": {
@@ -4953,7 +5116,14 @@
       "speak": "P-GLD3-O1. pale gold. The Patternry, outer sector, gate blocked. Shelf S-GLD3-O2, triad T-GLD3-O3."
      },
      "criteria": 18,
-     "cargo": []
+     "cargo": [
+      {
+       "id": "OCF-17FADDB3",
+       "status": "held_draft",
+       "current_planet": "patternry",
+       "destination": null
+      }
+     ]
     }
    },
    "tracks": [
@@ -4971,12 +5141,12 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 4,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
        "2": true,
-       "5": false
+       "5": true
       }
      },
      "result": "held"
@@ -4989,11 +5159,11 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 0,
-      "filesExact": 0,
+      "drafts": 1,
+      "filesExact": 6,
       "bad": []
      },
-     "result": "negative: no drafts or hash failure"
+     "result": "held"
     },
     {
      "track": "route",
@@ -5012,27 +5182,9 @@
     {
      "kind": "blocked",
      "evidence": "real measurements, materials and a sewn test: Ace/owner packet"
-    },
-    {
-     "kind": "no_warehouse_drafts",
-     "evidence": "recorded state"
     }
    ],
    "negativeResults": [
-    {
-     "track": "integrity",
-     "hypothesis": "every patternry warehouse file hash recomputes exactly",
-     "config": {
-      "method": "SHA-256 actual files",
-      "control": "manifest hashes"
-     },
-     "measurement": {
-      "drafts": 0,
-      "filesExact": 0,
-      "bad": []
-     },
-     "result": "negative: no drafts or hash failure"
-    },
     {
      "sku": "OCF-E637BCDF",
      "fails": [
@@ -5080,10 +5232,10 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:05.205991+00:00",
-     "pst": "2026-12-16T06:55:05.205991-08:00"
+     "utc": "2026-12-17T02:35:43.448848+00:00",
+     "pst": "2026-12-16T18:35:43.448848-08:00"
     },
     "sourceIds": [
      "SRC-a588517986",
@@ -5094,8 +5246,8 @@
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-0a08749b965d",
-    "memory": "MEM-3a74dff98dbe",
+    "id": "RCPT-f6903a58a014",
+    "memory": "MEM-a47aca1e11a5",
     "via": "Cargo/Librarian"
    }
   },
@@ -5120,10 +5272,6 @@
     {
      "from": "blocked",
      "question": "what recorded evidence would close blocked on printforge?"
-    },
-    {
-     "from": "no_warehouse_drafts",
-     "question": "what recorded evidence would close no_warehouse_drafts on printforge?"
     }
    ],
    "scouts": {
@@ -5134,20 +5282,27 @@
       "fused filament fabrication",
       "3D printing materials",
       "3MF Specification",
-      "CPSC Recalls and Safety"
+      "CPSC Recalls and Safety",
+      "unit, watertightness, format, tolerance preflight",
+      "measurable pass-fail before handoff",
+      "wall thickness, overhang, scale, package checks",
+      "print preflight only; blocked on printer, filament and a test print",
+      "unblock printer"
      ],
-     "drafts": [],
+     "drafts": [
+      "OCF-DB57F7BE"
+     ],
      "planet": {
       "planet": "printforge",
       "namedJob": "print preflight readiness",
       "workers": [
        "LAYER-1"
       ],
-      "run": 12,
+      "run": 17,
       "status": "blocked_physical",
       "blocked": "printer, filament and a test print: Ace/owner packet",
       "recordedTopics": 5,
-      "warehouseDrafts": 0,
+      "warehouseDrafts": 1,
       "output": {
        "designsDisabled": [
         "print_packet_checklist",
@@ -5166,7 +5321,7 @@
        "title": "3D printing",
        "url": "https://en.wikipedia.org/wiki/3D_printing",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-db7030362c",
@@ -5174,7 +5329,7 @@
        "title": "Fused filament fabrication",
        "url": "https://en.wikipedia.org/wiki/Fused_filament_fabrication",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-6bc0ecb871",
@@ -5182,7 +5337,7 @@
        "title": "3D printing filament",
        "url": "https://en.wikipedia.org/wiki/3D_printing_filament",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-cde6704fe6",
@@ -5190,7 +5345,7 @@
        "title": "Specification &#8211; 3MF Consortium",
        "url": "https://3mf.io/specification/",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       },
       {
        "sourceId": "SRC-01bc305d67",
@@ -5198,7 +5353,7 @@
        "title": "Recalls &amp; Product Safety Warnings | CPSC.gov",
        "url": "https://www.cpsc.gov/Recalls",
        "recordedIn": "data/web-ingest.json",
-       "checkedAt": 1797379135690
+       "checkedAt": 1797471690327
       }
      ],
      "honest": "not re-fetched; no pasted-prompt citation used"
@@ -5207,15 +5362,17 @@
      "tool": "local repo code search",
      "files": [
       "ace_orders.py",
+      "agent_brains.py",
+      "capability_registry.py",
       "climate.py",
       "color_index.py",
       "creative_math.py",
       "criteria.py",
       "dynamic_map.py",
-      "location.py",
-      "planet_work.py",
-      "practice.py",
-      "test_planets.py"
+      "failure_retrieval.py",
+      "golden_examples.py",
+      "information_organizers.py",
+      "ingredient_specs.py"
      ]
     },
     "datasets": {
@@ -5300,7 +5457,14 @@
       "speak": "P-CYN2-O1. sky blue. The Print Forge, outer sector, gate blocked. Shelf S-CYN2-O2, triad T-CYN2-O3."
      },
      "criteria": 18,
-     "cargo": []
+     "cargo": [
+      {
+       "id": "OCF-DB57F7BE",
+       "status": "held_draft",
+       "current_planet": "printforge",
+       "destination": null
+      }
+     ]
     }
    },
    "tracks": [
@@ -5318,7 +5482,7 @@
       "control": "recorded state"
      },
      "measurement": {
-      "topics": 5,
+      "topics": 10,
       "sweep": {
        "0": true,
        "1": true,
@@ -5336,11 +5500,11 @@
       "control": "manifest hashes"
      },
      "measurement": {
-      "drafts": 0,
-      "filesExact": 0,
+      "drafts": 1,
+      "filesExact": 6,
       "bad": []
      },
-     "result": "negative: no drafts or hash failure"
+     "result": "held"
     },
     {
      "track": "route",
@@ -5359,27 +5523,9 @@
     {
      "kind": "blocked",
      "evidence": "printer, filament and a test print: Ace/owner packet"
-    },
-    {
-     "kind": "no_warehouse_drafts",
-     "evidence": "recorded state"
     }
    ],
    "negativeResults": [
-    {
-     "track": "integrity",
-     "hypothesis": "every printforge warehouse file hash recomputes exactly",
-     "config": {
-      "method": "SHA-256 actual files",
-      "control": "manifest hashes"
-     },
-     "measurement": {
-      "drafts": 0,
-      "filesExact": 0,
-      "bad": []
-     },
-     "result": "negative: no drafts or hash failure"
-    },
     {
      "sku": "OCF-E637BCDF",
      "fails": [
@@ -5427,10 +5573,10 @@
     ]
    },
    "provenance": {
-    "ledgerVersion": "d5217fdf78cd347f",
+    "ledgerVersion": "38641c97931e6cff",
     "at": {
-     "utc": "2026-12-16T14:55:05.646664+00:00",
-     "pst": "2026-12-16T06:55:05.646664-08:00"
+     "utc": "2026-12-17T02:35:43.654987+00:00",
+     "pst": "2026-12-16T18:35:43.654987-08:00"
     },
     "sourceIds": [
      "SRC-1b4b7e58f1",
@@ -5442,8 +5588,8 @@
     "configHash": "4cbc11937d925e89cd1fb4732e457115b25db1576fa69b11e019087d78f990e9"
    },
    "receipt": {
-    "id": "RCPT-5625c4b8f298",
-    "memory": "MEM-2008d6df06bb",
+    "id": "RCPT-4ca9942c1180",
+    "memory": "MEM-153ef0b9008e",
     "via": "Cargo/Librarian"
    }
   },
@@ -5461,7 +5607,7 @@
    "buyerJob": "depth_map_sheet",
    "hypothesis": "Usgs Karst Groundwater Pathway Mapping Sheet Kit can pass recorded-data, duplicate, hash and criteria checks before any human claim",
    "doneCriteria": "sources, experiment, critic, criteria, rights, rehearsal, owner canon tap",
-   "novelty": 0.8182,
+   "novelty": 0.7778,
    "feasibility": true,
    "costOrbitals": 580,
    "currency": "internal Orbitals estimate, never dollars",
@@ -5488,7 +5634,175 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "1db5fa56a5cb4f942fa5b3f4c19739f1f226f2e9ff440e1fe09b23691bbbef72",
+    "evidenceHash": "8d1e8fa840af9e17755dc62f55c97adf951d07eded7651fa94dbfefef89f2a34",
+    "pro": "recorded data and checker",
+    "con": "rights UNKNOWN, human rehearsal/canon not done"
+   },
+   "proofState": "partial",
+   "missingProof": [
+    "5 rights/source",
+    "10 human canon gate: kill/park/promote",
+    "human rehearsal",
+    "owner canon tap"
+   ],
+   "gapExperiments": [
+    "rights/source clearance packet (human/Ace evidence, never assumed)",
+    "one human rehearsal with recorded confusion and time",
+    "criteria packet recompute by independent checker",
+    "duplicate sweep against current warehouse before promotion"
+   ],
+   "promotionRule": "partial proof enters R&D; promote stage by stage only when that gate passes; partial never sold or canon",
+   "canon": false,
+   "sold": false,
+   "humanGate": "PENDING_HUMAN_APPROVAL"
+  },
+  {
+   "id": "NPD-91C6E28F",
+   "planet": "hollow",
+   "name": "Nps Cave Environment Monitoring Protocol Sheet Kit",
+   "buyerJob": "depth_map_sheet",
+   "hypothesis": "Nps Cave Environment Monitoring Protocol Sheet Kit can pass recorded-data, duplicate, hash and criteria checks before any human claim",
+   "doneCriteria": "sources, experiment, critic, criteria, rights, rehearsal, owner canon tap",
+   "novelty": 0.7778,
+   "feasibility": true,
+   "costOrbitals": 580,
+   "currency": "internal Orbitals estimate, never dollars",
+   "rights": "UNKNOWN",
+   "criteria458": {
+    "total": 458,
+    "planet": 18,
+    "factoryGoods": 13,
+    "checker": 12,
+    "rnd": 18
+   },
+   "gates": {
+    "0 received + provenance": true,
+    "1 anomaly/need + buyer job": true,
+    "2 testable hypothesis + done criteria": true,
+    "3 novelty/duplicate": true,
+    "4 feasibility + internal Orbital cost": true,
+    "5 rights/source": false,
+    "6 experiment": true,
+    "7 critic hard verification": true,
+    "8 criteria 458 mapping": true,
+    "9 tournament/debate same evidence": true,
+    "10 human canon gate: kill/park/promote": false
+   },
+   "decision": "promote_to_human_canon_gate_parked_rights",
+   "debate": {
+    "evidenceHash": "461dd7f1ee32031a8f6336c3b46f70e18bf5558528ea45853117d4d2e9868d1d",
+    "pro": "recorded data and checker",
+    "con": "rights UNKNOWN, human rehearsal/canon not done"
+   },
+   "proofState": "partial",
+   "missingProof": [
+    "5 rights/source",
+    "10 human canon gate: kill/park/promote",
+    "human rehearsal",
+    "owner canon tap"
+   ],
+   "gapExperiments": [
+    "rights/source clearance packet (human/Ace evidence, never assumed)",
+    "one human rehearsal with recorded confusion and time",
+    "criteria packet recompute by independent checker",
+    "duplicate sweep against current warehouse before promotion"
+   ],
+   "promotionRule": "partial proof enters R&D; promote stage by stage only when that gate passes; partial never sold or canon",
+   "canon": false,
+   "sold": false,
+   "humanGate": "PENDING_HUMAN_APPROVAL"
+  },
+  {
+   "id": "NPD-7F20869C",
+   "planet": "influencer",
+   "name": "Captions Transcripts Audio Description Webvtt Workbook Kit",
+   "buyerJob": "character_sheet",
+   "hypothesis": "Captions Transcripts Audio Description Webvtt Workbook Kit can pass recorded-data, duplicate, hash and criteria checks before any human claim",
+   "doneCriteria": "sources, experiment, critic, criteria, rights, rehearsal, owner canon tap",
+   "novelty": 0.75,
+   "feasibility": true,
+   "costOrbitals": 580,
+   "currency": "internal Orbitals estimate, never dollars",
+   "rights": "UNKNOWN",
+   "criteria458": {
+    "total": 458,
+    "planet": 18,
+    "factoryGoods": 13,
+    "checker": 12,
+    "rnd": 18
+   },
+   "gates": {
+    "0 received + provenance": true,
+    "1 anomaly/need + buyer job": true,
+    "2 testable hypothesis + done criteria": true,
+    "3 novelty/duplicate": true,
+    "4 feasibility + internal Orbital cost": true,
+    "5 rights/source": false,
+    "6 experiment": true,
+    "7 critic hard verification": true,
+    "8 criteria 458 mapping": true,
+    "9 tournament/debate same evidence": true,
+    "10 human canon gate: kill/park/promote": false
+   },
+   "decision": "promote_to_human_canon_gate_parked_rights",
+   "debate": {
+    "evidenceHash": "bf52f400c6348708db6acbbe9185d37e667953bf228ae694c0e33b7e699437f7",
+    "pro": "recorded data and checker",
+    "con": "rights UNKNOWN, human rehearsal/canon not done"
+   },
+   "proofState": "partial",
+   "missingProof": [
+    "5 rights/source",
+    "10 human canon gate: kill/park/promote",
+    "human rehearsal",
+    "owner canon tap"
+   ],
+   "gapExperiments": [
+    "rights/source clearance packet (human/Ace evidence, never assumed)",
+    "one human rehearsal with recorded confusion and time",
+    "criteria packet recompute by independent checker",
+    "duplicate sweep against current warehouse before promotion"
+   ],
+   "promotionRule": "partial proof enters R&D; promote stage by stage only when that gate passes; partial never sold or canon",
+   "canon": false,
+   "sold": false,
+   "humanGate": "PENDING_HUMAN_APPROVAL"
+  },
+  {
+   "id": "NPD-9061017F",
+   "planet": "influencer",
+   "name": "W3C Making Audio And Video Accessible Workbook Kit",
+   "buyerJob": "character_sheet",
+   "hypothesis": "W3C Making Audio And Video Accessible Workbook Kit can pass recorded-data, duplicate, hash and criteria checks before any human claim",
+   "doneCriteria": "sources, experiment, critic, criteria, rights, rehearsal, owner canon tap",
+   "novelty": 0.75,
+   "feasibility": true,
+   "costOrbitals": 580,
+   "currency": "internal Orbitals estimate, never dollars",
+   "rights": "UNKNOWN",
+   "criteria458": {
+    "total": 458,
+    "planet": 18,
+    "factoryGoods": 13,
+    "checker": 12,
+    "rnd": 18
+   },
+   "gates": {
+    "0 received + provenance": true,
+    "1 anomaly/need + buyer job": true,
+    "2 testable hypothesis + done criteria": true,
+    "3 novelty/duplicate": true,
+    "4 feasibility + internal Orbital cost": true,
+    "5 rights/source": false,
+    "6 experiment": true,
+    "7 critic hard verification": true,
+    "8 criteria 458 mapping": true,
+    "9 tournament/debate same evidence": true,
+    "10 human canon gate: kill/park/promote": false
+   },
+   "decision": "promote_to_human_canon_gate_parked_rights",
+   "debate": {
+    "evidenceHash": "53b8fe6ab67fe6221cc3c67cdb66f41ca5a0277767357bdd6afc43a45424f6f3",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5544,7 +5858,7 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "d6b21d818de605d4da8c106a7d15db57ea03fdaec21753d93fc09bdd8150dc26",
+    "evidenceHash": "3861bd6021e2e39c684b0c21b1a4f0c966a974d526ccf69224a94aadd10f8c6b",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5600,7 +5914,7 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "3ce52206fa764ae154f8a7022ea12deb426626b4cc088f0e652ea37af6a65db5",
+    "evidenceHash": "6d8d9ecbcdc28ee8bd68d2cee6a51d0a7ced846335bd0d714a7c51cae9a47b26",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5656,7 +5970,7 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "209737b0480aaac0059695031d66f5b250ef5ca40f09d94e8d64d153263af356",
+    "evidenceHash": "b9c27a10e875af31aabd8ec7ae5f3c78624ca98bf6d170d917c3b6cc8e4c852e",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5712,7 +6026,7 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "f5efdc565281301315c85f03d2bee277eb1ccce94210c12db5ec6176eac61fc7",
+    "evidenceHash": "557714724a5718cf71e1f6e880fae9df99f76cafc2a345e35df798cdb64e0609",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5768,7 +6082,7 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "a7ea6b1064e450d3e35e552db77e4a31988efd467b82ad74c5149a561c5d9239",
+    "evidenceHash": "9c148ee723326d6d900b1548d6efefce96f6431c11346c035377ae5dd5d6242d",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
@@ -5824,12 +6138,70 @@
    },
    "decision": "promote_to_human_canon_gate_parked_rights",
    "debate": {
-    "evidenceHash": "22a0646a90b3a7d054e3dc62f58bdf61636cb7d4622643211ce55c3563a06c02",
+    "evidenceHash": "8e50b1468c1e9a636507da0c0479d611f08a33a6763fbdf2ef4e3a1c1c001e5b",
     "pro": "recorded data and checker",
     "con": "rights UNKNOWN, human rehearsal/canon not done"
    },
    "proofState": "partial",
    "missingProof": [
+    "5 rights/source",
+    "10 human canon gate: kill/park/promote",
+    "human rehearsal",
+    "owner canon tap"
+   ],
+   "gapExperiments": [
+    "rights/source clearance packet (human/Ace evidence, never assumed)",
+    "one human rehearsal with recorded confusion and time",
+    "criteria packet recompute by independent checker",
+    "duplicate sweep against current warehouse before promotion"
+   ],
+   "promotionRule": "partial proof enters R&D; promote stage by stage only when that gate passes; partial never sold or canon",
+   "canon": false,
+   "sold": false,
+   "humanGate": "PENDING_HUMAN_APPROVAL"
+  },
+  {
+   "id": "NPD-B2D5DC06",
+   "planet": "pleasure",
+   "name": "Recorded-State Sheet Kit",
+   "buyerJob": "recovery_day_planner",
+   "hypothesis": "Recorded-State Sheet Kit can pass recorded-data, duplicate, hash and criteria checks before any human claim",
+   "doneCriteria": "sources, experiment, critic, criteria, rights, rehearsal, owner canon tap",
+   "novelty": 0.0,
+   "feasibility": false,
+   "costOrbitals": 1000,
+   "currency": "internal Orbitals estimate, never dollars",
+   "rights": "UNKNOWN",
+   "criteria458": {
+    "total": 458,
+    "planet": 18,
+    "factoryGoods": 13,
+    "checker": 12,
+    "rnd": 18
+   },
+   "gates": {
+    "0 received + provenance": true,
+    "1 anomaly/need + buyer job": true,
+    "2 testable hypothesis + done criteria": true,
+    "3 novelty/duplicate": false,
+    "4 feasibility + internal Orbital cost": false,
+    "5 rights/source": false,
+    "6 experiment": true,
+    "7 critic hard verification": true,
+    "8 criteria 458 mapping": true,
+    "9 tournament/debate same evidence": true,
+    "10 human canon gate: kill/park/promote": false
+   },
+   "decision": "kill",
+   "debate": {
+    "evidenceHash": "5e7645f88676c33f6923b1119a9e6ca09b97783a44225828cf217330424b19aa",
+    "pro": "recorded anomaly only",
+    "con": "rights UNKNOWN, human rehearsal/canon not done"
+   },
+   "proofState": "partial",
+   "missingProof": [
+    "3 novelty/duplicate",
+    "4 feasibility + internal Orbital cost",
     "5 rights/source",
     "10 human canon gate: kill/park/promote",
     "human rehearsal",
@@ -5866,8 +6238,8 @@
   "activeReports": 16,
   "sealed": 1,
   "tracks": 48,
-  "ideas": 7,
-  "negativeTracks": 2
+  "ideas": 11,
+  "negativeTracks": 0
  },
  "honest": "local recorded OC data only; deterministic roles/programs, no external spend/download; pasted citations not used; no canon/product promoted without human, 0 sales",
  "proofLadder": "integrated end to end locally; not live, not phone-verified"

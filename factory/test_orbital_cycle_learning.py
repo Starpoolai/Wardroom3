@@ -68,7 +68,7 @@ t("chaos",i["integrationTicks"]==1001 and i["chaosTick450"][2]["backboneStillCon
 t("locks deps",not i["writeLock"]["deadlock"] and i["dependencyCascadeAudit"]["tracksMatchDisplay"]
   and not i["dependencyCascadeAudit"]["todoInModule"])
 t("idempotent",O.build(write=False)["hash"]==d["hash"])
-t("honest",d["factory"]["sales"]==0 and d["factory"]["drafts"]==68
+t("honest",d["factory"]["sales"]==0 and d["factory"]["drafts"]==71
   and "no neural" in d["honest"] and "unchanged" in d["architecture"]["interface"])
 for n,ok in c: print(("PASS " if ok else "FAIL ")+n)
 print(f"{sum(v for _,v in c)}/{len(c)}"); sys.exit(0 if all(v for _,v in c) else 1)

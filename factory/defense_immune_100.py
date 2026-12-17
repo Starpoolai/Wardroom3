@@ -366,7 +366,7 @@ def build():
    "maintenance":"drills, rule distillation with countermeasures, Creation Board drift"},
   "integration":"mini/baby/Cargo/HQ libraries (immune tables in swarm_memory.db), nervous bus, cargo, memory shop leader tiers, gates, failure retrieval, filter, cinematic, lore, Creation Board",
   "countermeasures":S24.COUNTERMEASURES,
-  "honest":"36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0; local programs and labelled drills, no network/kernel/cloud/physical drones",
+  "honest":f"{pr['integrity']['drafts']} drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0; local programs and labelled drills, no network/kernel/cloud/physical drones",
   "proofLadder":"integrated end to end locally; not live, not phone-verified",
   "nextProof":"phone test immune drill and promoted leader in cinematic filter"}
  OUT.write_text(json.dumps(out,indent=1,sort_keys=True)+"\n"); return out

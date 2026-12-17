@@ -1199,11 +1199,78 @@ def observability_entry():
   "checker":"Echo","authority":AUTH}
 
 
+def agent_brains_entry():
+ return {"audit_id":"MA-2026-12-16-038","at":"2026-12-16T16:00:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"agent-brains-audit","scope":"Own 10M agent brains, native baby brains, bigger desk, dynamic orbital flow, cascaded","status":"PARTIAL","commit":"8d9eed7","maker":"Ace",
+  "state":"local only; not always-on or phone-verified",
+  "evidence":[ev("agent_brains.json","97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.")],
+  "changed":[c("oc","97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named")],
+  "new":[c("oc","Own 10M agent brains, native baby brains, bigger desk, dynamic orbital flow")],
+  "blockedPartial":[c("runtime","no server, phone test owed","blocked"),c("gates","rights UNKNOWN, 0 sales","blocked")],
+  "tests":{"agent-brains":"factory/test_agent_brains.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Gates stay."],"hqNotes":[{"note":"agent-brains indexed","source":"factory/agent_brains.json"}],
+  "systemNotes":[{"note":"Own 10M agent brains, native baby brains, bigger desk, dynamic orbital flow","source":"factory/agent_brains.json"}],
+  "lessons":["IF proof is local THEN never claim live or sales."],
+  "nextProof":"phone test","checker":"Echo","authority":AUTH}
+
+
+def spatial_3d_entry():
+ return {"audit_id":"MA-2026-12-16-039","at":"2026-12-16T16:00:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"spatial-3d-audit","scope":"3D universe both, solar spatial geometry formula, comets meteors treasury, cascaded","status":"PARTIAL","commit":"8d9eed7","maker":"Ace",
+  "state":"local only; not always-on or phone-verified",
+  "evidence":[ev("spatial_3d.json","HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.")],
+  "changed":[c("oc","HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named")],
+  "new":[c("oc","3D universe both, solar spatial geometry formula, comets meteors treasury")],
+  "blockedPartial":[c("runtime","no server, phone test owed","blocked"),c("gates","rights UNKNOWN, 0 sales","blocked")],
+  "tests":{"spatial-3d":"factory/test_spatial_3d.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Gates stay."],"hqNotes":[{"note":"spatial-3d indexed","source":"factory/spatial_3d.json"}],
+  "systemNotes":[{"note":"3D universe both, solar spatial geometry formula, comets meteors treasury","source":"factory/spatial_3d.json"}],
+  "lessons":["IF proof is local THEN never claim live or sales."],
+  "nextProof":"phone test","checker":"Echo","authority":AUTH}
+
+
+def money_holes_entry():
+ return {"audit_id":"MA-2026-12-16-040","at":"2026-12-16T16:00:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"money-holes-audit","scope":"Money holes fixed local, hash bound gates, cascaded","status":"PARTIAL","commit":"8d9eed7","maker":"Ace",
+  "state":"local only; not always-on or phone-verified",
+  "evidence":[ev("money_holes.json","Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.")],
+  "changed":[c("oc","Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.","recorded","command","Echo")],
+  "fixed":[c("oc","recorded gap closed locally; partials named")],
+  "new":[c("oc","Money holes fixed local, hash bound gates")],
+  "blockedPartial":[c("runtime","no server, phone test owed","blocked"),c("gates","rights UNKNOWN, 0 sales","blocked")],
+  "tests":{"money-holes":"factory/test_money_holes.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Gates stay."],"hqNotes":[{"note":"money-holes indexed","source":"factory/money_holes.json"}],
+  "systemNotes":[{"note":"Money holes fixed local, hash bound gates","source":"factory/money_holes.json"}],
+  "lessons":["IF proof is local THEN never claim live or sales."],
+  "nextProof":"phone test","checker":"Echo","authority":AUTH}
+
+
+def planet_topics_entry():
+ return {"audit_id":"MA-2026-12-16-041","at":"2026-12-16T18:04:00-08:00",
+  "timezone":"America/Los_Angeles","kind":"planet-topics-audit","scope":"Ten filed topics per active planet from recorded material only, cascaded","status":"PARTIAL","commit":"bf1f451","maker":"Ace",
+  "state":"local only; not always-on or phone-verified",
+  "evidence":[ev("planet_topics.json","Ten filed locals topics per active planet, 160 total: 51 recorded web topics kept word for word, the rest from recorded ingredient specs with ID, hash, taint, rights and agent sort receipts. Dropworld sealed none; blocked planets stay blocked; factory harvest refiles, never wipes. Local only.")],
+  "changed":[c("oc","Ten filed locals topics per active planet, 160 total: 51 recorded web topics kept word for word, the rest from recorded ingredient specs with ID, hash, taint, rights and agent sort receipts. Dropworld sealed none; blocked planets stay blocked; factory harvest refiles, never wipes. Local only.","recorded","command","Echo")],
+  "fixed":[c("locals","harvest capped shelves at 8 and rebuilt from feeder files alone; it now delegates to planet_topics and refiles 10 per planet")],
+  "new":[c("oc","Ten filed topics per active planet, 160 recorded topics")],
+  "blockedPartial":[c("runtime","no server, phone test owed","blocked"),c("gates","rights UNKNOWN, Market Patternry Print Forge blocked, 0 sales","blocked")],
+  "tests":{"planet-topics":"factory/test_planet_topics.py"},
+  "factoryState":{"run":16,"drafts":68,"scoreCapped":79,"rights":"UNKNOWN","humanRehearsal":"not done","buyerReady":0,"sales":0,"dollars":0,"live":False,"phoneVerified":False},
+  "aceNotes":["Gates stay. Pointers are ingredients, not verified knowledge."],"hqNotes":[{"note":"planet-topics indexed","source":"factory/planet_topics.json"}],
+  "systemNotes":[{"note":"Ten filed topics per active planet","source":"factory/planet_topics.json"}],
+  "lessons":["IF a shelf is filed in state only THEN the next factory run wipes it; wire the filing into harvest."],
+  "nextProof":"phone test","checker":"Echo","authority":AUTH}
+
 def build(path=None,write=True):
  sec=SEC.build(path,write=write); q=QG.build(path,write=write)
  o=OT.build(path,write=write); r=RT.build(path,write=write)
  t=Trail(path)
- r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0"); r20=t.append(universe_bible_book_entry(),current="62f2534"); r21=t.append(product_drills_10_entry(),current="a49f3d3") if (FAC/"product_drills_10.py").exists() else None; r22=t.append(product_remix_entry(),current="a49f3d3") if (FAC/"product_remix.py").exists() else None; r23=t.append(production_manifest_entry(),current="9eed578") if (FAC/"production_manifest.py").exists() else None; r24=t.append(ingredient_specs_entry(),current="566e703") if (FAC/"ingredient_specs.py").exists() else None; r25=t.append(gated_validation_entry(),current="ef82046") if (FAC/"gated_validation.py").exists() else None; r26=t.append(job_trees_entry(),current="b3566a7") if (FAC/"job_trees.py").exists() else None; r27=t.append(orbital_cycle_entry(),current="d525a14") if (FAC/"job_trees.json").exists() else None; r28=t.append(spatial_routing_entry(),current="d525a14") if (FAC/"spatial_routing.py").exists() else None; r29=t.append(cascade_entry(),current="df25b12") if (FAC/"cascade_update.py").exists() else None; r30=t.append(print_forge_entry(),current="1f01ed0") if (FAC/"print_forge_preflight.py").exists() else None; r31=t.append(orbital_cycle_learning_entry(),current="aa176c0") if (FAC/"orbital_cycle_learning.py").exists() else None; r32=t.append(echo_hq_contact_entry(),current="d4213ff") if (FAC/"echo_hq_contact.py").exists() else None; r33=t.append(super_seed_operator_entry(),current="887784b") if (FAC/"super_seed_operator.py").exists() else None; r34=t.append(agent_promotion_entry(),current="a37ef3f") if (FAC/"agent_promotion.py").exists() else None; r35=t.append(native_worker_upgrade_entry(),current="2ec1ba5") if (FAC/"native_worker_upgrade.py").exists() else None; r36=t.append(system_integration_entry(),current="e3f2bd9") if (FAC/"system_integration.py").exists() else None; r37=t.append(observability_entry(),current="be9d1b1") if (FAC/"observability.py").exists() else None
+ r1=t.append(baseline(),current="df226ea"); r2=t.append(security_entry(sec),current="df226ea"); r3=t.append(quality_entry(q),current="df226ea"); r4=t.append(teacher_entry(o),current="df226ea"); r5=t.append(resilience_entry(r),current="df226ea"); r6=t.append(capacity_entry(r),current="df226ea"); r7=t.append(registry_entry(),current="ec4b2d0") if (FAC/"capability_registry.json").exists() else None; r8=t.append(dream100_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r9=t.append(escalation_entry(),current="c90cef6") if (FAC/"dream_100.py").exists() else None; r10=t.append(harvest_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r11=t.append(harvest100_entry(),current="c967393") if (FAC/"harvest_method.py").exists() else None; r12=t.append(direction_entry(),current="19f4a94") if (FAC/"harvest_method.py").exists() else None; r13=t.append(cluster_entry(),current="96b8282") if (FAC/"cluster_channels.py").exists() else None; r14=t.append(diagnostic_entry(),current="b255511") if (FAC/"diagnostic_pulses.py").exists() else None; r15=t.append(organizers_entry(),current="2ca3761") if (FAC/"information_organizers.py").exists() else None; r16=t.append(window_close_entry(),current="a3423c0") if (FAC.parent/"window-close.js").exists() else None; r17=t.append(exact_words_entry(),current="0c4c9df"); r18=t.append(locals_entry(),current="3aacfd0"); r19=t.append(universe_bible_entry(),current="228b7b0"); r20=t.append(universe_bible_book_entry(),current="62f2534"); r21=t.append(product_drills_10_entry(),current="a49f3d3") if (FAC/"product_drills_10.py").exists() else None; r22=t.append(product_remix_entry(),current="a49f3d3") if (FAC/"product_remix.py").exists() else None; r23=t.append(production_manifest_entry(),current="9eed578") if (FAC/"production_manifest.py").exists() else None; r24=t.append(ingredient_specs_entry(),current="566e703") if (FAC/"ingredient_specs.py").exists() else None; r25=t.append(gated_validation_entry(),current="ef82046") if (FAC/"gated_validation.py").exists() else None; r26=t.append(job_trees_entry(),current="b3566a7") if (FAC/"job_trees.py").exists() else None; r27=t.append(orbital_cycle_entry(),current="d525a14") if (FAC/"job_trees.json").exists() else None; r28=t.append(spatial_routing_entry(),current="d525a14") if (FAC/"spatial_routing.py").exists() else None; r29=t.append(cascade_entry(),current="df25b12") if (FAC/"cascade_update.py").exists() else None; r30=t.append(print_forge_entry(),current="1f01ed0") if (FAC/"print_forge_preflight.py").exists() else None; r31=t.append(orbital_cycle_learning_entry(),current="aa176c0") if (FAC/"orbital_cycle_learning.py").exists() else None; r32=t.append(echo_hq_contact_entry(),current="d4213ff") if (FAC/"echo_hq_contact.py").exists() else None; r33=t.append(super_seed_operator_entry(),current="887784b") if (FAC/"super_seed_operator.py").exists() else None; r34=t.append(agent_promotion_entry(),current="a37ef3f") if (FAC/"agent_promotion.py").exists() else None; r35=t.append(native_worker_upgrade_entry(),current="2ec1ba5") if (FAC/"native_worker_upgrade.py").exists() else None; r36=t.append(system_integration_entry(),current="e3f2bd9") if (FAC/"system_integration.py").exists() else None; r37=t.append(observability_entry(),current="be9d1b1") if (FAC/"observability.py").exists() else None; r38=t.append(agent_brains_entry(),current="8d9eed7") if (FAC/"agent_brains.json").exists() else None; r39=t.append(spatial_3d_entry(),current="8d9eed7") if (FAC/"spatial_3d.json").exists() else None; r40=t.append(money_holes_entry(),current="8d9eed7") if (FAC/"money_holes.json").exists() else None; r41=t.append(planet_topics_entry(),current="bf1f451") if (FAC/"planet_topics.json").exists() else None
  entries=t.entries(); chain=t.verify_chain()
  index={}
  for r in t.db.execute("SELECT kind,value,audit_id FROM master_audit_index ORDER BY kind,value"):
@@ -1217,7 +1284,7 @@ def build(path=None,write=True):
   "and the lessons filed where the system can learn from them. No private data inside.")
  out={"schema":"oc-master-audit-v1","at":"2026-12-16 08:57 PST","research":RESEARCH,
   "settings":SETTINGS,"schemas":SCHEMAS,"trail":entries,"index":index,
-  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29,r30,r31,r32,r33,r34,r35,r36,r37],"chain":chain,
+  "appendResults":[r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29,r30,r31,r32,r33,r34,r35,r36,r37,r38,r39,r40,r41],"chain":chain,
   "verification":{e["audit_id"]:{**validate({k:v for k,v in e.items()
       if k not in ("seq","prevHash","entryHash")},current=head()),
       "auditedCommit":e["commit"],"currentHead":head()} for e in entries},

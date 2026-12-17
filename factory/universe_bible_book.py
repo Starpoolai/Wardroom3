@@ -259,6 +259,12 @@ def build(write=True):
          "Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.", "system_integration.json"),
         ("system:observability", "`canon:observability` Every order can be traced as a family tree of recorded pieces. Only HQ has the system-wide heartbeat. Echo inspects records and advises, never commands. Loops resolve to judgment; cargo is preserved.",
          "Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-ready/sales.", "observability.json"),
+        ("system:agent-brains", "`canon:agent-brains` 97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.",
+         "Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.", "agent_brains.json"),
+        ("system:spatial-3d", "`canon:spatial-3d` HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.",
+         "Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.", "spatial_3d.json"),
+        ("system:money-holes", "`canon:money-holes` Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.",
+         "Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.", "money_holes.json"),
     ]
     for cid, body, limit, f in systems:
         A(f"### `{cid}`\n\n{body}\n\nLimit: {limit}\n")

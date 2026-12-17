@@ -4,8 +4,8 @@ sys.path.insert(0,str(Path(__file__).parent))
 import capability_registry as R, swarm_24_more as S24
 d=R.build(); c=[]; p=d["proof"]; u=p["upgrades"]
 def t(n,x): c.append((n,bool(x)))
-t("counts",d["counts"]["entries"]==1251 and d["counts"]["GOT_LOCAL"]==597
-  and d["counts"]["PARTIAL"]==607 and d["counts"]["BLOCKED"]==47)
+t("counts",d["counts"]["entries"]==1255 and d["counts"]["GOT_LOCAL"]==597
+  and d["counts"]["PARTIAL"]==611 and d["counts"]["BLOCKED"]==47)
 t("schemas",all(e["id"] and e["version"] and len(e["hash"])==64 and e["inputs"]
   and e["outputs"] and e["checker"] for e in d["entries"]))
 t("unknown cost",all(e["cost"]=="UNKNOWN" and e["latency"]=="UNKNOWN" for e in d["entries"]))
@@ -35,7 +35,7 @@ t("governor",u["governor"]["hqGrant"]["grant"]==64 and u["governor"]["noGap"]["g
 t("overhead",u["overhead"]["beforePercent"]==72.7 and u["overhead"]["afterPercent"]<72.7
   and u["overhead"]["tokens"]=="UNKNOWN")
 t("creation","capabilityRegistry" in json.loads((R.FAC/"creation_board.json").read_text())["current"]["sources"])
-t("audit",json.loads((R.FAC/"master_audit.json").read_text())["trail"][-1]["audit_id"]=="MA-2026-12-16-037")
+t("audit",json.loads((R.FAC/"master_audit.json").read_text())["trail"][-1]["audit_id"]=="MA-2026-12-16-041")
 x=S24.More(); f=S24.UniversalFilter(x,json.loads((R.FAC/"swarm_24_more.json").read_text()))
 t("filter",f.query("system=capability-registry")["count"]==13)
 hist=json.loads((R.FAC/"swarm_24_more.json").read_text())["history"]["entries"]

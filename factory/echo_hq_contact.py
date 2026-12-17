@@ -128,7 +128,7 @@ def a_locals(r):
  return (f"Locals filed {f['localsTopics']} recorded topics across {len(loc)} planets. Material: "
   f"{m['keptReferences']} kept web references, titles and URLs only, untrusted; {m['organizers']} "
   f"Organizers; {m['canonFacts']} canon facts; {m['trainingDrills']} training drills. Thin planets: "
-  f"{', '.join(m['thinPlanets'])}. Pointers are ingredients, not verified knowledge.",
+  f"{', '.join(p for p,v in sorted(loc.items()) if v.get('filed',0)<10) or 'none, every active planet has ten filed topics'}. Pointers are ingredients, not verified knowledge.",
   f,["factory/state.json","factory/material_supply.json"])
 def a_gated(r):
  g=r.j("gated_validation.json"); c=g["proof"]["counts"]

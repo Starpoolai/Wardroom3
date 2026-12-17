@@ -42,7 +42,11 @@ ADDITIONS=[
  ("agent-promotion","oc.agent_promotion","Agent promotion: 99 named identities keep lore, history and identity; one larger shared local Qwen3-4B model in rotation, Dreamer facet each, doubled mini and planet memory caps enforced, typed tools into the systems they were supposed to use anyway, harnesses with Ace out of the loop. Local process only; Dropworld sealed; gates stay.","factory/agent_promotion.json"),
  ("native_worker_upgrade","oc.native_worker_upgrade","Native triads keep deterministic job-tree minds; exact-ID material reaching, summary cards, Planner model turn only when earned, Organizer ambiguity only, librarian recall, crews hands not heads, Hearts cycle readiness, regular drones no brain. Unseen-job proof fewer moves and laps, VERA checked, lesson reused. Local only.","factory/native_worker_upgrade.json"),
  ("system_integration","oc.system_integration","Capability broadcast ACK rollback, recorded chat feed worries, common interest good news, assigned puzzle joint work with identification, fireman capability knowledge, friendship meter filing, HQ halt rotating judge dispute records, doom auditor Iceman drones proving, bad behavior slower for a period, Universe Bible new chapter not finished. Local only, not phone-verified.","factory/system_integration.json"),
- ("observability","oc.observability","Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.","factory/observability.json")]
+ ("observability","oc.observability","Strict trace and parent span events, family tree, tick-bounded vitals, diagnostic rules, dead-man drill, Echo read-only inspector, local SQLite JSON only, loop to rotating judge not killed. Local only, static Pages limits.","factory/observability.json"),
+ ("agent-brains","oc.agent_brains","97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.","factory/agent_brains.json"),
+ ("spatial-3d","oc.spatial_3d","HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.","factory/spatial_3d.json"),
+ ("money-holes","oc.money_holes","Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.","factory/money_holes.json"),
+ ("planet-topics","oc.planet_topics","Ten filed locals topics per active planet, 160 total: 51 recorded web topics kept word for word, the rest from recorded ingredient specs with ID, hash, taint, rights and agent sort receipts. Dropworld sealed none; blocked planets stay blocked; factory harvest refiles, never wipes. Local only.","factory/planet_topics.json")]
 HELD=[
  {"id":"held:ui-card","what":"A new visible job-tree card, button or live display bridge in the human interface",
   "why":"Interface stays the same; data now reaches the existing universal filter and feed records, but a new screen element is the owner's call and needs his phone test",
@@ -105,7 +109,7 @@ def build(write=True):
   "heldContradictions":HELD,
   "countsBefore":before,
   "countsAfter":{**before,"registryEntries":len({e["id"] for e in reg.get("entries",[])}|{"oc.ingredient_specs","oc.gated_validation","oc.spatial_routing","oc.cascade_update","oc.print_forge_preflight","oc.orbital_cycle_learning","oc.echo_hq_contact","oc.super_seed_operator","oc.agent_promotion","oc.native_worker_upgrade","oc.system_integration","oc.observability"}),
-   "auditEntries":37,"auditEntry":"MA-2026-12-16-037",
+   "auditEntries":41,"auditEntry":"MA-2026-12-16-041",
    "cascadeFilterRows":len(rows),"cascadeHistory":len(hist),"feedEntries":len(feed),
    "capabilitiesRemoved":0,"truthDeleted":0},
   "factory":{"run":st.get("runs"),"drafts":len(st.get("warehouse",[])),"scoreCapped":79,

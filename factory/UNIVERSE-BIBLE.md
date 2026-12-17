@@ -2,7 +2,7 @@
 
 Orbital Command, recorded canon. Generated Dec 16, 2026 from the factory record by `factory/universe_bible_book.py`. Do not hand-edit: fix the record or the generator, then rebuild. If a detail is not recorded, this book says [OPEN_SLOT] or UNKNOWN instead of guessing.
 
-Honest state at generation: factory run 16, 68 drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 shipped, 0 sales, $0. Motion is never production proof.
+Honest state at generation: factory run 17, 71 drafts capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 shipped, 0 sales, $0. Motion is never production proof.
 
 **This Universe Bible is not finished yet.** It is a living record; more chapters are coming, open slots and UNKNOWNs remain, generated from recorded truth and updated as Orbital Command proves more.
 
@@ -169,204 +169,204 @@ BAD BEHAVIOR: breaking recorded truth; disobeying Command halt; cheating gates; 
 
 ## Chapter 4. The seventeen planets
 
-17 planets on record, 16 active and Dropworld sealed. Locals have 51 topics filed across 16 planets. Planet sheets record 160 cheat sheets and 160 schematics.
+17 planets on record, 16 active and Dropworld sealed. Locals have 160 topics filed across 16 planets. Planet sheets record 160 cheat sheets and 160 schematics.
 
 ### `planet:command` Command HQ
 
 - Named job: plan the queue, name blockers and next assignments
-- Status run 16: working
+- Status run 17: working
 - Workers: ATLAS, QUILL
 - Color: #11cadf
 - Organizers: TESSA Intake, NOOR Rollup
 - Librarian: Command HQ Librarian (deterministic role)
-- Locals filed: 6 (incident management; escalation; service-level agreement; decision table; NIST AI Risk Management Framework; OWASP Top 10 for LLM Applications)
+- Locals filed: 10 (incident management; escalation; service-level agreement; decision table; NIST AI Risk Management Framework; OWASP Top 10 for LLM Applications; queues, assignments, handoff cards and decision logs; queue triage; Foreman's Writ: Bounded Mandate Prompt Pack; Color-Math Priority Algebra)
 - Warehouse drafts recorded: 6
 - Native triad: `command-monitor` Native Monitor, `command-planner` Native Planner, `command-executor` Native Executor
 
 ### `planet:social` Social Media Hub
 
 - Named job: draft social content, never post it
-- Status run 16: working
+- Status run 17: working
 - Workers: AEO-1, VANTA
 - Color: #df11b1
 - Organizers: LUMA Queue, PIA Bundle
 - Librarian: Social Media Hub Librarian (deterministic role)
-- Locals filed: 7 (structured data; schema.org; local business; web accessibility; Schema.org LocalBusiness; Google LocalBusiness structured data; llms.txt proposal)
+- Locals filed: 10 (structured data; schema.org; local business; web accessibility; Schema.org LocalBusiness; Google LocalBusiness structured data; llms.txt proposal; social drafts, AEO skeletons and content calendars, never posts; hook draft; Consent-Aware Engagement Event Schemas)
 - Warehouse drafts recorded: 6
 - Native triad: `social-monitor` Native Monitor, `social-planner` Native Planner, `social-executor` Native Executor
 
 ### `planet:ebook` E-Book Nexus
 
 - Named job: draft book/guide material
-- Status run 16: working
+- Status run 17: working
 - Workers: QUILL, SCRIBE-1
 - Color: #0d46af
 - Organizers: ODETTE Margin, FEN Chapters
 - Librarian: E-Book Nexus Librarian (deterministic role)
-- Locals filed: 2 (EPUB Accessibility 1.1; EPUB Accessibility EU Accessibility Act Mapping)
+- Locals filed: 10 (EPUB Accessibility 1.1; EPUB Accessibility EU Accessibility Act Mapping; niche brainstorming and validation questions; accessibility checklist: structure, alt text, manual review; current preview and platform changes before packaging; guides, workbooks and manuscript checklists; guide outline; Publishing Pipeline Self-Heal; Synthetic Reader Feedback Panels; Short Guide Workbook (Blank) — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `ebook-monitor` Native Monitor, `ebook-planner` Native Planner, `ebook-executor` Native Executor
 
 ### `planet:rnd` R&D Laboratory
 
 - Named job: run experiments and develop new products
-- Status run 16: working
+- Status run 17: working
 - Workers: ORACLE-X, Nia Compass, Granite Seat
 - Color: #98660b
 - Organizers: SABLE Sieve, BRIO Bundle
 - Librarian: R&D Laboratory Librarian (deterministic role)
-- Locals filed: 2 (NIST process modeling and design of experiments; NIST statistical education)
+- Locals filed: 10 (NIST process modeling and design of experiments; NIST statistical education; experiment roles that propose, critique, redirect, record; experiment history separate from curated reusable lessons; bounded autoresearch, independent verification status; experiments, candidates and partial-proof packets; hypothesis; Red-Team Before Build Prompt Trio; Experiment Phase Colour Encoder; Experiment Log — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `rnd-monitor` Native Monitor, `rnd-planner` Native Planner, `rnd-executor` Native Executor
 
 ### `planet:pleasure` Pleasure Planet
 
 - Named job: recovery and rest: audit worker load
-- Status run 16: working
+- Status run 17: working
 - Workers: AURA, BEAT-1
 - Color: #830b98
 - Organizers: WREN Rest, SOLA Load
 - Librarian: Pleasure Planet Librarian (deterministic role)
-- Locals filed: 2 (NIOSH sleep and work; NIOSH safe work practices long hours)
+- Locals filed: 10 (NIOSH sleep and work; NIOSH safe work practices long hours; prior-day load in scheduling; no medical claim; off-duty boundaries and handoffs; no medical claim; concurrent-task caps and rotation; no medical claim; recovery plans and worker-load audits; load audit; Accessibility Escalation Companion; Voice-First Telemetry Briefing Filters; Recovery Day Planner — A Solo Owner Edition)
 - Warehouse drafts recorded: 2
 - Native triad: `pleasure-monitor` Native Monitor, `pleasure-planner` Native Planner, `pleasure-executor` Native Executor
 
 ### `planet:influencer` AI Influencer World
 
 - Named job: draft short-video shot lists, never post
-- Status run 16: working
+- Status run 17: working
 - Workers: MUSE-9, WEAVE-1
 - Color: #6a0daf
 - Organizers: KIKO Frames, VEDA Sheets
 - Librarian: AI Influencer World Librarian (deterministic role)
-- Locals filed: 2 (W3C making audio and video accessible; captions transcripts audio description WebVTT)
+- Locals filed: 10 (W3C making audio and video accessible; captions transcripts audio description WebVTT; reference limits, saved characters, clip length sheet; reference sheet, frame chaining, drift rejection; versioned character assets, anchor frames, drift checks; short-video shot lists and consistency sheets, never posts; hook shot; Creator Catchphrase Boundary Book; Creator Comment Mood and Safety Monitor; Short-Video Shot List — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `influencer-monitor` Native Monitor, `influencer-planner` Native Planner, `influencer-executor` Native Executor
 
 ### `planet:market` Consumer Market
 
 - Named job: evidence and listing readiness, no invented numbers
-- Status run 16: working_internal_audit; blocked: external market evidence: Ace brings current sourced research
+- Status run 17: working_internal_audit; blocked: external market evidence: Ace brings current sourced research
 - Workers: LEDGER, PACK-1
 - Color: #08683c
 - Organizers: ROWAN Routes, MABEL Evidence
 - Librarian: Consumer Market Librarian (deterministic role)
-- Locals filed: 2 (SBA market research and competitive analysis; SBA market information)
+- Locals filed: 10 (SBA market research and competitive analysis; SBA market information; public data, competitor review, interviews, demand tests; cheapest-first evidence sequence; demand, competitor, customer-voice outputs; evidence dossiers and listing-readiness audits, no invented numbers; unblock evidence; Price Signal Pub-Sub Schemas; Portfolio Heat Colour System; Local Evidence Dossier (Blank Rows) — A Solo Owner Edition)
 - Warehouse drafts recorded: 5
 - Native triad: `market-monitor` Native Monitor, `market-planner` Native Planner, `market-executor` Native Executor
 
 ### `planet:m2m` M2M Exchange
 
 - Named job: machine schemas: validate every AI-lane file
-- Status run 16: working
+- Status run 17: working
 - Workers: CIPHER-X, GUARD-1
 - Color: #df3311
 - Organizers: NIXO Schema, TARA Topics
 - Librarian: M2M Exchange Librarian (deterministic role)
-- Locals filed: 2 (JSON Schema keywords and drafts; JSON Schema 2020-12 explained)
-- Warehouse drafts recorded: 6
+- Locals filed: 10 (JSON Schema keywords and drafts; JSON Schema 2020-12 explained; stateless requests: version, identity, capabilities; boundaries across schemas, streaming, webhooks, protocols; cross-client tool, schema, annotation, error tests; machine schemas, intake JSON and helper rules; JSON schema; Machine Buyer Negotiation Prompt Set; Marketplace Fairness Telemetry; Intake Form and JSON Kit — A Solo Owner Edition)
+- Warehouse drafts recorded: 8
 - Native triad: `m2m-monitor` Native Monitor, `m2m-planner` Native Planner, `m2m-executor` Native Executor
 
 ### `planet:veil` The Veil
 
 - Named job: symbols and story prompts
-- Status run 16: working
+- Status run 17: working
 - Workers: VANTA, MUSE-9
 - Color: #250b98
 - Organizers: ORLA Symbols, JUNO Decks
 - Librarian: The Veil Librarian (deterministic role)
-- Locals filed: 2 (Unicode 17 standard preface; Unicode symbols and pictographs chart)
+- Locals filed: 10 (Unicode 17 standard preface; Unicode symbols and pictographs chart; symbol libraries with metadata and progression rules; many consistent views from one simulated world; linked canon, maps, timelines, collaboration needs; symbol cards and story prompt decks; symbol card; Least-Privilege Worker Prompt Vault; Sensitivity Colour Classification; Original Symbol Cards (Blank Deck) — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `veil-monitor` Native Monitor, `veil-planner` Native Planner, `veil-executor` Native Executor
 
 ### `planet:farreach` Far Reach
 
 - Named job: routes: order the work that must travel
-- Status run 16: working
+- Status run 17: working
 - Workers: NOVA-7, ROUTE-1
 - Color: #0b9887
 - Organizers: CATO Routes, ISLA Cargo
 - Librarian: Far Reach Librarian (deterministic role)
-- Locals filed: 2 (FHWA convoy movement planning; FHWA convoy movement facts)
+- Locals filed: 10 (FHWA convoy movement planning; FHWA convoy movement facts; route solvers that remember good links, feed improvements back; mixed fleets, pickup, delivery, time, labor constraints; replanning when conditions change, explained decisions; route orders, route planners and journey logs; route order; Intermittent-Link Swarm Router; Link Quality Colour Encoder; Fictional Route Planner — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `farreach-monitor` Native Monitor, `farreach-planner` Native Planner, `farreach-executor` Native Executor
 
 ### `planet:hollow` The Hollow
 
 - Named job: depth: find the shallowest goods
-- Status run 16: working
+- Status run 17: working
 - Workers: VANTA, SCRIBE-1
 - Color: #980b33
 - Organizers: MOSS Depth, RUE Finds
 - Librarian: The Hollow Librarian (deterministic role)
-- Locals filed: 2 (USGS karst groundwater pathway mapping; NPS cave environment monitoring protocol)
+- Locals filed: 10 (USGS karst groundwater pathway mapping; NPS cave environment monitoring protocol; stop iterative search when rounds stop improving; structure-aware chunking and precision checks; indexing, retrieval, reranking, orchestration map; depth maps, shallow-goods finds and expedition checklists; depth measure; Silent Archivist Prompt Set; Archive Decay Colour Map; Fictional Depth Map Sheet — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `hollow-monitor` Native Monitor, `hollow-planner` Native Planner, `hollow-executor` Native Executor
 
 ### `planet:assay` The Assay
 
 - Named job: test and prove: hashes and provenance
-- Status run 16: working
+- Status run 17: working
 - Workers: SEAL-1, GUARD-1
 - Color: #f3dd62
 - Organizers: PETRA Hash, GIDEON Proof
 - Librarian: The Assay Librarian (deterministic role)
-- Locals filed: 7 (provenance; audit trail; chain of custody; cryptographic hash function; W3C PROV-O; SPDX License List; SLSA Provenance)
+- Locals filed: 10 (provenance; audit trail; chain of custody; cryptographic hash function; W3C PROV-O; SPDX License List; SLSA Provenance; checks: hashes, provenance passports and audit labels; hash check; Evidence-First Analyst Prompt Pack)
 - Warehouse drafts recorded: 5
 - Native triad: `assay-monitor` Native Monitor, `assay-planner` Native Planner, `assay-executor` Native Executor
 
 ### `planet:proving` The Proving Ground
 
 - Named job: proving ground: scenario and failure tests
-- Status run 16: working
+- Status run 17: working
 - Workers: STAGE-1
 - Color: #df712a
 - Organizers: BRAMME Drills, LOTTA Fails
 - Librarian: The Proving Ground Librarian (deterministic role)
-- Locals filed: 2 (NIST combinatorial testing for software; introduction to combinatorial testing)
-- Warehouse drafts recorded: 6
+- Locals filed: 10 (NIST combinatorial testing for software; introduction to combinatorial testing; benchmark saturation and trust by category; messy workspace correctness and safety tests; evidence gathering graded beside task success; scenario tests, failure tests and rehearsal forms; scenario test; Proof-Carrying Consensus Rounds; Verifier Gaming Adversarial Set; Agent Scenario Test Pack — A Solo Owner Edition)
+- Warehouse drafts recorded: 7
 - Native triad: `proving-monitor` Native Monitor, `proving-planner` Native Planner, `proving-executor` Native Executor
 
 ### `planet:almanac` The Almanac
 
 - Named job: counts and sealed forecasts, checked later
-- Status run 16: working
+- Status run 17: working
 - Workers: AUGER-1
 - Color: #4b8e15
 - Organizers: SILAS Counts, ANAIS Seals
 - Librarian: The Almanac Librarian (deterministic role)
-- Locals filed: 2 (NOAA monthly forecast verification; NOAA seasonal forecast verification Heidke skill score)
+- Locals filed: 10 (NOAA monthly forecast verification; NOAA seasonal forecast verification Heidke skill score; probabilistic outlooks, drivers, uncertainty; calendar, phenomena, time-scale structure; daily sky and seasonal organization; counts, calendars and sealed forecasts checked later; warehouse count; Seasonal Operations Event Calendar Schemas; Seasonal Climate Colour Encoder; Sealed Forecast Log (Blank) — A Solo Owner Edition)
 - Warehouse drafts recorded: 4
 - Native triad: `almanac-monitor` Native Monitor, `almanac-planner` Native Planner, `almanac-executor` Native Executor
 
 ### `planet:patternry` The Patternry
 
 - Named job: patterns and measurement readiness
-- Status run 16: blocked_physical; blocked: real measurements, materials and a sewn test: Ace/owner packet
+- Status run 17: blocked_physical; blocked: real measurements, materials and a sewn test: Ace/owner packet
 - Workers: SEAM-1
 - Color: #62490f
 - Organizers: MIRTA Seams, OTTO Measures
 - Librarian: The Patternry Librarian (deterministic role)
-- Locals filed: 4 (sewing pattern; costume construction; EVA foam; CPSC Recalls and Safety)
+- Locals filed: 10 (sewing pattern; costume construction; EVA foam; CPSC Recalls and Safety; schema-aware feasibility-checked patterns; images, sketches, text into CAD-compatible patterns; seam allowance, stitching pages, fabric layout; pattern readiness only; blocked on real measurements and a sewn test; unblock measurements; Style-Locked Voice Worker Prompts)
 - Warehouse drafts recorded: 1
 - Native triad: `patternry-monitor` Native Monitor, `patternry-planner` Native Planner, `patternry-executor` Native Executor
 
 ### `planet:printforge` The Print Forge
 
 - Named job: print preflight readiness
-- Status run 16: blocked_physical; blocked: printer, filament and a test print: Ace/owner packet
+- Status run 17: blocked_physical; blocked: printer, filament and a test print: Ace/owner packet
 - Workers: LAYER-1
 - Color: #0f4662
 - Organizers: HILDE Layers, CAS Preflight
 - Librarian: The Print Forge Librarian (deterministic role)
-- Locals filed: 5 (3D printing; fused filament fabrication; 3D printing materials; 3MF Specification; CPSC Recalls and Safety)
+- Locals filed: 10 (3D printing; fused filament fabrication; 3D printing materials; 3MF Specification; CPSC Recalls and Safety; unit, watertightness, format, tolerance preflight; measurable pass-fail before handoff; wall thickness, overhang, scale, package checks; print preflight only; blocked on printer, filament and a test print; unblock printer)
 - Warehouse drafts recorded: 1
 - Native triad: `printforge-monitor` Native Monitor, `printforge-planner` Native Planner, `printforge-executor` Native Executor
 
 ### `planet:dropworld` Dropworld
 
 - Named job: sealed custody index
-- Status run 16: working
+- Status run 17: working
 - Workers: SIFT
 - Color: [OPEN_SLOT] sealed
 - Organizers: none, sealed
@@ -532,7 +532,7 @@ Limit: Schema failure is a separate boundary: bounce once with the exact error, 
 
 ### `system:registry`
 
-Capability registry: 1251 entries, 597 GOT_LOCAL, 607 PARTIAL, 47 BLOCKED. Versioned schemas, owner, inputs, outputs, permissions, checker, rollback.
+Capability registry: 1255 entries, 597 GOT_LOCAL, 611 PARTIAL, 47 BLOCKED. Versioned schemas, owner, inputs, outputs, permissions, checker, rollback.
 
 Limit: Redis, etcd, Kafka, NATS and vector databases are partial seams only. Lexical-concept search, not neural embeddings.
 
@@ -541,7 +541,7 @@ Limit: Redis, etcd, Kafka, NATS and vector databases are partial seams only. Lex
 
 ### `system:master-audit`
 
-Append-only hash-chained trail and index, 37 entries. Changed, fixed, new, blocked, tests, lessons, next proof. HQ and the system are notified.
+Append-only hash-chained trail and index, 41 entries. Changed, fixed, new, blocked, tests, lessons, next proof. HQ and the system are notified.
 
 Limit: Learning is distilled rules and playbooks, not neural weight training.
 
@@ -737,6 +737,33 @@ Limit: Local only; not live or phone-verified; cap 79, rights UNKNOWN, 0 buyer-r
 
 > Sources: `factory/observability.json`
 
+### `system:agent-brains`
+
+`canon:agent-brains` 97 agents own 9946777 parameter trained expert brains, 48 natives baby brains, 16384 desk and 24576 HQ, species and origin, planets material, packet language, orbital scheduler gravity desk. Local only.
+
+Limit: Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.
+
+
+> Sources: `factory/agent_brains.json`
+
+### `system:spatial-3d`
+
+`canon:spatial-3d` HQ origin tilted fixed circles true xyz, brush routes formula, eclipse seasons counter-orbit checkers, meteor data bank crisis, comets tug circles hold, treasury Orbitals, 3D canvas angles. Local only.
+
+Limit: Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.
+
+
+> Sources: `factory/spatial_3d.json`
+
+### `system:money-holes`
+
+`canon:money-holes` Recomputed package hash, approval exact hash, edited sold and sale feedback refused, 0 sales. Server needs identity and provider receipt.
+
+Limit: Local only; not phone-verified; cap 79, rights UNKNOWN, 0 sales.
+
+
+> Sources: `factory/money_holes.json`
+
 ## Chapter 8. History and lore from the record
 
 No invented past. History here is recorded runs and audit entries.
@@ -753,6 +780,7 @@ No invented past. History here is recorded runs and audit entries.
 - `history:run-14` Run 14: 15 planets working; blocked market, patternry, printforge.
 - `history:run-15` Run 15: 15 planets working; blocked market, patternry, printforge.
 - `history:run-16` Run 16: 15 planets working; blocked market, patternry, printforge.
+- `history:run-17` Run 17: 15 planets working; blocked market, patternry, printforge.
 
 - `history:MA-2026-12-16-001` MA-2026-12-16-001 (2026-12-16): first recorded Master Audit trail baseline from local evidence; NOT a full bi-weekly system audit pass
 - `history:MA-2026-12-16-002` MA-2026-12-16-002 (2026-12-16): external security boundary upgrade on top of df226ea; local deterministic scope only
@@ -791,6 +819,10 @@ No invented past. History here is recorded runs and audit entries.
 - `history:MA-2026-12-16-035` MA-2026-12-16-035 (2026-12-16): Natives and workers upgrade, cascaded
 - `history:MA-2026-12-16-036` MA-2026-12-16-036 (2026-12-16): Full system update integration, puzzle, friendship and judgment, cascaded
 - `history:MA-2026-12-16-037` MA-2026-12-16-037 (2026-12-16): Central observability traces vitals and Echo inspector, cascaded
+- `history:MA-2026-12-16-038` MA-2026-12-16-038 (2026-12-16): Own 10M agent brains, native baby brains, bigger desk, dynamic orbital flow, cascaded
+- `history:MA-2026-12-16-039` MA-2026-12-16-039 (2026-12-16): 3D universe both, solar spatial geometry formula, comets meteors treasury, cascaded
+- `history:MA-2026-12-16-040` MA-2026-12-16-040 (2026-12-16): Money holes fixed local, hash bound gates, cascaded
+- `history:MA-2026-12-16-041` MA-2026-12-16-041 (2026-12-16): Ten filed topics per active planet from recorded material only, cascaded
 
 `canon:lore-rule` Lore advances from recorded checked work. Ambient and cinematic motion is display, never proof a product exists.
 
@@ -799,7 +831,7 @@ No invented past. History here is recorded runs and audit entries.
 
 ## Chapter 9. Factory and drafts, honest state
 
-Run 16. Last run made OCF-EF306A12, OCF-B5C83E36, OCF-D2FF589F, OCF-F7AC02F8, OCF-043834B7, OCF-49FE96DB, OCF-F4BADD40, OCF-1C9F553D, OCF-59401286, OCF-025F077B; blocked market, patternry, printforge; note: checked drafts only, 79 capped, not buyer-ready. 68 drafts, every one capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales, $0. A draft ID below is a warehouse record, not a SKU for sale.
+Run 17. Last run made OCF-D75DC5F9, OCF-C4CBA93C, OCF-1DED9D11; blocked market, patternry, printforge; note: checked drafts only, 79 capped, not buyer-ready. 71 drafts, every one capped 79, rights UNKNOWN, human rehearsal not done, 0 buyer-ready, 0 sales, $0. A draft ID below is a warehouse record, not a SKU for sale.
 
 - `draft:OCF-8B292DA3` Handoff Cards — A Solo Owner Edition — planet command, design handoff_cards, maker QUILL, checker SEAL-1, run 1, capped 79, rights UNKNOWN, rehearsal not_done
 - `draft:OCF-327ED5EA` Standup and Decision Log — A Solo Owner Edition — planet command, design standup_decision_log, maker ATLAS, checker SEAL-1, run 1, capped 79, rights UNKNOWN, rehearsal not_done
@@ -869,6 +901,9 @@ Run 16. Last run made OCF-EF306A12, OCF-B5C83E36, OCF-D2FF589F, OCF-F7AC02F8, OC
 - `draft:OCF-1C9F553D` Voice-First Shop Intake Kit — planet social, design production_manifest_pm-08, maker AEO-1, checker SEAL-1, run 16, capped 79, rights UNKNOWN, rehearsal not_done
 - `draft:OCF-59401286` Local AI Memory Index Kit — planet m2m, design production_manifest_pm-09, maker CIPHER-X, checker STAGE-1, run 16, capped 79, rights UNKNOWN, rehearsal not_done
 - `draft:OCF-025F077B` Color-Shape Routing Board — planet farreach, design production_manifest_pm-10, maker NOVA-7, checker STAGE-1, run 16, capped 79, rights UNKNOWN, rehearsal not_done
+- `draft:OCF-D75DC5F9` Intake Form and JSON Kit — A Busy Dispatcher Edition — planet m2m, design intake_kit, maker CIPHER-X, checker STAGE-1, run 17, capped 79, rights UNKNOWN, rehearsal not_done
+- `draft:OCF-C4CBA93C` Helper Rules Template — A Busy Dispatcher Edition — planet m2m, design rules_template, maker CIPHER-X, checker GUARD-1, run 17, capped 79, rights UNKNOWN, rehearsal not_done
+- `draft:OCF-1DED9D11` Agent Scenario Test Pack — A Busy Dispatcher Edition — planet proving, design scenario_pack, maker STAGE-1, checker SEAL-1, run 17, capped 79, rights UNKNOWN, rehearsal not_done
 
 > Sources: `factory/state.json`, `factory/PLANETS.md`
 
@@ -1027,6 +1062,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `agent:VERA Threshold`
 - `agent:WEAVE-1`
 - `canon:ace`
+- `canon:agent-brains`
 - `canon:agent-promotion`
 - `canon:cascade-update`
 - `canon:checker`
@@ -1046,6 +1082,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `canon:lore-rule`
 - `canon:material-supply`
 - `canon:meridian-table`
+- `canon:money-holes`
 - `canon:native_worker_upgrade`
 - `canon:north-star`
 - `canon:observability`
@@ -1057,6 +1094,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `canon:production-manifest`
 - `canon:sale`
 - `canon:sparks`
+- `canon:spatial-3d`
 - `canon:super-seed-operator`
 - `canon:system_integration`
 - `canon:tone`
@@ -1105,6 +1143,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `draft:OCF-1763EC5A`
 - `draft:OCF-17FADDB3`
 - `draft:OCF-1C9F553D`
+- `draft:OCF-1DED9D11`
 - `draft:OCF-25D297A7`
 - `draft:OCF-291BB409`
 - `draft:OCF-327ED5EA`
@@ -1144,6 +1183,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `draft:OCF-B4D17EAF`
 - `draft:OCF-B5C83E36`
 - `draft:OCF-BDE2E97A`
+- `draft:OCF-C4CBA93C`
 - `draft:OCF-C616A6DD`
 - `draft:OCF-C7C7ADFF`
 - `draft:OCF-C7CFEB6D`
@@ -1152,6 +1192,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `draft:OCF-D5D09F57`
 - `draft:OCF-D5E17FEA`
 - `draft:OCF-D664499A`
+- `draft:OCF-D75DC5F9`
 - `draft:OCF-D90154CD`
 - `draft:OCF-DB57F7BE`
 - `draft:OCF-DC231766`
@@ -1202,6 +1243,10 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `history:MA-2026-12-16-035`
 - `history:MA-2026-12-16-036`
 - `history:MA-2026-12-16-037`
+- `history:MA-2026-12-16-038`
+- `history:MA-2026-12-16-039`
+- `history:MA-2026-12-16-040`
+- `history:MA-2026-12-16-041`
 - `history:run-10`
 - `history:run-11`
 - `history:run-12`
@@ -1209,6 +1254,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `history:run-14`
 - `history:run-15`
 - `history:run-16`
+- `history:run-17`
 - `history:run-5`
 - `history:run-6`
 - `history:run-7`
@@ -1274,6 +1320,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `species:spark-agents`
 - `species:tailor`
 - `species:workers`
+- `system:agent-brains`
 - `system:agent-promotion`
 - `system:cascade-update`
 - `system:cluster-channels`
@@ -1284,6 +1331,7 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `system:job-trees`
 - `system:master-audit`
 - `system:memory`
+- `system:money-holes`
 - `system:native_worker_upgrade`
 - `system:observability`
 - `system:orbital-cycle-learning`
@@ -1295,13 +1343,14 @@ Proof batch UB-BATCH-001: {'bounced': 2, 'jobs': 4, 'passed': 3, 'quarantined': 
 - `system:registry`
 - `system:rerouting`
 - `system:resilience`
+- `system:spatial-3d`
 - `system:spatial-routing`
 - `system:super-seed-operator`
 - `system:system_integration`
 - `system:teacher`
 - `system:vera-marlo`
 
-332 canon IDs indexed. A worker slice may cite only IDs that exist in the record; an unknown ID is refused, not invented.
+346 canon IDs indexed. A worker slice may cite only IDs that exist in the record; an unknown ID is refused, not invented.
 
 
 > Sources: `factory/state.json`, `factory/universe_bible_book.py`

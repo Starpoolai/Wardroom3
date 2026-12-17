@@ -173,7 +173,7 @@ def build():
   "countermeasures":S24.COUNTERMEASURES,
   "display":{"sameInterface":True,"minimalIndexChange":"current blueprint line + stamp inside existing Creation Deck",
    "phoneTested":False},
-  "honest":"36 drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
+  "honest":f"{len((load('state.json') or {}).get('warehouse',[]))} drafts capped 79; rights UNKNOWN; human rehearsal not done; 0 buyer-ready/sales/$0",
   "proofLadder":"integrated end to end locally; not live, not phone-verified",
   "nextProof":"phone test one Creation Deck spawn and hear current blueprint"}
  OUT.write_text(json.dumps(out,indent=1,sort_keys=True)+"\n"); return out

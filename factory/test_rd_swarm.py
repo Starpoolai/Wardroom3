@@ -6,7 +6,7 @@ tmp=Path(tempfile.mkdtemp())/"brain.db"; d=R.build(tmp,write=False); n=0
 def ck(c,msg):
  global n; n+=1; assert c,msg
 ck(len(d["tenParts"])==10 and len(d["bigRD"]["strictGates"])==11,"10 parts gates")
-ck(d["counts"]=={"planetSystems":17,"activeReports":16,"sealed":1,"tracks":48,"ideas":7,"negativeTracks":2},"counts")
+ck(d["counts"]=={"planetSystems":17,"activeReports":16,"sealed":1,"tracks":48,"ideas":11,"negativeTracks":0},"counts")
 ck(d["planetSystems"]["dropworld"]["sealed"],"sealed")
 ck(all(r["receipt"]["via"]=="Cargo/Librarian" for p,r in d["planetSystems"].items() if p!="dropworld"),"receipts")
 ck(all(r["critique"]["verdict"]=="verified" for p,r in d["planetSystems"].items() if p!="dropworld"),"critics")

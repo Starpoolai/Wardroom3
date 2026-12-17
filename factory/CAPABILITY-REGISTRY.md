@@ -2,8 +2,8 @@
 
 Local only. No push, publish, spend, send, signup or interface change.
 
-**Produced:** one registry over **1251** recorded capabilities and systems
-(597 GOT_LOCAL, 607 PARTIAL, 47 BLOCKED),
+**Produced:** one registry over **1255** recorded capabilities and systems
+(597 GOT_LOCAL, 611 PARTIAL, 47 BLOCKED),
 structured schemas, intent search, global and targeted broadcasts, scoped context
 refresh, heartbeat ACKs, sandbox ping and rollback. Hot-swap proved in one local
 process: retrieval router 1.0.0 to 1.1.0, no restart;
@@ -28,7 +28,7 @@ leases and caps, no unilateral termination power.
 
 Discarded: LangGraph/CrewAI/AutoGen/Pinecone stack; autonomous Spark spawning; self-modifying prompts or tools without versioned checker, canary and rollback; agent calendar meetings and external APIs; killing agents or processes; emergence, union and savings claims from the older article.
 
-Memory labels: 813 existing records labelled {'episodic': 171, 'procedural': 519, 'semantic': 123}.
+Memory labels: 817 existing records labelled {'episodic': 171, 'procedural': 523, 'semantic': 123}.
 Intent search is lexical-concept, not neural. Redis, etcd, Kafka, NATS and vector
 databases are partial seams only. Cost and latency stay UNKNOWN where not recorded.
 Blocked capabilities are never activated by a broadcast. Regular drones get fixed

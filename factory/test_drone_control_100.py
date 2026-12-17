@@ -16,7 +16,7 @@ t("drones checked",all(p["droneProof"]["checked"]) and p["fractal"]["abilitiesRe
 t("queue",p["queue"]["enqueued"]==4 and len(p["queue"]["results"])==4 and p["queue"]["duplicateMerged"])
 t("dlq",len(p["queue"]["dlq"])==2)
 t("mutex",p["queue"]["mutex"]==[True,False])
-t("data",p["data"]["drafts"]==36 and p["data"]["uniqueSkus"]==36 and p["data"]["allCapped79"])
+t("data",p["data"]["drafts"]==71 and p["data"]["uniqueSkus"]==71 and p["data"]["allCapped79"])
 t("redact sql ast","[redacted]" in p["data"]["redacted"] and p["data"]["sqlTablesReadOnly"]>0 and p["data"]["staticAnalysisFunctions"]>0)
 t("blocked safe",all(d["items"][n-1]["status"]=="BLOCKED" for n in (34,44,48,49,50,60,77,86,88)))
 t("no brain spend",not d["settings"]["droneBrain"] and p["spend"]["spent"]==0)

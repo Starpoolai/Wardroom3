@@ -9,7 +9,7 @@ t("10 squadrons",len({x["squadron"] for x in d["items"]})==10 and all(sum(y["squ
 t("counts",d["counts"]["GOT"]==35 and d["counts"]["PARTIAL"]==35 and d["counts"]["BLOCKED"]==30)
 t("answer yes gated",d["answer"].startswith("Yes") and "Echo" in d["answer"])
 t("agents leaders",d["counts"]["agents"]==56 and d["counts"]["droneLeaders"]==16)
-t("integrity",p["integrity"]["files"]==144 and p["integrity"]["mismatches"]==0 and p["integrity"]["creationDriftClean"])
+t("integrity",p["integrity"]["files"]==356 and p["integrity"]["mismatches"]==0 and p["integrity"]["creationDriftClean"])
 t("shield",p["shield"]["clean"]["ok"] and not p["shield"]["injection"]["ok"])
 t("redact","example.invalid" not in p["shield"]["redacted"] and "abc123" not in p["shield"]["redacted"])
 t("entropy drift",p["shield"]["entropy"]["spike"]>p["shield"]["entropy"]["normal"] and p["shield"]["drift"]["offGoal"]<0.2)

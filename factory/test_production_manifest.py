@@ -9,8 +9,8 @@ def t(n,x): c.append((n,bool(x)))
 titles=["Agent Handoff Passport","Digital Product Provenance Passport","Canon Slice Builder Kit",
  "Human Gate Window Kit","Agent QA Bouncer Kit","Swarm Drill Pack","AI Climate Dial Cards",
  "Voice-First Shop Intake Kit","Local AI Memory Index Kit","Color-Shape Routing Board"]
-t("10 future products",len(wh)==10 and [m["title"] for m in wh]==titles and s["runs"]==16
-  and len(s["warehouse"])==68)
+t("10 future products",len(wh)==10 and [m["title"] for m in wh]==titles and s["runs"]==17
+  and len(s["warehouse"])==71)
 t("generic orders not built",not any(x in json.dumps([m["title"] for m in wh])
   for x in ("Quote Follow-Up","Cleaning Checklist","Household Budget","Habit Tracker")))
 t("prior remix kept",len([m for m in s["warehouse"] if m.get("productRemix")])==16)
@@ -68,7 +68,7 @@ try: P.make_manifest(bad,P.process_material(s),s); health=False
 except ValueError: health=True
 t("health gated",health)
 again=copy.deepcopy(s); made,rec=P.run_production(again,Path(tempfile.mkdtemp()),FAC/"warehouse",sha)
-t("idempotent",made==[] and len(again["warehouse"])==68
+t("idempotent",made==[] and len(again["warehouse"])==71
   and all(x["why"]=="already in warehouse" for x in rec["skipped"]))
 t("registry",all(any(e["id"]==i for e in json.loads((FAC/"capability_registry.json").read_text())["entries"])
   for i in ("oc.production_manifest","oc.material_supply_line")))

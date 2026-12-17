@@ -26,7 +26,7 @@ t("self sealed dream",not b["selfCheck"]["ok"] and not b["sealedDropworld"]["ok"
 t("bypass score",not b["gateBypass"]["ok"] and not b["scoreAlone"]["ok"])
 t("replay",b["duplicateReplay"]["idempotent"] and b["duplicateReplay"]["newWork"]==0)
 t("preserved",p["capabilitiesBeforeAfter"]["registryEntries"]>=1237 and p["capabilitiesBeforeAfter"]["cheatSheets"]==160)
-t("honest",d["factory"]=={"run":16,"warehouse":68,"capped":79,"rights":"UNKNOWN","humanRehearsal":"not_done","buyerReady":0,"sales":0} and "no LLM per native" in d["honest"])
+t("honest",d["factory"]=={"run":17,"warehouse":71,"capped":79,"rights":"UNKNOWN","humanRehearsal":"not_done","buyerReady":0,"sales":0} and "no LLM per native" in d["honest"])
 t("idempotent file",J.build(write=False)["proof"]["job"]["shapeHash"]==p["job"]["shapeHash"])
 o=p["orbitalContact"]
 t("actual orbit","index.html" in o["basis"] and "UNKNOWN headless" in o["basis"])
