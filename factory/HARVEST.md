@@ -76,3 +76,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-A8B05D4C · command · Handoff Cards — A Busy Dispatcher Edition · QUILL → SEAL-1 79/100 capped
 - OCF-C84AAD92 · social · AEO Storefront Skeleton (Blank) — A Busy Dispatcher Edition · AEO-1 → SEAL-1 79/100 capped
 - OCF-FBE50D17 · market · Listing Readiness Checklist — A Busy Dispatcher Edition · PACK-1 → SEAL-1 79/100 capped
+- OCF-119DB002 · proving · Human Rehearsal Report Form — A Busy Dispatcher Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-D18D39F5 · social · 30-Day Content Calendar (Blank) — A Busy Dispatcher Edition · VANTA → STAGE-1 79/100 capped
+- OCF-B033A71B · influencer · Short-Video Shot List — A Busy Dispatcher Edition · MUSE-9 → STAGE-1 79/100 capped

@@ -1,0 +1,298 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-B033A71B",
+  "kind": "factory draft package",
+  "run": 19,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:influencer",
+      "role": "locals",
+      "where": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer locals desk",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-17 02:59:57.562871 AM PST",
+        "utc": "2026-12-17T10:59:57.562871+00:00",
+        "epochNs": 1797505197562871335,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 19,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "MUSE-9",
+      "role": "maker",
+      "where": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer works",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-17 02:59:57.563482 AM PST",
+        "utc": "2026-12-17T10:59:57.563482+00:00",
+        "epochNs": 1797505197563481833,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 19,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "STAGE-1",
+      "role": "checker",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-17 02:59:57.575008 AM PST",
+        "utc": "2026-12-17T10:59:57.575008+00:00",
+        "epochNs": 1797505197575007848,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 19,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer warehouse",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-17 02:59:57.575041 AM PST",
+        "utc": "2026-12-17T10:59:57.575041+00:00",
+        "epochNs": 1797505197575040606,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 19,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer locals desk",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer works",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "influencer->influencer",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+        "pst": "2026-12-17 02:59:57.562871 AM PST",
+        "utc": "2026-12-17T10:59:57.562871+00:00",
+        "epochNs": 1797505197562871335,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-17 02:59:57.563482 AM PST",
+        "utc": "2026-12-17T10:59:57.563482+00:00",
+        "epochNs": 1797505197563481833,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.00061,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer works",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "influencer->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 401.99,
+      "depart": {
+        "pst": "2026-12-17 02:59:57.563482 AM PST",
+        "utc": "2026-12-17T10:59:57.563482+00:00",
+        "epochNs": 1797505197563481833,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-17 02:59:57.575008 AM PST",
+        "utc": "2026-12-17T10:59:57.575008+00:00",
+        "epochNs": 1797505197575007848,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.011526,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 34876.75,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "influencer",
+        "planetName": "AI Influencer World",
+        "station": "influencer warehouse",
+        "coordinates": {
+          "x": 155.22,
+          "y": -128.17,
+          "orbit": 280,
+          "baseAngle": 5.3,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->influencer",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 401.99,
+      "depart": {
+        "pst": "2026-12-17 02:59:57.575008 AM PST",
+        "utc": "2026-12-17T10:59:57.575008+00:00",
+        "epochNs": 1797505197575007848,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-17 02:59:57.575041 AM PST",
+        "utc": "2026-12-17T10:59:57.575041+00:00",
+        "epochNs": 1797505197575040606,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 3.3e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 12271506.2,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "d139796b9d5140a7d18127b05ba6b21fbcb2774f29700f7c05a4761a13f7776e",
+    "goods.html": "9ab22a3f261a8bfda28bfb600492318a02afdc071dff1b2d1de0e95c3ff39e2d",
+    "blank.csv": "5405d666de054f04be7b42e9ce14f8185fc3b087da6785f0e123c50008000189",
+    "goods.ai.json": "2a43f1310dc77a60f2b7a458a63fe37e4ea9f5302d1f93b59e9d843381a39cca"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "9e6c138189981c01fe9ad3439a57a8095b102c929f3ce232367039cbe3a8747f"
+}
