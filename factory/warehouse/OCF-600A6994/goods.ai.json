@@ -1,0 +1,53 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-600A6994",
+  "title": "Standup and Decision Log \u2014 A Busy Dispatcher Edition",
+  "planet": "command",
+  "design": "standup_decision_log",
+  "fields": [
+    "meeting_at",
+    "attendees",
+    "yesterday",
+    "today",
+    "blocker",
+    "decision",
+    "decider",
+    "revisit_at"
+  ],
+  "job": "Turn a short standup into decisions that survive the room",
+  "steps": [
+    "Record yesterday as finished facts, not effort",
+    "State today as one outcome per person",
+    "Name the blocker and who can unblock it",
+    "Write the decision and the single decider",
+    "Set revisit_at so old decisions expire on purpose",
+    "Fields, in order: meeting_at, attendees, yesterday, today, blocker, decision, decider, revisit_at. Unknown stays UNKNOWN."
+  ],
+  "example": "Tuesday standup: yesterday intake tested, today fix voice button, blocker silent phone speech, decision ship text fallback first, decider owner, revisit Friday",
+  "traps": [
+    "Status theatre with no decision",
+    "Blocker with no unblocker",
+    "Decisions nobody can revisit"
+  ],
+  "refs": [
+    {
+      "topic": "incident management",
+      "title": "Incident management",
+      "url": "https://en.wikipedia.org/wiki/Incident_management"
+    },
+    {
+      "topic": "escalation",
+      "title": "Escalation",
+      "url": "https://en.wikipedia.org/wiki/Escalation"
+    },
+    {
+      "topic": "service-level agreement",
+      "title": "Service-level agreement",
+      "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+    }
+  ],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}

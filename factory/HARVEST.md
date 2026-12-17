@@ -79,3 +79,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-119DB002 · proving · Human Rehearsal Report Form — A Busy Dispatcher Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-D18D39F5 · social · 30-Day Content Calendar (Blank) — A Busy Dispatcher Edition · VANTA → STAGE-1 79/100 capped
 - OCF-B033A71B · influencer · Short-Video Shot List — A Busy Dispatcher Edition · MUSE-9 → STAGE-1 79/100 capped
+- OCF-AA55ACD8 · assay · Provenance Passport — A Busy Dispatcher Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-600A6994 · command · Standup and Decision Log — A Busy Dispatcher Edition · ATLAS → SEAL-1 79/100 capped
+- OCF-B1AE348B · market · Local Evidence Dossier (Blank Rows) — A Busy Dispatcher Edition · LEDGER → SEAL-1 79/100 capped
