@@ -1,6 +1,6 @@
 {
   "schema": "oc-ace-followup/1",
-  "run": 20,
+  "run": 21,
   "order": "GitHub wakes the factory; Ace goes right after on the hourly visit.",
   "newData": {
     "almanac": {
@@ -246,9 +246,22 @@
   },
   "filesMade": [
     {
-      "sku": "OCF-AA55ACD8",
-      "title": "Provenance Passport \u2014 A Busy Dispatcher Edition",
-      "maker": "SEAL-1",
+      "sku": "OCF-27F83E47",
+      "title": "Intake Form and JSON Kit \u2014 A Field Crew Edition",
+      "maker": "CIPHER-X",
+      "checker": "STAGE-1",
+      "score_capped": 79,
+      "files": [
+        "blank.csv",
+        "goods.ai.json",
+        "goods.html",
+        "goods.md"
+      ]
+    },
+    {
+      "sku": "OCF-22FF0C6F",
+      "title": "Helper Rules Template \u2014 A Field Crew Edition",
+      "maker": "CIPHER-X",
       "checker": "GUARD-1",
       "score_capped": 79,
       "files": [
@@ -259,22 +272,9 @@
       ]
     },
     {
-      "sku": "OCF-600A6994",
-      "title": "Standup and Decision Log \u2014 A Busy Dispatcher Edition",
-      "maker": "ATLAS",
-      "checker": "SEAL-1",
-      "score_capped": 79,
-      "files": [
-        "blank.csv",
-        "goods.ai.json",
-        "goods.html",
-        "goods.md"
-      ]
-    },
-    {
-      "sku": "OCF-B1AE348B",
-      "title": "Local Evidence Dossier (Blank Rows) \u2014 A Busy Dispatcher Edition",
-      "maker": "LEDGER",
+      "sku": "OCF-4563E8E3",
+      "title": "Agent Scenario Test Pack \u2014 A Field Crew Edition",
+      "maker": "STAGE-1",
       "checker": "SEAL-1",
       "score_capped": 79,
       "files": [
@@ -297,12 +297,25 @@
     "save back"
   ],
   "debrief": {
-    "run": 20,
+    "run": 21,
     "made": [
       {
-        "sku": "OCF-AA55ACD8",
-        "title": "Provenance Passport \u2014 A Busy Dispatcher Edition",
-        "maker": "SEAL-1",
+        "sku": "OCF-27F83E47",
+        "title": "Intake Form and JSON Kit \u2014 A Field Crew Edition",
+        "maker": "CIPHER-X",
+        "checker": "STAGE-1",
+        "score_capped": 79,
+        "files": [
+          "blank.csv",
+          "goods.ai.json",
+          "goods.html",
+          "goods.md"
+        ]
+      },
+      {
+        "sku": "OCF-22FF0C6F",
+        "title": "Helper Rules Template \u2014 A Field Crew Edition",
+        "maker": "CIPHER-X",
         "checker": "GUARD-1",
         "score_capped": 79,
         "files": [
@@ -313,22 +326,9 @@
         ]
       },
       {
-        "sku": "OCF-600A6994",
-        "title": "Standup and Decision Log \u2014 A Busy Dispatcher Edition",
-        "maker": "ATLAS",
-        "checker": "SEAL-1",
-        "score_capped": 79,
-        "files": [
-          "blank.csv",
-          "goods.ai.json",
-          "goods.html",
-          "goods.md"
-        ]
-      },
-      {
-        "sku": "OCF-B1AE348B",
-        "title": "Local Evidence Dossier (Blank Rows) \u2014 A Busy Dispatcher Edition",
-        "maker": "LEDGER",
+        "sku": "OCF-4563E8E3",
+        "title": "Agent Scenario Test Pack \u2014 A Field Crew Edition",
+        "maker": "STAGE-1",
         "checker": "SEAL-1",
         "score_capped": 79,
         "files": [
@@ -343,32 +343,61 @@
     "failures": [],
     "lessons": [
       {
-        "sku": "OCF-AA55ACD8",
-        "lesson": "provenance_passport passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        "sku": "OCF-27F83E47",
+        "lesson": "intake_kit passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
       },
       {
-        "sku": "OCF-600A6994",
-        "lesson": "standup_decision_log passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        "sku": "OCF-22FF0C6F",
+        "lesson": "rules_template passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
       },
       {
-        "sku": "OCF-B1AE348B",
-        "lesson": "evidence_dossier passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
+        "sku": "OCF-4563E8E3",
+        "lesson": "scenario_pack passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready."
       }
     ],
     "peerLessons": [
       {
-        "run": 20,
-        "teacher": "SEAL-1",
+        "run": 21,
+        "teacher": "CIPHER-X",
+        "checker": "STAGE-1",
+        "student": "FORGE-1",
+        "sku": "OCF-27F83E47",
+        "taught": {
+          "design": "intake_kit",
+          "job": "Design intake fields people can actually finish",
+          "traps": [
+            "Twenty required fields",
+            "Validation that rejects real people",
+            "No privacy line"
+          ],
+          "requiredSections": [
+            "## How to use it",
+            "## Limits",
+            "Provenance:",
+            "Not buyer-ready"
+          ],
+          "gates": [
+            "maker != checker",
+            "hashes match",
+            "79 capped",
+            "rehearsal+rights+owner owed"
+          ]
+        },
+        "teachBackPassed": true
+      },
+      {
+        "run": 21,
+        "teacher": "CIPHER-X",
         "checker": "GUARD-1",
-        "student": "SIFT",
-        "sku": "OCF-AA55ACD8",
+        "student": "FORGE-1",
+        "sku": "OCF-22FF0C6F",
         "taught": {
-          "design": "provenance_passport",
-          "job": "Prove where a thing came from: entity, activity, agent",
+          "design": "rules_template",
+          "job": "Bound a helper AI with approved sources and escalation",
           "traps": [
-            "Provenance as a vibe",
-            "Hashes of the wrong file",
-            "Rights silently assumed clear"
+            "May list with no must_not",
+            "Escalation left to vibes",
+            "Unapproved sources creeping in"
           ],
           "requiredSections": [
             "## How to use it",
@@ -386,47 +415,18 @@
         "teachBackPassed": true
       },
       {
-        "run": 20,
-        "teacher": "ATLAS",
+        "run": 21,
+        "teacher": "STAGE-1",
         "checker": "SEAL-1",
-        "student": "AUGER-1",
-        "sku": "OCF-600A6994",
+        "student": "VANTA",
+        "sku": "OCF-4563E8E3",
         "taught": {
-          "design": "standup_decision_log",
-          "job": "Turn a short standup into decisions that survive the room",
+          "design": "scenario_pack",
+          "job": "Cover factor combinations instead of testing favourites",
           "traps": [
-            "Status theatre with no decision",
-            "Blocker with no unblocker",
-            "Decisions nobody can revisit"
-          ],
-          "requiredSections": [
-            "## How to use it",
-            "## Limits",
-            "Provenance:",
-            "Not buyer-ready"
-          ],
-          "gates": [
-            "maker != checker",
-            "hashes match",
-            "79 capped",
-            "rehearsal+rights+owner owed"
-          ]
-        },
-        "teachBackPassed": true
-      },
-      {
-        "run": 20,
-        "teacher": "LEDGER",
-        "checker": "SEAL-1",
-        "student": "MUSE-9",
-        "sku": "OCF-B1AE348B",
-        "taught": {
-          "design": "evidence_dossier",
-          "job": "Test a claim against dated sources",
-          "traps": [
-            "Undated screenshots",
-            "Secondary blogs as proof",
-            "Gap column left empty"
+            "Only happy paths",
+            "Expected written after",
+            "No evidence"
           ],
           "requiredSections": [
             "## How to use it",
@@ -445,8 +445,8 @@
       }
     ],
     "aceRole": {
-      "run": 20,
-      "trainee": "AEO-1",
+      "run": 21,
+      "trainee": "ATLAS",
       "boundedTo": [
         "inspect",
         "red-team",
@@ -463,7 +463,7 @@
         "buyer-ready"
       ],
       "inspect": {
-        "warehouse": 80,
+        "warehouse": 83,
         "madeThisRun": 3,
         "failures": 0
       },
@@ -492,12 +492,12 @@
       "points": 12
     },
     "STAGE-1": {
-      "jobs": 6,
-      "checks": 18,
-      "taught": 6,
+      "jobs": 7,
+      "checks": 19,
+      "taught": 7,
       "learned": 3,
       "aceRole": 1,
-      "points": 63
+      "points": 68
     },
     "ROUTE-1": {
       "jobs": 1,
@@ -511,9 +511,9 @@
       "jobs": 1,
       "checks": 0,
       "taught": 1,
-      "learned": 3,
+      "learned": 5,
       "aceRole": 1,
-      "points": 12
+      "points": 16
     },
     "MUSE-9": {
       "jobs": 4,
@@ -533,11 +533,11 @@
     },
     "GUARD-1": {
       "jobs": 0,
-      "checks": 7,
+      "checks": 8,
       "taught": 0,
       "learned": 4,
       "aceRole": 1,
-      "points": 25
+      "points": 27
     },
     "QUILL": {
       "jobs": 3,
@@ -565,11 +565,11 @@
     },
     "SEAL-1": {
       "jobs": 4,
-      "checks": 22,
+      "checks": 23,
       "taught": 4,
       "learned": 1,
       "aceRole": 1,
-      "points": 61
+      "points": 63
     },
     "PACK-1": {
       "jobs": 3,
@@ -580,12 +580,12 @@
       "points": 20
     },
     "CIPHER-X": {
-      "jobs": 6,
+      "jobs": 8,
       "checks": 0,
-      "taught": 6,
+      "taught": 8,
       "learned": 2,
       "aceRole": 1,
-      "points": 25
+      "points": 31
     },
     "SIFT": {
       "jobs": 2,
@@ -607,9 +607,9 @@
       "jobs": 4,
       "checks": 0,
       "taught": 4,
-      "learned": 1,
+      "learned": 2,
       "aceRole": 1,
-      "points": 17
+      "points": 19
     },
     "SCRIBE-1": {
       "jobs": 1,
@@ -632,8 +632,8 @@
       "checks": 0,
       "taught": 2,
       "learned": 5,
-      "aceRole": 0,
-      "points": 16
+      "aceRole": 1,
+      "points": 19
     },
     "AUGER-1": {
       "jobs": 2,
@@ -660,7 +660,7 @@
         "ATLAS",
         "QUILL"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -674,7 +674,7 @@
         "planetsWithoutRecordedData": [
           "dropworld"
         ],
-        "warehouse": 80
+        "warehouse": 83
       }
     },
     "social": {
@@ -684,14 +684,14 @@
         "AEO-1",
         "VANTA"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
       "warehouseDrafts": 8,
       "output": {
         "draftOnlyNoPosting": true,
-        "post": "Stop losing the next step. New OC draft in the warehouse: Local Evidence Dossier (Blank Rows) \u2014 A Busy Dispatcher Edition. Checked draft, not for sale yet."
+        "post": "Stop losing the next step. New OC draft in the warehouse: Agent Scenario Test Pack \u2014 A Field Crew Edition. Checked draft, not for sale yet."
       }
     },
     "ebook": {
@@ -701,7 +701,7 @@
         "QUILL",
         "SCRIBE-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -714,7 +714,7 @@
           "The blocker",
           "Close the day"
         ],
-        "sourceSku": "OCF-B1AE348B",
+        "sourceSku": "OCF-4563E8E3",
         "sections": 5
       }
     },
@@ -726,30 +726,33 @@
         "Nia Compass",
         "Granite Seat"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
       "warehouseDrafts": 4,
       "output": {
         "experiment": {
-          "id": "EXP-0020",
-          "hypothesis": "every warehouse draft clears depth and limits sections",
+          "id": "EXP-0021",
+          "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
           "measurement": {
-            "checked": 80,
-            "passed": 80,
-            "minChars": 1218
+            "pairsChecked": 3403,
+            "maxJaccard": 0.75,
+            "closest": [
+              "OCF-25D297A7",
+              "OCF-0A8EBD6C"
+            ]
           },
           "result": "held",
           "verdict": "keep"
         },
         "newCandidate": {
-          "id": "NPD-32E2C4ED",
+          "id": "NPD-1B7ABB11",
           "planet": "rnd",
           "planetName": "R&D Laboratory",
-          "name": "Nist Process Modeling And Design Of Experiments Form Kit",
+          "name": "Nist Statistical Education Form Kit",
           "fromDesign": "error_repro_form",
-          "angle": "NIST process modeling and design of experiments",
+          "angle": "NIST statistical education",
           "refs": [
             {
               "topic": "NIST process modeling and design of experiments",
@@ -782,12 +785,12 @@
             "rehearsal+rights+owner owed",
             "no price, demand or sales claim"
           ],
-          "run": 20,
-          "specHash": "c240414ad2492639fd5db61d472892b89c96125d92de684be63621ef521e6a54"
+          "run": 21,
+          "specHash": "c593761ea20f88f1f65c66c8a961750d769a66ecb0677a19ada5f8c1d753e590"
         },
-        "advancedToPrototype": "NPD-7690A811",
+        "advancedToPrototype": "NPD-32E2C4ED",
         "pipeline": {
-          "prototype_draft": 15,
+          "prototype_draft": 16,
           "spec_ready": 1
         },
         "graniteSeat": {
@@ -803,7 +806,7 @@
         "AURA",
         "BEAT-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -811,15 +814,15 @@
       "output": {
         "heaviestLoad": [
           [
+            26,
+            "SEAL-1"
+          ],
+          [
             24,
             "STAGE-1"
           ],
           [
-            23,
-            "SEAL-1"
-          ],
-          [
-            6,
+            7,
             "GUARD-1"
           ]
         ],
@@ -834,7 +837,7 @@
         "MUSE-9",
         "WEAVE-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -847,7 +850,7 @@
           "proof attached",
           "next person picks it up"
         ],
-        "sourceSku": "OCF-B1AE348B"
+        "sourceSku": "OCF-4563E8E3"
       }
     },
     "market": {
@@ -857,14 +860,14 @@
         "LEDGER",
         "PACK-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working_internal_audit",
       "blocked": "external market evidence: Ace brings current sourced research",
       "recordedTopics": 10,
       "warehouseDrafts": 7,
       "output": {
         "externalPricesOrDemand": "none recorded - none invented",
-        "draftsBlockedFromListing": 80,
+        "draftsBlockedFromListing": 83,
         "why": "rehearsal, rights, owner approval owed"
       }
     },
@@ -875,14 +878,14 @@
         "CIPHER-X",
         "GUARD-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
-      "warehouseDrafts": 8,
+      "warehouseDrafts": 10,
       "output": {
         "schema": "oc-factory-goods/1",
-        "aiFilesValid": 80,
+        "aiFilesValid": 83,
         "invalid": []
       }
     },
@@ -893,7 +896,7 @@
         "VANTA",
         "MUSE-9"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -914,7 +917,7 @@
         "NOVA-7",
         "ROUTE-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -936,7 +939,7 @@
         "VANTA",
         "SCRIBE-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
@@ -956,7 +959,7 @@
             "chars": 1227
           }
         ],
-        "measured": 80
+        "measured": 83
       }
     },
     "assay": {
@@ -966,13 +969,13 @@
         "SEAL-1",
         "GUARD-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
       "warehouseDrafts": 6,
       "output": {
-        "filesHashVerified": 392,
+        "filesHashVerified": 404,
         "mismatches": [],
         "provenance": "manifest per SKU"
       }
@@ -983,11 +986,11 @@
       "workers": [
         "STAGE-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
-      "warehouseDrafts": 8,
+      "warehouseDrafts": 9,
       "output": {
         "scenarios": {
           "makerIsCheckerRefused": true,
@@ -1003,26 +1006,26 @@
       "workers": [
         "AUGER-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 10,
       "warehouseDrafts": 4,
       "output": {
         "counts": {
-          "warehouse": 80,
-          "runs": 20,
+          "warehouse": 83,
+          "runs": 21,
           "planetsWithData": 16
         },
         "priorSealChecked": {
-          "sealedRun": 19,
-          "predictedWarehouse": 80,
-          "actualWarehouse": 80,
+          "sealedRun": 20,
+          "predictedWarehouse": 83,
+          "actualWarehouse": 83,
           "held": true
         },
         "newSeal": {
-          "run": 20,
-          "predictedWarehouse": 83,
+          "run": 21,
+          "predictedWarehouse": 86,
           "note": "next run adds max 3 if queue and checker allow"
         }
       }
@@ -1033,7 +1036,7 @@
       "workers": [
         "SEAM-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "blocked_physical",
       "blocked": "real measurements, materials and a sewn test: Ace/owner packet",
       "recordedTopics": 10,
@@ -1052,7 +1055,7 @@
       "workers": [
         "LAYER-1"
       ],
-      "run": 20,
+      "run": 21,
       "status": "blocked_physical",
       "blocked": "printer, filament and a test print: Ace/owner packet",
       "recordedTopics": 10,
@@ -1071,14 +1074,14 @@
       "workers": [
         "SIFT"
       ],
-      "run": 20,
+      "run": 21,
       "status": "working",
       "blocked": null,
       "recordedTopics": 0,
       "warehouseDrafts": 2,
       "output": {
-        "sealedIndexEntries": 80,
-        "indexHash": "4cc6bf49c0b5d13292d85a63e2f1347a8bdca95583d56a87dd9b7ca3f2530ff1"
+        "sealedIndexEntries": 83,
+        "indexHash": "50735e07d101e24b1e6d5cbb2d210fc72f0badfc69e9b74d12932a2ab666bcbf"
       }
     }
   },
@@ -1091,8 +1094,8 @@
     "schema": "oc-echo-audit/1",
     "when": "post-run",
     "auditor": "Ace Echo",
-    "at": "2026-12-17T17:14:20.201068+00:00",
-    "runs": 20,
+    "at": "2026-12-17T21:19:09.867699+00:00",
+    "runs": 21,
     "checked": [
       "state",
       "hashes",
@@ -1103,7 +1106,7 @@
       "duplicates",
       "gates"
     ],
-    "warehouse": 80,
+    "warehouse": 83,
     "findings": [
       {
         "severity": "warning",
