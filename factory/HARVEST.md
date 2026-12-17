@@ -73,3 +73,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-D75DC5F9 · m2m · Intake Form and JSON Kit — A Busy Dispatcher Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-C4CBA93C · m2m · Helper Rules Template — A Busy Dispatcher Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-1DED9D11 · proving · Agent Scenario Test Pack — A Busy Dispatcher Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-A8B05D4C · command · Handoff Cards — A Busy Dispatcher Edition · QUILL → SEAL-1 79/100 capped
+- OCF-C84AAD92 · social · AEO Storefront Skeleton (Blank) — A Busy Dispatcher Edition · AEO-1 → SEAL-1 79/100 capped
+- OCF-FBE50D17 · market · Listing Readiness Checklist — A Busy Dispatcher Edition · PACK-1 → SEAL-1 79/100 capped

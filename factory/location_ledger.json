@@ -11342,6 +11342,912 @@
     "recordHash": "c17beae5e05f332bd4012f21afc669497bfaba41371c17f07b58b4c86f8fda1a"
    },
    "chainHash": "1adc1f3c642c0d60857503d9ce90bb8cf12bc335e8ad0b435e69602b3c0f8e18"
+  },
+  {
+   "prev": "1adc1f3c642c0d60857503d9ce90bb8cf12bc335e8ad0b435e69602b3c0f8e18",
+   "record": {
+    "schema": "oc-location-spatial/1",
+    "subject": "OCF-A8B05D4C",
+    "kind": "factory draft package",
+    "run": 18,
+    "tick": "UNKNOWN",
+    "events": [
+     {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:command",
+      "role": "locals",
+      "where": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command locals desk",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.885769 PM PST",
+       "utc": "2026-12-17T03:17:53.885769+00:00",
+       "epochNs": 1797477473885768916,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "step": "make",
+      "who": "QUILL",
+      "role": "maker",
+      "where": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command works",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.892358 PM PST",
+       "utc": "2026-12-17T03:17:53.892358+00:00",
+       "epochNs": 1797477473892358099,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+     },
+     {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker",
+      "where": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.900022 PM PST",
+       "utc": "2026-12-17T03:17:53.900022+00:00",
+       "epochNs": 1797477473900022315,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command warehouse",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.900051 PM PST",
+       "utc": "2026-12-17T03:17:53.900051+00:00",
+       "epochNs": 1797477473900051519,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+     }
+    ],
+    "transitions": [
+     {
+      "from": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command locals desk",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command works",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "command->command",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.885769 PM PST",
+       "utc": "2026-12-17T03:17:53.885769+00:00",
+       "epochNs": 1797477473885768916,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.892358 PM PST",
+       "utc": "2026-12-17T03:17:53.892358+00:00",
+       "epochNs": 1797477473892358099,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.006589,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 3,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command works",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "command->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 384.17,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.892358 PM PST",
+       "utc": "2026-12-17T03:17:53.892358+00:00",
+       "epochNs": 1797477473892358099,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.900022 PM PST",
+       "utc": "2026-12-17T03:17:53.900022+00:00",
+       "epochNs": 1797477473900022315,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.007664,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 50125.15,
+      "congestionRecordedHandoffsOnRoute": 4,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "core",
+       "planet": "command",
+       "planetName": "Command HQ",
+       "station": "command warehouse",
+       "coordinates": {
+        "x": 0.0,
+        "y": 0.0,
+        "orbit": 0,
+        "baseAngle": 0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->command",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 384.17,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.900022 PM PST",
+       "utc": "2026-12-17T03:17:53.900022+00:00",
+       "epochNs": 1797477473900022315,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.900051 PM PST",
+       "utc": "2026-12-17T03:17:53.900051+00:00",
+       "epochNs": 1797477473900051519,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 13154704.83,
+      "congestionRecordedHandoffsOnRoute": 3,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     }
+    ],
+    "contentHashes": {
+     "goods.md": "d7ba8837184df5d0d3c851a42f1c60ee16c85c67f99d2904c971439bf25dde68",
+     "goods.html": "16d3334e2db5a282431f4d6d042bed67ba756f70079cef2d3b9857c132a41130",
+     "blank.csv": "81996023f61a38348461d0e211a6f8af1b07d80b0a13f7d575fce4fc23eb2dd7",
+     "goods.ai.json": "c3ecaf94153bdb067e6bc63c53f0a412d691f47aee39625206d00bde684a2d4a"
+    },
+    "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+    "recordHash": "cfa1bf4f42410f0d97400370c25980c5c5f19dd787602d6390fd27d5cb0b139d"
+   },
+   "chainHash": "aa0d218752632423e9175325cd223421b4aa51c1a97c0a400fb0cfce7948603a"
+  },
+  {
+   "prev": "aa0d218752632423e9175325cd223421b4aa51c1a97c0a400fb0cfce7948603a",
+   "record": {
+    "schema": "oc-location-spatial/1",
+    "subject": "OCF-C84AAD92",
+    "kind": "factory draft package",
+    "run": 18,
+    "tick": "UNKNOWN",
+    "events": [
+     {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:social",
+      "role": "locals",
+      "where": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social locals desk",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.911143 PM PST",
+       "utc": "2026-12-17T03:17:53.911143+00:00",
+       "epochNs": 1797477473911142596,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "step": "make",
+      "who": "AEO-1",
+      "role": "maker",
+      "where": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social works",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.911583 PM PST",
+       "utc": "2026-12-17T03:17:53.911583+00:00",
+       "epochNs": 1797477473911582661,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+     },
+     {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker",
+      "where": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.919022 PM PST",
+       "utc": "2026-12-17T03:17:53.919022+00:00",
+       "epochNs": 1797477473919022217,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social warehouse",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.919041 PM PST",
+       "utc": "2026-12-17T03:17:53.919041+00:00",
+       "epochNs": 1797477473919041156,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+     }
+    ],
+    "transitions": [
+     {
+      "from": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social locals desk",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social works",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "social->social",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.911143 PM PST",
+       "utc": "2026-12-17T03:17:53.911143+00:00",
+       "epochNs": 1797477473911142596,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.911583 PM PST",
+       "utc": "2026-12-17T03:17:53.911583+00:00",
+       "epochNs": 1797477473911582661,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.00044,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social works",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "social->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 311.15,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.911583 PM PST",
+       "utc": "2026-12-17T03:17:53.911583+00:00",
+       "epochNs": 1797477473911582661,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.919022 PM PST",
+       "utc": "2026-12-17T03:17:53.919022+00:00",
+       "epochNs": 1797477473919022217,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.00744,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 41823.73,
+      "congestionRecordedHandoffsOnRoute": 2,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "inner",
+       "planet": "social",
+       "planetName": "Social Media Hub",
+       "station": "social warehouse",
+       "coordinates": {
+        "x": 82.9,
+        "y": 19.28,
+        "orbit": 90,
+        "baseAngle": 0.4,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->social",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 311.15,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.919022 PM PST",
+       "utc": "2026-12-17T03:17:53.919022+00:00",
+       "epochNs": 1797477473919022217,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.919041 PM PST",
+       "utc": "2026-12-17T03:17:53.919041+00:00",
+       "epochNs": 1797477473919041156,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 1.9e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 16429061.72,
+      "congestionRecordedHandoffsOnRoute": 2,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     }
+    ],
+    "contentHashes": {
+     "goods.md": "2020b8a919d4c09880344ace48d3406d17c6d28aad8901543f035f65a6a1fdf1",
+     "goods.html": "bc93f0a114df79fd772961250e1115781b961e852c618bd69880b1d4c72fa7c7",
+     "blank.csv": "518c4c444dbfb207c03e96a5cd4d09f2a4955c723085d0867e34a8dc2342174b",
+     "goods.ai.json": "7dd01d0d1b9099abc0662441b317a7ea9e68eb3aaf8ab7ece5815f81bfc3887b"
+    },
+    "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+    "recordHash": "0363e6e43d3b71f4db8dff3c713ac59ef9290c9a67e602a5eb978b5cbe27616e"
+   },
+   "chainHash": "bf4a057778ef1282c04ecb4b3f17086a75fb80777c10ff9c4967bfd46da6ae17"
+  },
+  {
+   "prev": "bf4a057778ef1282c04ecb4b3f17086a75fb80777c10ff9c4967bfd46da6ae17",
+   "record": {
+    "schema": "oc-location-spatial/1",
+    "subject": "OCF-FBE50D17",
+    "kind": "factory draft package",
+    "run": 18,
+    "tick": "UNKNOWN",
+    "events": [
+     {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:market",
+      "role": "locals",
+      "where": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market locals desk",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.930153 PM PST",
+       "utc": "2026-12-17T03:17:53.930153+00:00",
+       "epochNs": 1797477473930153044,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+     },
+     {
+      "n": 2,
+      "step": "make",
+      "who": "PACK-1",
+      "role": "maker",
+      "where": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market works",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.930586 PM PST",
+       "utc": "2026-12-17T03:17:53.930586+00:00",
+       "epochNs": 1797477473930585858,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+     },
+     {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker",
+      "where": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.938157 PM PST",
+       "utc": "2026-12-17T03:17:53.938157+00:00",
+       "epochNs": 1797477473938157013,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+     },
+     {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market warehouse",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "when": {
+       "pst": "2026-12-16 07:17:53.938178 PM PST",
+       "utc": "2026-12-17T03:17:53.938178+00:00",
+       "epochNs": 1797477473938177624,
+       "timezone": "America/Los_Angeles"
+      },
+      "run": 18,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+     }
+    ],
+    "transitions": [
+     {
+      "from": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market locals desk",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market works",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "market->market",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.930153 PM PST",
+       "utc": "2026-12-17T03:17:53.930153+00:00",
+       "epochNs": 1797477473930153044,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.930586 PM PST",
+       "utc": "2026-12-17T03:17:53.930586+00:00",
+       "epochNs": 1797477473930585858,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000433,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 0,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market works",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "market->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 192.91,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.930586 PM PST",
+       "utc": "2026-12-17T03:17:53.930586+00:00",
+       "epochNs": 1797477473930585858,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.938157 PM PST",
+       "utc": "2026-12-17T03:17:53.938157+00:00",
+       "epochNs": 1797477473938157013,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.007571,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 25479.6,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     },
+     {
+      "from": {
+       "sector": "outer",
+       "planet": "assay",
+       "planetName": "The Assay",
+       "station": "assay works",
+       "coordinates": {
+        "x": 291.76,
+        "y": 249.92,
+        "orbit": 540,
+        "baseAngle": 1.0,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "to": {
+       "sector": "middle",
+       "planet": "market",
+       "planetName": "Consumer Market",
+       "station": "market warehouse",
+       "coordinates": {
+        "x": 117.77,
+        "y": 166.6,
+        "orbit": 325,
+        "baseAngle": 1.2,
+        "units": "map units",
+        "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+       }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->market",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 192.91,
+      "depart": {
+       "pst": "2026-12-16 07:17:53.938157 PM PST",
+       "utc": "2026-12-17T03:17:53.938157+00:00",
+       "epochNs": 1797477473938157013,
+       "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+       "pst": "2026-12-16 07:17:53.938178 PM PST",
+       "utc": "2026-12-17T03:17:53.938178+00:00",
+       "epochNs": 1797477473938177624,
+       "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.1e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 9359565.28,
+      "congestionRecordedHandoffsOnRoute": 1,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+     }
+    ],
+    "contentHashes": {
+     "goods.md": "da0ead4e618238ef1a739ccf318e1e6e01785e928efaa2b56c0426d184369bab",
+     "goods.html": "2223c610710fcc79ca64bb13525f9a145c141799ed9066000555c338557aa031",
+     "blank.csv": "2cbf1e11b9448b66024e0adec91758616c834dd48204319d1631d94a13162023",
+     "goods.ai.json": "fe618a6389613e6ffdda16d0ccc991307dda42d1a05a8e0a64ad30e748013e11"
+    },
+    "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+    "recordHash": "cbc50ff16b77fe0ba15a7a673c22402787ce882a2c7798d8119f3c4be6b98da1"
+   },
+   "chainHash": "9a02e23ba8bc40bbb31c0fa4224be39be3ff33f2c50126bfae90c0c76e39c04b"
   }
  ],
  "movement": {
@@ -11396,36 +12302,39 @@
     "trailStrength": "UNKNOWN"
    },
    "command->command": {
-    "handoffs": 3,
+    "handoffs": 4,
     "distanceMapUnits": 0.0,
     "runs": [
      15,
-     16
+     16,
+     18
     ],
-    "avgTravelSeconds": 0.001307,
-    "congestion": 3,
+    "avgTravelSeconds": 0.002628,
+    "congestion": 4,
     "trailStrength": "UNKNOWN"
    },
    "command->assay": {
+    "handoffs": 5,
+    "distanceMapUnits": 384.17,
+    "runs": [
+     15,
+     16,
+     18
+    ],
+    "avgTravelSeconds": 0.001939,
+    "congestion": 5,
+    "trailStrength": "UNKNOWN"
+   },
+   "assay->command": {
     "handoffs": 4,
     "distanceMapUnits": 384.17,
     "runs": [
      15,
-     16
+     16,
+     18
     ],
-    "avgTravelSeconds": 0.000508,
+    "avgTravelSeconds": 3.3e-05,
     "congestion": 4,
-    "trailStrength": "UNKNOWN"
-   },
-   "assay->command": {
-    "handoffs": 3,
-    "distanceMapUnits": 384.17,
-    "runs": [
-     15,
-     16
-    ],
-    "avgTravelSeconds": 3.4e-05,
-    "congestion": 3,
     "trailStrength": "UNKNOWN"
    },
    "command->social": {
@@ -11440,25 +12349,27 @@
     "trailStrength": "UNKNOWN"
    },
    "social->assay": {
-    "handoffs": 2,
+    "handoffs": 3,
     "distanceMapUnits": 311.15,
     "runs": [
      15,
-     16
+     16,
+     18
     ],
-    "avgTravelSeconds": 0.000636,
-    "congestion": 2,
+    "avgTravelSeconds": 0.002904,
+    "congestion": 3,
     "trailStrength": "UNKNOWN"
    },
    "assay->social": {
-    "handoffs": 2,
+    "handoffs": 3,
     "distanceMapUnits": 311.15,
     "runs": [
      15,
-     16
+     16,
+     18
     ],
     "avgTravelSeconds": 2e-05,
-    "congestion": 2,
+    "congestion": 3,
     "trailStrength": "UNKNOWN"
    },
    "command->ebook": {
@@ -11595,23 +12506,25 @@
     "trailStrength": "UNKNOWN"
    },
    "market->assay": {
-    "handoffs": 1,
+    "handoffs": 2,
     "distanceMapUnits": 192.91,
     "runs": [
-     15
+     15,
+     18
     ],
-    "avgTravelSeconds": 0.000935,
-    "congestion": 1,
+    "avgTravelSeconds": 0.004253,
+    "congestion": 2,
     "trailStrength": "UNKNOWN"
    },
    "assay->market": {
-    "handoffs": 1,
+    "handoffs": 2,
     "distanceMapUnits": 192.91,
     "runs": [
-     15
+     15,
+     18
     ],
-    "avgTravelSeconds": 2.6e-05,
-    "congestion": 1,
+    "avgTravelSeconds": 2.3e-05,
+    "congestion": 2,
     "trailStrength": "UNKNOWN"
    },
    "command->m2m": {
@@ -11949,6 +12862,26 @@
      17
     ],
     "avgTravelSeconds": 0.000592,
+    "congestion": 1,
+    "trailStrength": "UNKNOWN"
+   },
+   "social->social": {
+    "handoffs": 1,
+    "distanceMapUnits": 0.0,
+    "runs": [
+     18
+    ],
+    "avgTravelSeconds": 0.00044,
+    "congestion": 1,
+    "trailStrength": "UNKNOWN"
+   },
+   "market->market": {
+    "handoffs": 1,
+    "distanceMapUnits": 0.0,
+    "runs": [
+     18
+    ],
+    "avgTravelSeconds": 0.000433,
     "congestion": 1,
     "trailStrength": "UNKNOWN"
    }
@@ -13103,9 +14036,99 @@
     "step": "package_warehouse",
     "distanceMapUnits": 909.93,
     "travelSeconds": 3.7e-05
+   },
+   {
+    "at": "2026-12-17T03:17:53.892358+00:00",
+    "pst": "2026-12-16 07:17:53.892358 PM PST",
+    "run": 18,
+    "subject": "OCF-A8B05D4C",
+    "route": "command->command",
+    "step": "make",
+    "distanceMapUnits": 0.0,
+    "travelSeconds": 0.006589
+   },
+   {
+    "at": "2026-12-17T03:17:53.900022+00:00",
+    "pst": "2026-12-16 07:17:53.900022 PM PST",
+    "run": 18,
+    "subject": "OCF-A8B05D4C",
+    "route": "command->assay",
+    "step": "check",
+    "distanceMapUnits": 384.17,
+    "travelSeconds": 0.007664
+   },
+   {
+    "at": "2026-12-17T03:17:53.900051+00:00",
+    "pst": "2026-12-16 07:17:53.900051 PM PST",
+    "run": 18,
+    "subject": "OCF-A8B05D4C",
+    "route": "assay->command",
+    "step": "package_warehouse",
+    "distanceMapUnits": 384.17,
+    "travelSeconds": 2.9e-05
+   },
+   {
+    "at": "2026-12-17T03:17:53.911583+00:00",
+    "pst": "2026-12-16 07:17:53.911583 PM PST",
+    "run": 18,
+    "subject": "OCF-C84AAD92",
+    "route": "social->social",
+    "step": "make",
+    "distanceMapUnits": 0.0,
+    "travelSeconds": 0.00044
+   },
+   {
+    "at": "2026-12-17T03:17:53.919022+00:00",
+    "pst": "2026-12-16 07:17:53.919022 PM PST",
+    "run": 18,
+    "subject": "OCF-C84AAD92",
+    "route": "social->assay",
+    "step": "check",
+    "distanceMapUnits": 311.15,
+    "travelSeconds": 0.00744
+   },
+   {
+    "at": "2026-12-17T03:17:53.919041+00:00",
+    "pst": "2026-12-16 07:17:53.919041 PM PST",
+    "run": 18,
+    "subject": "OCF-C84AAD92",
+    "route": "assay->social",
+    "step": "package_warehouse",
+    "distanceMapUnits": 311.15,
+    "travelSeconds": 1.9e-05
+   },
+   {
+    "at": "2026-12-17T03:17:53.930586+00:00",
+    "pst": "2026-12-16 07:17:53.930586 PM PST",
+    "run": 18,
+    "subject": "OCF-FBE50D17",
+    "route": "market->market",
+    "step": "make",
+    "distanceMapUnits": 0.0,
+    "travelSeconds": 0.000433
+   },
+   {
+    "at": "2026-12-17T03:17:53.938157+00:00",
+    "pst": "2026-12-16 07:17:53.938157 PM PST",
+    "run": 18,
+    "subject": "OCF-FBE50D17",
+    "route": "market->assay",
+    "step": "check",
+    "distanceMapUnits": 192.91,
+    "travelSeconds": 0.007571
+   },
+   {
+    "at": "2026-12-17T03:17:53.938178+00:00",
+    "pst": "2026-12-16 07:17:53.938178 PM PST",
+    "run": 18,
+    "subject": "OCF-FBE50D17",
+    "route": "assay->market",
+    "step": "package_warehouse",
+    "distanceMapUnits": 192.91,
+    "travelSeconds": 2.1e-05
    }
   ],
-  "subjects": 32,
+  "subjects": 35,
   "basis": "recorded ledger handoffs only; congestion = recorded handoffs per route"
  }
 }
