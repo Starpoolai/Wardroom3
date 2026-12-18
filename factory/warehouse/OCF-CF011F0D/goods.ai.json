@@ -1,0 +1,52 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-CF011F0D",
+  "title": "Helper Rules Template \u2014 A Market Stall Edition",
+  "planet": "m2m",
+  "design": "rules_template",
+  "fields": [
+    "rule_id",
+    "helper_may",
+    "helper_must_not",
+    "escalate_when",
+    "approved_source",
+    "owner",
+    "reviewed_at"
+  ],
+  "job": "Bound a helper AI with approved sources and escalation",
+  "steps": [
+    "List what the helper may do, narrowly",
+    "List must_not in the same breath",
+    "Define escalate_when with examples",
+    "Tie every answer to an approved source",
+    "Owner reviews on a date, not someday",
+    "Fields, in order: rule_id, helper_may, helper_must_not, escalate_when, approved_source, owner, reviewed_at. Unknown stays UNKNOWN."
+  ],
+  "example": "May quote approved hours; must not discount; escalate complaints; source owner sheet; reviewed monthly",
+  "traps": [
+    "May list with no must_not",
+    "Escalation left to vibes",
+    "Unapproved sources creeping in"
+  ],
+  "refs": [
+    {
+      "topic": "JSON Schema keywords and drafts",
+      "title": "JSON file format: JSON Schema keywords and drafts",
+      "url": "https://fileformats.org/data/structured-text/json-schema/keywords/"
+    },
+    {
+      "topic": "JSON Schema 2020-12 explained",
+      "title": "JSON Schema Explained: 2020-12, Ajv and Zod",
+      "url": "https://techloghub.com/blog/json-schema-explained"
+    },
+    {
+      "topic": "stateless requests: version, identity, capabilities",
+      "title": "The 2026-07-28 Specification",
+      "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/#MAT-1b64ccdc5c"
+    }
+  ],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}

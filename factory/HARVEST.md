@@ -94,3 +94,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-0916B53A · assay · Provenance Passport — A Field Crew Edition · SEAL-1 → GUARD-1 79/100 capped
 - OCF-F006C130 · command · Standup and Decision Log — A Field Crew Edition · ATLAS → SEAL-1 79/100 capped
 - OCF-88F50524 · market · Local Evidence Dossier (Blank Rows) — A Field Crew Edition · LEDGER → SEAL-1 79/100 capped
+- OCF-A76674C9 · m2m · Intake Form and JSON Kit — A Market Stall Edition · CIPHER-X → STAGE-1 79/100 capped
+- OCF-CF011F0D · m2m · Helper Rules Template — A Market Stall Edition · CIPHER-X → GUARD-1 79/100 capped
+- OCF-5B6F00A6 · proving · Agent Scenario Test Pack — A Market Stall Edition · STAGE-1 → SEAL-1 79/100 capped

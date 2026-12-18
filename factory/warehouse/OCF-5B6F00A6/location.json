@@ -1,0 +1,298 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-5B6F00A6",
+  "kind": "factory draft package",
+  "run": 25,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:proving",
+      "role": "locals",
+      "where": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving locals desk",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 12:34:30.963189 PM PST",
+        "utc": "2026-12-18T20:34:30.963189+00:00",
+        "epochNs": 1797626070963188877,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 25,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "STAGE-1",
+      "role": "maker",
+      "where": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving works",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 12:34:30.963582 PM PST",
+        "utc": "2026-12-18T20:34:30.963582+00:00",
+        "epochNs": 1797626070963581575,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 25,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 12:34:30.973212 PM PST",
+        "utc": "2026-12-18T20:34:30.973212+00:00",
+        "epochNs": 1797626070973212223,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 25,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving warehouse",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 12:34:30.973237 PM PST",
+        "utc": "2026-12-18T20:34:30.973237+00:00",
+        "epochNs": 1797626070973236929,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 25,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving locals desk",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving works",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "proving->proving",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+        "pst": "2026-12-18 12:34:30.963189 PM PST",
+        "utc": "2026-12-18T20:34:30.963189+00:00",
+        "epochNs": 1797626070963188877,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 12:34:30.963582 PM PST",
+        "utc": "2026-12-18T20:34:30.963582+00:00",
+        "epochNs": 1797626070963581575,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000393,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 4,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving works",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "proving->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 909.93,
+      "depart": {
+        "pst": "2026-12-18 12:34:30.963582 PM PST",
+        "utc": "2026-12-18T20:34:30.963582+00:00",
+        "epochNs": 1797626070963581575,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 12:34:30.973212 PM PST",
+        "utc": "2026-12-18T20:34:30.973212+00:00",
+        "epochNs": 1797626070973212223,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.009631,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 94482.74,
+      "congestionRecordedHandoffsOnRoute": 9,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "proving",
+        "planetName": "The Proving Ground",
+        "station": "proving warehouse",
+        "coordinates": {
+          "x": -543.14,
+          "y": -111.9,
+          "orbit": 580,
+          "baseAngle": 3.5,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->proving",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 909.93,
+      "depart": {
+        "pst": "2026-12-18 12:34:30.973212 PM PST",
+        "utc": "2026-12-18T20:34:30.973212+00:00",
+        "epochNs": 1797626070973212223,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 12:34:30.973237 PM PST",
+        "utc": "2026-12-18T20:34:30.973237+00:00",
+        "epochNs": 1797626070973236929,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.5e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 36830324.62,
+      "congestionRecordedHandoffsOnRoute": 12,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "e00a5fec1d3e30db33463ec115d8c55a2812c1955e80cb90a23ef58f0414b966",
+    "goods.html": "1524af18612425caff182457941012f832bde81bfc2cfce70835a84fd69abf2b",
+    "blank.csv": "08f9b43293e227c66bf8b48573059fae8b8f9840958a820c8da4f51e1ec0e9bb",
+    "goods.ai.json": "ab95ae819acd9e879ef800b66d9aa2e429de6af84730af44ff9a42aae9e84056"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "ebb97e644f689f7007c163553dbb3bfddc90333a1b81d5ad6e2b7e3bfe923522"
+}
