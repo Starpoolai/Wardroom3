@@ -91,3 +91,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-4A24AB55 · proving · Human Rehearsal Report Form — A Field Crew Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-D1012221 · social · 30-Day Content Calendar (Blank) — A Field Crew Edition · VANTA → STAGE-1 79/100 capped
 - OCF-79523FF4 · influencer · Short-Video Shot List — A Field Crew Edition · MUSE-9 → STAGE-1 79/100 capped
+- OCF-0916B53A · assay · Provenance Passport — A Field Crew Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-F006C130 · command · Standup and Decision Log — A Field Crew Edition · ATLAS → SEAL-1 79/100 capped
+- OCF-88F50524 · market · Local Evidence Dossier (Blank Rows) — A Field Crew Edition · LEDGER → SEAL-1 79/100 capped

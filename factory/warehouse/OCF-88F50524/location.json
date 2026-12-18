@@ -1,0 +1,298 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-88F50524",
+  "kind": "factory draft package",
+  "run": 24,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:market",
+      "role": "locals",
+      "where": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market locals desk",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 07:48:41.971496 AM PST",
+        "utc": "2026-12-18T15:48:41.971496+00:00",
+        "epochNs": 1797608921971496147,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 24,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "LEDGER",
+      "role": "maker",
+      "where": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market works",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 07:48:41.972291 AM PST",
+        "utc": "2026-12-18T15:48:41.972291+00:00",
+        "epochNs": 1797608921972290497,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 24,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "SEAL-1",
+      "role": "checker",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 07:48:41.990384 AM PST",
+        "utc": "2026-12-18T15:48:41.990384+00:00",
+        "epochNs": 1797608921990384475,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 24,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market warehouse",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-18 07:48:41.990422 AM PST",
+        "utc": "2026-12-18T15:48:41.990422+00:00",
+        "epochNs": 1797608921990421764,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 24,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market locals desk",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market works",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "market->market",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+        "pst": "2026-12-18 07:48:41.971496 AM PST",
+        "utc": "2026-12-18T15:48:41.971496+00:00",
+        "epochNs": 1797608921971496147,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 07:48:41.972291 AM PST",
+        "utc": "2026-12-18T15:48:41.972291+00:00",
+        "epochNs": 1797608921972290497,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000794,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 3,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market works",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "market->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 192.91,
+      "depart": {
+        "pst": "2026-12-18 07:48:41.972291 AM PST",
+        "utc": "2026-12-18T15:48:41.972291+00:00",
+        "epochNs": 1797608921972290497,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 07:48:41.990384 AM PST",
+        "utc": "2026-12-18T15:48:41.990384+00:00",
+        "epochNs": 1797608921990384475,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.018094,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 10661.56,
+      "congestionRecordedHandoffsOnRoute": 4,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "market",
+        "planetName": "Consumer Market",
+        "station": "market warehouse",
+        "coordinates": {
+          "x": 117.77,
+          "y": 166.6,
+          "orbit": 325,
+          "baseAngle": 1.2,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->market",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 192.91,
+      "depart": {
+        "pst": "2026-12-18 07:48:41.990384 AM PST",
+        "utc": "2026-12-18T15:48:41.990384+00:00",
+        "epochNs": 1797608921990384475,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-18 07:48:41.990422 AM PST",
+        "utc": "2026-12-18T15:48:41.990422+00:00",
+        "epochNs": 1797608921990421764,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 3.7e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 5173375.53,
+      "congestionRecordedHandoffsOnRoute": 4,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "fe39629d9157665028c9024ffb02f84b84fb017e722afbf299b2be38e84722f8",
+    "goods.html": "8159d250662073dddd003593b6eda6ae3ebdc720837c09f2dc5c5cd2135437b1",
+    "blank.csv": "81bba267e158ce485ac6b6d797888591a34c9b5f1ba902fc12054293465b7781",
+    "goods.ai.json": "8134d610df70bd1cd73d7acd23854e98b22eb7cbe6db0910523029e2a71e399d"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "1e21651463b348d34e5c43c03b15d10ecec92e2a20efc3c335bd904931b1456b"
+}

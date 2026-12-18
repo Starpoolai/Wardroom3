@@ -1,0 +1,225 @@
+{
+  "sku": "OCF-F006C130",
+  "combo": "standup_decision_log|a field crew",
+  "title": "Standup and Decision Log \u2014 A Field Crew Edition",
+  "planet": "command",
+  "design": "standup_decision_log",
+  "maker": "ATLAS",
+  "checker": "SEAL-1",
+  "locals": "locals:command",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "545577d20b912ee66fd3bf602870b16b2aaef3c69dbbc953033582606c231a8d",
+    "goods.html": "dc42330db07c2270bc1197b663c0f80a937ff675df1e5921cb5bf864df846097",
+    "blank.csv": "064bd3db7dd2fcfc0cfc4e773f7f42e5a14bd68ad3903b546f6e83060baea4e8",
+    "goods.ai.json": "478c7163e439937f82a018cf6126ce02e73362e5afe7267cf55dd69bc99dc542"
+  },
+  "run": 24,
+  "location": {
+    "recordHash": "5f80e60a86f6f121d49d6658eb0102f1fb7ef0e7a3ff3bf56be76e72fc06fa87",
+    "file": "location.json",
+    "events": 4,
+    "transitions": 3
+  },
+  "tradeNext": {
+    "sku": "OCF-F006C130",
+    "from": "command",
+    "to": "assay",
+    "team": "Trust Desk Core",
+    "cargo": "checked draft + manifest + hashes",
+    "nextJob": "provenance, hashes, rights UNKNOWN until proved",
+    "orbitals": "internal receipt only, no dollars, no sale"
+  },
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "24:OCF-F006C130",
+    "seedHash": "64e716b1",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Tailor",
+      "level": "Seasoned Expert"
+    },
+    "skin": "Chef",
+    "tone": "Careful",
+    "voice": "Natural",
+    "temperature": 64,
+    "task": "produce checked drafts",
+    "tools": [
+      "ingredients",
+      "recipe",
+      "shelf"
+    ],
+    "planet": "command",
+    "lane": "standup_decision_log",
+    "physical": {
+      "routing": "strongest eligible trail",
+      "speed": 1.0,
+      "checkingPasses": 2,
+      "job": {
+        "station": "command specialty factory",
+        "lane": "standup_decision_log",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "incident management",
+          "escalation",
+          "service-level agreement",
+          "decision table",
+          "NIST AI Risk Management Framework",
+          "OWASP Top 10 for LLM Applications",
+          "queues, assignments, handoff cards and decision logs",
+          "queue triage"
+        ],
+        "publicFound": [
+          {
+            "title": "Incident management",
+            "url": "https://en.wikipedia.org/wiki/Incident_management"
+          },
+          {
+            "title": "Escalation",
+            "url": "https://en.wikipedia.org/wiki/Escalation"
+          },
+          {
+            "title": "Service-level agreement",
+            "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+          },
+          {
+            "title": "Decision table",
+            "url": "https://en.wikipedia.org/wiki/Decision_table"
+          }
+        ],
+        "receipt": {
+          "recorded": 8,
+          "public": 4,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "incident": [
+            0,
+            8
+          ],
+          "management": [
+            0,
+            4,
+            8
+          ],
+          "escalation": [
+            1,
+            9
+          ],
+          "service": [
+            2,
+            10
+          ],
+          "level": [
+            2,
+            10
+          ],
+          "agreement": [
+            2,
+            10
+          ],
+          "decision": [
+            3,
+            6,
+            11
+          ],
+          "table": [
+            3,
+            11
+          ],
+          "nist": [
+            4
+          ],
+          "risk": [
+            4
+          ],
+          "framework": [
+            4
+          ],
+          "owasp": [
+            5
+          ],
+          "applications": [
+            5
+          ],
+          "queues": [
+            6
+          ],
+          "assignments": [
+            6
+          ],
+          "handoff": [
+            6
+          ],
+          "cards": [
+            6
+          ],
+          "logs": [
+            6
+          ],
+          "queue": [
+            7
+          ],
+          "triage": [
+            7
+          ]
+        },
+        "cues": {
+          "persona": "Tailor Seasoned Expert, Chef, Careful",
+          "timing": "make, check, teach",
+          "trails": "10 recorded topics on command trails",
+          "tools": [
+            "ingredients",
+            "recipe",
+            "shelf"
+          ]
+        },
+        "receipt": {
+          "indexed": 12,
+          "terms": 20
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "fourier",
+        "name": "Fourier Analysis",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "sde",
+        "name": "Noise-to-Form SDE",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}
