@@ -1,0 +1,54 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-E2A74353",
+  "title": "Handoff Cards \u2014 A Field Crew Edition",
+  "planet": "command",
+  "design": "handoff_cards",
+  "fields": [
+    "card_id",
+    "from_person",
+    "to_person",
+    "one_line",
+    "owner",
+    "next_step",
+    "due_at",
+    "proof_link",
+    "accepted_at"
+  ],
+  "job": "Pass one live obligation between two named people without a meeting",
+  "steps": [
+    "Write the obligation in one sentence a stranger could act on",
+    "Name exactly one owner; a card with two owners has none",
+    "Give the next physical step, not a goal",
+    "Attach the proof link the receiver will open first",
+    "Receiver stamps accepted_at or sends the card back with the missing piece",
+    "Fields, in order: card_id, from_person, to_person, one_line, owner, next_step, due_at, proof_link, accepted_at. Unknown stays UNKNOWN."
+  ],
+  "example": "card H-14: night lead to opener, 'supplier shorted two cases', owner opener, next step photograph shelf and call supplier by 9, proof is delivery slip, accepted 06:12",
+  "traps": [
+    "Vague one_line like 'handle it'",
+    "No accepted_at means the handoff never landed",
+    "Proof promised later instead of linked"
+  ],
+  "refs": [
+    {
+      "topic": "incident management",
+      "title": "Incident management",
+      "url": "https://en.wikipedia.org/wiki/Incident_management"
+    },
+    {
+      "topic": "escalation",
+      "title": "Escalation",
+      "url": "https://en.wikipedia.org/wiki/Escalation"
+    },
+    {
+      "topic": "service-level agreement",
+      "title": "Service-level agreement",
+      "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+    }
+  ],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}

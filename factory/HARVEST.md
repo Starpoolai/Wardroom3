@@ -85,3 +85,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-27F83E47 · m2m · Intake Form and JSON Kit — A Field Crew Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-22FF0C6F · m2m · Helper Rules Template — A Field Crew Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-4563E8E3 · proving · Agent Scenario Test Pack — A Field Crew Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-E2A74353 · command · Handoff Cards — A Field Crew Edition · QUILL → SEAL-1 79/100 capped
+- OCF-EB1CC0C3 · social · AEO Storefront Skeleton (Blank) — A Field Crew Edition · AEO-1 → SEAL-1 79/100 capped
+- OCF-F041514E · market · Listing Readiness Checklist — A Field Crew Edition · PACK-1 → SEAL-1 79/100 capped
