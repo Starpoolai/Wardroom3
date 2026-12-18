@@ -88,3 +88,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-E2A74353 · command · Handoff Cards — A Field Crew Edition · QUILL → SEAL-1 79/100 capped
 - OCF-EB1CC0C3 · social · AEO Storefront Skeleton (Blank) — A Field Crew Edition · AEO-1 → SEAL-1 79/100 capped
 - OCF-F041514E · market · Listing Readiness Checklist — A Field Crew Edition · PACK-1 → SEAL-1 79/100 capped
+- OCF-4A24AB55 · proving · Human Rehearsal Report Form — A Field Crew Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-D1012221 · social · 30-Day Content Calendar (Blank) — A Field Crew Edition · VANTA → STAGE-1 79/100 capped
+- OCF-79523FF4 · influencer · Short-Video Shot List — A Field Crew Edition · MUSE-9 → STAGE-1 79/100 capped
