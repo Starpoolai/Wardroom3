@@ -100,3 +100,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-BA6E61C7 · command · Handoff Cards — A Market Stall Edition · QUILL → SEAL-1 79/100 capped
 - OCF-3599C581 · social · AEO Storefront Skeleton (Blank) — A Market Stall Edition · AEO-1 → SEAL-1 79/100 capped
 - OCF-48B517FA · market · Listing Readiness Checklist — A Market Stall Edition · PACK-1 → SEAL-1 79/100 capped
+- OCF-A2B41F55 · proving · Human Rehearsal Report Form — A Market Stall Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-BE077EF6 · social · 30-Day Content Calendar (Blank) — A Market Stall Edition · VANTA → STAGE-1 79/100 capped
+- OCF-3B8EA4D9 · influencer · Short-Video Shot List — A Market Stall Edition · MUSE-9 → STAGE-1 79/100 capped
