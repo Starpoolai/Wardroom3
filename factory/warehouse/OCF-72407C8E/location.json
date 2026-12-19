@@ -1,0 +1,298 @@
+{
+  "schema": "oc-location-spatial/1",
+  "subject": "OCF-72407C8E",
+  "kind": "factory draft package",
+  "run": 29,
+  "tick": "UNKNOWN",
+  "events": [
+    {
+      "n": 1,
+      "step": "locals_filing",
+      "who": "locals:m2m",
+      "role": "locals",
+      "where": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m locals desk",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-19 10:29:19.223655 AM PST",
+        "utc": "2026-12-19T18:29:19.223655+00:00",
+        "epochNs": 1797704959223655403,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 29,
+      "tick": "UNKNOWN",
+      "route": "planet data pipeline",
+      "note": ""
+    },
+    {
+      "n": 2,
+      "step": "make",
+      "who": "CIPHER-X",
+      "role": "maker",
+      "where": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m works",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-19 10:29:19.224194 AM PST",
+        "utc": "2026-12-19T18:29:19.224194+00:00",
+        "epochNs": 1797704959224193678,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 29,
+      "tick": "UNKNOWN",
+      "route": "checked draft lane",
+      "note": ""
+    },
+    {
+      "n": 3,
+      "step": "check",
+      "who": "GUARD-1",
+      "role": "checker",
+      "where": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-19 10:29:19.239407 AM PST",
+        "utc": "2026-12-19T18:29:19.239407+00:00",
+        "epochNs": 1797704959239406834,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 29,
+      "tick": "UNKNOWN",
+      "route": "verification pipeline",
+      "note": ""
+    },
+    {
+      "n": 4,
+      "step": "package_warehouse",
+      "who": "PACK-1",
+      "role": "packager",
+      "where": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m warehouse",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "when": {
+        "pst": "2026-12-19 10:29:19.239435 AM PST",
+        "utc": "2026-12-19T18:29:19.239435+00:00",
+        "epochNs": 1797704959239435181,
+        "timezone": "America/Los_Angeles"
+      },
+      "run": 29,
+      "tick": "UNKNOWN",
+      "route": "packaging pipeline",
+      "note": ""
+    }
+  ],
+  "transitions": [
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m locals desk",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m works",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "locals_filing",
+      "toStep": "make",
+      "route": "m2m->m2m",
+      "pipeline": "checked draft lane",
+      "distanceMapUnits": 0.0,
+      "depart": {
+        "pst": "2026-12-19 10:29:19.223655 AM PST",
+        "utc": "2026-12-19T18:29:19.223655+00:00",
+        "epochNs": 1797704959223655403,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-19 10:29:19.224194 AM PST",
+        "utc": "2026-12-19T18:29:19.224194+00:00",
+        "epochNs": 1797704959224193678,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.000538,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 0.0,
+      "congestionRecordedHandoffsOnRoute": 7,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m works",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "make",
+      "toStep": "check",
+      "route": "m2m->assay",
+      "pipeline": "verification pipeline",
+      "distanceMapUnits": 716.23,
+      "depart": {
+        "pst": "2026-12-19 10:29:19.224194 AM PST",
+        "utc": "2026-12-19T18:29:19.224194+00:00",
+        "epochNs": 1797704959224193678,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-19 10:29:19.239407 AM PST",
+        "utc": "2026-12-19T18:29:19.239407+00:00",
+        "epochNs": 1797704959239406834,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 0.015213,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 47079.65,
+      "congestionRecordedHandoffsOnRoute": 9,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    },
+    {
+      "from": {
+        "sector": "outer",
+        "planet": "assay",
+        "planetName": "The Assay",
+        "station": "assay works",
+        "coordinates": {
+          "x": 291.76,
+          "y": 249.92,
+          "orbit": 540,
+          "baseAngle": 1.0,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "to": {
+        "sector": "middle",
+        "planet": "m2m",
+        "planetName": "M2M Exchange",
+        "station": "m2m warehouse",
+        "coordinates": {
+          "x": -357.72,
+          "y": -52.0,
+          "orbit": 370,
+          "baseAngle": 3.4,
+          "units": "map units",
+          "basis": "recorded base map index.html; live browser angle UNKNOWN headless"
+        }
+      },
+      "fromStep": "check",
+      "toStep": "package_warehouse",
+      "route": "assay->m2m",
+      "pipeline": "packaging pipeline",
+      "distanceMapUnits": 716.23,
+      "depart": {
+        "pst": "2026-12-19 10:29:19.239407 AM PST",
+        "utc": "2026-12-19T18:29:19.239407+00:00",
+        "epochNs": 1797704959239406834,
+        "timezone": "America/Los_Angeles"
+      },
+      "arrive": {
+        "pst": "2026-12-19 10:29:19.239435 AM PST",
+        "utc": "2026-12-19T18:29:19.239435+00:00",
+        "epochNs": 1797704959239435181,
+        "timezone": "America/Los_Angeles"
+      },
+      "travelSeconds": 2.8e-05,
+      "waitSeconds": "UNKNOWN",
+      "speedMapUnitsPerSecond": 25266518.5,
+      "congestionRecordedHandoffsOnRoute": 9,
+      "trailStrength": "UNKNOWN",
+      "basis": "real program-clock handoff between assigned stations; base-map distance; not ship flight"
+    }
+  ],
+  "contentHashes": {
+    "goods.md": "80736398324028a14e997a3512d5be9bc9e8c3540b5b9cca743f77f87af5998b",
+    "goods.html": "3a6a479e9434c6c90301fa91ed30e94038681904c383b8a27d16c15d2716eafe",
+    "blank.csv": "8a53f004168ef007ce0be62b61b4094feed47f9c0a6e1b6154621875f72098d7",
+    "goods.ai.json": "a1638da93fe3d3445be6833f7bc67cdd3f96630eb273daf2a4e4f1ceaad2e849"
+  },
+  "honest": "Assigned stations, real program clock, recorded base-map coordinates. Live angle, wait and trail strength UNKNOWN where not measured.",
+  "recordHash": "c93a243562a2de35612cd3c1185adfdbe86794f3d0ef34e0cd869e47a02722cd"
+}
