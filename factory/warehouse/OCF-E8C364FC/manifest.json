@@ -1,0 +1,217 @@
+{
+  "sku": "OCF-E8C364FC",
+  "combo": "provenance_passport|a market stall",
+  "title": "Provenance Passport \u2014 A Market Stall Edition",
+  "planet": "assay",
+  "design": "provenance_passport",
+  "maker": "SEAL-1",
+  "checker": "GUARD-1",
+  "locals": "locals:assay",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "09c4a8b95970d22db1f6e44be2e898cf7003c3df2a9ae03f347b5d26cddcb6a8",
+    "goods.html": "5e069b02771206b2b13adebc8adb1aee92ccbe11fa0aa1f1aaf49799a56e6ad8",
+    "blank.csv": "537ce875b687f324fdf2ed0dcc6f81f2d4fff163794656b0c6064c0e03374a77",
+    "goods.ai.json": "224fa63cd3eead414adf772b95bde775a4158bda3ef58d1e6a395d47ec6d0a8f"
+  },
+  "run": 28,
+  "location": {
+    "recordHash": "977511480ffba8f1c058acd0d87ea3591333658ea44d3de5be3b0bbd5363665c",
+    "file": "location.json",
+    "events": 4,
+    "transitions": 3
+  },
+  "tradeNext": {
+    "sku": "OCF-E8C364FC",
+    "from": "assay",
+    "to": "m2m",
+    "team": "Trust Desk Core",
+    "cargo": "checked draft + manifest + hashes",
+    "nextJob": "intake schemas, helper rules, JSON; private data stays out",
+    "orbitals": "internal receipt only, no dollars, no sale"
+  },
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "28:OCF-E8C364FC",
+    "seedHash": "8bde82b6",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Klik",
+      "level": "Experienced"
+    },
+    "skin": "Secretary",
+    "tone": "Action",
+    "voice": "Deep",
+    "temperature": 48,
+    "task": "produce checked drafts",
+    "tools": [
+      "index",
+      "calendar",
+      "packet"
+    ],
+    "planet": "assay",
+    "lane": "provenance_passport",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "assay specialty factory",
+        "lane": "provenance_passport",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "provenance",
+          "audit trail",
+          "chain of custody",
+          "cryptographic hash function",
+          "W3C PROV-O",
+          "SPDX License List",
+          "SLSA Provenance",
+          "checks: hashes, provenance passports and audit labels"
+        ],
+        "publicFound": [
+          {
+            "title": "Provenance",
+            "url": "https://en.wikipedia.org/wiki/Provenance"
+          },
+          {
+            "title": "Audit trail",
+            "url": "https://en.wikipedia.org/wiki/Audit_trail"
+          },
+          {
+            "title": "Chain of custody",
+            "url": "https://en.wikipedia.org/wiki/Chain_of_custody"
+          },
+          {
+            "title": "Cryptographic hash function",
+            "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
+          }
+        ],
+        "receipt": {
+          "recorded": 8,
+          "public": 4,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "provenance": [
+            0,
+            6,
+            7,
+            8
+          ],
+          "audit": [
+            1,
+            7,
+            9
+          ],
+          "trail": [
+            1,
+            9
+          ],
+          "chain": [
+            2,
+            10
+          ],
+          "custody": [
+            2,
+            10
+          ],
+          "cryptographic": [
+            3,
+            11
+          ],
+          "hash": [
+            3,
+            11
+          ],
+          "function": [
+            3,
+            11
+          ],
+          "prov": [
+            4
+          ],
+          "spdx": [
+            5
+          ],
+          "license": [
+            5
+          ],
+          "list": [
+            5
+          ],
+          "slsa": [
+            6
+          ],
+          "checks": [
+            7
+          ],
+          "hashes": [
+            7
+          ],
+          "passports": [
+            7
+          ],
+          "labels": [
+            7
+          ]
+        },
+        "cues": {
+          "persona": "Klik Experienced, Secretary, Action",
+          "timing": "check first, move exact",
+          "trails": "10 recorded topics on assay trails",
+          "tools": [
+            "index",
+            "calendar",
+            "packet"
+          ]
+        },
+        "receipt": {
+          "indexed": 12,
+          "terms": 17
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "sde",
+        "name": "Noise-to-Form SDE",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "fourier",
+        "name": "Fourier Analysis",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}

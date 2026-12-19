@@ -103,3 +103,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-A2B41F55 · proving · Human Rehearsal Report Form — A Market Stall Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-BE077EF6 · social · 30-Day Content Calendar (Blank) — A Market Stall Edition · VANTA → STAGE-1 79/100 capped
 - OCF-3B8EA4D9 · influencer · Short-Video Shot List — A Market Stall Edition · MUSE-9 → STAGE-1 79/100 capped
+- OCF-E8C364FC · assay · Provenance Passport — A Market Stall Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-5BFD48A5 · command · Standup and Decision Log — A Market Stall Edition · ATLAS → SEAL-1 79/100 capped
+- OCF-09A25EA5 · market · Local Evidence Dossier (Blank Rows) — A Market Stall Edition · LEDGER → SEAL-1 79/100 capped

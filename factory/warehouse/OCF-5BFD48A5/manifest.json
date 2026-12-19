@@ -1,0 +1,225 @@
+{
+  "sku": "OCF-5BFD48A5",
+  "combo": "standup_decision_log|a market stall",
+  "title": "Standup and Decision Log \u2014 A Market Stall Edition",
+  "planet": "command",
+  "design": "standup_decision_log",
+  "maker": "ATLAS",
+  "checker": "SEAL-1",
+  "locals": "locals:command",
+  "score_capped": 79,
+  "state": "draft_needs_review",
+  "buyerReady": false,
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "files": {
+    "goods.md": "c6ea7a985854a310dc9d8670aab7737f5807c935378c03986423bb30fab041b2",
+    "goods.html": "b14f9f42cbb22ea5f78328e15f8ab829d68cabf1ac878df72efffa370750351a",
+    "blank.csv": "064bd3db7dd2fcfc0cfc4e773f7f42e5a14bd68ad3903b546f6e83060baea4e8",
+    "goods.ai.json": "ae6d870205a472ddf1d82b25abb81942302842a9b0dd23332d268364e0853f67"
+  },
+  "run": 28,
+  "location": {
+    "recordHash": "841c38570e7dd02ad813aec8e3d25f7f526d8131fdba73d91f151fbd669948b1",
+    "file": "location.json",
+    "events": 4,
+    "transitions": 3
+  },
+  "tradeNext": {
+    "sku": "OCF-5BFD48A5",
+    "from": "command",
+    "to": "assay",
+    "team": "Trust Desk Core",
+    "cargo": "checked draft + manifest + hashes",
+    "nextJob": "provenance, hashes, rights UNKNOWN until proved",
+    "orbitals": "internal receipt only, no dollars, no sale"
+  },
+  "climate": {
+    "chip": "OC Climate Chip (shrunk UTCC)",
+    "seed": "28:OCF-5BFD48A5",
+    "seedHash": "a29fb183",
+    "reproducible": true,
+    "auto": true,
+    "mustPick": false,
+    "character": {
+      "name": "Tailor",
+      "level": "Seasoned Expert"
+    },
+    "skin": "Construction",
+    "tone": "Action",
+    "voice": "Bright",
+    "temperature": 43,
+    "task": "produce checked drafts",
+    "tools": [
+      "schema",
+      "bench",
+      "checker"
+    ],
+    "planet": "command",
+    "lane": "standup_decision_log",
+    "physical": {
+      "routing": "direct checked lane",
+      "speed": 0.85,
+      "checkingPasses": 3,
+      "job": {
+        "station": "command specialty factory",
+        "lane": "standup_decision_log",
+        "input": "recorded context, trails and energy",
+        "output": "checked draft or honest standby"
+      }
+    },
+    "hands": {
+      "right": {
+        "hand": "Right Hand",
+        "job": "retrieve only",
+        "order": [
+          "recorded OC/private library first",
+          "approved public data"
+        ],
+        "recordedFound": [
+          "incident management",
+          "escalation",
+          "service-level agreement",
+          "decision table",
+          "NIST AI Risk Management Framework",
+          "OWASP Top 10 for LLM Applications",
+          "queues, assignments, handoff cards and decision logs",
+          "queue triage"
+        ],
+        "publicFound": [
+          {
+            "title": "Incident management",
+            "url": "https://en.wikipedia.org/wiki/Incident_management"
+          },
+          {
+            "title": "Escalation",
+            "url": "https://en.wikipedia.org/wiki/Escalation"
+          },
+          {
+            "title": "Service-level agreement",
+            "url": "https://en.wikipedia.org/wiki/Service-level_agreement"
+          },
+          {
+            "title": "Decision table",
+            "url": "https://en.wikipedia.org/wiki/Decision_table"
+          }
+        ],
+        "receipt": {
+          "recorded": 8,
+          "public": 4,
+          "honest": "only listed records retrieved"
+        }
+      },
+      "left": {
+        "hand": "Left Hand",
+        "job": "index and cue only",
+        "index": {
+          "incident": [
+            0,
+            8
+          ],
+          "management": [
+            0,
+            4,
+            8
+          ],
+          "escalation": [
+            1,
+            9
+          ],
+          "service": [
+            2,
+            10
+          ],
+          "level": [
+            2,
+            10
+          ],
+          "agreement": [
+            2,
+            10
+          ],
+          "decision": [
+            3,
+            6,
+            11
+          ],
+          "table": [
+            3,
+            11
+          ],
+          "nist": [
+            4
+          ],
+          "risk": [
+            4
+          ],
+          "framework": [
+            4
+          ],
+          "owasp": [
+            5
+          ],
+          "applications": [
+            5
+          ],
+          "queues": [
+            6
+          ],
+          "assignments": [
+            6
+          ],
+          "handoff": [
+            6
+          ],
+          "cards": [
+            6
+          ],
+          "logs": [
+            6
+          ],
+          "queue": [
+            7
+          ],
+          "triage": [
+            7
+          ]
+        },
+        "cues": {
+          "persona": "Tailor Seasoned Expert, Construction, Action",
+          "timing": "check first, move exact",
+          "trails": "10 recorded topics on command trails",
+          "tools": [
+            "schema",
+            "bench",
+            "checker"
+          ]
+        },
+        "receipt": {
+          "indexed": 12,
+          "terms": 20
+        }
+      }
+    },
+    "mathAbility": {
+      "primary": {
+        "id": "optimization",
+        "name": "Optimization",
+        "level": 1,
+        "XP": 0,
+        "training": "teach-back + recorded checked work only",
+        "physicalEffect": "routed first to matching creative-math jobs; gates decide"
+      },
+      "secondary": {
+        "id": "fourier",
+        "name": "Fourier Analysis",
+        "level": 0
+      },
+      "diversity": "seeded, planet-weighted, crowded abilities weighted down"
+    },
+    "rejectedCombos": [],
+    "gates": "recorded truth, independent checker, similarity, Echo audit, Iceman freeze, human rehearsal, rights, owner",
+    "rule": "Climate influences. Gates decide. Gates never melt.",
+    "lore": "Dec 15, 2026, Supreme Grand Architect: every tap a UTCC combination, nobody has to pick, randomized generative and it just produces."
+  }
+}

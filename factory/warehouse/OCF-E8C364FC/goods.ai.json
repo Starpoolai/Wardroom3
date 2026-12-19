@@ -1,0 +1,58 @@
+{
+  "schema": "oc-factory-goods/1",
+  "sku": "OCF-E8C364FC",
+  "title": "Provenance Passport \u2014 A Market Stall Edition",
+  "planet": "assay",
+  "design": "provenance_passport",
+  "fields": [
+    "entity_id",
+    "entity_name",
+    "activity",
+    "agent",
+    "started_at",
+    "ended_at",
+    "source_url",
+    "source_checked_at",
+    "input_hash",
+    "output_hash",
+    "rights_status",
+    "rehearsal_status"
+  ],
+  "job": "Prove where a thing came from: entity, activity, agent",
+  "steps": [
+    "Name the entity and give it a stable id",
+    "Record the activity that made it and the agent responsible",
+    "Start and end times, not just a date",
+    "Source url with its checked_at, or UNKNOWN if there is none",
+    "Hash each file with sha256 (any sha256 tool; paste the full 64 characters), rights and rehearsal stated, UNKNOWN never upgraded by hope",
+    "File the finished page with the thing it describes, where the next person will actually look",
+    "Fields, in order: entity_id, entity_name, activity, agent, started_at, ended_at, source_url, source_checked_at, input_hash, output_hash, rights_status, rehearsal_status. Unknown stays UNKNOWN."
+  ],
+  "example": "Entity draft OCF-6A68B9AA, activity factory run 9, agent QUILL checked SEAL-1, hashes recorded, rights UNKNOWN",
+  "traps": [
+    "Provenance as a vibe",
+    "Hashes of the wrong file",
+    "Rights silently assumed clear"
+  ],
+  "refs": [
+    {
+      "topic": "provenance",
+      "title": "Provenance",
+      "url": "https://en.wikipedia.org/wiki/Provenance"
+    },
+    {
+      "topic": "audit trail",
+      "title": "Audit trail",
+      "url": "https://en.wikipedia.org/wiki/Audit_trail"
+    },
+    {
+      "topic": "chain of custody",
+      "title": "Chain of custody",
+      "url": "https://en.wikipedia.org/wiki/Chain_of_custody"
+    }
+  ],
+  "state": "draft_needs_review",
+  "humanRehearsal": "not_done",
+  "rights": "UNKNOWN",
+  "buyerReady": false
+}
