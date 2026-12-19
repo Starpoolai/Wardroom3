@@ -97,3 +97,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-A76674C9 · m2m · Intake Form and JSON Kit — A Market Stall Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-CF011F0D · m2m · Helper Rules Template — A Market Stall Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-5B6F00A6 · proving · Agent Scenario Test Pack — A Market Stall Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-BA6E61C7 · command · Handoff Cards — A Market Stall Edition · QUILL → SEAL-1 79/100 capped
+- OCF-3599C581 · social · AEO Storefront Skeleton (Blank) — A Market Stall Edition · AEO-1 → SEAL-1 79/100 capped
+- OCF-48B517FA · market · Listing Readiness Checklist — A Market Stall Edition · PACK-1 → SEAL-1 79/100 capped
