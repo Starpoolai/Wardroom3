@@ -109,3 +109,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-7FD167CE · m2m · Intake Form and JSON Kit — A New Hire Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-72407C8E · m2m · Helper Rules Template — A New Hire Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-7409A821 · proving · Agent Scenario Test Pack — A New Hire Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-9E74BF2C · command · Handoff Cards — A New Hire Edition · QUILL → SEAL-1 79/100 capped
+- OCF-ED50EF4C · social · AEO Storefront Skeleton (Blank) — A New Hire Edition · AEO-1 → SEAL-1 79/100 capped
+- OCF-AE3CED7E · market · Listing Readiness Checklist — A New Hire Edition · PACK-1 → SEAL-1 79/100 capped
