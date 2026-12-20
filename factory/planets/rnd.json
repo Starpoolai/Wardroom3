@@ -6,30 +6,33 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 32,
+  "run": 33,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0032",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0033",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 116,
-        "passed": 116,
-        "minChars": 1218
+        "pairsChecked": 7021,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-9399FF7E",
+      "id": "NPD-F1E7A4C6",
       "planet": "hollow",
       "planetName": "The Hollow",
-      "name": "Stop Iterative Search When Rounds Stop Improving Sheet Kit",
+      "name": "Structure-Aware Chunking And Precision Checks Sheet Kit",
       "fromDesign": "depth_map_sheet",
-      "angle": "stop iterative search when rounds stop improving",
+      "angle": "structure-aware chunking and precision checks",
       "refs": [
         {
           "topic": "USGS karst groundwater pathway mapping",
@@ -62,12 +65,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 32,
-      "specHash": "336eb096b26843e258a2134fd18d318c45b7602a0ede7392b264f7c58c850bd5"
+      "run": 33,
+      "specHash": "89747b2748fa2b683aec52111e38ed848ce999cd3c8efd8ec7ba4100eddbb872"
     },
-    "advancedToPrototype": "NPD-FF231804",
+    "advancedToPrototype": "NPD-9399FF7E",
     "pipeline": {
-      "prototype_draft": 27,
+      "prototype_draft": 28,
       "spec_ready": 1
     },
     "graniteSeat": {

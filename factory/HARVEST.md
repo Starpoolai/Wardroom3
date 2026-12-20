@@ -118,3 +118,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-5D2D4EED · assay · Provenance Passport — A New Hire Edition · SEAL-1 → GUARD-1 79/100 capped
 - OCF-863865BD · command · Standup and Decision Log — A New Hire Edition · ATLAS → SEAL-1 79/100 capped
 - OCF-5021A3C6 · market · Local Evidence Dossier (Blank Rows) — A New Hire Edition · LEDGER → SEAL-1 79/100 capped
+- OCF-DFBFFEC3 · m2m · Intake Form and JSON Kit — A Night-Shift Lead Edition · CIPHER-X → STAGE-1 79/100 capped
+- OCF-D991DF10 · m2m · Helper Rules Template — A Night-Shift Lead Edition · CIPHER-X → GUARD-1 79/100 capped
+- OCF-D0679AB7 · proving · Agent Scenario Test Pack — A Night-Shift Lead Edition · STAGE-1 → SEAL-1 79/100 capped
