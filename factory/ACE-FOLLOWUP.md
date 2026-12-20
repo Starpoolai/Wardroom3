@@ -1,11 +1,11 @@
-# Ace follow-up packet — run 34
+# Ace follow-up packet — run 35
 
 GitHub woke it. Ace goes right after.
 
-Made: OCF-6D303293 · Failures: 0 · Peer lessons: 1 · Ace-role trainee: SCRIBE-1 · LLM used: False
+Made: nothing · Failures: 0 · Peer lessons: 0 · Ace-role trainee: SEAL-1 · LLM used: False
 
 ## Lessons
-- handoff_cards passed hashes/sections at 79 capped; 10 recorded topics were available as links only. Rehearsal and rights still block buyer-ready.
+
 
 ## Ace brings next
 - real recorded data for planets with none
