@@ -112,3 +112,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-9E74BF2C · command · Handoff Cards — A New Hire Edition · QUILL → SEAL-1 79/100 capped
 - OCF-ED50EF4C · social · AEO Storefront Skeleton (Blank) — A New Hire Edition · AEO-1 → SEAL-1 79/100 capped
 - OCF-AE3CED7E · market · Listing Readiness Checklist — A New Hire Edition · PACK-1 → SEAL-1 79/100 capped
+- OCF-1E32BD77 · proving · Human Rehearsal Report Form — A New Hire Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-2C6BB597 · social · 30-Day Content Calendar (Blank) — A New Hire Edition · VANTA → STAGE-1 79/100 capped
+- OCF-F3B212A9 · influencer · Short-Video Shot List — A New Hire Edition · MUSE-9 → STAGE-1 79/100 capped
