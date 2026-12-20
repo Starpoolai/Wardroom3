@@ -115,3 +115,6 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-1E32BD77 · proving · Human Rehearsal Report Form — A New Hire Edition · STAGE-1 → SEAL-1 79/100 capped
 - OCF-2C6BB597 · social · 30-Day Content Calendar (Blank) — A New Hire Edition · VANTA → STAGE-1 79/100 capped
 - OCF-F3B212A9 · influencer · Short-Video Shot List — A New Hire Edition · MUSE-9 → STAGE-1 79/100 capped
+- OCF-5D2D4EED · assay · Provenance Passport — A New Hire Edition · SEAL-1 → GUARD-1 79/100 capped
+- OCF-863865BD · command · Standup and Decision Log — A New Hire Edition · ATLAS → SEAL-1 79/100 capped
+- OCF-5021A3C6 · market · Local Evidence Dossier (Blank Rows) — A New Hire Edition · LEDGER → SEAL-1 79/100 capped
