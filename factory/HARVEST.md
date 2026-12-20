@@ -121,3 +121,4 @@ Checked drafts only. Not buyer-ready: human rehearsal + rights + owner approval 
 - OCF-DFBFFEC3 · m2m · Intake Form and JSON Kit — A Night-Shift Lead Edition · CIPHER-X → STAGE-1 79/100 capped
 - OCF-D991DF10 · m2m · Helper Rules Template — A Night-Shift Lead Edition · CIPHER-X → GUARD-1 79/100 capped
 - OCF-D0679AB7 · proving · Agent Scenario Test Pack — A Night-Shift Lead Edition · STAGE-1 → SEAL-1 79/100 capped
+- OCF-6D303293 · command · Handoff Cards — A Night-Shift Lead Edition · QUILL → SEAL-1 79/100 capped
