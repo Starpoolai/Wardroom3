@@ -1,8 +1,8 @@
-# Ace follow-up packet — run 35
+# Ace follow-up packet — run 36
 
 GitHub woke it. Ace goes right after.
 
-Made: nothing · Failures: 0 · Peer lessons: 0 · Ace-role trainee: SEAL-1 · LLM used: False
+Made: nothing · Failures: 0 · Peer lessons: 0 · Ace-role trainee: SIFT · LLM used: False
 
 ## Lessons
 
