@@ -6,30 +6,33 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 41,
+  "run": 42,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0041",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0042",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 120,
-        "passed": 120,
-        "minChars": 1218
+        "pairsChecked": 7140,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-5E84F77B",
+      "id": "NPD-13FBF67A",
       "planet": "rnd",
       "planetName": "R&D Laboratory",
-      "name": "Nist Statistical Education Tracker Kit",
-      "fromDesign": "experiment_log",
-      "angle": "NIST statistical education",
+      "name": "Experiment Roles That Propose, Critique, Redirect, Record Form Kit",
+      "fromDesign": "error_repro_form",
+      "angle": "experiment roles that propose, critique, redirect, record",
       "refs": [
         {
           "topic": "NIST process modeling and design of experiments",
@@ -62,12 +65,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 41,
-      "specHash": "53768ea35296296889bf89b7f9d8e6051dd11196005b5cb68c343dc4d1b87447"
+      "run": 42,
+      "specHash": "89ffdb3c25e05b683a68826cab2527673351a63814236e5b33b96692b7d93b45"
     },
-    "advancedToPrototype": "NPD-129628F0",
+    "advancedToPrototype": "NPD-5E84F77B",
     "pipeline": {
-      "prototype_draft": 36,
+      "prototype_draft": 37,
       "spec_ready": 1
     },
     "graniteSeat": {
