@@ -6,40 +6,43 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 59,
+  "run": 60,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0059",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0060",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 120,
-        "passed": 120,
-        "minChars": 1218
+        "pairsChecked": 7140,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-80ED753A",
-      "planet": "rnd",
-      "planetName": "R&D Laboratory",
-      "name": "Experiment Log \u2014 A Solo Owner Edition Tracker Kit",
-      "fromDesign": "experiment_log",
-      "angle": "Experiment Log \u2014 A Solo Owner Edition",
+      "id": "NPD-9F2B2A7D",
+      "planet": "farreach",
+      "planetName": "Far Reach",
+      "name": "Fhwa Convoy Movement Planning Log Kit",
+      "fromDesign": "journey_log",
+      "angle": "FHWA convoy movement planning",
       "refs": [
         {
-          "topic": "NIST process modeling and design of experiments",
-          "title": "4. Process Modeling",
-          "url": "https://www.itl.nist.gov/div898//handbook/toolaids/pff/pmd.pdf"
+          "topic": "FHWA convoy movement planning",
+          "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Chapter 3. Typical Military Deployment Movements on Public Roads",
+          "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/chapter_3.htm"
         },
         {
-          "topic": "NIST statistical education",
-          "title": "Statistical Education Project",
-          "url": "https://www.nist.gov/programs-projects/statistical-education-project"
+          "topic": "FHWA convoy movement facts",
+          "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Appendix B. Military Convoy Movement Facts",
+          "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/appendix_b.htm"
         }
       ],
       "group": {
@@ -62,12 +65,12 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 59,
-      "specHash": "ccb04dd3404dfdb972c9507d658639c2516ac6453b75f19e2b09dea147d25303"
+      "run": 60,
+      "specHash": "cbf3ae03715375079ad6ac4b61a7ebd8512e15a1cdd75b216ba49046f7118bf6"
     },
-    "advancedToPrototype": "NPD-2A87AC5F",
+    "advancedToPrototype": "NPD-80ED753A",
     "pipeline": {
-      "prototype_draft": 54,
+      "prototype_draft": 55,
       "spec_ready": 1
     },
     "graniteSeat": {
