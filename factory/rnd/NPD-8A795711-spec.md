@@ -1,7 +1,7 @@
 # Recorded-State Log Kit — new product spec (NPD-8A795711)
 
 R&D group: ORACLE-X, Nia Compass, Granite Seat advisory.
-Planet: Dropworld · angle: recorded-state · screen 4/5
+Planet: Dropworld · angle: recorded-state · screen 3/5
 
 ## Buyer problem
 Work in this area has no named owner, proof, or next step.

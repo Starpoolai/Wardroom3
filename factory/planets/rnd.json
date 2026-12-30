@@ -6,45 +6,48 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 69,
+  "run": 70,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0069",
-      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
+      "id": "EXP-0070",
+      "hypothesis": "at least half the planets have recorded data to build from",
       "measurement": {
-        "pairsChecked": 7140,
-        "maxJaccard": 0.75,
-        "closest": [
-          "OCF-25D297A7",
-          "OCF-0A8EBD6C"
+        "planetsWithData": 16,
+        "of": 17,
+        "which": [
+          "almanac",
+          "assay",
+          "command",
+          "ebook",
+          "farreach",
+          "hollow",
+          "influencer",
+          "m2m",
+          "market",
+          "patternry",
+          "pleasure",
+          "printforge",
+          "proving",
+          "rnd",
+          "social",
+          "veil"
         ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-56E64E2E",
-      "planet": "almanac",
-      "planetName": "The Almanac",
-      "name": "Sealed Forecast Log (Blank) \u2014 A Solo Owner Edition Log Kit",
-      "fromDesign": "forecast_seal_log",
-      "angle": "Sealed Forecast Log (Blank) \u2014 A Solo Owner Edition",
-      "refs": [
-        {
-          "topic": "NOAA monthly forecast verification",
-          "title": "Monthly Alaska Verification",
-          "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
-        },
-        {
-          "topic": "NOAA seasonal forecast verification Heidke skill score",
-          "title": "Seasonal Verification Part 2: Electric Boogaloo",
-          "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
-        }
-      ],
+      "id": "NPD-8A795711",
+      "planet": "dropworld",
+      "planetName": "Dropworld",
+      "name": "Recorded-State Log Kit",
+      "fromDesign": "capsule_custody_log",
+      "angle": "recorded-state",
+      "refs": [],
       "group": {
         "oldSpark": "ORACLE-X",
         "newAgent": "Nia Compass",
@@ -52,12 +55,12 @@
       },
       "screen": {
         "warehouseGap": false,
-        "recordedData": true,
+        "recordedData": false,
         "enabledDesign": true,
         "checkerExists": true,
         "distinctId": true
       },
-      "screenScore": "4/5",
+      "screenScore": "3/5",
       "stage": "spec_ready",
       "gates": [
         "prototype draft only",
@@ -65,10 +68,10 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 69,
-      "specHash": "dfc9fadef2f15d5a5c9559fd799a99532a2ca93e5c50630824fd0f14c0a40eb0"
+      "run": 70,
+      "specHash": "7903db1aa3aad8774812115dd50fb92a47b1b92d2a198899e10ae7234f3b4cc4"
     },
-    "advancedToPrototype": "NPD-47C66880",
+    "advancedToPrototype": "NPD-56E64E2E",
     "pipeline": {
       "prototype_draft": 60,
       "spec_ready": 1
