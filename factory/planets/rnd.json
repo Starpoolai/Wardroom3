@@ -6,40 +6,43 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 71,
+  "run": 72,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0071",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0072",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 120,
-        "passed": 120,
-        "minChars": 1218
+        "pairsChecked": 7140,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-0088D484",
-      "planet": "farreach",
-      "planetName": "Far Reach",
-      "name": "Fhwa Convoy Movement Facts Log Kit",
-      "fromDesign": "journey_log",
-      "angle": "FHWA convoy movement facts",
+      "id": "NPD-B6E0D82C",
+      "planet": "almanac",
+      "planetName": "The Almanac",
+      "name": "Probabilistic Outlooks, Drivers, Uncertainty Log Kit",
+      "fromDesign": "forecast_seal_log",
+      "angle": "probabilistic outlooks, drivers, uncertainty",
       "refs": [
         {
-          "topic": "FHWA convoy movement planning",
-          "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Chapter 3. Typical Military Deployment Movements on Public Roads",
-          "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/chapter_3.htm"
+          "topic": "NOAA monthly forecast verification",
+          "title": "Monthly Alaska Verification",
+          "url": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/tools/briefing/ak-mon-verif-grid.php"
         },
         {
-          "topic": "FHWA convoy movement facts",
-          "title": "FHWA Office of Operations - Coordinating Military Deployments on Roads and Highways - Appendix B. Military Convoy Movement Facts",
-          "url": "https://ops.fhwa.dot.gov/publications/fhwahop05029/appendix_b.htm"
+          "topic": "NOAA seasonal forecast verification Heidke skill score",
+          "title": "Seasonal Verification Part 2: Electric Boogaloo",
+          "url": "https://www.climate.us/news-features/blogs/enso/seasonal-verification-part-2-electric-boogaloo"
         }
       ],
       "group": {
@@ -62,10 +65,10 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 71,
-      "specHash": "66b7ac973715884819bf57e3eeb97a6ce437df8766b5619005bc064cd2c24bb7"
+      "run": 72,
+      "specHash": "f78412b449a95955e637d6a0e65a37831123554330c2f7065890784f57c92fcc"
     },
-    "advancedToPrototype": "NPD-8A795711",
+    "advancedToPrototype": "NPD-0088D484",
     "pipeline": {
       "prototype_draft": 60,
       "spec_ready": 1
