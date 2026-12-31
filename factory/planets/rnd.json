@@ -6,30 +6,33 @@
     "Nia Compass",
     "Granite Seat"
   ],
-  "run": 74,
+  "run": 75,
   "status": "working",
   "blocked": null,
   "recordedTopics": 10,
   "warehouseDrafts": 4,
   "output": {
     "experiment": {
-      "id": "EXP-0074",
-      "hypothesis": "every warehouse draft clears depth and limits sections",
+      "id": "EXP-0075",
+      "hypothesis": "no two warehouse titles are near-duplicates (Jaccard < 0.85)",
       "measurement": {
-        "checked": 120,
-        "passed": 120,
-        "minChars": 1218
+        "pairsChecked": 7140,
+        "maxJaccard": 0.75,
+        "closest": [
+          "OCF-25D297A7",
+          "OCF-0A8EBD6C"
+        ]
       },
       "result": "held",
       "verdict": "keep"
     },
     "newCandidate": {
-      "id": "NPD-9A897DB3",
+      "id": "NPD-FD6C671F",
       "planet": "almanac",
       "planetName": "The Almanac",
-      "name": "Daily Sky And Seasonal Organization Log Kit",
+      "name": "Counts, Calendars And Sealed Forecasts Checked Later Log Kit",
       "fromDesign": "forecast_seal_log",
-      "angle": "daily sky and seasonal organization",
+      "angle": "counts, calendars and sealed forecasts checked later",
       "refs": [
         {
           "topic": "NOAA monthly forecast verification",
@@ -62,10 +65,10 @@
         "rehearsal+rights+owner owed",
         "no price, demand or sales claim"
       ],
-      "run": 74,
-      "specHash": "134facc8e423478619ce61233700afa183da0272445aca61640286ad273c5b8c"
+      "run": 75,
+      "specHash": "502b3e1299f684584536f07f7bf7bf1c4ee5ffb2071e1d0be8f5eb9874c214a7"
     },
-    "advancedToPrototype": "NPD-9C562FA9",
+    "advancedToPrototype": "NPD-9A897DB3",
     "pipeline": {
       "prototype_draft": 60,
       "spec_ready": 1
